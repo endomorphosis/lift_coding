@@ -1,0 +1,231 @@
+{
+  "base": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "checkout": "/tmp/Guide690-current-composed-legalir-5piP6XmH/datasets",
+  "commit": "e78985f84c30212263e596043b766b8373491569",
+  "exact_changed_paths": [
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "ipfs_datasets_py/logic/autoformal/docs/OPERATIONS.md",
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_graph_exchange.md",
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_ir_split_membership.md",
+    "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py",
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py",
+    "scripts/ops/legal_ir/run_autoformal_supervisor.py",
+    "tests/fixtures/legal_ir/reviewed_graph_dependency_owner_86cb7c3b.py.DATA",
+    "tests/unit/logic/autoformal/test_legal_graph_dependencies.py",
+    "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py",
+    "tests/unit/logic/test_supervisor_agent_turn_recovery.py",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py"
+  ],
+  "native_or_live_dispatch_or_statutory_admission": false,
+  "original_worktrees_modified": false,
+  "published": false,
+  "retained_collect_failures": [
+    {
+      "bytes": 32531,
+      "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-norm/terminal.json",
+      "sha256": "ec324da8c5102aa56f567c11f348d2da13e4f3a0fb81ea1b8a5b27fd570981c0"
+    }
+  ],
+  "schema": "legal-ir-composed-qualification-and-integration/v1",
+  "scoped_results": {
+    "graph": {
+      "counts_by_test_file": {
+        "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": 38
+      },
+      "errors": 0,
+      "failures": 0,
+      "input_compile_paths": [
+        "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py",
+        "tests/unit/logic/autoformal/test_legal_graph_dependencies.py"
+      ],
+      "ordered_collect_run_xml": true,
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 6921,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-graph/actual-observer.json",
+            "sha256": "5cb41943ccbec7a556aa90ea437b71fa181ae25c9ca5d8997f33933fe238b3ca"
+          },
+          "output.log": {
+            "bytes": 4850,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-graph/output.log",
+            "sha256": "85d23756419cc7a23a04e91fbe2eccec13194c06f7055213bb6287ddd4909f7b"
+          },
+          "terminal.json": {
+            "bytes": 28762,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-graph/terminal.json",
+            "sha256": "665fc7538ad55e1f9fe4568a8b32236ef6b8e034f1ae7db01acb9addde0f0888"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 14942,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-graph/actual-observer.json",
+            "sha256": "677a28e8b9b5e74b2eb8cc086da10d454b3de503b2b5973c64a85c8a5b41441a"
+          },
+          "junit.xml": {
+            "bytes": 7391,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-graph/junit.xml",
+            "sha256": "92b1e227c968130b24c1c27aa48a328fbb67459e5fc2081875b9d8d7560aef61"
+          },
+          "output.log": {
+            "bytes": 7010,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-graph/output.log",
+            "sha256": "1fbb1b84f7ed16e9dc06706855882b334d1bd1f33887c42bd99b2cd17313e98b"
+          },
+          "terminal.json": {
+            "bytes": 28720,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-graph/terminal.json",
+            "sha256": "58109e4a420221d063b2ae4b98a5ce25b35b2649f1c14e15d335ddfaf77a59e2"
+          }
+        }
+      },
+      "separate_subtest_outcomes": 0,
+      "skips": 0,
+      "tests_passed": 38
+    },
+    "recovery": {
+      "errors": 0,
+      "failures": 0,
+      "qualification_scope": "Owning pure-metadata unit suite; namespace package bootstrap, real owner/CLI/test bodies.",
+      "raw": {
+        "bytes": 36591,
+        "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/composed-recovery-qualification.json",
+        "sha256": "ef0c880356dae000cbbf223e73d13637c0ee6433f5dc9005506f920656c843bd"
+      },
+      "separate_subtest_outcomes": 194,
+      "skips": 0,
+      "tests_passed": 105
+    },
+    "review": {
+      "counts_by_test_file": {
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": 13
+      },
+      "errors": 0,
+      "failures": 0,
+      "input_compile_paths": [
+        "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py"
+      ],
+      "ordered_collect_run_xml": true,
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 3678,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-norm-v02/actual-observer.json",
+            "sha256": "1cb7b1583fce0e8fa7ef3132e23acefe1925344cfeb119be0dcf672484732de1"
+          },
+          "output.log": {
+            "bytes": 2192,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-norm-v02/output.log",
+            "sha256": "d7c301b92acdaa72ec2d6a25ae244332677eddad51b93c785c07620e384b6db4"
+          },
+          "terminal.json": {
+            "bytes": 32470,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-norm-v02/terminal.json",
+            "sha256": "8d42ae77af926f78785fdb0619b604b737958194e61a27babac092b78b2b7d8d"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 8009,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-norm-v02/actual-observer.json",
+            "sha256": "b09f53bec22ea98b74781a462cc76b144a964749c4b81e7a3d75f4724edc1f64"
+          },
+          "junit.xml": {
+            "bytes": 2891,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-norm-v02/junit.xml",
+            "sha256": "f2fb191203960aa29e11676d5f01028b812567cf0ea8534fbce44f174c3aaee6"
+          },
+          "output.log": {
+            "bytes": 3162,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-norm-v02/output.log",
+            "sha256": "a3eef4341d8d80d3f221c67eafe6e2aef2a1afcb52147936c308889b84b36616"
+          },
+          "terminal.json": {
+            "bytes": 32490,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-norm-v02/terminal.json",
+            "sha256": "96e60fe31ebdf61f75465e8a2d0b7134fdbdbb3f9d37e9a7bde850378f5682cf"
+          }
+        }
+      },
+      "separate_subtest_outcomes": 0,
+      "skips": 0,
+      "tests_passed": 13
+    },
+    "split": {
+      "counts_by_test_file": {
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py": 76,
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_split_membership.py": 110,
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_split_features_contracts.py": 15
+      },
+      "errors": 0,
+      "failures": 0,
+      "input_compile_paths": [
+        "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py"
+      ],
+      "ordered_collect_run_xml": true,
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 36215,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-split/actual-observer.json",
+            "sha256": "5e5495ac0ababef6407e657ead7aed4ad9f4fe43c6c6863a276f35d0498f03b8"
+          },
+          "output.log": {
+            "bytes": 22122,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-split/output.log",
+            "sha256": "09c223eec5aab53476664e2a8371aece7c40f2a12713ea7fff8cb0f0e510e091"
+          },
+          "terminal.json": {
+            "bytes": 11163,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-collect-composed-split/terminal.json",
+            "sha256": "0a9861e0221e40714b6fc82643837403acaa2c0d66762d0d723b45a843033d5d"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 94604,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-split/actual-observer.json",
+            "sha256": "4f8644c97741960e0ffa35141670511058bb509b0373e8e0cdb9957e0030dc20"
+          },
+          "junit.xml": {
+            "bytes": 41127,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-split/junit.xml",
+            "sha256": "5753a07d33a8c079cbaefa497bbd6c696d30c4f64e07ff7dbe3948e07a5aaec2"
+          },
+          "output.log": {
+            "bytes": 37986,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-split/output.log",
+            "sha256": "f26a982cec6aa48e9fda290970c596d5f45e0d89196daa6e4e882fd27359dcaf"
+          },
+          "terminal.json": {
+            "bytes": 45152,
+            "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/ordinary-run-composed-split/terminal.json",
+            "sha256": "342f55c24e0e26198c0cd0107b10eb439bc395b9daed903681577aec57600a28"
+          }
+        }
+      },
+      "separate_subtest_outcomes": 58,
+      "skips": 0,
+      "tests_passed": 201
+    }
+  },
+  "source_tree_and_original_qualifications": {
+    "bytes": 5990,
+    "path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/actual-exact-combined-source-tree.json",
+    "sha256": "5eca682ec144420cf3947f5d72d6d85ac357093f82021738834b597e2a314fdf"
+  },
+  "source_write": {
+    "canonical_root": "/tmp/Guide690-current-composed-legalir-5piP6XmH/datasets",
+    "cooperative": true,
+    "lock_path": "/tmp/Guide690-current-composed-legalir-5piP6XmH/datasets/workspace/control-plane/source-leases/source.lock",
+    "mode": "write",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 6.241630762815475e-05
+  },
+  "source_write_closed": true,
+  "tree": "1d2088c450dd4ccb30131b8e7226eec57ab3762a"
+}

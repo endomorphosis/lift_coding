@@ -1,0 +1,168 @@
+{
+  "arms": {
+    "after": {
+      "case_junit_seconds": 148.285,
+      "commit": "b6b3ac07195a81a0d13617aaa9f600637b9e1ac0",
+      "parent_wall_seconds": 150.94293003249913,
+      "plan": {
+        "bytes": 1396,
+        "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/after-source-plan.json",
+        "sha256": "25e37721d490bb1bc6486d4883299ed2e888985665019d2f5df904f9b01a0120"
+      },
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 1312,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-after-case41/actual-observer.json",
+            "sha256": "c8c07a9d4a9489adf0c2e266d1c57257b9cbe75a0586c5dd203258de0c97ec9f"
+          },
+          "output.log": {
+            "bytes": 788,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-after-case41/output.log",
+            "sha256": "a6537d71eda3f0125f92620eefbb93e361671016bfab65fa97942efbab014fce"
+          },
+          "terminal.json": {
+            "bytes": 9484,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-after-case41/terminal.json",
+            "sha256": "b6b522c2379bd2cfb11da485db8de5c2ae541c561527f382f9c8c043edc2586e"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 2313,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-after-case41/actual-observer.json",
+            "sha256": "be021c963d6bed58adfdff36d8c9f681dcec359b2921189a96a15ef17617b276"
+          },
+          "junit.xml": {
+            "bytes": 417,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-after-case41/junit.xml",
+            "sha256": "62f2905d82d213e907cb2ff9d12de72ce9bf196bb9b0a4b59a3510d6171e0ee6"
+          },
+          "output.log": {
+            "bytes": 943,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-after-case41/output.log",
+            "sha256": "7aa9772a1befbd00a5052dfc879aea31aa119deed1c78df24234e61b89f521c8"
+          },
+          "terminal.json": {
+            "bytes": 9495,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-after-case41/terminal.json",
+            "sha256": "9b531326064d8625bac221dc5a60161b134ac45edc842315d43faadb9086e0bb"
+          }
+        }
+      },
+      "test_loop": {
+        "process_cpu_seconds": 136.45633876800002,
+        "wall_seconds": 148.290445596911
+      },
+      "tree": "53e5839168f88c215b5db95a4e5f73698f72a14e"
+    },
+    "before": {
+      "case_junit_seconds": 143.063,
+      "commit": "b118426f97a7455aa579f989c41c422d1742e774",
+      "parent_wall_seconds": 146.20455029420555,
+      "plan": {
+        "bytes": 1397,
+        "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/before-source-plan.json",
+        "sha256": "b2263664d381f7a37989437a20de018353951287bbf8ad2ffbf56de26abd14aa"
+      },
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 1312,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-before-case41/actual-observer.json",
+            "sha256": "3ab455d33a93ad553528bd8b714a5c403f7e67bcf36718dda9f156505eca2101"
+          },
+          "output.log": {
+            "bytes": 789,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-before-case41/output.log",
+            "sha256": "9bcf56baec36dd06e4927f5a7381c596647dd6d9de6d3f01402d891695876d7c"
+          },
+          "terminal.json": {
+            "bytes": 9485,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-before-case41/terminal.json",
+            "sha256": "1642e797af9b0067808fbdd6b1bc7c34478d362fb7bcf1a0f4a44db4a9451641"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 2307,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/actual-observer.json",
+            "sha256": "c04333aa87f0658fc29ba91be5946a54eca978a04a8202f72b9f5679c2af5056"
+          },
+          "junit.xml": {
+            "bytes": 417,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/junit.xml",
+            "sha256": "8171b0492d8fab5a3a9f4771c67514acf9cbfe8ddacb7d5e03784bc232713382"
+          },
+          "output.log": {
+            "bytes": 945,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/output.log",
+            "sha256": "9db4712c412f4b81812e659b95370643a17f508413bef01ffff38bc81d0b2933"
+          },
+          "terminal.json": {
+            "bytes": 9497,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/terminal.json",
+            "sha256": "b5debbfdb97d0f877d4130b8851deffaab684af2a027aa8480331a0556be944f"
+          }
+        }
+      },
+      "test_loop": {
+        "process_cpu_seconds": 141.079376,
+        "wall_seconds": 143.06901996862143
+      },
+      "tree": "977bb88fc745f782bf01dde09cda6028599176a8"
+    }
+  },
+  "controlled_parent": {
+    "bytes": 6516,
+    "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/qualify-cache-green.py",
+    "sha256": "9e1ccd958cc9909a4bbb4a3acf499420c4a2ef3277954eab351c06c7b26c57c1"
+  },
+  "exact_scoped_software_qualification": {
+    "bytes": 7756,
+    "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/actual-cid-single-decode-software-closed.json",
+    "sha256": "3eb2c125471809e9ca323c8be9e1030bd8aae16bcc2d554782f34119088e09d8"
+  },
+  "execution_order": [
+    "before",
+    "after"
+  ],
+  "experiment_scope": "One serial A/B, ordinary unprofiled pytest test loop includes setup, call, teardown.",
+  "fixed_roster": [
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_replays_retained_request_after_owning_paths_disappear"
+  ],
+  "no_canonical_worktree_reads_or_writes": true,
+  "observer": {
+    "bytes": 5664,
+    "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/observe-cache-green.py",
+    "sha256": "db81f33695e9ba6d0f5fb4aa3e63fe16b395e023b6ef5fa730d2ae8fb07a0e5d"
+  },
+  "ordered_aggregate53_qualified": false,
+  "other_runtime_source_blobs_match": 1489,
+  "processes_separate": true,
+  "real_statutory_review_or_native_certification": false,
+  "retained_ordered_aggregate_stop": {
+    "bytes": 3127,
+    "path": "/tmp/Guide687-P2-release-ordinary53-hc0nE8Kr/actual-current-Guide687-ordinary53-stop-and-saved-progress.json",
+    "sha256": "fb9e980817d7c0c00e46d4a236f43e32574fd794a776ca8afe60f111d849446e"
+  },
+  "retained_profile_diagnostic_not_baseline": {
+    "bytes": 3945,
+    "path": "/tmp/Guide689-case41-profile-tiDY0K2l/actual-Guide689-case41-profile-closed.json",
+    "sha256": "10d27357f917cd4166383d2b8216a144664126eacad61a471dfc189653a38f5e"
+  },
+  "runtime_source_blobs_different": [
+    "ipfs_datasets_py/logic/autoformal/corpus_contracts.py",
+    "ipfs_datasets_py/utils/cid_utils.py",
+    "tests/unit/logic/autoformal/test_corpus_contracts.py"
+  ],
+  "same_1_cpu_cpu269_270_wall300_rss4GiB_AS8GiB_file16MiB_workspace64MiB": true,
+  "same_private_checkout_path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/datasets",
+  "schema": "legal-ir-matched-case41-cid-single-decode-timing/v1",
+  "source_charge_scope": "Private verification of locally retained published Git objects.",
+  "test_loop_seconds_saved_in_this_pair": {
+    "process_cpu_seconds": 4.623037231999973,
+    "wall_seconds": -5.22142562828958
+  },
+  "tracked_blob_bytes_read_for_private_fences": 134032734
+}

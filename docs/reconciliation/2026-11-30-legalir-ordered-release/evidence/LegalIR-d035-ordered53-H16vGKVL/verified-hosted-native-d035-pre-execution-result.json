@@ -1,0 +1,43 @@
+{
+  "actual_native_tests_executed_by_this_run": false,
+  "classification": "GitHub account billing lock before any job step",
+  "dispatch_performed": false,
+  "exact_run_url": "https://github.com/endomorphosis/ipfs_datasets_py/actions/runs/46361777118",
+  "jobs": {
+    "bytes": 2194,
+    "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/hosted-legal-v2-d035-job-summary.json",
+    "sha256": "9ea4c6c8f8465b57fd9c1605a878ad7bea22dce9851ffb28bd373916fb731b07"
+  },
+  "native_matrix_and_final_job": [
+    {
+      "annotations": {
+        "bytes": 135,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/hosted-legal-v2-d035-annotations-141658324177.json",
+        "sha256": "2a743561e64918642cdaa138e2dd53f040d11060e560108c05c486d389668757"
+      },
+      "conclusion": "failure",
+      "id": 141658324177,
+      "name": "Legal autoformal validation (native-lean)",
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "annotations": {
+        "bytes": 135,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/hosted-legal-v2-d035-annotations-141658420803.json",
+        "sha256": "2a743561e64918642cdaa138e2dd53f040d11060e560108c05c486d389668757"
+      },
+      "conclusion": "failure",
+      "id": 141658420803,
+      "name": "legal-autoformal-native-lean",
+      "status": "completed",
+      "steps": []
+    }
+  ],
+  "run": {
+    "bytes": 272,
+    "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/hosted-legal-v2-d035-run.json",
+    "sha256": "3ea0a029e47c3c72427257edec7bf7d1946304db19e4569f72ee3b79caf99846"
+  },
+  "source": "GitHub Actions REST API current push run and check annotations"
+}

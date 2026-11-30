@@ -1,0 +1,126 @@
+{
+  "base": "b118426f97a7455aa579f989c41c422d1742e774",
+  "code_commit": "5ad97bc0b4c01d077bf546cb4f814472d3d04e6b",
+  "compatibility_ordinary": {
+    "green": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 7754,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-collect-cid-compat-green/actual-observer.json",
+          "sha256": "25306e32475661500899732ad86027ad6820fe0d3cb72914bf9cd5e7af53a752"
+        },
+        "output.log": {
+          "bytes": 5285,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-collect-cid-compat-green/output.log",
+          "sha256": "3018ef61679d5f2f06419514c4fc6a9822d09dbfe7f101ee776846b1113320ed"
+        },
+        "terminal.json": {
+          "bytes": 5581,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-collect-cid-compat-green/terminal.json",
+          "sha256": "92bdaa1bc1c5b86ecf288292b79a0423f625b6c35e18eb120042da3a22e0bc03"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 17076,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-green/actual-observer.json",
+          "sha256": "a637b65c337d3c5aa39a6f4583082b21e58c767f390b933e6a14742cd06b1be6"
+        },
+        "junit.xml": {
+          "bytes": 8562,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-green/junit.xml",
+          "sha256": "d1c8291c5874bd64a4953d06aa01a18db0579e6ff8958bced6531f4939dfd5c0"
+        },
+        "output.log": {
+          "bytes": 7643,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-green/output.log",
+          "sha256": "36f27691043e1f313c7bb08340e242438c203603b682fccae7fcbfbece5d4090"
+        },
+        "terminal.json": {
+          "bytes": 5582,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-green/terminal.json",
+          "sha256": "2e63f60fcdfee8db4cc93ba2e516d39a9ce4e3a9e44c1da9fdeec6e59ed8d52e"
+        }
+      }
+    },
+    "red": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 7754,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-collect-cid-compat-red/actual-observer.json",
+          "sha256": "ab4468bc5f92ee4a4fa679079d0d6f6abff333ca43c573e9bb862871fabe1134"
+        },
+        "output.log": {
+          "bytes": 5283,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-collect-cid-compat-red/output.log",
+          "sha256": "3afd805cebe74b354c430d0a84899cbabba29db656baa1c65dc7c5d4ce32ae31"
+        },
+        "terminal.json": {
+          "bytes": 5579,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-collect-cid-compat-red/terminal.json",
+          "sha256": "c880660a6ff5fbe419786dc6701ee56ea319832b061056e904d9db368d391354"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 17076,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-red/actual-observer.json",
+          "sha256": "71f55d8461c94b64099d81ea814e74e65f709c27f51238bba1ae402af58c46b7"
+        },
+        "junit.xml": {
+          "bytes": 9318,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-red/junit.xml",
+          "sha256": "b020af7d073f285454b1782f2cb586cd0969942ddbd4e354545e60f0d0817870"
+        },
+        "output.log": {
+          "bytes": 8614,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-red/output.log",
+          "sha256": "8cd459a7a911b54359db153ffc09531fabe19c0a381b584a8970181d7ba4219e"
+        },
+        "terminal.json": {
+          "bytes": 5577,
+          "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/ordinary-run-cid-compat-red/terminal.json",
+          "sha256": "f5093cb2268c6252449d861098c170bd50309c64195fe2464128e3b6cf1ac02a"
+        }
+      }
+    }
+  },
+  "errors": 0,
+  "exact_inverse": true,
+  "exact_roles": {
+    "ipfs_datasets_py/logic/autoformal/corpus_contracts.py": {
+      "blob": "514529008654378990d6b26895eea34b3d2711a3",
+      "bytes": 27235,
+      "sha256": "282630277d61381ac6c3c46313f1c6ede77ddebfd4ac81b264a20bfdbe96a3cd"
+    },
+    "ipfs_datasets_py/utils/cid_utils.py": {
+      "blob": "e0da704ffd9b1cfe6ccc33371bc5899262fc5cd8",
+      "bytes": 4806,
+      "sha256": "7c49d50a878bd891555ffd629c21d4e9a142fafd50429f87c6115713d51e2615"
+    },
+    "tests/unit/logic/autoformal/test_corpus_contracts.py": {
+      "blob": "d295bd02c5b67a62b516d5eb1f3bf1d588e68661",
+      "bytes": 8044,
+      "sha256": "9bd4313289e8b910befaa8f6705c7495f84bcb5aab7551bdccc977e50ca6a33d"
+    }
+  },
+  "failed": 0,
+  "final_distinct_passed": 57,
+  "initial_qualified_candidate": "b6b3ac07195a81a0d13617aaa9f600637b9e1ac0",
+  "patch": {
+    "bytes": 9464,
+    "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/cid-final.forward.patch",
+    "sha256": "95e4915733126d055f12b6a4e1540fa3dd5b2fcca8f61edd63b6d2f73e0a2dd8"
+  },
+  "prior_cid_qualification": {
+    "bytes": 7756,
+    "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/actual-cid-single-decode-software-closed.json",
+    "sha256": "3eb2c125471809e9ca323c8be9e1030bd8aae16bcc2d554782f34119088e09d8"
+  },
+  "published": false,
+  "same_roster_baseline_failed": 1,
+  "same_roster_baseline_passed": 56,
+  "skipped": 0,
+  "source_write_closed": true,
+  "tested_tree": "73ff2f31a34f13a625a8d876d654c46359ce54aa"
+}

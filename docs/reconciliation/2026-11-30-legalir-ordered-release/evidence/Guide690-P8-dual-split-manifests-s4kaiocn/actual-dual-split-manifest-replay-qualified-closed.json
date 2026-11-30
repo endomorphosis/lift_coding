@@ -1,0 +1,373 @@
+{
+  "base": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "checkout": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/datasets",
+  "code_and_test_commit": "ef49aa49a313011fd2a14b7932b54c5f33b8e3e8",
+  "docs_forward": {
+    "bytes": 2515,
+    "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/exact-dual-split-handoff.forward.patch",
+    "sha256": "a95bca22a253930a780d39c98062bcdb94cd902d555421890608a436b15a66f1"
+  },
+  "documentation_commit": "d5fa5824b9614ad01cd5b01fcec9066a6a350aed",
+  "exact_inverse_both_deltas": true,
+  "final_tree": "ad7fd81821ed4893a39e920bfccb089d81994147",
+  "forward": {
+    "bytes": 8005,
+    "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/exact-dual-split-final-green.forward.patch",
+    "sha256": "ee758119671e4add1521c76fde27b3409a2a906a2932df923e08dcce5f8a88e2"
+  },
+  "observed_source_for_changed_code_and_test": "source_fence_and_compile_input_only",
+  "observer": {
+    "bytes": 3885,
+    "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/observe-split.py",
+    "sha256": "a55f9625a950770fe826dc1de47c0485a78fa401d4186997a01dd76984fd5d06"
+  },
+  "ordinary": {
+    "errors": 0,
+    "failed": 0,
+    "final_unique_passed": 201,
+    "intermediate_compatibility_cases": 3,
+    "intermediate_compatibility_failed_nodeids": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py::test_promotion_joins_both_current_split_manifests[matching-serialized-nested-projection-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py::test_promotion_joins_both_current_split_manifests[matching-serialized-direct-projection-False]"
+    ],
+    "modules": {
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py": 76,
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_split_membership.py": 110,
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_split_features_contracts.py": 15
+    },
+    "normal_collection_call_and_xml_order_agree": true,
+    "published_baseline_failed_nodeids": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py::test_promotion_joins_both_current_split_manifests[direct-leaked-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py::test_promotion_joins_both_current_split_manifests[different-clean-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py::test_promotion_joins_both_current_split_manifests[malformed-complete-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py::test_promotion_joins_both_current_split_manifests[conflicting-nested-assignment-projection-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py::test_promotion_joins_both_current_split_manifests[invalid-direct-assignment-carrier-True]"
+    ],
+    "published_baseline_passed": 193,
+    "raw_xml_case_rows": 201,
+    "same_published_baseline_cases": 198,
+    "separate_passing_subtest_reports": 58,
+    "skipped": 0,
+    "xml_suite_counter_includes_subtests": true
+  },
+  "publication": "local_commit_only",
+  "raw": {
+    "expanded_green": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 35673,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-v2-green/actual-observer.json",
+          "sha256": "774007f4e1359ec78fbd17c62547cfbaeb6a594c808b3de9df7c803ad8deb54c"
+        },
+        "output.log": {
+          "bytes": 21769,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-v2-green/output.log",
+          "sha256": "480b07a09ac8f0fe57459ac93978c56d36d971737d17b0fccf86e45fbb8bb2fc"
+        },
+        "terminal.json": {
+          "bytes": 11126,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-v2-green/terminal.json",
+          "sha256": "6e69c78c76248e3488aa133c248e78ca07934810ae9f4a4f608e1842c33da292"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 93373,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-green/actual-observer.json",
+          "sha256": "f2e2d29e91f42170361288e7d926643edcf1b7938d7b36c176a03c6f356218e9"
+        },
+        "junit.xml": {
+          "bytes": 40491,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-green/junit.xml",
+          "sha256": "1c9c2e64dc1083945651c6f32f6ff76f635f5c9df7780341b3e53ef6cb80b158"
+        },
+        "output.log": {
+          "bytes": 37436,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-green/output.log",
+          "sha256": "fc5833086a1d5ae95d2c00021a6907663b0d9ec03ac7704a52bd0cb1584c1a4a"
+        },
+        "terminal.json": {
+          "bytes": 44577,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-green/terminal.json",
+          "sha256": "c0574cb540a31aa85fad66ff2f0000cac65b36d4112566087b28deccf0795af4"
+        }
+      }
+    },
+    "expanded_red": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 35673,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-v2-red/actual-observer.json",
+          "sha256": "0137ee5ee3c24f9e02d5e0c892b76ce0d6337574bcebbc01a51163b1a9c17ddc"
+        },
+        "output.log": {
+          "bytes": 21767,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-v2-red/output.log",
+          "sha256": "29f6bdbde85c0c987eba2ec4e3f241e35b897b6cc7d12cb6a126f2cd1c355e81"
+        },
+        "terminal.json": {
+          "bytes": 11124,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-v2-red/terminal.json",
+          "sha256": "ace99f77fbfb54613bb5eae2d47bce87fafdb59ab27b6d7f78cca2f8010cf7c9"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 93373,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-red/actual-observer.json",
+          "sha256": "4e54fdd4ab9decdc1f1817860de310a37702f10b5a2968ef4445be9fa2952ec8"
+        },
+        "junit.xml": {
+          "bytes": 44408,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-red/junit.xml",
+          "sha256": "7642b4ccd9eb2b00a1c59c66f2143d5e5a02898bba20c04e67f8c37068e86bef"
+        },
+        "output.log": {
+          "bytes": 41302,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-red/output.log",
+          "sha256": "f125ca34a4ac4f7b467f07df35067071bb46497e3b0c0218118ac7b7f7ed8b1e"
+        },
+        "terminal.json": {
+          "bytes": 44574,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-v2-red/terminal.json",
+          "sha256": "a79bf4395c664278d1281867ad38de6dd9ac69ecd5edb3a3c14d4a3fd6c541fb"
+        }
+      }
+    },
+    "final_green": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 36209,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-final-green/actual-observer.json",
+          "sha256": "146432ee48e27686e8e1a9b65c05c54f83c8b4b1f4e6c37c4a75500c5ce831a4"
+        },
+        "output.log": {
+          "bytes": 22128,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-final-green/output.log",
+          "sha256": "58c3fddc6d7593ec8427739f9860cfeee54c63cab090aa94e8ecd4aedf18b6f1"
+        },
+        "terminal.json": {
+          "bytes": 11129,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-final-green/terminal.json",
+          "sha256": "b4ea79bd15487277c4d127bc2bf81919e31abb442df202538452b62c6bd3576a"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 94598,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-green/actual-observer.json",
+          "sha256": "6eb74e1254cd8e0f0e026db447b75dcae2b795930a1a40b2ac15033ad6778494"
+        },
+        "junit.xml": {
+          "bytes": 41126,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-green/junit.xml",
+          "sha256": "ad554475c7a726c137417ac9aafa08b113028d16ee6c0d0c092a81952e1ae67e"
+        },
+        "output.log": {
+          "bytes": 37999,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-green/output.log",
+          "sha256": "79c35ab6a592efcb9dfe3c45e7e3749c59f02b9daca77c0a7959a715b23342c0"
+        },
+        "terminal.json": {
+          "bytes": 45116,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-green/terminal.json",
+          "sha256": "7fbe9e17785d089aedb937dcc0aac529a47d46b85180d54dde27418024355837"
+        }
+      }
+    },
+    "initial_green": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 34812,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-green/actual-observer.json",
+          "sha256": "b301f62ab449daa28a1761a07da33a622e60ef75afd8579df0538a49428ce2db"
+        },
+        "output.log": {
+          "bytes": 21205,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-green/output.log",
+          "sha256": "ffb5cb1dc8954f5e49285f9dc9ba13c1a446bd2536e303c10629bbd0ec06a5d4"
+        },
+        "terminal.json": {
+          "bytes": 11122,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-green/terminal.json",
+          "sha256": "e40a31fcfaecac9a6c49b8c6244bf39bd1c2fb37362073c47fb9dfce6e53cfa5"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 91396,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-green/actual-observer.json",
+          "sha256": "bf0086affc0b4a678726fa655ec6e6f5bd7615125e3b20f83c945aacb7135657"
+        },
+        "junit.xml": {
+          "bytes": 39465,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-green/junit.xml",
+          "sha256": "0b8060dc4fff89e0ef16981f6e92cfaf4677d748225de57088a8e3521b4943a7"
+        },
+        "output.log": {
+          "bytes": 36534,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-green/output.log",
+          "sha256": "fe55d7e1cab8627fe75d7b03787d75d5f392dad09dd118ff36cd73a4d8b2e141"
+        },
+        "terminal.json": {
+          "bytes": 43714,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-green/terminal.json",
+          "sha256": "cd3e614c955108798a1c707f6efe7628cf38578932fd1c84ed1aff5de6bb8b00"
+        }
+      }
+    },
+    "initial_red": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 34812,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-red/actual-observer.json",
+          "sha256": "82cf3612db88a4c8b578f18157efb3e0ce1fee1f7f7b8d106fc0c9430fc96eb4"
+        },
+        "output.log": {
+          "bytes": 21203,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-red/output.log",
+          "sha256": "bd472edca0f5e898c6f89d6ca9803a5f369f6b3cf2e76507769c00b9bb9f2d8e"
+        },
+        "terminal.json": {
+          "bytes": 11121,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-red/terminal.json",
+          "sha256": "e29f47c66194ddad096f20e188ff960ff7a951ab89a7badd42a46326257b4143"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 91396,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-red/actual-observer.json",
+          "sha256": "e1dd43ded3317d30559386242219e137a5d4a54546298e3dddd7d7a6743e6d78"
+        },
+        "junit.xml": {
+          "bytes": 41820,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-red/junit.xml",
+          "sha256": "ddb0fcf92f4b5ec4b529a16765eff93f3d072e978973129b13a399fb383db2b7"
+        },
+        "output.log": {
+          "bytes": 38874,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-red/output.log",
+          "sha256": "c453862d9315df9739ae2cdffbeed91d91a757ca5d424e0e4b728c2e68a4009f"
+        },
+        "terminal.json": {
+          "bytes": 43712,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-red/terminal.json",
+          "sha256": "93626c69abe84295ef5ce54d21ef2d81a60f2eaefa6bf50046c101f2987cc6e2"
+        }
+      }
+    },
+    "superseded_candidate_compatibility": {
+      "collect": {
+        "actual-observer.json": {
+          "bytes": 2033,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-final-edge/actual-observer.json",
+          "sha256": "f43890cdedcfc0c6ddb583313ed38fc206c12a8b55c9562a8f27327aa29df400"
+        },
+        "output.log": {
+          "bytes": 1086,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-final-edge/output.log",
+          "sha256": "5363cf4fbea46b82fce540b4f962da3c4c9a610dd56e3e81dc6d4c43e5507bd1"
+        },
+        "terminal.json": {
+          "bytes": 11397,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-collect-dual-split-final-edge/terminal.json",
+          "sha256": "18f295f70aeea74146f5f1ef7f55ec216ee2593295e09b036f10eeea74561137"
+        }
+      },
+      "run": {
+        "actual-observer.json": {
+          "bytes": 2724,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-edge/actual-observer.json",
+          "sha256": "3e51db2495d8544b2e2017bafa2047ce8e85fbe030f4156e34c5814d167ce71c"
+        },
+        "junit.xml": {
+          "bytes": 2475,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-edge/junit.xml",
+          "sha256": "fc2458096b2b0b48ebd2523ab884f4c342c7dfe14fb9fe9cf9d088e25c25ddf8"
+        },
+        "output.log": {
+          "bytes": 3131,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-edge/output.log",
+          "sha256": "58025ded7547423ed7378e269a4dbc5d998814301c8cea4e1f3f36dc63970a74"
+        },
+        "terminal.json": {
+          "bytes": 11389,
+          "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/ordinary-run-dual-split-final-edge/terminal.json",
+          "sha256": "244c6645a9887bad724ca6241aee451dc2362f3f72af670f2a646dcd6de907f5"
+        }
+      }
+    }
+  },
+  "roles": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "after": {
+        "blob": "f7ef0fd1fce4ba22734e683c77d805a4e4a196f7",
+        "bytes": 1184987,
+        "sha256": "352eddeabe07c855f97b529a2826cbf76efffc5ba533200d2524a28313fd4df3"
+      },
+      "before": {
+        "blob": "90cf7fb4d4596212f087d9734e877b9989bd5e69",
+        "bytes": 1184552,
+        "sha256": "bf8d601e38fc3e495f9dcd1fbdcf4f5edad7ca982f9fab6a6d4dae3651fa0e7d"
+      }
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_ir_split_membership.md": {
+      "after": {
+        "blob": "9b653a30f8feec2d86bbdffbe890109101de0d6f",
+        "bytes": 3422,
+        "sha256": "1e8d48cb99aef5bb7bd0d7a562fa65e59e8bb74e95dee51f4ef2f580e549ec39"
+      },
+      "before": {
+        "blob": "c1b5c2ce9c4aa087abaed974fa7f67fc4fe2d33f",
+        "bytes": 2961,
+        "sha256": "e4f166187b5117bbf44d9f6ef2823eb0e510901e9e4e66411d0b54184578be8e"
+      }
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": {
+      "after": {
+        "blob": "0cbd8b9ff50eeee53fc9d4f2fc53a09f8ffb819d",
+        "bytes": 72017,
+        "sha256": "5d118d78779d6c1068815eb95013a5c252ad0d5c5f19865267a6465ff2b2d6e7"
+      },
+      "before": {
+        "blob": "f65071686b2f443411836cad55e8e5a5ce85156e",
+        "bytes": 70257,
+        "sha256": "d27748869996c930a8abd165f871d18af176b4cc17ee623affb6e9b4a52c2b82"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py": {
+      "after": {
+        "blob": "5cd282061f0b843533451e148cdca2f849b8a21f",
+        "bytes": 51117,
+        "sha256": "10c8fa0f4b9e8f8931896624968fbb38259e74878d27f856aef2abd2e98fbb9c"
+      },
+      "before": {
+        "blob": "01688ba1130044fae209ec372915b0beca12837f",
+        "bytes": 47322,
+        "sha256": "342c3e635ba3924de4acd1cf9f877360aabf0292631577359885f0f345b4ed9e"
+      }
+    }
+  },
+  "runner": {
+    "bytes": 6221,
+    "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/qualify-split.py",
+    "sha256": "fe5a2fe8d9991b4940918af0735b571b5f88c424682bbf8f5aaba4ac7373488a"
+  },
+  "schema": "legal-ir-dual-split-manifest-qualified/v1",
+  "source_plan": {
+    "bytes": 4340,
+    "path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/current-dual-split-final-green-source-plan.json",
+    "sha256": "0dc6e749289f6e23414682c4d44f413a0d339efe8d8fb1bcd63f59e5f7a13b12"
+  },
+  "source_write": {
+    "canonical_root": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/datasets",
+    "cooperative": true,
+    "lock_path": "/tmp/Guide690-P8-dual-split-manifests-s4kaiocn/datasets/workspace/control-plane/source-leases/source.lock",
+    "mode": "write",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 7.7039934694767e-05
+  },
+  "source_write_closed": true,
+  "statutory_scientific_native_claims": false
+}

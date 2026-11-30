@@ -1,0 +1,268 @@
+{
+  "SIGXCPU": false,
+  "actual_JUnit_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 53
+  },
+  "case_count": 53,
+  "case_progress_from_stdout": {
+    "failed": 0,
+    "failed_nodeids": [],
+    "last_started": "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[wrong-archive-pin]",
+    "passed": 53,
+    "passed_nodeids": [
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_current_replay_refuses_genuinely_revoked_reviewer",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v3_existing_release_projects_declared_graph_eligibility",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_projects_current_graph_eligibility_without_native_credit",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_declared_eligibility_keeps_native_refusal",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_projects_independently_observed_current_review",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[revoked-registry]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[changed-policy]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[expiry]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[dependency]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[rollback]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_current_review_selection_preserves_legacy_default",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_requires_independent_current_review_first",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_requires_closed_selection_before_plan[missing-field]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_requires_closed_selection_before_plan[unexpected-field]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_fences_plan_and_handle_before_wire[missing-plan]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_fences_plan_and_handle_before_wire[serialized-plan]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_fences_plan_and_handle_before_wire[wrong-plan-digest]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_refuses_unissued_exact_class_handle_before_wire",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_evidence_preserves_pending_eligibility[one]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_evidence_preserves_pending_eligibility[two]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[graph-pin]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[unit-pin]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[foreign-report]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[repinned-foreign-unit]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[stdout-pin]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_saves_and_reloads_exact_handoff[one]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_saves_and_reloads_exact_handoff[two]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[graph-pin]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[unit-pin]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[modified-saved-bytes]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[repinned-sibling-saved]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unsafe_save_or_reload_paths[overwrite]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unsafe_save_or_reload_paths[saved-symlink]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unsafe_save_or_reload_paths[output-parent-symlink]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[exact]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[other-physical-request]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[sibling-unit]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[repinned-saved-bytes]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_partial_or_unsupported_retained_selection_before_read[reviewed-source-use-whole-norm-physical-source-replay/v1-requires all replay input pins]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_partial_or_unsupported_retained_selection_before_read[reviewed-norm-v3-physical-three-cache-replay/v1-requires the physical V4 profile]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_replays_retained_request_after_owning_paths_disappear",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retention_refuses_overwrite_and_changed_live_bytes[overwrite]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retention_refuses_overwrite_and_changed_live_bytes[changed-live-bytes]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_retained_physical_options_before_read[non-v4-retain]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_retained_physical_options_before_read[non-v4-replay]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_retained_physical_options_before_read[mutual]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_artifacts_rejects_untyped_or_native_selection[nonboolean]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_artifacts_rejects_untyped_or_native_selection[checked-native]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[exact]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[missing]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[extra]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[same-length-table]",
+      "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[wrong-archive-pin]"
+    ],
+    "started": 53
+  },
+  "closed_source_and_process_scope": true,
+  "closeout_first_attempt": {
+    "error": "Compare unconverted integer stat values against wire decimal strings",
+    "exact_script": {
+      "bytes": 7723,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/close-current-ordered53-first-attempt.py",
+      "sha256": "204203eefc4c829c2a60e758dc6d45851b610e10ba0191eaf7eff712e35c0b97"
+    },
+    "test_rerun": false
+  },
+  "current_origin_D_main_readback": "d0354907aad1e498c6c54c7765b1f31d42a0aaed",
+  "elapsed_run_wall_seconds": 490.53016139846295,
+  "execution_selection": {
+    "bytes": 3576,
+    "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/Root-selected-current-d035-existing-release-ordinary53.json",
+    "sha256": "fcb835126b7da5b53d8ab720fa276bfa73ada2d80e48e51ad6308be0f4062195"
+  },
+  "full9_and_raw_SHA256_revalidated_roles": 1494,
+  "historical_CPU_stops": [
+    {
+      "bytes": 8556,
+      "path": "/tmp/Guide687-P2-release-ordinary53-hc0nE8Kr/ordinary-run-current53/terminal.json",
+      "sha256": "8ea44c03578723c8967c5fed76ec6a28539d5913284b4ec6fe954d5abbe3a87e"
+    },
+    {
+      "bytes": 8665,
+      "path": "/tmp/Guide679-TDFOL-existing-R5-source-M7xsDvHK/ordinary-run-ordinary53-v02/terminal.json",
+      "sha256": "7672d367ac1abe4e21d7132e5f4c6f54592a4ebb38ce6f9fdb4ff76492c4ef64"
+    },
+    {
+      "bytes": 8786,
+      "path": "/tmp/Guide682-P2-existing-owner-ordinary53-BCfsolCz/ordinary-run-current53/terminal.json",
+      "sha256": "03b6214a2d8f7b182735ce7f55b27e5adf75925154bb536dfb040cdb829e4185"
+    },
+    {
+      "bytes": 8558,
+      "path": "/tmp/Guide686-P2-release-ordinary53-1U5DlS7L/ordinary-run-current53/terminal.json",
+      "sha256": "d038272b5fb9567e8cf6d827c62224bc71d4779ac61b84d6dd1f9fd2324609b3"
+    }
+  ],
+  "measured_case41": {
+    "bytes": 8103,
+    "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/actual-final-cid-case41-timing-closed.json",
+    "sha256": "3a81e24b3d831ca7a8204ee1f26d00c74d234c62301f8ffa4ce46be3486b4efd"
+  },
+  "native_or_model_or_statutory_authorization": false,
+  "ordered_COLLECT_RUN_XML": true,
+  "ordered_roster": [
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_current_replay_refuses_genuinely_revoked_reviewer",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v3_existing_release_projects_declared_graph_eligibility",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_projects_current_graph_eligibility_without_native_credit",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_declared_eligibility_keeps_native_refusal",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_projects_independently_observed_current_review",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[revoked-registry]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[changed-policy]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[expiry]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[dependency]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_refuses_stale_wire_against_independent_current_review[rollback]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_current_review_selection_preserves_legacy_default",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_requires_independent_current_review_first",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_requires_closed_selection_before_plan[missing-field]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_requires_closed_selection_before_plan[unexpected-field]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_fences_plan_and_handle_before_wire[missing-plan]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_fences_plan_and_handle_before_wire[serialized-plan]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_fences_plan_and_handle_before_wire[wrong-plan-digest]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_checked_native_refuses_unissued_exact_class_handle_before_wire",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_evidence_preserves_pending_eligibility[one]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_evidence_preserves_pending_eligibility[two]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[graph-pin]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[unit-pin]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[foreign-report]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[repinned-foreign-unit]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_type_eligibility_refuses_foreign_or_unbound_capture[stdout-pin]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_saves_and_reloads_exact_handoff[one]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_saves_and_reloads_exact_handoff[two]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[graph-pin]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[unit-pin]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[modified-saved-bytes]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unbound_saved_handoff[repinned-sibling-saved]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unsafe_save_or_reload_paths[overwrite]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unsafe_save_or_reload_paths[saved-symlink]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_retained_type_eligibility_cli_refuses_unsafe_save_or_reload_paths[output-parent-symlink]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[exact]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[other-physical-request]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[sibling-unit]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[repinned-saved-bytes]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_partial_or_unsupported_retained_selection_before_read[reviewed-source-use-whole-norm-physical-source-replay/v1-requires all replay input pins]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_partial_or_unsupported_retained_selection_before_read[reviewed-norm-v3-physical-three-cache-replay/v1-requires the physical V4 profile]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_replays_retained_request_after_owning_paths_disappear",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retention_refuses_overwrite_and_changed_live_bytes[overwrite]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retention_refuses_overwrite_and_changed_live_bytes[changed-live-bytes]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_retained_physical_options_before_read[non-v4-retain]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_retained_physical_options_before_read[non-v4-replay]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_closure_cli_refuses_retained_physical_options_before_read[mutual]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_artifacts_rejects_untyped_or_native_selection[nonboolean]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_retained_artifacts_rejects_untyped_or_native_selection[checked-native]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[exact]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[missing]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[extra]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[same-length-table]",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[wrong-archive-pin]"
+  ],
+  "ordinary_software_qualified": true,
+  "original_worktree_modified": false,
+  "owned_source_fence": {
+    "bytes": 733275,
+    "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-D-cooperative-Git-fence-closed.json",
+    "sha256": "34168cd41ad5032092f664d49e5a08ed11fd99b985d07522f4c701cf6883bf70"
+  },
+  "previous_aggregate_closeout": {
+    "bytes": 3127,
+    "path": "/tmp/Guide687-P2-release-ordinary53-hc0nE8Kr/actual-current-Guide687-ordinary53-stop-and-saved-progress.json",
+    "sha256": "fb9e980817d7c0c00e46d4a236f43e32574fd794a776ca8afe60f111d849446e"
+  },
+  "public_main_still_exact": true,
+  "qualified_passes": 53,
+  "raw": {
+    "collect": {
+      "observer": {
+        "bytes": 8579,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-collect-current53/actual-observer.json",
+        "sha256": "26c705f44978ef7d87caa2c01882a5cf31db9d5b1e2deb6b0980d7a893eed1d8"
+      },
+      "output": {
+        "bytes": 6359,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-collect-current53/output.log",
+        "sha256": "34cc440b66ba6df5a4aff808c3f5228cad850c5fd8121144ed09efbf78695d21"
+      },
+      "terminal": {
+        "bytes": 8282,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-collect-current53/terminal.json",
+        "sha256": "0e8f578095757115d5ceaa96d0364aaa2443ea046b1bda563472f906cd57e1ff"
+      }
+    },
+    "run": {
+      "junit": {
+        "bytes": 9809,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-run-current53/junit.xml",
+        "sha256": "cf2bce5124ea4a571f2fcc8fcb9e16d7a629151fe3dbe99906c327ecf93edad8"
+      },
+      "observer": {
+        "bytes": 19533,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-run-current53/actual-observer.json",
+        "sha256": "9830a08935aef674d3709970affbcb3593028cc98833b566188b62ced31f8020"
+      },
+      "output": {
+        "bytes": 8948,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-run-current53/output.log",
+        "sha256": "632286383c25c16437e633ae7364d6780949a1777b3283bc4eae7bdd1d132f00"
+      },
+      "terminal": {
+        "bytes": 8290,
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-run-current53/terminal.json",
+        "sha256": "27efd6923788aff9c701870a274e23787ea66f261c39ea18f2e1d899049813d7"
+      }
+    }
+  },
+  "resource_failure": null,
+  "revision": "d0354907aad1e498c6c54c7765b1f31d42a0aaed",
+  "schema": "current-existing-local-release-ordinary53-closed/v1",
+  "slowest_JUnit_cases": [
+    {
+      "case": "test_physical_v4_replays_retained_request_after_owning_paths_disappear",
+      "junit_seconds": 133.555
+    },
+    {
+      "case": "test_physical_v4_cli_consumes_only_the_reloaded_retained_handoff[exact]",
+      "junit_seconds": 74.789
+    },
+    {
+      "case": "test_physical_v4_current_replay_refuses_genuinely_revoked_reviewer",
+      "junit_seconds": 62.295
+    },
+    {
+      "case": "test_physical_v4_checked_native_requires_closed_selection_before_plan[missing-field]",
+      "junit_seconds": 47.007
+    },
+    {
+      "case": "test_physical_v4_current_review_selection_preserves_legacy_default",
+      "junit_seconds": 25.627
+    },
+    {
+      "case": "test_physical_v4_cli_replays_exact_paired_cache_after_workspace_cleanup[exact]",
+      "junit_seconds": 23.675
+    },
+    {
+      "case": "test_physical_v3_existing_release_projects_declared_graph_eligibility",
+      "junit_seconds": 14.229
+    },
+    {
+      "case": "test_physical_v4_retention_refuses_overwrite_and_changed_live_bytes[overwrite]",
+      "junit_seconds": 13.698
+    }
+  ],
+  "terminal_run_returncode": 0,
+  "tree": "a35c2fb02c03b87ae08126614c6a83615eab6350"
+}

@@ -1,0 +1,63 @@
+{
+  "annotations": [
+    [
+      {
+        "annotation_level": "failure",
+        "message": "The job was not started because your account is locked due to a billing issue."
+      }
+    ],
+    [
+      {
+        "annotation_level": "failure",
+        "message": "The job was not started because your account is locked due to a billing issue."
+      }
+    ]
+  ],
+  "hosted_native_tests_executed": false,
+  "native_jobs": [
+    {
+      "conclusion": "failure",
+      "id": 142000413216,
+      "name": "Legal autoformal validation (native-lean)",
+      "status": "completed",
+      "steps": 0
+    },
+    {
+      "conclusion": "failure",
+      "id": 142000593609,
+      "name": "legal-autoformal-native-lean",
+      "status": "completed",
+      "steps": 0
+    }
+  ],
+  "raw": [
+    {
+      "bytes": 205,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/publication/hosted-325d-run.json",
+      "sha256": "e7fb2a373a352d5e22ad67aab3e304fe15554227210e7133b4c9797711907c0b"
+    },
+    {
+      "bytes": 2150,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/publication/hosted-325d-jobs.json",
+      "sha256": "8c7dd1f07dcb79333e141ca80d99f8e0f1c2d0df501d39d1a32dce0bcf6b89df"
+    },
+    {
+      "bytes": 124,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/publication/hosted-325d-native-matrix-annotations.json",
+      "sha256": "2aca6852b4afdd866c8b3e3cde654dc3c8096ae9dd899ae6d387845867910cdc"
+    },
+    {
+      "bytes": 124,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/publication/hosted-325d-native-final-annotations.json",
+      "sha256": "2aca6852b4afdd866c8b3e3cde654dc3c8096ae9dd899ae6d387845867910cdc"
+    }
+  ],
+  "run": {
+    "conclusion": "failure",
+    "head_sha": "325d5de25b598bbdb0ec0122161162f41074f047",
+    "html_url": "https://github.com/endomorphosis/ipfs_datasets_py/actions/runs/46461991183",
+    "id": 46461991183,
+    "status": "completed"
+  },
+  "schema": "github-native-no-execution-v1"
+}

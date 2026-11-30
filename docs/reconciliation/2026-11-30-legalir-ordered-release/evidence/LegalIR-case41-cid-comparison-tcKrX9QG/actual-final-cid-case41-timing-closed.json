@@ -1,0 +1,182 @@
+{
+  "arms": {
+    "before": {
+      "case_junit_seconds": 143.063,
+      "commit": "b118426f97a7455aa579f989c41c422d1742e774",
+      "parent_wall_seconds": 146.20455029420555,
+      "plan": {
+        "bytes": 1397,
+        "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/before-source-plan.json",
+        "sha256": "b2263664d381f7a37989437a20de018353951287bbf8ad2ffbf56de26abd14aa"
+      },
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 1312,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-before-case41/actual-observer.json",
+            "sha256": "3ab455d33a93ad553528bd8b714a5c403f7e67bcf36718dda9f156505eca2101"
+          },
+          "output.log": {
+            "bytes": 789,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-before-case41/output.log",
+            "sha256": "9bcf56baec36dd06e4927f5a7381c596647dd6d9de6d3f01402d891695876d7c"
+          },
+          "terminal.json": {
+            "bytes": 9485,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-before-case41/terminal.json",
+            "sha256": "1642e797af9b0067808fbdd6b1bc7c34478d362fb7bcf1a0f4a44db4a9451641"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 2307,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/actual-observer.json",
+            "sha256": "c04333aa87f0658fc29ba91be5946a54eca978a04a8202f72b9f5679c2af5056"
+          },
+          "junit.xml": {
+            "bytes": 417,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/junit.xml",
+            "sha256": "8171b0492d8fab5a3a9f4771c67514acf9cbfe8ddacb7d5e03784bc232713382"
+          },
+          "output.log": {
+            "bytes": 945,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/output.log",
+            "sha256": "9db4712c412f4b81812e659b95370643a17f508413bef01ffff38bc81d0b2933"
+          },
+          "terminal.json": {
+            "bytes": 9497,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-before-case41/terminal.json",
+            "sha256": "b5debbfdb97d0f877d4130b8851deffaab684af2a027aa8480331a0556be944f"
+          }
+        }
+      },
+      "test_loop": {
+        "process_cpu_seconds": 141.079376,
+        "wall_seconds": 143.06901996862143
+      },
+      "tree": "977bb88fc745f782bf01dde09cda6028599176a8"
+    },
+    "final": {
+      "case_junit_seconds": 136.897,
+      "commit": "5ad97bc0b4c01d077bf546cb4f814472d3d04e6b",
+      "parent_wall_seconds": 139.53899161238223,
+      "plan": {
+        "bytes": 1970,
+        "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/final-source-plan.json",
+        "sha256": "5488a964b3caf7c32fdab22f6cc1de0d134b8b47711afd85feddad06523091ba"
+      },
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 1312,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-final-case41/actual-observer.json",
+            "sha256": "8e56063f86de9fd1bea69f381ab52447c6e8929af01db24e3a5acb40dd24c6b5"
+          },
+          "output.log": {
+            "bytes": 788,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-final-case41/output.log",
+            "sha256": "dce59246d03b80d3e5703cf2dcb6d29062fa5493764570bd1fa9e1c666a1d8f9"
+          },
+          "terminal.json": {
+            "bytes": 9483,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-collect-final-case41/terminal.json",
+            "sha256": "21af33e008a2c21ca8d1c2fc4189d90e3329ca4de69e6fde9fca9b13df9eaa56"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 2310,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-final-case41/actual-observer.json",
+            "sha256": "abbfa9cc072cc2bb4a6205a34c83775877d68fc5309c168f46b17580f5bd63cc"
+          },
+          "junit.xml": {
+            "bytes": 417,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-final-case41/junit.xml",
+            "sha256": "b8132560c27bea7a7679a7d7920d4ec399c897404fa9a403bde81c20b936b513"
+          },
+          "output.log": {
+            "bytes": 943,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-final-case41/output.log",
+            "sha256": "5f2a2355b76b5a95f834e00fc0e5ac71d48a817ea9a10f22073b7382c1cae3c1"
+          },
+          "terminal.json": {
+            "bytes": 9495,
+            "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/ordinary-run-final-case41/terminal.json",
+            "sha256": "d039d00d4bbaf929712ac8f2bda0388b65ee3c5fac2bb38968556b079f8fd56f"
+          }
+        }
+      },
+      "test_loop": {
+        "process_cpu_seconds": 135.377365712,
+        "wall_seconds": 136.90238117333502
+      },
+      "tree": "73ff2f31a34f13a625a8d876d654c46359ce54aa"
+    }
+  },
+  "controlled_parent": {
+    "bytes": 6516,
+    "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/qualify-cache-green.py",
+    "sha256": "9e1ccd958cc9909a4bbb4a3acf499420c4a2ef3277954eab351c06c7b26c57c1"
+  },
+  "exact_scoped_software_qualification": {
+    "bytes": 5423,
+    "path": "/tmp/LegalIR-canonical-cid-reuse-LON73xX9/actual-cid-final-compatibility-qualification-closed.json",
+    "sha256": "7fb89442bee7f3c55a37ff6c821c6605feab4530f14a46a0f8a9f6715f6b77c1"
+  },
+  "execution_order": [
+    "before",
+    "intermediate",
+    "final"
+  ],
+  "experiment_scope": "One ordinary unprofiled run per exact candidate, same worktree and test loop.",
+  "final_parent": {
+    "bytes": 7190,
+    "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/qualify-final-case41.py",
+    "sha256": "0eef083e2bda56393c7b818a22a5a603d043e4181c8dc1524659679d82cc3fa0"
+  },
+  "fixed_roster": [
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_replays_retained_request_after_owning_paths_disappear"
+  ],
+  "intermediate_comparison": {
+    "bytes": 7514,
+    "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/actual-matched-case41-timing-closed.json",
+    "sha256": "e99b7a1a910dee349fdee33e33faf31bad187da9bb95345bdab505fc2545de10"
+  },
+  "no_canonical_worktree_reads_or_writes": true,
+  "observer": {
+    "bytes": 5664,
+    "path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/observe-cache-green.py",
+    "sha256": "db81f33695e9ba6d0f5fb4aa3e63fe16b395e023b6ef5fa730d2ae8fb07a0e5d"
+  },
+  "one_cpu_and_unchanged_memory_file_workspace_limits": true,
+  "ordered_aggregate53_qualified": false,
+  "other_runtime_source_blobs_match": 1489,
+  "processes_separate": true,
+  "real_statutory_review_or_native_certification": false,
+  "retained_ordered_aggregate_stop": {
+    "bytes": 3127,
+    "path": "/tmp/Guide687-P2-release-ordinary53-hc0nE8Kr/actual-current-Guide687-ordinary53-stop-and-saved-progress.json",
+    "sha256": "fb9e980817d7c0c00e46d4a236f43e32574fd794a776ca8afe60f111d849446e"
+  },
+  "retained_profile_diagnostic_not_baseline": {
+    "bytes": 3945,
+    "path": "/tmp/Guide689-case41-profile-tiDY0K2l/actual-Guide689-case41-profile-closed.json",
+    "sha256": "10d27357f917cd4166383d2b8216a144664126eacad61a471dfc189653a38f5e"
+  },
+  "runtime_source_blobs_different": [
+    "ipfs_datasets_py/logic/autoformal/corpus_contracts.py",
+    "ipfs_datasets_py/utils/cid_utils.py",
+    "tests/unit/logic/autoformal/test_corpus_contracts.py"
+  ],
+  "same_private_checkout_path": "/tmp/LegalIR-case41-cid-comparison-tcKrX9QG/datasets",
+  "schema": "legal-ir-matched-case41-cid-single-decode-timing/v1",
+  "source_charge_scope": "Private verification of locally retained published Git objects.",
+  "test_loop_seconds_saved_in_this_pair": {
+    "process_cpu_seconds": 5.702010287999997,
+    "wall_seconds": 6.166638795286417
+  },
+  "three_arms_and_collect_cpu_upper_bound_s": 444.3183089848608,
+  "timing_total_cpu_hard_budget_s": 540,
+  "timing_total_wall_budget_s": 600,
+  "tracked_blob_bytes_read_for_private_fences": 134068013
+}

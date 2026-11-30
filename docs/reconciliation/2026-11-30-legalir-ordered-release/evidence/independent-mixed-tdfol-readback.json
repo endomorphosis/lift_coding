@@ -1,0 +1,201 @@
+{
+  "Native": {
+    "Lean_version": "4.34.1/aarch64",
+    "archive_members": 93,
+    "canonical_packet_inventory_sha256": "219b5df961973baebee906e8c3ae8a3198dfbbdef5d2f2c94f3311b7ddddda3a",
+    "collector_elapsed_seconds": 299.47283134330064,
+    "compiled_modules": 10,
+    "exact_archived_opening_manifest": true,
+    "native_elapsed_seconds": 6.681026557460427,
+    "offline_Lake_builds": 1,
+    "project_files_prepared_and_executed": 39,
+    "raw_distinct_empty_axiom_observations": 30,
+    "raw_uncompressed_bytes": 5324188,
+    "retained_receipt_sha256": "4c85c1fd1b80f3a95fdf1404e251c60dcda9497a2e29d01e6206672118caebd0",
+    "returncode": 0,
+    "version_probes": 2
+  },
+  "follow_on": {
+    "optional_retained_projection": "Existing validate_uscode_release_closure_v4(replay_retained_artifacts=True) uses exact retained Parquet and paired-cache bodies. It cannot consume the original Native handle.",
+    "recorded_release_blockers": [
+      "original_admitted_native_parent_custody_not_established",
+      "immutable_remote_Hub_readback_not_established",
+      "retained_native_receipt_and_packet_not_provided",
+      "statutory_meaning_and_full_corpus_qualification_not_established"
+    ],
+    "replay_required_for_this_controlled_fixture": false
+  },
+  "negatives": [
+    {
+      "case": "omitted-plan",
+      "offered_request_sha256": null,
+      "refusal": "exact issued live success original inputs required"
+    },
+    {
+      "case": "other-exact-request-id",
+      "offered_request_sha256": "ce2f081017504f3fe219027d21b150e6b552d2661a82a6a895fddb3dc32d5a94",
+      "refusal": "exact issued live success original inputs required"
+    },
+    {
+      "case": "checked-native-without-current-review",
+      "refusal": "checked Native requires independently selected current review"
+    },
+    {
+      "case": "same-live-handle-other-exact-request-id",
+      "offered_request_sha256": "ce2f081017504f3fe219027d21b150e6b552d2661a82a6a895fddb3dc32d5a94",
+      "original_request_sha256": "fb4e6b23cea92065be607edf1f0a6f39d86bf0ef84e90fc982a02e6555816a94",
+      "refusal": "exact issued live success original inputs required"
+    },
+    {
+      "case": "same-live-handle-revoked-current-registry",
+      "historical_policy_sha256": "426583a81a97833c611fb0ce30931ffdb60c05dc4331a82a85987df0660ebd3b",
+      "historical_registry_sha256": "e66531320c25b139a7e86b500042ed712fa270efa94f8d99281ffda46f5fdc7e",
+      "independently_assessed_reviewer_revoked": true,
+      "refusal": "current review trust pins differ from the signed replay trust",
+      "selected_policy_sha256": "b8a70d314952b605f2d61bc6dabda09c3ad3f45453d8c4bd508b369236e44db6",
+      "selected_registry_sha256": "c11b9452056be2ecfa5e81a60fddcffe2566a8eb9711b54f097d738aa713cd18"
+    }
+  ],
+  "ordinary53": {
+    "errors": 0,
+    "exact_COLLECT_RUN_XML_order": true,
+    "failed": 0,
+    "passed": 53,
+    "skips": 0
+  },
+  "original_handle": {
+    "A4_parent_executed": false,
+    "additional_builds": 0,
+    "additional_compiler_commands": 0,
+    "consumer_completed": true,
+    "identity": "261779390753920",
+    "reconstructed": false,
+    "same_live_handle_and_caller_thread": true
+  },
+  "references": {
+    "native_report": {
+      "bytes": 23421325,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/complete-direct-current-R5-physical-native-report.json",
+      "sha256": "68e0657085bab94ba88f1b8196bb7ce4fc60f3a09ac1db151d7229d153ebcfef"
+    },
+    "operator_terminal": {
+      "bytes": 1311,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-current-primary-mixed-existing-R5-operator-terminal.json",
+      "sha256": "68949468a20e4f5c591a1fad72335673e92c19bfc032edd41d8ce8e6e84892a3"
+    },
+    "ordinary53_JUnit": {
+      "bytes": 9809,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/ordinary-run-current53/junit.xml",
+      "sha256": "cf2bce5124ea4a571f2fcc8fcb9e16d7a629151fe3dbe99906c327ecf93edad8"
+    },
+    "ordinary53_qualification": {
+      "bytes": 21914,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/actual-current-d035-ordered53-closed.json",
+      "sha256": "c74c7913b46c6fb230793540c85018f42da84c3c7e13df0a11d6eb041f37a4ae"
+    },
+    "ordinary53_selector": {
+      "bytes": 9233,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-current-d035-existing-release-ordinary53-for-R5.json",
+      "sha256": "099f931c99a404020635ced00871b68496e8a3e128da2afe9b2f380b9408c392"
+    },
+    "selection": {
+      "bytes": 4948,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/Root-selected-existing-R5-current-primary-mixed.json",
+      "sha256": "8fb90b38a9d407b24ea3bf9e9fb964b9d3fc54e51deafcd2b25c4028136348a6"
+    },
+    "six_outputs": {
+      "native-packet-members.json": {
+        "bytes": 31732,
+        "logical_name": "native-packet-members.json",
+        "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.1.bin",
+        "sha256": "5bbc1fffe025fdbec8a77b8ca403ba37da3e8a63d20cfe6bfb4314134358ebc3"
+      },
+      "native-packet.zip": {
+        "bytes": 5341212,
+        "logical_name": "native-packet.zip",
+        "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.0.bin",
+        "sha256": "dd377f7b0fcca8673801435a347c20c59f6b9e3f161c23d3cfc8c9a445b1ae89"
+      },
+      "opening.json": {
+        "bytes": 236730,
+        "logical_name": "opening.json",
+        "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.3.bin",
+        "sha256": "3d3b580bae1787f07555e4b588d358d8959978e48fc34a4a6171775fd98581fc"
+      },
+      "paired-cache.bin": {
+        "bytes": 53480,
+        "logical_name": "paired-cache.bin",
+        "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.5.bin",
+        "sha256": "cd81d74107299691376a4ba57b78f8e30495aead8de84021f4e069547a8c3482"
+      },
+      "physical-request.bin": {
+        "bytes": 1063061,
+        "logical_name": "physical-request.bin",
+        "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.4.bin",
+        "sha256": "4382424024be5f92cef8c64113d4c81a47b656a615a5c8663d78b17c776e56f4"
+      },
+      "summary.json": {
+        "bytes": 407190,
+        "logical_name": "summary.json",
+        "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+        "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.2.bin",
+        "sha256": "0091677174f81558c6ee67f2797179ffb7f965087dcbb820085a295df155f5a0"
+      }
+    },
+    "source_READ1": {
+      "bytes": 2940,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-current-d035-Source-read-and-outer-epoch-closed.json",
+      "sha256": "c02796e46c199417062f276983f9f1d6e11945ebdc9aa0bd22568d5ddd9f7bd6"
+    },
+    "source_epoch": {
+      "bytes": 829111,
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/current-d035-R5-outer-epoch.json",
+      "rows": 1602,
+      "sha256": "5b09365610fb9e24596f4e09109c7ed4ad23f0a3da048a7493f44061dc9993ed"
+    }
+  },
+  "saved_custody": {
+    "Source_read_leases_closed": 2,
+    "actual_runtime_Source_bytes_measured": false,
+    "final_scheduler_leases": 0,
+    "final_scheduler_waiters": 0,
+    "kernel_containment_attested": false,
+    "named_snapshot_rows_unchanged": 1602,
+    "owned_workspaces_removed": true,
+    "ownership_sampled": true,
+    "parent_worker_build_reaped": true,
+    "retained_Source_debit_bytes": 134217728,
+    "scheduler_capacity_config_unchanged": true,
+    "separate_READ1_and_projection_closed": true
+  },
+  "schema": "independent-saved-d035-mixed-R5-native-ordinary53-scope/v1",
+  "selected": {
+    "atom_binding": "canonical_Object_restriction_of_original_mixed_atoms",
+    "checked_native_observation_cid": "baguqeeradtj7faapvsfu42l5kzjl2upva34qaa27vbsb352g2kzajrpqu6cq",
+    "checked_under_explicit_hypotheses": true,
+    "current_review_observation_cid": "baguqeerakmt46r57m72ay7tw4liqv3rhygojibbubxb2e4bheyd7zszeqnhq",
+    "declaration": "LegalReviewedDefinitionRealization.Instance45b8354b4f231b00c480a80972dbe99076073131c9f13bb303fc9e1ba0c31430.unit_2_whole_norm_definition_expansion",
+    "planned_request_sha256": "fb4e6b23cea92065be607edf1f0a6f39d86bf0ef84e90fc982a02e6555816a94",
+    "premise_kind": "independently_denoted_source_definition",
+    "premise_remains_quantified": true,
+    "proof_or_legal_admission": false,
+    "proof_receipt_issued": false,
+    "proposition_utf8_sha256": "8ede4e7b9fd14b74dd312b8ce23369726addf2977df7ee6205f6b430da72a87d",
+    "qualified_request_execution": false,
+    "unit": "fixture:physical-crosswalk/unit-3"
+  },
+  "source_heads": {
+    "/tmp/Guide679-TDFOL-existing-R5-source-M7xsDvHK/accelerate": "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+    "/tmp/LegalIR-d035-ordered53-H16vGKVL/datasets": "d0354907aad1e498c6c54c7765b1f31d42a0aaed"
+  },
+  "verification_effects": {
+    "Native_calls": 0,
+    "Source_or_policy_replays": 0,
+    "live_checks": 0
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "actual_native_run": false,
+  "candidate": "8703ce6b6171dc626b1bd76626f6557b98db19fd",
+  "checkout": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/datasets",
+  "exact_workflow_role": {
+    "after": {
+      "bytes": 66135,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/datasets/.github/workflows/legal-v2-reasoner-ci.yml",
+      "sha256": "d978146fe6c68c6b3502f238249dec3361d16af8e41b2715d7cddecefc9f8ad9"
+    },
+    "after_blob": "f6153fe352f822a3238d34e826ba2e18d4c7606d",
+    "before": {
+      "bytes": 64456,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/workflow-before.yml",
+      "sha256": "ca2716def53a5eea38406fdbfec45e33bbe46442664f4f94e44970d71e344996"
+    },
+    "before_blob": "81d63b11d28ac73ca7255dad449a11c3cb305140",
+    "mode": "100644",
+    "path": ".github/workflows/legal-v2-reasoner-ci.yml"
+  },
+  "first_private_checkout_setup_failure": {
+    "cause": "Git read-tree rejected mutually exclusive merge and reset switches.",
+    "corrected": {
+      "bytes": 8586,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/checkout-recovery.stderr",
+      "sha256": "3c17bf776573cdf2064d7b15710cd12f6eb704126fe13740777bc143374b6059"
+    },
+    "ref": {
+      "bytes": 2906,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/checkout.stderr",
+      "sha256": "cc9d2092c056b900437abed28b684c74278734668d634523f4eb53a6e7707c35"
+    }
+  },
+  "hosted_workflow_run_or_dispatch": false,
+  "local_branch": "refs/heads/work/p8-native-ci-coverage",
+  "new_native_junit_exact": {
+    "existing_whole_norm": 2,
+    "preservation": 19
+  },
+  "offline_controls": {
+    "baseline": {
+      "bytes": 5158,
+      "failed": 10,
+      "passed": 8,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/native-ci-offline-red.json",
+      "returncode": 1,
+      "sha256": "63c2cf162a31cb92b1843cd7da53aa3cf57fbd45278832a9f7fd52e79bf5fa25"
+    },
+    "baseline_detection_gaps": [
+      "duplicate-replaces-preservation",
+      "missing-preservation",
+      "preservation-error",
+      "preservation-failure",
+      "preservation-skipped",
+      "preservation-wrong-classname",
+      "preservation-wrong-name",
+      "pull_request-cid-owner",
+      "push-cid-owner",
+      "unexpected-extra-case"
+    ],
+    "bounds": {
+      "AS_KiB_per_process": 262144,
+      "CPU_seconds_per_process": 10,
+      "wall_seconds": 15
+    },
+    "candidate": {
+      "bytes": 5994,
+      "failed": 0,
+      "passed": 18,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/native-ci-offline-green.json",
+      "returncode": 0,
+      "sha256": "8a2cfac9cb2b271152eaa737d0221d33f6fed3faaf6e118b2298c3a2ea1927ae"
+    },
+    "checker": {
+      "bytes": 8220,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/check-native-ci-coverage.py",
+      "sha256": "1269696ffb0b6b45d93bd16d691cfed900c807f92aa42e50b792be5014e0f7b5"
+    },
+    "xml_scope": "Authenticated existing preservation rows joined to two authored whole-norm JUnit identities. Mutate only offline XML. Bash syntax-only."
+  },
+  "parent": "d0354907aad1e498c6c54c7765b1f31d42a0aaed",
+  "patches": {
+    "forward": {
+      "bytes": 4154,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/native-ci.forward.patch",
+      "sha256": "050c3595052e1164e695b9329c911e152278966e48df290eacaee61ebb88d763"
+    },
+    "inverse": {
+      "bytes": 4154,
+      "path": "/tmp/LegalIR-P8-native-ci-roster-xYDd3j7E/native-ci.inverse.patch",
+      "sha256": "1ba1049b485e9be5da6eee0e51eca0a850c43f7a2be718bab3d94f3d1fc75490"
+    },
+    "inverse_apply_check_passed": true
+  },
+  "preserved_scope": "Two mirrored trigger additions and the existing Native preservation XML guard only. Exact bytes elsewhere, including native pytest commands, toolchain, resource limits, artifact handling, and both whole-norm expectations.",
+  "push": false,
+  "retained_Native19": {
+    "bytes": 60690,
+    "path": "/tmp/Guide671-P3-same-freeze-ordinary585-CRPQlZA2/actual-current-P3-Native19-same-freeze-qualified-closed.json",
+    "sha256": "a36dc8e8239068573dab28e8c851bd228d155925c4aab0be34ea182567a355d9"
+  },
+  "retained_exact_roster": {
+    "bytes": 2761,
+    "path": "/tmp/Guide671-P3-same-freeze-ordinary585-CRPQlZA2/exact-P3-current-Native19-selections.json",
+    "sha256": "bdcdcd604ecab91de168d4855f0c445974835fcf7f4c0586ac0807cd503e6336"
+  },
+  "retained_raw_junit": [
+    {
+      "bytes": 548,
+      "path": "/tmp/pytest-of-barberb/managed-current-P3-native19-relational-of-r61vrazr/attempt/exports/lean-native19.xml",
+      "sha256": "858804db544c15b1973b7ccce08d0cfe9c608f066611ee21a303037743e2acce"
+    },
+    {
+      "bytes": 870,
+      "path": "/tmp/pytest-of-barberb/managed-current-P3-native19-retained-a4-durvzdnu/attempt/exports/lean-native19.xml",
+      "sha256": "2e69d0681a85e323a7822673c1e9f5bd225656c0d7bc808c37d30ac07cd95bc6"
+    },
+    {
+      "bytes": 745,
+      "path": "/tmp/pytest-of-barberb/managed-current-P3-native19-mixed-b3-zv1nluay/attempt/exports/lean-native19.xml",
+      "sha256": "55a7b90d2728e30c610b43bb478561de55b635e880efb929f52a55574b0d728a"
+    },
+    {
+      "bytes": 600,
+      "path": "/tmp/pytest-of-barberb/managed-current-P3-native19-mixed-c2-htjtd560/attempt/exports/lean-native19.xml",
+      "sha256": "faea20ca7446a6688da01f09751e225986afd6e053a43ea69f1f4535c6c94a46"
+    },
+    {
+      "bytes": 896,
+      "path": "/tmp/pytest-of-barberb/managed-current-P3-native19-quantity-four-lp3riem1/attempt/exports/lean-native19.xml",
+      "sha256": "205f78df6f7fdf10aa8116d70e8954b4f2c59b1edeaf46b197793971e0680990"
+    },
+    {
+      "bytes": 946,
+      "path": "/tmp/pytest-of-barberb/managed-current-P3-native19-threshold-four-2ldsy6eu/attempt/exports/lean-native19.xml",
+      "sha256": "79b55b0a5d5a26297255e632c4a33b43db79ee23479c728980bdce686eec6b95"
+    }
+  ],
+  "same_preservation_test_blob_at_Native19_and_candidate_base": {
+    "bytes": 115186,
+    "git_blob": "159097a61b2d8b838ad82e5084dcacaecbbd45f7",
+    "published_Native19_candidate": "7edb136d238e977d35f18fe4981b0aa847bc7827",
+    "sha256": "ab9748589f474baebca38a50c1c3a1e5398ac624fbd2ee3bfe947b5a78b9da71"
+  },
+  "schema": "legal-ir-pinned-native-ci-cid-trigger-and-exact-roster-private-closeout/v1",
+  "source_or_runtime_admission": false,
+  "tree": "5261014034a08505c79b9f20b5f91958c9f186fe",
+  "trigger_path_added": "ipfs_datasets_py/utils/cid_utils.py",
+  "working_tree_clean": true
+}

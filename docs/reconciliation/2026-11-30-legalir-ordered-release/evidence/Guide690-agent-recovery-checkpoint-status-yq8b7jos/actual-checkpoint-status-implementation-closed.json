@@ -1,0 +1,80 @@
+{
+  "base": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "canonical_adoption": false,
+  "checkout": "/tmp/Guide690-agent-recovery-checkpoint-status-yq8b7jos/repo",
+  "checkpoint_schema_changed": false,
+  "commit": "b843b1981df99f030a23538aaffb560942ba0564",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "subtests": 194,
+    "tests": 105
+  },
+  "exact_changed_paths": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1185061,
+      "git_blob": "729fc45e68367fab2e716d2c417dda8c05eab91d",
+      "sha256": "525a737269e533e3bb43ccbad9355876edf0ac780aa407cb1fa8747fe2ada12d"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/OPERATIONS.md": {
+      "bytes": 117436,
+      "git_blob": "620b6418c86586bc458f5699ebc1b6ce5a6b681a",
+      "sha256": "86903b5aa90cb8f70a9d93050628f601918b5e1379fe2c6ee8c227b25fda8baa"
+    },
+    "scripts/ops/legal_ir/run_autoformal_supervisor.py": {
+      "bytes": 283543,
+      "git_blob": "8b82f60686c6de191bd2831b7fd99e30f84850c3",
+      "sha256": "c7c52befb96242c5a51689d24930b107fa7d7a39b0db0e44a1757ef568c075d2"
+    },
+    "tests/unit/logic/test_supervisor_agent_turn_recovery.py": {
+      "bytes": 101248,
+      "git_blob": "5b21d89035cc09bf896c4bf6bd702280141343b9",
+      "sha256": "0a862c68f23a82a06c1e0d9e06bb9dc1ee745f803d8bb02344c64cd7ed6c5380"
+    }
+  },
+  "forward": {
+    "bytes": 11977,
+    "path": "/tmp/Guide690-agent-recovery-checkpoint-status-yq8b7jos/checkpoint-status.forward.patch",
+    "sha256": "18013f873b64a312ec1dd45e0616e0f15f7c74a707146aab0533206997c567db"
+  },
+  "green": {
+    "bytes": 36605,
+    "path": "/tmp/Guide690-agent-recovery-checkpoint-status-yq8b7jos/green-checkpoint-status-qualification.json",
+    "sha256": "4b404d4d4d3d3309fabf961f86c425e6a792aa7711dcaff7e911963fb8bfc28e"
+  },
+  "inverse": {
+    "bytes": 11977,
+    "path": "/tmp/Guide690-agent-recovery-checkpoint-status-yq8b7jos/checkpoint-status.inverse.patch",
+    "sha256": "6fad2c1530db1207d019824814e46441b5c3d4de917c2e4c333a8a5aca5a45c0"
+  },
+  "inverse_verified": true,
+  "live_provider_or_dispatch_executed": false,
+  "private_namespace_unit_scope": true,
+  "profile": {
+    "AS_bytes": 536870912,
+    "CPU": 1,
+    "CPU_seconds": 60,
+    "wall_seconds": 60
+  },
+  "published": false,
+  "qualified_cli_ast_owner": "agent_turn_recovery_main_v1",
+  "red": {
+    "bytes": 67345,
+    "path": "/tmp/Guide690-agent-recovery-checkpoint-status-yq8b7jos/red-checkpoint-status-qualification.json",
+    "sha256": "b45f9e752f7faffcb9bde4b73c4da6df4c00739654fda93756440db8994595ec"
+  },
+  "schema": "legal-ir.agent-turn-checkpoint-status-implementation-closeout/v1",
+  "source_read_closed": true,
+  "source_write": {
+    "canonical_root": "/tmp/Guide690-agent-recovery-checkpoint-status-yq8b7jos/repo",
+    "cooperative": true,
+    "lock_path": "/tmp/Guide690-agent-recovery-checkpoint-status-yq8b7jos/repo/workspace/control-plane/source-leases/source.lock",
+    "mode": "write",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 3.4992583096027374e-05
+  },
+  "source_write_closed": true,
+  "status": "implemented_qualified_private_commit",
+  "tree": "f76279db5c071f59926fec14b5b5446da5e54208"
+}

@@ -1,0 +1,168 @@
+{
+  "arms": {
+    "after": {
+      "case_junit_seconds": 156.911,
+      "commit": "1e570e507f5dc408772c668928f265cfe9e022ed",
+      "parent_wall_seconds": 159.5283364644274,
+      "plan": {
+        "bytes": 1233,
+        "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/after-source-plan.json",
+        "sha256": "66a4bc2b92f6a51cb42acea1d9705d41b530d522ec9930f76b9cae7b6a18c519"
+      },
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 913,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-collect-after-case41/actual-observer.json",
+            "sha256": "d2b4d9562dbc42bfc230fa71087c0339bb843da002de64390fb5e4ef2ca20334"
+          },
+          "output.log": {
+            "bytes": 774,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-collect-after-case41/output.log",
+            "sha256": "72ad94bdc8a025035f1a664f57eb84cde15b8ba92b3a9d4bf1534b436836d7f3"
+          },
+          "terminal.json": {
+            "bytes": 8799,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-collect-after-case41/terminal.json",
+            "sha256": "c9fce0ee798ffb1572b6012e44b095625de6f67b6ebdb84079d9fdd2fcad7e4c"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 2123,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-after-case41/actual-observer.json",
+            "sha256": "c0714c517b74af41b5d654b98e2129521b930eee32880275198fc62c98f88391"
+          },
+          "junit.xml": {
+            "bytes": 417,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-after-case41/junit.xml",
+            "sha256": "790a6c0e294fdbb27675e4ed4c7fa8b46384fa1245b7adb8f3b6f1f7127ba8dc"
+          },
+          "output.log": {
+            "bytes": 922,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-after-case41/output.log",
+            "sha256": "4b3f68720849530dd5f132fde66e1adedd1af012b86ce98f5800814ffc64d61d"
+          },
+          "terminal.json": {
+            "bytes": 8811,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-after-case41/terminal.json",
+            "sha256": "cafd8cb38af4b181972104320b5f421f7d4596774569763d2684ac639b164e9f"
+          }
+        }
+      },
+      "test_loop": {
+        "process_cpu_seconds": 141.74102302400001,
+        "wall_seconds": 156.917202568613
+      },
+      "tree": "6e68d3b66f107946f73c5cda7cf1887e4bdf9d81"
+    },
+    "before": {
+      "case_junit_seconds": 158.683,
+      "commit": "e78985f84c30212263e596043b766b8373491569",
+      "parent_wall_seconds": 161.6168831270188,
+      "plan": {
+        "bytes": 1234,
+        "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/before-source-plan.json",
+        "sha256": "3cdb67155957d7671fc6bd2e5943dc25d71185d0f75b47004931b71706a2ad9c"
+      },
+      "raw": {
+        "collect": {
+          "actual-observer.json": {
+            "bytes": 913,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-collect-before-case41/actual-observer.json",
+            "sha256": "d2b4d9562dbc42bfc230fa71087c0339bb843da002de64390fb5e4ef2ca20334"
+          },
+          "output.log": {
+            "bytes": 775,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-collect-before-case41/output.log",
+            "sha256": "1d489a99a68f38327f25510c47a37639bd78af4f933c4352e1ce4af3f1bd8276"
+          },
+          "terminal.json": {
+            "bytes": 8801,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-collect-before-case41/terminal.json",
+            "sha256": "1b50ab47dd5709feba637077ce50d519b11012430df3e6629b6ee48d56a14458"
+          }
+        },
+        "run": {
+          "actual-observer.json": {
+            "bytes": 2125,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-before-case41/actual-observer.json",
+            "sha256": "4ce7031e3e4641fb59cc50d86e231d7664f69bbdb483242e91de95819876c8d3"
+          },
+          "junit.xml": {
+            "bytes": 417,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-before-case41/junit.xml",
+            "sha256": "14ed54c2ace3a0ae2295d0b57931c992ef6d1577e549d6122c2e256cfec0e278"
+          },
+          "output.log": {
+            "bytes": 924,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-before-case41/output.log",
+            "sha256": "f590db2bf114775d2ee497345d8291beca61af0a098987e802e0198d5d41814e"
+          },
+          "terminal.json": {
+            "bytes": 8813,
+            "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/ordinary-run-before-case41/terminal.json",
+            "sha256": "9ec23f3485d4264208e1c74bc1efe1b459847201f11ad329dc9be1aa1b836bf2"
+          }
+        }
+      },
+      "test_loop": {
+        "process_cpu_seconds": 143.45085944000002,
+        "wall_seconds": 158.68945802468807
+      },
+      "tree": "1d2088c450dd4ccb30131b8e7226eec57ab3762a"
+    }
+  },
+  "controlled_parent": {
+    "bytes": 6516,
+    "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/qualify-cache-green.py",
+    "sha256": "9e1ccd958cc9909a4bbb4a3acf499420c4a2ef3277954eab351c06c7b26c57c1"
+  },
+  "execution_order": [
+    "before",
+    "after"
+  ],
+  "existing_publication": {
+    "bytes": 8625,
+    "path": "/tmp/LegalIR-current-graph-fingerprint-MoDW8RU3/publication/actual-reviewed-graph-fingerprint-normal-FF-publication.json",
+    "sha256": "c27ff00d0471f10a78cd0a1c45b3021dff01a84f05bb68a85a6b2cf6bb8a95cb"
+  },
+  "experiment_scope": "One serial A/B, ordinary unprofiled pytest test loop includes setup, call, teardown.",
+  "fixed_roster": [
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py::test_physical_v4_replays_retained_request_after_owning_paths_disappear"
+  ],
+  "no_canonical_worktree_reads_or_writes": true,
+  "observer": {
+    "bytes": 5622,
+    "path": "/tmp/LegalIR-matched-case41-zdWHfKQn/observe-cache-green.py",
+    "sha256": "9b4a383b74884614c0b66e221354e815ccd4c4f9e21299d95211282b6a50d2e6"
+  },
+  "ordered_aggregate53_qualified": false,
+  "other_runtime_source_blobs_match": 1489,
+  "processes_separate": true,
+  "real_statutory_review_or_native_certification": false,
+  "retained_ordered_aggregate_stop": {
+    "bytes": 3127,
+    "path": "/tmp/Guide687-P2-release-ordinary53-hc0nE8Kr/actual-current-Guide687-ordinary53-stop-and-saved-progress.json",
+    "sha256": "fb9e980817d7c0c00e46d4a236f43e32574fd794a776ca8afe60f111d849446e"
+  },
+  "retained_profile_diagnostic_not_baseline": {
+    "bytes": 3945,
+    "path": "/tmp/Guide689-case41-profile-tiDY0K2l/actual-Guide689-case41-profile-closed.json",
+    "sha256": "10d27357f917cd4166383d2b8216a144664126eacad61a471dfc189653a38f5e"
+  },
+  "runtime_source_blobs_different": [
+    "ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py",
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py"
+  ],
+  "same_1_cpu_cpu269_270_wall300_rss4GiB_AS8GiB_file16MiB_workspace64MiB": true,
+  "same_private_checkout_path": "/tmp/LegalIR-matched-case41-zdWHfKQn/datasets",
+  "schema": "legal-ir-matched-case41-published-graph-fingerprint-timing/v1",
+  "source_charge_scope": "Private verification of locally retained published Git objects.",
+  "test_loop_seconds_saved_in_this_pair": {
+    "process_cpu_seconds": 1.7098364160000017,
+    "wall_seconds": 1.7722554560750723
+  },
+  "tracked_published_blob_bytes_read_for_private_fences": 134018369
+}

@@ -1,0 +1,239 @@
+{
+  "clean_checkout": true,
+  "cold_commit_attempt": {
+    "recovery": "Assembled exact qualified sparse tree with write-tree --missing-ok, verified byte-identical forward patch, then committed unchanged selected objects.",
+    "status": "failed_before_commit_on_inherited_sparse_archive_blob",
+    "stderr": {
+      "bytes": 2675,
+      "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/commit.stderr",
+      "sha256": "0a413c99fe5e1b51827012ff29297626aef5ec0ff5db60ec9af9336d9c1b7324"
+    }
+  },
+  "commit": "9ea2cefa7e5fcda0f48ad819ef05e177a5f1d399",
+  "green_patch": {
+    "bytes": 5738,
+    "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/green.forward.patch",
+    "sha256": "589b5fec8d995daaada16480b96fba5b4112fa0fb8c41b6b62aac94f7e36b288"
+  },
+  "maintained_update_fragment": {
+    "handoff": "Reload refuses conflicting explicit selections for the same source and profile before replacing any verified indexes. A single explicit selection in a partial legacy index also supplies its matching inferred selector. Other source selections and exact historical CID reads retain their behavior.",
+    "history": "The same 22 guarded local ordinary cases went from 18 passes and four expected failures to 22 passes. The four failures covered both explicit conflict orientations and both partial legacy selector layouts. Collection, call and JUnit order matched, with unchanged source fences and closed custody.",
+    "title": "Reconcile durable proof-cache selectors on reload"
+  },
+  "ordinary": {
+    "count": 22,
+    "functions": 13,
+    "green": {
+      "JUnit": {
+        "bytes": 3611,
+        "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-green/junit.xml",
+        "sha256": "ed43c1eb5432bbccdc171bd499c5fb164cf04aba677b208a024dda20a4ce79a2"
+      },
+      "errors": 0,
+      "failed_nodes": [],
+      "failures": 0,
+      "passed": 22,
+      "phases": {
+        "collect": {
+          "observer": {
+            "bytes": 3663,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-collect-index-green/actual-observer.json",
+            "sha256": "2341977e89c4f4516f7e4fc9f641150652d310f7029a010a5b381a6badec66b8"
+          },
+          "output": {
+            "bytes": 2661,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-collect-index-green/output.log",
+            "sha256": "77cbbbb037557c6c10b77a0cd2ce9bfca9a95eea68b06e26d88dc88f577d3b5a"
+          },
+          "terminal": {
+            "bytes": 6234,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-collect-index-green/terminal.json",
+            "sha256": "9a8617e096736b4d26dca05c03ad85b958703db512422657aa3e56c38a08c3af"
+          }
+        },
+        "run": {
+          "observer": {
+            "bytes": 7613,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-green/actual-observer.json",
+            "sha256": "4f27b529785550878dac00ac8cd2639ef63f352e4f7b3c134c7ee70e67c99476"
+          },
+          "output": {
+            "bytes": 3657,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-green/output.log",
+            "sha256": "6323b9a19552aa174a4567ecfb598768d57c68a526c45289978994eb1c2aabe9"
+          },
+          "terminal": {
+            "bytes": 4921,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-green/terminal.json",
+            "sha256": "5275e2072087d72a929f395bbbb47ba99563ffdee3da9fc316904beb3bca027e"
+          }
+        }
+      },
+      "skips": 0,
+      "source_plan": {
+        "bytes": 1048,
+        "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/green-plan.json",
+        "sha256": "0e2cfe0892ed6b1bf3a52f0255950c68cc586a5ded8f95b341c8557728c5ac93"
+      }
+    },
+    "new": 5,
+    "nodes": [
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_cache_and_reload_from_disk_with_indexes",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_index_by_source_digest_requires_profile_when_ambiguous",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_failed_record_replace_preserves_committed_cache_indexes",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_canonical_record_without_persisted_index",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_exact_disk_cid_read_does_not_promote_historical_selection[profile]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_exact_disk_cid_read_does_not_promote_historical_selection[source]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_exact_disk_cid_read_does_not_promote_historical_selection[put]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_exact_disk_cid_read_does_not_promote_historical_selection[export]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_exact_disk_cid_read_from_another_cache_restores_the_durable_selection",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_exact_disk_cid_read_verifies_only_the_requested_envelope",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_disk_put_after_clear_preserves_durable_selectors[False]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_disk_put_after_clear_preserves_durable_selectors[True]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_durable_index_export_serializes_with_newer_put[default]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_durable_index_export_serializes_with_newer_put[explicit]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_durable_index_export_serializes_with_newer_put[directory-alias]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_durable_index_export_serializes_with_newer_put[failed-replace]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_duplicate_disk_json_keys_refuse_reload_without_replacing_proof_indexes[index]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_rejects_disagreeing_proof_index_selections[profile]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_rejects_disagreeing_proof_index_selections[source]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_legacy_partial_proof_index_preserves_explicit_selection[profiles]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_legacy_partial_proof_index_preserves_explicit_selection[source_digests]",
+      "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_keeps_a_separate_selection_for_another_source"
+    ],
+    "red": {
+      "JUnit": {
+        "bytes": 5717,
+        "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-red/junit.xml",
+        "sha256": "da39084fc7ac2ebffce0936754b9c6d8d01976bed540aa4f482b928927991a7a"
+      },
+      "errors": 0,
+      "failed_nodes": [
+        "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_rejects_disagreeing_proof_index_selections[profile]",
+        "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_rejects_disagreeing_proof_index_selections[source]",
+        "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_legacy_partial_proof_index_preserves_explicit_selection[profiles]",
+        "tests/unit/logic/legal_ir/test_proof_cache.py::test_reload_legacy_partial_proof_index_preserves_explicit_selection[source_digests]"
+      ],
+      "failures": 4,
+      "passed": 18,
+      "phases": {
+        "collect": {
+          "observer": {
+            "bytes": 3663,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-collect-index-red/actual-observer.json",
+            "sha256": "a70bd3637aa07fde43bad837631366ab339bffff7aea7c44b7bafa65686a01bd"
+          },
+          "output": {
+            "bytes": 2659,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-collect-index-red/output.log",
+            "sha256": "ff3b738d87944539aad8ed9026ceb9681e7fb0b6e11ae9919e8970e35130f5bb"
+          },
+          "terminal": {
+            "bytes": 6232,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-collect-index-red/terminal.json",
+            "sha256": "f57598d2f3533dbe92fdde3f66044bab0cc5611e0c641a5abcb20c5c10c2a236"
+          }
+        },
+        "run": {
+          "observer": {
+            "bytes": 7613,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-red/actual-observer.json",
+            "sha256": "e18baab37100d6b8cc8b70fab61251ba9f652ef61e3357b3f7ed602a0954726a"
+          },
+          "output": {
+            "bytes": 6054,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-red/output.log",
+            "sha256": "e41a011bfc05226917373b6646e23985ebb6f1173f199c320f22ef5dce94ac66"
+          },
+          "terminal": {
+            "bytes": 4916,
+            "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/ordinary-run-index-red/terminal.json",
+            "sha256": "a8f6df9580dc62e20831aa092dccd3533fd370574c8988eb6ead5a7a10d23bff"
+          }
+        }
+      },
+      "skips": 0,
+      "source_plan": {
+        "bytes": 1048,
+        "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/red-plan.json",
+        "sha256": "221eb9272f8f5fbdf29f76e629871b785a5f6fae98c9953d50247a19a7f2dc88"
+      }
+    },
+    "retained": 17,
+    "roster_bytes": 2483,
+    "roster_sha256": "e3d0a639b499d15fcbf0510fca1119e5e7f3bd8121438777d7bd5cc953838943",
+    "same_exact_collect_run_junit_order_both_arms": true
+  },
+  "parent": "1e570e507f5dc408772c668928f265cfe9e022ed",
+  "profile": {
+    "address_space_limit_bytes": 8589934592,
+    "child_groups_empty_and_reaped": true,
+    "collect_cpu_s": 110,
+    "collect_wall_s": 120,
+    "cooperative_read_leases_closed": true,
+    "cpu_affinity_count": 1,
+    "existing_runner": {
+      "bytes": 6036,
+      "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/qualify-cache-green.py",
+      "sha256": "955860dc2ca6af3e435b84ed11db4ba0a0bcfdd16a421d2fda62084e1a4f3be2"
+    },
+    "retargeted_observer": {
+      "bytes": 3783,
+      "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/observe-cache-green.py",
+      "sha256": "b7c452d9db3dbd621b28cf6237787ec438e941f9c0a116ca6955ca5be313dae7"
+    },
+    "rss_limit_bytes": 4294967296,
+    "run_cpu_s": 540,
+    "run_wall_s": 600,
+    "source_fences_equal": true,
+    "unapproved_external_attempts": 0,
+    "workspace_limit_bytes": 67108864
+  },
+  "red_patch": {
+    "bytes": 4221,
+    "path": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/red.forward.patch",
+    "sha256": "e995921894ae0a7dbc753ac76a45a5e5757462cbf9c6b555b1b78992626fdd9c"
+  },
+  "repository": "/tmp/LegalIR-current-proof-index-consistency-VxbP2dUS/datasets",
+  "roles": [
+    {
+      "after": {
+        "bytes": 67599,
+        "git_blob": "adf59a0ec32b825babdfd13c42b4bbddfcc8b9ec",
+        "sha256": "7713a9e608b24d8b658bdc575d106a607fc9c7f309f8ad38a70a545e732683a4"
+      },
+      "before": {
+        "bytes": 66704,
+        "git_blob": "234ad42c32232ddaaa2db94c507d41eec0b9ed9d",
+        "sha256": "b19519bfe7fd949aba60695c0bf79519d546d19fdd48e66a4e4b985116683e31"
+      },
+      "path": "ipfs_datasets_py/logic/legal_ir/proof_cache.py"
+    },
+    {
+      "after": {
+        "bytes": 135555,
+        "git_blob": "189ff9a73b8fbb6550e299fcdc3d565b36e7bdf0",
+        "sha256": "1fd9873c92a0bf40bf01f90302e16fced8babcd3916007fdf33e8f518eed3963"
+      },
+      "before": {
+        "bytes": 131956,
+        "git_blob": "cbd40916eb7974bec49be48f5b7213e22a9917a7",
+        "sha256": "07bfcf10d11f6c666d55de90ac5431c34dea0c5b46ccef1da3f5c048021a8ff2"
+      },
+      "path": "tests/unit/logic/legal_ir/test_proof_cache.py"
+    }
+  ],
+  "schema": "legal-proof-cache-durable-index-consistency-local-qualification/v1",
+  "scope": {
+    "authority_promotion": false,
+    "existing_test_prefix_exact": true,
+    "local_only": true,
+    "native_or_model": false,
+    "only_product_method_changed": "LegalProofCache.reload",
+    "original_workspace_changed": false,
+    "remote_push": false,
+    "shared_live_service": false
+  },
+  "status": "qualified_local_commit_unpublished",
+  "tree": "887cb119f24d2dd620539cebccf98cf3cab564b7"
+}

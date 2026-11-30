@@ -1,0 +1,178 @@
+{
+  "schema": "isolated-Lean-proof-cache-fixture-repin-closeout/v1",
+  "commit": "ab942f304fc7ccf06b549270ab623fc88120c440",
+  "tree": "f0788013077938fb8a260b597bff79afe1afde4a",
+  "parent": "17d52edb14aab7eb917f361d948d2217ba8b59f8",
+  "source_checkout": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/datasets",
+  "exact_changed_role": "tests/integration/logic/backends/test_kernel_backends.py",
+  "git_blob": "7696230bc2ce0fc0ceac50bad41f545f183e9d77",
+  "before": {
+    "bytes": 154544,
+    "sha256": "0aa25b3cb5201f04f2d53edf3cc2d0c7c9264167f8619ba75ab81ad32c9dddba"
+  },
+  "after": {
+    "bytes": 154544,
+    "sha256": "891c1f94c2925c3fc787989450d2ef0f50127054ff37feed1f9e37be018674be"
+  },
+  "compatibility": {
+    "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/fixture-pin-static-compatibility.json",
+    "bytes": 1752,
+    "sha256": "ec5840993df984b00f3ab391597f3196f8bf796ec77daa2f18675abf6976e36c"
+  },
+  "patch": {
+    "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/fixture-pin.forward.patch",
+    "bytes": 963,
+    "sha256": "8cf578c30328152b462ee808490e3a69d13ca8dbdfcf3fdf2bd0b1f5d8910bd7"
+  },
+  "previous_guard_and_baseline": {
+    "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/actual-isolated-Lean-runtime-result-binding-closed-small.json",
+    "bytes": 4238,
+    "sha256": "72bed566442ba074df27397af5fd561aec88ccd39572daf9a6469066a1ec4367"
+  },
+  "collection_call_xml_equal": true,
+  "same_ordinary_461_roster": true,
+  "all_461_passed": true,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "formerly_inherited_failures_now_passing": [
+    "tests/integration/logic/backends/test_kernel_backends.py::test_native_cache_fixture_loader_uses_pinned_current_owner_without_invoking_helpers",
+    "tests/integration/logic/backends/test_kernel_backends.py::test_native_cache_fixture_loader_refuses_post_import_drift_without_retry",
+    "tests/integration/logic/backends/test_kernel_backends.py::test_native_cache_fixture_loader_supplies_canonical_constructor_contract_without_execution"
+  ],
+  "installed_Lean_deselected_count": 4,
+  "installed_Lean_deselected": [
+    "test_lean_native_v2_expected_type_and_dependency_policy",
+    "test_lean_native_v3_proof_cache_round_trip_and_exact_reuse_context",
+    "test_lean_native_quoted_identifier_preserves_expected_goal",
+    "test_lean_native_v3_expected_declaration_distinguishes_namespaced_decoy"
+  ],
+  "stages": {
+    "collect": {
+      "terminal": {
+        "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/ordinary-collect-fixture-pin/terminal.json",
+        "bytes": 4814,
+        "sha256": "838585cadef7308b9aedc3513a227681d6fb34a8157c41b4a64c238a6c3e9100"
+      },
+      "observer": {
+        "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/ordinary-collect-fixture-pin/actual-observer.json",
+        "bytes": 73039,
+        "sha256": "7ef15558e2d82bd1e0eacde17d6922118db880969674343a3751faddda3099c9"
+      },
+      "output": {
+        "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/ordinary-collect-fixture-pin/output.log",
+        "bytes": 52951,
+        "sha256": "f3a48fb8c3ae6a61b557758cfc55b812f07e50cab257c04a4d4f2cf55d6b261c"
+      },
+      "limits": {
+        "address_space_bytes": 8589934592,
+        "cpu_affinity": [
+          19
+        ],
+        "cpu_seconds": 20,
+        "resident_memory_bytes": 4294967296,
+        "wall_seconds": 35,
+        "workspace_bytes": 67108864
+      },
+      "leader_reaped": true,
+      "group_empty": true,
+      "read_lease_closed": true,
+      "exact_fences_equal": true,
+      "compiled_sources": {
+        "ipfs_datasets_py/logic/backends/kernel/lean.py": [
+          {
+            "bytes": 109440,
+            "sha256": "a29beeb55a6fc1d8bb8124d62b354dcc07b452432241607026c1e4ad17144625"
+          }
+        ],
+        "tests/integration/logic/backends/test_kernel_backends.py": [
+          {
+            "bytes": 154544,
+            "sha256": "891c1f94c2925c3fc787989450d2ef0f50127054ff37feed1f9e37be018674be"
+          }
+        ]
+      },
+      "elapsed_seconds": 1.226739564910531,
+      "peak_sampled_rss": 78376960
+    },
+    "run": {
+      "terminal": {
+        "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/ordinary-run-fixture-pin/terminal.json",
+        "bytes": 4563,
+        "sha256": "171163fdae2835c6b52c1a276a9b1f00ce08d19a3ebe18d5483f18c784fca86a"
+      },
+      "observer": {
+        "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/ordinary-run-fixture-pin/actual-observer.json",
+        "bytes": 169288,
+        "sha256": "ec03796d18d6959d0c5b0bc37db71da5d977459a7ed442b76a2a14dce56b2ccc"
+      },
+      "output": {
+        "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/ordinary-run-fixture-pin/output.log",
+        "bytes": 75655,
+        "sha256": "ca785c0413deb21a8dc077b7bbf35cd434fde36214d427b9bb7827653586ddbf"
+      },
+      "limits": {
+        "address_space_bytes": 8589934592,
+        "cpu_affinity": [
+          19
+        ],
+        "cpu_seconds": 60,
+        "resident_memory_bytes": 4294967296,
+        "wall_seconds": 90,
+        "workspace_bytes": 67108864
+      },
+      "leader_reaped": true,
+      "group_empty": true,
+      "read_lease_closed": true,
+      "exact_fences_equal": true,
+      "compiled_sources": {
+        "ipfs_datasets_py/logic/backends/kernel/lean.py": [
+          {
+            "bytes": 109440,
+            "sha256": "a29beeb55a6fc1d8bb8124d62b354dcc07b452432241607026c1e4ad17144625"
+          }
+        ],
+        "ipfs_datasets_py/logic/legal_ir/proof_cache.py": [
+          {
+            "bytes": 67599,
+            "sha256": "7713a9e608b24d8b658bdc575d106a607fc9c7f309f8ad38a70a545e732683a4"
+          }
+        ],
+        "tests/integration/logic/backends/test_kernel_backends.py": [
+          {
+            "bytes": 154544,
+            "sha256": "891c1f94c2925c3fc787989450d2ef0f50127054ff37feed1f9e37be018674be"
+          }
+        ],
+        "tests/unit/logic/legal_ir/test_proof_cache.py": [
+          {
+            "bytes": 135555,
+            "sha256": "1fd9873c92a0bf40bf01f90302e16fced8babcd3916007fdf33e8f518eed3963"
+          },
+          {
+            "bytes": 135555,
+            "sha256": "1fd9873c92a0bf40bf01f90302e16fced8babcd3916007fdf33e8f518eed3963"
+          },
+          {
+            "bytes": 135555,
+            "sha256": "1fd9873c92a0bf40bf01f90302e16fced8babcd3916007fdf33e8f518eed3963"
+          }
+        ]
+      },
+      "elapsed_seconds": 1.8346927408128977,
+      "peak_sampled_rss": 87977984
+    }
+  },
+  "xml": {
+    "path": "/tmp/LegalIR-Lean-runtime-result-binding-m0ux83ps/ordinary-run-fixture-pin/junit.xml",
+    "bytes": 88978,
+    "sha256": "fb985eed686fc7686f80ed4f03cb026532a366e31b8ca22197f15c4d62fb6d26"
+  },
+  "scope": "ordinary existing fictional owning module and fixture loader",
+  "production_changed": false,
+  "native_launches": 0,
+  "network_operations": 0,
+  "provider_calls": 0,
+  "publications": 0,
+  "source_checkout_clean": true
+}

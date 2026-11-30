@@ -1,0 +1,100 @@
+{
+  "actual_one_native_build": true,
+  "actual_same_live_handle": true,
+  "compiled_modules": [
+    "LegalMixedRelationalAstPreservation.Prelude",
+    "LegalMixedRelationalAstPreservation.Semantics",
+    "LegalRelationalAstPreservation.Prelude",
+    "LegalRelationalAstPreservation.Semantics",
+    "LegalRelationalAstPreservation.Instance8ea6f199d91c2b8bc7886aacfabac74e257efd12076e0cc574a61b2d510d9cb1",
+    "LegalRelationalAstPreservation.Instance4615a79e137bd3ae167872543ea170c71ad7c5bc4737236521308d9959453ea0",
+    "LegalMixedRelationalAstPreservation.Instance3dede1b3466e3d72dc2ec182bb506dd222b7fc75619ad67a114e51c7ba275990",
+    "LegalReviewedMixedNormPreservation",
+    "LegalReviewedDefinitionRealization.Instance45b8354b4f231b00c480a80972dbe99076073131c9f13bb303fc9e1ba0c31430",
+    "LegalReviewedDefinitionRealization"
+  ],
+  "confirmed_source_and_resource_release": true,
+  "empty_axiom_observations": 30,
+  "exact_ordinary53": {
+    "bytes": 21914,
+    "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/actual-current-d035-ordered53-closed.json",
+    "sha256": "c74c7913b46c6fb230793540c85018f42da84c3c7e13df0a11d6eb041f37a4ae"
+  },
+  "exact_selected_unit": "fixture:physical-crosswalk/unit-3",
+  "explicit_quantified_premise": true,
+  "output_packet_members": 93,
+  "outputs": {
+    "native-packet-members.json": {
+      "bytes": 31732,
+      "logical_name": "native-packet-members.json",
+      "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.1.bin",
+      "sha256": "5bbc1fffe025fdbec8a77b8ca403ba37da3e8a63d20cfe6bfb4314134358ebc3"
+    },
+    "native-packet.zip": {
+      "bytes": 5341212,
+      "logical_name": "native-packet.zip",
+      "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.0.bin",
+      "sha256": "dd377f7b0fcca8673801435a347c20c59f6b9e3f161c23d3cfc8c9a445b1ae89"
+    },
+    "opening.json": {
+      "bytes": 236730,
+      "logical_name": "opening.json",
+      "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.3.bin",
+      "sha256": "3d3b580bae1787f07555e4b588d358d8959978e48fc34a4a6171775fd98581fc"
+    },
+    "paired-cache.bin": {
+      "bytes": 53480,
+      "logical_name": "paired-cache.bin",
+      "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.5.bin",
+      "sha256": "cd81d74107299691376a4ba57b78f8e30495aead8de84021f4e069547a8c3482"
+    },
+    "physical-request.bin": {
+      "bytes": 1063061,
+      "logical_name": "physical-request.bin",
+      "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.4.bin",
+      "sha256": "4382424024be5f92cef8c64113d4c81a47b656a615a5c8663d78b17c776e56f4"
+    },
+    "summary.json": {
+      "bytes": 407190,
+      "logical_name": "summary.json",
+      "origin": "actual ToolRunResult.output_files bytes; not to_dict decoded text",
+      "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/run.output.2.bin",
+      "sha256": "0091677174f81558c6ee67f2797179ffb7f965087dcbb820085a295df155f5a0"
+    }
+  },
+  "planned_load_refusals": [
+    "omitted-plan",
+    "other-exact-request-id"
+  ],
+  "proof_receipt_issued": false,
+  "raw": {
+    "bytes": 23421325,
+    "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-mixed-primary-r5-output/complete-direct-current-R5-physical-native-report.json",
+    "sha256": "68e0657085bab94ba88f1b8196bb7ce4fc60f3a09ac1db151d7229d153ebcfef"
+  },
+  "release_blockers": [
+    "original_admitted_native_parent_custody_not_established",
+    "immutable_remote_Hub_readback_not_established",
+    "retained_native_receipt_and_packet_not_provided",
+    "statutory_meaning_and_full_corpus_qualification_not_established"
+  ],
+  "schema": "current-d035-local-mixed-native-release-and-custody/v1",
+  "sdk_elapsed_seconds": 299.47283134330064,
+  "selected_declaration": "LegalReviewedDefinitionRealization.Instance45b8354b4f231b00c480a80972dbe99076073131c9f13bb303fc9e1ba0c31430.unit_2_whole_norm_definition_expansion",
+  "statutory_or_corpus_release_or_training_admitted": false,
+  "terminal": {
+    "bytes": 1311,
+    "path": "/tmp/LegalIR-d035-ordered53-H16vGKVL/current-mixed-r5/actual-current-primary-mixed-existing-R5-operator-terminal.json",
+    "sha256": "68949468a20e4f5c591a1fad72335673e92c19bfc032edd41d8ce8e6e84892a3"
+  },
+  "verified_native_refusals": [
+    "checked-native-without-current-review",
+    "same-live-handle-other-exact-request-id",
+    "same-live-handle-revoked-current-registry"
+  ]
+}
