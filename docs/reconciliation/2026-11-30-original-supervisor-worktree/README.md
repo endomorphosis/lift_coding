@@ -1,5 +1,5 @@
-# Original supervisor worktree versions
+# Original supervisor worktree index
 
-These four files preserve the exact local versions of the LegalIR supervisor, CLI, operations guide, and recovery tests. The files have the `.DATA` extension for archival. Current Datasets product modules remain under their canonical paths.
+The four exact versions were already retained in the November 27 recovery archive. The manifest records their existing paths and verified hashes.
 
-The manifest records the original local parent, the archived hashes, and the different current public versions. The published Datasets history retains the current supervisor's qualification.
+[Worktree preservation manifest](worktree-preservation-manifest.json)
