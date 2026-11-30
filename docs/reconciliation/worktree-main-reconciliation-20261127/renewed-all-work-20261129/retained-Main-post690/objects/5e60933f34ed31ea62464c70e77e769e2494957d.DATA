@@ -1,0 +1,1453 @@
+{
+  "cumulative_explicit_input_bytes": 8305997,
+  "lists": {
+    "/components": [
+      {
+        "id": "historical-hammer-proof-feedback-replay",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_proof_feedback_replay",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py"
+        ],
+        "status": "focused_tests_qualified",
+        "task_ids": [
+          "LIR-22"
+        ]
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "typed-positive-pair-evidence-proposals",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_positive_pairs",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "typed-mutation-evidence-proposals",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_fuzzing",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "explicit-mutation-label-admission",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_hard_negatives",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "focused_public_dependency_integration": {
+          "cases": 3,
+          "evidence_id": "hf-wire-public-dependency-integration-qualified-20261024-01",
+          "phases": 9,
+          "scope": "Three existing cases only; historical108/123, private orchestration and optional initializers remain separate. No whole public-package or P/private-profile requalification."
+        },
+        "id": "source-intake",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_package_intake_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "source-coordinates",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.uscode_ingest",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "focused_public_dependency_integration": {
+          "cases": 3,
+          "evaluation_gold_mask": 0,
+          "evidence_id": "uscode-hf-wire-coordinate-graph-public-integration-qualified-20261024-01",
+          "frozen_source_fixture_files": 224,
+          "genuine_package_initializers": 10,
+          "historical101_and303_separate": true,
+          "measured_public_base": "bc5f60c576477abcb5667448ee84585d0e387e14",
+          "model_widths_executed": [],
+          "namespace_parents_unexecuted": 14,
+          "owning_test_sha256": "c8ed369e42651bdad659b0d1b157e3d8017c2e1fc4ffb26e4371cf9f5b8027b3",
+          "phases": 9,
+          "private_context_missing_and_import_denied": 9,
+          "public_dependency_files": 222,
+          "scope": "Only three existing current-public graph-v3 cases, with unchanged public cache/helper and private orchestration separate. Historical101/303 and whole-package/native-tooling, census/corpus/source-correspondence, model and legal/Lean profiles remain separate.",
+          "source_sha256": "e37cefaf27608856b94bac44135fdcc522f179b2d119dfef7fc7666f982f7743",
+          "training_mask": 0
+        },
+        "id": "span-intake",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_span_cache_intake",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "entity-intake",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_entity_index_intake",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "focused_public_dependency_integration": {
+          "cases": 3,
+          "evidence_id": "hf-wire-public-dependency-integration-qualified-20261024-01",
+          "phases": 9,
+          "scope": "Three existing cases only; historical108/123, private orchestration and optional initializers remain separate. No whole public-package or P/private-profile requalification."
+        },
+        "id": "source-span-entity-join",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_span_entity_join_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "source-context-intake",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_compact_source_context_cache_intake_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "focused_public_dependency_integration": {
+          "cases": 3,
+          "evidence_id": "uscode-hf-wire-coordinate-eligibility-public-integration-qualified-20261024-01",
+          "phases": 9,
+          "scope": "Three existing current-public eligibility-v4 cases only; historical 318/954 and namespace/private-orchestration scopes remain separate. No P/private full-profile requalification or model/legal authority."
+        },
+        "id": "target-eligibility",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_span_target_eligibility_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "definition-lookup",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.scoped_definition_resolution",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "definition-use",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.corpus_definition_use_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "definition-use-review",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.corpus_definition_use_review_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "definition-use-lake",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_lake_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "definition-use-native",
+        "original_admitted_parent_bridge_20261111": {
+          "actual_native_parent_positive_qualified": false,
+          "apis": [
+            "run_reviewed_preservation_parent_v1",
+            "VerifiedReviewedPreservationParentSuccess",
+            "load_parent_verified_reviewed_preservation_v1"
+          ],
+          "evaluation_gold_mask": 0,
+          "evidence_id": "reviewed-native-admitted-parent-source-regressions-20261111",
+          "external_owner": "external/ipfs_accelerate/ipfs_accelerate_py/agent_supervisor/rescue/repair_candidate_owners.py",
+          "external_worker": "external/ipfs_accelerate/ipfs_accelerate_py/agent_supervisor/rescue/repair_validation_worker.py",
+          "ordinary_cases_passed": 210,
+          "ordinary_outer_owner_success": false,
+          "release_authority": false,
+          "training_mask": 0
+        },
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_native_v2",
+        "ownership_role": "existing_single_owner",
+        "physical_definition_realization_bridge_20261120": {
+          "A_Source_epoch": "4cb7b26b08dc428264d8681f3a6b13f6dd9d25656bbed2b89b07155212548538",
+          "A_and_R_opaque_classes_and_factories_are_distinct": true,
+          "A_ordinary_cases": 25,
+          "R_Source_epoch": "e13951d5af86367283ca16f4698fce39e9ffa541dd3fd9a3b2bb70577eaea493",
+          "R_ordinary_cases": 32,
+          "actual_Native": "PENDING",
+          "all_authority_false": true,
+          "each_owner_retains_its_existing_opaque_factory": true,
+          "evaluation_gold_mask": 0,
+          "evidence_id": "physical-definition-realization-bridge-ordinary-software-Native-pending-20261120",
+          "evidence_index": {
+            "bytes": 32191,
+            "path": "/tmp/codex-origin-main-reconciliation-20261118-gytue816/ordinary-main-epoch-v01/Phase4-current-source-owner-review-v01/physical-definition-realization-bridge-four-guide-proposal-v02/physical-definition-realization-bridge-evidence-index-v02.json",
+            "sha256": "9e7b7b535cd30456926e1aa2231d5756aea7fa5bcb41df19b3e78bb37b329338"
+          },
+          "original_A_parent_handle_passed_directly_to_physical_facade": true,
+          "preparation_collector": "ordinary_metadata_failure_a709_then_startup56_observation42d3_only",
+          "protocol_A4_to_internal_native5_not_flag_alias": true,
+          "repaired_collector_pass_observed": false,
+          "status": "selected_ordinary_software_qualified_actual_Native_PENDING",
+          "training_mask": 0
+        },
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "shared-corpus",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_corpus_shared_lake",
+        "ownership_role": "existing_single_owner",
+        "physical_definition_realization_bridge_20261120": {
+          "A_Source_epoch": "4cb7b26b08dc428264d8681f3a6b13f6dd9d25656bbed2b89b07155212548538",
+          "A_and_R_opaque_classes_and_factories_are_distinct": true,
+          "A_ordinary_cases": 25,
+          "R_Source_epoch": "e13951d5af86367283ca16f4698fce39e9ffa541dd3fd9a3b2bb70577eaea493",
+          "R_ordinary_cases": 32,
+          "actual_Native": "PENDING",
+          "all_authority_false": true,
+          "each_owner_retains_its_existing_opaque_factory": true,
+          "evaluation_gold_mask": 0,
+          "evidence_id": "physical-definition-realization-bridge-ordinary-software-Native-pending-20261120",
+          "evidence_index": {
+            "bytes": 32191,
+            "path": "/tmp/codex-origin-main-reconciliation-20261118-gytue816/ordinary-main-epoch-v01/Phase4-current-source-owner-review-v01/physical-definition-realization-bridge-four-guide-proposal-v02/physical-definition-realization-bridge-evidence-index-v02.json",
+            "sha256": "9e7b7b535cd30456926e1aa2231d5756aea7fa5bcb41df19b3e78bb37b329338"
+          },
+          "original_A_parent_handle_passed_directly_to_physical_facade": true,
+          "preparation_collector": "ordinary_metadata_failure_a709_then_startup56_observation42d3_only",
+          "protocol_A4_to_internal_native5_not_flag_alias": true,
+          "repaired_collector_pass_observed": false,
+          "status": "selected_ordinary_software_qualified_actual_Native_PENDING",
+          "training_mask": 0
+        },
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "incremental-corpus",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_corpus_incremental",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "compact-serving",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_trained_runtime_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "bounded_assay_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "compact-budget-generation",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_budget_runtime_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "bounded_assay_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "compact-training",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_prepared_training_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "persistent-conditioning",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.decoder_distillation_experiment_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "contextual-serving",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.contextual_legal_ir_numeric",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "full-norm-consequences",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_full_norm_consequences_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "experimental-context-initialization",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.experimental.projected_context_decoder_v1",
+        "ownership_role": "experimental_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "experimental-context150",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.experimental.trained_projected_context_decoder_v1",
+        "ownership_role": "experimental_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "experimental-gated-conditioning",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.experimental.gated_conditioning_v1",
+        "ownership_role": "experimental_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "experimental-gated-state",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.experimental.gated_training_state_v1",
+        "ownership_role": "experimental_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "experimental-journal-training",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.experimental.journal_training_session_v1",
+        "ownership_role": "experimental_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "experimental-journal-inference",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.experimental.journal_inference_v1",
+        "ownership_role": "experimental_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "focused_public_dependency_integration": {
+          "actual_fileless_test_namespaces": 2,
+          "actual_initializer_bypasses": 1,
+          "bypass_eligible_sources": 8,
+          "cases": 3,
+          "checked_public_product_source_files": 45,
+          "comprehensive_network_API_claim": false,
+          "database_observer_enrolled": false,
+          "evaluation_gold_mask": 0,
+          "evidence_id": "uscode-hf-wire-coordinate-entity-census-public-integration-qualified-20261024-01",
+          "fresh_entity_row_replay_enrolled": false,
+          "frozen_source_fixture_files": 224,
+          "genuine_initializer_aliases": 8,
+          "genuine_initializer_physical_paths": 6,
+          "global_readonly_payload_observer_claim": false,
+          "historical64_and192_separate": true,
+          "loaded_module_alias_count": 47,
+          "measured_public_base": "943e85c247cfc31cdb990518c6ae3bfedf210ceb",
+          "model_widths_executed": [],
+          "owning_test_sha256": "83dcb4a78a7bef04c5a0e7b5a8c1e4348a97c5f92fbd5f4c9af6b77692b3125e",
+          "phases": 9,
+          "private_dc6_orchestration_separate": true,
+          "public_dependency_files": 222,
+          "publication_base": "2b32d87bcaae678c479a521d3289aa22dee060d4",
+          "scope": "Only the three selected census cases under their original Python audit/namespace profile, with original64 separate. No original cohort rerun, whole-package, binary I/O, source meaning, semantic entity, model or graph/Lean admission.",
+          "semantic_entity_bindings": null,
+          "source_sha256": "21d9a7514092c80b2f7bcf79d75f57669c6b62c8ed536c72a240879b1856adb4",
+          "training_mask": 0
+        },
+        "id": "source-span-entity-census",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_span_entity_census_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "uscode-source-coordinates",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.uscode_ingest",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "source-representation-profile",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.ir_decoder_profile_inventory",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "source-representation-registration",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.ir_model_manager_import",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "focused_public_dependency_integration": {
+          "cases": 3,
+          "descriptor_relative_observer_counts": {
+            "audit_events": 70,
+            "context_errors": 0,
+            "contexts": 70,
+            "failed_syscalls": 0,
+            "successful_pending_writes": 2,
+            "successful_reads": 62,
+            "successful_writes": 8,
+            "validation_refusals": 5
+          },
+          "evaluation_gold_mask": 0,
+          "evidence_id": "uscode-hf-wire-coordinate-graph-corpus-public-integration-qualified-20261024-01",
+          "frozen_source_fixture_files": 225,
+          "genuine_package_initializers": 10,
+          "historical90_and270_separate": true,
+          "measured_public_base": "e37f0117843ebd1ed8c559da12a959cabec51537",
+          "model_widths_executed": [],
+          "namespace_parents_unexecuted": 14,
+          "owning_test_sha256": "9af3eb50500d473fb5fa27b592f2f5a07625f8e86ef50cf65e64509c76e4be35",
+          "phases": 9,
+          "private_context_missing_and_import_denied": 7,
+          "public_dependency_files": 223,
+          "scope": "Only three existing current-public corpus-v2 cases, including actual writer/readback and closing refusal, with unchanged public cache/helper and private orchestration separate. Original90/270 and whole-package/native-tooling, census/source-correspondence, model and legal/Lean profiles remain separate.",
+          "separate_excluded_review_seed_modules": 3,
+          "source_sha256": "0de6dafb9f8e65283e1ee646b94a8ef4eb354d709e2cfce497379a33060cc4f4",
+          "training_mask": 0
+        },
+        "id": "coordinate-corpus-custody",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.corpus_proposed_graph_adapter",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_correspondence_requests_v1.md",
+        "id": "source-correspondence-requests",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_correspondence_requests_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "legacy-source-review",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.corpus_legacy_source_review",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "normative-target-compatibility",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.ir_cell_target_compatibility",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "id": "compact-decoder-example",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_compact_decoder_example_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "arbitrary-native-source-cache",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.arbitrary_native_source_cache",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "arbitrary-native-legal-ir-runtime",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.arbitrary_native_legal_ir_runtime",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "arbitrary-native-span-runtime",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.arbitrary_native_span_runtime",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "id": "compact-content-tokens",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_tokens_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "relational-batch-evaluation",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_relational_batch_evaluation_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "bounded_assay_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "relational-compact-codec",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_relational_compact_codec_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "bounded_assay_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_role_warmstart_training_v1.md",
+        "id": "compact-role-warmstart-training",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_warmstart_training_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "bound-native4096-checkpoint-loading",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_bound_native4096",
+        "ownership_role": "existing_single_owner",
+        "status": "bounded_assay_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_role_warmstart_runtime_v1.md",
+        "id": "compact-role-warmstart-runtime",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_warmstart_runtime_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_counted_frame_v1.md",
+        "id": "counted-frame-content",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_counted_frame_v1",
+        "ownership_role": "existing_single_typed_FOL_fragment_and_compact_transport_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_counted_frame_v1.md",
+        "id": "counted-threshold-target-factory",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_counted_frame_threshold_v2",
+        "ownership_role": "versioned_composition_of_existing_typed_FOL_owners",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_counted_frame_v1.md",
+        "id": "counted-threshold-codec-prefix",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_counted_threshold_codec_v2",
+        "ownership_role": "versioned_finite_codec_prefix_composition_of_existing_typed_FOL_owners",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_head_v1.md",
+        "id": "counted-content-numerical-head",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_counted_content_head_v1",
+        "ownership_role": "separate_profile_adapter_reusing_existing_numerical_kernel",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_head_v1.md",
+        "id": "counted-content-head-transfer",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_counted_content_head_transfer_v1",
+        "ownership_role": "separate_donor_transfer_profile_reusing_existing_numerical_kernel",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_head_v1.md",
+        "id": "counted-threshold-numerical-view",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_counted_threshold_numerical_view_v2",
+        "ownership_role": "versioned_vocabulary_view_of_unchanged_seeded_counted_head",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_definition_use_preservation_packet_v2.md",
+        "id": "definition-use-preservation-packet",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_preservation_packet_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_definition_use_preservation_index_v2.md",
+        "id": "definition-use-preservation-index",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_preservation_index_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_training_v2.md",
+        "id": "compact-content-generic-training-v2",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_training_v2",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_compact_content_training_v2.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_trained_runtime_v2.md",
+        "id": "compact-content-trained-runtime-v2",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_trained_runtime_v2",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_compact_content_trained_runtime_v2.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_prepared_runtime_v3.md",
+        "id": "compact-content-prepared-runtime-v3",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_prepared_runtime_v3",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_compact_content_prepared_runtime_v3.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_role_warmstart_runtime_v1.md",
+        "id": "compact-role-warmstart-reference-runtime",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_warmstart_reference_runtime_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_training_v2.md",
+        "id": "compact-content-persistent-v1",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_role_warmstart_training_v1.md",
+        "id": "compact-predicate-objective-diagnostic",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_predicate_objective_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_role_warmstart_training_v1.md",
+        "id": "compact-predicate-training",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_predicate_training_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_bound_variable_definition_v1.md",
+        "id": "bound-variable-definition-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_bound_variable_definition_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_bound_variable_definition_v1.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_definition_evidence_v1.md",
+        "id": "norm-definition-evidence-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_definition_evidence_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_definition_evidence_v1.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_interpretation_review_v1.md",
+        "id": "norm-interpretation-review-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_interpretation_review_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_scope_correspondence_v1.md",
+        "id": "norm-scope-correspondence-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_scope_correspondence_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_sampling_review.md",
+        "id": "source-sampling-review-context",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_review_context",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_source_sampling_review_context.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_sampling_review.md",
+        "id": "source-sampling-context-definition-binding-v2",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_context_definition_binding_v2",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_source_sampling_context_definition_binding_v2.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_sampling_review.md",
+        "id": "source-sampling-context-definition-review-v2",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_context_definition_review_v2",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_source_sampling_context_definition_review_v2.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_sampling_review.md",
+        "id": "source-sampling-review",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_review",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_source_sampling_review.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_sampling_definition_binding_v2.md",
+        "id": "source-sampling-definition-binding-v2",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_definition_binding_v2",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_source_sampling_definition_binding_v2.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_sampling_definition_binding_v2.md",
+        "id": "source-sampling-definition-review-v2",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_definition_review_v2",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_source_sampling_definition_review_v2.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_training_v2.md",
+        "id": "compact-content-persistent-runtime-v1",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_runtime_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_completion_budget_v1.md",
+        "id": "compact-content-completion-budget-v2",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_completion_budget_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_training_v2.md",
+        "id": "compact-content-persistent-runtime-v2",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_runtime_v2",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_completion_budget_v1.md",
+        "id": "compact-content-completion-budget-v3",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_completion_budget_v3",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_completion_budget_v1.md",
+        "id": "compact-content-branch-selection-v1",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_branch_selection_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_norm_definition_adapter.md",
+        "id": "norm-definition-graph-adapter",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.corpus_norm_definition_adapter",
+        "ownership_role": "existing_single_owner",
+        "owning_test": {
+          "bytes": 64310,
+          "path": "tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py",
+          "sha256": "65e048cb503a2c5532e2ad65cce02a8e61de52ac89602cdf811eda224ae1f3b4"
+        },
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_compact_content_completion_budget_v1.md",
+        "id": "compact-content-persistent-runtime-v3",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_runtime_v3",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_compact_content_persistent_runtime_v3.py",
+          "tests/unit/logic/autoformal/test_legal_compact_content_persistent_runtime_v3_simulation.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_content_responses_v1.md",
+        "id": "norm-content-responses-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_content_responses_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_content_responses_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_content_adjudication_v1.md",
+        "id": "norm-content-adjudication-v1",
+        "many_sorted_candidate_syntax_v3": {
+          "all_three_fictional_references_syntax_valid": true,
+          "evidence_id": "many-sorted-complete-candidate-syntax-v3-20261114",
+          "legacy_mixed_refusals_preserved": true,
+          "legal_meaning_or_proof_authority": false,
+          "model_or_original_parent_integration_qualified": false,
+          "new_cases": 32,
+          "profile": "unreviewed-complete-norm-candidate-syntax/v3",
+          "source_only_passes": 324
+        },
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_content_adjudication_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_content_adjudication_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_content_declaration_v1.md",
+        "id": "norm-content-declaration-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_content_declaration_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_content_declaration_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_content_declaration_binding_v1.md",
+        "id": "norm-content-declaration-binding-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_content_declaration_binding_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_content_declaration_binding_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_definition_applicability_v1.md",
+        "id": "norm-definition-applicability-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_norm_definition_applicability_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_norm_definition_applicability_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "id": "source-typed-norm-join",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_typed_norm_join_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_counted_frame_v1.md",
+        "id": "counted-relation-binding-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_counted_relation_binding_v1",
+        "ownership_role": "versioned_semantic_consumer_of_unchanged_pinned_counted_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_counted_frame_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_norm_scope_v1.md",
+        "id": "source-norm-scope-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_source_norm_scope_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_definition_use_lake_v2.md",
+        "id": "parent-bound-norm-lake-v1",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_corpus_parent_bound_norm_lake_v1",
+        "ownership_role": "versioned_parent_input_consumer_of_unchanged_pinned_lake_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_legal_corpus_parent_bound_norm_lake_v1.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_relational_graph_v1.md",
+        "id": "semantic-graph",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_semantic_graph",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "candidate_ir_interface_v1": {
+          "compiler_executed": false,
+          "historical_supervisor_evidence_rewritten": false,
+          "logic_family_completeness_established": false,
+          "maximum_candidates": 8,
+          "maximum_request_bytes": 2097152,
+          "qualification_scope": "bounded_engineering_fixtures_only",
+          "schema": "legal-candidate-ir-interface-request/v1",
+          "source_or_semantic_graph_admission": false,
+          "training_executed": false
+        },
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_relational_norm_v1.md",
+        "id": "relational-norm-fragment",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_relational_norm_v1",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "docs/autoencoders/legal_original_text_roundtrip.md",
+        "id": "legal-original-text-roundtrip",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.ir_legal_text_roundtrip",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_relational_norm_v1.md",
+        "id": "native-family-lean-renderer",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.native_family_lean_emitters",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md",
+        "id": "conditions-fullspan-margin-v1",
+        "owner_module": "ipfs_datasets_py.logic.legal_ir.conditions_fullspan_margin_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/legal_ir/test_conditions_fullspan_margin_v1.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "agent_owner_goal_control_recovery": {
+          "api": [
+            "plan_agent_turn_recovery_v1",
+            "plan_agent_turn_recovery_v2"
+          ],
+          "cli": "scripts/ops/legal_ir/run_autoformal_supervisor.py agent-turn-recovery",
+          "evidence": {
+            "bytes": 3809,
+            "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/Phase8-existing-native-CI-trigger-repair-private-v01/coordination-full-goal-v02/actual-agent-owner-goal-control-recovery-local67-v01.json",
+            "sha256": "63edb176fb3c13612c7a82b23fcfaab7350cdd008dd5e1836d9bb2672311ea6d"
+          },
+          "publication_status": "local_uncommitted",
+          "qualification": "67 current-checkout unit/CLI cases plus 151 subtests passed; broader regression suite unqualified after dependency and memory failures.",
+          "scope": "Local metadata scheduling and owner-reconciliation requests only; no live goal mutation, dispatch, retry, Native Lean, legal or corpus admission.",
+          "task_and_component_population_unchanged": true
+        },
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_ir_supervisor_task_catalog_20261016.md",
+        "id": "supervisor-handoff-preflight",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.supervisor_loop",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/test_supervisor_handoff_execution_packet.py",
+          "tests/unit/logic/test_supervisor_representation_cell_amendment.py",
+          "tests/unit/logic/test_programme_work_execution_packet.py",
+          "tests/unit/logic/test_legal_ir_supervisor_contract.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_span_conditions_fullspan_training_v1.md",
+        "id": "conditions-fullspan-f18-four-tensor-training-v1",
+        "optimizer_recipe_metadata_component_id": "conditions-fullspan-f18-optimizer-recipe-metadata-v1",
+        "owner_adoption_generation": {
+          "evidence_id": "conditions-fullspan-existing-owner-adoption-20261027-01",
+          "numerical_frameworks_imported": false,
+          "owning_test_sha256": "80d1e08b5c88a87e81f4df7ce50f05a0add56dc0dd5096df5a1c8dd0da26eb6b",
+          "product_source_sha256": "5a58364c47b14936bf726f6ca14d115607935014ccb8dc00f402e32c267f729a",
+          "public_commit": "7b5cfb016defc52528689fe80df6f8de7bba1dc2",
+          "pure_metadata_cases": 5,
+          "pure_metadata_phases": 15,
+          "retained_worker7_is_original_closed_qualification": false
+        },
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_conditions_fullspan_training_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_conditions_fullspan_training_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_span_conditions_fullspan_training_v1.md",
+        "id": "conditions-fullspan-f18-optimizer-recipe-metadata-v1",
+        "immutable_base_component_id": "conditions-fullspan-f18-four-tensor-training-v1",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_conditions_fullspan_optimizer_recipe_v1",
+        "ownership_role": "distinct_metadata_contract_in_existing_optimizer_owner_family",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_conditions_fullspan_optimizer_recipe_v1.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_span_conditions_fullspan_training_v1.md",
+        "id": "conditions-fullspan-f18-four-tensor-training-v2",
+        "immutable_base_component_id": "conditions-fullspan-f18-four-tensor-training-v1",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_conditions_fullspan_training_v2",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_conditions_fullspan_training_v2.py"
+        ],
+        "recipe_component_id": "conditions-fullspan-f18-optimizer-recipe-metadata-v1",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "id": "source-span-consumer-binding",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_consumer_binding",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_consumer_binding.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": true,
+        "exact_formal_content_identity": {
+          "canonical_postimages_installed": true,
+          "canonical_pytest_rerun": false,
+          "evidence_id": "legal-proof-formal-content-private103-20261111",
+          "functions": 46,
+          "new_cases": 24,
+          "new_native_Lean_or_scientific_admission": false,
+          "old_cases": 79,
+          "private_pytest_cases": 103
+        },
+        "exact_json_context_identity": {
+          "boundaries": 3,
+          "direct_cases": 45,
+          "evidence_id": "legal-proof-cache-json-context-direct45-20261111",
+          "full_owning79_pytest_qualified": false,
+          "model_quality_or_statutory_admission": false,
+          "native_Lean_execution": false,
+          "new_cases": 24,
+          "unchanged_cases": 21
+        },
+        "id": "kernel-proof-evidence-integrity",
+        "owner_module": "ipfs_datasets_py.logic.backends.kernel.lean",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/integration/logic/backends/test_kernel_backends.py",
+          "tests/unit/logic/legal_ir/test_proof_cache.py",
+          "tests/unit/logic/test_duckdb_proof_migration.py",
+          "tests/unit/logic/test_duckdb_proof_store.py"
+        ],
+        "related_owner_paths": [
+          "ipfs_datasets_py/logic/legal_ir/proof_cache.py",
+          "ipfs_datasets_py/logic/common/duckdb_proof_migration.py",
+          "ipfs_datasets_py/logic/common/duckdb_proof_store.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "native-ast-preservation",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_native_ast_preservation",
+        "ownership_role": "existing_single_owner",
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "native-ast-preservation-executor",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_native_ast_preservation_native",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-rich-retrieval-context",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_structured_retrieval",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-relation-declarations",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_relation_declarations",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-train-relation-masks",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_relation_mask_handoff",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-joint-retriever",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_joint_retrieval",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "extended-source-withheld-decompiler",
+        "owner_module": "ipfs_datasets_py.logic.legal_ir.extended_decompiler",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "extended-controlled-language-compiler",
+        "owner_module": "ipfs_datasets_py.logic.legal_ir.extended_compiler",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "sampled-validation-storage-recovery",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_resource_recovery",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "owned-validation-no-child-native-closed-inspection",
+        "owner_module": "scripts.ops.legal_ir.run_owned_validation",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "Qwen25_candidate_capacity": {
+          "evidence_id": "pinned-qwen25-complete-rich-capacity-20261114",
+          "fitting_queries": 3,
+          "query_denominator": 3,
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "runtime_qualified": false
+        },
+        "compatibility_dependency": false,
+        "id": "reviewed-decoder-numerical-worker",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py",
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py",
+          "tests/unit/logic/test_autoformal_campaign_training_inputs.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-component-cycle-preparation",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.training_cycle_inputs",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "complete_candidate_syntax_audit": {
+          "default_scope_unchanged": true,
+          "evidence_id": "complete-candidate-source-bound-producer-audit-20261114",
+          "independent_known_facts_required": true,
+          "legal_authority": false,
+          "new_cases": 19,
+          "original_parent_or_model_integration_qualified": false,
+          "profile": "unreviewed-complete-norm-candidate-syntax/v2",
+          "selected_passes": 67,
+          "unsupported_references_retained": true
+        },
+        "id": "reviewed-evaluation-and-retention",
+        "many_sorted_candidate_syntax_v3": {
+          "all_three_fictional_references_syntax_valid": true,
+          "evidence_id": "many-sorted-complete-candidate-syntax-v3-20261114",
+          "legacy_mixed_refusals_preserved": true,
+          "legal_meaning_or_proof_authority": false,
+          "model_or_original_parent_integration_qualified": false,
+          "new_cases": 32,
+          "profile": "unreviewed-complete-norm-candidate-syntax/v3",
+          "source_only_passes": 324
+        },
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_evaluation_artifacts",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py"
+        ],
+        "status": "focused_tests_qualified",
+        "trusted_parent_candidate_syntax_20261114": {
+          "current_resource_or_model_profile_approved": false,
+          "evidence_id": "trusted-original-parent-complete-candidate-audit-20261114",
+          "legal_or_proof_authority": false,
+          "new_cases": 36,
+          "packet_schemas_changed": false,
+          "parent_schema": "reviewed-source-evaluation-parent/v3",
+          "physical_parent_v3_qualified": false,
+          "source_only_passes": 233,
+          "supervisor_adoption_qualified": false,
+          "trusted_runtime_only": true
+        }
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-original-parent-inference",
+        "mixed_rich_v4_implementation": {
+          "metadata_original_storage_finalization_passed": true,
+          "metadata_pytest_bodies_passed": 23,
+          "metadata_runtime_cohort_qualified": true,
+          "physical_cases_executed": 0,
+          "physical_completed_pytest_cases": 4,
+          "physical_qualification_evidence": "workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-rich-cli-isolated-fixture-source-v01/qualification-summary.json",
+          "physical_qualification_scope": "four_independently_closed_single_case_original_owners",
+          "physical_rss_refusal_preserved": true,
+          "production_implementation_changed": false,
+          "progress_evidence": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-mixed-rich-cli-source-v01/progress-summary.json",
+          "readmission_evidence": "workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-mixed-rich-cli-source-v01/readmission-summary.json",
+          "request_schema": "reviewed-source-evaluation-request/v4",
+          "runtime_qualified": true,
+          "whole_owning_file_qualified": false
+        },
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_inference",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified",
+        "trusted_parent_candidate_syntax_20261114": {
+          "current_resource_or_model_profile_approved": false,
+          "evidence_id": "trusted-original-parent-complete-candidate-audit-20261114",
+          "legal_or_proof_authority": false,
+          "new_cases": 36,
+          "packet_schemas_changed": false,
+          "parent_schema": "reviewed-source-evaluation-parent/v3",
+          "physical_parent_v3_qualified": false,
+          "source_only_passes": 233,
+          "supervisor_adoption_qualified": false,
+          "trusted_runtime_only": true
+        }
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-supervisor-dispatch",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.supervisor_dispatch",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "reviewed-mixed-sort-admission-v3",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_reviewed_norm_admission_v3",
+        "ownership_role": "explicit_versioned_successor",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "released-reconciliation-ledger-archival",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_ledger_archival",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_ledger_archival.py"
+        ],
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_graph_exchange.md",
+        "id": "legal-release-coordinator",
+        "local_replay_scope": {
+          "actual_Native_cases": 0,
+          "canonical_dependencies": 209,
+          "canonical_help_smokes": 2,
+          "canonical_pytest_cases": 0,
+          "new_private_cases": 20,
+          "optional_native_positive_qualified": false,
+          "private_software_cases": 45,
+          "profile": "reviewed-norm-v2-local-replay/v1",
+          "release_ready": false,
+          "unchanged_private_cases": 25
+        },
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_corpus_release_cli.py"
+        ],
+        "physical_definition_realization_bridge_20261120": {
+          "A_Source_epoch": "4cb7b26b08dc428264d8681f3a6b13f6dd9d25656bbed2b89b07155212548538",
+          "A_and_R_opaque_classes_and_factories_are_distinct": true,
+          "A_ordinary_cases": 25,
+          "R_Source_epoch": "e13951d5af86367283ca16f4698fce39e9ffa541dd3fd9a3b2bb70577eaea493",
+          "R_ordinary_cases": 32,
+          "actual_Native": "PENDING",
+          "all_authority_false": true,
+          "each_owner_retains_its_existing_opaque_factory": true,
+          "evaluation_gold_mask": 0,
+          "evidence_id": "physical-definition-realization-bridge-ordinary-software-Native-pending-20261120",
+          "evidence_index": {
+            "bytes": 32191,
+            "path": "/tmp/codex-origin-main-reconciliation-20261118-gytue816/ordinary-main-epoch-v01/Phase4-current-source-owner-review-v01/physical-definition-realization-bridge-four-guide-proposal-v02/physical-definition-realization-bridge-evidence-index-v02.json",
+            "sha256": "9e7b7b535cd30456926e1aa2231d5756aea7fa5bcb41df19b3e78bb37b329338"
+          },
+          "original_A_parent_handle_passed_directly_to_physical_facade": true,
+          "preparation_collector": "ordinary_metadata_failure_a709_then_startup56_observation42d3_only",
+          "protocol_A4_to_internal_native5_not_flag_alias": true,
+          "repaired_collector_pass_observed": false,
+          "status": "selected_ordinary_software_qualified_actual_Native_PENDING",
+          "training_mask": 0
+        },
+        "producer_wire_profile_scope": {
+          "actual_Native_cases": 0,
+          "canonical_dependencies": 208,
+          "canonical_pytest_cases": 0,
+          "closure_owning_cases": 45,
+          "combined_private_cases": 103,
+          "metadata_profile": "hf-default-parquet-envelope/v1",
+          "producer_owning_cases": 58,
+          "release_ready": false
+        },
+        "related_owner_paths": [
+          "scripts/ops/legal_ir/validate_uscode_corpus_release.py",
+          "ipfs_datasets_py/processors/legal_data/uscode_hf_release.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": true,
+        "guide": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_graph_exchange.md",
+        "id": "uscode-hf-release-packaging",
+        "owner_module": "ipfs_datasets_py.processors.legal_data.uscode_hf_release",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/processors/legal_data/test_uscode_hf_release.py",
+          "tests/unit/scripts/test_build_uscode_full_hf_release.py"
+        ],
+        "status": "implementation_present"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "source-representation-lane-bindings",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_lane_bundle",
+        "ownership_role": "existing_single_owner",
+        "scope": "364 full five-file cases; explicit composition DATA lane binds six actual GTE complete formal parents. No reviewed fit or legal quality.",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "native384-production-receipts",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_embedding_production",
+        "ownership_role": "existing_single_owner",
+        "scope": "270 full owning-file cases; actual92 chunk vectors cover6 complete formal inputs. Raw512 profile unchanged; no parent embedding or semantic-quality claim.",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "source-embedding-numerical-composition",
+        "owner_module": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_richer_embeddings",
+        "ownership_role": "existing_single_owner",
+        "scope": "Fixed complete byte-weighted mean/L2/float32 baseline; 364 whole five-file cases, six actual fictional formal parent vectors; no training or quality claim.",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "complete-norm-payload-metrics",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_semantic_metrics",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py"
+        ],
+        "status": "focused_tests_qualified",
+        "task_ids": [
+          "LIR-17",
+          "LIR-20"
+        ],
+        "trusted_parent_candidate_syntax_20261114": {
+          "current_resource_or_model_profile_approved": false,
+          "evidence_id": "trusted-original-parent-complete-candidate-audit-20261114",
+          "legal_or_proof_authority": false,
+          "new_cases": 36,
+          "packet_schemas_changed": false,
+          "parent_schema": "reviewed-source-evaluation-parent/v3",
+          "physical_parent_v3_qualified": false,
+          "source_only_passes": 233,
+          "supervisor_adoption_qualified": false,
+          "trusted_runtime_only": true
+        }
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "official-document-views",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.legal_official_document_views",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified"
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "trusted-feedback-weight-updates",
+        "owner_module": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.trusted_feedback_trainer",
+        "ownership_role": "existing_single_owner",
+        "status": "focused_tests_qualified",
+        "task_ids": [
+          "LIR-22"
+        ]
+      },
+      {
+        "compatibility_dependency": false,
+        "id": "complete-source-context-evidence-review",
+        "owner_module": "ipfs_datasets_py.logic.autoformal.corpus_source_review",
+        "ownership_role": "existing_single_owner",
+        "owning_tests": [
+          "tests/unit/logic/autoformal/test_corpus_source_review.py"
+        ],
+        "status": "implementation_present"
+      }
+    ]
+  },
+  "remaining_private_bytes": 82611,
+  "source": {
+    "bytes": 2598747,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-whole-objective-gap-selection-v01/exact-published-Guide682-v01/docs__work_catalog.json.DATA",
+    "sha256": "1d6f4444bb094a705d951d4fda3d376ca05e32dabb3dcf5519c09d1ce768cdc5"
+  }
+}

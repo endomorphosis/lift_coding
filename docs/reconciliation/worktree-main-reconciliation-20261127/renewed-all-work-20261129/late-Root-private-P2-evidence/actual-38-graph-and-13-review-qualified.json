@@ -1,0 +1,629 @@
+{
+  "Native": false,
+  "actual_counted_parent_review_cases": 13,
+  "actual_graph_owner_cases": 38,
+  "all_parent_sessions_reaped": true,
+  "exact_changed_paths": [
+    "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py",
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py",
+    "tests/fixtures/legal_ir/reviewed_graph_dependency_owner_86cb7c3b.py.DATA",
+    "tests/unit/logic/autoformal/test_legal_graph_dependencies.py",
+    "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py"
+  ],
+  "first_count_check": "The first pre-run roster assertion used a function count. The actual collect roster supplied parametrized cases before run.",
+  "fixture_correction": "Added the original digest-pinned reviewed graph source as test data and materialized the already-tracked dynamically loaded fixtures.",
+  "full_statutory_review": false,
+  "held_V1_assessment_RUN_executed": false,
+  "historical_fixture": {
+    "bytes": 12974,
+    "commit": "96bcee21651763994c2fb7f5e631594924547f78",
+    "path": "tests/fixtures/legal_ir/reviewed_graph_dependency_owner_86cb7c3b.py.DATA",
+    "sha256": "86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8"
+  },
+  "model": false,
+  "parent": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "published": false,
+  "runs": {
+    "graph-observation-final": {
+      "errors": 0,
+      "failed": 0,
+      "failed_cases": [],
+      "junit": {
+        "bytes": 7391,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-final/junit.xml",
+        "sha256": "41941f106dcf6a1995ffaa23cfe1628dbde731e4ea6d0edfc2949958e3484908"
+      },
+      "ordered_roster_sha256": "26f50c8f4dc873a7d8e86e0fa6dbabc0230ffacd9d55eb18947d107d64b2e6c1",
+      "passed": 38,
+      "phases": {
+        "collect": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": [
+              {
+                "bytes": 17461,
+                "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+              }
+            ]
+          },
+          "elapsed": 1.650602439418435,
+          "observer": {
+            "bytes": 6957,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-final/actual-observer.json",
+            "sha256": "1b3c14d5ce805e86a91cf04e37090e43e0519a38ec525da1a267e7b91d0fb3b7"
+          },
+          "output": {
+            "bytes": 4877,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-final/output.log",
+            "sha256": "d1b835409d015e72cbdd7b89e22324b5cd97af4c79031d8cda7b4b709e4f881f"
+          },
+          "peak_RSS": 48144384,
+          "terminal": {
+            "bytes": 29652,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-final/terminal.json",
+            "sha256": "88e49133d26b85aeabd571952d4823a60a693e9ad4f65638089791e44ac71ec3"
+          }
+        },
+        "run": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/corpus_graph.py": [
+              {
+                "bytes": 20583,
+                "sha256": "8a1dc03ee39962baf784ac780ed2c8286b8e2e3998ec6677db281e81adc04409"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": [
+              {
+                "bytes": 17461,
+                "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+              }
+            ]
+          },
+          "elapsed": 4.842472651042044,
+          "observer": {
+            "bytes": 14978,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-final/actual-observer.json",
+            "sha256": "05d89a7131242f783de1def2c8cc58d0e2d7c1efb9ff09e3d05900c27b2d6eaf"
+          },
+          "output": {
+            "bytes": 7055,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-final/output.log",
+            "sha256": "85372502dd12b859b764d59326c2622fba09bab5ead52c8a9064a2dc2024d57e"
+          },
+          "peak_RSS": 56135680,
+          "terminal": {
+            "bytes": 29703,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-final/terminal.json",
+            "sha256": "c2c28188691907d3dcfcbaaec356ce39ffa1f6cec0ae74cdd59770615d93013c"
+          }
+        }
+      },
+      "plan": {
+        "bytes": 13348,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/current-norm-graph-rebind-source-plan-v02.json",
+        "sha256": "df8a75fcad4df49c79bf6a88cecf1a2209457be12410c63d17f9a49aacd73907"
+      },
+      "skipped": 0
+    },
+    "graph-observation-green": {
+      "errors": 0,
+      "failed": 0,
+      "failed_cases": [],
+      "junit": {
+        "bytes": 7391,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-green/junit.xml",
+        "sha256": "8d35e36f27b11db50bbc94b1cef5b46f8440e00a9c6a42536be26c36825fde02"
+      },
+      "ordered_roster_sha256": "26f50c8f4dc873a7d8e86e0fa6dbabc0230ffacd9d55eb18947d107d64b2e6c1",
+      "passed": 38,
+      "phases": {
+        "collect": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": [
+              {
+                "bytes": 17461,
+                "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+              }
+            ]
+          },
+          "elapsed": 1.6314999107271433,
+          "observer": {
+            "bytes": 6957,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-green/actual-observer.json",
+            "sha256": "1b3c14d5ce805e86a91cf04e37090e43e0519a38ec525da1a267e7b91d0fb3b7"
+          },
+          "output": {
+            "bytes": 4877,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-green/output.log",
+            "sha256": "3d02055726a1fcd665aab88fefa2c08f563ee83aaa3b7666cfc4cb6bedc581b3"
+          },
+          "peak_RSS": 47972352,
+          "terminal": {
+            "bytes": 7185,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-green/terminal.json",
+            "sha256": "45191b939a3b43481677426f1f4bed61e1104978046446a008e0f965d9a8b4ff"
+          }
+        },
+        "run": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/corpus_graph.py": [
+              {
+                "bytes": 20583,
+                "sha256": "8a1dc03ee39962baf784ac780ed2c8286b8e2e3998ec6677db281e81adc04409"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": [
+              {
+                "bytes": 17461,
+                "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+              }
+            ]
+          },
+          "elapsed": 4.840141944587231,
+          "observer": {
+            "bytes": 14978,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-green/actual-observer.json",
+            "sha256": "05d89a7131242f783de1def2c8cc58d0e2d7c1efb9ff09e3d05900c27b2d6eaf"
+          },
+          "output": {
+            "bytes": 7055,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-green/output.log",
+            "sha256": "3c32493347150cbf4cb13a264215c5ca2f5a96f1edf59120e028963e64ee6284"
+          },
+          "peak_RSS": 56246272,
+          "terminal": {
+            "bytes": 7234,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-green/terminal.json",
+            "sha256": "afbaa9065095802bc62152418b1190bcfef2395fb8dfb5534391095a05fff6b4"
+          }
+        }
+      },
+      "plan": {
+        "bytes": 2600,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/current-graph-observation-green-source-plan.json",
+        "sha256": "0e0a8fd7d4ea8d3c77316342f5fc26efc6c6a79d6111ced59e132edef86ba993"
+      },
+      "skipped": 0
+    },
+    "graph-observation-red": {
+      "errors": 0,
+      "failed": 2,
+      "failed_cases": [
+        "tests/unit/logic/autoformal/test_legal_graph_dependencies.py::test_invalidation_decision_and_report_share_same_observations[artifact]",
+        "tests/unit/logic/autoformal/test_legal_graph_dependencies.py::test_invalidation_decision_and_report_share_same_observations[pin]"
+      ],
+      "junit": {
+        "bytes": 9749,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-red/junit.xml",
+        "sha256": "c861e5eac15cfd3d6b21ad8bc8aea01f3a2834b8a59669cc1164e22454a6f8fc"
+      },
+      "ordered_roster_sha256": "26f50c8f4dc873a7d8e86e0fa6dbabc0230ffacd9d55eb18947d107d64b2e6c1",
+      "passed": 36,
+      "phases": {
+        "collect": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 19638,
+                "sha256": "eba3bc49bf9f88a660ce9d0d6947f99c603c44a8fc3379d001d31cfe77f98afa"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": [
+              {
+                "bytes": 17461,
+                "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+              }
+            ]
+          },
+          "elapsed": 3.1582245165482163,
+          "observer": {
+            "bytes": 6957,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-red/actual-observer.json",
+            "sha256": "4fdd3b26ef2788a6c95d4e39a216930d9d2ce6dc5bb93b44e17780505cc4bdff"
+          },
+          "output": {
+            "bytes": 4875,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-red/output.log",
+            "sha256": "49ca67ffed4adfee190bdc09954bc4177c57b340fd099551e343a525a66dacbd"
+          },
+          "peak_RSS": 50405376,
+          "terminal": {
+            "bytes": 6050,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-graph-observation-red/terminal.json",
+            "sha256": "620ced237f51d4715b390f534f67b3ccce29cabd226433b11a1bb07510980689"
+          }
+        },
+        "run": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/corpus_graph.py": [
+              {
+                "bytes": 20583,
+                "sha256": "8a1dc03ee39962baf784ac780ed2c8286b8e2e3998ec6677db281e81adc04409"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 19638,
+                "sha256": "eba3bc49bf9f88a660ce9d0d6947f99c603c44a8fc3379d001d31cfe77f98afa"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": [
+              {
+                "bytes": 17461,
+                "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+              }
+            ]
+          },
+          "elapsed": 7.357708059251308,
+          "observer": {
+            "bytes": 14978,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-red/actual-observer.json",
+            "sha256": "e1c0133a556448fd988ed935ef126d78fe1a914be3b6498ef844a1b16ee64271"
+          },
+          "output": {
+            "bytes": 9005,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-red/output.log",
+            "sha256": "c3db139c8d1c5e2811e94947a203cb2906d04da226e6f19f58f790778b104efe"
+          },
+          "peak_RSS": 56078336,
+          "terminal": {
+            "bytes": 6096,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-graph-observation-red/terminal.json",
+            "sha256": "3499edab92704e0e85fc541b2a5ef53b4f61fecf48109fe475d2a65a7aff4aa9"
+          }
+        }
+      },
+      "plan": {
+        "bytes": 1178,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/current-graph-observation-red-source-plan.json",
+        "sha256": "ed321cc59c723b210fd58c5ea5160abd1af866da93dee69ca80a2385c9a90a6f"
+      },
+      "skipped": 0
+    },
+    "norm-graph-rebind": {
+      "errors": 0,
+      "failed": 9,
+      "failed_cases": [
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_genuine_occurrence_obligations_and_dependency_graph",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_reuse_fingerprint_matches_original_snapshot_without_encoder",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_reuse_last_producer_cannot_change_retained_manifest",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_dependency_binding_refuses_changed_source_and_origin[changed_bytes-first-use]",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_dependency_binding_refuses_changed_source_and_origin[changed_bytes-after-first-use]",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_dependency_binding_refuses_changed_source_and_origin[obsolete_reviewed_source-first-use]",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_dependency_binding_refuses_changed_source_and_origin[obsolete_reviewed_source-after-first-use]",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_dependency_binding_refuses_changed_source_and_origin[foreign_origin-first-use]",
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py::test_parent_review_dependency_binding_refuses_changed_source_and_origin[foreign_origin-after-first-use]"
+      ],
+      "junit": {
+        "bytes": 11745,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind/junit.xml",
+        "sha256": "2905ae1df93900a0cf97a67e3b067e3003c386a4b929a35fe478ce6c3ba78b34"
+      },
+      "ordered_roster_sha256": "5c606d043e8b3a7c315766cadfd0b5a1085ef2ef2c20b35377b64a78822e250e",
+      "passed": 4,
+      "phases": {
+        "collect": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 44109,
+                "sha256": "6ee10b13fdc9244fba85d406c62987fdc4b5b45d2d2215f177fdc1c5f9b4f918"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": [
+              {
+                "bytes": 78516,
+                "sha256": "52958771b2f93f5ac846bd5b3d106defe29d106addf5b75e4e6bbc22560f2f26"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 62492,
+                "sha256": "57ef5e4fe889ffe509f1920c0760c44e3681addc610d09ea9b0e137a28471672"
+              }
+            ]
+          },
+          "elapsed": 2.036608167923987,
+          "observer": {
+            "bytes": 3714,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-norm-graph-rebind/actual-observer.json",
+            "sha256": "f7896257689a49b89dc188234d013c880dba13a42d57ea3a804605668e1e4970"
+          },
+          "output": {
+            "bytes": 2210,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-norm-graph-rebind/output.log",
+            "sha256": "e08c59cd1b840de1115833a87f7eb5034a00ec5e3af1e51a72a13423638ed4fc"
+          },
+          "peak_RSS": 59215872,
+          "terminal": {
+            "bytes": 16058,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-norm-graph-rebind/terminal.json",
+            "sha256": "5a94167905ac83fd0f596ebf03b3ab51b604f32f4a32927053b7a00a917b9ef5"
+          }
+        },
+        "run": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": [
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 44109,
+                "sha256": "6ee10b13fdc9244fba85d406c62987fdc4b5b45d2d2215f177fdc1c5f9b4f918"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": [
+              {
+                "bytes": 78516,
+                "sha256": "52958771b2f93f5ac846bd5b3d106defe29d106addf5b75e4e6bbc22560f2f26"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 62492,
+                "sha256": "57ef5e4fe889ffe509f1920c0760c44e3681addc610d09ea9b0e137a28471672"
+              }
+            ]
+          },
+          "elapsed": 6.045089732855558,
+          "observer": {
+            "bytes": 8052,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind/actual-observer.json",
+            "sha256": "7dd8252fe06bd4d080ac6bf12637d64fa535884362d51987aa870b63fde9e2eb"
+          },
+          "output": {
+            "bytes": 12282,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind/output.log",
+            "sha256": "b2138987855325dd03c34b6994167a894888ba9a92dc47a5d5dfb0fa29d5ce89"
+          },
+          "peak_RSS": 77320192,
+          "terminal": {
+            "bytes": 16078,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind/terminal.json",
+            "sha256": "f31bf855dc30db4c94e59e3c1d50b7034ad936c9df86ed1cddd4ea5e9c6c28d1"
+          }
+        }
+      },
+      "plan": {
+        "bytes": 3525,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/current-norm-graph-rebind-source-plan.json",
+        "sha256": "fea38480f4fc0721abfe8e6150786c6b2e4bae3d3ee49a23c5aa5ad6c764ed07"
+      },
+      "skipped": 0
+    },
+    "norm-graph-rebind-v02": {
+      "errors": 0,
+      "failed": 0,
+      "failed_cases": [],
+      "junit": {
+        "bytes": 2891,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind-v02/junit.xml",
+        "sha256": "a3c2ebfa3efd6f8adb11d0aa498272ddcbc648bd573fec42d72ef34fd690d4d6"
+      },
+      "ordered_roster_sha256": "5c606d043e8b3a7c315766cadfd0b5a1085ef2ef2c20b35377b64a78822e250e",
+      "passed": 13,
+      "phases": {
+        "collect": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 44109,
+                "sha256": "6ee10b13fdc9244fba85d406c62987fdc4b5b45d2d2215f177fdc1c5f9b4f918"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": [
+              {
+                "bytes": 78657,
+                "sha256": "193b187e2bf0d913d250670e6fe9b420f8032d5e92ecba5f8c294b67cfc55c6f"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 62492,
+                "sha256": "57ef5e4fe889ffe509f1920c0760c44e3681addc610d09ea9b0e137a28471672"
+              }
+            ]
+          },
+          "elapsed": 2.0537290247157216,
+          "observer": {
+            "bytes": 3714,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-norm-graph-rebind-v02/actual-observer.json",
+            "sha256": "3cdcbce4bbaece65553f28e4509d309e6f4d8f1e65a685caa9d8e6ecf42d7f33"
+          },
+          "output": {
+            "bytes": 2214,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-norm-graph-rebind-v02/output.log",
+            "sha256": "604d9500f553a4cc5f6c6a03ff96ab98d5c3331010144f1e5b57444fd3a97e84"
+          },
+          "peak_RSS": 59228160,
+          "terminal": {
+            "bytes": 33565,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-collect-norm-graph-rebind-v02/terminal.json",
+            "sha256": "c4d8fa260aea21a74554f25cd32ff4135d0d413276b0905f8b2a5265a1e20f50"
+          }
+        },
+        "run": {
+          "compile_inputs": {
+            "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": [
+              {
+                "bytes": 20174,
+                "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": [
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              },
+              {
+                "bytes": 61235,
+                "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+              }
+            ],
+            "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 44109,
+                "sha256": "6ee10b13fdc9244fba85d406c62987fdc4b5b45d2d2215f177fdc1c5f9b4f918"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": [
+              {
+                "bytes": 78657,
+                "sha256": "193b187e2bf0d913d250670e6fe9b420f8032d5e92ecba5f8c294b67cfc55c6f"
+              }
+            ],
+            "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py": [
+              {
+                "bytes": 62492,
+                "sha256": "57ef5e4fe889ffe509f1920c0760c44e3681addc610d09ea9b0e137a28471672"
+              }
+            ]
+          },
+          "elapsed": 82.0036372486502,
+          "observer": {
+            "bytes": 8045,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind-v02/actual-observer.json",
+            "sha256": "8e5cf6989b73cdb2276b27b9146e404cb12067abb4aafe0d7cf4c6b3707ec12d"
+          },
+          "output": {
+            "bytes": 3197,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind-v02/output.log",
+            "sha256": "abd0601401a90856791ee80ba5b4f87fc807c0a0b5857351cfda8797eac14380"
+          },
+          "peak_RSS": 181088256,
+          "terminal": {
+            "bytes": 33586,
+            "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/ordinary-run-norm-graph-rebind-v02/terminal.json",
+            "sha256": "ec56d6872f969f7eae6c36f556d89b7b6429ac093c20ea2ab21b957e9fa94f9a"
+          }
+        }
+      },
+      "plan": {
+        "bytes": 13348,
+        "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/current-norm-graph-rebind-source-plan-v02.json",
+        "sha256": "df8a75fcad4df49c79bf6a88cecf1a2209457be12410c63d17f9a49aacd73907"
+      },
+      "skipped": 0
+    }
+  },
+  "schema": "Guide690.P2.graph-invalidation-observation-qualification/v1",
+  "status": "private_graph_and_review_dependents_qualified",
+  "tested_source_plan": {
+    "bytes": 13348,
+    "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/current-norm-graph-rebind-source-plan-v02.json",
+    "sha256": "df8a75fcad4df49c79bf6a88cecf1a2209457be12410c63d17f9a49aacd73907"
+  },
+  "tested_tree": "4930915ea076f565fc5eb07e6d9f5362bf55c93a"
+}

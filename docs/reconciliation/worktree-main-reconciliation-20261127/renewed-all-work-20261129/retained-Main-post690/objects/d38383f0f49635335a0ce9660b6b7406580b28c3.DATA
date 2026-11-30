@@ -1,0 +1,111 @@
+{
+  "accounting": {
+    "all_prior_costs_retained": true,
+    "cached_input_and_authored_output_readback_bytes_before_this_final_proof_readback": 291474,
+    "cached_input_budget_bytes": 524288,
+    "cached_input_bytes_including_repeats_before_authored_output_readback": 279502,
+    "extra_body_follow": 0
+  },
+  "authenticated_inputs": [
+    {
+      "bytes": 61235,
+      "full9": [
+        66306,
+        84939841,
+        33024,
+        1,
+        1000,
+        1000,
+        61235,
+        1796004498809619930,
+        1796004498809619930
+      ],
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/owner.before.py.DATA",
+      "read_count": 2,
+      "sha256": "e03e7bf61f038a81d68acb3a4d475e3e13e6518e610ed31cd57dd65ccb687cfb",
+      "stable_before_after": true
+    },
+    {
+      "bytes": 78516,
+      "full9": [
+        66306,
+        84939842,
+        33024,
+        1,
+        1000,
+        1000,
+        78516,
+        1796004498841587501,
+        1796004498841587501
+      ],
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/owning_test.before.py.DATA",
+      "read_count": 2,
+      "sha256": "51f84d2cf50538fba108caa61716cdd4647dffeaa0a6a97f40fe3123efbeee30",
+      "stable_before_after": true
+    }
+  ],
+  "execution": {
+    "Git": 0,
+    "Native": 0,
+    "SDK": 0,
+    "SQL": 0,
+    "Source": 0,
+    "actual_bindings": null,
+    "actual_results": null,
+    "model": 0,
+    "network": 0,
+    "project_imports": 0,
+    "tests": 0
+  },
+  "fixture_assumptions": [
+    "Normal owning module already imports pytest/deepcopy/signatures and supplies owner/base/assessment helpers",
+    "The pending report remains admitted=False, review_count=0 and has a nonempty norm_readiness_blockers list as asserted by existing positive test",
+    "Real signature assessor completes once before each callback mutation",
+    "Normal actual import/collection/runtime closure must be bound by existing owner later"
+  ],
+  "fragment": {
+    "bytes": 1832,
+    "late_callback": "monkeypatch only signatures._assess_reviews; wrapper first calls retained real function, then mutates only original offered report, then returns the real result unchanged",
+    "message_compatibility": "Agreed with parent; production guard is parent-owned and not present in retained before body",
+    "mutation_fields": [
+      "admitted",
+      "review_count",
+      "norm_readiness_blockers"
+    ],
+    "nested_case": "append one fixture string to existing offered norm_readiness_blockers list in place",
+    "new_parent_methods": 1,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/offered-assessment-late-mutation-tests.FRAGMENT.py.DATA",
+    "proposed_exact_message": "offered norm review assessment changed during replay",
+    "required_exception_type": "ValueError",
+    "sha256": "1033e83094d913ee5742d3ee8c611614ed73caa72fd16be9806c2e462640fe54",
+    "static_parametrized_cases": 3
+  },
+  "literal_existing_api": {
+    "analogous_custody_test": "test_counted_review_validator_fences_offered_report_through_regeneration, test1005-1027, unchanged",
+    "arguments": "assessment_arguments(owner, data), test119-129; existing pinned inputs passed unchanged",
+    "base_fixture": "test187-189 calls existing materialize(owner); module-scoped",
+    "existing_positive": "test_preparation_and_pending_assessment_preserve_originals_and_every_obligation, test197-216, unchanged and separate",
+    "fixture_import": "signatures is the existing imported legal_graph_review module; existing owning-test import retained",
+    "initial_report": "assess(owner, data), test132-134; genuine owner.assess_norm_reviews_v1",
+    "owner_fixture": "test181-184 imports actual legal_norm_interpretation_review_v1; module-scoped",
+    "pending": "pending(owner, materialized), test105-116, deepcopies materialized and supplies unavailable registry/policy, no reviews",
+    "real_replay": "assess_norm_reviews_v1 owner lines370-415; _owners()[1] is legal_graph_review; real call review._assess_reviews at395-400",
+    "validator": "validate_norm_review_assessment_v1(report, *args, **kwargs), owner lines418-422",
+    "validator_before": "offered = _wire(report); regenerated = assess_norm_reviews_v1(*args, **kwargs); compare offered with _wire(regenerated)"
+  },
+  "metadata_correction": {
+    "change": "Removed unverified import line number only; no API, fixture, test, assertion, or source changes; prior proof retained",
+    "prior_proof_bytes": 5070,
+    "prior_proof_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/offered-assessment-late-mutation-tests.API-proof.json",
+    "prior_proof_sha256": "85519bdbf15180deda47fbf9168f4a6b5466f989cf6116e473f4867ed7fa1e36"
+  },
+  "preservation": {
+    "old_prefix": "No full post written or existing file modified; fragment starts with two newline bytes for append",
+    "old_tests_and_ast": "No edits; retained before file not mutated",
+    "owning_test_before_bytes": 78516,
+    "owning_test_before_sha256": "51f84d2cf50538fba108caa61716cdd4647dffeaa0a6a97f40fe3123efbeee30"
+  },
+  "schema": "private-normal-test-fragment-api-proof@1",
+  "scope": "One appended normal test fragment; no full owning-test post or product changes",
+  "status": "UNRUN; fragment syntax AST parsed only"
+}

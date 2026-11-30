@@ -1,0 +1,44 @@
+
+
+@pytest.mark.parametrize("late_mutation", [
+    "admitted", "review_count", "norm_readiness_blockers",
+])
+def test_norm_review_validator_fences_offered_caller_report_after_real_signature_assessment(
+        owner, base, monkeypatch, late_mutation):
+    data = pending(owner, base)
+    offered = assess(owner, data)
+    offered_before = deepcopy(offered)
+    inputs_before = deepcopy(data)
+    assert offered_before["admitted"] is False
+    assert offered_before["review_count"] == 0
+    assert offered_before["norm_readiness_blockers"]
+    args, kwargs = assessment_arguments(owner, data)
+    real_assess_reviews = signatures._assess_reviews
+    replay_calls = []
+    blocker = "fixture:offered-report-changed-after-real-assessment"
+
+    def assessed_then_mutated(*replay_args, **replay_kwargs):
+        result = real_assess_reviews(*replay_args, **replay_kwargs)
+        replay_calls.append("real_assess_reviews_returned")
+        if late_mutation == "admitted":
+            offered["admitted"] = True
+        elif late_mutation == "review_count":
+            offered["review_count"] += 1
+        else:
+            offered["norm_readiness_blockers"].append(blocker)
+        return result
+
+    monkeypatch.setattr(signatures, "_assess_reviews", assessed_then_mutated)
+    with pytest.raises(ValueError, match="^offered norm review assessment changed during replay$"):
+        owner.validate_norm_review_assessment_v1(offered, *args, **kwargs)
+
+    assert replay_calls == ["real_assess_reviews_returned"]
+    expected = deepcopy(offered_before)
+    if late_mutation == "admitted":
+        expected["admitted"] = True
+    elif late_mutation == "review_count":
+        expected["review_count"] += 1
+    else:
+        expected["norm_readiness_blockers"].append(blocker)
+    assert offered == expected
+    assert data == inputs_before

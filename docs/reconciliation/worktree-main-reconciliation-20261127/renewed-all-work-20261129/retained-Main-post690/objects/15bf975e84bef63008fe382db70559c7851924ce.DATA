@@ -1,0 +1,87 @@
+{
+  "actions": {
+    "canonical_source_reads": 0,
+    "git_mutation_fetch_network": 0,
+    "new_module_queue_controller": 0,
+    "next_unit_selected": false,
+    "project_import_tests_SDK_Native_model_SQL": 0,
+    "source_writes": 0
+  },
+  "costs": {
+    "all_historical_costs_preserved": true,
+    "blob_rereads": 0,
+    "body_input_bytes_charged": 2656360,
+    "exact_output_readback_bytes": "not recorded; no exact aggregate or unused-budget claim",
+    "ls_tree_metadata_output_bytes": 328,
+    "private_body_cap_bytes": 3145728,
+    "this_compact_written_before_final_stdout": true
+  },
+  "git_read_contract": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "blob_verification": "Full returned length and SHA1(blob <decimal-length> NUL + bytes) equal ls-tree identities; SHA256 computed on same bytes.",
+    "first_operation": "ls-tree -l -z exact three paths",
+    "no_optional_locks": true
+  },
+  "handoff": "No additional lookup or implementation is requested. Parent retains its actual single-case41 profile and full53 scope.",
+  "instructions_retained": [
+    "Use existing canonical owner and owning tests; no second implementation.",
+    "Engineering fixture, source/review admission, native build and model claims remain separate.",
+    "Current catalog hashes are navigation snapshots, not future qualification."
+  ],
+  "objects": [
+    {
+      "bytes": 1686,
+      "git_blob": "391fc951061a965e5da407bbc4127ccfb19e0dd1",
+      "mode": "100644",
+      "path": "ipfs_datasets_py/logic/autoformal/AGENTS.md",
+      "sha256": "1a5224005bb2a37763b3a707a7ce055c03aed42a33f07225d8015762d57236b7"
+    },
+    {
+      "bytes": 50885,
+      "git_blob": "f33c1ccdea4e979af8db7612b3eb8a8478359252",
+      "mode": "100644",
+      "path": "ipfs_datasets_py/logic/autoformal/README.md",
+      "sha256": "85681e0a1bc70f88e8dad49d5a895aa6488dd23ddf1657b122871feae978f4ca"
+    },
+    {
+      "bytes": 2603789,
+      "git_blob": "5ec3b2e2f6fa11a0240cb8a904a5fbc731a02cad",
+      "mode": "100644",
+      "path": "ipfs_datasets_py/logic/autoformal/docs/work_catalog.json",
+      "sha256": "c29ca11f2c114dea65ab668557036758d9a7ce7cc6b871ffa4f4ce1a25800688"
+    }
+  ],
+  "outcome": "NO_NEW_SOFTWARE_GAP_ESTABLISHED_FROM_RETAINED_VISIBLE_EXTRACTION",
+  "precise_extraction_failure": {
+    "body_extraction_tool_chunk": "69acd0",
+    "description": "All three blobs were read once; catalog parsed from the same in-memory bytes. The extraction incorrectly printed broad shallow component notes before sealing a compact, and output was truncated. The in-memory process ended. README content and catalog selected_evidence references were not retained in visible output; selected_evidence was excluded by the extractor. No repeat blob read or capture reopen was performed.",
+    "effect": "Cannot rank a next CURRENT unresolved software acceptance or exclude newer evidence from this retained extraction; no pending-status-to-defect inference is made.",
+    "metadata_tool_chunk": "293eb0",
+    "parent_stop_followed": "Stopped body reads and sealed retained facts only. Subsequent tool-discovery attempt was aborted before dispatch.",
+    "reported_original_body_command_output_tokens": 69132
+  },
+  "published_identity": {
+    "commit": "ebe562efc65e6f0e92f6c34e7a4c2e89e90cfb9b",
+    "gitdir": "/tmp/Guide688-P2-graph-pins-ordinary13-oAf54h4q/publication/datasets.git",
+    "tree_independently_read": false,
+    "tree_supplied_by_parent": "36d13b7d5e52d63b99d1ebbc84d8f172b8e3990c"
+  },
+  "retained_indexed_boundary": {
+    "apis": [
+      "assess_official_source_review_groups_v2",
+      "validate_official_source_review_assessment_v2"
+    ],
+    "candidate_only_not_selected": "A finite inspection of the above existing assessment APIs and owning tests could establish coverage; it is not selected here or asserted highest priority.",
+    "component_id": "complete-source-context-evidence-review",
+    "coverage_unknown": "Whether current owning tests already enforce independent-assessment consistency for fictional positive and refusal fixtures was not established. No code or test body was read.",
+    "current_catalog_qualification_scope": "Catalog reports separately scoped 153 software cases (133 retained plus 20 official-occurrence cases), and a supplied three-document/four-occurrence pilot for sections101/7213/7214; this task did not read reports or execute tests.",
+    "exact_evidence_id_or_report_ref": "NOT_EXTRACTED",
+    "indexed_evidence_container": "components[id=complete-source-context-evidence-review].official_occurrence_pending_v2_20261120",
+    "known_nonsoftware_gap": "Catalog component notes report four groups pending, zero authenticated evidence/reviews, governing edition/applicability null, authority/eligibility false and learning/gold masks zero. This is not evidence of a software defect.",
+    "owner": "ipfs_datasets_py/logic/autoformal/corpus_source_review.py",
+    "owning_test": "tests/unit/logic/autoformal/test_corpus_source_review.py"
+  },
+  "schema": "finite-current-goal-navigation-result/v1"
+}

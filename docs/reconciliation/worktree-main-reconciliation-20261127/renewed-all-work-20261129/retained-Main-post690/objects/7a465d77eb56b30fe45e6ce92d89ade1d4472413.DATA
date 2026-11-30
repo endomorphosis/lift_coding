@@ -1,0 +1,395 @@
+{
+  "body_bytes": 251688,
+  "immutable_commit": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "rows": [
+    {
+      "body_read": true,
+      "bytes": 38284,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__autoformal__family_qualification.py.DATA",
+      "full9": [
+        66306,
+        84939868,
+        33024,
+        1,
+        1000,
+        1000,
+        38284,
+        1796004854168704988,
+        1796004854168704988
+      ],
+      "git_blob": "7167244af88036f7b791689977e26ca7208af3b6",
+      "repo_path": "ipfs_datasets_py/logic/autoformal/family_qualification.py",
+      "sha256": "617de1b96554031e83cbff85374ffca834fa030a081ae18f70e1dc92cc9c202e",
+      "top_imports": [
+        [
+          8,
+          "from __future__ import annotations"
+        ],
+        [
+          10,
+          "import hashlib"
+        ],
+        [
+          11,
+          "import importlib"
+        ],
+        [
+          12,
+          "import json"
+        ],
+        [
+          13,
+          "import re"
+        ],
+        [
+          14,
+          "from collections.abc import Mapping, Sequence"
+        ],
+        [
+          15,
+          "from dataclasses import replace"
+        ],
+        [
+          16,
+          "from pathlib import Path"
+        ],
+        [
+          17,
+          "from typing import Any"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 29974,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__autoformal__legal_canonical_calendar.py.DATA",
+      "full9": [
+        66306,
+        84939869,
+        33024,
+        1,
+        1000,
+        1000,
+        29974,
+        1796004854189705017,
+        1796004854189705017
+      ],
+      "git_blob": "90c4357511dfb11ce18297c9d0d0e1abae57ac48",
+      "repo_path": "ipfs_datasets_py/logic/autoformal/legal_canonical_calendar.py",
+      "sha256": "b45d0ad9329e90e4b007885e201adf5b2602b2d789127555b35fdbe5b65bc1b5",
+      "top_imports": [
+        [
+          8,
+          "from __future__ import annotations"
+        ],
+        [
+          10,
+          "from collections import deque"
+        ],
+        [
+          11,
+          "from datetime import date"
+        ],
+        [
+          12,
+          "from functools import cache"
+        ],
+        [
+          13,
+          "import hashlib"
+        ],
+        [
+          14,
+          "import json"
+        ],
+        [
+          15,
+          "from pathlib import Path"
+        ],
+        [
+          16,
+          "import re"
+        ],
+        [
+          18,
+          "from . import legal_canonical_qualified as previous"
+        ],
+        [
+          19,
+          "from ..formalization.autoencoder import native_legal_qualified_lean as native"
+        ],
+        [
+          20,
+          "from ..formalization.autoencoder import native_qualified_lean as base"
+        ],
+        [
+          21,
+          "from ..legal_ir import canonical_contracts as contracts"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 29788,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__TDFOL__tdfol_parser.py.DATA",
+      "full9": [
+        66306,
+        84939870,
+        33024,
+        1,
+        1000,
+        1000,
+        29788,
+        1796004854206705040,
+        1796004854206705040
+      ],
+      "git_blob": "6fab7228536c780d1b38704c946532fd9c27cb2f",
+      "repo_path": "ipfs_datasets_py/logic/TDFOL/tdfol_parser.py",
+      "sha256": "8e1f8885be6dc2a7d692ecdf0364ccc4d01692c38c81137775d9d222d8b8d9d3",
+      "top_imports": [
+        [
+          15,
+          "from __future__ import annotations"
+        ],
+        [
+          17,
+          "import logging"
+        ],
+        [
+          18,
+          "import re"
+        ],
+        [
+          19,
+          "import warnings"
+        ],
+        [
+          20,
+          "from typing import Any, Dict, List, Optional, Tuple, Union"
+        ],
+        [
+          35,
+          "from .tdfol_core import BinaryFormula, BinaryTemporalFormula, Constant, DeonticFormula, DeonticOperator, Formula, FunctionApplication, LogicOperator, Predicate, Quantifier, QuantifiedFormula, Sort, TemporalFormula, TemporalOperator, Term, UnaryFormula, Variable"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 18642,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__CEC__native__dcec_integration.py.DATA",
+      "full9": [
+        66306,
+        84939871,
+        33024,
+        1,
+        1000,
+        1000,
+        18642,
+        1796004854223705064,
+        1796004854223705064
+      ],
+      "git_blob": "6306716e4d0bc35c7952629f55aaf0ef53737027",
+      "repo_path": "ipfs_datasets_py/logic/CEC/native/dcec_integration.py",
+      "sha256": "f039af934dba224d6c4984e8840fd8a4de00fe5e69837b0678d1d670dc26ac82",
+      "top_imports": [
+        [
+          14,
+          "from typing import Optional, Dict, List, Union, Tuple"
+        ],
+        [
+          15,
+          "import logging"
+        ],
+        [
+          16,
+          "from .dcec_core import Formula, AtomicFormula, ConnectiveFormula, QuantifiedFormula, DeonticFormula, CognitiveFormula, TemporalFormula, LogicalConnective, DeonticOperator, CognitiveOperator, TemporalOperator, Term, VariableTerm, FunctionTerm, Variable, Sort, Function, Predicate"
+        ],
+        [
+          36,
+          "from .dcec_cleaning import strip_whitespace, strip_comments, consolidate_parens, check_parens, tuck_functions"
+        ],
+        [
+          43,
+          "from .dcec_parsing import ParseToken, remove_comments, functorize_symbols, replace_synonyms, prefix_logical_functions, prefix_emdas"
+        ],
+        [
+          51,
+          "from .dcec_prototypes import DCECPrototypeNamespace"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 57189,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__CEC__native__dcec_core.py.DATA",
+      "full9": [
+        66306,
+        84939872,
+        33024,
+        1,
+        1000,
+        1000,
+        57189,
+        1796004854238705084,
+        1796004854238705084
+      ],
+      "git_blob": "baa0353e9da94dc1542a5fadb4296710e55f6ec5",
+      "repo_path": "ipfs_datasets_py/logic/CEC/native/dcec_core.py",
+      "sha256": "bb977f411605fc1f0715ed23c988102d55fa012029053c21c8fc5b14aea17e14",
+      "top_imports": [
+        [
+          8,
+          "from enum import Enum"
+        ],
+        [
+          9,
+          "from typing import Dict, List, Optional, Any, Set, Union"
+        ],
+        [
+          10,
+          "from dataclasses import dataclass, field"
+        ],
+        [
+          11,
+          "import logging"
+        ],
+        [
+          12,
+          "from abc import ABC, abstractmethod"
+        ],
+        [
+          14,
+          "from .exceptions import ValidationError"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 14204,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__CEC__native__dcec_parsing.py.DATA",
+      "full9": [
+        66306,
+        84939873,
+        33024,
+        1,
+        1000,
+        1000,
+        14204,
+        1796004854252705103,
+        1796004854252705103
+      ],
+      "git_blob": "0feb2b0a0e86f6ad8885ebe08f9ef4636427e8e2",
+      "repo_path": "ipfs_datasets_py/logic/CEC/native/dcec_parsing.py",
+      "sha256": "2756e3c94acf902579bfc54d469e01ddd25b72f53d177b88921829d71df7da70",
+      "top_imports": [
+        [
+          18,
+          "from dataclasses import dataclass, field"
+        ],
+        [
+          19,
+          "from typing import List, Union, Dict, Optional"
+        ],
+        [
+          20,
+          "import logging"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 9131,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__CEC__native__dcec_cleaning.py.DATA",
+      "full9": [
+        66306,
+        84939874,
+        33024,
+        1,
+        1000,
+        1000,
+        9131,
+        1796004854266705122,
+        1796004854266705122
+      ],
+      "git_blob": "95c482f2af3067181559c1eb5af733f5a85e8f0e",
+      "repo_path": "ipfs_datasets_py/logic/CEC/native/dcec_cleaning.py",
+      "sha256": "06517ecd30e4889d2a54db6732279e61a53945906860ef66378b5d707cca04b0",
+      "top_imports": [
+        [
+          16,
+          "from typing import Optional"
+        ],
+        [
+          17,
+          "import logging"
+        ],
+        [
+          18,
+          "import re"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 15038,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__CEC__native__dcec_prototypes.py.DATA",
+      "full9": [
+        66306,
+        84939875,
+        33024,
+        1,
+        1000,
+        1000,
+        15038,
+        1796004854280705141,
+        1796004854280705141
+      ],
+      "git_blob": "607e722ed7af91b4ff832142eb38acf2d057f6e7",
+      "repo_path": "ipfs_datasets_py/logic/CEC/native/dcec_prototypes.py",
+      "sha256": "0e0b231ed68c39054cfd2fd674780cb736fd258cde7570881cb3a41cb5d2680e",
+      "top_imports": [
+        [
+          14,
+          "from typing import Dict, List, Optional, Tuple"
+        ],
+        [
+          15,
+          "import logging"
+        ],
+        [
+          16,
+          "from .dcec_cleaning import strip_whitespace"
+        ]
+      ]
+    },
+    {
+      "body_read": true,
+      "bytes": 39438,
+      "cache_path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/fixture-closure--ipfs_datasets_py__logic__formalization__autoencoder__native_family_lean_emitters.py.DATA",
+      "full9": [
+        66306,
+        84939876,
+        33024,
+        1,
+        1000,
+        1000,
+        39438,
+        1796004854295705162,
+        1796004854295705162
+      ],
+      "git_blob": "208019d2fadb4c88dce44eab4927c92349ef6d84",
+      "repo_path": "ipfs_datasets_py/logic/formalization/autoencoder/native_family_lean_emitters.py",
+      "sha256": "dab6bbd4e17eef888f4181aab0c6ce3f087a717edc83a55befb7742fd1f598b1",
+      "top_imports": [
+        [
+          8,
+          "from __future__ import annotations"
+        ],
+        [
+          9,
+          "import json"
+        ]
+      ]
+    }
+  ]
+}

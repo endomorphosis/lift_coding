@@ -1,0 +1,89 @@
+{
+  "borrowed_sources": [
+    "/home/barberb/lift_coding/.git/objects",
+    "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/Phase8-existing-native-CI-trigger-repair-private-v01/coordination-full-goal-v02/Kit-Swiss-four-commit-bundle-preparation-v01/kit-bundle-bank.git/objects",
+    "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/isolated-repositories/root.git/objects",
+    "/tmp/codex-origin-main-reconciliation-20261118-gytue816/ipfs_kit_py/.git/objects"
+  ],
+  "borrowed_view": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git",
+  "checks": [
+    {
+      "actual_boundary_commit_prerequisites": [
+        "2128feef0d8f04cb04a7fb7c51e086359cd2ddb4",
+        "5bc5cc71a23e8a3aa005ff549d4aaefa803903d1",
+        "4d0a7ddfd9c62ed6c8d2ea4306707c5a01b2be22",
+        "ec9fa1b1e5903068a08f51b9e17fdf9b40fb701d",
+        "fe1012febe1ffb45dea5be0b9055525d6c6c4ad9",
+        "daed257d95d1d6a2b3e2711e01fed305e6cdb850",
+        "511ffb5cef5c194015ca82b727fa9f0cbd608b40",
+        "be302cf60c1f080e53f3488873dba00b9aa088cc",
+        "251d94f80cec44f55728429ead1e57abf92aaaf1",
+        "032113789bf551ab0b84d698cacad23d24cf62f0"
+      ],
+      "all_boundary_prerequisites_reachable_from_explicit_public_negatives_in_borrowed_view": true,
+      "delta_exactly_selected_object_set": true,
+      "dependency_status": "CONDITIONAL_ON_EXPLICIT_PUBLIC_PREREQUISITE_OBJECT_AVAILABILITY",
+      "explicit_public_negative_heads": [
+        "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+        "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+        "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+        "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e"
+      ],
+      "fresh_public_base_clone_proven": false,
+      "group": "G0002",
+      "raw_header_conditional_retained": false,
+      "targets": [
+        "0bad37168f498e9bc35dcfc015bed3a5d9984dda",
+        "33fa55c0fc8d5c9d8db47d942b9e6eee8c1073e8",
+        "3a68e2a7ec0549677f7b327e0ea6706de332a722",
+        "46fcf6c47c46008ec04958ffe06d86b122001f75",
+        "4e5471cb9b4926368ca0c326c447ce544647c04c",
+        "515831cf3661c28a1415877a624573f93fd9350f",
+        "5265e377a2d14c30d5b212d788588c009e8d6a3e",
+        "7e5cd690f477e641bc609b119122844497fb78ee",
+        "8001bc63aba5d4b37b3f452ac3a8532547c3e373",
+        "935834992d91b39c7df20be9e1c7197c60ec7de1",
+        "9ac855540545a1c376a24b6afad70ec4d7bffa8a",
+        "9d1723d8eb1aa1fb22418f85ca6afa3a2021a098",
+        "b1f8fb3df36522dc55acd1b3b674d7a51f9b24e4",
+        "b68a79952ddb157108563b31de8e2ea3e1246bcf",
+        "c7c6ca0a8a35414d92c2ef7fdd869327fcb71f9b",
+        "dfb71e429812617872816ea829e556ab9c349169",
+        "e2c84f5f10bab3a2e201e7a0dc549b6310e57c2c",
+        "e3a30f0f53f2524bec18284a890390e893de3df5",
+        "ee1fdfd04130ef9a3c1bd97779317862d1115305",
+        "f8d46d5cc34b195df0748d94cab5a1cafb55f816",
+        "fafabc1b1fb88c6f3bfdfe1dc7b70cce39ea8f87"
+      ]
+    },
+    {
+      "actual_boundary_commit_prerequisites": [
+        "f6a574375febbcf9a46fcd24bbc7bc5cfb551de5"
+      ],
+      "all_boundary_prerequisites_reachable_from_explicit_public_negatives_in_borrowed_view": true,
+      "delta_exactly_selected_object_set": true,
+      "dependency_status": "CONDITIONAL_ON_EXPLICIT_PUBLIC_PREREQUISITE_OBJECT_AVAILABILITY",
+      "explicit_public_negative_heads": [
+        "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+        "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+        "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+        "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+        "b15442e490dc39d046a911ea663c73c99ed3c755"
+      ],
+      "fresh_public_base_clone_proven": false,
+      "group": "G0481",
+      "raw_header_conditional_retained": true,
+      "targets": [
+        "fc537feb8c8c51a8d561519a71fbc7600b98cbb6"
+      ]
+    }
+  ],
+  "does_not_prove_fresh_public_base_clone": true,
+  "local_independent_restore": {
+    "bytes": 1391,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-local-pack-exact710-independent-restore-proof-v01.json",
+    "sha256": "dab1bce08c8a31afc227cccbec1690ecb517ae6a30ac5492d4dbfbd909928f0f"
+  },
+  "no_alternates_added_to_independent_restore": true,
+  "schema": "actual-explicit-public-prerequisite-conditional-target-proof/v1"
+}

@@ -1,0 +1,338 @@
+{
+  "all_owned_commands_terminal": true,
+  "artifact": {
+    "bytes": 2680014,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/selected-G0002-G0481-exact710.non-thin.pack",
+    "sha256": "1c6d1679f7f5a42177b34eec2890646cdbc05afc71b325fe0ad319fae3f2ecf4"
+  },
+  "commands": [
+    {
+      "arguments": [
+        "init",
+        "--bare",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git"
+      ],
+      "pid": 1934965,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 485,
+      "stderr_sha256": "7cc74f74cc8a8f9938bd00571e2c171ce3c59d048f2242a836ccca722182d430",
+      "stdout_bytes": 196,
+      "stdout_sha256": "9a4bdf46455a2cf045af15b34027d6c40b1c5893d43e6a32a8a8fc1e1c19b5df",
+      "store": null,
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "init",
+        "--bare",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git"
+      ],
+      "pid": 1934966,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 485,
+      "stderr_sha256": "7cc74f74cc8a8f9938bd00571e2c171ce3c59d048f2242a836ccca722182d430",
+      "stdout_bytes": 195,
+      "stdout_sha256": "aa7b31a5bd9e84ba85e0cb636226aec021741fa509759576d54dc427a0076e3a",
+      "store": null,
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "cat-file",
+        "--batch"
+      ],
+      "pid": 1934967,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 17639443,
+      "stdout_sha256": "5dfc7edf688d88c13f78a25ba62e6295d19692768b79da53ecbfce03cda8cab3",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "pack-objects",
+        "--stdout",
+        "--window=0",
+        "--depth=0",
+        "--no-reuse-delta",
+        "--no-reuse-object",
+        "--compression=6"
+      ],
+      "pid": 1935005,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2680014,
+      "stdout_sha256": "1c6d1679f7f5a42177b34eec2890646cdbc05afc71b325fe0ad319fae3f2ecf4",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "index-pack",
+        "--strict",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git/objects/pack/pack-selected-exact710.pack"
+      ],
+      "pid": 1935006,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 128,
+      "stderr_bytes": 389,
+      "stderr_sha256": "e6bd3e8ea3abb889153ba1f6700a6531041d3f621b4956bba801b1b4d5a9a48a",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "index-pack",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git/objects/pack/pack-selected-exact710.pack"
+      ],
+      "pid": 1935007,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "2ad2949bc222d787f33eb37754044bdacbf87e7c1502960eea54b51b8181c37a",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "verify-pack",
+        "-v",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git/objects/pack/pack-selected-exact710.idx"
+      ],
+      "pid": 1935008,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 46440,
+      "stdout_sha256": "c4782a3fbd942d52a559842f4de9475452ae97a397866b4e4225e5a217a66188",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "cat-file",
+        "--batch"
+      ],
+      "pid": 1935010,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 17639443,
+      "stdout_sha256": "5dfc7edf688d88c13f78a25ba62e6295d19692768b79da53ecbfce03cda8cab3",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "--boundary",
+        "0bad37168f498e9bc35dcfc015bed3a5d9984dda",
+        "33fa55c0fc8d5c9d8db47d942b9e6eee8c1073e8",
+        "3a68e2a7ec0549677f7b327e0ea6706de332a722",
+        "46fcf6c47c46008ec04958ffe06d86b122001f75",
+        "4e5471cb9b4926368ca0c326c447ce544647c04c",
+        "515831cf3661c28a1415877a624573f93fd9350f",
+        "5265e377a2d14c30d5b212d788588c009e8d6a3e",
+        "7e5cd690f477e641bc609b119122844497fb78ee",
+        "8001bc63aba5d4b37b3f452ac3a8532547c3e373",
+        "935834992d91b39c7df20be9e1c7197c60ec7de1",
+        "9ac855540545a1c376a24b6afad70ec4d7bffa8a",
+        "9d1723d8eb1aa1fb22418f85ca6afa3a2021a098",
+        "b1f8fb3df36522dc55acd1b3b674d7a51f9b24e4",
+        "b68a79952ddb157108563b31de8e2ea3e1246bcf",
+        "c7c6ca0a8a35414d92c2ef7fdd869327fcb71f9b",
+        "dfb71e429812617872816ea829e556ab9c349169",
+        "e2c84f5f10bab3a2e201e7a0dc549b6310e57c2c",
+        "e3a30f0f53f2524bec18284a890390e893de3df5",
+        "ee1fdfd04130ef9a3c1bd97779317862d1115305",
+        "f8d46d5cc34b195df0748d94cab5a1cafb55f816",
+        "fafabc1b1fb88c6f3bfdfe1dc7b70cce39ea8f87",
+        "--not",
+        "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+        "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+        "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+        "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e"
+      ],
+      "pid": 1935011,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 309,
+      "stderr_sha256": "d72d094d20050b4b1ea1373fe95ff8f4868f3931e22ee84b359959cc49428c01",
+      "stdout_bytes": 29489,
+      "stdout_sha256": "28215b1d8112dfa24df875f034a77b168bbe75f31c592ce3d699164b32adc82c",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "032113789bf551ab0b84d698cacad23d24cf62f0",
+        "2128feef0d8f04cb04a7fb7c51e086359cd2ddb4",
+        "251d94f80cec44f55728429ead1e57abf92aaaf1",
+        "4d0a7ddfd9c62ed6c8d2ea4306707c5a01b2be22",
+        "511ffb5cef5c194015ca82b727fa9f0cbd608b40",
+        "5bc5cc71a23e8a3aa005ff549d4aaefa803903d1",
+        "be302cf60c1f080e53f3488873dba00b9aa088cc",
+        "daed257d95d1d6a2b3e2711e01fed305e6cdb850",
+        "ec9fa1b1e5903068a08f51b9e17fdf9b40fb701d",
+        "fe1012febe1ffb45dea5be0b9055525d6c6c4ad9",
+        "--not",
+        "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+        "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+        "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+        "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e"
+      ],
+      "pid": 1935022,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 309,
+      "stderr_sha256": "d72d094d20050b4b1ea1373fe95ff8f4868f3931e22ee84b359959cc49428c01",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "--boundary",
+        "fc537feb8c8c51a8d561519a71fbc7600b98cbb6",
+        "--not",
+        "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+        "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+        "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+        "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+        "b15442e490dc39d046a911ea663c73c99ed3c755"
+      ],
+      "pid": 1935023,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 309,
+      "stderr_sha256": "d72d094d20050b4b1ea1373fe95ff8f4868f3931e22ee84b359959cc49428c01",
+      "stdout_bytes": 83,
+      "stdout_sha256": "5e7678099a3d5ce27f211c71a92c5767756d4c8f8ff622353a58936c8016e933",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git",
+      "timed_out": false
+    },
+    {
+      "arguments": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "f6a574375febbcf9a46fcd24bbc7bc5cfb551de5",
+        "--not",
+        "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+        "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+        "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+        "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+        "b15442e490dc39d046a911ea663c73c99ed3c755"
+      ],
+      "pid": 1935024,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_bytes": 309,
+      "stderr_sha256": "d72d094d20050b4b1ea1373fe95ff8f4868f3931e22ee84b359959cc49428c01",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/producer.git",
+      "timed_out": false
+    }
+  ],
+  "conditional_target_verification": {
+    "bytes": 4471,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-explicit-public-prerequisite-target-verification-v01.json",
+    "sha256": "cb6ecc33ca47e59c151987897713c0737cc4a85fe88087f2718a32060c86776e"
+  },
+  "credential_findings": [],
+  "elapsed_seconds": 3.5680604008957744,
+  "errors": [],
+  "explicit_IO_accounted_bytes_before_report": 46353514,
+  "explicit_unit_ceiling_bytes": 134217728,
+  "implicit_Git_object_reads_not_measured": true,
+  "independent_local_restore": {
+    "bytes": 1391,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-local-pack-exact710-independent-restore-proof-v01.json",
+    "sha256": "dab1bce08c8a31afc227cccbec1690ecb517ae6a30ac5492d4dbfbd909928f0f"
+  },
+  "initial_prior_metadata_units_retained": true,
+  "network_Source_SDK_tests_model_Native_executed": false,
+  "object_types": {
+    "blob": 471,
+    "commit": 19,
+    "tag": 1,
+    "tree": 219
+  },
+  "plaintext_pack_prepared": true,
+  "prior_initial_plan_read_bytes": 41675,
+  "publication_attempted": false,
+  "restricted_object_or_dependents_selected": false,
+  "retained_failed_commands": [
+    {
+      "arguments": [
+        "index-pack",
+        "--strict",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git/objects/pack/pack-selected-exact710.pack"
+      ],
+      "pid": 1935006,
+      "process_group_empty": true,
+      "reaped": true,
+      "returncode": 128,
+      "stderr_bytes": 389,
+      "stderr_sha256": "e6bd3e8ea3abb889153ba1f6700a6531041d3f621b4956bba801b1b4d5a9a48a",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git",
+      "timed_out": false
+    }
+  ],
+  "scan": {
+    "bytes": 1031,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-selected-blob-credential-scan-v01.json",
+    "sha256": "4aaf2c74e235ccc821e19e836abb5a0707a0dfae10b439b4c84f3db7ac24a54e"
+  },
+  "schema": "actual-selected-exact710-private-history-retention/v1",
+  "selected_roster": {
+    "bytes": 97488,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/exact-selected710-and-explicit-boundaries-v01.json",
+    "sha256": "ee4deca3a6646ed9ce7c82d56277da4ce16e7c7047837a7ddbf37207bb589fb1"
+  },
+  "selection": {
+    "bytes": 41675,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/corrected-two-large-object-closure-plans-v10.json.gz",
+    "sha256": "59ac5c9742e2433ccabef0b2fec5cc9f9f6d40f4bd5f7e1c7647257d49b62867"
+  },
+  "status": "PREPARED_LOCAL_EXACT_OBJECTS_DEPENDENCY_CONDITIONAL",
+  "strict_index_pack_passed": false,
+  "terminal_returncode": 0
+}

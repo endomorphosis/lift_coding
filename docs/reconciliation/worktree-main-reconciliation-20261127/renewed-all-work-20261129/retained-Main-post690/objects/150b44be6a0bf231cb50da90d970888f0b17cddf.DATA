@@ -1,0 +1,209 @@
+{
+  "accounting": {
+    "all_prior_units_retained": true,
+    "cap": 2097152,
+    "exact_explicit_body_and_index_reads_including_repeats": 1513953,
+    "no_reset_or_refund": true,
+    "notes": "Named Git size/blob metadata used no lazy fetch/optional locks/replace. Alternate-depth diagnostics retained in tool6b9adf; commands returned immutable exact bodies.",
+    "output_and_final_readback_reserve": 262144
+  },
+  "additional_object_indices": [
+    [
+      "fixture-closure-literal-extraction-index-v01.json",
+      7354,
+      "d882522ba07ca6da55fb7fa5a48e1e01f8fcb33e6bbad0a35e56411400372599"
+    ],
+    [
+      "fixture-closure-literal-extraction-index-v02.json",
+      3712,
+      "13c564674323442100749209bae541bd3d299e849fbda7c33da1fba6ae759fe9"
+    ],
+    [
+      "fixture-closure-literal-extraction-index-v03.json",
+      11599,
+      "0013f7e7a83af01ef3142897a54fc339ce7fd8b1f679fd387cc6e70b96ad1884"
+    ]
+  ],
+  "base": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-P2-offered-assessment-custody-private-v01/",
+  "cache_naming": "For each materialized repo_path: SAME base + fixture-closure-- + repo_path.replace(/,__) + .DATA",
+  "callback": {
+    "actual_caller": "owner.assess_norm_reviews_v1 lines395-400",
+    "function": "_assess_reviews",
+    "identity_requirement": "owner._pins110-125 still hashes profile_g.py file; exact profile_g54035/4ca5dcc6 in indexv01",
+    "lines": [
+      323,
+      436
+    ],
+    "module": "legal_graph_review.py imported as signatures",
+    "pending_crypto": "reviews=[]; lazy profile_g Ed25519 import in _verify_signature232-239 not called"
+  },
+  "direct_product_objects": [
+    [
+      "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py",
+      44109,
+      "6ee10b13fdc9244fba85d406c62987fdc4b5b45d2d2215f177fdc1c5f9b4f918"
+    ],
+    [
+      "ipfs_datasets_py/logic/autoformal/legal_graph_review.py",
+      30521,
+      "32abecbf17bc3d10b59d1bd08fde3e8b6bfa58f73b17e31e817fe0f4e910af9e"
+    ]
+  ],
+  "effects": {
+    "Git_mutation": 0,
+    "Native": 0,
+    "SDK": 0,
+    "SQL": 0,
+    "Source": 0,
+    "model": 0,
+    "network": 0,
+    "new_runner_or_stub": 0,
+    "product_imports": 0,
+    "product_or_test_edits": 0,
+    "tests": 0
+  },
+  "existing_loader": {
+    "function": "_fixture(name, filename)",
+    "implementation": "spec_from_file_location(name, Path(__file__).with_name(filename)); module_from_spec; spec.loader.exec_module",
+    "literal": "test_legal_norm_scope_correspondence_v1.py",
+    "owner_test_lines": [
+      22,
+      29
+    ],
+    "recursive_loads": [
+      "correspondence fixture _fixture16-20 loads source_scope and relational fixture files at23-24",
+      "source-scope fixture spec20-23 loads test_legal_source_sampling.py"
+    ],
+    "separate_pure_private_fixture_loader_reference": "NOT_SUPPLIED; none invented/executed"
+  },
+  "existing_test_API": [
+    [
+      "owner fixture",
+      181,
+      184,
+      "actual legal_norm_interpretation_review_v1 import"
+    ],
+    [
+      "materialize(owner, *, with_context=False, sufficient=False)",
+      82,
+      93,
+      "fixture.case -> preparation_arguments -> actual prepare_norm_review_evidence_v1 -> dependencies.build_dependency_manifest -> actual build_norm_review_subject_v1"
+    ],
+    [
+      "pending(owner, materialized)",
+      105,
+      116,
+      "deepcopy; unavailable empty-key registry/policy, reviews=[], evidence_artifacts={}, observed complete artifacts/pins"
+    ],
+    [
+      "assessment_arguments(owner,data)",
+      119,
+      129,
+      "5 positional subject/registry/policy/reviews/manifest inputs; preparation+full independent SHA/replay arguments; fixed NOW; current observed pins/evidence"
+    ],
+    [
+      "assess(owner,data)",
+      132,
+      134,
+      "actual assess_norm_reviews_v1 using assessment_arguments"
+    ],
+    [
+      "test_preparation_and_pending_assessment_preserve_originals_and_every_obligation",
+      197,
+      216,
+      "positive: pending/zero authenticated/no authority; complete validate replay equal; original base unchanged"
+    ]
+  ],
+  "fixture_API": [
+    [
+      "test_legal_norm_scope_correspondence_v1.py",
+      "case55-108; arguments128-137; prepare140-142",
+      "fictional scope source plus actual typed relational AST; complete independent replay"
+    ],
+    [
+      "test_legal_source_norm_scope_v1.py",
+      "case51-99; preparation_inputs102-111; prepare114-117",
+      "in-memory authored UTF8 HTML; actual source sampling and canonical declaration"
+    ],
+    [
+      "test_legal_relational_norm_v1.py",
+      "Builder22-52; request_for55-66",
+      "real syntax_core AST/signatures: P modal Retain/Approved with forall Object binders"
+    ],
+    [
+      "test_legal_source_sampling.py",
+      "fixture31-58; inputs61-87",
+      "authored HTML and fictional acquisition descriptor; no fetch"
+    ]
+  ],
+  "fixture_objects": [
+    [
+      "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py",
+      62492,
+      "57ef5e4fe889ffe509f1920c0760c44e3681addc610d09ea9b0e137a28471672"
+    ],
+    [
+      "tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py",
+      39682,
+      "874ba119e7ca3ec80a6e50eb511283ff6f9e96d792fa80a55a5f94a0a446a46e"
+    ],
+    [
+      "tests/unit/logic/autoformal/test_legal_relational_norm_v1.py",
+      83899,
+      "195340d0737d6809c0a30a20e4eee2e3a21fa839b34fa1dfe1d6af26ddbf515a"
+    ],
+    [
+      "tests/unit/logic/autoformal/test_legal_source_sampling.py",
+      15837,
+      "961ea149d94d155b402884a9857e24e5255690301ea1891017f0b0fb2707aeec"
+    ]
+  ],
+  "git_store": "/tmp/Guide689-P1-unified-entry-ordinary-rv89hcus/publication/datasets.git",
+  "immutable_commit": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "input_manifest": [
+    "exact-current-P2-owner-and-test-pins-v01.json",
+    1411,
+    "572e4f17e40503e9259efaa6502c31aae2df5ede8067988a9b706869ce042946"
+  ],
+  "offered_custody_seam": {
+    "flow": "wire(report) before assess_norm_reviews_v1 regeneration; retained bytes then compared with regenerated bytes",
+    "function": "validate_norm_review_assessment_v1",
+    "genuine_mutation_hook": "signatures._assess_reviews; existing test486-520 wraps real function for trust/producer mutation. Parent owns report mutation reproduction/fix.",
+    "lines": [
+      418,
+      422
+    ],
+    "report_object_custody": "offered report object absent from assessor original/offered input commitments"
+  },
+  "owner": [
+    "owner.before.py.DATA",
+    61235,
+    "e03e7bf61f038a81d68acb3a4d475e3e13e6518e610ed31cd57dd65ccb687cfb"
+  ],
+  "required_product_groups": {
+    "calendar_unclosed": "legal_canonical_calendar top imports legal_canonical_qualified, native_legal_qualified_lean, native_qualified_lean, canonical_contracts; bodies not followed under this bounded unit",
+    "evidence": "legal_graph_dependencies; legal_graph_review; legal_source_sampling_review_context (owner=legal_source_sampling_review); legal_semantic_graph; legal_statutory_context",
+    "externals": "pytest; bs4.BeautifulSoup during real HTML extraction; multiformats CID sealing/validation; optional beartype paths. Pending does not call cryptographic verification.",
+    "route": "legal_family_routes top imports family_qualification, legal_canonical_calendar, TDFOL parser/core, CEC.native dcec_integration/core/parsing/cleaning/prototypes, modal_projections, native_family_lean_emitters; _IMPORTED_PINS=_pins34 calls calendar.producer_pins",
+    "source": "legal_source_sampling -> corpus_source, legal_official_document_views, legal_statutory_context, corpus_contracts; views.custody; legal_source_norm_scope_v1._owners123-132 -> legal_statutory_context_v2, canonical_statement_scope, canonical_statement_scope_bridge, canonical_contracts, utils.cid_utils",
+    "typed": "legal_relational_norm_v1._owners122-145 -> syntax_core.ast/contracts/signatures, families.namespaces, parsers.legacy_modal, TDFOL.tdfol_core, intent_ir.formalize.modal_projections, legal_family_routes"
+  },
+  "retained_failures": [
+    "ea1ffc: initial full fstat comparison included atime; failed before parsing/import. Corrected stable full9 authentication9daf74.",
+    "fed618: map assembly11353B exceeded10KiB before file creation; compact successor retains findings without more input reads."
+  ],
+  "schema": "private-static-fixture-dependency-closure/v1",
+  "status": "GENUINE_FIXTURE_TRACE_COMPLETE; RECURSIVE_IMPORT_CLOSURE_INCOMPLETE",
+  "test": [
+    "owning_test.before.py.DATA",
+    78516,
+    "51f84d2cf50538fba108caa61716cdd4647dffeaa0a6a97f40fe3123efbeee30"
+  ],
+  "unresolved": [
+    "separately retained pure engineering fixture-loader path/API not supplied; no substitute/stub",
+    "source canonical/CID modules + corpus_source/views/statutory_context_v2 transitive bodies not materialized",
+    "syntax_core/contracts/signatures/namespaces/legacy_modal/modal_projections transitive bodies not materialized",
+    "calendar producer chain, package __init__ and conftest closure not authenticated",
+    "No full import/execution-ready claim; no model/numerical/checkpoint/data path followed"
+  ]
+}

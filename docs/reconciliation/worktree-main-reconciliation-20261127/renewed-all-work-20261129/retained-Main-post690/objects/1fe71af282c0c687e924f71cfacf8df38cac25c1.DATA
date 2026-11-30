@@ -1,0 +1,313 @@
+{
+  "accounting": {
+    "body_repeats": 0,
+    "compact_output_bytes_reserved_and_charged": 16045,
+    "full_body_materialized": false,
+    "immutable_catalog_bytes_read_once": 2604488,
+    "output_limit_bytes": 16384,
+    "output_readback_bytes": 0,
+    "prior_bytes_in_this_new_unit": 0,
+    "private_input_cap_bytes": 3145728,
+    "total_explicit_cached_bytes_plus_output_reserve": 2620533
+  },
+  "bounded_shape": {
+    "root_keys": [
+      "active_backlog",
+      "archive_policy",
+      "archived_prototypes",
+      "canonical_home",
+      "components",
+      "entry_point",
+      "historical_survey_reference",
+      "known_candidate_relationships",
+      "last_updated_at_utc",
+      "limits",
+      "qualification_status_meaning",
+      "recorded_at_utc",
+      "required_documentation",
+      "rules",
+      "schema",
+      "scope",
+      "selected_evidence"
+    ],
+    "root_list_lengths": {
+      "archived_prototypes": 7,
+      "components": 126,
+      "known_candidate_relationships": 5,
+      "limits": 5,
+      "required_documentation": 12,
+      "rules": 8,
+      "selected_evidence": 690
+    },
+    "root_type": "dict",
+    "root_value_types": {
+      "active_backlog": "str",
+      "archive_policy": "dict",
+      "archived_prototypes": "list",
+      "canonical_home": "str",
+      "components": "list",
+      "entry_point": "str",
+      "historical_survey_reference": "dict",
+      "known_candidate_relationships": "list",
+      "last_updated_at_utc": "str",
+      "limits": "list",
+      "qualification_status_meaning": "dict",
+      "recorded_at_utc": "str",
+      "required_documentation": "list",
+      "rules": "list",
+      "schema": "str",
+      "scope": "str",
+      "selected_evidence": "list"
+    }
+  },
+  "components": [
+    {
+      "exact_match_count": 0,
+      "matches": [],
+      "requested_component": "corpus_source_bindings"
+    },
+    {
+      "exact_match_count": 0,
+      "matches": [],
+      "requested_component": "legal_norm_content_adjudication_v1"
+    },
+    {
+      "exact_match_count": 0,
+      "matches": [],
+      "requested_component": "legal_span_consumer_binding"
+    }
+  ],
+  "current_component_scalar_boundaries": [],
+  "schema": "private-indexed-owner-lookup@1",
+  "scope_limits": [
+    "Catalog-index evidence only; historical qualifications are not current execution evidence.",
+    "No signed review/admission/proof inferred from indexed status.",
+    "No defect/completion inferred from missing flags; no reference follow, Source, runtime, tests, SQL, SDK, Native, model, network, or Git mutation."
+  ],
+  "selection": "One immutable work_catalog blob; current Phase2 indexed-owner lookup only; no followed references or executable/source-body reads.",
+  "source": {
+    "bare_repository": "/tmp/Guide689-P1-unified-entry-ordinary-rv89hcus/publication/datasets.git",
+    "bytes": 2604488,
+    "expected_sha256": "NOT_SUPPLIED; computed after exact Git blob/size validation",
+    "git_blob_sha1": "689ed48cf6b23d99df1891fb74e449e68dc1cee3",
+    "immutable_commit": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+    "path": "ipfs_datasets_py/logic/autoformal/docs/work_catalog.json",
+    "reads": 1,
+    "sha256": "1fd7db8f9de5fb4bfc78f9e5e04aa7d4ab898b7672fbf8fb286b948f18f0cd6c"
+  },
+  "title10_indexed_records": [
+    {
+      "fields": {
+        "id": "selected-pilot-progress-identity-lookup-20261021-01",
+        "path": "workspace/test-logs/federal-corpus-audits/legal-ir-planning-review-20261020-01/data-01/owned-progress-lookup-complete-v02.json",
+        "scope": "Completed bounded DATA lookup of pinned historical progress765176c6:443905ledger rows/443904unique span identities/0duplicate identities;15same-legal-ID/different-text observations (4section7213,11section7214), zero occurrences of all3selected text hashes, officer-definition hash not listed. Exact3hashes OR7213/7214 query retained allbounded rows; no all101 or parentParquet reread. All236source pins unchanged and original native/storage/sourceREAD closeout independently verified. Integer-zero training/gold masks; no physical paired-row/source-edition/meaning or model/training/reconstruction/Lean qualification. Next compare retained whole-section text views through the existing source-coordinate inventory before physical cache binding.",
+        "status": "completed_owned_data_lookup"
+      },
+      "json_pointer": "/selected_evidence/94",
+      "matched_fields": [
+        {
+          "excerpt": "Completed bounded DATA lookup of pinned historical progress765176c6:443905ledger rows/443904unique span identities/0duplicate identities;15same-legal-ID/different-text observations (4section7213,11section7214), zero occurrences of all3selected text hashes, officer-definition hash not listed. Exact3hashes OR7213/7214 query retained allbounded rows; no all101 or parentParquet reread. All236source pins unchanged and original native/storage/sourceREAD closeout independently verified. Integer-zero training/gold masks; no physical paired-row/source-edition/meaning or model/training/reconstruction/Lean qualification. Next compare retained whole-section text views through the existing source-coordinate inventory before physical cache binding.",
+          "key": "scope"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 15
+    },
+    {
+      "fields": {
+        "id": "parent-bound-norm-lake-separate-observations-20261025-01",
+        "path": "docs/autoformalization/evidence/legal-ir-parent-bound-norm-lake-20261025.json",
+        "scope": "Explicit parent-bound-report consumer delegates unchanged 5c Lake renderer/dataclass/bounds. Whole report retained once in existing JSON; thin manifest binds every context pointer/hash. Accepted retained12 complete cases/36phases remain within failed13wrapper38rawrecords; separate isolated1case/3phases passes under same source. 13distinct complete cases across2attempts,39completecasephases,41rawphase records; no passing13suite.11new+2legacy,20othernewunrun. Both original mode captures independently inspected, each selected original compute/storage/READ closed. Earlier cancellations/KeyError/recovery caller failures preserved. No file transport/native build/many-sort7214 lowering, legal/graph/model/training/corpus authority; masks0.",
+        "status": "retained_failed_wrapper_observations_and_isolated_negative_separately_accepted"
+      },
+      "json_pointer": "/selected_evidence/187",
+      "matched_fields": [
+        {
+          "excerpt": "Explicit parent-bound-report consumer delegates unchanged 5c Lake renderer/dataclass/bounds. Whole report retained once in existing JSON; thin manifest binds every context pointer/hash. Accepted retained12 complete cases/36phases remain within failed13wrapper38rawrecords; separate isolated1case/3phases passes under same source. 13distinct complete cases across2attempts,39completecasephases,41rawphase records; no passing13suite.11new+2legacy,20othernewunrun. Both original mode captures independently inspected, each selected original compute/storage/READ closed. Earlier cancellations/KeyError/recovery caller failures preserved. No file transport/native build/many-sort7214 lowering, legal/graph/model/training/corpus authority; masks0.",
+          "key": "scope"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 14
+    },
+    {
+      "fields": {
+        "id": "connected-pilot-handoff",
+        "path": "legal-ir-current-definition-graph-20261017-02/pilot-review-handoff.md",
+        "scope": "Retained 2024 Title10 §101 definition alternatives, partial §7213 hypotheses and source-only §7214 second use; no actual reviews, accepted norm/definition use or connected three-dataset binding.",
+        "status": "historical_candidate_pilot_all_reviews_pending"
+      },
+      "json_pointer": "/selected_evidence/39",
+      "matched_fields": [
+        {
+          "excerpt": "Retained 2024 Title10 §101 definition alternatives, partial §7213 hypotheses and source-only §7214 second use; no actual reviews, accepted norm/definition use or connected three-dataset binding.",
+          "key": "scope"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 11
+    },
+    {
+      "fields": {
+        "id": "retained7214-pending-composition-preparation-20261024-04",
+        "path": "docs/autoformalization/evidence/legal-ir-title10-7214-pending-composition-preparation-20261024.json",
+        "scope": "Retained2024Title10 §7214:163chars/11features/20literal segments;two same-frame modal-scope drafts each98coreAST+1payload+12binders,47nodecapcore with49origin retained. Five data checks/four typed omission refusals;4genuinecoremodules,3initializer bypasses+1fileless;nativecompute/storage/bothREADsclosed. Member→Detail only, opaque purpose, vacuous guards/pronoun/frame/definition unresolved. Earlier0775preconstructorfailure separately preserved/adminREADteardown; no classifier/resource-release qualification. No new production API/model/training/signing/graph/Lean or legal/gold admission; masks0.",
+        "status": "five_data_checks_passed_unreviewed_statutory_drafts_no_admission"
+      },
+      "json_pointer": "/selected_evidence/166",
+      "matched_fields": [
+        {
+          "excerpt": "retained7214-pending-composition-preparation-20261024-04",
+          "key": "id"
+        },
+        {
+          "excerpt": "Retained2024Title10 §7214:163chars/11features/20literal segments;two same-frame modal-scope drafts each98coreAST+1payload+12binders,47nodecapcore with49origin retained. Five data checks/four typed omission refusals;4genuinecoremodules,3initializer bypasses+1fileless;nativecompute/storage/bothREADsclosed. Member→Detail only, opaque purpose, vacuous guards/pronoun/frame/definition unresolved. Earlier0775preconstructorfailure separately preserved/adminREADteardown; no classifier/resource-release qualification. No new production API/model/training/signing/graph/Lean or legal/gold admission; masks0.",
+          "key": "scope"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 11
+    },
+    {
+      "fields": {
+        "id": "counted-relation-binding-qualified-20261024-01",
+        "path": "docs/autoformalization/evidence/legal-ir-counted-relation-binding-20261024.json",
+        "scope": "Explicit same-actor, same-event/time, same-interpretation subrelation-cap conditional; exact16 selected owning cases/48 phases. Caller inclusion is an unreviewed mathematical hypothesis, never a law-derived fact. Existing counted/threshold/codec/numerical profiles and prior7214 drafts remain separate.",
+        "status": "focused_typed_conditional_fixture_qualified"
+      },
+      "json_pointer": "/selected_evidence/172",
+      "matched_fields": [
+        {
+          "excerpt": "Explicit same-actor, same-event/time, same-interpretation subrelation-cap conditional; exact16 selected owning cases/48 phases. Caller inclusion is an unreviewed mathematical hypothesis, never a law-derived fact. Existing counted/threshold/codec/numerical profiles and prior7214 drafts remain separate.",
+          "key": "scope"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 10
+    },
+    {
+      "fields": {
+        "id": "mixed-sort-parent-correspondence-qualified-20261026-01",
+        "path": "docs/autoformalization/evidence/legal-ir-mixed-sort-parent-correspondence-20261026.json",
+        "scope": "Separate C685+two-overlay authored engineering cohort:21cases/63phases/9selectors (20new,one legacy). Both dd72typed alternatives against fictional Clérk parent only; six anchors/111targets each. Full original fixture replay, sorted bindings/equality operands/inverse accounting and original custody closed. Real retained7214 parent bundle/cache join and meaning/applicability remain open; no new native/model/training/graph/corpus/gold admission, masks0.",
+        "status": "focused_snapshot_qualified"
+      },
+      "json_pointer": "/selected_evidence/204",
+      "matched_fields": [
+        {
+          "excerpt": "Separate C685+two-overlay authored engineering cohort:21cases/63phases/9selectors (20new,one legacy). Both dd72typed alternatives against fictional Clérk parent only; six anchors/111targets each. Full original fixture replay, sorted bindings/equality operands/inverse accounting and original custody closed. Real retained7214 parent bundle/cache join and meaning/applicability remain open; no new native/model/training/graph/corpus/gold admission, masks0.",
+          "key": "scope"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 10
+    },
+    {
+      "fields": {
+        "id": "retained-title10-7214-source-packet-20261111",
+        "path": "workspace/test-logs/federal-corpus-audits/legal-ir-programme-review-20261022-05/retained-official-pilot-v01/7214-source-inputs-20261111/capture-summary.json",
+        "scope": "16 exact source packet files and 11 anchored spans. Cache join and statutory review pending.",
+        "status": "source_input_packet_replayed_parent_join_pending"
+      },
+      "json_pointer": "/selected_evidence/287",
+      "matched_fields": [
+        {
+          "excerpt": "retained-title10-7214-source-packet-20261111",
+          "key": "id"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 10
+    },
+    {
+      "fields": {
+        "id": "compact-content-token-existing-intake-20261017",
+        "path": "legal-ir-compact-decoder-intake-20261017-01/saved-result-readback.json",
+        "scope": "272 authored cases:92 token+109 content+71 relational;94 raw-source files compiled/executed. Two exposed section7213 alternatives/onephysicaloccurrence, each99lexical/101framedIDs/275contentbytes/2003contextbytes. Encoded-target replay and target-derivedcontext, not learned output. Historical group-only closeouts and later dependency-generation limits remain; no new qualification.",
+        "status": "historical_engineering_qualification_reconciled"
+      },
+      "json_pointer": "/selected_evidence/110",
+      "matched_fields": [
+        {
+          "excerpt": "272 authored cases:92 token+109 content+71 relational;94 raw-source files compiled/executed. Two exposed section7213 alternatives/onephysicaloccurrence, each99lexical/101framedIDs/275contentbytes/2003contextbytes. Encoded-target replay and target-derivedcontext, not learned output. Historical group-only closeouts and later dependency-generation limits remain; no new qualification.",
+          "key": "scope"
+        }
+      ],
+      "record_keys": [
+        "id",
+        "observed_bytes",
+        "observed_sha256",
+        "path",
+        "required_for_catalog_check",
+        "root",
+        "scope",
+        "status"
+      ],
+      "score_for_bounded_selection": 8
+    }
+  ],
+  "title10_matching_record_count": 27
+}

@@ -1,0 +1,114 @@
+{
+  "Kit_same_path_UNKNOWN": true,
+  "Source_Git_mutation_network_runtime_tests_SDK_or_archive_payload_copy": 0,
+  "actual_raw_bytes_read_once": 31547971,
+  "all_own_commands_FDs_closed": true,
+  "already_closed_Root3_skipped": true,
+  "cache_read_counts_at_most_once": true,
+  "complete_per_path_report": {
+    "bytes": 195189,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/cache-provenance/cached-775-schema-and-comparison-plan-private-v01/actual-772-private-cache-comparison-v01/actual-772-complete-per-path-comparison-v01.json.gz",
+    "sha256": "df1a62770c97e5343cac551dffc4a04f6b7a8aefe21a355f3087b77c3b96459b"
+  },
+  "content_retention_not_adoption": true,
+  "credential_review_paths": 0,
+  "declared_cache_bytes": 31547971,
+  "explicit_bytes_accounted_before_small_readback": 61327211,
+  "guard_fail": 0,
+  "guard_pass": 772,
+  "old_schema_957774_and_workspace_1500368882_ledgers_separate": true,
+  "original_working_bodies_read_or_hashed": 0,
+  "parent_pinned_heads": {
+    "A": "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+    "D": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+    "H": "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+    "Root": "3a16bd0f7ef6367e929ffb84e9731b3afc138876"
+  },
+  "per_role": {
+    "A": {
+      "declared_bytes": 8924801,
+      "guard_fail": 0,
+      "guard_pass": 125,
+      "paths": 125,
+      "proven_retained": 71,
+      "read_bytes": 8924801,
+      "same_path_status_counts": {
+        "CURRENT_SAME_PATH_ABSENT": 33,
+        "CURRENT_SAME_PATH_BODY_AND_MODE_EXACT": 68,
+        "CURRENT_SAME_PATH_DIFFERENT_BODY": 24
+      },
+      "secret_review_paths": 0,
+      "unproven": 54
+    },
+    "D": {
+      "declared_bytes": 20161991,
+      "guard_fail": 0,
+      "guard_pass": 583,
+      "paths": 583,
+      "proven_retained": 502,
+      "read_bytes": 20161991,
+      "same_path_status_counts": {
+        "CURRENT_SAME_PATH_ABSENT": 3,
+        "CURRENT_SAME_PATH_BODY_AND_MODE_EXACT": 485,
+        "CURRENT_SAME_PATH_DIFFERENT_BODY": 95
+      },
+      "secret_review_paths": 0,
+      "unproven": 81
+    },
+    "Kit": {
+      "declared_bytes": 13150,
+      "guard_fail": 0,
+      "guard_pass": 2,
+      "paths": 2,
+      "proven_retained": 1,
+      "read_bytes": 13150,
+      "same_path_status_counts": {
+        "UNKNOWN_NO_SELECTED_KIT_TARGET": 2
+      },
+      "secret_review_paths": 0,
+      "unproven": 1
+    },
+    "Root": {
+      "declared_bytes": 2448029,
+      "guard_fail": 0,
+      "guard_pass": 62,
+      "paths": 62,
+      "proven_retained": 62,
+      "read_bytes": 2448029,
+      "same_path_status_counts": {
+        "CURRENT_SAME_PATH_BODY_AND_MODE_EXACT": 60,
+        "CURRENT_SAME_PATH_DIFFERENT_BODY": 2
+      },
+      "secret_review_paths": 0,
+      "unproven": 0
+    }
+  },
+  "prior_preflights_retained": true,
+  "retention_status_counts": {
+    "CURRENT_PINNED_BLOB_AND_PROVEN_ARCHIVE_OBJECT": 2,
+    "CURRENT_PINNED_BLOB_CONTENT": 634,
+    "UNPROVEN_CONTENT_REQUIRES_RETENTION_DECISION": 136
+  },
+  "same_path_status_counts": {
+    "CURRENT_SAME_PATH_ABSENT": 36,
+    "CURRENT_SAME_PATH_BODY_AND_MODE_EXACT": 613,
+    "CURRENT_SAME_PATH_DIFFERENT_BODY": 121,
+    "UNKNOWN_NO_SELECTED_KIT_TARGET": 2
+  },
+  "same_unit_limit_bytes": 67108864,
+  "schema": "CLOSED-actual-772-private-cache-comparison-small-v01",
+  "selected_paths": 772,
+  "target_membership_metadata": {
+    "bytes": 2520597,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/cache-provenance/cached-775-schema-and-comparison-plan-private-v01/actual-772-private-cache-comparison-v01/exact-four-pinned-blob-and-archive-proven-OID-sets-v01.json.gz",
+    "sha256": "6c205c8ae6cd68e51f9a4c0608c45bec432119c0da5107a6c4e01091f15cfffe"
+  },
+  "terminal_returncode": 0,
+  "unproven_bytes": 14587963,
+  "unproven_candidate_report": {
+    "bytes": 18097,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/cache-provenance/cached-775-schema-and-comparison-plan-private-v01/actual-772-private-cache-comparison-v01/actual-unproven-retention-candidates-v01.json.gz",
+    "sha256": "823d21a3c0cfd07acb95d35c963240b4d001377e570e74d810e2bd8509667a65"
+  },
+  "unproven_paths": 136
+}

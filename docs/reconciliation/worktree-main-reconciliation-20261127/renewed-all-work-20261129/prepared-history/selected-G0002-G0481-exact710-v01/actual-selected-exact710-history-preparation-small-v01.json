@@ -1,0 +1,38 @@
+{
+  "all_owned_commands_terminal": true,
+  "artifact": {
+    "bytes": 2680014,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/selected-G0002-G0481-exact710.non-thin.pack",
+    "sha256": "1c6d1679f7f5a42177b34eec2890646cdbc05afc71b325fe0ad319fae3f2ecf4"
+  },
+  "conditional_target_verification": {
+    "bytes": 4471,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-explicit-public-prerequisite-target-verification-v01.json",
+    "sha256": "cb6ecc33ca47e59c151987897713c0737cc4a85fe88087f2718a32060c86776e"
+  },
+  "credential_findings_type_and_OID_only": [],
+  "elapsed_seconds": 3.5754692032933235,
+  "errors": [],
+  "explicit_IO_accounted_bytes_before_small": 46368356,
+  "independent_local_restore": {
+    "bytes": 1391,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-local-pack-exact710-independent-restore-proof-v01.json",
+    "sha256": "dab1bce08c8a31afc227cccbec1690ecb517ae6a30ac5492d4dbfbd909928f0f"
+  },
+  "publication_or_network_Source_SDK_tests": false,
+  "report": {
+    "bytes": 14842,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-selected-exact710-history-preparation-report-v01.json",
+    "sha256": "92235e49cc4df94d9618eb108212ad754e4b688da8f94e6f04bbe3d902abefc7"
+  },
+  "schema": "actual-selected-exact710-history-preparation-small/v1",
+  "selected_roster": {
+    "bytes": 97488,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/exact-selected710-and-explicit-boundaries-v01.json",
+    "sha256": "ee4deca3a6646ed9ce7c82d56277da4ce16e7c7047837a7ddbf37207bb589fb1"
+  },
+  "status": "PREPARED_LOCAL_EXACT_OBJECTS_DEPENDENCY_CONDITIONAL",
+  "strict_index_pack_passed": false,
+  "terminal_returncode": 0,
+  "unit_ceiling_bytes": 134217728
+}

@@ -1,0 +1,95 @@
+{
+  "00809_actual_body_available_in_recorded_view": true,
+  "accounting": {
+    "extended_ceiling_bytes": 268435456,
+    "implicit_Git_internal_IO": "Unknown; no reset/refund.",
+    "same_unit_explicit_bytes_before_small_write": 82502594,
+    "same_unit_previously_accounted_bytes_retained": 82491058,
+    "this_metadata_read_bytes": 11536
+  },
+  "all_owned_commands_terminal": true,
+  "dependency_conditional_on_explicit_existing_public_backing": true,
+  "existing_backing_sources": [
+    "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/Phase8-existing-native-CI-trigger-repair-private-v01/coordination-full-goal-v02/Kit-Swiss-four-commit-bundle-preparation-v01/kit-bundle-bank.git/objects",
+    "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/isolated-repositories/root.git/objects",
+    "/tmp/codex-origin-main-reconciliation-20261118-gytue816/ipfs_kit_py/.git/objects"
+  ],
+  "existing_public_view_missing_frontier_objects_elsewhere": 3016,
+  "fresh_public_clone_or_standalone_graph_claim": false,
+  "full_strict_import_and_restore_instructions": {
+    "bytes": 11536,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-selected710-public-membership-and-strict-import-addendum-v03.json",
+    "sha256": "42d0376c6c076e63cc6b90b825bb055ce147ad6c83f5fc38843e3db3b595ff45"
+  },
+  "no_rescan_or_pack_rebuild": true,
+  "original_store_mutation_or_network_Source_SDK_tests_model_Native_publication": false,
+  "parent_exact_pack_handoff": {
+    "bytes": 6578,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-selected710-history-retention-final-small-v01.json",
+    "sha256": "776b0514f1e7894dd5a5a3b9e55919b66f65f8a7399c6a12cfad012614de782e"
+  },
+  "positive00809_reachable_from_only_exact_five_public_heads": true,
+  "post_import_exact710_pack_proof": {
+    "exact710_ID_type_size_equal_independent_previously_verified_roster": true,
+    "verify_pack_passed": true
+  },
+  "prior_strict_and_incomplete_public_walk_failures_retained": true,
+  "public_membership_proof": {
+    "bytes": 148092,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-missing00809-exact-five-public-head-reachable-frontier-v03.json",
+    "sha256": "6a8e8cf7ff2d465c5974e96b8859f0840c4b376137bbd7905d98f6c18ece8284"
+  },
+  "remaining_missing_dependency_object_ids": [],
+  "restore_instructions": {
+    "current_remaining_missing_object_ids": [],
+    "current_strict_import_passed": true,
+    "exact_pack": {
+      "bytes": 2680014,
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/selected-G0002-G0481-exact710.non-thin.pack",
+      "sha256": "1c6d1679f7f5a42177b34eec2890646cdbc05afc71b325fe0ad319fae3f2ecf4"
+    },
+    "explicit_public_heads": [
+      "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+      "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+      "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+      "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+      "b15442e490dc39d046a911ea663c73c99ed3c755"
+    ],
+    "no_new_authority_or_publication_grant": true,
+    "prior_independent_no_alternates_hash_proof": {
+      "bytes": 1391,
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-local-pack-exact710-independent-restore-proof-v01.json",
+      "sha256": "dab1bce08c8a31afc227cccbec1690ecb517ae6a30ac5492d4dbfbd909928f0f"
+    },
+    "steps": [
+      "Authenticate the unchanged exact pack and retain the original no-alternates proof for all710 packed object IDs/type/size/Git hashes.",
+      "Create a NEW bare restore only. Provide and record an existing backing object view genuinely supplying the stated public heads and required reachable object bodies; do not assume a broad alternate directory proves their availability.",
+      "Point only the new restore objects/info/alternates to that explicitly recorded backing view.",
+      "Copy/fsync/read back the exact non-thin pack, then run index-pack --strict PACK_PATH and verify-pack -v IDX_PATH.",
+      "If strict import refuses a missing OID, retain that exact diagnostic and keep restoration conditional until the public prerequisite body is actually supplied by its existing owner. This operation does not authorize fetching or copying any baseline.",
+      "A strict import success with borrowed public backing remains dependent on that view. It is not a fresh public clone or standalone closed graph."
+    ],
+    "target_and_prerequisite_manifest": {
+      "bytes": 4471,
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-explicit-public-prerequisite-target-verification-v01.json",
+      "sha256": "cb6ecc33ca47e59c151987897713c0737cc4a85fe88087f2718a32060c86776e"
+    }
+  },
+  "schema": "actual-selected710-strict-public-backing-small-addendum/v1",
+  "second_new_restore": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore-explicit-public-backing-v02.git",
+  "second_new_restore_alternates": {
+    "bytes": 187,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore-explicit-public-backing-v02.git/objects/info/alternates",
+    "sha256": "20971880dd5e6ed45e529966b507cfd3484fc2bc3e741e419781a97fead04f19"
+  },
+  "selected710_private_IDs_already_independently_locally_hash_verified_without_borrowing": true,
+  "strict_import_passed": true,
+  "strict_import_returncode": 0,
+  "strict_missing00809_oid": "0080908bc1143d39f04e826c7470d09c693db041",
+  "terminal_returncode": 0,
+  "unchanged_exact_non_thin_pack": {
+    "bytes": 2680014,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/selected-G0002-G0481-exact710.non-thin.pack",
+    "sha256": "1c6d1679f7f5a42177b34eec2890646cdbc05afc71b325fe0ad319fae3f2ecf4"
+  }
+}

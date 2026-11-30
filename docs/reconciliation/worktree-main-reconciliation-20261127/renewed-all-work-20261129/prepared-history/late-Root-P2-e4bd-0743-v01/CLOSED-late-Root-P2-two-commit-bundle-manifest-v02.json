@@ -1,0 +1,716 @@
+{
+  "Root_vs_Main_qualification_attribution": {
+    "bytes": 1820,
+    "full9": [
+      66306,
+      85081198,
+      33024,
+      1,
+      1000,
+      1000,
+      1820,
+      1796013977915657453,
+      1796013977915657453
+    ],
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/Root-versus-Main-qualification-attribution-note-v01.json",
+    "sha256": "c160217517e2fc5dff328d0a03df3526837b556c19a1979076c1dd7171b3b3f5"
+  },
+  "accounting_before_manifest_readback": {
+    "completion_Git_stderr": 202,
+    "completion_Git_stdin": 2050,
+    "completion_Git_stdout": 1527736,
+    "completion_metadata_reads": 752508,
+    "completion_verification_readbacks": 3566,
+    "diagnostic_reads": 3389,
+    "first_failed_attempt": 4741356,
+    "implicit_Git_object_IO_not_fully_metered": true,
+    "limit": 134217728,
+    "prior_91684240_and_workspace1500368882_separate_retained": true,
+    "total_new_unit_explicit_bytes": 7030807
+  },
+  "all_commands_reaped_and_FDs_closed": true,
+  "bundle": {
+    "bytes": 463144,
+    "full9": [
+      66306,
+      85081100,
+      33024,
+      1,
+      1000,
+      1000,
+      463144,
+      1796013802101027786,
+      1796013802101027786
+    ],
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/late-Root-P2-e4bd-0743-public-9bcd-prerequisite.bundle",
+    "sha256": "74939160c57ae61a63133309491bbf2728ff3b454a4b6433924670213a67a41c"
+  },
+  "bundle_format": "Gitbundle v2, nonthin exact25-object payload, two exact advertised retained heads, one explicit public9bcd prerequisite",
+  "completion_commands": [
+    {
+      "args": [
+        "cat-file",
+        "--batch-check=%(objectname) %(objecttype) %(objectsize)"
+      ],
+      "elapsed_s": 0.024868532083928585,
+      "invocation_only_public_prerequisite_backing": false,
+      "phase": "expanded-independent-object-sizes",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081183,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977377655295,
+          1796013977377655295
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-16-expanded-independent-object-sizes.stderr.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1291,
+        "full9": [
+          66306,
+          85081182,
+          33024,
+          1,
+          1000,
+          1000,
+          1291,
+          1796013977362655234,
+          1796013977362655234
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-16-expanded-independent-object-sizes.stdout.DATA",
+        "sha256": "7beef3a967ede1c2dacbb747c03b8fee1296c01a6f52a8c6337d0bab1d1bb23c"
+      },
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/independent-restored.git"
+    },
+    {
+      "args": [
+        "cat-file",
+        "--batch"
+      ],
+      "elapsed_s": 0.014696139842271805,
+      "invocation_only_public_prerequisite_backing": false,
+      "phase": "independent-restored-expanded-object-hashes",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081184,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977394655363,
+          1796013977394655363
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-17-independent-restored-expanded-object-hashes.stderr.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "body_persisted_separately": false,
+        "bytes": 1525942,
+        "sha256": "a610fda4ef3bfd9cc64fd9e8c722f4fb8360490cd3256f9d6ea7cb2a7b2a5ffa"
+      },
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/independent-restored.git"
+    },
+    {
+      "args": [
+        "bundle",
+        "verify",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/late-Root-P2-e4bd-0743-public-9bcd-prerequisite.bundle"
+      ],
+      "elapsed_s": 0.2116871066391468,
+      "invocation_only_public_prerequisite_backing": true,
+      "phase": "conditional-public-base-bundle-verify-v02",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 202,
+        "full9": [
+          66306,
+          85081186,
+          33024,
+          1,
+          1000,
+          1000,
+          202,
+          1796013977608656222,
+          1796013977608656222
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-18-conditional-public-base-bundle-verify-v02.stderr.DATA",
+        "sha256": "f5379e0ebc15922ae903db95fd52d9b0756230990035797863d28cfc143be46f"
+      },
+      "stdout": {
+        "bytes": 305,
+        "full9": [
+          66306,
+          85081185,
+          33024,
+          1,
+          1000,
+          1000,
+          305,
+          1796013977594656165,
+          1796013977594656165
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-18-conditional-public-base-bundle-verify-v02.stdout.DATA",
+        "sha256": "817838af6887be7a76cc59a384e29f8f53f82c645aeb8eb84c1453955c799fc2"
+      },
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/independent-restored.git"
+    },
+    {
+      "args": [
+        "bundle",
+        "unbundle",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/late-Root-P2-e4bd-0743-public-9bcd-prerequisite.bundle"
+      ],
+      "elapsed_s": 0.2671881280839443,
+      "invocation_only_public_prerequisite_backing": true,
+      "phase": "conditional-public-base-unbundle-v02",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081188,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977876657297,
+          1796013977876657297
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-19-conditional-public-base-unbundle-v02.stderr.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 157,
+        "full9": [
+          66306,
+          85081187,
+          33024,
+          1,
+          1000,
+          1000,
+          157,
+          1796013977872657281,
+          1796013977872657281
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-19-conditional-public-base-unbundle-v02.stdout.DATA",
+        "sha256": "d32999055da5985d6028a481302545caad13dd1feafb9a0b00acbed56692b12e"
+      },
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/independent-restored.git"
+    },
+    {
+      "args": [
+        "update-ref",
+        "refs/heads/retained-P2-implementation",
+        "e4bd9b2b21ead7969dfcbab3c2e295a2dcc59240"
+      ],
+      "elapsed_s": 0.010782971046864986,
+      "invocation_only_public_prerequisite_backing": false,
+      "phase": "new-restore-only-implementation-ref",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081191,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977887657341,
+          1796013977887657341
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-20-new-restore-only-implementation-ref.stderr.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081190,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977884657329,
+          1796013977884657329
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-20-new-restore-only-implementation-ref.stdout.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/independent-restored.git"
+    },
+    {
+      "args": [
+        "update-ref",
+        "refs/heads/retained-P2-documentation",
+        "074337660ca63e1e717490b136b55d48988ad280"
+      ],
+      "elapsed_s": 0.010594218038022518,
+      "invocation_only_public_prerequisite_backing": false,
+      "phase": "new-restore-only-documentation-ref",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081194,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977897657381,
+          1796013977897657381
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-21-new-restore-only-documentation-ref.stderr.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081193,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977894657369,
+          1796013977894657369
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-21-new-restore-only-documentation-ref.stdout.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/independent-restored.git"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "elapsed_s": 0.010875036008656025,
+      "invocation_only_public_prerequisite_backing": true,
+      "phase": "source-head-after-final",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "full9": [
+          66306,
+          85081196,
+          33024,
+          1,
+          1000,
+          1000,
+          0,
+          1796013977908657425,
+          1796013977908657425
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-22-source-head-after-final.stderr.DATA",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "full9": [
+          66306,
+          85081195,
+          33024,
+          1,
+          1000,
+          1000,
+          41,
+          1796013977904657409,
+          1796013977904657409
+        ],
+        "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/command-22-source-head-after-final.stdout.DATA",
+        "sha256": "c4ea5f68b0f309f6d3ef66b85b98527f7881db9f7907ed4708a6e94c36410cfe"
+      },
+      "store": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git"
+    }
+  ],
+  "conditional_graph_restore": {
+    "bundle_unbundle_returncode": 0,
+    "bundle_verify_returncode": 0,
+    "empty_store_original_verify_refused_missing_public_prerequisite_as_expected": true,
+    "full_history_without_public_prerequisite_not_claimed": true,
+    "public_prerequisite": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+    "public_prerequisite_only_invocation_backing_used_after_independent_payload_verification": true
+  },
+  "credential_review_findings": 0,
+  "exact_author_commits": [
+    "e4bd9b2b21ead7969dfcbab3c2e295a2dcc59240",
+    "074337660ca63e1e717490b136b55d48988ad280"
+  ],
+  "exact_seven_changed_blob_SHA_joins": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1185148,
+      "git_blob": "f6bac3b79034b131a714fc2eb6a84980ffc4f751",
+      "sha256": "d6869fd35931ff4402ae0d03d4cb109be0f87bf5d2070b2175bf1f2e3d679f51"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_graph_exchange.md": {
+      "bytes": 26287,
+      "git_blob": "2c128cfb20469f3022c4dc04ba3d42f88b3fef9f",
+      "sha256": "44f5ad20ee6fd9bf00d5c8b5d70b1aeeb53c5a2d26c4e62641d793adaf3128a7"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": {
+      "bytes": 20174,
+      "git_blob": "6e56f5b96c8e5bb2b4e2ec78901ad9498b6fbd98",
+      "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": {
+      "bytes": 61235,
+      "git_blob": "f5adb26616ec906bd02fac01a8437aa6578c04bc",
+      "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+    },
+    "tests/fixtures/legal_ir/reviewed_graph_dependency_owner_86cb7c3b.py.DATA": {
+      "bytes": 12974,
+      "git_blob": "2a69f751d587473bfc72adc815c0ef22e7c1e6bf",
+      "sha256": "86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8"
+    },
+    "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": {
+      "bytes": 17461,
+      "git_blob": "22eee24cc332dbaafaddd803dde85f3ca27aecd9",
+      "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+    },
+    "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": {
+      "bytes": 78657,
+      "git_blob": "b5e020de2f02cb9906ac7e29c5e111e65660b2c3",
+      "sha256": "193b187e2bf0d913d250670e6fe9b420f8032d5e92ecba5f8c294b67cfc55c6f"
+    }
+  },
+  "exact_source_implementation_receipt": {
+    "bytes": 3674,
+    "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/actual-private-graph-invalidation-implementation-closed.json",
+    "sha256": "9c00ff11d609e59fc6c4189859e60023e3eeaec7f5b10ba281e8412286532e35"
+  },
+  "explicit_public_prerequisite": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "independent_restoration": {
+    "all25_local_payload_Git_hash_type_expanded_size_and_SHA256_verified": true,
+    "no_borrowed_source_or_alternates_for_payload_checks": true,
+    "payload_object_set_exact": true,
+    "permanent_alternates_absent": true,
+    "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/independent-restored.git",
+    "verify_pack_delta_size_interpretation_refusal": {
+      "bytes": 1746,
+      "full9": [
+        66306,
+        85081197,
+        33024,
+        1,
+        1000,
+        1000,
+        1746,
+        1796013977911657437,
+        1796013977911657437
+      ],
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/retained-first-verifier-delta-size-refusal-v01.json",
+      "sha256": "76457b80b8ba2f130ceb317fcec1f2430c54d7db5ecb623620b05a2211043086"
+    }
+  },
+  "initial_attempt_source_index_F9_not_persisted_unknown": true,
+  "object_count": 25,
+  "object_types": {
+    "blob": 7,
+    "commit": 2,
+    "tree": 16
+  },
+  "objects": [
+    {
+      "body_sha256": "ab038f692a3bd96aa12d8d67efba33fcfd3d6ec87c946b7c2a4b5e051e845ea8",
+      "bytes": 264,
+      "oid": "074337660ca63e1e717490b136b55d48988ad280",
+      "selected_paths": [],
+      "type": "commit"
+    },
+    {
+      "body_sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9",
+      "bytes": 17461,
+      "oid": "22eee24cc332dbaafaddd803dde85f3ca27aecd9",
+      "selected_paths": [
+        "tests/unit/logic/autoformal/test_legal_graph_dependencies.py"
+      ],
+      "type": "blob"
+    },
+    {
+      "body_sha256": "86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8",
+      "bytes": 12974,
+      "oid": "2a69f751d587473bfc72adc815c0ef22e7c1e6bf",
+      "selected_paths": [
+        "tests/fixtures/legal_ir/reviewed_graph_dependency_owner_86cb7c3b.py.DATA"
+      ],
+      "type": "blob"
+    },
+    {
+      "body_sha256": "44f5ad20ee6fd9bf00d5c8b5d70b1aeeb53c5a2d26c4e62641d793adaf3128a7",
+      "bytes": 26287,
+      "oid": "2c128cfb20469f3022c4dc04ba3d42f88b3fef9f",
+      "selected_paths": [
+        "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_graph_exchange.md"
+      ],
+      "type": "blob"
+    },
+    {
+      "body_sha256": "9f1063814171089978604898dded7af0db60458e47f68ceb67072015260e77ad",
+      "bytes": 15943,
+      "oid": "3e172c5bf4c46bc6dcee9717f0cb7e62d05e715b",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "004e4d46838b98cf8d5168fbef5334c0b9ee6fe2e346b0e8994c1cdc444ea781",
+      "bytes": 21641,
+      "oid": "46a005512a0a5d266f078b69b603e5efadd4f631",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "a4d36705a37dbb726916a0826f8707f96dd7f488d2fc417215a0c2f70db76e96",
+      "bytes": 2647,
+      "oid": "4930915ea076f565fc5eb07e6d9f5362bf55c93a",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "b2ea833aed53e41a8984650c1791b0fa3d74df2f53274d464ec758c25c2d4ad7",
+      "bytes": 2559,
+      "oid": "57d8c2f184c43b1b65eee716198bfd303eac8755",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "1584f20bf807fb8fb8e4b98eda63e630e409cddfe4f2dd127c071033b5929847",
+      "bytes": 20576,
+      "oid": "679ad3faac0dafecfb185a0feab706758e094e22",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a",
+      "bytes": 20174,
+      "oid": "6e56f5b96c8e5bb2b4e2ec78901ad9498b6fbd98",
+      "selected_paths": [
+        "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py"
+      ],
+      "type": "blob"
+    },
+    {
+      "body_sha256": "f713f5375048af62d268c31e9c4c2f6882027782bce625f9932fd7781f888e3a",
+      "bytes": 2647,
+      "oid": "91f0323b181b2545f0c666987705872e9b0f3a28",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "e9767039051ec239a6c678f214c2a37fc9979393494290a46b1f6be627b56fb6",
+      "bytes": 1390,
+      "oid": "9fa4d917baeb6276de0158489f5318d25fb112b1",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "193b187e2bf0d913d250670e6fe9b420f8032d5e92ecba5f8c294b67cfc55c6f",
+      "bytes": 78657,
+      "oid": "b5e020de2f02cb9906ac7e29c5e111e65660b2c3",
+      "selected_paths": [
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py"
+      ],
+      "type": "blob"
+    },
+    {
+      "body_sha256": "01f78fc31043612dff0ae41754ed10f20e2850b4947cca1c34fff69d26372146",
+      "bytes": 2816,
+      "oid": "b601d807b50acd6a144861c3613931af8c997d28",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "836465f805a9396276b778d02ca8a958f76e77ce3e6064aeee1320695df25516",
+      "bytes": 10943,
+      "oid": "bf80e342100e49cf143b3bf038d53db7eca17d60",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "f3601f5b6ab9ed9c9038292faa0754b1f6223fd4cfe9446f353053d3c5b57e12",
+      "bytes": 15943,
+      "oid": "c1864b2b16d27422e2f63c670d17b74beff0d449",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "afa4cdb2157e2cba468fac317351a1ae57bddd5e43c1f174ac226396c58df830",
+      "bytes": 6100,
+      "oid": "c539478bf88122f0b4304cf7a7bc77ae34d596b7",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "332cd37db7b4c19aef1e357329e146939d902c5e91c55a8112e8c1057615084c",
+      "bytes": 478,
+      "oid": "d9f20ea42ae3dc2f882c476e0f3ff5883429d244",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "7c86770fbdd3859452e7e67bb8e91cf4f8d0b92376dd8b27747c72ab44b6cc0e",
+      "bytes": 10390,
+      "oid": "e36e51bd9711c4625f86a81a648201d6831d4f7b",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "6d50fdc5bb094c9e614ed14d8aadb88a118acd9048e0a06113dec37c56623ef3",
+      "bytes": 271,
+      "oid": "e4bd9b2b21ead7969dfcbab3c2e295a2dcc59240",
+      "selected_paths": [],
+      "type": "commit"
+    },
+    {
+      "body_sha256": "f496fcdcdf52d0ba85d57de3ae3c6ad09ccde32ccea9a21ef8431fba497d1e8d",
+      "bytes": 2559,
+      "oid": "e5dc7c70ebda239d394f8ee3f699d19c005778f1",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "87c89bc83addb08fc854f204de8c63a1b85ab2766ade893141c8b30cf711c1b5",
+      "bytes": 2707,
+      "oid": "efb2f622a8caa4849684c4fd9de83efd9dbf9818",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "8e489585106e6e05e393acd12edfd25fd4a9465dc6b47c6a5d0ecd7590b5fa37",
+      "bytes": 2816,
+      "oid": "f4e215bf031cbf8f5ee515b57ed1a26cc10d9f4c",
+      "selected_paths": [],
+      "type": "tree"
+    },
+    {
+      "body_sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71",
+      "bytes": 61235,
+      "oid": "f5adb26616ec906bd02fac01a8437aa6578c04bc",
+      "selected_paths": [
+        "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py"
+      ],
+      "type": "blob"
+    },
+    {
+      "body_sha256": "d6869fd35931ff4402ae0d03d4cb109be0f87bf5d2070b2175bf1f2e3d679f51",
+      "bytes": 1185148,
+      "oid": "f6bac3b79034b131a714fc2eb6a84980ffc4f751",
+      "selected_paths": [
+        "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+      ],
+      "type": "blob"
+    }
+  ],
+  "schema": "late-Root-P2-exact-two-author-commit-historical-bundle-manifest-v02",
+  "scope": {
+    "Main_baseline_collect11_not_RUN": true,
+    "Root_private38_plus13_retained_not_retested": true,
+    "latest_Root_split_work_outside_selected_cutoff": true,
+    "no_Source_SDK_Native_model_tests_network_fetch_push_or_code_overlay": true,
+    "no_canonical_Source_or_worktree_body_read_or_write": true,
+    "no_source_Git_index_config_ref_object_writes": true
+  },
+  "selected_new_blob_commit_tag_secret_scan": {
+    "bytes": 557,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/late-Root-P2-e4bd-0743-v01/selected-new-object-secret-scan-v01.json",
+    "sha256": "f26430f749867b58660de06b6ed91e43e53b929ae1dff7f402784d9ffbfac2e4"
+  },
+  "source_HEAD_first_and_completion": {
+    "completion": "074337660ca63e1e717490b136b55d48988ad280",
+    "first": "074337660ca63e1e717490b136b55d48988ad280"
+  },
+  "source_HEAD_index_config_packedrefs_F9_completion_after": {
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/HEAD": [
+      66306,
+      838569,
+      33204,
+      1,
+      1000,
+      1000,
+      41,
+      1796013383804456447,
+      1796013383805456446
+    ],
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/config": [
+      66306,
+      838453,
+      33204,
+      1,
+      1000,
+      1000,
+      128,
+      1796012778345776976,
+      1796012778345776976
+    ],
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/index": [
+      66306,
+      838584,
+      33204,
+      1,
+      1000,
+      1000,
+      7047800,
+      1796013383779456469,
+      1796013383780456468
+    ],
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/packed-refs": null
+  },
+  "source_HEAD_index_config_packedrefs_F9_completion_before": {
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/HEAD": [
+      66306,
+      838569,
+      33204,
+      1,
+      1000,
+      1000,
+      41,
+      1796013383804456447,
+      1796013383805456446
+    ],
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/config": [
+      66306,
+      838453,
+      33204,
+      1,
+      1000,
+      1000,
+      128,
+      1796012778345776976,
+      1796012778345776976
+    ],
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/index": [
+      66306,
+      838584,
+      33204,
+      1,
+      1000,
+      1000,
+      7047800,
+      1796013383779456469,
+      1796013383780456468
+    ],
+    "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git/packed-refs": null
+  },
+  "source_commands_readonly_no_Git_writes": true,
+  "source_gitdir": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/.git",
+  "source_metadata_F9_completion_unchanged": true,
+  "status": "HISTORICAL_IDENTITY_RETENTION_NOT_CODE_ADOPTION"
+}

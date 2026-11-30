@@ -1,0 +1,2316 @@
+{
+  "components": [
+    {
+      "apis": [
+        "ReplayExecutorResult",
+        "HistoricalHammerReplayPolicy",
+        "HistoricalHammerProofFeedbackReplay",
+        "load_historical_hammer_obligations",
+        "replay_historical_hammer_obligations"
+      ],
+      "id": "historical-hammer-proof-feedback-replay",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_proof_feedback_replay",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py"
+      ]
+    },
+    {
+      "apis": [
+        "candidate_from_recipe_case",
+        "canonical_positive_pair_recipe",
+        "mine_canonical_positive_pairs",
+        "mine_positive_pairs",
+        "write_positive_pair_shards",
+        "load_positive_pair_shards",
+        "loss_pair_admissions"
+      ],
+      "id": "typed-positive-pair-evidence-proposals",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_positive_pairs",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "MinimalSemanticMutation",
+        "MutationValidationRecord",
+        "parse_and_typecheck_typed_ir",
+        "typed_documents_equivalent",
+        "check_mutation_minimality",
+        "generate_minimal_semantic_mutations",
+        "collect_mutation_evidence",
+        "validate_all_minimal_mutation_classes",
+        "LegalIRFuzzer",
+        "run_legal_ir_metamorphic_fuzzing"
+      ],
+      "id": "typed-mutation-evidence-proposals",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_fuzzing",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "candidate_from_validation_record",
+        "candidate_from_recipe_case",
+        "classify_hard_negative_candidate",
+        "mine_hard_negatives",
+        "canonical_hard_negative_recipe",
+        "mine_canonical_hard_negatives",
+        "build_hard_negative_shards",
+        "write_hard_negative_shards",
+        "load_hard_negative_shards",
+        "LegalIRHardNegativeCurriculumBuilder",
+        "build_legal_ir_hard_negative_curriculum"
+      ],
+      "id": "explicit-mutation-label-admission",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_hard_negatives",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_source_package_intake",
+        "validate_source_package_intake",
+        "prepare_source_package_intake_v2",
+        "validate_source_package_intake_v2"
+      ],
+      "id": "source-intake",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_package_intake_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inventory_uscode_documents",
+        "inventory_uscode_source_coordinates",
+        "validate_uscode_source_coordinates"
+      ],
+      "id": "source-coordinates",
+      "owner": "ipfs_datasets_py.logic.autoformal.uscode_ingest",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_span_cache_intake",
+        "validate_span_cache_intake",
+        "prepare_entity_cache_graphs",
+        "prepare_coordinate_source_graph_intake_v1",
+        "validate_coordinate_source_graph_intake_v1",
+        "coordinate_source_graph_intake_sha256",
+        "prepare_coordinate_source_graph_intake_v2",
+        "validate_coordinate_source_graph_intake_v2",
+        "prepare_coordinate_source_graph_intake_v3",
+        "validate_coordinate_source_graph_intake_v3"
+      ],
+      "id": "span-intake",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_span_cache_intake",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "census_parquet",
+        "validate_census",
+        "validate_census_bindings"
+      ],
+      "id": "entity-intake",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_entity_index_intake",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_source_span_entity_join_manifest",
+        "validate_source_span_entity_join_manifest",
+        "prepare_source_span_entity_join_manifest_v2",
+        "validate_source_span_entity_join_manifest_v2",
+        "prepare_source_span_entity_join_manifest_v3",
+        "validate_source_span_entity_join_manifest_v3"
+      ],
+      "id": "source-span-entity-join",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_span_entity_join_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_source_context_cache_intake_v1",
+        "validate_source_context_cache_intake_v1"
+      ],
+      "id": "source-context-intake",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_compact_source_context_cache_intake_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_source_span_target_eligibility",
+        "validate_source_span_target_eligibility",
+        "source_span_target_join_originals_sha256",
+        "prepare_source_span_target_eligibility_v2",
+        "validate_source_span_target_eligibility_v2",
+        "prepare_retained_source_span_target_eligibility_v1",
+        "validate_retained_source_span_target_eligibility_v1",
+        "prepare_source_span_target_eligibility_v3",
+        "validate_source_span_target_eligibility_v3",
+        "prepare_source_span_target_eligibility_v4",
+        "validate_source_span_target_eligibility_v4"
+      ],
+      "id": "target-eligibility",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_span_target_eligibility_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_parent_definition_lookup_registry_v1",
+        "resolve_parent_definition_lookup_v1",
+        "validate_parent_definition_lookup_v1"
+      ],
+      "id": "definition-lookup",
+      "owner": "ipfs_datasets_py.logic.autoformal.scoped_definition_resolution",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_parent_definition_use_v1",
+        "validate_parent_definition_use_candidate_v1"
+      ],
+      "id": "definition-use",
+      "owner": "ipfs_datasets_py.logic.autoformal.corpus_definition_use_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_parent_definition_use_review_evidence_v1",
+        "build_parent_definition_use_review_subject_v1",
+        "assess_parent_definition_use_reviews_v1",
+        "validate_parent_definition_use_review_assessment_v1"
+      ],
+      "id": "definition-use-review",
+      "owner": "ipfs_datasets_py.logic.autoformal.corpus_definition_use_review_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_parent_definition_use_corpus_v1",
+        "validate_parent_definition_use_corpus_v1",
+        "load_parent_definition_use_corpus_v1",
+        "write_parent_definition_use_corpus_v1",
+        "prepare_bound_norm_definition_corpus_v1",
+        "validate_bound_norm_definition_corpus_v1",
+        "load_bound_norm_definition_corpus_v1",
+        "write_bound_norm_definition_corpus_v1",
+        "bound_norm_definition_preparation_sha256",
+        "parent_norm_preparation_sha256",
+        "prepare_parent_norm_corpus_v1",
+        "validate_parent_norm_corpus_v1"
+      ],
+      "id": "definition-use-lake",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_lake_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "validate_definition_use_native_v2",
+        "build_definition_use_native_v2",
+        "validate_parent_definition_use_native_v1",
+        "build_parent_definition_use_native_v1",
+        "parent_compilation_receipt_sha256",
+        "parent_shared_preparation_sha256",
+        "validate_parent_shared_definition_use_native_v1",
+        "build_parent_shared_definition_use_native_v1",
+        "parent_shared_compilation_receipt_sha256",
+        "validate_bound_norm_definition_native_v1",
+        "build_bound_norm_definition_native_v1",
+        "bound_norm_definition_compilation_receipt_sha256",
+        "validate_parent_norm_native_v1",
+        "build_parent_norm_native_v1",
+        "parent_norm_compilation_receipt_sha256",
+        "validate_parent_bound_norm_definition_native_v1",
+        "build_parent_bound_norm_definition_native_v1",
+        "parent_bound_norm_definition_compilation_receipt_sha256",
+        "validate_reviewed_norm_preservation_native_v2",
+        "build_reviewed_norm_preservation_native_v2",
+        "reviewed_norm_preservation_receipt_bytes_v2",
+        "reviewed_norm_preservation_packet_sha256_v2",
+        "validate_reviewed_norm_preservation_native_receipt_v2",
+        "load_reviewed_norm_preservation_native_v2",
+        "validate_reviewed_norm_preservation_native_v3",
+        "build_reviewed_norm_preservation_native_v3",
+        "reviewed_norm_preservation_receipt_bytes_v3",
+        "reviewed_norm_preservation_packet_sha256_v3",
+        "validate_reviewed_norm_preservation_native_receipt_v3",
+        "load_reviewed_norm_preservation_native_v3",
+        "build_verified_reviewed_norm_preservation_native_v3",
+        "load_verified_reviewed_norm_preservation_native_v3",
+        "validate_reviewed_definition_realization_native_v1",
+        "build_reviewed_definition_realization_native_v1",
+        "reviewed_definition_realization_receipt_bytes_v1",
+        "reviewed_definition_realization_packet_sha256_v1",
+        "validate_reviewed_definition_realization_native_receipt_v1",
+        "load_reviewed_definition_realization_native_v1",
+        "build_verified_reviewed_definition_realization_native_v1",
+        "load_verified_reviewed_definition_realization_native_v1",
+        "validate_reviewed_physical_definition_realization_native_v2",
+        "build_reviewed_physical_definition_realization_native_v2",
+        "build_verified_reviewed_physical_definition_realization_native_v2",
+        "load_reviewed_physical_definition_realization_native_v2",
+        "load_verified_reviewed_physical_definition_realization_native_v2",
+        "validate_reviewed_physical_definition_realization_native_receipt_v2",
+        "reviewed_physical_definition_realization_packet_sha256_v2",
+        "reviewed_physical_definition_realization_receipt_bytes_v2"
+      ],
+      "id": "definition-use-native",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_native_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_shared_definition_corpus",
+        "build_shared_definition_corpus",
+        "prepare_parent_shared_definition_use_corpus_v1",
+        "validate_parent_shared_definition_use_corpus_v1",
+        "load_parent_shared_definition_use_corpus_v1",
+        "write_parent_shared_definition_use_corpus_v1",
+        "ReviewedPreservationCorpusPreparation",
+        "prepare_reviewed_norm_preservation_corpus_v2",
+        "validate_reviewed_norm_preservation_corpus_v2",
+        "reviewed_preservation_corpus_sha256",
+        "prepare_reviewed_norm_preservation_corpus_v3",
+        "validate_reviewed_norm_preservation_corpus_v3",
+        "prepare_reviewed_definition_realization_corpus_v1",
+        "validate_reviewed_definition_realization_corpus_v1",
+        "prepare_reviewed_physical_definition_realization_corpus_v2",
+        "validate_reviewed_physical_definition_realization_corpus_v2"
+      ],
+      "id": "shared-corpus",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_corpus_shared_lake",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_incremental_shared_corpus",
+        "build_incremental_parent_shared_corpus_v1",
+        "build_incremental_reviewed_preservation_corpus_v3",
+        "build_incremental_reviewed_definition_realization_corpus_v1"
+      ],
+      "id": "incremental-corpus",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_corpus_incremental",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inspect",
+        "score_prefixes",
+        "score",
+        "generate"
+      ],
+      "id": "compact-serving",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_trained_runtime_v1",
+      "remaining_scope_fields": [],
+      "status": "bounded_assay_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "generate",
+        "generate_from_bos_v2"
+      ],
+      "id": "compact-budget-generation",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_budget_runtime_v1",
+      "remaining_scope_fields": [],
+      "status": "bounded_assay_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare"
+      ],
+      "id": "compact-training",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_prepared_training_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "bind_persistent_model",
+        "bind_zero_condition_model"
+      ],
+      "id": "persistent-conditioning",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.decoder_distillation_experiment_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "restore_contextual_legal_model",
+        "infer_contextual_legal_model"
+      ],
+      "id": "contextual-serving",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.contextual_legal_ir_numeric",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_full_norm_consequences_v1"
+      ],
+      "id": "full-norm-consequences",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_full_norm_consequences_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inspect_parent_source_compatibility",
+        "build_from_real_parent",
+        "load_with_real_parent",
+        "model_state",
+        "infer",
+        "source_profile_bridge"
+      ],
+      "id": "experimental-context-initialization",
+      "owner": "ipfs_datasets_py.logic.autoformal.experimental.projected_context_decoder_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "make_checkpoint",
+        "load_trained_with_real_parent",
+        "infer_trained",
+        "source_profile_bridge"
+      ],
+      "id": "experimental-context150",
+      "owner": "ipfs_datasets_py.logic.autoformal.experimental.trained_projected_context_decoder_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "checkpoint_sha256",
+        "inspect_checkpoint",
+        "runtime_metadata",
+        "migrate",
+        "restore",
+        "source_profile_bridge"
+      ],
+      "id": "experimental-gated-conditioning",
+      "owner": "ipfs_datasets_py.logic.autoformal.experimental.gated_conditioning_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "checkpoint_sha256",
+        "inspect",
+        "create",
+        "restore",
+        "pack",
+        "source_profile_bridge"
+      ],
+      "id": "experimental-gated-state",
+      "owner": "ipfs_datasets_py.logic.autoformal.experimental.gated_training_state_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare",
+        "source_profile_bridge"
+      ],
+      "id": "experimental-journal-training",
+      "owner": "ipfs_datasets_py.logic.autoformal.experimental.journal_training_session_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inspect",
+        "prepare",
+        "source_profile_bridge"
+      ],
+      "id": "experimental-journal-inference",
+      "owner": "ipfs_datasets_py.logic.autoformal.experimental.journal_inference_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_source_span_entity_census_v1",
+        "source_span_entity_census_sha256",
+        "validate_source_span_entity_census_v1",
+        "prepare_source_span_entity_census_v2",
+        "validate_source_span_entity_census_v2",
+        "prepare_source_span_entity_census_v3",
+        "validate_source_span_entity_census_v3"
+      ],
+      "id": "source-span-entity-census",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_span_entity_census_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inventory_uscode_source_coordinates",
+        "uscode_source_coordinates_sha256",
+        "validate_uscode_source_coordinates"
+      ],
+      "id": "uscode-source-coordinates",
+      "owner": "ipfs_datasets_py.logic.autoformal.uscode_ingest",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_ir_source_representation_profile",
+        "validate_ir_source_representation_profile",
+        "build_counted_content_head_spec_v1",
+        "counted_content_head_spec_sha256",
+        "validate_counted_content_head_spec_v1",
+        "plan_counted_content_head_transfer_v1",
+        "counted_content_head_transfer_sha256",
+        "validate_counted_content_head_transfer_v1"
+      ],
+      "id": "source-representation-profile",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.ir_decoder_profile_inventory",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "ir_model_source_representation_record_id",
+        "import_ir_model_manager_records",
+        "ir_model_source_record_id_v2",
+        "import_ir_model_manager_records_v2"
+      ],
+      "id": "source-representation-registration",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.ir_model_manager_import",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "coordinate_graph_corpus_originals_sha256",
+        "coordinate_graph_corpus_inputs_sha256",
+        "coordinate_graph_corpus_sha256",
+        "prepare_coordinate_graph_corpus_v1",
+        "validate_coordinate_graph_corpus_v1",
+        "export_coordinate_graph_corpus_output_v1",
+        "prepare_coordinate_graph_corpus_v2",
+        "validate_coordinate_graph_corpus_v2",
+        "export_coordinate_graph_corpus_output_v2",
+        "adapt_proposed_graph_bytes",
+        "adapt_parent_proposed_graph_bytes",
+        "validate_proposed_graph_candidate",
+        "validate_parent_proposed_graph_candidate",
+        "export_proposed_graph_candidate",
+        "restore_proposed_graph_ast",
+        "prepare_parent_lexical_occurrence_projection_v1",
+        "validate_parent_lexical_occurrence_projection_v1"
+      ],
+      "id": "coordinate-corpus-custody",
+      "owner": "ipfs_datasets_py.logic.autoformal.corpus_proposed_graph_adapter",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "source_correspondence_original_bank_sha256",
+        "prepare_source_correspondence_requests_v1",
+        "source_correspondence_requests_sha256",
+        "validate_source_correspondence_requests_v1",
+        "prepare_source_correspondence_requests_v2",
+        "source_correspondence_requests_v2_sha256",
+        "validate_source_correspondence_requests_v2",
+        "prepare_source_correspondence_requests_v3",
+        "validate_source_correspondence_requests_v3",
+        "source_correspondence_requests_v3_sha256",
+        "prepare_source_edition_context_dossier",
+        "source_edition_context_dossier_sha256",
+        "validate_source_edition_context_dossier"
+      ],
+      "id": "source-correspondence-requests",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_correspondence_requests_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_legacy_source_review_requests",
+        "validate_legacy_source_review_requests",
+        "assess_legacy_source_review",
+        "validate_legacy_source_review_assessment"
+      ],
+      "id": "legacy-source-review",
+      "owner": "ipfs_datasets_py.logic.autoformal.corpus_legacy_source_review",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "preflight_ir_cell_cached_targets",
+        "inspect_normative_legal_ir_targets",
+        "preflight_normative_legal_ir_targets"
+      ],
+      "id": "normative-target-compatibility",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.ir_cell_target_compatibility",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_compact_decoder_example_v1",
+        "compact_decoder_example_sha256",
+        "validate_compact_decoder_example_v1",
+        "prepare_counted_compact_decoder_example_v1",
+        "validate_counted_compact_decoder_example_v1"
+      ],
+      "id": "compact-decoder-example",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_compact_decoder_example_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "plan_arbitrary_native_source_cache",
+        "validate_arbitrary_native_source_cache",
+        "producer_pins"
+      ],
+      "id": "arbitrary-native-source-cache",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.arbitrary_native_source_cache",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_arbitrary_native_legal_ir_runtime",
+        "open_arbitrary_native_legal_ir_autoencoder",
+        "source_owner_paths"
+      ],
+      "id": "arbitrary-native-legal-ir-runtime",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.arbitrary_native_legal_ir_runtime",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_arbitrary_native_span_runtime",
+        "open_arbitrary_native_span_decoder",
+        "source_owner_paths"
+      ],
+      "id": "arbitrary-native-span-runtime",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.arbitrary_native_span_runtime",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_compact_content_token_codec_v1",
+        "compact_content_token_codec_sha256",
+        "encode_compact_content_tokens_v1",
+        "compact_content_allowed_token_ids_v1",
+        "decode_compact_content_tokens_v1"
+      ],
+      "id": "compact-content-tokens",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_tokens_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_relational_batch_evaluation_v1",
+        "relational_batch_evaluation_sha256",
+        "validate_relational_batch_evaluation_v1",
+        "prepare_relational_compact_batch_evaluation_v1",
+        "relational_compact_batch_evaluation_sha256",
+        "validate_relational_compact_batch_evaluation_v1",
+        "prepare_relational_content_token_batch_evaluation_v1",
+        "relational_content_token_batch_evaluation_sha256",
+        "validate_relational_content_token_batch_evaluation_v1"
+      ],
+      "id": "relational-batch-evaluation",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_relational_batch_evaluation_v1",
+      "remaining_scope_fields": [],
+      "status": "bounded_assay_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_relational_compact_codec_v1",
+        "relational_compact_codec_sha256",
+        "encode_relational_compact_target_v1",
+        "relational_compact_encoding_sha256",
+        "validate_relational_compact_encoding_v1",
+        "decode_relational_compact_candidate_v1"
+      ],
+      "id": "relational-compact-codec",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_relational_compact_codec_v1",
+      "remaining_scope_fields": [],
+      "status": "bounded_assay_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "create",
+        "inspect",
+        "training_row",
+        "restore",
+        "objective",
+        "pack",
+        "policy",
+        "policy_sha256",
+        "checkpoint_sha256"
+      ],
+      "id": "compact-role-warmstart-training",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_warmstart_training_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "load_bound_inference_checkpoint"
+      ],
+      "id": "bound-native4096-checkpoint-loading",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_bound_native4096",
+      "remaining_scope_fields": [],
+      "status": "bounded_assay_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inspect",
+        "score_from_bos",
+        "generate_from_bos"
+      ],
+      "id": "compact-role-warmstart-runtime",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_warmstart_runtime_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "authored_counted_frame_request",
+        "prepare_counted_frame",
+        "counted_frame_report_sha256",
+        "validate_counted_frame",
+        "project_counted_frame_request_v1",
+        "validate_counted_frame_projection_v1",
+        "decode_counted_frame_content_v1",
+        "reconstruct_counted_frame_request_v1",
+        "build_counted_frame_token_codec_v1",
+        "counted_frame_token_codec_sha256",
+        "encode_counted_frame_tokens_v1",
+        "decode_counted_frame_tokens_v1"
+      ],
+      "id": "counted-frame-content",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_counted_frame_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "authored_counted_threshold_request_v2",
+        "prepare_counted_threshold_v2",
+        "counted_threshold_report_sha256",
+        "validate_counted_threshold_v2"
+      ],
+      "id": "counted-threshold-target-factory",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_counted_frame_threshold_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_counted_threshold_token_codec_v2",
+        "counted_threshold_token_codec_sha256",
+        "encode_counted_threshold_tokens_v2",
+        "decode_counted_threshold_tokens_v2",
+        "inspect_counted_threshold_prefix_v2"
+      ],
+      "id": "counted-threshold-codec-prefix",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_counted_threshold_codec_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "create_counted_content_head_v1",
+        "counted_content_head_sha256",
+        "validate_counted_content_head_v1",
+        "counted_content_head_bytes_v1",
+        "load_counted_content_head_v1",
+        "score_counted_content_head_v1",
+        "evaluate_counted_content_head_v1"
+      ],
+      "id": "counted-content-numerical-head",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_counted_content_head_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "create_transferred_counted_content_head_v1",
+        "transferred_counted_content_head_sha256",
+        "validate_transferred_counted_content_head_v1",
+        "score_transferred_counted_content_head_v1",
+        "evaluate_transferred_counted_content_head_v1"
+      ],
+      "id": "counted-content-head-transfer",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_counted_content_head_transfer_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_counted_threshold_numerical_view_v2",
+        "counted_threshold_numerical_view_sha256",
+        "score_counted_threshold_numerical_view_v2",
+        "evaluate_counted_threshold_numerical_view_v2"
+      ],
+      "id": "counted-threshold-numerical-view",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_counted_threshold_numerical_view_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "packet_sha256",
+        "validate_definition_use_preservation_packet_v2",
+        "parent_norm_packet_sha256",
+        "validate_parent_norm_native_packet_v1",
+        "lean_compatibility_route_contract",
+        "retained_lean_compatibility_request_bytes",
+        "prepare_lean_compatibility_request_v1",
+        "lean_compatibility_request_sha256",
+        "validate_lean_compatibility_request_v1"
+      ],
+      "id": "definition-use-preservation-packet",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_preservation_packet_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_definition_use_preservation_index_v2",
+        "write_definition_use_preservation_index_v2",
+        "lookup_definition_use_preservation_index_v2",
+        "prepare_parent_norm_preservation_index_v1",
+        "write_parent_norm_preservation_index_v1",
+        "lookup_parent_norm_preservation_index_v1",
+        "project_lean_compatibility_index_v1",
+        "lean_compatibility_index_sha256",
+        "validate_lean_compatibility_index_v1"
+      ],
+      "id": "definition-use-preservation-index",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_corpus_definition_use_preservation_index_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_compact_content_training_v2",
+        "compact_content_training_sha256",
+        "validate_compact_content_training_v2",
+        "compact_content_training_bytes_v2",
+        "load_compact_content_training_v2",
+        "train_compact_content_v2"
+      ],
+      "id": "compact-content-generic-training-v2",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_training_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_compact_content_training_v2.py"
+      ]
+    },
+    {
+      "apis": [
+        "inspect_compact_content_trained_checkpoint_v2",
+        "score_compact_content_trained_v2",
+        "generate_compact_content_trained_v2",
+        "compact_content_trained_generation_sha256",
+        "validate_compact_content_trained_generation_v2",
+        "prepare_compact_content_trained_batch_prediction_v2"
+      ],
+      "id": "compact-content-trained-runtime-v2",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_trained_runtime_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_compact_content_trained_runtime_v2.py"
+      ]
+    },
+    {
+      "apis": [
+        "inspect_compact_content_prepared_checkpoint_v3",
+        "score_compact_content_prepared_v3",
+        "generate_compact_content_prepared_v3",
+        "compact_content_prepared_generation_sha256",
+        "validate_compact_content_prepared_generation_v3",
+        "prepare_compact_content_prepared_batch_prediction_v3"
+      ],
+      "id": "compact-content-prepared-runtime-v3",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_prepared_runtime_v3",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_compact_content_prepared_runtime_v3.py"
+      ]
+    },
+    {
+      "apis": [
+        "score_reference"
+      ],
+      "id": "compact-role-warmstart-reference-runtime",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_role_warmstart_reference_runtime_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_compact_content_persistent_v1",
+        "compact_content_persistent_sha256",
+        "compact_content_persistent_bytes_v1",
+        "load_compact_content_persistent_v1",
+        "train_compact_content_persistent_v1",
+        "score_compact_content_persistent_v1"
+      ],
+      "id": "compact-content-persistent-v1",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "policy",
+        "policy_sha256",
+        "objective"
+      ],
+      "id": "compact-predicate-objective-diagnostic",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_predicate_objective_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "policy",
+        "policy_sha256",
+        "checkpoint_sha256",
+        "create",
+        "inspect",
+        "training_row",
+        "restore",
+        "objective",
+        "pack"
+      ],
+      "id": "compact-predicate-training",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_predicate_training_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "bound_variable_definition_sha256",
+        "prepare_bound_variable_definition_v1",
+        "validate_bound_variable_definition_v1",
+        "prepare_parent_bound_variable_definition_v1",
+        "validate_parent_bound_variable_definition_v1"
+      ],
+      "id": "bound-variable-definition-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_bound_variable_definition_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_bound_variable_definition_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "norm_definition_evidence_sha256",
+        "prepare_norm_definition_evidence_v1",
+        "validate_norm_definition_evidence_v1",
+        "prepare_parent_norm_definition_evidence_v1",
+        "validate_parent_norm_definition_evidence_v1"
+      ],
+      "id": "norm-definition-evidence-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_definition_evidence_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_definition_evidence_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "norm_review_sha256",
+        "prepare_norm_review_evidence_v1",
+        "build_norm_review_subject_v1",
+        "assess_norm_reviews_v1",
+        "validate_norm_review_assessment_v1",
+        "prepare_parent_norm_review_evidence_v1",
+        "validate_parent_norm_review_evidence_v1"
+      ],
+      "id": "norm-interpretation-review-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_interpretation_review_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_norm_scope_correspondence_v1",
+        "norm_scope_correspondence_sha256",
+        "validate_norm_scope_correspondence_v1",
+        "prepare_norm_scope_correspondence_v2",
+        "validate_norm_scope_correspondence_v2",
+        "prepare_mixed_norm_scope_correspondence_v1",
+        "validate_mixed_norm_scope_correspondence_v1"
+      ],
+      "id": "norm-scope-correspondence-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_scope_correspondence_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare",
+        "packet_sha256",
+        "validate",
+        "record_response",
+        "validate_response",
+        "summarize"
+      ],
+      "id": "source-sampling-review-context",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_review_context",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_source_sampling_review_context.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare",
+        "binding_sha256",
+        "validate"
+      ],
+      "id": "source-sampling-context-definition-binding-v2",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_context_definition_binding_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_source_sampling_context_definition_binding_v2.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare",
+        "correspondence_sha256",
+        "validate"
+      ],
+      "id": "source-sampling-context-definition-review-v2",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_context_definition_review_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_source_sampling_context_definition_review_v2.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_sampling_review_bundle",
+        "sampling_review_bundle_sha256",
+        "validate_sampling_review_bundle",
+        "record_sampling_review_response",
+        "validate_sampling_review_response",
+        "summarize_sampling_review_population",
+        "prepare_sampling_review_context",
+        "sampling_review_context_sha256",
+        "validate_sampling_review_context",
+        "record_sampling_review_context_response",
+        "validate_sampling_review_context_response",
+        "summarize_sampling_review_context_population"
+      ],
+      "id": "source-sampling-review",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_review",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_source_sampling_review.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_definition_binding_v2",
+        "definition_binding_sha256",
+        "validate_definition_binding_v2",
+        "prepare_contextual_definition_binding_v2",
+        "contextual_definition_binding_sha256",
+        "validate_contextual_definition_binding_v2"
+      ],
+      "id": "source-sampling-definition-binding-v2",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_definition_binding_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_source_sampling_definition_binding_v2.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_definition_review_correspondence_v2",
+        "definition_review_correspondence_sha256",
+        "validate_definition_review_correspondence_v2",
+        "prepare_contextual_definition_review_correspondence_v2",
+        "contextual_definition_review_correspondence_sha256",
+        "validate_contextual_definition_review_correspondence_v2"
+      ],
+      "id": "source-sampling-definition-review-v2",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_sampling_definition_review_v2",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_source_sampling_definition_review_v2.py"
+      ]
+    },
+    {
+      "apis": [
+        "generate_from_bos",
+        "generation_sha256"
+      ],
+      "id": "compact-content-persistent-runtime-v1",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_runtime_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "allowed_token_ids",
+        "select_token"
+      ],
+      "id": "compact-content-completion-budget-v2",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_completion_budget_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "generate_from_bos",
+        "generation_sha256"
+      ],
+      "id": "compact-content-persistent-runtime-v2",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_runtime_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "find_completion_witness"
+      ],
+      "id": "compact-content-completion-budget-v3",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_completion_budget_v3",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "select_token"
+      ],
+      "id": "compact-content-branch-selection-v1",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_branch_selection_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "norm_definition_graph_sha256",
+        "build_norm_definition_graph_v1",
+        "validate_norm_definition_graph_v1",
+        "export_norm_definition_graph_v1",
+        "build_parent_norm_definition_graph_v1",
+        "validate_parent_norm_definition_graph_v1",
+        "export_parent_norm_definition_graph_v1",
+        "build_reviewed_norm_graph_v2",
+        "validate_reviewed_norm_graph_v2",
+        "build_reviewed_norm_graph_v3",
+        "validate_reviewed_norm_graph_v3"
+      ],
+      "id": "norm-definition-graph-adapter",
+      "owner": "ipfs_datasets_py.logic.autoformal.corpus_norm_definition_adapter",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "generate_from_bos",
+        "generation_sha256"
+      ],
+      "id": "compact-content-persistent-runtime-v3",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.legal_compact_content_persistent_runtime_v3",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_compact_content_persistent_runtime_v3.py",
+        "tests/unit/logic/autoformal/test_legal_compact_content_persistent_runtime_v3_simulation.py"
+      ]
+    },
+    {
+      "apis": [
+        "norm_content_sha256",
+        "build_norm_content_template_v1",
+        "build_norm_content_response_v1",
+        "assess_norm_content_responses_v1",
+        "validate_norm_content_assessment_v1"
+      ],
+      "id": "norm-content-responses-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_content_responses_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_content_responses_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "validate_complete_norm_known_input_v1",
+        "validate_complete_norm_candidate_v1",
+        "validate_complete_norm_known_input_v2",
+        "validate_complete_norm_candidate_v2",
+        "validate_complete_norm_candidate_v3",
+        "norm_content_adjudication_sha256",
+        "build_norm_content_adjudication_template_v1",
+        "build_norm_content_adjudication_declaration_v1",
+        "assess_norm_content_adjudication_v1",
+        "validate_norm_content_adjudication_v1",
+        "prepare_reviewed_norm_admission_v2",
+        "assess_reviewed_norm_admission_v2",
+        "validate_reviewed_norm_admission_v2"
+      ],
+      "id": "norm-content-adjudication-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_content_adjudication_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_content_adjudication_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_norm_content_declaration",
+        "validate_norm_content_declaration",
+        "norm_content_declaration_sha256"
+      ],
+      "id": "norm-content-declaration-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_content_declaration_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_content_declaration_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_norm_content_declaration_binding_v1",
+        "validate_norm_content_declaration_binding_v1",
+        "norm_content_declaration_binding_sha256"
+      ],
+      "id": "norm-content-declaration-binding-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_content_declaration_binding_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_content_declaration_binding_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "build_norm_definition_applicability_template_v1",
+        "build_norm_definition_applicability_declaration_v1",
+        "assess_norm_definition_applicability_v1",
+        "validate_norm_definition_applicability_v1",
+        "norm_definition_applicability_sha256"
+      ],
+      "id": "norm-definition-applicability-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_norm_definition_applicability_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_norm_definition_applicability_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_source_typed_norm_join_v1",
+        "source_typed_norm_join_sha256",
+        "validate_source_typed_norm_join_v1",
+        "prepare_source_typed_norm_join_v2",
+        "validate_source_typed_norm_join_v2"
+      ],
+      "id": "source-typed-norm-join",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_typed_norm_join_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "authored_counted_relation_binding_request_v1",
+        "prepare_counted_relation_binding_v1",
+        "counted_relation_binding_report_sha256",
+        "validate_counted_relation_binding_v1"
+      ],
+      "id": "counted-relation-binding-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_counted_relation_binding_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_counted_frame_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_sampled_norm_scope_v1",
+        "sampled_norm_scope_report_sha256",
+        "validate_sampled_norm_scope_v1",
+        "prepare_parent_norm_scope_v1",
+        "parent_norm_scope_report_sha256",
+        "validate_parent_norm_scope_v1"
+      ],
+      "id": "source-norm-scope-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_source_norm_scope_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_parent_bound_norm_definition_corpus_v1",
+        "validate_parent_bound_norm_definition_corpus_v1",
+        "parent_bound_norm_definition_preparation_sha256"
+      ],
+      "id": "parent-bound-norm-lake-v1",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_corpus_parent_bound_norm_lake_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_legal_corpus_parent_bound_norm_lake_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "bind_source_occurrence",
+        "bind_scope",
+        "bind_parent_source_occurrence",
+        "bind_parent_scope",
+        "build_graph",
+        "graph_to_ast",
+        "validate_graph"
+      ],
+      "id": "semantic-graph",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_semantic_graph",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_relational_norm_v1",
+        "relational_norm_report_sha256",
+        "validate_relational_norm_v1",
+        "prepare_mixed_relational_norm_v1",
+        "validate_mixed_relational_norm_v1",
+        "mixed_relational_norm_report_sha256",
+        "prepare_candidate_ir_interface_v1",
+        "candidate_ir_interface_sha256",
+        "validate_candidate_ir_interface_v1"
+      ],
+      "id": "relational-norm-fragment",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_relational_norm_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "score_legal_original_text_roundtrip",
+        "score_relational_legal_text_roundtrip"
+      ],
+      "id": "legal-original-text-roundtrip",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.ir_legal_text_roundtrip",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py"
+      ]
+    },
+    {
+      "apis": [
+        "FormulaRenderer",
+        "SortedFormulaRenderer",
+        "sorted_relational_document"
+      ],
+      "id": "native-family-lean-renderer",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.native_family_lean_emitters",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "conditions_fullspan_margin_reference",
+        "conditions_fullspan_margin_from_logits"
+      ],
+      "id": "conditions-fullspan-margin-v1",
+      "owner": "ipfs_datasets_py.logic.legal_ir.conditions_fullspan_margin_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/legal_ir/test_conditions_fullspan_margin_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_handoff_execution_packet_v1",
+        "prepare_representation_cell_amendment_v1",
+        "prepare_current_handoff_reconciliation_v2",
+        "verify_current_handoff_reconciliation_v2",
+        "prepare_current_capability_and_purpose_map_v1",
+        "verify_current_capability_and_purpose_map_v1",
+        "prepare_programme_work_packet_v1",
+        "prepare_current_reviewed_programme_packet_index_v1",
+        "verify_current_reviewed_programme_packet_index_v1"
+      ],
+      "id": "supervisor-handoff-preflight",
+      "owner": "ipfs_datasets_py.logic.autoformal.supervisor_loop",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/test_supervisor_handoff_execution_packet.py",
+        "tests/unit/logic/test_supervisor_representation_cell_amendment.py",
+        "tests/unit/logic/test_programme_work_execution_packet.py",
+        "tests/unit/logic/test_legal_ir_supervisor_contract.py"
+      ]
+    },
+    {
+      "apis": [
+        "donor_provenance",
+        "selection_mask_contract",
+        "configuration",
+        "wire_optimizer",
+        "compose_objective_for_state",
+        "clip_selected_gradients",
+        "scoring_preflight",
+        "engineering_preparation",
+        "frozen38_seal",
+        "checkpoint_policy",
+        "build_checkpoint",
+        "validate_checkpoint",
+        "save_checkpoint",
+        "load_checkpoint",
+        "restore_optimizer",
+        "run_admitted_updates",
+        "captured_inference"
+      ],
+      "id": "conditions-fullspan-f18-four-tensor-training-v1",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_conditions_fullspan_training_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_conditions_fullspan_training_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "build_optimizer_recipe",
+        "validate_optimizer_recipe"
+      ],
+      "id": "conditions-fullspan-f18-optimizer-recipe-metadata-v1",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_conditions_fullspan_optimizer_recipe_v1",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_conditions_fullspan_optimizer_recipe_v1.py"
+      ]
+    },
+    {
+      "apis": [
+        "build_checkpoint",
+        "validate_checkpoint",
+        "save_checkpoint",
+        "load_checkpoint",
+        "restore_optimizer",
+        "run_admitted_updates",
+        "captured_inference"
+      ],
+      "id": "conditions-fullspan-f18-four-tensor-training-v2",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_conditions_fullspan_training_v2",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_conditions_fullspan_training_v2.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_source_span_consumer_binding",
+        "validate_source_span_consumer_binding",
+        "consume_source_span_binding",
+        "prepare_reviewed_source_span_consumer_binding_v2",
+        "validate_reviewed_source_span_consumer_binding_v2",
+        "consume_reviewed_source_span_binding_v2",
+        "reviewed_admission_inputs_sha256",
+        "prepare_reviewed_source_span_consumer_binding_v3",
+        "validate_reviewed_source_span_consumer_binding_v3",
+        "consume_reviewed_source_span_binding_v3"
+      ],
+      "id": "source-span-consumer-binding",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_consumer_binding",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_consumer_binding.py"
+      ]
+    },
+    {
+      "apis": [
+        "LeanKernelBackend",
+        "LeanKernelReceipt",
+        "lean_expected_obligation_declaration",
+        "evaluate_lean_kernel_output"
+      ],
+      "id": "kernel-proof-evidence-integrity",
+      "owner": "ipfs_datasets_py.logic.backends.kernel.lean",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/integration/logic/backends/test_kernel_backends.py",
+        "tests/unit/logic/legal_ir/test_proof_cache.py",
+        "tests/unit/logic/test_duckdb_proof_migration.py",
+        "tests/unit/logic/test_duckdb_proof_store.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_native_ast_preservation",
+        "validate_native_ast_preservation",
+        "prepare_relational_ast_preservation",
+        "validate_relational_ast_preservation",
+        "prepare_counted_ast_preservation",
+        "validate_counted_ast_preservation",
+        "prepare_mixed_relational_ast_preservation",
+        "validate_mixed_relational_ast_preservation"
+      ],
+      "id": "native-ast-preservation",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_native_ast_preservation",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_native_ast_preservation",
+        "build_relational_ast_preservation",
+        "build_counted_ast_preservation",
+        "validate_mixed_relational_ast_preservation",
+        "build_mixed_relational_ast_preservation"
+      ],
+      "id": "native-ast-preservation-executor",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_native_ast_preservation_native",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "reviewed_context_inputs_sha256",
+        "consume_reviewed_contexts_v2",
+        "build_reviewed_rich_context_candidates",
+        "validate_reviewed_rich_context_candidates",
+        "consume_reviewed_contexts_v3",
+        "build_reviewed_rich_context_candidates_v3",
+        "validate_reviewed_rich_context_candidates_v3",
+        "prepare_reviewed_ranked_training_context_v3",
+        "consume_reviewed_contexts_v4"
+      ],
+      "id": "reviewed-rich-retrieval-context",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_structured_retrieval",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_reviewed_relation_declaration_v2",
+        "prepare_reviewed_relation_declaration_v3",
+        "validate_reviewed_relation_declaration_v3",
+        "prepare_reviewed_relation_declaration_v4",
+        "validate_reviewed_relation_declaration_v4"
+      ],
+      "id": "reviewed-relation-declarations",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_relation_declarations",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "compile_reviewed_train_relation_masks_v2",
+        "compile_reviewed_train_relation_masks_v3",
+        "validate_reviewed_train_relation_masks_v3",
+        "compile_reviewed_train_relation_masks_v4",
+        "validate_reviewed_train_relation_masks_v4"
+      ],
+      "id": "reviewed-train-relation-masks",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_relation_mask_handoff",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "train_reviewed_retriever",
+        "ReviewedLegalJointRetriever",
+        "train_reviewed_retriever_v3",
+        "train_reviewed_retriever_v4"
+      ],
+      "id": "reviewed-joint-retriever",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_joint_retrieval",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py"
+      ]
+    },
+    {
+      "apis": [
+        "decompile_extended",
+        "decompile_relational"
+      ],
+      "id": "extended-source-withheld-decompiler",
+      "owner": "ipfs_datasets_py.logic.legal_ir.extended_decompiler",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "compile_extended",
+        "compile_relational"
+      ],
+      "id": "extended-controlled-language-compiler",
+      "owner": "ipfs_datasets_py.logic.legal_ir.extended_compiler",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inspect_sampled_validation_recovery_v1",
+        "reconcile_sampled_validation_reservation_v1",
+        "inspect_validation_disposition",
+        "inspect_manual_private_snapshot_validation_recovery_v1",
+        "reconcile_manual_private_snapshot_validation_reservation_v1",
+        "inspect_completed_watchdog_validation_recovery_v1",
+        "reconcile_completed_watchdog_validation_reservation_v1"
+      ],
+      "id": "sampled-validation-storage-recovery",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_resource_recovery",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "inspect_owned_validation_no_child_native_closed_v1",
+        "classify_owned_validation_source_custody",
+        "inspect_owned_validation_no_child_native_closed_v5",
+        "wait_and_inspect_owned_validation_no_child_native_closed_v5",
+        "classify_owned_validation_startup_clock_source_custody_v1",
+        "inspect_owned_validation_no_child_native_closed_v6",
+        "wait_and_inspect_owned_validation_no_child_native_closed_v6"
+      ],
+      "id": "owned-validation-no-child-native-closed-inspection",
+      "owner": "scripts.ops.legal_ir.run_owned_validation",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py"
+      ]
+    },
+    {
+      "apis": [
+        "TorchReviewedDecoderBackend",
+        "make_reviewed_decoder_source_producer",
+        "load_local_reviewed_decoder_runtime",
+        "ReviewedMixedDecoderTrainingJobSpec",
+        "make_reviewed_decoder_source_producer_v3",
+        "load_local_reviewed_decoder_runtime_v3"
+      ],
+      "id": "reviewed-decoder-numerical-worker",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py",
+        "tests/unit/logic/test_autoformal_campaign_training_inputs.py"
+      ]
+    },
+    {
+      "apis": [
+        "stage_reviewed_cycle_inputs",
+        "prepare_reviewed_decoder_training_inputs",
+        "prepare_reviewed_decoder_generation_inputs",
+        "stage_reviewed_mixed_cycle_inputs_v4",
+        "prepare_reviewed_mixed_decoder_training_inputs_v4",
+        "pack_reviewed_context_json_v1",
+        "unpack_reviewed_context_json_v1",
+        "pack_reviewed_context_json_v2",
+        "unpack_reviewed_context_json_v2"
+      ],
+      "id": "reviewed-component-cycle-preparation",
+      "owner": "ipfs_datasets_py.logic.autoformal.training_cycle_inputs",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "evaluate_reviewed_source_span_producer_artifact",
+        "compare_reviewed_source_span_retention"
+      ],
+      "id": "reviewed-evaluation-and-retention",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_evaluation_artifacts",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py"
+      ]
+    },
+    {
+      "apis": [
+        "run_reviewed_source_inference_cycle"
+      ],
+      "id": "reviewed-original-parent-inference",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_inference",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "bind_reviewed_evaluation_task",
+        "execute_reviewed_evaluation_task"
+      ],
+      "id": "reviewed-supervisor-dispatch",
+      "owner": "ipfs_datasets_py.logic.autoformal.supervisor_dispatch",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_reviewed_norm_admission_v3",
+        "assess_reviewed_norm_admission_v3",
+        "validate_reviewed_norm_admission_v3"
+      ],
+      "id": "reviewed-mixed-sort-admission-v3",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_reviewed_norm_admission_v3",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "plan_reconciliation_archival",
+        "restore_archived_record",
+        "required_peak_bytes",
+        "check_capacity_precharge",
+        "archive_released_reconciliations"
+      ],
+      "id": "released-reconciliation-ledger-archival",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_ledger_archival",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_ledger_archival.py"
+      ]
+    },
+    {
+      "apis": [
+        "publish_referenced_artifact",
+        "seal_coordinator_receipt",
+        "coordinator_commit_sha256",
+        "select_model_manager_status",
+        "validate_uscode_release_closure_v1",
+        "validate_uscode_release_closure_v2",
+        "validate_uscode_release_closure_v4",
+        "validate_reviewed_physical_realization_context_v2"
+      ],
+      "id": "legal-release-coordinator",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_corpus_release_cli.py"
+      ]
+    },
+    {
+      "apis": [
+        "UscodeHFReleaseBuilder",
+        "build_uscode_hf_release",
+        "validate_uscode_hf_release",
+        "stage_uscode_hf_release",
+        "render_dataset_card"
+      ],
+      "id": "uscode-hf-release-packaging",
+      "owner": "ipfs_datasets_py.processors.legal_data.uscode_hf_release",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/processors/legal_data/test_uscode_hf_release.py",
+        "tests/unit/scripts/test_build_uscode_full_hf_release.py"
+      ]
+    },
+    {
+      "apis": [
+        "validate_lane_bundle",
+        "prepare_native384_receipt_lane_bundle",
+        "prepare_native384_composed_lane_bundle"
+      ],
+      "id": "source-representation-lane-bindings",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_lane_bundle",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "build_embedding_production_receipt",
+        "load_embedding_production_receipt",
+        "prepare_native384_complete_chunks",
+        "bind_native384_complete_chunk_receipt"
+      ],
+      "id": "native384-production-receipts",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_embedding_production",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "compose_native384_complete_chunks"
+      ],
+      "id": "source-embedding-numerical-composition",
+      "owner": "ipfs_datasets_py.logic.formalization.autoencoder.alignment_richer_embeddings",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "evaluate_complete_norm_candidate_syntax",
+        "evaluate_complete_norm_payloads",
+        "evaluate_complete_norm_retrieval_rankings",
+        "evaluate_complete_norm_typed_structure"
+      ],
+      "id": "complete-norm-payload-metrics",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_semantic_metrics",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": [
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py"
+      ]
+    },
+    {
+      "apis": [
+        "prepare_official_document_view",
+        "document_view_report_sha256",
+        "validate_official_document_view",
+        "prepare_official_document_origin_map",
+        "official_document_origin_map_sha256",
+        "validate_official_document_origin_map",
+        "official_origin_span_fragments"
+      ],
+      "id": "official-document-views",
+      "owner": "ipfs_datasets_py.logic.autoformal.legal_official_document_views",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "TrustedFeedbackTrainer",
+        "TrustedFeedbackTrainerConfig",
+        "TrustedFeedbackUpdateReport",
+        "apply_trusted_feedback_weight_updates"
+      ],
+      "id": "trusted-feedback-weight-updates",
+      "owner": "ipfs_datasets_py.optimizers.logic_theorem_optimizer.trusted_feedback_trainer",
+      "remaining_scope_fields": [],
+      "status": "focused_tests_qualified",
+      "tests": []
+    },
+    {
+      "apis": [
+        "prepare_source_review_requests",
+        "validate_source_review_requests",
+        "assess_source_review_groups",
+        "validate_source_review_assessment",
+        "prepare_official_source_review_requests_v2",
+        "validate_official_source_review_requests_v2",
+        "assess_official_source_review_groups_v2",
+        "validate_official_source_review_assessment_v2"
+      ],
+      "id": "complete-source-context-evidence-review",
+      "owner": "ipfs_datasets_py.logic.autoformal.corpus_source_review",
+      "remaining_scope_fields": [],
+      "status": "implementation_present",
+      "tests": [
+        "tests/unit/logic/autoformal/test_corpus_source_review.py"
+      ]
+    }
+  ],
+  "source_extract": {
+    "bytes": 217509,
+    "full9": [
+      66306,
+      84819075,
+      33024,
+      1,
+      1000,
+      1000,
+      217509,
+      1795979870263044600,
+      1795979870263044600
+    ],
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-whole-objective-gap-selection-v01/exact-published-Guide682-v01/current-24tasks-126components-nested-scopes-extract-v02.json",
+    "sha256": "150394a01c9ed53cc9edf4cc8b5362a2baee097d30fdf3c1aebb7e8805cb633c"
+  },
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "Every selected baseline binds exact checkpoint, producer, representation, codec and supported profile.",
+        "Selected, last and initial states and tensor aliases remain separate."
+      ],
+      "depends_on": [],
+      "id": "LIR-01",
+      "priority": "P0",
+      "status": "in_progress",
+      "title": "Preserve baselines and consumer capabilities"
+    },
+    {
+      "acceptance_criteria": [
+        "Exact source and extracted view hashes and offset systems replay.",
+        "Unresolved archived IDs and missing context are retained; no guessed aliases or truncation.",
+        "Source/join release adoption binds the selected immutable law revision to the unchanged logical profile publicus-ir-graphrag/v2, existing viewer alias publicus-ir-graphrag-v2 and explicit file inventory; actual table conformance and viewer readback remain separately verified release gates, with source/edition/occurrence decisions unresolved until supported."
+      ],
+      "depends_on": [
+        "LIR-01"
+      ],
+      "id": "LIR-02",
+      "priority": "P0",
+      "status": "in_progress",
+      "title": "Join source identities and declared context"
+    },
+    {
+      "acceptance_criteria": [
+        "Processing, meaning, representation, dependency, compilation and proof status are independent.",
+        "Legacy sealed/admitted/formalized values grant no unsupported promotion."
+      ],
+      "depends_on": [
+        "LIR-01"
+      ],
+      "id": "LIR-03",
+      "priority": "P0",
+      "status": "in_progress",
+      "title": "Define qualification and legacy adapters"
+    },
+    {
+      "acceptance_criteria": [
+        "Every instance edge has valid endpoints in the snapshot or pinned import.",
+        "Existing exports and IDs remain compatible; overflow is accounted.",
+        "Mutually exclusive source interpretations retain explicit alternative groups and are not merged into an asserted union."
+      ],
+      "depends_on": [
+        "LIR-02",
+        "LIR-03"
+      ],
+      "id": "LIR-04",
+      "priority": "P0",
+      "status": "in_progress",
+      "title": "Specify and validate graph interchange"
+    },
+    {
+      "acceptance_criteria": [
+        "Approximately20–40 provisions cover actual definitions and users within a bounded profile.",
+        "Semantic dependency clusters, near duplicates and amendments have declared split handling."
+      ],
+      "depends_on": [
+        "LIR-02"
+      ],
+      "id": "LIR-05",
+      "priority": "P0",
+      "status": "proposed",
+      "title": "Select connected statutory pilot"
+    },
+    {
+      "acceptance_criteria": [
+        "Each included meaning unit has reviewed interpretation or explicit pending/unsupported disposition.",
+        "Reviewer/adjudication evidence and training/evaluation masks are bound to exact source/context.",
+        "Authenticated evidence bytes and typed answer validity are separate; unknown/open answers cannot substantiate declared-complete/resolved decisions."
+      ],
+      "depends_on": [
+        "LIR-03",
+        "LIR-05"
+      ],
+      "id": "LIR-06",
+      "priority": "P0",
+      "status": "proposed",
+      "title": "Complete source interpretation reviews"
+    },
+    {
+      "acceptance_criteria": [
+        "Operators, binders, role arguments, repeated qualifiers and attachment survive roundtrip.",
+        "Every reviewed pilot target is representable or explicitly unsupported; none is simplified to fit."
+      ],
+      "depends_on": [
+        "LIR-03",
+        "LIR-05"
+      ],
+      "id": "LIR-07",
+      "priority": "P0",
+      "status": "in_progress",
+      "title": "Extend typed IR losslessly"
+    },
+    {
+      "acceptance_criteria": [
+        "Mentions, scoped senses and denoted entities have distinct identities.",
+        "Edition/scope/operator changes create explicit versioned assertions; label matches do not merge entities."
+      ],
+      "depends_on": [
+        "LIR-04",
+        "LIR-07"
+      ],
+      "id": "LIR-08",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Create scoped senses and typed assertions"
+    },
+    {
+      "acceptance_criteria": [
+        "Resolution retains candidates/exclusions and applicability evidence.",
+        "Ambiguity, cycles, missing time/context and resource frontier remain visible.",
+        "Only verified selected uses create semantic definition dependencies.",
+        "Role, arity and applicable argument sorts constrain every candidate binding.",
+        "Every resolution records searched scope/version/index partitions, including resolved lookups."
+      ],
+      "depends_on": [
+        "LIR-06",
+        "LIR-08"
+      ],
+      "id": "LIR-09",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Resolve definitions and dependency closure"
+    },
+    {
+      "acceptance_criteria": [
+        "Source hierarchy/physical geometry determines declared order; hash sort does not.",
+        "Inherited context, shared qualifiers, duplicate arguments and omissions are preserved."
+      ],
+      "depends_on": [
+        "LIR-07",
+        "LIR-09"
+      ],
+      "id": "LIR-10",
+      "priority": "P1",
+      "status": "proposed",
+      "title": "Assemble complete provision interpretations"
+    },
+    {
+      "acceptance_criteria": [
+        "Node/edge/assertion counts and roots reconcile included/excluded/unresolved records.",
+        "Every semantic assertion traces to interpretation and source evidence."
+      ],
+      "depends_on": [
+        "LIR-04",
+        "LIR-10"
+      ],
+      "id": "LIR-11",
+      "priority": "P1",
+      "status": "proposed",
+      "title": "Publish reconstructable local graph snapshot"
+    },
+    {
+      "acceptance_criteria": [
+        "Supported meaning and supplied O/P/F semantics are explicit.",
+        "Definition operators, binders, scope and time use typed contracts; unsupported structure refuses."
+      ],
+      "depends_on": [
+        "LIR-07"
+      ],
+      "id": "LIR-12",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Define shared Lean interpretation library"
+    },
+    {
+      "acceptance_criteria": [
+        "Shared definition symbols are emitted once with complete imports.",
+        "All pilot assertions are included or explicitly excluded; no source slicing or silent cap loss.",
+        "Generation consumes an immutable graph snapshot whose endpoint and assertion validation passed."
+      ],
+      "depends_on": [
+        "LIR-10",
+        "LIR-12",
+        "LIR-11"
+      ],
+      "id": "LIR-13",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Generate modular Lean corpus"
+    },
+    {
+      "acceptance_criteria": [
+        "Pinned actual build covers every expected module.",
+        "Compilation, source correspondence and theorem discharge remain separate; assumptions are recorded."
+      ],
+      "depends_on": [
+        "LIR-13"
+      ],
+      "id": "LIR-14",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Run source-bound corpus builds and obligations"
+    },
+    {
+      "acceptance_criteria": [
+        "Changed definition rebuilds actual consumers and previously unresolved lookup dependents.",
+        "Incremental outputs match clean rebuild for the pilot.",
+        "Toolchain/import/profile changes invalidate stale proof/build receipts.",
+        "New competing definitions reopen previously resolved mentions through searched-index dependencies as well as negative lookups."
+      ],
+      "depends_on": [
+        "LIR-11",
+        "LIR-14"
+      ],
+      "id": "LIR-15",
+      "priority": "P1",
+      "status": "in_progress",
+      "title": "Extend incremental invalidation and build keys"
+    },
+    {
+      "acceptance_criteria": [
+        "Existing draft owner is preserved; no overlapping trainer is started.",
+        "Parity and resource gates precede numerical work; declared retention and fresh-reference results govern disposition."
+      ],
+      "depends_on": [
+        "LIR-01"
+      ],
+      "id": "LIR-16",
+      "priority": "P2",
+      "status": "completed",
+      "title": "Reconcile temporal attention comparison"
+    },
+    {
+      "acceptance_criteria": [
+        "Candidate coverage, final binding, stopping and complete IR are separately measured.",
+        "Casewise/length/class retention and unsupported floors pass before selecting a candidate."
+      ],
+      "depends_on": [
+        "LIR-06",
+        "LIR-07",
+        "LIR-09"
+      ],
+      "id": "LIR-17",
+      "priority": "P2",
+      "status": "in_progress",
+      "title": "Train reviewed relation and binding heads"
+    },
+    {
+      "acceptance_criteria": [
+        "Legacy correctness is preserved and inherited parent mistakes are reported.",
+        "Improvement is measured on reviewed new groups without selecting on test labels.",
+        "Changed features/supervision/architecture are explicit relative to the completed predicted-trigger/global residual comparison."
+      ],
+      "depends_on": [
+        "LIR-06",
+        "LIR-07"
+      ],
+      "id": "LIR-18",
+      "priority": "P2",
+      "status": "proposed",
+      "title": "Compare context-sensitive modality adaptation"
+    },
+    {
+      "acceptance_criteria": [
+        "Real encoders/checkpoints, decoders, budgets and controls are bound; no placeholder-width claims.",
+        "Incremental reviewed fidelity/coverage benefit is compared against retained source-only/raw controls."
+      ],
+      "depends_on": [
+        "LIR-06",
+        "LIR-17"
+      ],
+      "id": "LIR-19",
+      "priority": "P2",
+      "status": "proposed",
+      "title": "Measure genuine representation benefit"
+    },
+    {
+      "acceptance_criteria": [
+        "Unknown/disputed relations are masked; withheld answers/future assertions are inaccessible.",
+        "Correct dependency resolution and downstream semantics improve under declared coverage/error constraints."
+      ],
+      "depends_on": [
+        "LIR-09",
+        "LIR-11",
+        "LIR-17"
+      ],
+      "id": "LIR-20",
+      "priority": "P2",
+      "status": "proposed",
+      "title": "Evaluate scoped graph context and retrieval"
+    },
+    {
+      "acceptance_criteria": [
+        "Every artifact is verified at immutable revision before the coherent release is selected.",
+        "Interrupted publication leaves the previous release usable.",
+        "Coordinator references completed data commits without including its own final storage-commit hash; selected-release pointer changes only after complete readback.",
+        "At the selected immutable Hub revision, viewer aliases, explicit file membership and actual table schemas/counts agree with the producer manifest, card and standard infos; physical envelope records, laws, spans, entity-index rows and reviewed assertions keep distinct denominators.",
+        "Failed viewer/readback or interrupted publication retains the previous coherent release pointer and quarantines candidate/recovery artifacts. Optional per-family viewer views require an explicit compatible profile without renaming the existing logical source profile or silently widening qualified consumers."
+      ],
+      "depends_on": [
+        "LIR-11",
+        "LIR-14",
+        "LIR-15"
+      ],
+      "id": "LIR-21",
+      "priority": "P1",
+      "status": "proposed",
+      "title": "Seal cross-dataset and Lean release"
+    },
+    {
+      "acceptance_criteria": [
+        "Source/binding/translation/proof/resource failures are separated.",
+        "Neither solver failure nor build success automatically creates semantic gold."
+      ],
+      "depends_on": [
+        "LIR-03",
+        "LIR-14",
+        "LIR-17"
+      ],
+      "id": "LIR-22",
+      "priority": "P2",
+      "status": "proposed",
+      "title": "Classify repair feedback and admit training evidence"
+    },
+    {
+      "acceptance_criteria": [
+        "Encoding, decoding, review, graph, build and publication scopes are explicit.",
+        "All abstentions, failures and unresolved work remain in appropriate denominators."
+      ],
+      "depends_on": [
+        "LIR-14"
+      ],
+      "id": "LIR-23",
+      "priority": "P1",
+      "status": "proposed",
+      "title": "Measure pipeline costs and coverage"
+    },
+    {
+      "acceptance_criteria": [
+        "Expansion preserves reviewed/source/dependency/build gates and historical releases.",
+        "Actual source/review throughput sets scale; no blanket corpus-wide success from pilot metrics."
+      ],
+      "depends_on": [
+        "LIR-20",
+        "LIR-21",
+        "LIR-22",
+        "LIR-23"
+      ],
+      "id": "LIR-24",
+      "priority": "P3",
+      "status": "proposed",
+      "title": "Expand corpus by qualified dependency components"
+    }
+  ]
+}

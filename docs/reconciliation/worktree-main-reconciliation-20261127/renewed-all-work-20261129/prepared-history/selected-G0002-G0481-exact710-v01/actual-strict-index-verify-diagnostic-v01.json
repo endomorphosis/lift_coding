@@ -1,0 +1,33 @@
+{
+  "additional_explicit_command_output_and_stderr_copy_bytes": 778,
+  "arguments": [
+    "index-pack",
+    "--strict",
+    "--verify",
+    "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/restore.git/objects/pack/pack-selected-exact710.pack"
+  ],
+  "diagnostic_classes": [
+    "missing_graph_dependency_object"
+  ],
+  "diagnostic_object_ids_only": [
+    "0080908bc1143d39f04e826c7470d09c693db041"
+  ],
+  "pack_rebuilt_or_replaced": false,
+  "prior_exact_local_hash_type_size_and_CRC_proof_unchanged": true,
+  "prior_explicit_IO_accounted_retained": 46370589,
+  "process_group_empty": true,
+  "publication_or_network_or_Source": false,
+  "raw_stderr_private_preserved": {
+    "bytes": 389,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/selected-G0002-G0481-exact710-v01/actual-strict-index-verify-diagnostic.stderr.DATA",
+    "sha256": "e6bd3e8ea3abb889153ba1f6700a6531041d3f621b4956bba801b1b4d5a9a48a"
+  },
+  "reaped": true,
+  "restore_alternates_absent": true,
+  "returncode": 128,
+  "schema": "actual-selected710-independent-strict-index-diagnostic/v1",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "strict_dependency_closed_pack_claim": false,
+  "timed_out": false
+}

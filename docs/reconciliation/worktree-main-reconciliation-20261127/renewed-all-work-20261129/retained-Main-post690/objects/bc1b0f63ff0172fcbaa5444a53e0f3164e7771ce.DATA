@@ -1,0 +1,32 @@
+{
+  "Source_SDK_SQL_Native_model_Git_actions_by_Main": false,
+  "actual_results": null,
+  "all_history_and_costs_retained": true,
+  "authoritative_task_status": "systemError",
+  "authoritative_turn_status": "failed",
+  "baseline_static_cases": 11,
+  "canonical_adoption": false,
+  "error_message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you are doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access before retrying.",
+  "execution_and_Source_lease_custody": "UNKNOWN pending existing owner status; failed task alone is not proof execution stopped",
+  "followup_allows_no_mutation_rerun_or_push": true,
+  "goal_status": "active/incomplete",
+  "last_reported_tool_marker": {
+    "id": "exec-dd9e49c3-5050-4499-8a74-99d8117faaae",
+    "status": "completed",
+    "type": "commandExecution"
+  },
+  "new_static_late_mutation_cases": 3,
+  "no_terminal_baseline_result_received": true,
+  "observed_thread": "01a0f851-65f0-7c11-b737-07a24c5090ea",
+  "observed_turn": "01a22a40-8c9e-7913-9821-cec866bc6ed4",
+  "owner_production_patch": null,
+  "restrictions": [
+    "Do not replay unknown delivery or execution.",
+    "Do not treat error wording as an execution grant or revocation receipt.",
+    "Do not infer a structured policy error code absent from observed metadata.",
+    "Continue independent permitted work only through its existing authorization."
+  ],
+  "schema": "private.P2-baseline-coordination-policy-stop-observation/v1",
+  "status_only_followup_enqueued": true,
+  "structured_codexErrorInfo_observed": null
+}

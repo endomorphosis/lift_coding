@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="13" time="4.364" timestamp="2026-11-30T04:30:23.660646+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_genuine_occurrence_obligations_and_dependency_graph" time="0.010"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/tests/unit/logic/autoformal/test_plaintext_graph_custody.py'">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1100: in test_parent_review_genuine_occurrence_obligations_and_dependency_graph
+    value = parent_review_materialize(owner, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1071: in parent_review_materialize
+    source = fixture.scope_fixture.parent_case(tmp_path, selected=selected) if source_value is None else source_value
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py:480: in parent_case
+    physical = _parent_fixture_module()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py:471: in _parent_fixture_module
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:991: in exec_module
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1128: in get_code
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/tests/unit/logic/autoformal/test_plaintext_graph_custody.py'</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_reuse_fingerprint_matches_original_snapshot_without_encoder" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/tests/unit/logic/autoformal/test_plaintext_graph_custody.py'">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1410: in test_parent_review_reuse_fingerprint_matches_original_snapshot_without_encoder
+    value = parent_review_materialize(owner, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1071: in parent_review_materialize
+    source = fixture.scope_fixture.parent_case(tmp_path, selected=selected) if source_value is None else source_value
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py:480: in parent_case
+    physical = _parent_fixture_module()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py:471: in _parent_fixture_module
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:991: in exec_module
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1128: in get_code
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/tests/unit/logic/autoformal/test_plaintext_graph_custody.py'</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_reuse_last_producer_cannot_change_retained_manifest" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/tests/unit/logic/autoformal/test_plaintext_graph_custody.py'">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1374: in test_parent_review_reuse_last_producer_cannot_change_retained_manifest
+    value = parent_review_materialize(owner, tmp_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1071: in parent_review_materialize
+    source = fixture.scope_fixture.parent_case(tmp_path, selected=selected) if source_value is None else source_value
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py:480: in parent_case
+    physical = _parent_fixture_module()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py:471: in _parent_fixture_module
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:991: in exec_module
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1128: in get_code
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:1186: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/tests/unit/logic/autoformal/test_plaintext_graph_custody.py'</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_counted_review_full_public_replay_retains_original_join_and_zero_authority" time="2.929" /><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_counted_review_first_call_rejects_stale_preimported_dependency_owner[changed_bytes]" time="0.080" /><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_counted_review_first_call_rejects_stale_preimported_dependency_owner[foreign_origin]" time="0.081" /><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_current_dependency_binding_uses_genuine_sibling" time="0.246" /><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_dependency_binding_refuses_changed_source_and_origin[changed_bytes-first-use]" time="0.011"><failure message="AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'&#10;  &#10;  - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8&#10;  + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1452: in test_parent_review_dependency_binding_refuses_changed_source_and_origin
+    assert hashlib.sha256(obsolete_bytes).hexdigest() == (
+E   AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'
+E     
+E     - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8
+E     + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_dependency_binding_refuses_changed_source_and_origin[changed_bytes-after-first-use]" time="0.010"><failure message="AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'&#10;  &#10;  - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8&#10;  + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1452: in test_parent_review_dependency_binding_refuses_changed_source_and_origin
+    assert hashlib.sha256(obsolete_bytes).hexdigest() == (
+E   AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'
+E     
+E     - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8
+E     + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_dependency_binding_refuses_changed_source_and_origin[obsolete_reviewed_source-first-use]" time="0.011"><failure message="AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'&#10;  &#10;  - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8&#10;  + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1452: in test_parent_review_dependency_binding_refuses_changed_source_and_origin
+    assert hashlib.sha256(obsolete_bytes).hexdigest() == (
+E   AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'
+E     
+E     - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8
+E     + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_dependency_binding_refuses_changed_source_and_origin[obsolete_reviewed_source-after-first-use]" time="0.011"><failure message="AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'&#10;  &#10;  - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8&#10;  + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1452: in test_parent_review_dependency_binding_refuses_changed_source_and_origin
+    assert hashlib.sha256(obsolete_bytes).hexdigest() == (
+E   AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'
+E     
+E     - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8
+E     + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_dependency_binding_refuses_changed_source_and_origin[foreign_origin-first-use]" time="0.011"><failure message="AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'&#10;  &#10;  - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8&#10;  + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1452: in test_parent_review_dependency_binding_refuses_changed_source_and_origin
+    assert hashlib.sha256(obsolete_bytes).hexdigest() == (
+E   AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'
+E     
+E     - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8
+E     + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_legal_norm_interpretation_review_v1" name="test_parent_review_dependency_binding_refuses_changed_source_and_origin[foreign_origin-after-first-use]" time="0.012"><failure message="AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'&#10;  &#10;  - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8&#10;  + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961">tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py:1452: in test_parent_review_dependency_binding_refuses_changed_source_and_origin
+    assert hashlib.sha256(obsolete_bytes).hexdigest() == (
+E   AssertionError: assert '3f83137ef27c...d1231412b7961' == '86cb7c3b0910...cd06c775ca2e8'
+E     
+E     - 86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8
+E     + 3f83137ef27c9546b649e7ec5e7136d016eba15543376c8935fd1231412b7961</failure></testcase></testsuite></testsuites>

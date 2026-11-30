@@ -1,0 +1,77 @@
+{
+  "base": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+  "canonical_original_roots_mutated": false,
+  "checkout": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets",
+  "documentation_commit": "074337660ca63e1e717490b136b55d48988ad280",
+  "exact_inverse": true,
+  "exact_paths": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1185148,
+      "git_blob": "f6bac3b79034b131a714fc2eb6a84980ffc4f751",
+      "sha256": "d6869fd35931ff4402ae0d03d4cb109be0f87bf5d2070b2175bf1f2e3d679f51"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_graph_exchange.md": {
+      "bytes": 26287,
+      "git_blob": "2c128cfb20469f3022c4dc04ba3d42f88b3fef9f",
+      "sha256": "44f5ad20ee6fd9bf00d5c8b5d70b1aeeb53c5a2d26c4e62641d793adaf3128a7"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": {
+      "bytes": 20174,
+      "git_blob": "6e56f5b96c8e5bb2b4e2ec78901ad9498b6fbd98",
+      "sha256": "6b89704a6521c04272c76c56f778151148ea2308e3a44181280ae816a183898a"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": {
+      "bytes": 61235,
+      "git_blob": "f5adb26616ec906bd02fac01a8437aa6578c04bc",
+      "sha256": "3f8d210b4a2eac3891f1f2a76dd966e6a79fe5b47478528e093c17004496df71"
+    },
+    "tests/fixtures/legal_ir/reviewed_graph_dependency_owner_86cb7c3b.py.DATA": {
+      "bytes": 12974,
+      "git_blob": "2a69f751d587473bfc72adc815c0ef22e7c1e6bf",
+      "sha256": "86cb7c3b09102a94237d0455d610d437e558cca4250242201becd06c775ca2e8"
+    },
+    "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": {
+      "bytes": 17461,
+      "git_blob": "22eee24cc332dbaafaddd803dde85f3ca27aecd9",
+      "sha256": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9"
+    },
+    "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": {
+      "bytes": 78657,
+      "git_blob": "b5e020de2f02cb9906ac7e29c5e111e65660b2c3",
+      "sha256": "193b187e2bf0d913d250670e6fe9b420f8032d5e92ecba5f8c294b67cfc55c6f"
+    }
+  },
+  "forward": {
+    "bytes": 26499,
+    "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/exact-graph-invalidation-implementation.forward.patch",
+    "sha256": "b5df6dae58b91710221bf648d0de0f212363188389e0a4db6c0869a8bdcbabeb"
+  },
+  "graph_cases": 38,
+  "implementation_commit": "e4bd9b2b21ead7969dfcbab3c2e295a2dcc59240",
+  "inverse": {
+    "bytes": 26503,
+    "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/exact-graph-invalidation-implementation.inverse.patch",
+    "sha256": "abfd30de26aff0558e449deb2faab84ccccae471b790501b8d92370fad0ef0b2"
+  },
+  "original_held_assessment_run_dispatched": false,
+  "published": false,
+  "qualification": {
+    "bytes": 28761,
+    "path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/actual-graph-invalidation-snapshot-38-and-review13-qualified.json",
+    "sha256": "775f77870ff475e9d7c4951b82e2982fd103995da0d6f3d131271dffd8857f27"
+  },
+  "review_cases": 13,
+  "schema": "Guide690.P2.graph-invalidation-observation-implementation/v1",
+  "source_write": {
+    "canonical_root": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets",
+    "cooperative": true,
+    "lock_path": "/tmp/Guide690-P2-graph-invalidation-observation-y1wim5u8/datasets/workspace/control-plane/source-leases/source.lock",
+    "mode": "write",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 3.054458647966385e-05
+  },
+  "source_write_closed": true,
+  "status": "qualified_private_integration_closed",
+  "tested_tree": "4930915ea076f565fc5eb07e6d9f5362bf55c93a",
+  "tip_tree": "91f0323b181b2545f0c666987705872e9b0f3a28"
+}

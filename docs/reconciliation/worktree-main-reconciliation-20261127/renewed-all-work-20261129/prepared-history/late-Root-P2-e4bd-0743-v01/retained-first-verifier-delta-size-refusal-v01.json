@@ -1,0 +1,48 @@
+{
+  "all25_OIDs_and_types_equal": true,
+  "bundle_or_source_object_changes_due_to_refusal": false,
+  "delta_instruction_sizes": [
+    {
+      "expected_expanded_object_bytes": 12974,
+      "oid": "2a69f751d587473bfc72adc815c0ef22e7c1e6bf",
+      "reported_delta_instruction_bytes": 100
+    },
+    {
+      "expected_expanded_object_bytes": 2647,
+      "oid": "4930915ea076f565fc5eb07e6d9f5362bf55c93a",
+      "reported_delta_instruction_bytes": 33
+    },
+    {
+      "expected_expanded_object_bytes": 2816,
+      "oid": "f4e215bf031cbf8f5ee515b57ed1a26cc10d9f4c",
+      "reported_delta_instruction_bytes": 33
+    },
+    {
+      "expected_expanded_object_bytes": 2559,
+      "oid": "57d8c2f184c43b1b65eee716198bfd303eac8755",
+      "reported_delta_instruction_bytes": 33
+    },
+    {
+      "expected_expanded_object_bytes": 15943,
+      "oid": "3e172c5bf4c46bc6dcee9717f0cb7e62d05e715b",
+      "reported_delta_instruction_bytes": 33
+    }
+  ],
+  "expanded_cat_file_sizes_and_full_body_hashes_verified_in_completion": true,
+  "initial_explicit_IO_reconstructed": {
+    "Git_stderr": 586,
+    "Git_stdin_four_object_lists": 4100,
+    "Git_stdin_pack": 462896,
+    "Git_stdout_in_memory_pack": 462896,
+    "Git_stdout_in_memory_two_batches": 3051884,
+    "Git_stdout_saved": 6242,
+    "cached_metadata": 289051,
+    "scan_and_bundle_verification_readbacks": 463701
+  },
+  "initial_total_explicit_IO": 4741356,
+  "original_verify_pack_returncode": 0,
+  "postfailure_diagnostic_metadata_reads": 3389,
+  "reason": "verify-pack delta rows report delta instruction size, not expanded object body size. Incorrect initial equality assertion retained.",
+  "schema": "retained-first-pack-verifier-size-interpretation-refusal-v01",
+  "terminal_returncode": 1
+}
