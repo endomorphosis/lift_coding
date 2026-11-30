@@ -1,0 +1,41 @@
+{
+  "schema": "four-origin-main-readonly-observation-v01",
+  "rows": [
+    {
+      "role": "root",
+      "url": "https://github.com/endomorphosis/lift_coding.git",
+      "observed_utc": "2026-11-30T03:01:54.653713+00:00",
+      "returncode": 0,
+      "oid": "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+      "stderr": ""
+    },
+    {
+      "role": "datasets",
+      "url": "https://github.com/endomorphosis/ipfs_datasets_py.git",
+      "observed_utc": "2026-11-30T03:01:54.653842+00:00",
+      "returncode": 0,
+      "oid": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+      "stderr": ""
+    },
+    {
+      "role": "accelerate",
+      "url": "https://github.com/endomorphosis/ipfs_accelerate_py.git",
+      "observed_utc": "2026-11-30T03:01:54.653985+00:00",
+      "returncode": 0,
+      "oid": "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+      "stderr": ""
+    },
+    {
+      "role": "hallucinate",
+      "url": "https://github.com/endomorphosis/hallucinate_app.git",
+      "observed_utc": "2026-11-30T03:01:54.654633+00:00",
+      "returncode": 0,
+      "oid": "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+      "stderr": ""
+    }
+  ],
+  "atomic_global_snapshot": false,
+  "network": "Only git ls-remote; connector branch search omitted OIDs.",
+  "Git_mutation": false,
+  "Source_runtime_or_publication_release": false
+}

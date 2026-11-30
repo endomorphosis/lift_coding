@@ -1,0 +1,65 @@
+{
+  "schema": "selected-three-Root-cached-body-comparison-small-closeout-v02",
+  "full": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/cache-provenance/root-three-tracked-private-comparison-v01/actual-selected-three-root-cached-body-comparison-closed-v02.json",
+    "bytes": 20885,
+    "sha256": "e929777328d1fd03ea4eecfa6e6e23ed8e2a438e0516b7d511e2cbc6baa2354d"
+  },
+  "original_root_HEAD": "fe18069df4203da9bddfb77b1ed41748f4d5fb4d",
+  "pinned_published_root_HEAD": "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+  "selected_cached_body_bytes": 23275,
+  "total_body_reads_with_repeats_and_declared_merge_inputs": 89151,
+  "body_ceiling": 131072,
+  "all_source_full9_before_after_matched": true,
+  "all_private0400_NOFOLLOW_fd_path_F9_SHA_guards_matched": true,
+  "results": [
+    {
+      "path": ".gitignore",
+      "status": "CACHED_WORKING_TEXT_FULLY_SUBSUMED_BY_CURRENT_WITH_THREE_INSERTED_LINES",
+      "cached_git_blob": "76ca20e20e85197bec95cd8bf4a404ae77b67b46",
+      "current_published_Git_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0c29ae9758fbf556449abb2f32b7ea1c882cc3a8"
+      }
+    },
+    {
+      "path": ".gitmodules",
+      "status": "EXACT_CACHED_WORKING_BODY_AND_MODE_ALREADY_PUBLISHED",
+      "cached_git_blob": "033772c8ba90bcec4bcf44a4d60a25c6e2482ce0",
+      "current_published_Git_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "033772c8ba90bcec4bcf44a4d60a25c6e2482ce0"
+      }
+    },
+    {
+      "path": ".pgir_campaign/runtime/parallel/discovery/2026-08-17-pgir-114-pgir-030-retry-budget.md",
+      "status": "EXACT_CACHED_WORKING_BODY_AND_MODE_ALREADY_PUBLISHED",
+      "cached_git_blob": "b07ad5c3d439339baa03c674f1cbe38df9ed5b49",
+      "current_published_Git_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b07ad5c3d439339baa03c674f1cbe38df9ed5b49"
+      }
+    }
+  ],
+  ".gitignore_current_only_lines_retained": [
+    "# Local source snapshots and generated retrieval indexes.",
+    "/external/ipfs_datasets-feature-freeze/",
+    "/vector_indexes/"
+  ],
+  "selected_three_publication_delta_remaining": false,
+  "forward_inverse_patches_generated": false,
+  "preliminary_git_merge_append_conflict": "Retained in v01; resolved as no missingworkingdelta via exactordered-subsequenceproof, not byapplyingchanges.",
+  "credential_secret_scan": "No matching bounded scanner rules; no values emitted and no exhaustiveabsence claim.",
+  "metadata_and_Git_warning_limit": "Nested alternate-depth warnings retained in full commandmetadata; all required immutable objects and commands returned0, except puremergepreviewappendconflict retained.",
+  "effects": {
+    "current_canonical_body_read_or_hash": false,
+    "Source_API_or_fresh_capture": false,
+    "Git_index_refs_config_objects_or_worktree_mutation": false,
+    "network": false,
+    "tests_Native_model_SQL_or_service": false,
+    "apply_stage_commit_or_push": false
+  }
+}

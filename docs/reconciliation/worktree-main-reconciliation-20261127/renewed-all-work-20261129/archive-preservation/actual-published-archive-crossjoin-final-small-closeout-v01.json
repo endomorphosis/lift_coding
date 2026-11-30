@@ -1,0 +1,57 @@
+{
+  "schema": "published-archive-crossjoin-final-small-closeout-v01",
+  "summary": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/archive-preservation/actual-tmp-ref-head-archive-crossjoin-small-summary-v01.json",
+    "bytes": 4645,
+    "sha256": "44500e5b2d915f695c9ec5e8d9b6a1b8ef508d30792d768bc22b06882e4784e1"
+  },
+  "crossjoin": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/archive-preservation/tmp-ref-head-published-archive-preservation-crossjoin-v01.json.gz",
+    "bytes": 800882,
+    "sha256": "a33128d327a3c4195afe070ffaca6bb761152fa9ee68a49c0285382f461d7776",
+    "uncompressed_bytes": 9332212,
+    "uncompressed_sha256": "dbe54e0e164e85e03e48bbb058c396c19b34334a5645d83256ca9a2afa9e1cbb"
+  },
+  "remaining": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/archive-preservation/remaining-tmp-identities-without-strong-preservation-proof-v01.json.gz",
+    "bytes": 203110,
+    "sha256": "6141fe64ac406c1cb0f73a7843db3c518fbef7dc16b1bf50f1142f201ead7d81",
+    "uncompressed_bytes": 3214724,
+    "uncompressed_sha256": "cdaaa1b9ec4e6badfb7734b818b3654d751c2e6ca1fb26a56ae9c0ffdd11d667"
+  },
+  "scope_counts": {
+    "unique_oids": 11374,
+    "occurrences": 24536,
+    "main_history_oids": 1941,
+    "any_exact_archive_membership_observed": 8080,
+    "main_and_archive_overlap": 0,
+    "archive_preserved_not_main": 8080,
+    "not_strongly_proven_main_or_plaintext_restored": 1353,
+    "remaining_without_recorded_conditional_preservation": 1351,
+    "conditional_preservation_rows": 2,
+    "object_type_evidence_conflicts": 0
+  },
+  "classification_counts": {
+    "preserved_by_plaintext_restore_evidence": 8080,
+    "represented_in_four_published_main_histories": 1941,
+    "not_yet_proven_preserved": 1351,
+    "restricted_encrypted_history_conditional": 1,
+    "raw_commit_body_conditional": 1
+  },
+  "targeted_additional_manifest_check": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/archive-preservation/targeted-other-published-manifest-remaining-OID-check-v01.json",
+    "bytes": 4017,
+    "sha256": "f7e96406333399e248f1e6fd0d6e126f61f20b72b57f8bbd36852e64f817a5ec",
+    "additional_strong_preservation_memberships": 0,
+    "merely_mentioned_remaining_oid": "b15442e490dc39d046a911ea663c73c99ed3c755",
+    "interpretation": "Recorded Kit head/prerequisite only, not independently verified archive membership by this check."
+  },
+  "limits": [
+    "No content novelty or plaintext repack selection.",
+    "Four-main overlap with exact archive sets is0 at the pinned input.",
+    "1298object-metadata-unknown +44available-unreachablecommits +9noncommit identities remain not yet proven, plus1encrypted and1raw-header conditional.",
+    "Fixture/dependency/path labels are occurrence metadata, not grounds for exclusion.",
+    "All original costs including unknown first metadata read retained. Compressed physical input bytes and decoded logical bytes separately recorded; no exact cumulative accounting claim."
+  ],
+  "Source_Git_mutation_network_runtime_or_pack_payload_effects": false
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "tmp-ref-head-ancestry-v03-scope-verification-v01",
+  "input_gzip": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/combined-tmp-ref-head-ancestry-v03.json.gz",
+    "bytes": 1246163,
+    "sha256": "e7b76e89e3323e43c0190c504fb8c1513bd5c8961c2e6d0e281a6765923be7b3",
+    "uncompressed_bytes": 9882948,
+    "uncompressed_sha256": "3b57d215296b7cdceaa23cdb986d6df6d2f55838daeab715a5ddd2cbef8740b6"
+  },
+  "OID_partition_exact": true,
+  "unique_OIDs": 11374,
+  "occurrences": 24536,
+  "direct_reachable": 1941,
+  "available_nonancestor_commits": 334,
+  "noncommit_ref_identities": 9,
+  "unknown_object_metadata": 9090,
+  "unknown_graph_classification": 0,
+  "absent_from_complete_reachable_commit_union": 9433,
+  "graph_scope": {
+    "explicit_four_heads": {
+      "root": "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+      "datasets": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+      "accelerate": "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+      "hallucinate": "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e"
+    },
+    "rev_list_returncode": 0,
+    "reachable_commit_count": 66238,
+    "guards": {
+      "primary_shallow_file_exists": false,
+      "primary_grafts_file_exists": false,
+      "inherited_GIT_SHALLOW_FILE_present": false,
+      "inherited_GIT_GRAFT_FILE_present": false
+    },
+    "nonfatal_alternate_depth_warning_count": 34,
+    "warning_limit": "Ignored deep alternates can hide metadata availability for input IDs. The successful graph walk had no missing-parent fatal error. Missing-object classification is an observation of the effective four-store lookup, never a loss or archive-novelty claim."
+  },
+  "unknown_origin_role_occurrence_counts_not_disjoint": {
+    "local_or_other": 7696,
+    "no_origin": 657,
+    "other": 752,
+    "accelerate": 2,
+    "datasets": 1
+  },
+  "metadata_only": true,
+  "archive_identity_index_not_read_or_duplicated": true,
+  "encrypted_archive_membership_not_reclassified": true,
+  "all_own_processes_terminal": true,
+  "effects": {
+    "Source": false,
+    "source_or_model_bodies_read": false,
+    "status": false,
+    "network": false,
+    "Git_mutation": false,
+    "branch_merge_or_push": false
+  },
+  "additional_known_explicit_validation_bytes": 1251066,
+  "generated_output_verification_reads_not_in_original_meter_floor": 2817895,
+  "prior_costs_retained": true,
+  "not_claimed": [
+    "Novel content from nonancestor status",
+    "Unpreserved content from missing metadata",
+    "Atomic global/tmp snapshot",
+    "Annotated-tag peeling",
+    "Reflog or dangling-object census"
+  ]
+}

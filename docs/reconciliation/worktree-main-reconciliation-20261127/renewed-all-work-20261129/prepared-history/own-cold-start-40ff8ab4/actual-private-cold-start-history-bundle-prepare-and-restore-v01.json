@@ -1,0 +1,140 @@
+{
+  "schema": "prepared-own-private-history-bundle-v01",
+  "status": "PREPARED_PRIVATE_HISTORY_BUNDLE_STRICT_VERIFIED_NOT_PUBLISHED",
+  "base_prerequisite": "28c8b7f55b1d05544de7419ef71aacf43738b3e6",
+  "tip": "40ff8ab41db797e64179e91689854c0251973d8c",
+  "tree": "897f1a09ec488aa2604f72d6ee2808e108fe73a0",
+  "source_store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-input.git",
+  "restore_store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git",
+  "bundle": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/private-cold-start-40ff8ab4.bundle",
+    "bytes": 5436,
+    "sha256": "e9b8d8f8ab7a1bd0fb530e467a757c8af1c65d5f0f8ee51ba3831c008e2411cb"
+  },
+  "selected_new_objects_in_local_restored_pack": [
+    "fed59c9834257c05dad451265f93d997a8675425",
+    "8b63003ed1faf442c5207c086016a2c2e63ead21",
+    "82964add9d3ce937c69ac73b4d2d30a17c80a5fc",
+    "40ff8ab41db797e64179e91689854c0251973d8c"
+  ],
+  "calls": [
+    {
+      "arguments": [
+        "bundle",
+        "create",
+        "--version=3",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/private-cold-start-40ff8ab4.bundle",
+        "refs/heads/private/readonly-coordination-cold-start-v01",
+        "^28c8b7f55b1d05544de7419ef71aacf43738b3e6"
+      ],
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/existing-readonly-coordination-bootstrap-private-v01/current-input.git",
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "init",
+        "--bare",
+        "--quiet",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git"
+      ],
+      "store": null,
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "bundle",
+        "verify",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/private-cold-start-40ff8ab4.bundle"
+      ],
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git",
+      "returncode": 0,
+      "stdout_bytes": 241,
+      "stdout_sha256": "6b70755c1df7460ed8f82f921b663ef325de02ed6e1555521eb97ba700d34253",
+      "stderr": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/private-cold-start-40ff8ab4.bundle is okay\n"
+    },
+    {
+      "arguments": [
+        "bundle",
+        "unbundle",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/private-cold-start-40ff8ab4.bundle"
+      ],
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git",
+      "returncode": 0,
+      "stdout_bytes": 97,
+      "stdout_sha256": "10a7cad3987316bf6bf1d046545bad9e0d5b3e337d945a944a45d831a59eaffc",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "update-ref",
+        "refs/heads/retained/private-cold-start-40ff8ab4",
+        "40ff8ab41db797e64179e91689854c0251973d8c",
+        "0000000000000000000000000000000000000000"
+      ],
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git",
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "verify-pack",
+        "-v",
+        "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git/objects/pack/pack-cd228488abf3bca920a07df2d5e36512cb289262.idx"
+      ],
+      "store": null,
+      "returncode": 0,
+      "stdout_bytes": 1666,
+      "stdout_sha256": "b71f520a861f03d571d5253ef140123e4dc9380c581aa54bdd7965e8207f6db3",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "cat-file",
+        "blob",
+        "40ff8ab41db797e64179e91689854c0251973d8c:ipfs_accelerate_py/cli_integrations/__init__.py"
+      ],
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git",
+      "returncode": 0,
+      "stdout_bytes": 13144,
+      "stdout_sha256": "d4e8dab3ba8f305f2a6679f76262db0a7ef7d6b8c667cf5f79754a9ffac36264",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "cat-file",
+        "blob",
+        "40ff8ab41db797e64179e91689854c0251973d8c:ipfs_accelerate_py/cli_integrations/openai_codex_cli_integration.py"
+      ],
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git",
+      "returncode": 0,
+      "stdout_bytes": 73348,
+      "stdout_sha256": "8384ffef389545ea35889992e8d8b887acd82c79f26c187ca34a6bae857ff287",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "cat-file",
+        "blob",
+        "40ff8ab41db797e64179e91689854c0251973d8c:test/api/test_codex_thread_handoff.py"
+      ],
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/prepared-history/own-cold-start-40ff8ab4/restore.git",
+      "returncode": 0,
+      "stdout_bytes": 136919,
+      "stdout_sha256": "b8d3b0a1576587696b28b600524c653e5dcd43b54057ba940260718eb9b2c871",
+      "stderr": ""
+    }
+  ],
+  "error": null,
+  "scope": "Private commit identity preservation. Exact three code/test bodies already published in current A fcf97b3b/normal210. No new product adoption, runtime, tests or remote write. Restore prerequisites are current public A base; intrinsic pack index separately proves tip/new3 blobs included.",
+  "all_owned_commands_terminal": true,
+  "original_checkout_index_refs_config_modified": false,
+  "remote_push": false
+}

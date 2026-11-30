@@ -1,0 +1,33 @@
+{
+  "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/remaining-selected-original-object-metadata-v05.json.gz",
+  "gzip_bytes": 190347,
+  "gzip_sha256": "fa6a36443e708c8a5e2ee2cd257d529fd6f7d80736ff51ea3b2815183fc68377",
+  "raw_bytes": 2083408,
+  "raw_sha256": "3906746fc9f356905544fa8502d2ec5da5b56aaea9a48a1b0c45904b64425ef6",
+  "duration_seconds": 19.041513464413583,
+  "selected_count": 1353,
+  "known_commits_selected": 44,
+  "available_metadata": 1353,
+  "types": {
+    "commit": 969,
+    "tag": 379,
+    "tree": 5
+  },
+  "missing_in_all_effective_contexts": 0,
+  "unknown_context": 0,
+  "contexts_processed": 1044,
+  "contexts_total": 1044,
+  "context_frontier": 0,
+  "distinct_sanitized_github_origins": 13,
+  "restricted_encrypted_metadata_status": "available_metadata",
+  "raw_header_conditional_metadata_status": "available_metadata",
+  "all_owned_commands_terminal": true,
+  "accounting": {
+    "new_explicit_metadata_bytes": 8983035,
+    "extended_cumulative_limit_bytes": 268435456,
+    "prior_known_floor_v02": 58000053,
+    "all_prior_actual_unknown_costs_retained": true,
+    "no_complete_whole_history_total_or_reset_claim": true
+  },
+  "Source_body_network_Git_write_status_runtime": false
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "tmp-frontier-v02-small-final-v01",
+  "manifest": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/actual-tmp-git-marker-refs-frontier-continuation-v02.json",
+    "bytes": 268847,
+    "sha256": "2feca55576bc37ca51be74d4f6b0c89feced597450a1cfad422a3f3a40610eb8"
+  },
+  "terminal_scope_check": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/actual-tmp-git-marker-refs-frontier-v02-terminal-scope-check.json",
+    "bytes": 85929,
+    "sha256": "b5e5bf6ae6006039d1293f9cdf565f59017d0c11f348cd7f6b5db31ce3092ee5"
+  },
+  "carried_frontiers_closed": true,
+  "physical_common_stores_combined": 2857,
+  "refs_combined": 20704,
+  "new_common_stores": 1124,
+  "new_refs": 736,
+  "processed_markers": 1625,
+  "new_valid_store_ref_worktree_failures": 0,
+  "identity_incomplete_candidates": 189,
+  "identity_incomplete_categories": {
+    "not_git_repository": 189
+  },
+  "current_metadata_of_incomplete_candidate_paths": {
+    "path_present_now": 189
+  },
+  "zero_ref_new_stores": 600,
+  "non_atomic_not_global_census": true,
+  "known_metadata_floor_with_additional_explicit_validation_reads": 58000053,
+  "additional_explicit_validation_read_bytes": 8244666,
+  "unknown_prior_costs_retained": true,
+  "whole_history_64MiB_bound_certified": false,
+  "all_own_processes_terminal": true,
+  "Source_status_Git_write_network": false
+}

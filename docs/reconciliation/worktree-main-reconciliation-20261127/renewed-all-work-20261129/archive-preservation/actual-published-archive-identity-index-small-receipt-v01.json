@@ -1,0 +1,61 @@
+{
+  "schema": "published-archive-identity-index-small-receipt-v01",
+  "index": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/archive-preservation/published-archive-identity-index-v01.json",
+    "bytes": 1522544,
+    "sha256": "0c5fb0000b2c57d36759c5df2c230778c88c412c6f170b5d55ac5d05b784d391"
+  },
+  "root_commit": "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+  "coverage": {
+    "old287_selected_tips": {
+      "accelerate": 81,
+      "datasets": 206
+    },
+    "old287_exact_object_ids": 4256,
+    "renewed_seven_tips": 7,
+    "later_plaintext_selected_tips": 83,
+    "later_restricted_encrypted_commit": 1,
+    "portland_advertised_distinct": 7683,
+    "portland_additional_detached_members": 13,
+    "portland_raw_proven_commit_union": 7696,
+    "portland_historical_accounting_count": 7693,
+    "dependency_bundles": 8,
+    "raw_commit_identities": 4,
+    "all_published_archives_examined": false
+  },
+  "group_count": 21,
+  "record_count": 20,
+  "mentioned_only_oid_count": 3417,
+  "retained_root_archive_wave_ancestry": [
+    {
+      "oid": "2ff68d92e55880df279a7a91ca5760d117b0aac3",
+      "is_ancestor_of_pinned_Root": true,
+      "returncode": 0,
+      "stderr": "error: /tmp/Guide684-P4-ordinary4-docs-only-6FpHWgUp/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide683-P1-integer-TTL-ordinary-dgrvq13k/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide682-P2-existing-owner-ordinary53-BCfsolCz/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide681-P2-release-fixture-efficiency-yt5h4gqw/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide680-P1-entry-finite-ordinary-nyv3sjzo/publication-v02/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide679-P6-exception-scope-ordinary-dah3Gmln/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide678-v563-and-cited-feedback-integration-qRiAXLLx/publication-v02/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide677"
+    },
+    {
+      "oid": "70fab7b1e1f302d1437a26a6a2c797b0c2dec9f2",
+      "is_ancestor_of_pinned_Root": true,
+      "returncode": 0,
+      "stderr": "error: /tmp/Guide684-P4-ordinary4-docs-only-6FpHWgUp/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide683-P1-integer-TTL-ordinary-dgrvq13k/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide682-P2-existing-owner-ordinary53-BCfsolCz/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide681-P2-release-fixture-efficiency-yt5h4gqw/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide680-P1-entry-finite-ordinary-nyv3sjzo/publication-v02/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide679-P6-exception-scope-ordinary-dah3Gmln/publication/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide678-v563-and-cited-feedback-integration-qRiAXLLx/publication-v02/root.git/objects: ignoring alternate object stores, nesting too deep\nerror: /tmp/Guide677"
+    }
+  ],
+  "current_payload_read_or_restore": false,
+  "Source_Git_network_runtime_effects": false,
+  "accounting": {
+    "metadata_ceiling_bytes": 33554432,
+    "initial_ceiling_bytes": 8388608,
+    "known_explicit_read_bytes_this_build": 5226042,
+    "known_previous_reads_floor": 5839367,
+    "initial_failed_ls_tree_with_sizes": "Raw stdout/stderr byte count was not persisted; UNKNOWN retained, not zero/reset. Thus no certified exact cumulative total.",
+    "output_and_read_scope": "Only small JSON/manifest/retained-ID metadata and Git tree/ancestry metadata; no model, pack, bundle or raw source payloads.",
+    "known_explicit_read_bytes_this_build_and_output_readback": 6748586
+  },
+  "limits": [
+    "Current metadata pin only; no remote query.",
+    "Historical strict restoration evidence, not a new restore or content adoption.",
+    "Raw Portland membership 7696 differs from legacy accounting count7693; exact sets and both numbers retained.",
+    "83 plaintext selected tips plus1 encrypted restricted commit, not84 plaintext tips.",
+    "Coverage outside selected manifests remains UNKNOWN."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "selected-same-root-only-archive-publication-attempt-v01",
+  "attempt_id": "renewed-all-work-20261129-root-only-archive-attempt-v01",
+  "selection_utc": "2026-11-30T03:38:44.765357+00:00",
+  "publisher_thread": "01a15853-8d90-7881-815c-f23bd69098c2",
+  "window": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/Root-Guide690-archive-publisher-window-v02.json",
+    "bytes": 1588,
+    "sha256": "4595c91304a558badd92d1b44028463aa88a2d8995f9689abd16cf396fd92e5f"
+  },
+  "standing_human_authorization": "Repeated commit-all-work across submodules/worktrees/branches incl/tmp; no new human approval requested.",
+  "scope": "Existing isolated additive Root-only archive publication, with the existing fresh-head and normal fast-forward controls.",
+  "base_anchors": {
+    "accelerate": "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+    "datasets": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+    "hallucinate": "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+    "root": "3a16bd0f7ef6367e929ffb84e9731b3afc138876"
+  },
+  "Source_or_runtime_selected": false,
+  "fresh_body_capture_selected": false,
+  "all_original_roots_unchanged": true,
+  "remote_push_started": false,
+  "status": "SELECTED_PREPARING_EXACT_ADDITIVE_ARCHIVE_CONTENT_NO_PUSH_PROCESS_YET",
+  "same_attempt_ownership": "If an attempt was already selected, continue tracking that same ownership until its genuine terminal outcome or hold. The window does not select a second attempt.",
+  "root_retirement": "Root leaves competing publication unselected through the selected existing attempt closure.",
+  "holds": [
+    "Restricted encrypted history never plaintext-repacked.",
+    "No current code/childgitlinks changes under this Root-only attempt.",
+    "No completeness claim before remaining identities/working-body dispositions are documented.",
+    "Fresh exact main readbacks and normal fast-forward only; any conflicting advance causes hold/reconcile, no force."
+  ]
+}

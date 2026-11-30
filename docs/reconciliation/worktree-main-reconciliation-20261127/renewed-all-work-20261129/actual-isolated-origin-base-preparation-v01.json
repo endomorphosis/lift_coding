@@ -1,0 +1,53 @@
+{
+  "schema": "isolated-origin-base-preparation-v01",
+  "rows": [
+    {
+      "role": "root",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/isolated-repositories/root.git",
+      "status": "current_origin_pinned_in_new_store",
+      "head": "3a16bd0f7ef6367e929ffb84e9731b3afc138876",
+      "tree": "92fc3cde4fdfe8a32a41955a0168df41ee22d88a",
+      "branch": "refs/heads/reconciliation/current-origin-main",
+      "invocation_only_alternate_objects": "/tmp/Guide689-P1-unified-entry-ordinary-rv89hcus/publication/root.git/objects",
+      "original_store_writes": false,
+      "network": false
+    },
+    {
+      "role": "datasets",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/isolated-repositories/datasets.git",
+      "status": "current_origin_pinned_in_new_store",
+      "head": "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+      "tree": "14c1f5079882623c05453b2139fa7b97b3d1ae08",
+      "branch": "refs/heads/reconciliation/current-origin-main",
+      "invocation_only_alternate_objects": "/tmp/Guide689-P1-unified-entry-ordinary-rv89hcus/publication/datasets.git/objects",
+      "original_store_writes": false,
+      "network": false
+    },
+    {
+      "role": "accelerate",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/isolated-repositories/accelerate.git",
+      "status": "current_origin_pinned_in_new_store",
+      "head": "fcf97b3b2924cac4de10d5866057d8075f1ecc52",
+      "tree": "a07e852dff49e256d49b2d951c6614b5e16542c7",
+      "branch": "refs/heads/reconciliation/current-origin-main",
+      "invocation_only_alternate_objects": "/tmp/Guide667-owner-route-publication-cGbyebjJ/accelerate.git/objects",
+      "original_store_writes": false,
+      "network": false
+    },
+    {
+      "role": "hallucinate",
+      "store": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/isolated-repositories/hallucinate.git",
+      "status": "current_origin_pinned_in_new_store",
+      "head": "1265eea7b8c78b4e868128fed96f4c6c8e5e0a7e",
+      "tree": "e8949bdb8b0fc6670a687a1281d5ad9e1d152375",
+      "branch": "refs/heads/reconciliation/current-origin-main",
+      "invocation_only_alternate_objects": "/tmp/Guide689-P1-unified-entry-ordinary-rv89hcus/publication/hallucinate.git/objects",
+      "original_store_writes": false,
+      "network": false
+    }
+  ],
+  "only_new_store_refs_written": true,
+  "original_checkout_index_refs_config_written": false,
+  "push_or_Source_runtime": false,
+  "complete_independent_object_restore_claimed": false
+}

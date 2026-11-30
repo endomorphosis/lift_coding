@@ -1,0 +1,79 @@
+{
+  "schema": "current-primary-genuine-cache-provenance-final-compact-v02",
+  "metadata_join_summary": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/cache-provenance/actual-current-primary-genuine-export-cache-metadata-join-small-v02.json",
+    "bytes": 8720,
+    "sha256": "66f4871b6a8314bb22b3e65753c42b5147d9a30b12b58d7f13bbc6cf2de719a4"
+  },
+  "join": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/cache-provenance/current-primary-path-to-genuine-export-cache-metadata-join-v02.json.gz",
+    "bytes": 301365,
+    "sha256": "1a650c74152291061d587994d95058dd21706a6acf147be9bd9302129edb8255",
+    "uncompressed_bytes": 8982956,
+    "uncompressed_sha256": "13944ea2743a194d1d37e978e2b65904c4f0b719818ec3196da2a35135213448"
+  },
+  "fresh_if_selected_plan": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/cache-provenance/finite-current-primary-fresh-capture-if-selected-metadata-plan-v02.json.gz",
+    "bytes": 92444,
+    "sha256": "3323dcd66bf6a402fb85340bad494cbf1582fe41c04e201ad7eef50fcdfc58d1",
+    "uncompressed_bytes": 2366587,
+    "uncompressed_sha256": "8a84256843dd4b9bceac7ed6d77a56db728b75cf7e907023cfbe29b587997070"
+  },
+  "counts_and_bytes": {
+    "cached_genuine_body_eligible_S_bytes": 31571246,
+    "cached_genuine_body_eligible_count": 775,
+    "current_metadata_occurrences": 4937,
+    "current_regular_S_bytes": 87714502,
+    "current_regular_files": 3881,
+    "current_unique_paths": 4937,
+    "flagged_fresh_if_selected_regular_count": 2990,
+    "fresh_if_selected_regular_S_bytes": 56143256,
+    "fresh_if_selected_regular_count": 3106,
+    "private_cache_paths_statted": 775,
+    "private_cache_stat_calls": 1550,
+    "unflagged_fresh_if_selected_regular_S_bytes": 17145274,
+    "unflagged_fresh_if_selected_regular_count": 116,
+    "flagged_fresh_if_selected_regular_S_bytes": 38997982
+  },
+  "status_counts": {
+    "CACHED_GENUINE_BODY_ELIGIBLE": 775,
+    "NONREGULAR_METADATA_ONLY_NO_BODY_CAPTURE_SELECTED": 1056,
+    "NO_LEGACY_EXPORT_FRESH_CAPTURE_REQUIRED_IF_SELECTED": 3104,
+    "SOURCE_FULL9_CHANGED_FRESH_CAPTURE_REQUIRED_IF_SELECTED": 2
+  },
+  "source_changed_legacy_paths": [
+    {
+      "path": "/home/barberb/lift_coding/external/ipfs_datasets/ipfs_datasets_py/logic/autoformal/docs/OPERATIONS.md",
+      "bytes": 103104,
+      "changed_fields": [
+        "st_size",
+        "st_mtime_ns",
+        "st_ctime_ns"
+      ]
+    },
+    {
+      "path": "/home/barberb/lift_coding/external/ipfs_datasets/scripts/ops/legal_ir/run_autoformal_supervisor.py",
+      "bytes": 279403,
+      "changed_fields": [
+        "st_size",
+        "st_mtime_ns",
+        "st_ctime_ns"
+      ]
+    }
+  ],
+  "root_gitignore8323_and_gitmodules1205": "CACHED_GENUINE_BODY_ELIGIBLE",
+  "conservative_flags": "Additional2990 fresh-if-selected files (38,997,982B) include runtime/artifact/generated trees and10zero-byte Source controls. These are review labels, not content findings or permission to omit/dispatch. Unflagged116 total17,145,274B.",
+  "eligibility_rule": "Exact absolute path +all9 current captured source stat fields equal to legacyactual_file; legacySHA/size/raw0400 lineage consistent; existing private cache single regular0400 file matches all9 declared stat fields on two observations. No body opened/hashed.",
+  "metadata_epoch_only": "No global atomicity/current Source/admission/publication or cleanup authority. Source owner revalidates onuse.",
+  "missing_and_nonregular": "1056 current symlink/directory paths metadataonly. Historical3001 missing paths stay classificationonly, no deletionintent.",
+  "legacy_immutable_staged_blob": "One oldGitOID6318 blob remains separately retained in Afirstmanifest; no currentindex/worktreeequivalence inferred.",
+  "costs": "New128MiB metadata-only unit; originalarchive-unit costs separateandretained. Approximately44.3MB inputfile bytes across schema inspections/join plus finalmetadata reads; exactjoin/derivation counters in summaries. No source/private-body reads or Source API.",
+  "effects": {
+    "Source_body_or_private_body_read_or_hash": false,
+    "Source_API": false,
+    "Git_status_or_mutation": false,
+    "network": false,
+    "Native_SQL_model_test_runtime": false,
+    "deletion_or_publication": false
+  }
+}
