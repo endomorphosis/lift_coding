@@ -1,0 +1,137 @@
+{
+  "schema": "CLOSED-current-workspace-Git-metadata-inventory-final-v01",
+  "status": "SAVED_MARKER_DISCOVERY_AND_CANONICALIZATION_AND_UNIQUE_ROOT_DISPOSITIONS_CLOSED",
+  "scope": "Only /home/barberb/lift_coding saved nofollow marker population and explicitly resolved actual roots. No new /tmp discovery. Non-atomic capture; not a source-body or global current-filesystem census.",
+  "marker_discovery": {
+    "count": 15510,
+    "pending": 0,
+    "source": {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-current-discovery-frontier-v04.json.gz",
+      "bytes": 130566,
+      "sha256": "8dd6652551ff5b50f27575fbe94edf3a0ac1e3a14c086c69113cbc86d66e3ab9"
+    },
+    "historical150queue_equivalence": "UNKNOWN retained; exactCURRENTqueue resumed subsequently"
+  },
+  "canonicalization": {
+    "markers": 15510,
+    "pending": 0,
+    "unique_actual_worktrees_and_bare": 14058,
+    "copied_Git_pointer_aliases": 1161,
+    "source": {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-workspace-canonicalization-and-aliases-v05.json.gz",
+      "bytes": 2452557,
+      "sha256": "16d8d12f0f2ebae2f380fb9249f60b4a31df8b011ca89f1f8d940df58bd56bbb"
+    },
+    "copy_files": "UNVERIFIED, never clean/irrelevant; parent filesystem-copy classification remains separate",
+    "old_v04_status_F9": "Use only anchor-confirmed cases. Invalid copy anchoring preserved as historical/raw, not reinterpreted."
+  },
+  "actual_unique_root_records": {
+    "count": 14058,
+    "pending": 0,
+    "duplicates": 0,
+    "merged": {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/CLOSED-workspace-actual-unique-root-metadata-14058.jsonl.gz",
+      "bytes": 2221279,
+      "sha256": "cff8b22627c21dc93fbda115e8b788a8634b0d15e850bed7a9b6bc37443d4743",
+      "uncompressed_bytes": 35957249,
+      "uncompressed_sha256": "714337ea51885b7cd09519ea2fa33dd5f9bd3740f783b087ed41962702e323a6",
+      "format": "gzip JSONL actual-root metadata"
+    },
+    "classes": {
+      "fresh_actual_worktree_fullstatus": 12678,
+      "empty_unborn_test_fixture_metadata_only_NOT_content_disposition": 320,
+      "bare_ref_HEAD_metadata_only": 239,
+      "retained_closed_primary_rootnormal_and_stage0_sidecars": 8,
+      "retained_v05_actualroot_status_NOT_fresh": 813
+    },
+    "head_values_resolved": 13506,
+    "tree_values_resolved": 13493,
+    "HEAD_reasons": {
+      "resolved": 13506,
+      "unborn branch; observed empty refnamespace": 512,
+      "HEAD object/ref resolution failed; no lazyfetch": 40
+    },
+    "physical_common_keys": 8740,
+    "fresh_full_status_complete_count": 12609,
+    "fresh_full_status_observed_dirty_rows_non_dedup_metadata_count": 1190222,
+    "fresh_status_unavailable_count": 69,
+    "index_F9_drifts": []
+  },
+  "status_unavailable_dispositions": {
+    "v06_62": {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-v06-62-status-genuine-boundaries-final.json.gz",
+      "bytes": 2777,
+      "sha256": "d9b8498ca0868fd03748d2c5e6e9f67979025488c0c86dbd7744d10dd5092915",
+      "counts": {
+        "nonregular_FIFO_ignore_control_test_fixture_no_status_retry": 2,
+        "missing_or_invalid_tree_object": 12,
+        "corrupted_git_object_in_test_fixture": 48
+      }
+    },
+    "v07": {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-v07-status-boundaries-final.json",
+      "bytes": 15428,
+      "sha256": "93c596c9a00046f6c622183545e62440c2236fe2e39f97a021ad597687ab56a9"
+    },
+    "no_bad_fixtures_repaired_no_FIFO_status_retried": true
+  },
+  "origins": {
+    "v06_successful_sanitized_queries_recovered": 162,
+    "source": {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-v07-exact-remaining-unique-root-metadata.json.gz",
+      "bytes": 2005697,
+      "sha256": "c657f5933882e82861dd4c95df905ca13909d8829b3f36c92b477b3c70aca67a",
+      "uncompressed_bytes": 24434079,
+      "uncompressed_sha256": "cfd1b42b75794a21728704c78c39afa9b8f8f81e7740bead52a27b6987d1dc5a"
+    },
+    "other_origins": "Per-common sanitized metadata; raw credential/query values never retained."
+  },
+  "primary_root_evidence": [
+    {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-root-unormal-usable-path-partition-v03.json",
+      "bytes": 21571,
+      "sha256": "37e1196822ee5a5bb87ce72df3341cb5bb9443c4e8444a24e375bfeb504524a1"
+    },
+    {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-primary-root-priority-sidecar-v03.json.gz",
+      "bytes": 122992,
+      "sha256": "fcd8ee07afe007974f2072dddab3df86002d3a403199ab10b1f5ed84e0f44083"
+    },
+    {
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-primary-root-stage0-and-classification-sidecar-v03.json.gz",
+      "bytes": 8422,
+      "sha256": "5c5294b06793999d3c7f8fb832dc17f2158246671db04f61e0d72b9d72c41982"
+    }
+  ],
+  "retained_failures": [
+    "4MiB/64MiB/1GiB incomplete attempts retain all spend",
+    "v03 missingHEAD finalfailure; classified fixture without repair",
+    "v06 finalmonolithic JSON MemoryError, per-result durable collection recovered without rerun",
+    "all named nonzero/time/output/error records remain explicit"
+  ],
+  "source_bodies": "UNREAD/UNHASHED by explicit metadata commands; Git/library implicit I/O is not certified or charged as canonical Source42 capture. No content equivalence/merge/admission inferred from paths.",
+  "index_policy": "Protected primary prior independent SHA+F9 retained; nonprimary fresh F9 only with SHA explicitlyUNKNOWN, no duplicate hashes.",
+  "read_only_effects": {
+    "network": false,
+    "Source42": false,
+    "SDK_Native_model_tests": false,
+    "original_worktree_index_ref_config_object_writes": false,
+    "forced_worktree_overrides": false,
+    "all_owned_commands_terminal": true
+  },
+  "accounting": {
+    "v07_actual_counter": 1410231415,
+    "outside_v06_boundary_classification_reads": 50319082,
+    "final_aggregate_reads_including_generated_merge_readback": 39780748,
+    "retained_cumulative_metadata_floor": 1500331245,
+    "ceiling": 1610612736,
+    "all_old_1GiB_and_failed_attempts_retained": true,
+    "unknown_prior_IO_not_zero_or_refunded": true
+  },
+  "remaining_parent_actions": [
+    "Fresh remote/main/code selection and actual Source/resource window coordination.",
+    "Filesystem contents of1161copiedGitpointeraliases and invalid marker directories remainUNVERIFIED; select necessary metadata/body acquisition viaexistingowners.",
+    "Secret/model/binary/runtime path classification is heuristic metadata only; no body value/content review done.",
+    "Untracked/dirty code is metadata only, not integrated, qualified or published by this child."
+  ]
+}

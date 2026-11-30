@@ -1,0 +1,407 @@
+{
+  "Git_network_Source_SDK_push_or_publisher_executed": false,
+  "accounting": {
+    "implicit_IO": "Unknown, no reset/refund.",
+    "initial_ref_manifest_reads": 36868,
+    "known_explicit_read_floor_before_report_readback": 73832,
+    "new_unit_ceiling_bytes": 262144,
+    "private_fixture_payload_bytes_read": 96,
+    "repeated_authenticated_cached_input_reads_this_execution": 36868
+  },
+  "actual_extracted_function_names": [
+    "require",
+    "ref_shape",
+    "no_symlink_parents",
+    "bootstrap_exact",
+    "selected_copy",
+    "basename",
+    "valid_path",
+    "validate_plan",
+    "tree_entries",
+    "validate_current_tree"
+  ],
+  "actual_final_selection_slots": {
+    "SELECTED_ARCHIVE_ROSTER_REF": null,
+    "SELECTED_OUTPUT_NAME": null,
+    "SELECTED_PLAN_REF": null,
+    "SELECTED_ROOT_CANDIDATE": null
+  },
+  "cases": [
+    {
+      "assessment": "PASS",
+      "expected": "accepted",
+      "name": "valid complete fictional additive roster",
+      "observed": "accepted",
+      "return_type": "dict"
+    },
+    {
+      "assessment": "PASS",
+      "expected": "accepted",
+      "name": "valid complete old-tree and all gitlinks retained",
+      "observed": "accepted",
+      "return_type": "tuple"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "wrong Root-only plan schema",
+      "name": "wrong schema",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "non-Root head must remain unchanged",
+      "name": "other repository head changed",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "all existing Root gitlinks must remain unchanged",
+      "name": "changed gitlink plan",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "specific reconciliation subprefix required",
+      "name": "broad archive prefix",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "duplicate archive path",
+      "name": "duplicate archive path",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path escapes root",
+      "name": "path traversal",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path escapes root",
+      "name": "absolute path",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "inert regular archive mode required",
+      "name": "wrong mode executable",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "inert regular archive mode required",
+      "name": "wrong mode symlink",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "integer archive byte count required",
+      "name": "incorrect negative byte count",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "integer archive byte count required",
+      "name": "incorrect bool byte count",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive object/hash pin required",
+      "name": "incorrect SHA shape",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive object/hash pin required",
+      "name": "incorrect OID shape",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "exact archive row shape required",
+      "name": "extra archive row field",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "wrong archive roster schema",
+      "name": "pending unsealed roster schema",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "nonempty exact archive roster required",
+      "name": "partial empty roster",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "exact explicit Root changed path list differs from roster",
+      "name": "partial roster differs approved changed-path scope",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "Root candidate changes existing code, archives or links",
+      "name": "old code changed",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "Root candidate changes existing code, archives or links",
+      "name": "old archive changed",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "Root candidate deletes existing paths",
+      "name": "old path deleted",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "Root candidate changes existing code, archives or links",
+      "name": "old gitlink changed",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "Root candidate adds paths outside exact archive roster",
+      "name": "unrostered new path",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path is not exact additive blob",
+      "name": "wrong committed new mode",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path is not exact additive blob",
+      "name": "wrong committed new OID",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path control character",
+      "name": "literal NUL archive path refused",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path control character",
+      "name": "literal TAB archive path refused",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path control character",
+      "name": "literal LF archive path refused",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "AssertionError",
+      "expected": "refused",
+      "message": "archive path control character",
+      "name": "literal CR archive path refused",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "expected": "accepted",
+      "name": "real Git NUL TAB tree ABI accepted",
+      "observed": "accepted",
+      "return_type": "dict"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "integer ref size required",
+      "name": "negative ref bytes",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "integer ref size required",
+      "name": "bool ref bytes",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "full ref SHA256 required",
+      "name": "invalid ref SHA",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "absolute ref path required",
+      "name": "relative ref path",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "output must be a plain basename",
+      "name": "basename path traversal",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "expected": "accepted",
+      "name": "only four literal selected-copy delta accepted",
+      "observed": "accepted",
+      "return_type": "bytes"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "original operator selection must remain NULL",
+      "name": "nonNULL original operator cannot be rebound",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "expected": "accepted",
+      "name": "private fictional bytes exact size SHA accepted",
+      "observed": "accepted",
+      "return_type": "bytes"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "input stat size differs",
+      "name": "private fictional incorrect byte count refused",
+      "observed": "refused"
+    },
+    {
+      "assessment": "PASS",
+      "exception": "ValueError",
+      "expected": "refused",
+      "message": "immutable input size/SHA differs",
+      "name": "private fictional incorrect SHA refused",
+      "observed": "refused"
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 41,
+    "total": 41
+  },
+  "fictional_IO": true,
+  "initial_unexecuted_descriptor_retained_unchanged": true,
+  "inputs": [
+    {
+      "bytes": 20401,
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/prepare-approved-root-only-archive-inputs.INERT.v01.py.DATA",
+      "sha256": "8b58437a73b20f6c5832155ba66507ccfb36ae46ff88277f2c821e751f70df72"
+    },
+    {
+      "bytes": 16467,
+      "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/root-only-archive-normal-FF.INERT.v02.py.DATA",
+      "sha256": "9551a84ec272ad324f0577700909567f03efa0242a04e6e0282286664ec0f4ae"
+    }
+  ],
+  "limitations": [
+    {
+      "boundary": "malformed/non-parent-approved whole request",
+      "reason": "Request checks are inline in main with no callable pure request seam. Exact key-set and schema plus identity-True parent approval requirements occur before helper loading or local Git. main not executed.",
+      "result": "STATIC_REFUSAL_ANALYSIS_ONLY"
+    },
+    {
+      "boundary": "global preservation completeness and arbitrary self-reported sealed header",
+      "reason": "A structurally valid subset cannot prove global all-work completeness. Existing operator requires exact changed paths/current tree against the selected roster, and utility authenticates a parent-selected qualification ref but does not infer whether all work was included. No new seal policy invented.",
+      "result": "EXTERNAL_PARENT_QUALIFICATION_BOUNDARY"
+    },
+    {
+      "boundary": "wrong content length/SHA against actual Git blob",
+      "reason": "bootstrap_exact accepted exact private fictional bytes and refused wrong size/SHA. Future Git cat-file body joins remain inline and were not executed, because actual Git/helper use is excluded.",
+      "result": "STATIC_JOIN_PLUS_EXECUTED_PRIVATE_BYTE_REF_CONTROLS"
+    }
+  ],
+  "schema": "actual-private-root-only-archive-pure-validator-controls/v1",
+  "selected_utility_or_operator_changed": false,
+  "static_whole_request_refusal_analysis": [
+    {
+      "condition_ast": "Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='request', ctx=Load())], keywords=[]), ops=[Eq()], comparators=[Set(elts=[Constant(value='schema'), Constant(value='parent_approved_for_preparation'), Constant(value='unit'), Constant(value='base_origin_main'), Constant(value='root_candidate'), Constant(value='isolated_root_git_dir'), Constant(value='prepared_ref'), Constant(value='approved_archive_roster'), Constant(value='allowed_archive_prefixes'), Constant(value='qualification'), Constant(value='outputs')])])",
+      "executed": false,
+      "line": 171,
+      "message": "exact approved preparation request fields required"
+    },
+    {
+      "condition_ast": "BoolOp(op=And(), values=[Compare(left=Subscript(value=Name(id='request', ctx=Load()), slice=Constant(value='schema'), ctx=Load()), ops=[Eq()], comparators=[Constant(value='parent-approved-root-only-archive-input-preparation/v1')]), Compare(left=Subscript(value=Name(id='request', ctx=Load()), slice=Constant(value='parent_approved_for_preparation'), ctx=Load()), ops=[Is()], comparators=[Constant(value=True)])])",
+      "executed": false,
+      "line": 172,
+      "message": "explicit parent preparation selection required"
+    }
+  ],
+  "utility_main_or_helper_loaded_or_executed": false
+}

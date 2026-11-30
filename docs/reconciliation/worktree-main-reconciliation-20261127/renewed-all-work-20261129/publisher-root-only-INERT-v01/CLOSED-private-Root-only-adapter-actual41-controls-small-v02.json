@@ -1,0 +1,76 @@
+{
+  "schema": "closed-private-root-only-adapter-validator-controls-v02",
+  "status": "PRIVATE_CONTROL_QUALIFICATION_COMPLETE_NO_PUBLICATION",
+  "operator": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/root-only-archive-normal-FF.INERT.v02.py.DATA",
+    "bytes": 16467,
+    "sha256": "9551a84ec272ad324f0577700909567f03efa0242a04e6e0282286664ec0f4ae"
+  },
+  "test_script": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/qualify_root_only_adapter_controls_v01.py",
+    "bytes": 15051,
+    "sha256": "f489d229a447346f7c776b5791fc822c0d296d48cc94fe527f0cdf3759ac0713"
+  },
+  "raw_report": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/actual-private-root-only-adapter-controls-v02.json",
+    "bytes": 9559,
+    "sha256": "4736d1d1c392343b9f3744582e5d89e9b445bd8711bc996b390378a21a08864c"
+  },
+  "earlier_report_retained": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/actual-private-root-only-adapter-controls-v01.json",
+    "bytes": 9529,
+    "sha256": "484b109f05eff3cf10755fbf03cecb563c79b314007c67988e75fc9798436665"
+  },
+  "earlier_test_script_retained": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/qualify_root_only_adapter_controls.used-v01.py.DATA",
+    "bytes": 15000,
+    "sha256": "71c1134dbdd7575ed456455908de18e4cc801b75b5a0d1c5114b1a8253d059d5"
+  },
+  "actual_unique_cases": 41,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "same_ordered_selectors": true,
+  "repetition": "Two executions of SAME41: v01 measured0.030s; v02 adds explicit60s wall alarm and measured0.029s. Do not aggregate as82 distinct cases.",
+  "validated_contracts": [
+    "Exact Root-only role order and four canonical URL/head maps.",
+    "Unchanged other3 prepared heads and all selected Root gitlinks.",
+    "Exact selected Root commit/tree/roster/custody and bounded Git argument identity.",
+    "Specific normalized reconciliation prefix, regular100644 archive mode and complete roster/path equality.",
+    "Actual NUL/TAB tree parsing, duplicate path rejection and additive full-tree preservation of old code/archive/gitlinks.",
+    "Actual main refuses NULL bindings, mismatched fictional CLI reference and output traversal before helper read."
+  ],
+  "scope": "AST-extracted actual pure validator functions plus pre-helper main refusal paths, fictional JSON/tree data; no SUT validator replaced. All original operator bytes/bindings unchanged.",
+  "limits": {
+    "cpu_affinity": 1,
+    "memory_bytes": 536870912,
+    "cpu_seconds": 60,
+    "wall_seconds_alarm": 60
+  },
+  "unverified": [
+    "Actual selected plan, archive candidate and roster are still unbound in the operator.",
+    "Actual fresh GitHub heads, credentials, blob SHA/size Git readbacks and push behavior were not executed.",
+    "No Source, SDK, Native, model, SQL, liveness or cleanup authority follows."
+  ],
+  "effects": {
+    "real_Git": false,
+    "network": false,
+    "Source_API_or_body": false,
+    "publisher_helper_imported": false,
+    "publication_started": false,
+    "model_Native_SQL": false
+  },
+  "accounting": {
+    "explicit_input_known_before_this_correction_bytes": 185778,
+    "explicit_input_known_after_old_receipt_read_bytes": 189527,
+    "same_ceiling_bytes": 196608,
+    "correction": "v01 manual sum omitted one repeated read each of9529B/v01 and9559B/v02 reports, plus its3749B output SHA read. Preserve original162941 as superseded accounting, not a reset/refund. No tests or source reads repeated here.",
+    "implicit_stdlib_and_interpreter_IO": "Not claimed as explicitly metered.",
+    "all_prior_reports_and_costs_retained": true
+  },
+  "superseded_accounting_receipt": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/CLOSED-private-Root-only-adapter-actual41-controls-small-v01.json",
+    "bytes": 3749,
+    "sha256": "4d6c7f1d9f9aa7e747e63e132c27df77d62c64ea098f7cab03d287df8442d197"
+  }
+}

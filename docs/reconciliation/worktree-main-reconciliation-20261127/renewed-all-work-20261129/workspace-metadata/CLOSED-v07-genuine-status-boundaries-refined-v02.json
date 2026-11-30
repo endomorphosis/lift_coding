@@ -1,0 +1,159 @@
+{
+  "schema": "final-v07-genuine-status-boundary-refinement-v02",
+  "source": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-v07-status-boundaries-final.json",
+    "bytes": 15428,
+    "sha256": "93c596c9a00046f6c622183545e62440c2236fe2e39f97a021ad597687ab56a9"
+  },
+  "rows": [
+    {
+      "actual_top": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/legacy-teacher-release-20261001/source",
+      "actual_gitdir": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/legacy-teacher-release-20261001/source/.git",
+      "reason": "missing_or_invalid_tree_object",
+      "status_unavailable_not_clean": true,
+      "no_repair": true
+    },
+    {
+      "actual_top": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/owned-supervisor-runs/legal-ir-report-freezer-git-component-20261017-r03/component/staged-extra-repository",
+      "actual_gitdir": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/owned-supervisor-runs/legal-ir-report-freezer-git-component-20261017-r03/component/staged-extra-repository/.git",
+      "reason": "corrupt_index_in_generated_fixture",
+      "status_unavailable_not_clean": true,
+      "no_repair": true
+    },
+    {
+      "actual_top": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-boundary-qualification-20261003/runs/boundary-v1/tmp/test_filter_configuration_is_r4/repository",
+      "actual_gitdir": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-boundary-qualification-20261003/runs/boundary-v1/tmp/test_filter_configuration_is_r4/repository/.git",
+      "reason": "malformed_filter_configuration_in_generated_fixture",
+      "status_unavailable_not_clean": true,
+      "no_repair": true
+    },
+    {
+      "actual_top": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-boundary-qualification-20261003/runs/boundary-v1/tmp/test_nonregular_external_ignor0/repository",
+      "actual_gitdir": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-boundary-qualification-20261003/runs/boundary-v1/tmp/test_nonregular_external_ignor0/repository/.git",
+      "reason": "FIFO_external_ignore_control_generated_fixture_no_status_retry",
+      "status_unavailable_not_clean": true,
+      "no_repair": true,
+      "metadata_only_ignore_controls": [
+        {
+          "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-boundary-qualification-20261003/runs/boundary-v1/tmp/test_nonregular_external_ignor0/repository/.git/info/exclude",
+          "metadata_error": "FileNotFoundError"
+        }
+      ],
+      "external_ignore_control_metadata": {
+        "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-boundary-qualification-20261003/runs/boundary-v1/tmp/test_nonregular_external_ignor0/ignore.fifo",
+        "kind": "fifo",
+        "full9": [
+          66306,
+          28576449,
+          4532,
+          1,
+          1000,
+          1000,
+          0,
+          1791014235563682904,
+          1791014235563682904
+        ]
+      }
+    },
+    {
+      "actual_top": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v1/tmp/test_nonregular_external_ignor0/repository",
+      "actual_gitdir": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v1/tmp/test_nonregular_external_ignor0/repository/.git",
+      "reason": "FIFO_external_ignore_control_generated_fixture_no_status_retry",
+      "status_unavailable_not_clean": true,
+      "no_repair": true,
+      "metadata_only_ignore_controls": [
+        {
+          "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v1/tmp/test_nonregular_external_ignor0/repository/.git/info/exclude",
+          "metadata_error": "FileNotFoundError"
+        }
+      ],
+      "external_ignore_control_metadata": {
+        "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v1/tmp/test_nonregular_external_ignor0/ignore.fifo",
+        "kind": "fifo",
+        "full9": [
+          66306,
+          23887235,
+          4532,
+          1,
+          1000,
+          1000,
+          0,
+          1791006635702224780,
+          1791006635702224780
+        ]
+      }
+    },
+    {
+      "actual_top": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v3/tmp/test_nonregular_external_ignor0/repository",
+      "actual_gitdir": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v3/tmp/test_nonregular_external_ignor0/repository/.git",
+      "reason": "FIFO_external_ignore_control_generated_fixture_no_status_retry",
+      "status_unavailable_not_clean": true,
+      "no_repair": true,
+      "metadata_only_ignore_controls": [
+        {
+          "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v3/tmp/test_nonregular_external_ignor0/repository/.git/info/exclude",
+          "metadata_error": "FileNotFoundError"
+        }
+      ],
+      "external_ignore_control_metadata": {
+        "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v3/tmp/test_nonregular_external_ignor0/ignore.fifo",
+        "kind": "fifo",
+        "full9": [
+          66306,
+          28187650,
+          4532,
+          1,
+          1000,
+          1000,
+          0,
+          1791007739723882481,
+          1791007739723882481
+        ]
+      }
+    },
+    {
+      "actual_top": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v4/tmp/test_nonregular_external_ignor0/repository",
+      "actual_gitdir": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v4/tmp/test_nonregular_external_ignor0/repository/.git",
+      "reason": "FIFO_external_ignore_control_generated_fixture_no_status_retry",
+      "status_unavailable_not_clean": true,
+      "no_repair": true,
+      "metadata_only_ignore_controls": [
+        {
+          "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v4/tmp/test_nonregular_external_ignor0/repository/.git/info/exclude",
+          "metadata_error": "FileNotFoundError"
+        }
+      ],
+      "external_ignore_control_metadata": {
+        "path": "/home/barberb/lift_coding/artifacts/codebase-ir-scan-operation-qualification-20261003/runs/operation-v4/tmp/test_nonregular_external_ignor0/ignore.fifo",
+        "kind": "fifo",
+        "full9": [
+          66306,
+          28447217,
+          4532,
+          1,
+          1000,
+          1000,
+          0,
+          1791008158105095835,
+          1791008158105095835
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "missing_or_invalid_tree_object": 1,
+    "corrupt_index_in_generated_fixture": 1,
+    "malformed_filter_configuration_in_generated_fixture": 1,
+    "FIFO_external_ignore_control_generated_fixture_no_status_retry": 4
+  },
+  "no_status_retry_no_source_bodies_no_repo_repair": true,
+  "all_owned_commands_closed": true,
+  "additional_explicit_metadata_bytes": 16102,
+  "validation_limit": "No network command was issued; Git internal/library I/O or configured filter behavior was not traced/certified. No Source42/SDK/Native dispatch was used.",
+  "prior_refinement": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/CLOSED-v07-genuine-status-boundaries-refined.json",
+    "bytes": 5501,
+    "sha256": "4e8c0f11d19697116bff22870590b0b453619c32407daa4d5c833cda21c122d0"
+  },
+  "additional_explicit_metadata_bytes_this_step": 6107
+}

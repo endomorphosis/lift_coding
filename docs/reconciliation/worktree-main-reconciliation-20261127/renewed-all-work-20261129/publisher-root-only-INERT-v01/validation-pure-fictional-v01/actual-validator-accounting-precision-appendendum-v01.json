@@ -1,0 +1,23 @@
+{
+  "accounted_bytes_retaining_conservative_v01_overcount": 87484,
+  "actual_private_fixture_payload_read_bytes": 64,
+  "authenticated_cached_script_reads": 73736,
+  "cohort_result_unchanged": {
+    "failed": 0,
+    "passed": 41
+  },
+  "explanation": "Three bootstrap fixture calls were conservatively counted as three payload reads in v01. The wrong-size call actually refuses at fstat size before reading bytes. Valid and wrong-SHA calls each read32B. Original files are retained unchanged.",
+  "implicit_IO": "Unknown and not included.",
+  "known_actual_explicit_read_bytes": 87452,
+  "new_unit_read_ceiling_bytes": 262144,
+  "original_report_retained": {
+    "bytes": 13652,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/validation-pure-fictional-v01/actual-pure-fictional-validator-controls-v01.json",
+    "sha256": "beffe659f96f96f84110c8109eb62c138d18a17aeaf5a6af045697a0153e2666"
+  },
+  "refund_or_prior_unit_reset": false,
+  "report_readback_bytes": 13652,
+  "schema": "private-validator-unit-accounting-precision-appendendum/v1",
+  "small_closeout_and_this_appendendum": "Written/fsynced from RAM, not separately read back by this owner; parent may authenticate the returned refs.",
+  "v01_conservative_private_fixture_accounted_bytes_retained": 96
+}

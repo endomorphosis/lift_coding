@@ -1,0 +1,82 @@
+{
+  "status": "INITIAL_FIXTURE_EXPECTATION_ASSERTION_FAILED_NO_EXTERNAL_EFFECTS",
+  "original_failure": "Traceback <stdin> line17 AssertionError; exact condition diagnosed by recorded tiny fixture metadata",
+  "objects": {
+    "145f7292bb663e2cbc85784ddb45fbad2457a1cb": {
+      "type": "blob",
+      "size": 23,
+      "fixture_body": "private authored delta\n"
+    },
+    "1a88648889611f46c78dd3e23ad7df190226ff74": {
+      "type": "tree",
+      "size": 38,
+      "fixture_body": "100644 blob 5a1d50d56c9ef1bb4252271b2ea70d9a419818bf\tpublic.txt\n"
+    },
+    "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46": {
+      "type": "commit",
+      "size": 247,
+      "fixture_body": "tree 80d0d2395f05b28298c466088c48e0b78081a984\nparent 9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb\nauthor Recovery Fixture <fixture@example.invalid> 1795996800 +0000\ncommitter Recovery Fixture <fixture@example.invalid> 1795996800 +0000\n\nprivate commit\n"
+    },
+    "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54": {
+      "type": "tree",
+      "size": 76,
+      "fixture_body": "100644 blob 55061da67f54026f266e336df5dbc536cea9f7d5\torphan.txt\n100644 blob 5a1d50d56c9ef1bb4252271b2ea70d9a419818bf\tpublic.txt\n"
+    },
+    "55061da67f54026f266e336df5dbc536cea9f7d5": {
+      "type": "blob",
+      "size": 26,
+      "fixture_body": "independent retained tree\n"
+    },
+    "5a1d50d56c9ef1bb4252271b2ea70d9a419818bf": {
+      "type": "blob",
+      "size": 24,
+      "fixture_body": "public baseline fixture\n"
+    },
+    "80d0d2395f05b28298c466088c48e0b78081a984": {
+      "type": "tree",
+      "size": 73,
+      "fixture_body": "100644 blob 145f7292bb663e2cbc85784ddb45fbad2457a1cb\tnew.txt\n100644 blob 5a1d50d56c9ef1bb4252271b2ea70d9a419818bf\tpublic.txt\n"
+    },
+    "9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb": {
+      "type": "commit",
+      "size": 199,
+      "fixture_body": "tree 1a88648889611f46c78dd3e23ad7df190226ff74\nauthor Recovery Fixture <fixture@example.invalid> 1795996800 +0000\ncommitter Recovery Fixture <fixture@example.invalid> 1795996800 +0000\n\npublished base\n"
+    }
+  },
+  "attempts": [
+    {
+      "args": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46",
+        "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54"
+      ],
+      "output": "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46\n9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb\n28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54\n55061da67f54026f266e336df5dbc536cea9f7d5\n5a1d50d56c9ef1bb4252271b2ea70d9a419818bf\n80d0d2395f05b28298c466088c48e0b78081a984\n145f7292bb663e2cbc85784ddb45fbad2457a1cb\n1a88648889611f46c78dd3e23ad7df190226ff74\n"
+    },
+    {
+      "args": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46",
+        "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54",
+        "--not",
+        "9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb"
+      ],
+      "output": "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46\n28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54\n55061da67f54026f266e336df5dbc536cea9f7d5\n80d0d2395f05b28298c466088c48e0b78081a984\n145f7292bb663e2cbc85784ddb45fbad2457a1cb\n"
+    },
+    {
+      "args": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54",
+        "--not",
+        "9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb"
+      ],
+      "output": "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54\n55061da67f54026f266e336df5dbc536cea9f7d5\n5a1d50d56c9ef1bb4252271b2ea70d9a419818bf\n"
+    }
+  ],
+  "original_source_unchanged": true
+}

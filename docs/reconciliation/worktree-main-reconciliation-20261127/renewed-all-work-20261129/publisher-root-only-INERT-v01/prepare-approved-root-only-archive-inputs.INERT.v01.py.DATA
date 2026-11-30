@@ -1,0 +1,256 @@
+"""Prepare the existing Root-only publisher's inputs; never invoke that publisher.
+
+UNEXECUTED preparation utility. The parent must first supply an independently
+approved, immutable request with every candidate, roster and output name explicit.
+There is no discovery, HEAD-as-selection, fetch, commit, ref write or push route.
+"""
+import ast
+import copy
+import hashlib
+import json
+import os
+import pathlib
+import re
+import resource
+import stat
+import sys
+
+SELECTED_PLAN_REF = None
+SELECTED_ROOT_CANDIDATE = None
+SELECTED_ARCHIVE_ROSTER_REF = None
+SELECTED_OUTPUT_NAME = None
+SOURCE_SDK_CLOCK_OR_EFFECT_SELECTION = None
+
+W = pathlib.Path('/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01')
+HERE = W / 'publisher-root-only-INERT-v01'
+ROOT_STORE = W / 'isolated-repositories/root.git'
+PREPARED_REF = 'refs/heads/work/renewed-all-work-root-archive'
+OPERATOR_REF = {'path': str(HERE / 'root-only-archive-normal-FF.INERT.v02.py.DATA'), 'bytes': 16467, 'sha256': '9551a84ec272ad324f0577700909567f03efa0242a04e6e0282286664ec0f4ae'}
+HELPER_REF = {'path': '/tmp/Root-Guide586-Native2-and-recovery-zKAh44W0/parent-pins/publish-Guide586-current-base-normal-FF-v02.py.DATA', 'bytes': 9063, 'sha256': '53fd5998acd58f5b206d198c2974f95129e1212e9616cb3b637eef304022027a'}
+WINDOW_REF = {'path': '/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/Root-Guide690-archive-publisher-window-v02.json', 'bytes': 1588, 'sha256': '4595c91304a558badd92d1b44028463aa88a2d8995f9689abd16cf396fd92e5f'}
+ATTEMPT_REF = {'path': str(W / 'SELECTED-same-root-only-archive-publication-attempt-v01.json'), 'bytes': 1975, 'sha256': '7958ea3abc5943d0d55c0c94c9ae97dd7ee0d714d20c883792759498de2c5f78'}
+ROLES = ('root', 'datasets', 'accelerate', 'hallucinate')
+URLS = {'root': 'https://github.com/endomorphosis/lift_coding.git', 'datasets': 'https://github.com/endomorphosis/ipfs_datasets_py.git', 'accelerate': 'https://github.com/endomorphosis/ipfs_accelerate_py.git', 'hallucinate': 'https://github.com/endomorphosis/hallucinate_app.git'}
+GIT_ARGUMENTS = ['-c', 'core.preloadIndex=false', '-c', 'index.threads=1', '-c', 'pack.threads=1', '-c', 'core.fsmonitor=false', '-c', 'core.packedGitWindowSize=1m', '-c', 'core.packedGitLimit=16m', '-c', 'pack.windowMemory=64m', '-c', 'pack.deltaCacheSize=16m', '-c', 'commit.gpgSign=false']
+SLOTS = ('SELECTED_PLAN_REF', 'SELECTED_ROOT_CANDIDATE', 'SELECTED_ARCHIVE_ROSTER_REF', 'SELECTED_OUTPUT_NAME')
+MAX_CAPTURED_BLOB_BYTES = 128 * 1024 * 1024
+F9_KEYS = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_uid', 'st_gid', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def ref_shape(value):
+    require(type(value) is dict and set(value) == {'path', 'bytes', 'sha256'}, 'exact immutable ref shape required')
+    require(isinstance(value['path'], str) and pathlib.Path(value['path']).is_absolute(), 'absolute ref path required')
+    require(type(value['bytes']) is int and value['bytes'] >= 0, 'integer ref size required')
+    require(isinstance(value['sha256'], str) and re.fullmatch('[0-9a-f]{64}', value['sha256']), 'full ref SHA256 required')
+    return value
+
+
+def no_symlink_parents(path):
+    path = pathlib.Path(path)
+    require(path.is_absolute(), 'absolute path required')
+    for parent in reversed(path.parents):
+        require(stat.S_ISDIR(parent.lstat().st_mode), 'real directory ancestry required: ' + str(parent))
+
+
+def bootstrap_exact(ref):
+    ref_shape(ref)
+    no_symlink_parents(ref['path'])
+    fd = os.open(ref['path'], os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(fd)
+        require(stat.S_ISREG(before.st_mode), 'regular immutable input required')
+        require(before.st_size == ref['bytes'], 'input stat size differs')
+        with os.fdopen(fd, 'rb', closefd=False) as stream:
+            body = stream.read(ref['bytes'] + 1)
+        after = os.fstat(fd)
+        named = os.stat(ref['path'], follow_symlinks=False)
+        require(all(getattr(before, key) == getattr(after, key) == getattr(named, key) for key in F9_KEYS), 'input full9 changed')
+        require(len(body) == ref['bytes'] and hashlib.sha256(body).hexdigest() == ref['sha256'], 'immutable input size/SHA differs')
+        return body
+    finally:
+        os.close(fd)
+
+
+def selected_copy(raw, bindings):
+    original = ast.parse(raw)
+    expected = copy.deepcopy(original)
+    lines = raw.decode('utf-8').splitlines(keepends=True)
+    seen = []
+    for node in expected.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) and node.targets[0].id in SLOTS:
+            name = node.targets[0].id
+            require(isinstance(node.value, ast.Constant) and node.value.value is None, 'original operator selection must remain NULL')
+            require(node.lineno == node.end_lineno, 'single-line original binding required')
+            node.value = ast.parse(repr(bindings[name]), mode='eval').body
+            lines[node.lineno - 1] = name + ' = ' + repr(bindings[name]) + '\n'
+            seen.append(name)
+    require(sorted(seen) == sorted(SLOTS), 'exactly four original selection slots required')
+    result = ''.join(lines).encode('utf-8')
+    require(ast.dump(ast.parse(result), include_attributes=False) == ast.dump(expected, include_attributes=False), 'selected operator changed beyond four literals')
+    return result
+
+
+def basename(value):
+    require(isinstance(value, str) and value and value not in ('.', '..'), 'fresh explicit output basename required')
+    require(pathlib.Path(value).name == value and not any(ch in value for ch in ('\0', '\r', '\n', '\t', '/', '\\')), 'output must be a plain basename')
+    return value
+
+
+def write_raw(name, body, exact):
+    target = HERE / basename(name)
+    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o400)
+    try:
+        with os.fdopen(fd, 'wb', closefd=False) as stream:
+            stream.write(body)
+            stream.flush()
+            os.fsync(fd)
+    finally:
+        os.close(fd)
+    directory = os.open(HERE, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+    ref = {'path': str(target), 'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()}
+    require(exact(ref) == body, 'raw immutable output readback differs')
+    return ref
+
+
+def load_existing_helpers(helper_raw, operator_raw):
+    helper = ast.parse(helper_raw)
+    names = {'sha', 'exact', 'emit', 'empty', 'git'}
+    definitions = []
+    found = set()
+    timeout_changes = 0
+    for node in helper.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            definitions.append(node)
+        elif isinstance(node, ast.FunctionDef) and node.name in names:
+            node = copy.deepcopy(node)
+            found.add(node.name)
+            if node.name == 'git':
+                for item in ast.walk(node):
+                    if isinstance(item, ast.Call) and isinstance(item.func, ast.Attribute) and item.func.attr == 'communicate':
+                        for keyword in item.keywords:
+                            if keyword.arg == 'timeout' and isinstance(keyword.value, ast.Constant) and keyword.value.value == 180:
+                                keyword.value.value = 50
+                                timeout_changes += 1
+            definitions.append(node)
+    require(found == names and timeout_changes == 1, 'existing local helper ABI changed')
+    env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
+    env.update(GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1', GIT_TERMINAL_PROMPT='0', GIT_NO_REPLACE_OBJECTS='1', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL='/dev/null', GOMAXPROCS='1', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
+
+    def prepare_limits():
+        os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+        resource.setrlimit(resource.RLIMIT_CPU, (60, 60))
+        resource.setrlimit(resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
+
+    namespace = {'PTH': HERE, 'E': env, 'CMDS': [], 'limits': prepare_limits}
+    exec(compile(ast.fix_missing_locations(ast.Module(body=definitions, type_ignores=[])), HELPER_REF['path'], 'exec'), namespace)
+    operator = ast.parse(operator_raw)
+    pure_names = {'valid_path', 'validate_plan', 'tree_entries', 'validate_current_tree'}
+    pure = [node for node in operator.body if isinstance(node, ast.FunctionDef) and node.name in pure_names]
+    require({node.name for node in pure} == pure_names, 'existing operator validator ABI changed')
+    namespace.update(pathlib=pathlib, re=re, SELECTED_WINDOW_REF=WINDOW_REF, SELECTED_ATTEMPT_REF=ATTEMPT_REF, PROVEN_GIT_ARGUMENTS=GIT_ARGUMENTS, ROLES=ROLES, URLS=URLS)
+    exec(compile(ast.Module(body=pure, type_ignores=[]), OPERATOR_REF['path'], 'exec'), namespace)
+    return namespace
+
+
+def main():
+    require(not sys.flags.optimize, 'assertions must remain enabled for existing helper validators')
+    require(len(sys.argv) == 4, 'usage: python -I UTILITY REQUEST_PATH REQUEST_BYTES REQUEST_SHA256')
+    require(pathlib.Path(__file__).absolute().parent == HERE, 'utility must remain in its existing private preparation directory')
+    no_symlink_parents(HERE / 'unused-name')
+    request_ref = {'path': sys.argv[1], 'bytes': int(sys.argv[2]), 'sha256': sys.argv[3]}
+    request = json.loads(bootstrap_exact(request_ref))
+    require(set(request) == {'schema', 'parent_approved_for_preparation', 'unit', 'base_origin_main', 'root_candidate', 'isolated_root_git_dir', 'prepared_ref', 'approved_archive_roster', 'allowed_archive_prefixes', 'qualification', 'outputs'}, 'exact approved preparation request fields required')
+    require(request['schema'] == 'parent-approved-root-only-archive-input-preparation/v1' and request['parent_approved_for_preparation'] is True, 'explicit parent preparation selection required')
+    require(isinstance(request['unit'], str) and request['unit'], 'explicit unit required')
+    require(request['isolated_root_git_dir'] == str(ROOT_STORE) and request['prepared_ref'] == PREPARED_REF, 'only the existing isolated Root store/ref is permitted')
+    require(set(request['base_origin_main']) == set(ROLES), 'exact four selected base heads required')
+    require(all(isinstance(value, str) and re.fullmatch('[0-9a-f]{40}', value) for value in request['base_origin_main'].values()), 'full base commit IDs required')
+    candidate = request['root_candidate']
+    require(type(candidate) is dict and set(candidate) == {'commit', 'tree'}, 'explicit Root candidate commit/tree required')
+    require(all(isinstance(value, str) and re.fullmatch('[0-9a-f]{40}', value) for value in candidate.values()), 'full candidate IDs required')
+    require(candidate['commit'] != request['base_origin_main']['root'], 'candidate must add an archive')
+    outputs = request['outputs']
+    require(type(outputs) is dict and set(outputs) == {'roster', 'preflight', 'plan', 'selected_operator', 'receipt', 'publisher_output'}, 'all six output names must be explicitly selected')
+    output_names = [basename(value) for value in outputs.values()]
+    require(len(set(output_names)) == len(output_names), 'output names must be distinct')
+    future_names = output_names + [outputs['publisher_output'] + '.step-01-root.json', outputs['publisher_output'] + '.owned-Git-commands.json']
+    require(len(set(future_names)) == len(future_names) and all(not (HERE / name).exists() and not (HERE / name).is_symlink() for name in future_names), 'all preparation/publication outputs must be fresh')
+    operator_raw = bootstrap_exact(OPERATOR_REF)
+    helper_raw = bootstrap_exact(HELPER_REF)
+    namespace = load_existing_helpers(helper_raw, operator_raw)
+    exact, emit, git = (namespace[key] for key in ('exact', 'emit', 'git'))
+    window = json.loads(bootstrap_exact(WINDOW_REF))
+    attempt = json.loads(bootstrap_exact(ATTEMPT_REF))
+    require(window['status'] == 'root_lane_clear_for_existing_root_only_archive_scope' and window['owned_live_Source_SDK_Native_or_publisher_handles'] == [] and window['body_capture_selected'] is None, 'existing Root-only clear window required')
+    require(attempt['window'] == WINDOW_REF and attempt['publisher_thread'] == window['publisher_thread'] and attempt['scope'] == window['scope'], 'attempt/window custody mismatch')
+    require(attempt['Source_or_runtime_selected'] is False and attempt['fresh_body_capture_selected'] is False, 'Source/runtime must remain unselected')
+    require(attempt['base_anchors'] == window['last_root_published_anchors'] == request['base_origin_main'], 'all four base heads must match the existing selected attempt/window')
+    roster_ref = ref_shape(request['approved_archive_roster'])
+    roster_raw = bootstrap_exact(roster_ref)
+    roster = json.loads(roster_raw)
+    qualification_ref = ref_shape(request['qualification'])
+    bootstrap_exact(qualification_ref)
+    prepared = dict(request['base_origin_main'])
+    prepared['root'] = candidate['commit']
+    plan = {'schema': 'selected-root-only-additive-archive-publication-plan/v1', 'unit': request['unit'], 'urls': URLS, 'base_origin_main': request['base_origin_main'], 'prepared_origin_main': prepared, 'isolated_git_dir': {'root': str(ROOT_STORE)}, 'candidate_trees': {'root': candidate['tree']}, 'prepared_ref': PREPARED_REF, 'allowed_isolated_git_parents': [str(ROOT_STORE.parent)], 'archive_roster': roster_ref, 'exact_changed_root_paths': sorted(row['path'] for row in roster['entries']), 'allowed_archive_prefixes': request['allowed_archive_prefixes'], 'retained_archive_prefixes': ['docs/reconciliation/'], 'gitlink_before': {'root': {}}, 'gitlink_after': {'root': {}}, 'git_arguments_preserve_bounded_pack_settings': GIT_ARGUMENTS, 'qualification': qualification_ref, 'local_preflight': None, 'coordination_scope': WINDOW_REF, 'selected_attempt': ATTEMPT_REF, 'planned_normal_ff_order': ['root']}
+    namespace.update(P=plan, SELECTED_ROOT_CANDIDATE=candidate, SELECTED_ARCHIVE_ROSTER_REF=roster_ref)
+    archive_rows = namespace['validate_plan'](plan, roster)
+    require(all(row['bytes'] <= MAX_CAPTURED_BLOB_BYTES for row in archive_rows.values()), 'existing capture helper needs archive blobs no larger than 128MiB under this preparation memory limit')
+    no_symlink_parents(ROOT_STORE / 'unused-name')
+    require(stat.S_ISDIR(ROOT_STORE.lstat().st_mode), 'existing isolated bare store required')
+    require(git(['rev-parse', '--is-bare-repository'], 'root').strip() == b'true', 'existing Root store is not bare')
+    require(git(['rev-parse', '--verify', PREPARED_REF], 'root').decode().strip() == candidate['commit'], 'parent-selected candidate differs from existing branch')
+    require(git(['rev-parse', '--verify', candidate['commit'] + '^{tree}'], 'root').decode().strip() == candidate['tree'], 'parent-selected candidate tree differs')
+    git(['merge-base', '--is-ancestor', request['base_origin_main']['root'], candidate['commit']], 'root')
+    refs_before = hashlib.sha256(git(['show-ref'], 'root')).hexdigest()
+    before = namespace['tree_entries'](git(['ls-tree', '-r', '-z', request['base_origin_main']['root']], 'root'))
+    after = namespace['tree_entries'](git(['ls-tree', '-r', '-z', candidate['commit']], 'root'))
+    links = {path: value for path, value in before.items() if value[0] == '160000'}
+    plan['gitlink_before']['root'] = links
+    plan['gitlink_after']['root'] = copy.deepcopy(links)
+    _, old_archive = namespace['validate_current_tree'](plan, before, after, archive_rows)
+    status = git(['diff', '--no-ext-diff', '--no-textconv', '--name-status', '--no-renames', '-z', request['base_origin_main']['root'], candidate['commit']], 'root').decode().split('\0')
+    require(status[-1] == '', 'terminated diff status required')
+    status = status[:-1]
+    require(len(status) == 2 * len(archive_rows) and sorted(zip(status[::2], status[1::2])) == [('A', path) for path in sorted(archive_rows)], 'exact additions-only diff required')
+    for path, row in sorted(archive_rows.items()):
+        require(git(['cat-file', '-s', row['oid']], 'root').strip() == str(row['bytes']).encode('ascii'), 'archive blob size differs: ' + path)
+        body = git(['cat-file', 'blob', row['oid']], 'root')
+        require(len(body) == row['bytes'] and hashlib.sha256(body).hexdigest() == row['sha256'], 'archive blob body size/SHA differs: ' + path)
+        del body
+    require(hashlib.sha256(git(['show-ref'], 'root')).hexdigest() == refs_before, 'local refs changed during preparation')
+    require(git(['rev-parse', '--verify', PREPARED_REF], 'root').decode().strip() == candidate['commit'], 'selected branch changed during preparation')
+    require(all(row['reaped'] and row['process_group_empty'] for row in namespace['CMDS']), 'owned local read commands must all close')
+    preflight = {'schema': 'actual-root-only-approved-payload-local-input-preflight/v1', 'request': request_ref, 'approved_archive_roster': roster_ref, 'root_candidate': candidate, 'base_origin_main': request['base_origin_main'], 'prepared_origin_main': prepared, 'all_four_base_heads_match_selected_attempt_and_window': True, 'fresh_remote_heads_observed': False, 'fresh_remote_head_check_owner': OPERATOR_REF, 'all_old_recursive_tree_entries_unchanged': True, 'all_existing_archive_entries_unchanged': True, 'old_archive_entry_count': len(old_archive), 'complete_root_gitlinks_unchanged': links, 'exact_archive_entry_count': len(archive_rows), 'exact_archive_bytes': sum(row['bytes'] for row in archive_rows.values()), 'exact_archive_path_mode_blob_size_SHA_verified': True, 'refs_before_and_after_sha256': refs_before, 'qualification_ref_authenticated_only_not_reinterpreted': qualification_ref, 'restricted_object_pack_membership_checked_here': False, 'restricted_object_exclusion_and_restore_evidence_owner': qualification_ref, 'no_new_commit_ref_index_config_original_store_or_network_write': True, 'Source_SDK_clock_resource_effect_or_runtime_selected': False, 'local_git_command_profile': {'cpu_count': 1, 'address_space_bytes': 536870912, 'cpu_seconds': 60, 'initial_wall_seconds': 50, 'termination_grace_seconds': 5, 'kill_reap_grace_seconds': 5}, 'local_git_commands': namespace['CMDS']}
+    preflight_out = emit(outputs['preflight'], preflight)
+    roster_out = write_raw(outputs['roster'], roster_raw, exact)
+    require(roster_out['bytes'] == roster_ref['bytes'] and roster_out['sha256'] == roster_ref['sha256'], 'emitted roster bytes differ from approved roster')
+    plan['archive_roster'] = roster_out
+    plan['local_preflight'] = preflight_out
+    namespace['SELECTED_ARCHIVE_ROSTER_REF'] = roster_out
+    namespace['validate_plan'](plan, roster)
+    plan_out = emit(outputs['plan'], plan)
+    bindings = {'SELECTED_PLAN_REF': plan_out, 'SELECTED_ROOT_CANDIDATE': candidate, 'SELECTED_ARCHIVE_ROSTER_REF': roster_out, 'SELECTED_OUTPUT_NAME': outputs['publisher_output']}
+    selected = selected_copy(operator_raw, bindings)
+    selected_ref = write_raw(outputs['selected_operator'], selected, exact)
+    receipt = {'schema': 'actual-root-only-archive-input-preparation-only/v1', 'terminal_returncode': 0, 'request': request_ref, 'roster': roster_out, 'preflight': preflight_out, 'plan': plan_out, 'selected_operator': selected_ref, 'original_operator_unchanged_ref': OPERATOR_REF, 'four_literal_binding_delta_only': True, 'publisher_argv_after_separate_parent_dispatch_selection': [plan_out['path'], str(plan_out['bytes']), plan_out['sha256'], outputs['publisher_output']], 'publisher_executed': False, 'network_or_remote_publication_attempted': False, 'Source_SDK_clock_effect_or_runtime_selected': False, 'all_owned_local_read_commands_closed': True, 'actual_fresh_four_remote_checks_still_required_by_existing_publisher': True}
+    receipt_out = emit(outputs['receipt'], receipt)
+    print(json.dumps({'receipt': receipt_out, 'publisher_executed': False, 'terminal_returncode': 0}), flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(main())
+    except Exception as error:
+        print(json.dumps({'terminal_returncode': 1, 'publisher_executed': False, 'error_type': type(error).__name__, 'error': str(error), 'partial_outputs_may_remain_no_overwrite_or_cleanup_retry': True}), file=sys.stderr, flush=True)
+        raise SystemExit(1)

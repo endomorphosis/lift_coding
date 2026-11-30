@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "failed": 0,
+    "passed": 41,
+    "total": 41
+  },
+  "known_explicit_read_bytes_before_small_closeout": 87484,
+  "no_Git_helper_Source_network_runtime_or_publisher_execution": true,
+  "report": {
+    "bytes": 13652,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/publisher-root-only-INERT-v01/validation-pure-fictional-v01/actual-pure-fictional-validator-controls-v01.json",
+    "sha256": "beffe659f96f96f84110c8109eb62c138d18a17aeaf5a6af045697a0153e2666"
+  },
+  "schema": "actual-private-root-only-archive-pure-validator-small-closeout/v1",
+  "static_and_external_limitations": [
+    {
+      "boundary": "malformed/non-parent-approved whole request",
+      "reason": "Request checks are inline in main with no callable pure request seam. Exact key-set and schema plus identity-True parent approval requirements occur before helper loading or local Git. main not executed.",
+      "result": "STATIC_REFUSAL_ANALYSIS_ONLY"
+    },
+    {
+      "boundary": "global preservation completeness and arbitrary self-reported sealed header",
+      "reason": "A structurally valid subset cannot prove global all-work completeness. Existing operator requires exact changed paths/current tree against the selected roster, and utility authenticates a parent-selected qualification ref but does not infer whether all work was included. No new seal policy invented.",
+      "result": "EXTERNAL_PARENT_QUALIFICATION_BOUNDARY"
+    },
+    {
+      "boundary": "wrong content length/SHA against actual Git blob",
+      "reason": "bootstrap_exact accepted exact private fictional bytes and refused wrong size/SHA. Future Git cat-file body joins remain inline and were not executed, because actual Git/helper use is excluded.",
+      "result": "STATIC_JOIN_PLUS_EXECUTED_PRIVATE_BYTE_REF_CONTROLS"
+    }
+  ],
+  "unexpected_results": [],
+  "utility_and_four_final_bindings_unchanged_NULL": true
+}

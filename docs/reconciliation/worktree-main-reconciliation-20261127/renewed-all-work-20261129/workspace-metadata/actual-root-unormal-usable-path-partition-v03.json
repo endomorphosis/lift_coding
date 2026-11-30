@@ -1,0 +1,866 @@
+{
+  "schema": "root-unormal-usable-path-partition-v03",
+  "source_receipt": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/actual-root-unormal-readonly-v03.json.gz",
+    "bytes": 873,
+    "sha256": "dfe1ab4de826060439b387cf277b01fc8df6bf87d1d6e1f195b55f991ccaef5b"
+  },
+  "parsed_rows": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/v03-root-unormal.rows.jsonl.gz",
+    "bytes": 4200,
+    "sha256": "c4f5f021ec6d13c34c39af8ac058fda0cccc0e8ab3b843d43b33eee7d8392ed4",
+    "uncompressed_bytes": 26741,
+    "uncompressed_sha256": "db4988461ab69ff2c04bc496e05cfbf7196a996595de6093523c3532fa6779d3"
+  },
+  "additional_explicit_compressed_read_bytes": 5073,
+  "additional_decoded_metadata_bytes": 28697,
+  "status_counts": {
+    " M": 3,
+    "??": 96
+  },
+  "kind_counts": {
+    "regular": 82,
+    "directory": 17
+  },
+  "classification_counts": {
+    "source_or_work_unclassified": 99
+  },
+  "tracked_dirty_paths": [
+    {
+      "status": " M",
+      "path": ".gitignore",
+      "kind": "regular",
+      "size": 8323,
+      "full9": [
+        66306,
+        4359178,
+        33204,
+        1,
+        1000,
+        1000,
+        8323,
+        1791172188852861732,
+        1791172188852861732
+      ],
+      "worktree_git_mode": "100644",
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "status": " M",
+      "path": ".gitmodules",
+      "kind": "regular",
+      "size": 1205,
+      "full9": [
+        66306,
+        4374613,
+        33204,
+        1,
+        1000,
+        1000,
+        1205,
+        1794192750851041734,
+        1794192750854944898
+      ],
+      "worktree_git_mode": "100644",
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "status": " M",
+      "path": ".pgir_campaign/runtime/parallel/discovery/2026-08-17-pgir-114-pgir-030-retry-budget.md",
+      "kind": "regular",
+      "size": 13747,
+      "full9": [
+        66306,
+        6046633,
+        33204,
+        1,
+        1000,
+        1000,
+        13747,
+        1786967620545405691,
+        1786967620545405691
+      ],
+      "worktree_git_mode": "100644",
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    }
+  ],
+  "untracked_top_level_paths": [
+    {
+      "path": ".benchmarks/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".codex/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".git-sync-recovery-20260727-202941.md",
+      "kind": "regular",
+      "size": 1503,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/launch_pgir_parallel_grok.sh",
+      "kind": "regular",
+      "size": 4614,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/master/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/merge_queue/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/parallel/discovery/2026-08-16-pgir-112-codebase-scan-45be53b0ad05.md",
+      "kind": "regular",
+      "size": 677,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/parallel/discovery/2026-08-16-pgir-113-codebase-scan-2049598c9447.md",
+      "kind": "regular",
+      "size": 712,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/parallel/discovery/2026-08-16-pgir-114-codebase-scan-881f61cee68f.md",
+      "kind": "regular",
+      "size": 695,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/parallel/discovery/2026-08-16-pgir-115-codebase-scan-5a8ca5d0a0f5.md",
+      "kind": "regular",
+      "size": 819,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/parallel/discovery/2026-08-17-pgir-114-repair-complete.md",
+      "kind": "regular",
+      "size": 6997,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/parallel/objective_generation.json",
+      "kind": "regular",
+      "size": 1168,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/pgir_implementation_provider.sh",
+      "kind": "regular",
+      "size": 1539,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/resume_parallel_when_master_exits.sh",
+      "kind": "regular",
+      "size": 1444,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/track/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/watch_pgir013_or_fanout.sh",
+      "kind": "regular",
+      "size": 842,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/watch_pgir014_or_fanout.sh",
+      "kind": "regular",
+      "size": 842,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/watch_pgir020.sh",
+      "kind": "regular",
+      "size": 1849,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/watch_pgir050.sh",
+      "kind": "regular",
+      "size": 1628,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/watch_pgir060.sh",
+      "kind": "regular",
+      "size": 991,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".pgir_campaign/runtime/watch_pgir_task.sh",
+      "kind": "regular",
+      "size": 2718,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".sawm-m59-datasets-gitfile.initialization-failed",
+      "kind": "regular",
+      "size": 41,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".sawm-m59-kit-gitfile.initialization-failed",
+      "kind": "regular",
+      "size": 36,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": ".tmp-readme-compare/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "JevOps/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "artifacts/autoformalization-alignment-20261003/",
+      "kind": "directory",
+      "size": 12288,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "artifacts/autoformalization-publication-20261004/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "docs/architecture/agent_supervisor_causal_event_federation.todo.md",
+      "kind": "regular",
+      "size": 230277,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/49-autoformalization-joint-embeddings-improvement-plan-2026-10-03.md",
+      "kind": "regular",
+      "size": 145695,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/50-autoformalization-alignment-implementation-backlog-2026-10-04.md",
+      "kind": "regular",
+      "size": 46069,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/51-autoformalization-review-evidence-intake-2026-10-04.md",
+      "kind": "regular",
+      "size": 8148,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/52-autoformalization-statement-scope-coverage-2026-10-04.md",
+      "kind": "regular",
+      "size": 13121,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/53-autoformalization-representation-and-stage-boundaries-2026-10-04.md",
+      "kind": "regular",
+      "size": 13081,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/54-autoformalization-pinned-stage-workflows-2026-10-04.md",
+      "kind": "regular",
+      "size": 10313,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/55-autoformalization-masked-contrastive-relations-2026-10-04.md",
+      "kind": "regular",
+      "size": 13447,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/56-autoformalization-relation-mask-handoff-2026-10-04.md",
+      "kind": "regular",
+      "size": 12916,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/57-autoformalization-signed-review-provenance-2026-10-04.md",
+      "kind": "regular",
+      "size": 11140,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/58-autoencoder-progress-integration-2026-10-06.md",
+      "kind": "regular",
+      "size": 12552,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/59-autoencoder-progress-reconciliation-2026-10-06.md",
+      "kind": "regular",
+      "size": 3105,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-autoformalization-delivery-plan-2026-10-18.md",
+      "kind": "regular",
+      "size": 2857,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-autoformalization-roadmap-2026-10-15.md",
+      "kind": "regular",
+      "size": 105988,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-autoformalization-roadmap-2026-10-16.md",
+      "kind": "regular",
+      "size": 187374,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-connected-statutory-pilot-spec-2026-10-15.md",
+      "kind": "regular",
+      "size": 83333,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-definition-profile-extension-spec-2026-10-15.md",
+      "kind": "regular",
+      "size": 77310,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-next-implementation-plan-2026-10-16.md",
+      "kind": "regular",
+      "size": 127782,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-production-owner-handoff-2026-10-17.md",
+      "kind": "regular",
+      "size": 117976,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-source-to-lean4-delivery-plan-2026-10-17.md",
+      "kind": "regular",
+      "size": 6420,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-span-graph-lean4-implementation-plan-2026-10-13.md",
+      "kind": "regular",
+      "size": 245700,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-supervisor-operations-2026-10-16.md",
+      "kind": "regular",
+      "size": 221452,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-supervisor-recovery-status-2026-10-19.md",
+      "kind": "regular",
+      "size": 116781,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/docs/legal-ir-training-review-and-corpus-plan-2026-10-13.md",
+      "kind": "regular",
+      "size": 209217,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/legal_autoformalization_convergence_20261013/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "implementation_plan/proof_grounded_ir_learning_fabric/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "ipfs_accelerate_py/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "maintenance/",
+      "kind": "directory",
+      "size": 36864,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "ne_detail_audit.py",
+      "kind": "regular",
+      "size": 4220,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "package-lock.json",
+      "kind": "regular",
+      "size": 4245,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "package.json",
+      "kind": "regular",
+      "size": 79,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "papers/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "qualification/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/autoformalization_recovery_probe.py",
+      "kind": "regular",
+      "size": 15266,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/benchmark_autoformal_outputs.py",
+      "kind": "regular",
+      "size": 15531,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/benchmark_leanstral_embeddings.py",
+      "kind": "regular",
+      "size": 12770,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/benchmark_standalone_zk.py",
+      "kind": "regular",
+      "size": 5946,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/materialize_paper_database.py",
+      "kind": "regular",
+      "size": 19953,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/migrate_paper_validation_argv.py",
+      "kind": "regular",
+      "size": 13729,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/paper_board_watchdog.py",
+      "kind": "regular",
+      "size": 8131,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/paper_ducklake_projection.py",
+      "kind": "regular",
+      "size": 17954,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/paper_state_owner.py",
+      "kind": "regular",
+      "size": 11701,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/paper_supervisor_campaign.py",
+      "kind": "regular",
+      "size": 28880,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/paper_supervisors.py",
+      "kind": "regular",
+      "size": 30540,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/paper_worker_observation.py",
+      "kind": "regular",
+      "size": 8318,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/repair_paper_launch_validation.py",
+      "kind": "regular",
+      "size": 12318,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/repair_paper_snapshot_outputs.py",
+      "kind": "regular",
+      "size": 9219,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/review_autoencoder_progress.py",
+      "kind": "regular",
+      "size": 11200,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/run_leanstral_ephemeral.md",
+      "kind": "regular",
+      "size": 8146,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/run_leanstral_ephemeral.py",
+      "kind": "regular",
+      "size": 23062,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/summarize_autoformal_outputs.py",
+      "kind": "regular",
+      "size": 7486,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "scripts/summarize_standalone_zk_leanstral.py",
+      "kind": "regular",
+      "size": 10914,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_autoformalization_recovery_probe.py",
+      "kind": "regular",
+      "size": 8703,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_complete_source_subgoals.py",
+      "kind": "regular",
+      "size": 6850,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_leanstral_ephemeral.py",
+      "kind": "regular",
+      "size": 12358,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_lra_native_board.py",
+      "kind": "regular",
+      "size": 2313,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_materialize_paper_database.py",
+      "kind": "regular",
+      "size": 10728,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_migrate_paper_validation_argv.py",
+      "kind": "regular",
+      "size": 12679,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_paper_database_daemon.py",
+      "kind": "regular",
+      "size": 10331,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_paper_ducklake_projection.py",
+      "kind": "regular",
+      "size": 5021,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_paper_state_owner.py",
+      "kind": "regular",
+      "size": 5458,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_paper_state_owner_diagnostics.py",
+      "kind": "regular",
+      "size": 6066,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_paper_supervisor_campaign.py",
+      "kind": "regular",
+      "size": 18326,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_paper_supervisors.py",
+      "kind": "regular",
+      "size": 20165,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_paper_worker_observation.py",
+      "kind": "regular",
+      "size": 6353,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_repair_paper_snapshot_outputs.py",
+      "kind": "regular",
+      "size": 6688,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tests/test_review_autoencoder_progress.py",
+      "kind": "regular",
+      "size": 12825,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "tmp_readme_compare/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    },
+    {
+      "path": "workspace/",
+      "kind": "directory",
+      "size": 4096,
+      "classifications": [
+        "source_or_work_unclassified"
+      ]
+    }
+  ],
+  "index_full9_unchanged": true,
+  "index_SHA_unchanged": true,
+  "complete": true
+}

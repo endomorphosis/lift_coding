@@ -1,0 +1,95 @@
+{
+  "actual_before_statement": "if any((R[o]['object_type'] == 'tree' for o in targets)):\n    neg = []\n    q['standalone_tree_full_closure_profile'] = True",
+  "additional_boundary_unique": 1,
+  "after_strategy": "retain independently proved public negatives when positive commit+tree targets are mixed; standalone-tree subtraction needs independent exact public object membership",
+  "before_rule_executed_on_fixture": true,
+  "fictional_authored_Git_fixture_real_Git_commands": [
+    {
+      "args": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46",
+        "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46\n9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb\n28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54\n55061da67f54026f266e336df5dbc536cea9f7d5\n5a1d50d56c9ef1bb4252271b2ea70d9a419818bf\n80d0d2395f05b28298c466088c48e0b78081a984\n145f7292bb663e2cbc85784ddb45fbad2457a1cb\n1a88648889611f46c78dd3e23ad7df190226ff74\n"
+    },
+    {
+      "args": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46",
+        "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54",
+        "--not",
+        "9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1fb88ddb0ed1c98549c770d3fd13d683cd53ae46\n28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54\n55061da67f54026f266e336df5dbc536cea9f7d5\n80d0d2395f05b28298c466088c48e0b78081a984\n145f7292bb663e2cbc85784ddb45fbad2457a1cb\n"
+    },
+    {
+      "args": [
+        "rev-list",
+        "--objects",
+        "--no-object-names",
+        "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54",
+        "--not",
+        "9e5a5eeef5e7ad391ae8d4e48cba81764b7833eb"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "28e7dc30824ea6d7af9a38a89c7cf60bd1cdce54\n55061da67f54026f266e336df5dbc536cea9f7d5\n5a1d50d56c9ef1bb4252271b2ea70d9a419818bf\n"
+    }
+  ],
+  "green": [
+    {
+      "name": "exclude_published_base_commit",
+      "pass": true
+    },
+    {
+      "name": "exclude_published_shared_blob",
+      "pass": true
+    },
+    {
+      "name": "retain_exact_private_commit_and_standalone_tree_delta",
+      "pass": true
+    }
+  ],
+  "green_same_unique": 3,
+  "initial_failure_retained": {
+    "bytes": 3575,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/mixed-tree-negative-head-regression-v01/initial-fixture-assertion-failure-and-actual-outputs-v01.json",
+    "sha256": "78d85cd86ba7a671a17ad6c22a78f3e37d153e26317e4880adc03cabc8b67f16"
+  },
+  "red": [
+    {
+      "name": "exclude_published_base_commit",
+      "pass": false
+    },
+    {
+      "name": "exclude_published_shared_blob",
+      "pass": false
+    },
+    {
+      "name": "retain_exact_private_commit_and_standalone_tree_delta",
+      "pass": false
+    }
+  ],
+  "red_unique": 3,
+  "schema": "actual-private-mixed-tree-negative-head-regression/v2",
+  "scope": "Private recovery algorithm evidence, not code/ordinary643/pack/restore/publication qualification.",
+  "script_edit_or_canonical_Source_or_network_or_publication": false,
+  "separate_tree_only_boundary": {
+    "name": "tree_only_walk_retains_complete_shared_dependency_requires_explicit_dedup_or_prerequisite",
+    "pass": true
+  },
+  "source_before": {
+    "bytes": 11351,
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/recovery_closure_plan_v07.py",
+    "sha256": "611c6c83fcd5e165b5efc307f0aed0b7c41b1e1e4749339f48833d00a0dcaa7d"
+  },
+  "terminal_returncode": 0
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "closed-workspace-metadata-small-final-v01",
+  "status": "CLOSED_SAVED_SCOPE_METADATA_WITH_EXPLICIT_UNREADABLE_AND_COPY_BOUNDARIES",
+  "summary": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/CLOSED-current-workspace-Git-metadata-inventory-final-v01.json",
+    "bytes": 7274,
+    "sha256": "68ef036b486215993fcebd58e4a081a60a1712f77abcc73cf144833d19973c0e"
+  },
+  "merged_unique_metadata": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/CLOSED-workspace-actual-unique-root-metadata-14058.jsonl.gz",
+    "bytes": 2221279,
+    "sha256": "cff8b22627c21dc93fbda115e8b788a8634b0d15e850bed7a9b6bc37443d4743"
+  },
+  "marker_discovery": 15510,
+  "marker_discovery_pending": 0,
+  "unique_actual_roots_and_bare_records": 14058,
+  "unique_metadata_pending": 0,
+  "duplicates": 0,
+  "copy_pointer_aliases": 1161,
+  "alias_filesystem_contents": "UNVERIFIED; future parent classification, never clean/irrelevant",
+  "actual_resolved_HEAD_values": 13506,
+  "actual_resolved_tree_values": 13493,
+  "status_unavailable": 69,
+  "status_unavailable_counts": {
+    "FIFO_ignore_control_generated_fixtures_not_retried": 6,
+    "missing_or_bad_HEAD_tree": 13,
+    "corrupt_object_or_index_generated_fixtures": 49,
+    "malformed_filter_configuration_generated_fixture": 1
+  },
+  "v07_refined_boundary": {
+    "path": "/tmp/codex-all-work-github-main-reconciliation-20261123-etm066qn/renewed-all-work-20261129-v01/workspace-metadata/CLOSED-v07-genuine-status-boundaries-refined-v02.json",
+    "bytes": 7883,
+    "sha256": "1625eb4d67528f5ce1ed62c9684c7116ba0188503c8d1f49d8adb7ee8a7128b8"
+  },
+  "index_F9_drifts": 0,
+  "new_Source_Git_writes_fetch_network_commands_tests_Native": false,
+  "implicit_Git_IO": "Not traced or certified; no Source42 capture or content qualification claimed.",
+  "all_owned_commands_closed": true,
+  "cumulative_retained_explicit_metadata_floor": 1500368882,
+  "cumulative_ceiling": 1610612736,
+  "all_old_attempts_reads_failures_retained_no_refund": true,
+  "not_global_atomic_current_filesystem_or_source_content_census": true,
+  "publication_owner": "parent /root; no child commit or push"
+}
