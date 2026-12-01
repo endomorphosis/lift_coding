@@ -1,0 +1,138 @@
+{
+  "base": "540621c326c3cc382a217ccd080f3452b2e23ad2",
+  "baseline_red": {
+    "bytes": 1683,
+    "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/baseline-presign/terminal.json",
+    "sha256": "b4e5b49c2a26a9dced114eefb85c59ced7164a8f1883a1ea28cf346a28004a5a"
+  },
+  "changed_paths": [
+    "ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py",
+    "tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_native_v2.py"
+  ],
+  "corpus_admitted": false,
+  "earlier_native_deadline_attempt": {
+    "build_receipt": {
+      "bytes": 270605,
+      "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-lf4j2u6q/attempt/tmp/pytest/test_reviewed_official_dual_view_installed_nativ-gm17k6xd/original-request-bound-physical-build/build-receipt.json",
+      "sha256": "d5148045ba813177ef91a795c78658b5fbf686d3a04718b315a75be1cc022b60"
+    },
+    "owner_deadline_exceeded": true,
+    "pytest_completed": false,
+    "resource": {
+      "bytes": 9300,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-official-native/owner.stdout",
+      "sha256": "4f60a62c19d8b9a33f0b8c69125eb958b0c09b379c449ebf4aa0408a92ccdb3f"
+    },
+    "storage_reservation_retained": true,
+    "terminal": {
+      "bytes": 206,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-official-native/actual-owner-terminal.json",
+      "sha256": "6b1fcb569ae9cb2fbe8a65166028a9bc29eb4e7680a79e7cb82d5bd726929949"
+    }
+  },
+  "independent_legal_review": false,
+  "legacy_deadline_attempt": {
+    "build_receipt": {
+      "bytes": 264577,
+      "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-yun_s6us/attempt/tmp/pytest/test_reviewed_physical_native_binds_planned_requ-egmvgvgh/original-request-bound-physical-build/build-receipt.json",
+      "sha256": "f4dfa45c677bc0bb78e67808bca9db840cd62f85fc4c923e4e95e5d13293265a"
+    },
+    "conditional_obligations_in_build": 30,
+    "owner_deadline_exceeded": true,
+    "pytest_completed": false,
+    "resource": {
+      "bytes": 9069,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-legacy-native/owner.stdout",
+      "sha256": "749bbb8467bf03dad0be0fc830ea4e883c2291c2cdeddf0d10d75777acd80015"
+    },
+    "selection": {
+      "bytes": 5443,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-legacy-native/actual-Root-selected.json",
+      "sha256": "fe8f31c3069066df947ea8f80f005bf5a5e1bdec4fcbfad934afebe420d6d9b4"
+    },
+    "storage_reservation_retained": true,
+    "terminal": {
+      "bytes": 207,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-legacy-native/actual-owner-terminal.json",
+      "sha256": "181f30c25444f8f4ad73caa21a0a471168e46f1d4fceb008758421db8bdfb9e5"
+    }
+  },
+  "model_execution": false,
+  "native_cases": {
+    "official_dual_view": {
+      "build_receipt": {
+        "bytes": 270605,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-22xska1s/attempt/tmp/pytest/test_reviewed_official_dual_view_installed_nativ-bfp4ff4f/original-request-bound-physical-build/build-receipt.json",
+        "sha256": "54fbcdab3e97984068e545f1740a754ef78a07862b5742a1a9b725578698b0aa"
+      },
+      "compiled_modules": 10,
+      "conditional_obligations": 30,
+      "executed_lean_inputs": 39,
+      "execution": {
+        "bytes": 2176,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-22xska1s/attempt/logs/execution.json",
+        "sha256": "1d3fa87b2d8b42de910db7f7e82334c50eba2f6839f9f3109595d230c1acba96"
+      },
+      "junit": {
+        "bytes": 423,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-22xska1s/attempt/exports/reviewed-physical-native.xml",
+        "sha256": "b41fdd7adb61419d4dbe12af7febce0fb0234673f35e80d9eba37bd6cba68153"
+      },
+      "resource": {
+        "bytes": 6210,
+        "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-official-native-focused/owner.stdout",
+        "sha256": "f118375cda713ca13e46e1c94967efd87404d0f566754030a55b262aa67a89e8"
+      },
+      "selected_source_roles": 259,
+      "selection": {
+        "bytes": 5455,
+        "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-official-native-focused/actual-Root-selected.json",
+        "sha256": "c5cac58cd493bd0ad3103ada6e0cb112dca8d588bbc3be93a147d9be50ce8eaf"
+      },
+      "terminal": {
+        "bytes": 207,
+        "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/managed-official-native-focused/actual-owner-terminal.json",
+        "sha256": "9e9e94386ab72c8d27cfc7b2d646c5a42422d83a6f38979ed94de3a3d01cb8b8"
+      },
+      "test": "test_reviewed_official_dual_view_installed_native_checks_both_definition_uses",
+      "version": "4.34.1",
+      "wall_seconds": 375.31857608258724
+    }
+  },
+  "native_qualification": true,
+  "official_dual_view_qualification": {
+    "bytes": 5333,
+    "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/actual-presign-and-official-qualification.json",
+    "sha256": "6cf06a1f0f301f939877a29d5dcae447c4a487f55f7f08ec0644ec407cb858c8"
+  },
+  "ordinary_added_cases": 3,
+  "ordinary_final": {
+    "bytes": 1647,
+    "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/presign-owning/terminal.json",
+    "sha256": "716edf7c87c6f83e12bbf0b7746280800ef0b2c14c838de471db783a8c6350ec"
+  },
+  "ordinary_passed": 117,
+  "tested_files": {
+    "ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py": {
+      "bytes": 68950,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/datasets/ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py",
+      "sha256": "496cedc8dda0b2b7bef4ccddd85c0feef053348c3ebd769f47e5b15c11eef62c"
+    },
+    "tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py": {
+      "bytes": 72373,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/datasets/tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py",
+      "sha256": "c045817f6dcd86bff427c03827310bf1321bd53ae1fa24033e869c47a466af2e"
+    },
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_native_v2.py": {
+      "bytes": 469912,
+      "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/datasets/tests/unit/logic/autoformal/test_legal_corpus_definition_use_native_v2.py",
+      "sha256": "e4028e7704f496d4063c5652c781625994b8d53fe754a13d10d331003c432130"
+    }
+  },
+  "tested_patch": {
+    "bytes": 18780,
+    "path": "/tmp/LegalIR-540621c-presign-competing-definitions-42HrxNr2/presign-and-official.forward.patch",
+    "sha256": "07bdbc5c0378794d73d483cbc4d3f3f4d41e0ee021001ee7fd17e842c0b21783"
+  }
+}
