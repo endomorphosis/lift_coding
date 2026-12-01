@@ -1,0 +1,187 @@
+{
+  "changed_paths": [
+    {
+      "bytes": 1268696,
+      "git_blob": "ae708ff579255406dc6f35e879daf824b10de7f3",
+      "name": "HANDOFF.md",
+      "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "ba8ece3a4671c3adb93b6f22784c6a976ed37545873ea6b7183ff4d2e0ad5b6f"
+    },
+    {
+      "bytes": 112371,
+      "git_blob": "58f0069f0569a57cccecabfde8e1e188974bd43e",
+      "name": "canonical_contracts.py",
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_contracts.py",
+      "sha256": "7815dcbc4411d25ed3663e8a84c2e3955017a0951f435aa97308e10d05ccf69d"
+    },
+    {
+      "bytes": 20430,
+      "git_blob": "bf79d18593e6249c31d893a083ae5cd57701183e",
+      "name": "canonical_decompiler.py",
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py",
+      "sha256": "668fadcef1e85c9ee4b9a525e67bd8316c886ea1d0c5f0cd3316b095b06822ad"
+    },
+    {
+      "bytes": 17570,
+      "git_blob": "b282cdb2883a926b899e7903d5f9bd612009f118",
+      "name": "canonical_explicit_qualifiers.py",
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py",
+      "sha256": "3173a8f3304978856dcab3e2866d098203a0f0605d5ead5741a68ad74cd2e495"
+    },
+    {
+      "bytes": 164764,
+      "git_blob": "8fc5ddce549193fe878a5d76bcd0e2d7b6a3990c",
+      "name": "legal_ir_evaluation_artifacts.py",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+      "sha256": "aeee6c2e4d67c95183dc51a09edaa2c88488d7be604ba45579195e614d21e0b4"
+    },
+    {
+      "bytes": 36394,
+      "git_blob": "f746e2f0bd86db9773362a44c55e8813f8ac254e",
+      "name": "test_canonical_decompiler.py",
+      "path": "tests/unit/logic/legal_ir/test_canonical_decompiler.py",
+      "sha256": "4450b04a38046d70554ddcdb0ea9c4e1cd3035dfff7cdab34e2d1a70a7854715"
+    },
+    {
+      "bytes": 22362,
+      "git_blob": "27a127a8b9fb66ab8dc97669b98e62642e95bb7a",
+      "name": "test_canonical_explicit_qualifiers.py",
+      "path": "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py",
+      "sha256": "5d472a6eee03345f482cf28801db3436a7d719a9eac4058d61d8c52dcefa400c"
+    },
+    {
+      "bytes": 321771,
+      "git_blob": "e63e1e5563ac83373ec17a3a5bfefa7642dff689",
+      "name": "test_legal_ir_evaluation_artifacts.py",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py",
+      "sha256": "ae8b912f8075c5c2f7911cb4e9ebcb984c072abf04798e6cde5be5a8683416f7"
+    }
+  ],
+  "datasets_base": "7d0e25b957756082eec34a1cfa73fcdd2ed07a52",
+  "datasets_commit": "452ed84ee48d824466dd84cc4b972bec7d148b15",
+  "heldout_development_receipt": {
+    "bytes": 32312,
+    "name": "qualified-phase8-saved-heldout-use-private-v01.json",
+    "sha256": "a436e7b6497122d95cf6158f4c0dfbe3cf898678f20dae5a55f753a9aebe2716"
+  },
+  "parser_development_receipt": {
+    "bytes": 24136,
+    "name": "qualified-explicit-qualifier-calendar-profile-v3.json",
+    "sha256": "fa7707cdd7135dd55a339ba6bb784de9018232252118c13afad0c8380e258a7c"
+  },
+  "profile_pins": {
+    "calendar_parser": "explicit-qualifier-named-calendar-dates/v3",
+    "calendar_parser_config": "baguqeeracdew4weqsw36bd5iqpculbdpriofgpsywpswu2rou7cnz3fl35xa",
+    "calendar_renderer": "typed_deontic_must_paraphrase_named_calendar_dates_v2",
+    "calendar_renderer_config": "baguqeeraincnjv3vfe377kkz6jgwywshqfvy46b76mtez372nviy3evmnhyq",
+    "calendar_rendering_spec": "baguqeeragm4rtiw2yjlemtmg47worglubpwpxyoag7xekaxchnx3ctoxomfq",
+    "legacy_explicit_qualifiers": "baguqeerab76qr5dc5l6tovougzmuhi74r7vomi47aolcl5vxfazyi5ocrwrq",
+    "legacy_renderer": "baguqeeratlk326nodsva4rxwm65xgnpenhcovspm7crtyd4enaqhgjciqayq",
+    "legacy_spec": "baguqeera72pqowlkovfqvydbtk5lxc7g42o75xtfgmx7cm4vqdvnaimjpjvq"
+  },
+  "renderer_cases": [
+    "test_calendar_round_trip_uses_exact_inclusive_ir_and_profile_evidence[before]",
+    "test_calendar_round_trip_uses_exact_inclusive_ir_and_profile_evidence[after]",
+    "test_calendar_request_wire_refuses_legacy_profile_pins_even_if_resealed[config_cid-baguqeeratlk326nodsva4rxwm65xgnpenhcovspm7crtyd4enaqhgjciqayq]",
+    "test_calendar_request_wire_refuses_legacy_profile_pins_even_if_resealed[rendering_spec_cid-baguqeera72pqowlkovfqvydbtk5lxc7g42o75xtfgmx7cm4vqdvnaimjpjvq]",
+    "test_calendar_renderer_refuses_malformed_disjoined_or_misplaced_date_atoms[temporal-on_or_before_january_1_20300-malformed_named_date]",
+    "test_calendar_renderer_refuses_malformed_disjoined_or_misplaced_date_atoms[temporal-on_January_1_2030-malformed_named_date]",
+    "test_calendar_renderer_refuses_malformed_disjoined_or_misplaced_date_atoms[temporal-before_january_1_2030x-malformed_named_date]",
+    "test_calendar_renderer_refuses_malformed_disjoined_or_misplaced_date_atoms[temporal-within_10_days_or_after_approval-or]",
+    "test_calendar_renderer_refuses_malformed_disjoined_or_misplaced_date_atoms[conditions-on_or_before_january_1_2030-or]",
+    "test_calendar_renderer_refuses_malformed_disjoined_or_misplaced_date_atoms[exceptions-on_or_before_january_1_2030-or]",
+    "test_calendar_renderer_refuses_date_absorbed_into_a_core_atom[actor-clerk_on_january_1_2030]",
+    "test_calendar_renderer_refuses_date_absorbed_into_a_core_atom[action-file_by_january_1_2030]",
+    "test_calendar_renderer_refuses_date_absorbed_into_a_core_atom[object-notice_on_january_1_2030]"
+  ],
+  "reproduced_heldout_pre_scoring_violations": 6,
+  "retained_incomplete_attempts": [
+    "First combined calendar suite omitted tracked parity fixtures and exposed a legacy diagnostic mismatch.",
+    "Second combined calendar suite still lacked the tracked replacement gate.",
+    "First integrated retention invocation rejected duplicate selectors inherited from superseded setup-error rows."
+  ],
+  "schema": "legalir-inclusive-controlled-prose-and-heldout-permission-qualification/v1",
+  "scope": {
+    "inclusive_exact_source_grounding": "legacy v1 remains the qualified grounding path",
+    "model_execution": false,
+    "native_qualification": false,
+    "substantive_statutory_review": false
+  },
+  "test_runs": {
+    "calendar-optional-final": {
+      "failed": 0,
+      "junit": {
+        "bytes": 65283,
+        "name": "calendar-optional-final.xml",
+        "sha256": "de5b49afc5fd67fb2d071f001cfc3ed05c7e3686ce3dc1fa5a95c687a85249c0"
+      },
+      "log": {
+        "bytes": 56520,
+        "name": "calendar-optional-final.log",
+        "sha256": "a78e0e5bb510bdac9ddd2e302cb34fbebabc5188c0e4515a04bc032b418c2555"
+      },
+      "passed": 345,
+      "passed_subtests": 0
+    },
+    "calendar-optional-integration-final": {
+      "failed": 1,
+      "junit": {
+        "bytes": 66383,
+        "name": "calendar-optional-integration-final.xml",
+        "sha256": "92981c80af7a89175bff6921209d7deff14aaaad45e76ebfaae6dfbc5ff58746"
+      },
+      "log": {
+        "bytes": 57734,
+        "name": "calendar-optional-integration-final.log",
+        "sha256": "1be8599f1e768b2e289af0357ef69db0df9c7e9862e0e1e2e2f7e82423a88028"
+      },
+      "passed": 344,
+      "passed_subtests": 0
+    },
+    "calendar-optional-integration-first": {
+      "failed": 4,
+      "junit": {
+        "bytes": 43617,
+        "name": "calendar-optional-integration-first.xml",
+        "sha256": "d8aa8843c7f439e98634aab6139292c15527bf739a9ceb155706c0a85f6794b1"
+      },
+      "log": {
+        "bytes": 38895,
+        "name": "calendar-optional-integration-first.log",
+        "sha256": "4d716ec62fbff86f471c374857357a5dfd45cedcc43b5c73495d9dfdd26668d1"
+      },
+      "passed": 203,
+      "passed_subtests": 0
+    },
+    "calendar-optional-workflow": {
+      "failed": 0,
+      "junit": {
+        "bytes": 113674,
+        "name": "calendar-optional-workflow.xml",
+        "sha256": "37ca2636c85c367b474f24e235f29cc152dda3323a7d2c5a29f0cb1b4ec5f142"
+      },
+      "log": {
+        "bytes": 2327,
+        "name": "calendar-optional-workflow.log",
+        "sha256": "4930f1413fce0e820335d083f86e7cacbb4dd068dfec0bbbbc6dc9536d7c1d73"
+      },
+      "passed": 827,
+      "passed_subtests": 26
+    },
+    "heldout-permission-integrated-final": {
+      "failed": 0,
+      "junit": {
+        "bytes": 8166,
+        "name": "heldout-permission-integrated-final.xml",
+        "sha256": "e113da1f2e97cdddb8f5e942d60d75c9aa4f555ef3b988a105974f4afe8517c3"
+      },
+      "log": {
+        "bytes": 110,
+        "name": "heldout-permission-integrated-final.log",
+        "sha256": "3d1c84f9fc8e850df676f6ecc9237f69f21477cc315bc4bb5eae04a21c7088ca"
+      },
+      "passed": 38,
+      "passed_subtests": 0
+    }
+  }
+}
