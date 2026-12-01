@@ -1,0 +1,84 @@
+{
+  "actual_green": {
+    "error": 0,
+    "failed": 0,
+    "junit": {
+      "bytes": 32950,
+      "path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/metrics-and-signed-v4/junit.xml",
+      "sha256": "8697f859ae9d4425f4941dcf439a32e97217b82372cb2853a604082302961499"
+    },
+    "metrics_owner_cases": 142,
+    "passed": 157,
+    "signed_v4_cases": 15,
+    "skipped": 0,
+    "terminal": {
+      "bytes": 2237,
+      "path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/metrics-and-signed-v4/terminal.json",
+      "sha256": "3492df155d5ff612af095e461f3f6c5c5b0978d84eae03542fb59e5f25e397fe"
+    }
+  },
+  "actual_red": {
+    "failed": 1,
+    "finding": "same rankings and index commitment over differently pinned banks changed alleged index counts from 2 to 0",
+    "junit": {
+      "bytes": 3593,
+      "path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/unbound-index-red/junit.xml",
+      "sha256": "afcd43ae32a9da3682fb5d642f5169e6b9ba742398f8ea929bbff010718cbc0e"
+    },
+    "terminal": {
+      "bytes": 1684,
+      "path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/unbound-index-red/terminal.json",
+      "sha256": "023511c887cd10827780fc50e5bb15fd6fd9e39b9af631b26a9694d1e61c81eb"
+    }
+  },
+  "archive_path": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-retrieval-index-binding-qualification.json.DATA",
+  "changed_paths": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "postimage_bytes": 120645,
+      "postimage_oid": "eda18f69d9a1e3d3c4b4dd772f00dadeb14301c4",
+      "postimage_path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py",
+      "postimage_sha256": "4ec0f449e0e811f9d3175d009ce08d07096f906f7c581f8a4c147891e3c04987",
+      "preimage": {
+        "bytes": 116725,
+        "mode": "100644",
+        "oid": "84189755d912aa48489e8cdca5acebc8ee53e2cb",
+        "sha256": "7cb1a596f0001272afa756acc7e70121deabe4b6b3fb93563724a854441b4041"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+      "postimage_bytes": 59041,
+      "postimage_oid": "9fc4a6cac04fc899ad98981a078553f46b3aaebe",
+      "postimage_path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/datasets/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py",
+      "postimage_sha256": "ebdd5bd2198935486bd71b4b63875460129a8a08c0a42ccb9e5752a1227e6d75",
+      "preimage": {
+        "bytes": 54819,
+        "mode": "100644",
+        "oid": "1f2206ee7095d2d178dbcfc9aa12875d51eecbf8",
+        "sha256": "19e906a44a1951af7ee6a54880d06a61865b993975541569805231fed243c175"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py": {
+      "postimage_bytes": 88478,
+      "postimage_oid": "875b32cee4ffd7e3095752e7615be09a97a3bb38",
+      "postimage_path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/datasets/tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py",
+      "postimage_sha256": "f02ae64062e74a9285789b8d87221e1b8aa74a71980f2d2781ab2e3122b510c6",
+      "preimage": {
+        "bytes": 83542,
+        "mode": "100644",
+        "oid": "e20b0ad37813cf4b29f21795d1ef87bc5874085f",
+        "sha256": "58a4f92618867917a99815ad18ec90728371eae48ba2afd7e19c05121b60d67f"
+      }
+    }
+  },
+  "current_base": "c5296843690554eb4ee83fd0beeb09205c6a2b41",
+  "fixture_scope": "Signed fictional V4 index with fixed lexical/raw vectors; exact source and no learned model forward",
+  "full_retrieval_ci_step_executed": false,
+  "models_trained_or_native_run": false,
+  "schema": "local-complete-norm-retrieval-index-binding-qualification/v1",
+  "source": {
+    "bytes": 577833,
+    "path": "/tmp/LegalIR-c529-retrieval-index-evidence-PGj1gHKC/actual-green-frozen-source.json",
+    "sha256": "cc3a539638d13174ca8ca968317b5a1c28aaec56dece4e9662aeaf3c66233962"
+  },
+  "statutory_review_or_corpus_admitted": false
+}
