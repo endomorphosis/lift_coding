@@ -1,0 +1,56 @@
+{
+  "base": "5762e5700c114171040e4c955e0c33d35ba12e64",
+  "baseline_red": {
+    "bytes": 1660,
+    "path": "/tmp/LegalIR-5762-roundtrip-facet-validation-mKFKW0Bo/artifacts-baseline/terminal.json",
+    "sha256": "c292287bf13f292f328394a275dfc186e47c2bfe15b6ea76fcf70e254cce6aa2"
+  },
+  "changed_paths": [
+    "ipfs_datasets_py/logic/formalization/autoencoder/ir_legal_text_roundtrip.py",
+    "tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py"
+  ],
+  "corpus_admitted": false,
+  "independent_legal_review": false,
+  "metrics_reproduced": true,
+  "model_execution": false,
+  "native_qualification": false,
+  "ordinary_added_cases": 4,
+  "ordinary_final": {
+    "bytes": 1681,
+    "path": "/tmp/LegalIR-5762-roundtrip-facet-validation-mKFKW0Bo/scoring-owning/terminal.json",
+    "sha256": "faf19fa0ee54ba84f1283364f4383a55841d31fa0dbdb3081b4e66a5f4f32a60"
+  },
+  "ordinary_passed": 265,
+  "previous_legal384": {
+    "bytes": 5496,
+    "path": "/tmp/LegalIR-c77f-explicit-paraphrases-final-xYpRdt5H/actual-held-legal384-modal-paraphrases.json",
+    "sha256": "69644f07582e943a94af9ae8b4f0164d888133f402acf24c72831b80fc66561d"
+  },
+  "replay_terminal": {
+    "bytes": 146,
+    "path": "/tmp/LegalIR-5762-roundtrip-facet-validation-mKFKW0Bo/actual-held-legal384-modal-paraphrases-terminal.json",
+    "sha256": "d841d830b72f420d514c19072cb6da8148a9ed64a0f8227f785f864639646735"
+  },
+  "replayed_legal384": {
+    "bytes": 5509,
+    "path": "/tmp/LegalIR-5762-roundtrip-facet-validation-mKFKW0Bo/actual-held-legal384-modal-paraphrases.json",
+    "sha256": "35e29f6dfd4bc2be8157023222003221a06bccff8f10277427163859a24dca3f"
+  },
+  "tested_files": {
+    "ipfs_datasets_py/logic/formalization/autoencoder/ir_legal_text_roundtrip.py": {
+      "bytes": 57452,
+      "path": "/tmp/LegalIR-5762-roundtrip-facet-validation-mKFKW0Bo/datasets/ipfs_datasets_py/logic/formalization/autoencoder/ir_legal_text_roundtrip.py",
+      "sha256": "75e00f9a771caa503bb7a68d4d12ed533c9a3100e4a185c3083db7599fe8c2ee"
+    },
+    "tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py": {
+      "bytes": 98152,
+      "path": "/tmp/LegalIR-5762-roundtrip-facet-validation-mKFKW0Bo/datasets/tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py",
+      "sha256": "9c8c98e3a7f2543f4411e37b1305f573c5cb6edfaa540afb352f1c190d4b385f"
+    }
+  },
+  "tested_patch": {
+    "bytes": 3723,
+    "path": "/tmp/LegalIR-5762-roundtrip-facet-validation-mKFKW0Bo/roundtrip-required-facets.forward.patch",
+    "sha256": "b84f74acead1f46576451ae5242ff86f1f60beac92173998a71aadc08879b986"
+  }
+}
