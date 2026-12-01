@@ -1,0 +1,122 @@
+{
+  "changed_paths": [
+    {
+      "bytes": 17663,
+      "git_blob": "300c1a0dc5b80feea9b77d3ac2e64ca07a8d32de",
+      "name": "corpus_source.py",
+      "repo_path": "ipfs_datasets_py/logic/autoformal/corpus_source.py",
+      "sha256": "24d6e2d6b3db0dc0f71fb4ef450e2ef68a167783cdc2846f890bb29cddc91923"
+    },
+    {
+      "bytes": 1263930,
+      "git_blob": "f79b9d47c44580d7d62df9463b07059e79c46c5a",
+      "name": "HANDOFF.md",
+      "repo_path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "a03ca04338ae849011780b69467caee75c952493dde82497e13c98b383a9beae"
+    },
+    {
+      "bytes": 25295,
+      "git_blob": "1a7bbe5542efaa2acaccf71b4de534d9409d33a0",
+      "name": "legal_compact_source_candidate_crosswalk_v1.py",
+      "repo_path": "ipfs_datasets_py/logic/autoformal/legal_compact_source_candidate_crosswalk_v1.py",
+      "sha256": "4186b593ae73fff6da568eb2bd8513ff573b17f65ff71c583d71a8dae0754e89"
+    },
+    {
+      "bytes": 35829,
+      "git_blob": "53b3a7a85323c6b41f20fe0f642b329fa31cb29a",
+      "name": "legal_compact_source_context_cache_intake_v1.py",
+      "repo_path": "ipfs_datasets_py/logic/autoformal/legal_compact_source_context_cache_intake_v1.py",
+      "sha256": "0689f6897e9954bc86af44f71f11a7e4685c2bbcb3d69d64c5aa9620ed7d7bad"
+    },
+    {
+      "bytes": 16382,
+      "git_blob": "233d957274e25dcb2ccaf01fe634dd9e7eaf33a1",
+      "name": "test_corpus_source.py",
+      "repo_path": "tests/unit/logic/autoformal/test_corpus_source.py",
+      "sha256": "50404f5dd540d01678c188838948e1ccc6d74e23e74130413c426b860ef0959a"
+    }
+  ],
+  "datasets_base": "59b3842e51696fe0850f5406d21fcd2cc427f624",
+  "datasets_commit": "12dd0e8b98d73c5c694c075037b2781fc791aed5",
+  "qualification_scope": "local software, including signed fictional reviewed-admission cases",
+  "retained_downstream_census_pin_failures": [
+    {
+      "bytes": 3519,
+      "name": "crosswalk-baseline-setup-v03.xml",
+      "sha256": "951a9c9b601fb9fc0466e73beea44ab6a250cf3e272b966d837be4124659199e"
+    },
+    {
+      "bytes": 3521,
+      "name": "crosswalk-candidate-setup-v03.xml",
+      "sha256": "51d98b4a195feb083f978e34f012e97622057617950a9d6d9ce7186ec4486934"
+    }
+  ],
+  "retained_historical_cache_artifacts_modified": false,
+  "reviewed_Title_10_statutory_meaning_admitted": false,
+  "runs": {
+    "owner_suites": {
+      "junit": {
+        "bytes": 23927,
+        "name": "phase2-composed-tests.xml",
+        "sha256": "6b95d0f72c4fa67d216aa0f83082625ff072686d401fc58f395a308657fed6ca"
+      },
+      "log": {
+        "bytes": 21727,
+        "name": "phase2-composed-tests.log",
+        "sha256": "fee7195094bafbe4d5a900ad5b0a7db37cd057c192f947c7a5487133d777655a"
+      },
+      "passed": 114,
+      "passed_subtests": 26,
+      "skipped": [
+        [
+          "tests.unit.logic.autoformal.test_legal_compact_source_context_cache_intake_v1",
+          "test_complete_two_retained_real_bundles_keep_all_sixteen_rows_unassociated"
+        ],
+        [
+          "tests.unit.logic.autoformal.test_legal_compact_source_candidate_crosswalk_v1",
+          "test_complete_retained_sixteen_record_crosswalk_replays_all_150_candidates_without_selection"
+        ]
+      ]
+    },
+    "reviewed_admission": {
+      "junit": {
+        "bytes": 13137,
+        "name": "phase2-reviewed-full.xml",
+        "sha256": "e6dc3004f541ae28ad71c842548e088ca02c7586ce8e4664608be17edfe391f2"
+      },
+      "log": {
+        "bytes": 12096,
+        "name": "phase2-reviewed-full.log",
+        "sha256": "6722e9ec3952abe2d526dfbe1f7fa64e9a35a3e18d6fed3b82ba6b5c751ea449"
+      },
+      "passed": 64,
+      "passed_subtests": 0,
+      "skipped": []
+    },
+    "source_withheld_ci": {
+      "junit": {
+        "bytes": 95872,
+        "name": "phase2-source-withheld-ci.xml",
+        "sha256": "49da842feb37e7eb2b3d25f33332c5fb3a9e6b9411894ee552757dc128ee5f3a"
+      },
+      "log": {
+        "bytes": 1426,
+        "name": "phase2-source-withheld-ci.log",
+        "sha256": "b68d0525c48175b9fbc76aae0806137f72fa40ba90da28abcc4cc6858bcdef59"
+      },
+      "passed": 704,
+      "passed_subtests": 26,
+      "skipped": []
+    }
+  },
+  "schema": "legalir-source-identity-qualification/v1",
+  "source_identity_baseline": {
+    "evidence": {
+      "bytes": 16839,
+      "name": "qualified-source-identity-and-active-pins-private-v01.json",
+      "sha256": "377fdd4d06d965c6530517c05a205bf8ba2fda8f25f916e45eda16fef3c87f50"
+    },
+    "failures": 3
+  },
+  "unavailable": "Two original 16-row replay environments remain unconfigured. The current source, reviewed-admission, cache and crosswalk fixture results do not cover those replays."
+}
