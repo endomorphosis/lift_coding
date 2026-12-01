@@ -1,0 +1,245 @@
+{
+  "changed_files": [
+    {
+      "bytes": 73318,
+      "git_blob": "d77b5234c4d12c7e865f66bb8fb08ee4d3ced6b5",
+      "name": "legal-v2-reasoner-ci.yml",
+      "path": ".github/workflows/legal-v2-reasoner-ci.yml",
+      "sha256": "775cc4bd1108550e8772d21039a5cbd3805c77202531ec12e6113b08a8a73c54"
+    },
+    {
+      "bytes": 1262516,
+      "git_blob": "1eb1a567a9a11535bc2ad2b4aee0d7cde484ac9e",
+      "name": "HANDOFF.md",
+      "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "1dd52a54ac337581ec28023a671f66a580b18eb7f5fe8d0733d4fa82a5ce2f9c"
+    },
+    {
+      "bytes": 336969,
+      "git_blob": "980e9a4d81ebdb89501e438638d6f3edc490c2bb",
+      "name": "deontic_parser.py",
+      "path": "ipfs_datasets_py/logic/deontic/utils/deontic_parser.py",
+      "sha256": "785a24d0f4275aad72ad5331fab5705052a9cf26932cf31d900744b76631918f"
+    },
+    {
+      "bytes": 43486,
+      "git_blob": "489e70eedf03f636069e1fe4fd78ef9e21c1f43b",
+      "name": "canonical_compiler.py",
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py",
+      "sha256": "18cde303f5271b0971351d12ab062a90f4fe18e3440d6eee1d807fe11c86224a"
+    },
+    {
+      "bytes": 69348,
+      "git_blob": "8c6d8a429fe0cac8772863c11d83b6278136dc4b",
+      "name": "proof_cache.py",
+      "path": "ipfs_datasets_py/logic/legal_ir/proof_cache.py",
+      "sha256": "05e2ccac21efb4e2cbe51cee799fabcce5d81de5fe49ef39fb8f601d6ad5fcc1"
+    },
+    {
+      "bytes": 156599,
+      "git_blob": "06b68295c30a71ce0f2c072e7012c985d05b9db1",
+      "name": "test_kernel_backends.py",
+      "path": "tests/integration/logic/backends/test_kernel_backends.py",
+      "sha256": "de3df8ca36888e60537f51c72cceb9aa6fdb8eea7bb213461a6951cb86252c4f"
+    },
+    {
+      "bytes": 34357,
+      "git_blob": "132392c5acefcefaebd1b93650698d4c41e3376f",
+      "name": "test_canonical_compiler.py",
+      "path": "tests/unit/logic/legal_ir/test_canonical_compiler.py",
+      "sha256": "b2b41698d7d08b32c1696564ce629927562083ebd818c3d722ccc10e334ad812"
+    },
+    {
+      "bytes": 143962,
+      "git_blob": "faf6e00a66764a4194a127970c9deb0bb4d22ba9",
+      "name": "test_proof_cache.py",
+      "path": "tests/unit/logic/legal_ir/test_proof_cache.py",
+      "sha256": "d688db76fe055cdaf324c14b9da40dd112629f3f98a060b035d1c3f8c1c984f1"
+    }
+  ],
+  "datasets_base": "d1b9f3851da688f197e733241d1c8ba0aa404007",
+  "datasets_commit": "59b3842e51696fe0850f5406d21fcd2cc427f624",
+  "local_test_runs": {
+    "baseline-calendar": {
+      "cases": 20,
+      "errors": 0,
+      "failures": [
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[comma-before]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[comma-after]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[space-before]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[space-after]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-before-after]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-after-before]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-by-on]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-on-by]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-year-by-on]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-year-on-by]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-relation-by-on]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-relation-on-by]"
+      ],
+      "junit": {
+        "bytes": 50648,
+        "name": "baseline-calendar.xml",
+        "sha256": "0670ea142df8959520b164334aba1f85b640b633d305cbaf5d7ac39f063261e6"
+      },
+      "passed": 8,
+      "skipped": 0
+    },
+    "calendar-owning": {
+      "cases": 393,
+      "errors": 0,
+      "failures": [
+        "test_frozen_cases_reproduce_selected_adapter_l1_identity",
+        "test_enumerated_conditional_obligation_keeps_conditional_normative_family"
+      ],
+      "junit": {
+        "bytes": 74552,
+        "name": "calendar-owning.xml",
+        "sha256": "42011663f5f8083261a86f393831b01c82c48d0de748f5c563d37ab9f1b6c6c7"
+      },
+      "passed": 391,
+      "skipped": 0
+    },
+    "calendar-owning-final": {
+      "cases": 397,
+      "errors": 0,
+      "failures": [
+        "test_enumerated_conditional_obligation_keeps_conditional_normative_family"
+      ],
+      "junit": {
+        "bytes": 74287,
+        "name": "calendar-owning-final.xml",
+        "sha256": "5a96e74938a6b894b4cb2479e3b3dd40243d01f86904f72cc3c9cac013ab0713"
+      },
+      "passed": 396,
+      "skipped": 0
+    },
+    "compact-comma-baseline": {
+      "cases": 4,
+      "errors": 0,
+      "failures": [
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-before]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-after]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-by]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-on]"
+      ],
+      "junit": {
+        "bytes": 3087,
+        "name": "compact-comma-baseline.xml",
+        "sha256": "5e79b777f89973a62ae87b70906a4e16ff7cdac0e7e5eb95d2764d357aa3996e"
+      },
+      "passed": 0,
+      "skipped": 0
+    },
+    "existing-deontic-baseline": {
+      "cases": 1,
+      "errors": 0,
+      "failures": [
+        "test_enumerated_conditional_obligation_keeps_conditional_normative_family"
+      ],
+      "junit": {
+        "bytes": 660,
+        "name": "existing-deontic-baseline.xml",
+        "sha256": "14ddceba409a83da9dc4c66f39b93f0495dae98b729ca98a2ae729540dbd3fb6"
+      },
+      "passed": 0,
+      "skipped": 0
+    },
+    "native-lean-v3-junit": {
+      "cases": 3,
+      "errors": 0,
+      "failures": [],
+      "junit": {
+        "bytes": 722,
+        "name": "native-lean-v3-junit.xml",
+        "sha256": "9ceab5dee1ba5564e233a5b7fce2eb37e9d558b2defd0a13174bbe86b7f05635"
+      },
+      "passed": 3,
+      "skipped": 0
+    },
+    "proof-owning": {
+      "cases": 242,
+      "errors": 0,
+      "failures": [],
+      "junit": {
+        "bytes": 38771,
+        "name": "proof-owning.xml",
+        "sha256": "4d1bc5821a0318c199791df2d77a4030280efa4fc972434901cfd601e53054a7"
+      },
+      "passed": 242,
+      "skipped": 0
+    },
+    "source-withheld-ci": {
+      "cases": 704,
+      "errors": 0,
+      "failures": [],
+      "junit": {
+        "bytes": 95872,
+        "name": "source-withheld-ci.xml",
+        "sha256": "cef2d220acdce925be2eb5c1d780f8664018f12482fdb52e62aec677339eca0c"
+      },
+      "named_calendar_cases": [
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[comma-before]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[comma-after]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[comma-by]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[comma-on]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[space-before]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[space-after]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[space-by]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[space-on]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-before]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-after]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-by]",
+        "test_named_calendar_deadline_retains_year_through_prose_round_trip[compact-comma-on]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-before-after]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-after-before]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-by-on]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[omit-year-on-by]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-year-before-after]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-year-after-before]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-year-by-on]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-year-on-by]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-relation-before-after]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-relation-after-before]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-relation-by-on]",
+        "test_named_calendar_deadline_refuses_different_temporal_atom[change-relation-on-by]"
+      ],
+      "passed": 704,
+      "passed_subtests": 26,
+      "skipped": 0
+    }
+  },
+  "native": {
+    "cases": 3,
+    "fixture_scope": "fictional",
+    "huggingface_original_cache_files": {
+      "commit": "86df29dccb2432b0f43d60893a6e7c335c338f99",
+      "publication_receipt": {
+        "bytes": 4737,
+        "name": "publication.json",
+        "sha256": "9a87531c63d3af7ecf7d15fcd2c18e4105fc7f0006ef7c98e66b68d0540fcf2e"
+      },
+      "release_url": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/86df29dccb2432b0f43d60893a6e7c335c338f99/releases/20261201-legal-proof-cache-v1/native-warm-lean-4.34.1-59b3842",
+      "verified_files": 7
+    },
+    "observed_cache_test_native_commands": 3,
+    "statutory_meaning_or_corpus_admission": false,
+    "version": "4.34.1"
+  },
+  "proof_cache_context_key_reproduction": {
+    "cases": 2,
+    "passing_after_fix": 2,
+    "prior_failures": 2,
+    "receipt": {
+      "bytes": 7075,
+      "name": "qualified-proof-cache-text-keys.json",
+      "sha256": "a3907e8dfdae3fdb61d90ee098b3b5f933b580daf0f8f03619e18f3a4a4658f2"
+    }
+  },
+  "retained_context": {
+    "calendar_first_broad": "Sparse projection omitted the frozen benchmark adapter. The exact tracked adapter was present for subsequent tests.",
+    "enumerated_obligation": "The same decoder validation assertion fails on the unchanged published base.",
+    "proof_first_setup": "Normal configuration requested AnyIO while isolated HOME had no implicit usersite path"
+  },
+  "schema": "legalir-local-qualification/v1"
+}
