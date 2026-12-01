@@ -1,0 +1,216 @@
+{
+  "base": "e8dabd899f426d8b94c255f14fc124d4420d220b",
+  "baseline_red": {
+    "bytes": 1651,
+    "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/baseline-report/terminal.json",
+    "sha256": "3ba23748f071d02a387ea2fef23c8020ed4a0415cb6cda90fd89a5a3ff3f9863"
+  },
+  "changed_paths": [
+    "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation.py",
+    "tests/unit/logic/autoformal/test_legal_native_ast_preservation.py"
+  ],
+  "corpus_admitted": false,
+  "counted_baseline_red": {
+    "bytes": 1687,
+    "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/baseline-counted/terminal.json",
+    "sha256": "023c9ace8117231309c934c9007987d357641b817a03145cbf63f2f9a61e7c72"
+  },
+  "independent_legal_review": false,
+  "installed_native": {
+    "actual_native_cases": 4,
+    "builds": [
+      {
+        "compiled_modules": [
+          "LegalRelationalAstPreservation.Prelude",
+          "LegalRelationalAstPreservation.Semantics",
+          "LegalRelationalAstPreservation.Instance96ef8703de6ae3818cefd15bac5c7b8424a8e937ab5e6fcd0d3a27f28e2aff50",
+          "LegalRelationalAstPreservation"
+        ],
+        "compiler_pid": 915215,
+        "compiler_returncode": 0,
+        "family": "relational",
+        "leader_reaped": true,
+        "nodeid": "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py::test_installed_lean_relational_preservation[O]",
+        "preparation_cid": "baguqeerapbrtegp3ydjxgngr2joq3hldssje7bnfhhxp6rnbjsgfhoydxprq",
+        "profile": "replayed-typed-relational-deontic-native-ast-concrete-preservation/v1",
+        "receipt": {
+          "bytes": 22023,
+          "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-pqj264d6/attempt/tmp/pytest/test_installed_lean_relational_preservation_O_-u0jnyjx4/installed-relational-O/build-receipt.json",
+          "sha256": "4ba4ec0483a7e0ec3e73703dc5d0c118f9f40eeaeb8ea1bb10b8e08e43bbabbf"
+        },
+        "record_cid": "baguqeera6tjbwdg64gwqkz76t6briyxovtemn5idcqvc5e3ihbix4sm6zqaa",
+        "source_files": 7,
+        "theorems": [
+          "LegalRelationalAstPreservation.Instance96ef8703de6ae3818cefd15bac5c7b8424a8e937ab5e6fcd0d3a27f28e2aff50.native_value_exact",
+          "LegalRelationalAstPreservation.Instance96ef8703de6ae3818cefd15bac5c7b8424a8e937ab5e6fcd0d3a27f28e2aff50.native_ast_closed",
+          "LegalRelationalAstPreservation.Instance96ef8703de6ae3818cefd15bac5c7b8424a8e937ab5e6fcd0d3a27f28e2aff50.denotation_matches_native",
+          "LegalRelationalAstPreservation.Instance96ef8703de6ae3818cefd15bac5c7b8424a8e937ab5e6fcd0d3a27f28e2aff50.typed_source_lowering_exact",
+          "LegalRelationalAstPreservation.Instance96ef8703de6ae3818cefd15bac5c7b8424a8e937ab5e6fcd0d3a27f28e2aff50.role_denotation_matches_native"
+        ],
+        "workspace_cleaned": true
+      },
+      {
+        "compiled_modules": [
+          "LegalRelationalAstPreservation.Prelude",
+          "LegalRelationalAstPreservation.Semantics",
+          "LegalRelationalAstPreservation.Instance5663747debff88a3d93fb154b4051fac82244bb9687f40041e03407eaed18b07",
+          "LegalRelationalAstPreservation"
+        ],
+        "compiler_pid": 915315,
+        "compiler_returncode": 0,
+        "family": "relational",
+        "leader_reaped": true,
+        "nodeid": "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py::test_installed_lean_relational_preservation[P]",
+        "preparation_cid": "baguqeeraq6tyrnodrdg6yqsmhwxadq75itzmzzsaulczrllam7ynhuohwmtq",
+        "profile": "replayed-typed-relational-deontic-native-ast-concrete-preservation/v1",
+        "receipt": {
+          "bytes": 22021,
+          "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-pqj264d6/attempt/tmp/pytest/test_installed_lean_relational_preservation_P_-g7xsz63d/installed-relational-P/build-receipt.json",
+          "sha256": "cf4aea925e1f25c1a4e2532eac3a3f2713947ffff71fa94bf1b3ef499de54f17"
+        },
+        "record_cid": "baguqeera4smpatvsh5ng4m5rqps6nsdtcyahjhlivsaf7xtjyoz75wtlleca",
+        "source_files": 7,
+        "theorems": [
+          "LegalRelationalAstPreservation.Instance5663747debff88a3d93fb154b4051fac82244bb9687f40041e03407eaed18b07.native_value_exact",
+          "LegalRelationalAstPreservation.Instance5663747debff88a3d93fb154b4051fac82244bb9687f40041e03407eaed18b07.native_ast_closed",
+          "LegalRelationalAstPreservation.Instance5663747debff88a3d93fb154b4051fac82244bb9687f40041e03407eaed18b07.denotation_matches_native",
+          "LegalRelationalAstPreservation.Instance5663747debff88a3d93fb154b4051fac82244bb9687f40041e03407eaed18b07.typed_source_lowering_exact",
+          "LegalRelationalAstPreservation.Instance5663747debff88a3d93fb154b4051fac82244bb9687f40041e03407eaed18b07.role_denotation_matches_native"
+        ],
+        "workspace_cleaned": true
+      },
+      {
+        "compiled_modules": [
+          "LegalRelationalAstPreservation.Prelude",
+          "LegalRelationalAstPreservation.Semantics",
+          "LegalRelationalAstPreservation.Instance3f4e4874337771988d199d42218910532a9e67fb7e00f1a48943ac8e06658de5",
+          "LegalRelationalAstPreservation"
+        ],
+        "compiler_pid": 915386,
+        "compiler_returncode": 0,
+        "family": "relational",
+        "leader_reaped": true,
+        "nodeid": "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py::test_installed_lean_relational_preservation[F]",
+        "preparation_cid": "baguqeera42gesavqti4iwpg32eg2w5finnnkp6jknuobz3vvyvwv3qkjvxeq",
+        "profile": "replayed-typed-relational-deontic-native-ast-concrete-preservation/v1",
+        "receipt": {
+          "bytes": 22023,
+          "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-pqj264d6/attempt/tmp/pytest/test_installed_lean_relational_preservation_F_-ey5qhhi3/installed-relational-F/build-receipt.json",
+          "sha256": "52d0c1cf5a07f9e58ee75ab780a669f5608a0efc459f5c36c3247bbc4b6ca1be"
+        },
+        "record_cid": "baguqeeramf5wrzfnsuc35otf34jdk57kqzergytfwmapsshy7nf36dgx2qwa",
+        "source_files": 7,
+        "theorems": [
+          "LegalRelationalAstPreservation.Instance3f4e4874337771988d199d42218910532a9e67fb7e00f1a48943ac8e06658de5.native_value_exact",
+          "LegalRelationalAstPreservation.Instance3f4e4874337771988d199d42218910532a9e67fb7e00f1a48943ac8e06658de5.native_ast_closed",
+          "LegalRelationalAstPreservation.Instance3f4e4874337771988d199d42218910532a9e67fb7e00f1a48943ac8e06658de5.denotation_matches_native",
+          "LegalRelationalAstPreservation.Instance3f4e4874337771988d199d42218910532a9e67fb7e00f1a48943ac8e06658de5.typed_source_lowering_exact",
+          "LegalRelationalAstPreservation.Instance3f4e4874337771988d199d42218910532a9e67fb7e00f1a48943ac8e06658de5.role_denotation_matches_native"
+        ],
+        "workspace_cleaned": true
+      },
+      {
+        "compiled_modules": [
+          "LegalCountedAstPreservation.Prelude",
+          "LegalCountedAstPreservation.Semantics",
+          "LegalCountedAstPreservation.Instancee8962b69ad7aacb3f816e81ba7845efc11c8c1030916fc8c3752df4aee50467e",
+          "LegalCountedAstPreservation"
+        ],
+        "compiler_pid": 915474,
+        "compiler_returncode": 0,
+        "family": "counted",
+        "leader_reaped": true,
+        "nodeid": "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py::test_installed_lean_counted_preservation",
+        "preparation_cid": "baguqeerawut22jg3m43qcamofe6thwwk7w5q3nihhlihcqkpsyfo5abdhfkq",
+        "profile": "replayed-typed-many-sorted-fixed-three-counted-preservation/v1",
+        "receipt": {
+          "bytes": 54791,
+          "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-pqj264d6/attempt/tmp/pytest/test_installed_lean_counted_preservation-lmsqyj9y/installed-counted-three/build-receipt.json",
+          "sha256": "ede5572dac2cdb168db61724ebe79005874793238c67bc1ff1cdc793ffb8e07b"
+        },
+        "record_cid": "baguqeeraohcq6jbtlniok3eherwkbs6aiiw53cbit775hirqiawc62t4obga",
+        "source_files": 7,
+        "theorems": [
+          "LegalCountedAstPreservation.Instancee8962b69ad7aacb3f816e81ba7845efc11c8c1030916fc8c3752df4aee50467e.counted_value_exact",
+          "LegalCountedAstPreservation.Instancee8962b69ad7aacb3f816e81ba7845efc11c8c1030916fc8c3752df4aee50467e.counted_ast_closed",
+          "LegalCountedAstPreservation.Instancee8962b69ad7aacb3f816e81ba7845efc11c8c1030916fc8c3752df4aee50467e.counted_denotation_matches_lowering",
+          "LegalCountedAstPreservation.Instancee8962b69ad7aacb3f816e81ba7845efc11c8c1030916fc8c3752df4aee50467e.cap_two_counterexample",
+          "LegalCountedAstPreservation.Instancee8962b69ad7aacb3f816e81ba7845efc11c8c1030916fc8c3752df4aee50467e.cap_four_counterexample"
+        ],
+        "workspace_cleaned": true
+      }
+    ],
+    "closure": {
+      "execution": {
+        "bytes": 3884,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-pqj264d6/attempt/logs/execution.json",
+        "sha256": "e2415e3665ead88e9e79845a09920e533de1e370892d8354a787b944532ac534"
+      },
+      "final_charged_bytes": 7695905,
+      "lease_id": "3857791759ad4086950569cce9ac1cfb",
+      "owner_result": {
+        "bytes": 7012,
+        "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/managed-report-preservation/owner.stdout",
+        "sha256": "c851a8cc906d11aaf38995d16cdec2b36f218a97529508044692a929b8babaea"
+      },
+      "parent": {
+        "bytes": 156,
+        "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/managed-report-preservation/actual-owned-parent.json",
+        "sha256": "5a26150d4669fd41f5e5daadcff825ed1ec0d4f77cbdc619ee50490b7c1157a6"
+      },
+      "reservation_id": "d9d303edd70843d3a1b24b231880b6ee",
+      "terminal": {
+        "bytes": 207,
+        "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/managed-report-preservation/actual-owner-terminal.json",
+        "sha256": "24f28a5404afbc16be61953bdb437c867b6a00dc1943e11894e020563f1fdb33"
+      }
+    },
+    "junit": {
+      "bytes": 864,
+      "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-pqj264d6/attempt/exports/relational-preservation.xml",
+      "sha256": "2386be96d251190c938ba7536826f36b7839b3efe96f48ae113e0153b136e71f"
+    },
+    "lean_version": "4.34.1",
+    "request": {
+      "bytes": 50211,
+      "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/managed-report-preservation/request.json",
+      "sha256": "6ecffde4a66a76b2a57de4c8b50d932bf24a724991b076a9f7b16ad43c567e25"
+    },
+    "selected": {
+      "bytes": 5308,
+      "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/managed-report-preservation/actual-Root-selected.json",
+      "sha256": "41e1f1a6c5436d770442ef1fdf5c50c0a57149513018107863794a8a139e93e4"
+    }
+  },
+  "intermediate_relational_green": {
+    "bytes": 1620,
+    "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/preservation-owning/terminal.json",
+    "sha256": "d64ff6311fc7e44defc4ecf8d7501b2db9e6e5dacf18a5018b1ccb44419b3d45"
+  },
+  "model_execution": false,
+  "native_qualification": true,
+  "ordinary_added_cases": 3,
+  "ordinary_final": {
+    "bytes": 1610,
+    "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/preservation-final/terminal.json",
+    "sha256": "592b99484928cad10cfe99cf128c0e3f6ce439ea25118d6d4c836830dc8df77d"
+  },
+  "ordinary_passed": 336,
+  "tested_files": {
+    "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation.py": {
+      "bytes": 216720,
+      "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/datasets/ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation.py",
+      "sha256": "00bdf9d1eb76ac56ae04269c653b07f5a96463c513a44ba2d6d5ec993f4badde"
+    },
+    "tests/unit/logic/autoformal/test_legal_native_ast_preservation.py": {
+      "bytes": 120048,
+      "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/datasets/tests/unit/logic/autoformal/test_legal_native_ast_preservation.py",
+      "sha256": "8a2afb48bf852d2ac17689c7638356a75779a2645d9371cebae2d6cac9080ade"
+    }
+  },
+  "tested_patch": {
+    "bytes": 10209,
+    "path": "/tmp/LegalIR-e8dabd-relational-return-fence-qgX6OfRI/preservation-custody-final.forward.patch",
+    "sha256": "6555a8dd2ccfa5f442db987a13d040fa9c12875a22483cb38cb496ac1b036eda"
+  }
+}
