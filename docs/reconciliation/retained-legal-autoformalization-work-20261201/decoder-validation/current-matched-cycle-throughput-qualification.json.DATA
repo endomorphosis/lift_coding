@@ -1,0 +1,71 @@
+{
+  "actual_tests": {
+    "throughput-current": {
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 3144,
+        "path": "/tmp/LegalIR-3388-matched-throughput-integrity-kmyEbAeO/throughput-current/junit.xml",
+        "sha256": "c34a643f59d0f3b120b5fea16a9b8779984c7e4f65a0964bcec53177e69359b1"
+      },
+      "passed": 15,
+      "skips": 0,
+      "terminal": {
+        "bytes": 1636,
+        "path": "/tmp/LegalIR-3388-matched-throughput-integrity-kmyEbAeO/throughput-current/terminal.json",
+        "sha256": "730444e6cc43ff778ead9553f2d631d419bcb71bf51802880952a05884a319bb"
+      }
+    },
+    "throughput-red": {
+      "errors": 0,
+      "failed": 5,
+      "junit": {
+        "bytes": 12141,
+        "path": "/tmp/LegalIR-3388-matched-throughput-integrity-kmyEbAeO/throughput-red/junit.xml",
+        "sha256": "50d2abaad416ad0900fae4fe3be148d2ace0ed638582e4452f8e8f7e91aa003d"
+      },
+      "passed": 2,
+      "skips": 0,
+      "terminal": {
+        "bytes": 1659,
+        "path": "/tmp/LegalIR-3388-matched-throughput-integrity-kmyEbAeO/throughput-red/terminal.json",
+        "sha256": "63a279beefb2c7a3497eb0f8b8d39afeb7d1bd5b3fbca479fd68870ad977423a"
+      }
+    }
+  },
+  "archive_path": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-matched-cycle-throughput-qualification.json.DATA",
+  "changed_paths": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/cycle_throughput_benchmark.py": {
+      "postimage_bytes": 49346,
+      "postimage_oid": "dd39e26576599cf4f7700b3ef750636fd43dec41",
+      "postimage_path": "/tmp/LegalIR-3388-matched-throughput-integrity-kmyEbAeO/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/cycle_throughput_benchmark.py",
+      "postimage_sha256": "60a85bad6b91a05b2532aa2c19eafce9825893bfc3389e3c44576f68ade2442e",
+      "preimage": {
+        "bytes": 48362,
+        "mode": "100644",
+        "oid": "a0e2fcad651eb403c0948e8d03e7f3886303637e",
+        "sha256": "41e912f35d112b8a33aabe1ff6a0f74fa67ce0a1d159e537a9fc1867e3f6409e"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_cycle_throughput_benchmark.py": {
+      "postimage_bytes": 12643,
+      "postimage_oid": "9bf9d8ec4f77fc29580c28971e75f2be482ddf74",
+      "postimage_path": "/tmp/LegalIR-3388-matched-throughput-integrity-kmyEbAeO/datasets/tests/unit/optimizers/logic_theorem_optimizer/test_cycle_throughput_benchmark.py",
+      "postimage_sha256": "702e9845419332dfa4486b16f8dc506525c3654d56d3285c8e7df87fc4f31f6c",
+      "preimage": {
+        "bytes": 8948,
+        "mode": "100644",
+        "oid": "fa3068609cc8fbdaf6922f47a2f26ee505caa74b",
+        "sha256": "8042b3f349ab548c84bf981c4b87e23bf0f820fdb10c851cad854f30e1956f40"
+      }
+    }
+  },
+  "current_base": "3388ea007868fa00a7ebf257368f2d242be3b346",
+  "schema": "current-matched-cycle-throughput-integrity-qualification/v1",
+  "scope": "Saved telemetry round-trip and projection consistency; no new numerical benchmark or cost per accepted formalization measured.",
+  "source": {
+    "bytes": 578651,
+    "path": "/tmp/LegalIR-3388-matched-throughput-integrity-kmyEbAeO/actual-green-frozen-source.json",
+    "sha256": "dd9964acbb0b6c5d699736daa1feef031196308752e62fe5e36a6b2290dd0a09"
+  }
+}
