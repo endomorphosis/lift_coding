@@ -1,0 +1,157 @@
+{
+  "archival_note": "The two cohorts overlap. Their counts describe separate commands.",
+  "baseline_published_v1_grounding_and_v3_compiler": {
+    "binding": {
+      "bytes": 1060,
+      "name": "grounding-inclusive-source-baseline.json",
+      "sha256": "c0895f2a6794d3d223a02d9aad065820788d93091a1e4beaa264c58b74ac2a9a"
+    },
+    "cases": [
+      {
+        "anchors": [],
+        "grounding": "proposal_unavailable",
+        "legacy_wire_sha256": "f6e2d44af5012578ed8f3fdcd478400a27e4dca88dca28aea78342f41fa17551",
+        "request_cid": "baguqeerahuu4lc5rmotelumqsq6jsakmj2lk3drqyhv4wnyc445z7bspjrnq",
+        "source": "If the application is complete, the assessor must retain evidence on\tOR  BEFORE January 1,\t2030 and within 48 hours, unless an emergency or a legal hold applies.",
+        "v3": "abstained",
+        "v3_diagnostics": [
+          "explicit_qualifier.unsupported_punctuation"
+        ]
+      },
+      {
+        "anchors": [],
+        "grounding": "proposal_unavailable",
+        "legacy_wire_sha256": "feada6b330db4adb01f69f713d2ab261021b4298493bd99b9a94e85281343f4e",
+        "request_cid": "baguqeerahkxi5jvbds3y2ak3hvt3ndld432rpzdnwok6jus2drkssovevdlq",
+        "source": "If the application is complete, the assessor must retain evidence on or after March 1,2031 and within 48 hours, unless an emergency or a legal hold applies.",
+        "v3": "abstained",
+        "v3_diagnostics": [
+          "explicit_qualifier.unsupported_punctuation"
+        ]
+      }
+    ]
+  },
+  "changed_paths": [
+    {
+      "bytes": 73774,
+      "git_blob_oid": "f6d6934a43d5577208fe5fbd545992a12f957409",
+      "path": ".github/workflows/legal-v2-reasoner-ci.yml",
+      "sha256": "9aa79c0ac0f21747f804dac7f359d916f43cf8f1ae598b4d37c0e93d7bef31bb"
+    },
+    {
+      "bytes": 1270419,
+      "git_blob_oid": "ee8f384239b78e946efec4a46d3a8ff9759ec83b",
+      "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "f8cab792a0673cb2a4fe611986968f9f54bf75c50823fa112d269571a8e801e0"
+    },
+    {
+      "bytes": 18985,
+      "git_blob_oid": "0e5a3a410174a6dfd7b5bca208e948b2f8722a44",
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py",
+      "sha256": "a3e22e15cd670cafd4b91f30e004cc00a6b978390cd67e9615c33562920fc7b1"
+    },
+    {
+      "bytes": 18424,
+      "git_blob_oid": "23111c1526359a778d3dccab4c38c429dffe62f4",
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_source_grounding.py",
+      "sha256": "17c22a46fbad81f64c043d33d0177a996372c923aebea8502f78fbfb1f098bbe"
+    },
+    {
+      "bytes": 28457,
+      "git_blob_oid": "853834a95acbff946dfc9950f559754262623014",
+      "path": "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py",
+      "sha256": "8700d8851bd10b0b7c96390c93dc159feeae207c6d472443dd2207b773dd99b6"
+    },
+    {
+      "bytes": 34048,
+      "git_blob_oid": "225f267e317c0142eaf743bf02fa58d52145c4f3",
+      "path": "tests/unit/logic/legal_ir/test_canonical_source_grounding.py",
+      "sha256": "1b5fa0cc2accb20126790595b774b3fbe08c3563a308fe0c462f0beb80b38e0d"
+    }
+  ],
+  "datasets_base": "452ed84ee48d824466dd84cc4b972bec7d148b15",
+  "datasets_commit": "06e96183b641ff3993cf5aeb0cdc58b19a220e47",
+  "private_parser_development_receipt": {
+    "bytes": 7212,
+    "name": "qualified-explicit-qualifier-source-calendar-v4.json",
+    "sha256": "c51d634955cea50b141f706c8795f23ddf9ff72e782a187b8cc9184318017f92"
+  },
+  "profile_pins": {
+    "legacy_grounding_preserved": "explicit-qualifier-exact-source-anchors/v1",
+    "new_compiler": "explicit-qualifier-named-calendar-source-dates/v4",
+    "new_compiler_config_cid": "baguqeerak6zjkgi3hd6jhxndbbeykulavdz73suljcpx5gzfhhc7kihb2aca",
+    "new_grounding": "explicit-qualifier-named-calendar-source-anchors/v2"
+  },
+  "schema": "legalir-inclusive-calendar-source-grounding-qualification/v1",
+  "scope": {
+    "anchored_proposal_static_transport": true,
+    "exact_source_offsets_and_complete_named_date": true,
+    "model_executed": false,
+    "native_lean_executed": false,
+    "original_and_rendered_source_separate": true,
+    "original_request_and_source_CIDs_bound": true,
+    "production_defaults_changed": false,
+    "semantic_or_proof_authority_granted": false,
+    "statutory_meaning_reviewed": false
+  },
+  "test_runs": [
+    {
+      "cohort": "owning",
+      "errors": 0,
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 2,
+        "name": "inclusive-source-grounding-owning.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "failures": 0,
+      "log": {
+        "bytes": 1040,
+        "name": "inclusive-source-grounding-owning.log",
+        "sha256": "da9ea0f4edbeba2685cd9ad0041fc1a97005a456efcf5ec35722aa2b558e0ee6"
+      },
+      "new_grounding_cases_present": 22,
+      "notes": [
+        "The /dev/null pytest configuration emitted an unwritable pytest cache path warning."
+      ],
+      "passing_cases": 393,
+      "passing_subtests": 0,
+      "skipped": 0,
+      "xml": {
+        "bytes": 53337,
+        "name": "inclusive-source-grounding-owning.xml",
+        "sha256": "a8e5271e89cda02a12e9ac074a65a2345cb6aecff44e92bcee8455227b94e719"
+      }
+    },
+    {
+      "argv": "python -m pytest -c /dev/null --noconftest tests/unit/logic/legal_ir/test_extended_decompiler.py tests/unit/logic/legal_ir/test_canonical_compiler.py tests/unit/logic/legal_ir/test_canonical_decompiler.py tests/unit/logic/legal_ir/test_canonical_decompiler_reconstruction.py tests/unit/logic/autoformal/test_legal_compact_producer_bindings.py tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py tests/unit/logic/legal_ir/test_canonical_source_grounding.py tests/unit/logic/test_deontic_ir.py tests/unit/logic/test_deontic_reference_readiness_integration.py tests/unit/logic/test_temporal_constraint_inventory.py tests/unit_tests/logic/deontic/test_legal_norm_ir.py tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py -q --tb=short --junitxml=../inclusive-source-grounding-ci.xml --basetemp=../inclusive-source-grounding-ci-scratch",
+      "cohort": "ci",
+      "errors": 0,
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 2,
+        "name": "inclusive-source-grounding-ci.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "failures": 0,
+      "log": {
+        "bytes": 2614,
+        "name": "inclusive-source-grounding-ci.log",
+        "sha256": "a2370f8a4dc1b0c93eb23da61a39e5a14e9bbdc2073dd86d48c4e985397cc68c"
+      },
+      "new_grounding_cases_present": 22,
+      "notes": [
+        "The /dev/null pytest configuration emitted an unwritable pytest cache path warning."
+      ],
+      "passing_cases": 1009,
+      "passing_subtests": 26,
+      "skipped": 0,
+      "workflow_step": "Run source-withheld surface cycle and canonical regressions",
+      "xml": {
+        "bytes": 138202,
+        "name": "inclusive-source-grounding-ci.xml",
+        "sha256": "a900e74ac6239adac457cf55a049d3db641fa43543c6ac960fb956571a8b5ea0"
+      }
+    }
+  ]
+}
