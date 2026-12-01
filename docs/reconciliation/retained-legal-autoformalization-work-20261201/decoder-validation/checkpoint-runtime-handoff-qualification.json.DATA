@@ -1,0 +1,43 @@
+{
+  "base": "5a38cf2ece33a4d93d9f44b80525ae21fe25b980",
+  "baseline_red": {
+    "bytes": 1641,
+    "path": "/tmp/LegalIR-1e09801-checkpoint-handoff-PQycK0Xk/checkpoint-baseline/terminal.json",
+    "sha256": "2a36e8d8a1abde8f8e483ad90f404442585f4896ac31f8802c6b0d3103deaabe"
+  },
+  "changed_paths": [
+    "ipfs_datasets_py/logic/formalization/autoencoder/source_checkpoint_continuation_v1.py",
+    "tests/unit/logic/formalization/autoencoder/test_source_checkpoint_continuation_v1.py"
+  ],
+  "corpus_admitted": false,
+  "independent_legal_review": false,
+  "model_execution": false,
+  "native_qualification": false,
+  "numerical_model_loaded": false,
+  "ordinary_added_cases": 2,
+  "ordinary_final": {
+    "bytes": 1600,
+    "path": "/tmp/LegalIR-1e09801-checkpoint-handoff-PQycK0Xk/checkpoint-owning/terminal.json",
+    "sha256": "b7d0035e5219633f293f42146d95117d04d882f4c26f27dde521952a9724251f"
+  },
+  "ordinary_passed": 157,
+  "previous_source_owner_pin": "f51bd50ae082aa6a3b3dcf340e2ebdd34e4e85a2ea5a87999b97b473238f5e80",
+  "producer_pins_not_retagged": true,
+  "tested_files": {
+    "ipfs_datasets_py/logic/formalization/autoencoder/source_checkpoint_continuation_v1.py": {
+      "bytes": 30370,
+      "path": "/tmp/LegalIR-1e09801-checkpoint-handoff-PQycK0Xk/datasets/ipfs_datasets_py/logic/formalization/autoencoder/source_checkpoint_continuation_v1.py",
+      "sha256": "d75e86fa272c1df8ac5d241e038b3ba689ebb9ef0246d0ea78c8aa96bd230dd5"
+    },
+    "tests/unit/logic/formalization/autoencoder/test_source_checkpoint_continuation_v1.py": {
+      "bytes": 41371,
+      "path": "/tmp/LegalIR-1e09801-checkpoint-handoff-PQycK0Xk/datasets/tests/unit/logic/formalization/autoencoder/test_source_checkpoint_continuation_v1.py",
+      "sha256": "a34de3f2cdb03cce68b9d9bc5ba40c8326479a4559fc137576822c116d069db6"
+    }
+  },
+  "tested_patch": {
+    "bytes": 6648,
+    "path": "/tmp/LegalIR-1e09801-checkpoint-handoff-PQycK0Xk/checkpoint-runtime-handoff.forward.patch",
+    "sha256": "71fdbf71f43fbdf2ea75354a75da95a16ac154ce04106092ef2b417f34123c25"
+  }
+}
