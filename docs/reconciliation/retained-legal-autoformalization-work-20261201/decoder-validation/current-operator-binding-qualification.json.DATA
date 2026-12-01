@@ -1,0 +1,143 @@
+{
+  "accounting1_selected": false,
+  "admission_attempted_by_integration": false,
+  "archive_path": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-operator-binding-qualification.json.DATA",
+  "changed_paths": {
+    "scripts/ops/legal_ir/run_owned_validation.py": {
+      "postimage_bytes": 248274,
+      "postimage_oid": "69cfc38b9d2a6600ebb33f4f9a8365dd5b647a29",
+      "postimage_sha256": "09b2975bb97a074ff85ac6b674470554d055dceec8dada3a5acde26a6f3ab6df",
+      "preimage": {
+        "bytes": 243687,
+        "mode": "100644",
+        "oid": "fd919819584079bfe3fc8c07925be87fd328dde0",
+        "sha256": "0967287caf63d999e3fac492d423335141bf85a2610727392afb9cb4b155b900"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py": {
+      "postimage_bytes": 708914,
+      "postimage_oid": "293f34db6b33c2c75b338c7403ed6b3bc7ee1921",
+      "postimage_sha256": "24a790ae077f26ba59991090ccfa1ed415fb4660b7fc0f5ef2d7f03a0e8f574b",
+      "preimage": {
+        "bytes": 692308,
+        "mode": "100644",
+        "oid": "af4b31a1ff618ea93e90021790eab7e0c1795031",
+        "sha256": "63305f3d4a844ce9efe497cc97a2211a6d241b37fdbab3687243a334a199c953"
+      }
+    }
+  },
+  "current_base": "648e284ac2ab3a17464d4dbe0e99d6e9a91674b2",
+  "current_config_paths": [
+    "conftest.py",
+    "pytest.ini",
+    "tests/conftest.py",
+    "tests/unit/conftest.py",
+    "tests/unit/optimizers/conftest.py",
+    "tests/unit/optimizers/logic_theorem_optimizer/conftest.py"
+  ],
+  "current_source_files": 302,
+  "current_tests": {
+    "green": {
+      "Junit": {
+        "bytes": 30280,
+        "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/green/run/junit.xml",
+        "sha256": "6ee1a8ae25564e5d5f3b0733642a38571e26d74b01cbddb4252e3b0e720bbf94"
+      },
+      "collected": 151,
+      "errors": 0,
+      "failed": 0,
+      "passed": 151,
+      "skipped": 0,
+      "terminals": {
+        "collect": {
+          "bytes": 2443,
+          "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/green/collect/terminal.json",
+          "sha256": "4e066bff54d8b61d1561d72ff7522a50f77b340106081b26644af89281e16b56"
+        },
+        "run": {
+          "bytes": 2421,
+          "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/green/run/terminal.json",
+          "sha256": "97abc4dfc9f3b5f6e974cd238230818b2febfd3fee540d80abfd0fd011bd9d8b"
+        }
+      }
+    },
+    "red": {
+      "Junit": {
+        "bytes": 1066,
+        "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/red/run/junit.xml",
+        "sha256": "a1cb3032e5fed8b804f202b35c09d108be0da9975fbcc33591c0a5cb9007faa3"
+      },
+      "collected": 1,
+      "errors": 0,
+      "failed": 1,
+      "passed": 0,
+      "skipped": 0,
+      "terminals": {
+        "collect": {
+          "bytes": 2429,
+          "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/red/collect/terminal.json",
+          "sha256": "1870fbc3a659e87d2ca72dcd4976bf7a6088df7e5bfd72e872ecf48ff4c5d52f"
+        },
+        "run": {
+          "bytes": 2408,
+          "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/red/run/terminal.json",
+          "sha256": "179690cbf15e651e71d1bedd2bbc59767b9d0da399be4c398c7b199b1953524c"
+        }
+      }
+    },
+    "red-confirmed": {
+      "Junit": {
+        "bytes": 2153,
+        "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/red-confirmed/run/junit.xml",
+        "sha256": "a8f8233912080d4c5e3089027b5e4b161747c24915c1fec7b283ba1af45e8a39"
+      },
+      "collected": 1,
+      "errors": 0,
+      "failed": 1,
+      "passed": 0,
+      "skipped": 0,
+      "terminals": {
+        "collect": {
+          "bytes": 2488,
+          "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/red-confirmed/collect/terminal.json",
+          "sha256": "e9cb1e9eeff87a8a5cb0523320899ae8c08a71e6afd30ee2e35cccb1818079d9"
+        },
+        "run": {
+          "bytes": 2467,
+          "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/red-confirmed/run/terminal.json",
+          "sha256": "630c9d011de7c5db7701e359fc3303e8094c2fde02c963faece7b0f5ca99262c"
+        }
+      }
+    }
+  },
+  "decoder51_selected": false,
+  "live_worker_configuration_seeded": false,
+  "model_or_native_run": false,
+  "operator_binding_pair_set_in_integration_environment": false,
+  "original150_same_order_freshly_run": true,
+  "prior_private_source_files_missing_on_current": [
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/grouped_policy.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_scoped_credit.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/relational_assessment.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/relational_trial.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/sampled_action.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/teacher_prefix.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/teacher_relational.py"
+  ],
+  "private_qualification": {
+    "bytes": 16224,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/published116-normal-preflight-v01-xsbljgdt/operator-binding-normal-preparation-v01-qofcr9ms/closed-actual-operator-binding-normal-RED1-GREEN150-v01.json",
+    "sha256": "24beef2cf283ab1443965f2a7b3ebe95d74e85665468a6d855449c36fbe82b26"
+  },
+  "schema": "current-owned-validation-operator-binding-qualification/v1",
+  "sealed_handoff": {
+    "bytes": 6214,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/operator-binding-discovery-private-v01-wby0w6q5/sealed-qualified-operator-binding-discovery-handoff-v01.json",
+    "sha256": "234df738fdc9c369b01e0a439fd29cadaabcd0ac221d5158823e606fa5246c77"
+  },
+  "source_projection": {
+    "bytes": 83926,
+    "path": "/tmp/LegalIR-648e-operator-binding-integration-SQ7OcAxi/current-source-projection-green.json",
+    "sha256": "37a5d3f126acbe58269949217299760056d69b471fff8d885d4c478662793091"
+  }
+}
