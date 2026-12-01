@@ -1,0 +1,23 @@
+# Decoder existing-owner handoff v69
+
+The coordination transport workaround now works through the **existing Codex daemon**. The reviewed two-file validation patch was durably queued to the original coordinator session `01a0f851-65f0-7c11-b737-07a24c5090ea` as message `01a2306a-47be-7151-a195-356e9d32441c`. The CLI returned zero with an explicit queued-message receipt, no warning, and its owned process group closed. No server restart, replacement coordinator, new thread or second queue was created.
+
+Use the supported CLI fallback for a known failed-before-delivery MCP route:
+
+```bash
+codex queue --thread "$COORDINATOR_UUID" --message "$REVIEW_HANDOFF" --resume
+```
+
+Select the exact existing session UUID and a concrete review handoff. Preserve the returned message ID. A successful queue exit does not prove resume, acknowledgement or integration: the CLI can warn about a failed resume and still return success. Do not resend after an ambiguous result. [Official queue documentation](https://learn.chatgpt.com/docs/developer-commands#codex-queue)
+
+Readback uses the public app-server `thread/read` metadata and latest `thread/turns/list` summary through the existing Unix WebSocket endpoint `/home/barberb/.codex/app-server-control/app-server-control.sock`. The installed client is `websockets`16.0. `thread/read` used `includeTurns=false`; the turn query was limited to one summary. This recovered observation without reading thread database files directly or loading full history. The first raw-JSONL proxy attempt timed out; it remains preserved. Current Unix control transport expects WebSocket framing, confirmed in the official server implementation. [Official metadata-read documentation](https://learn.chatgpt.com/docs/app-server#read-a-stored-thread-without-resuming)
+
+Actual readback reports coordinator status `systemError`. The resumed turn `01a2306a-47c5-7f90-a448-7c4d154d9535` is **failed**, with `codexErrorInfo=cyberPolicy`: the automatic check reported possible cybersecurity risk. This is an actual rejection, not a live wait or a transport observation timeout. Automatic retries stopped. The exact 2,354-byte handoff matches the user-message content of that resumed turn (SHA256 `8ecdafc2fb305215ca444dab6e6b0c73463ae918873e993dd88966bd39145747`), proving delivery to the original session. Current queue-entry state was not separately read. There is no integration acknowledgement or canonical adoption. Resolve the rejection through the existing review route; no fork, policy change or replacement owner is selected.
+
+This recovery concerns Codex coordination. It changes no `ipfs_accelerate_py` supervisor database backend and opens no legal DuckDB store. No canonical Source mutation, resource grant, decoder training or scientific acceptance is inferred.
+
+The private validation patch retains its **114 normal local unit passes** (61 new, 42 capacity, 11 legacy). No tests were repeated during this recovery. Current-preimage adoption remains with the original integration owner. The reusable trusted JOB/BINDING configuration and invocation are documented in [handoff v67](/tmp/decoder-training-operator-handoff-v67.md). [Qualification](/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/closed-actual-normal114-v01.json) · [Actual recovery, queue and readback receipts](/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/existing-coordinator-route-recovery-closeout-v02.json)
+
+All 11 study designs and 21 null scientific receipt fields are unchanged. Legal populations, decoder/teacher assets, recipes, thresholds, seeds, funded resources and real fidelity/cost/retention/portability measurements remain separate selections or evidence. The full research goal is incomplete.
+
+[Manifest v434](/tmp/decoder-training-experiment-manifest-v434.json) · [Maintained plan](/tmp/decoder-training-integration-plan.md)

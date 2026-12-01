@@ -1,0 +1,54 @@
+{
+  "Source_code_blob_import_or_model_or_project_test_execution": false,
+  "actual_first_unbundle_exit_code": 0,
+  "actual_missing_commit_observation_exit_code": 128,
+  "all_commands_zero_except_expected_preimport_absence": true,
+  "all_own_commands_terminal": true,
+  "bundle": {
+    "bytes": 18550,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/current5bb-integration-after-d6.bundle",
+    "sha256": "6de7091ac5369875ae28095ae07cc06587a7fd117a4204d6e67d89195536bd55"
+  },
+  "canonical_source_or_network_or_shared_Git_mutation_or_push": false,
+  "commands": {
+    "bytes": 9943,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-transport-acceptance-v01-na3aa8xf/owned-consumer-Git-commands.json",
+    "sha256": "ba0fa6100e350186316e85d8a5705ab1e320e08c8b6bd1a4f6dfeb81528ef140"
+  },
+  "commit": "44f0f71bbd5127a4a545eceb0eb70b2fd04511f5",
+  "complete_flat_tree_and_commit_bytes_match_producer": true,
+  "consumer_alternates": [
+    "/tmp/LegalIR-0afc-final-tokenizer-identity-0iboaxj9/publication/datasets.git/objects",
+    "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/private-bundle-custody-v01-HhV8W5Tm/custody.git/objects"
+  ],
+  "consumer_git_store": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-transport-acceptance-v01-na3aa8xf/consumer.git",
+  "consumer_requires_public_and_old_private_prerequisite_objects": true,
+  "live_handles": [],
+  "new_commit_absent_before_import": true,
+  "new_commit_present_after_import": true,
+  "normal_current_decoder_source_and_resource_binding_selected": false,
+  "ordered_parents": [
+    "5bb84c1d0d207bd5406dcfb1f04c84ff11a61325",
+    "d6a880c2c52c23523566580960a43cb5737edcff"
+  ],
+  "producer_object_store_not_a_consumer_alternate": true,
+  "result_commit_metadata": {
+    "bytes": 406,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-transport-acceptance-v01-na3aa8xf/08-consumer-result-commit.stdout",
+    "sha256": "d4222de3bd32f8c1fe31a85d4456510ecbe74132bd291c9278d92a7ebb07707b"
+  },
+  "result_tree_metadata": {
+    "bytes": 6242199,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-transport-acceptance-v01-na3aa8xf/07-consumer-result-tree.stdout",
+    "sha256": "daf40a43182299c77191455bbb2d2341f8a100913c277bb6db1c42c054ae726d"
+  },
+  "schema": "private-current5bb-supplemental-transport-acceptance/v1",
+  "self_contained_object_closure_or_current_Source_claimed": false,
+  "status": "ACTUAL_ISOLATED_CONSUMER_UNBUNDLE_PASSED",
+  "transport_descriptor": {
+    "bytes": 3083,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/current5bb-incremental-transport-v01.json",
+    "sha256": "77a50a795bd5866a38c520446c8ba59453b5cf3c60991753f1801a9156015782"
+  },
+  "tree": "71e33c9ef31a5a43cd8a0b99797015bc3309aed3"
+}

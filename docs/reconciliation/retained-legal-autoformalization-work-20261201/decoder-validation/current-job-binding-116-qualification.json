@@ -1,0 +1,44 @@
+{
+  "base": "ff3c8e6f04a140fe2f21c0da45dfa381a8d1430a",
+  "changed_paths": [
+    "scripts/ops/legal_ir/run_owned_validation.py",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py"
+  ],
+  "configured_production_resource_binding": false,
+  "decoder51_executed": false,
+  "green": {
+    "bytes": 20920,
+    "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/qualified-binding-116/terminal.json",
+    "sha256": "0cc641176f02f51cc65f4417697b87cf53d79a698390920475f0d1f26998f81c"
+  },
+  "native_passed": 0,
+  "ordinary_passed": 116,
+  "prior_root_boundary_opened": 1,
+  "red": {
+    "bytes": 1709,
+    "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/baseline-prepared-root-identity/terminal.json",
+    "sha256": "67a91dae21917fee2bb6bae85965da95d5ceaebbd33e1379687624af7094c1df"
+  },
+  "selector_roster": {
+    "bytes": 19180,
+    "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/current-exact-roster.json",
+    "sha256": "1ef79a5b2ce2eb1f5c0da72e4500586d974fe1c52c2ce70ea0dcddbe4a00e546"
+  },
+  "tested_files": {
+    "scripts/ops/legal_ir/run_owned_validation.py": {
+      "bytes": 243687,
+      "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/datasets/scripts/ops/legal_ir/run_owned_validation.py",
+      "sha256": "0967287caf63d999e3fac492d423335141bf85a2610727392afb9cb4b155b900"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py": {
+      "bytes": 692308,
+      "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/datasets/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py",
+      "sha256": "63305f3d4a844ce9efe497cc97a2211a6d241b37fdbab3687243a334a199c953"
+    }
+  },
+  "tested_patch": {
+    "bytes": 42035,
+    "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/job-binding.forward.patch",
+    "sha256": "db48169509c2bf5e5b9898d131a88e4d5637ebf1e5bd68f7cb6795f13e2c9ebc"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "base": "2638a4587f8952bb7fefe55bdf42f5150bbc1e7c",
+  "baseline_accepted_stale_callback_result": 2,
+  "broader_timeout": {
+    "bytes": 2372,
+    "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/green-reviewed-source-and-aggregate/terminal.json",
+    "sha256": "9482a76499ba477b64a0fe3d31af0d47b6ce4a0cdd4f3b60c1013b90004d72ce"
+  },
+  "changed_paths": [
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_structured_retrieval.py"
+  ],
+  "green": {
+    "green-reviewed-rich-v2": {
+      "case_ids": [
+        "test_rich_context_excludes_shared_family_and_dependency_lineage[example-family-query-component]",
+        "test_rich_context_excludes_shared_family_and_dependency_lineage[query-family-training-component]",
+        "test_rich_context_refuses_whole_dispatch_instead_of_truncating_ast_or_definition",
+        "test_rich_context_replays_current_review_revocation_before_dispatch",
+        "test_rich_context_requires_complete_permitted_governing_definition",
+        "test_rich_context_retains_full_reviewed_ast_sources_roles_and_governing_definition",
+        "test_rich_query_cannot_carry_a_reference_target[canonical_ir]",
+        "test_rich_query_cannot_carry_a_reference_target[formal_embedding]",
+        "test_rich_query_cannot_carry_a_reference_target[reference]",
+        "test_rich_query_cannot_carry_a_reference_target[source_spans]",
+        "test_rich_query_cannot_carry_a_reference_target[target_hint]",
+        "test_rich_retrieval_cannot_replace_source_index_or_neighbor_population[duplicate_neighbor]",
+        "test_rich_retrieval_cannot_replace_source_index_or_neighbor_population[extra_authority]",
+        "test_rich_retrieval_cannot_replace_source_index_or_neighbor_population[index_pin]",
+        "test_rich_retrieval_cannot_replace_source_index_or_neighbor_population[source_pin]",
+        "test_rich_retrieval_cannot_replace_source_index_or_neighbor_population[unknown_neighbor]",
+        "test_rich_v2_checks_query_and_selection_changes_on_callback_exit[queries]",
+        "test_rich_v2_checks_query_and_selection_changes_on_callback_exit[selections]",
+        "test_rich_v2_preserves_callback_error_when_inputs_remain_current"
+      ],
+      "source": {
+        "bytes": 573654,
+        "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/actual-green-frozen-source.json",
+        "sha256": "69ee93e9375b4f28dbe65197fe2538c7caa71276a6172b30bdc967dd01b05d86"
+      },
+      "terminal": {
+        "bytes": 2934,
+        "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/green-reviewed-rich-v2/terminal.json",
+        "sha256": "68dbb39f13503b99ccf72287297cef63ddf1191f7f44f2ae563e76d1446a35db"
+      }
+    },
+    "green-reviewed-rich-v3": {
+      "case_ids": [
+        "test_rich_v3_checks_query_and_selection_changes_on_callback_exit[queries]",
+        "test_rich_v3_checks_query_and_selection_changes_on_callback_exit[selections]",
+        "test_rich_v3_complete_mixed_ast_and_governing_definition_reach_target_free_context",
+        "test_rich_v3_current_review_revocation_blocks_before_or_after_callback[False]",
+        "test_rich_v3_current_review_revocation_blocks_before_or_after_callback[True]",
+        "test_rich_v3_explicit_dispatch_refuses_binding_domain_relabel[v2-v3]",
+        "test_rich_v3_explicit_dispatch_refuses_binding_domain_relabel[v3-v2]",
+        "test_rich_v3_preserves_callback_error_when_inputs_remain_current",
+        "test_rich_v3_preserves_target_free_source_selection_and_complete_budget_guards[budget]",
+        "test_rich_v3_preserves_target_free_source_selection_and_complete_budget_guards[index]",
+        "test_rich_v3_preserves_target_free_source_selection_and_complete_budget_guards[neighbor]",
+        "test_rich_v3_preserves_target_free_source_selection_and_complete_budget_guards[source]",
+        "test_rich_v3_preserves_target_free_source_selection_and_complete_budget_guards[target]"
+      ],
+      "source": {
+        "bytes": 573654,
+        "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/actual-green-frozen-source.json",
+        "sha256": "69ee93e9375b4f28dbe65197fe2538c7caa71276a6172b30bdc967dd01b05d86"
+      },
+      "terminal": {
+        "bytes": 2480,
+        "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/green-reviewed-rich-v3/terminal.json",
+        "sha256": "79ac489b23f1369659221aad4176079bde67f1a3a7e4e549ce413a586208d3b3"
+      }
+    }
+  },
+  "native_passed": 0,
+  "ordinary_passed": 32,
+  "red": {
+    "case_ids": [
+      "test_rich_v2_checks_query_and_selection_changes_on_callback_exit[queries]",
+      "test_rich_v2_checks_query_and_selection_changes_on_callback_exit[selections]",
+      "test_rich_v2_preserves_callback_error_when_inputs_remain_current",
+      "test_rich_v3_checks_query_and_selection_changes_on_callback_exit[queries]",
+      "test_rich_v3_checks_query_and_selection_changes_on_callback_exit[selections]",
+      "test_rich_v3_preserves_callback_error_when_inputs_remain_current"
+    ],
+    "source": {
+      "bytes": 573567,
+      "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/actual-red-frozen-source.json",
+      "sha256": "0fe2fa4c16bbfad17bb5449d00083da1d10c7396cfda9a3f2e447604bb18392b"
+    },
+    "terminal": {
+      "bytes": 2454,
+      "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/baseline-rich-v2/terminal.json",
+      "sha256": "8e215e529e1267451d895d1e58dff573f4dd2b9bfa3eb5a1d7721530841b760a"
+    }
+  },
+  "runtime_or_legal_authority_established": false,
+  "tested_files": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": {
+      "bytes": 92002,
+      "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py",
+      "sha256": "56a7b3862102223770848f90060b8416d3fe6eefae76dfc80c3dd36dbbff2011"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_structured_retrieval.py": {
+      "bytes": 85694,
+      "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/datasets/tests/unit/optimizers/logic_theorem_optimizer/test_legal_structured_retrieval.py",
+      "sha256": "a8d03cfc4562eaea8f88ddce5b2974c1996699c8e0959e8eaabb35089f16f53c"
+    }
+  },
+  "tested_patch": {
+    "bytes": 2836,
+    "path": "/tmp/LegalIR-2638-rich-v2-closing-fence-qcew19kz/rich-v2.callback.forward.patch",
+    "sha256": "8ebc02c36dad27da1b2c23dc5373d16f7398aeb60c59542ec0cf957a3b18b399"
+  }
+}

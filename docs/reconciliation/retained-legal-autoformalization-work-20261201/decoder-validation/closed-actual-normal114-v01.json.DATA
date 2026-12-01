@@ -1,0 +1,300 @@
+{
+  "schema": "private-ordinary-job-binding-closed-normal114/v1",
+  "status": "ACTUAL_PRIVATE_NORMAL_114_PASS_ALL_SELECTED_PHASES_CLOSED",
+  "groups": [
+    61,
+    42,
+    11
+  ],
+  "actual_unique_passed": 114,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "exact_disjoint_union": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/exact-disjoint-union114.json",
+    "bytes": 19307,
+    "sha256": "b40e95c491e4d79da24423315a50dfc32eeaafd3448844186b260f04879c4ddd"
+  },
+  "cohorts": [
+    {
+      "passed": 61,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "collection": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/collect/exact-collected-roster.json",
+        "bytes": 12623,
+        "sha256": "a8e91efb7ac5b2dfab841cd8ec3ed7f0206a46c29045ad60590af963d5af63a1"
+      },
+      "actual_JUnit_verified_roster": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/run/exact-actual-roster.json",
+        "bytes": 10203,
+        "sha256": "fa65f1b749007c5bc828161e19b4895c533fbdc45e97ed1c1e66ae8003c73264"
+      }
+    },
+    {
+      "passed": 42,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "collection": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/cap-collect/exact-collected-roster.json",
+        "bytes": 8579,
+        "sha256": "f2e82b3c87f7694ddd911b3ed3473bb663ce5b02bf2a2d3a6cc8b134747794c7"
+      },
+      "actual_JUnit_verified_roster": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/cap-run/exact-actual-roster.json",
+        "bytes": 7191,
+        "sha256": "05367c25479b3bf489967d9904f746eb08319c2456c6a7318565e108f6e76b6a"
+      }
+    },
+    {
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "collection": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/legacy-collect/exact-collected-roster.json",
+        "bytes": 2671,
+        "sha256": "8609b8d1b96614aa91a455c0c58a22f42eae2de22703bf07995da9a807d3e6be"
+      },
+      "actual_JUnit_verified_roster": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/legacy-run/exact-actual-roster.json",
+        "bytes": 2227,
+        "sha256": "11e2f8bbe7a501d9d339a05e7a34b8d463bc41880bc96b8e27704a3ea8486882"
+      }
+    }
+  ],
+  "phases": {
+    "collect": {
+      "terminal": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/collect/terminal.json",
+        "bytes": 2869,
+        "sha256": "3a9da391d728bb06bf5239b6c4785908161a90390bafd633e630734ad8a78709"
+      },
+      "PID_birth_session": {
+        "birth_ticks": 512240000,
+        "pgrp": 943617,
+        "pid": 943617,
+        "ppid": 943616,
+        "session": 943617,
+        "state": "R"
+      },
+      "elapsed_seconds": 3.481787537224591,
+      "rc": 0,
+      "reaped": true,
+      "group_session_empty": true,
+      "source_unchanged": true
+    },
+    "run": {
+      "terminal": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/run/terminal.json",
+        "bytes": 2848,
+        "sha256": "a50fe9d6717b80df4af80032106414082c2eae20dd0b11b9959aaced3a14fec8"
+      },
+      "PID_birth_session": {
+        "birth_ticks": 512242608,
+        "pgrp": 947958,
+        "pid": 947958,
+        "ppid": 947957,
+        "session": 947958,
+        "state": "R"
+      },
+      "elapsed_seconds": 6.839359442703426,
+      "rc": 0,
+      "reaped": true,
+      "group_session_empty": true,
+      "source_unchanged": true
+    },
+    "cap-collect": {
+      "terminal": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/cap-collect/terminal.json",
+        "bytes": 2894,
+        "sha256": "408d5b2c9fdb90f58f4b78be4cffaf547367a4cc62a9d89c4edf2c0901244a02"
+      },
+      "PID_birth_session": {
+        "birth_ticks": 512245430,
+        "pgrp": 952916,
+        "pid": 952916,
+        "ppid": 952907,
+        "session": 952916,
+        "state": "R"
+      },
+      "elapsed_seconds": 3.5237325578927994,
+      "rc": 0,
+      "reaped": true,
+      "group_session_empty": true,
+      "source_unchanged": true
+    },
+    "cap-run": {
+      "terminal": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/cap-run/terminal.json",
+        "bytes": 2870,
+        "sha256": "9aee649820a3b5922a33be90cf8398de526531ed44e395550ca26e73b3dc0c63"
+      },
+      "PID_birth_session": {
+        "birth_ticks": 512247279,
+        "pgrp": 956311,
+        "pid": 956311,
+        "ppid": 956310,
+        "session": 956311,
+        "state": "R"
+      },
+      "elapsed_seconds": 7.148730746470392,
+      "rc": 0,
+      "reaped": true,
+      "group_session_empty": true,
+      "source_unchanged": true
+    },
+    "legacy-collect": {
+      "terminal": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/legacy-collect/terminal.json",
+        "bytes": 2912,
+        "sha256": "92570705d6c08a08cea90bbe06e8e29bae140e402b9a27561a7f73dae468caa8"
+      },
+      "PID_birth_session": {
+        "birth_ticks": 512249903,
+        "pgrp": 960687,
+        "pid": 960687,
+        "ppid": 960686,
+        "session": 960687,
+        "state": "R"
+      },
+      "elapsed_seconds": 3.3834760142490268,
+      "rc": 0,
+      "reaped": true,
+      "group_session_empty": true,
+      "source_unchanged": true
+    },
+    "legacy-run": {
+      "terminal": {
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/legacy-run/terminal.json",
+        "bytes": 2888,
+        "sha256": "cbf749fd79c7e58b09c76df97adc9a527e16d5f0abf3c436f1f5102fea6d284a"
+      },
+      "PID_birth_session": {
+        "birth_ticks": 512251878,
+        "pgrp": 965993,
+        "pid": 965993,
+        "ppid": 965992,
+        "session": 965993,
+        "state": "R"
+      },
+      "elapsed_seconds": 3.991104818880558,
+      "rc": 0,
+      "reaped": true,
+      "group_session_empty": true,
+      "source_unchanged": true
+    }
+  },
+  "artifact_resolution": "Each terminal recursively pins exact stdout/stderr/JUnit and before/after source snapshots; no logs duplicated. Rosters were parsed against JUnit and exact collection order.",
+  "exact_argv_environment": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/ready-direct-pytest-commands.json",
+    "bytes": 41610,
+    "sha256": "8b7570a929fa678ca8779a933dbc83b4ca884881c6ec58f0e44f50434c2b1132"
+  },
+  "stdlib_custody_recorder": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/record-direct-normal-phase.py",
+    "bytes": 7553,
+    "sha256": "17dfce32fbbe65c36139bfe61ddd55633c008887361c0586bd82126e9344af30"
+  },
+  "source309": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/ready-source-manifest.json",
+    "bytes": 132342,
+    "sha256": "db6053fe3753e1c45add0f7ae1ea2e6bf209f852d9bf517682589cd6b7885f56"
+  },
+  "source309_bytes": 15813097,
+  "all6_pre_post_arrays_identical": true,
+  "common_array_sha256": "40f4569412bfa8f8f724dbbe8ea9cfe9171fb66430e19f7eb0dd41515c36ea33",
+  "initial_before": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/collect/source-before.json",
+    "bytes": 56846,
+    "sha256": "40f4569412bfa8f8f724dbbe8ea9cfe9171fb66430e19f7eb0dd41515c36ea33"
+  },
+  "final_after": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/legacy-run/source-after.json",
+    "bytes": 56846,
+    "sha256": "40f4569412bfa8f8f724dbbe8ea9cfe9171fb66430e19f7eb0dd41515c36ea33"
+  },
+  "two_authenticated_repair_rows": [
+    {
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/runtime_telemetry.py",
+      "bytes": 53075,
+      "sha256": "542f705867b93fcb138a117e1f5c97a144ad6635dc92c37bc5034eee5065ef63",
+      "held_source": "/tmp/LegalIR-ff317-ordinary-v5-cap42-k06izQ2L/candidate/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/runtime_telemetry.py",
+      "role": "authenticated_held_cap42_eager_dependency",
+      "authentication_row": {
+        "bytes": 53075,
+        "full9": {
+          "st_ctime_ns": "1796085653607106921",
+          "st_dev": "66306",
+          "st_gid": "1000",
+          "st_ino": "85627716",
+          "st_mode": "33204",
+          "st_mtime_ns": "1796085653607106921",
+          "st_nlink": "1",
+          "st_size": "53075",
+          "st_uid": "1000"
+        },
+        "sha256": "542f705867b93fcb138a117e1f5c97a144ad6635dc92c37bc5034eee5065ef63"
+      }
+    },
+    {
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_source_lease.py",
+      "bytes": 10375,
+      "sha256": "42e9f07d0d458177079269d9f495f0b70512180c1adc2f7fe0bfdb05518a12f9",
+      "held_source": "/tmp/LegalIR-ff317-ordinary-v5-cap42-k06izQ2L/candidate/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_source_lease.py",
+      "role": "authenticated_held_cap42_eager_dependency",
+      "authentication_row": {
+        "bytes": 10375,
+        "full9": {
+          "st_ctime_ns": "1796085653593106799",
+          "st_dev": "66306",
+          "st_gid": "1000",
+          "st_ino": "85627667",
+          "st_mode": "33204",
+          "st_mtime_ns": "1796085653593106799",
+          "st_nlink": "1",
+          "st_size": "10375",
+          "st_uid": "1000"
+        },
+        "sha256": "42e9f07d0d458177079269d9f495f0b70512180c1adc2f7fe0bfdb05518a12f9"
+      }
+    }
+  ],
+  "repair_seal": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/dependency-repair-pre-retry-seal.json",
+    "bytes": 4304,
+    "sha256": "e8b91b63269ea3d15bd130687eef8ffd3a728aedcff112deb68ce2d5e8fa8752"
+  },
+  "final_static_review": {
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/independent-final-two-post-static-review-v02.json",
+    "bytes": 4143,
+    "sha256": "3d4423288742b03f9babb1912cb66c1bc6cc79dfac09655686e5a0d99a05d877"
+  },
+  "history": {
+    "first_collection_rc4_zero_tests": {
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/actual-normal-collection-failure-v01.json",
+      "bytes": 6869,
+      "sha256": "faaab4e09e2e5b7dfaa1cecaca7ea78c1ae3ebc6d9bc8aec65de2d7985969c91"
+    },
+    "pre_pytest_pin_stop": {
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/installation-pin-stop-v01.json",
+      "bytes": 1491,
+      "sha256": "309ec6e0e3780c416da169060d8cb5e9cbff1b85a8387f67e68d318ceb20d830"
+    },
+    "original307": {
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/ready-source-manifest.json",
+      "bytes": 127563,
+      "sha256": "4ef68c0c2d52645e5cdfad8e3c83c3e5ff1237dc0cda160cf67475f5dd96cc7b"
+    },
+    "aggregate_correction": {
+      "retained307_top_bytes": 15713674,
+      "correct_sum_of_individually_correct307rows": 15749647,
+      "revised309_total_correct": true
+    }
+  },
+  "limits": "Each phase: existing normal Python -m pytest/config/conftests; CPU affinity0; 600s wall+5s TERM/KILL; CPU540soft/541hard; AS8GiB; file16MiB; core0; explicit offline/noinstall/curated PATH +actual usersite. Exact argv/env in linked recipe.",
+  "closure": "All6 leaders reaped, own groups/sessions empty; tool sessions7301/2597/26467/51032/15902/53468 terminal0. No live owned handle. No further execution after11PASS.",
+  "scope": "Model-free PRIVATE unit tests: actual preparation, readonly policy inspection, actual reservation constructor; auto/legacy routing stops at owner.open sentinel before admission/Popen. No resource grant/live task/owner binding/SourceLease/DB/model/weights/Root51/canonical Source/network fetch/Git mutation/publication claim. Root retains integration/adoption/runtime ownership."
+}

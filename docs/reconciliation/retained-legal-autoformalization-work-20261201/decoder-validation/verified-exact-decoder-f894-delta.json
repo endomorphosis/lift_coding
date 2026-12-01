@@ -1,0 +1,31 @@
+{
+  "bundle": {
+    "bytes": 50088,
+    "path": "/tmp/LegalIR-decoder-history-archive-kasn3xl2/decoder-f894-nine-object-successor.bundle",
+    "sha256": "58104c3a45a5c646f0906dfd77ddff7927d5e7e8f465d88896a528bca4ecb22f"
+  },
+  "commit": "3ed16770c9df96f0246cf08721dc6edc8fb6340d",
+  "decoder_current_run_qualified": false,
+  "earlier_thin_pack_rejected_without_delta_bases": {
+    "bytes": 87578,
+    "path": "/tmp/LegalIR-decoder-history-archive-kasn3xl2/private-delta-git.stderr",
+    "sha256": "fd1b8c3298e7aba32846b2e10aee1cc8cd10250d3dbb6e0584021d8e0db69acc"
+  },
+  "objects": {
+    "0ac387d84b19ab4a7d3217c9ad8b097ddd024bb9": "tree",
+    "10fbe6452bcc9c43e4bbc119bec9cb9454dd388a": "tree",
+    "3ed16770c9df96f0246cf08721dc6edc8fb6340d": "commit",
+    "512eea81d66dedd67e241843f34aa6022003f446": "tree",
+    "86e584dddc41f0a4d3dcf5b7028807958bbe4108": "tree",
+    "9c8d5da4aee0df4d142f1ccee3c609af69a3e77b": "tree",
+    "b84a4a3f2e6988d96184cee30f03bbfa7c6bd990": "tree",
+    "c3c2d926c43ce612e50ebca7388f9c018c93a8b3": "tree",
+    "e04163c7330071501c5ccd232ad5abfec34cd364": "tree"
+  },
+  "pack_object_types_and_bytes_checked_without_alternates": true,
+  "parents": [
+    "f8942087d8b829f3603c10bbdea016ecd87fc481",
+    "44f0f71bbd5127a4a545eceb0eb70b2fd04511f5"
+  ],
+  "prerequisites_required_for_full_history": true
+}

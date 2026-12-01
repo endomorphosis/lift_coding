@@ -1,0 +1,155 @@
+{
+  "accelerate_unchanged": true,
+  "all4_remote_main_exact": true,
+  "all_owned_publication_commands_closed": true,
+  "archives_retained": {
+    "docs/reconciliation": [
+      "040000",
+      "tree",
+      "1d60f7987b7e91447eae296b28d4e94f38531840"
+    ]
+  },
+  "commands": {
+    "bytes": 15116,
+    "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/publication/actual-owned-normal-FF-commands.json",
+    "sha256": "b56f9159fa558475f9c5115b7ff0070f7a022633e76f6f9da6870a0ab1b64e51"
+  },
+  "error": null,
+  "exact_code_blobs": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1220629,
+      "mode": "100644",
+      "oid": "e660ea16c2da9d786a41f89a79f24d5486e58991",
+      "sha256": "ea81aaefd66786212513348f22a15ce910ae0c67b16d42bc757539d053aaac91"
+    },
+    "scripts/ops/legal_ir/run_owned_validation.py": {
+      "bytes": 243687,
+      "mode": "100644",
+      "oid": "fd919819584079bfe3fc8c07925be87fd328dde0",
+      "sha256": "0967287caf63d999e3fac492d423335141bf85a2610727392afb9cb4b155b900"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py": {
+      "bytes": 692308,
+      "mode": "100644",
+      "oid": "af4b31a1ff618ea93e90021790eab7e0c1795031",
+      "sha256": "63305f3d4a844ce9efe497cc97a2211a6d241b37fdbab3687243a334a199c953"
+    }
+  },
+  "force_used": false,
+  "fresh_origin_main": {
+    "accelerate": "3826e8b997ac849bbc022e27b33dabb96c6c7499",
+    "datasets": "33a9c76e25615a32d14f2a1567993b264cdbe906",
+    "hallucinate": "dae8a2b971a9b955696e6589a35f2a3d09a86c63",
+    "root": "65f2ac10d82c016ab484f65636d0a431f029142b"
+  },
+  "hosted_CI_observed": false,
+  "intended_gitlinks": {
+    "hallucinate": {
+      "ipfs_accelerate_py": [
+        "160000",
+        "commit",
+        "3826e8b997ac849bbc022e27b33dabb96c6c7499"
+      ],
+      "ipfs_datasets_py": [
+        "160000",
+        "commit",
+        "33a9c76e25615a32d14f2a1567993b264cdbe906"
+      ]
+    },
+    "root": {
+      "JevOps": [
+        "160000",
+        "commit",
+        "810e8bd91b14fd945e086840ccd0e2874a7910c3"
+      ],
+      "Mcp-Plus-Plus": [
+        "160000",
+        "commit",
+        "33c0c56e9423e11945837657e3a82fe865c60f91"
+      ],
+      "external/ipfs_accelerate": [
+        "160000",
+        "commit",
+        "3826e8b997ac849bbc022e27b33dabb96c6c7499"
+      ],
+      "external/ipfs_datasets": [
+        "160000",
+        "commit",
+        "33a9c76e25615a32d14f2a1567993b264cdbe906"
+      ],
+      "external/ipfs_kit": [
+        "160000",
+        "commit",
+        "b15442e490dc39d046a911ea663c73c99ed3c755"
+      ],
+      "external/meta-wearables-dat-android": [
+        "160000",
+        "commit",
+        "f4371bc9f90249d51eb07d7f8a61e8d829294f16"
+      ],
+      "external/meta-wearables-dat-ios": [
+        "160000",
+        "commit",
+        "bbae597cd1c748cd29b9375a1624a8d75b1c9e14"
+      ],
+      "hallucinate_app": [
+        "160000",
+        "commit",
+        "dae8a2b971a9b955696e6589a35f2a3d09a86c63"
+      ],
+      "swissknife": [
+        "160000",
+        "commit",
+        "453a30b01e62b6acdd1c54070821dbacfbf7908e"
+      ]
+    }
+  },
+  "normal_fast_forward_steps": [
+    "datasets",
+    "hallucinate",
+    "root"
+  ],
+  "original_root_writes": false,
+  "prepared_targets": {
+    "accelerate": "3826e8b997ac849bbc022e27b33dabb96c6c7499",
+    "datasets": "33a9c76e25615a32d14f2a1567993b264cdbe906",
+    "hallucinate": "dae8a2b971a9b955696e6589a35f2a3d09a86c63",
+    "root": "65f2ac10d82c016ab484f65636d0a431f029142b"
+  },
+  "preserved_Root_archive_commits": [
+    "2ff68d92e55880df279a7a91ca5760d117b0aac3",
+    "70fab7b1e1f302d1437a26a6a2c797b0c2dec9f2",
+    "b9855143970375ca26e4f1b83f9e72c088666334",
+    "30d2d953582e16b25db19846cb0ae9940aae26d3",
+    "c6690c6b716f78c9b8a72cf283e7b414cbc9fda6",
+    "b2f6297bcd109aafb851e6f58538000cf73bd0c8",
+    "48af6ed1430c245ff93feb8255f2e66e1ce9f4a3",
+    "feedf82a51955f3b18625c85567365a36644e82c",
+    "5de6b9128b7884e95b199f607b26d4fb79e61e8c",
+    "347dd47cf04d372212f60ce7522b0e39383234c7",
+    "fb1c8429e9c1099a4c5d67528f8b2dd74281f9ca",
+    "ae646d93ab42a234157d55997f3f10345c24381a",
+    "db89fd96eace7392a56141d871f13c3b65b8006b",
+    "9d6cb6ca5db25d125ced5e17e44215d727f4a1b4",
+    "31b302ce2def9da41c4ba6d8cc468d2734d77722",
+    "1d43618a2895c566a6d884c1667b517c230458af"
+  ],
+  "prior_origin_main": {
+    "accelerate": "3826e8b997ac849bbc022e27b33dabb96c6c7499",
+    "datasets": "ff3c8e6f04a140fe2f21c0da45dfa381a8d1430a",
+    "hallucinate": "36eee4a5215447dc3d0a9476a0478f52a246d843",
+    "root": "83740e41cec374ebd4b94a648d4bfd4aafa3c7fb"
+  },
+  "qualification": {
+    "bytes": 1925,
+    "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/actual-current-job-binding-116-closed.json",
+    "sha256": "adbec3d51fc7fbb4a6c74382b4fa9d4140eb64da12a6b8b1972adee54f21b989"
+  },
+  "selected_plan": {
+    "bytes": 7622,
+    "path": "/tmp/LegalIR-ff3c-existing-job-binding-9ywlg7j7/publication/READY-job-binding-normal-FF.json",
+    "sha256": "6c7bf4a79ec3cdfc09fcf682255e673b23e14891239fa4ec282c81fc3fc3d672"
+  },
+  "terminal_returncode": 0,
+  "unit": "Publish pinned ordinary validation job preparation"
+}

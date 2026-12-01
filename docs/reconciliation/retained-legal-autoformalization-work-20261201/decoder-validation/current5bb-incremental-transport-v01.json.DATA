@@ -1,0 +1,57 @@
+{
+  "Source_code_blob_read_or_created_for_incremental_export": false,
+  "advertised_ref": "refs/heads/codex/decoder-current5bb-integration-v01",
+  "all_own_Git_commands_terminal_zero": true,
+  "blob_objects": 0,
+  "bundle": {
+    "bytes": 18550,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/current5bb-integration-after-d6.bundle",
+    "sha256": "6de7091ac5369875ae28095ae07cc06587a7fd117a4204d6e67d89195536bd55"
+  },
+  "commands": {
+    "bytes": 7220,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/owned-Git-metadata-transport-commands.json",
+    "sha256": "7c41d14193f9b4a5c8c79853061cb6371cfca4da8236d40e53ad6263277fb44d"
+  },
+  "consumer_requires_prerequisite_commits_and_reachable_public_objects": true,
+  "exact_prerequisites": [
+    "5bb84c1d0d207bd5406dcfb1f04c84ff11a61325",
+    "d6a880c2c52c23523566580960a43cb5737edcff"
+  ],
+  "fixed_commit": "44f0f71bbd5127a4a545eceb0eb70b2fd04511f5",
+  "fixed_public_parent": "5bb84c1d0d207bd5406dcfb1f04c84ff11a61325",
+  "import_order": [
+    "old public-base nine-path bundle",
+    "old pinned325d after4f7 bundle producing d6",
+    "this current5bb afterd6 bundle"
+  ],
+  "incremental_object_metadata": {
+    "bytes": 463,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/03-incremental-object-types.stdout",
+    "sha256": "84440aa96235a7a97dc4554c0148961077054b6c1e485dfaf2d4ba200961cf07"
+  },
+  "integration": {
+    "bytes": 8232,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/private-current5bb-integration-v01.json",
+    "sha256": "93d4be8c68d97e5e47d4f95999273a5d8d769067067d461ef7fb43f64dee04e2"
+  },
+  "isolated_new_consumer_import_executed": false,
+  "new_commit_objects": 1,
+  "new_tree_objects": 8,
+  "old_ordered_archive_path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/public-base-transport-v01/decoder-pinned325d-ordered-integration-v01.tar",
+  "old_ordered_archive_sha256": "d31a9132b4ab158feadc92a8046c2d0c99bac338ec97887e6b747e135e7a218e",
+  "pack_object_count": 9,
+  "private_ref_unchanged": true,
+  "project_or_test_or_model_or_network_or_canonical_source_or_push": false,
+  "required_private_parent": "d6a880c2c52c23523566580960a43cb5737edcff",
+  "schema": "private-current5bb-incremental-decoder-transport/v1",
+  "self_contained_store_or_missing_public_object_recovery_claimed": false,
+  "source_refresh_and_normal_tests_unrun": true,
+  "status": "BUNDLE_CREATED_AND_VERIFIED_AGAINST_EXISTING_PRIVATE_STORE",
+  "tree": "71e33c9ef31a5a43cd8a0b99797015bc3309aed3",
+  "verify_output": {
+    "bytes": 283,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/05-bundle-verify.stdout",
+    "sha256": "6584fd6c99dbc088a2a0c36046445045eba00b16344c652409c1f663e30f422c"
+  }
+}

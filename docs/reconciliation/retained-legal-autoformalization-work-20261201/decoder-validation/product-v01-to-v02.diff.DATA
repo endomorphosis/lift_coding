@@ -1,0 +1,21 @@
+--- product-v01/scripts/ops/legal_ir/run_owned_validation.py
++++ product-v02/scripts/ops/legal_ir/run_owned_validation.py
+@@ -2485,7 +2485,8 @@
+     _ordinary_preparation_need(package is None or
+         list(getattr(package, '__path__', [])) == [str(ROOT/'ipfs_datasets_py')],
+         'different resource package already loaded')
+-    sys.path.insert(0, str(ROOT))
++    if str(ROOT) not in sys.path:
++        sys.path.insert(0, str(ROOT))
+     from ipfs_datasets_py.optimizers.logic_theorem_optimizer import (
+         autoencoder_daemon_resources as host,
+         existing_resource_scheduler as existing,
+@@ -2569,6 +2570,8 @@
+         declared_external_writable_paths=[],
+         ordinary_scratch_profile={'schema': 'owned-validation-ordinary-scratch-live/v1'})
+     request_raw = json.dumps(value, sort_keys=True, indent=2, allow_nan=False).encode()+b'\n'
++    _ordinary_preparation_need(len(request_raw) <= 1024*1024,
++        'prepared request byte bound exceeded')
+     _ordinary_preparation_need(_ordinary_scratch_no_child_request_shape(value, request_raw),
+         'ordinary job or binding request fields differ')
+     _ordinary_preparation_need(job['storage_bytes'] <= limit,

@@ -1,0 +1,210 @@
+{
+  "API": {
+    "legacy_flags_preserved": [
+      "--request",
+      "--expected-request-sha256",
+      "--resource-ledger",
+      "--_child"
+    ],
+    "mixed_modes": "Reject before input IO; new mode fresh-process check precedes helper imports, legacy check retained.",
+    "name": "prepare_ordinary_validation_request",
+    "new_CLI_flags": [
+      "--job",
+      "--expected-job-sha256",
+      "--binding",
+      "--expected-binding-sha256",
+      "--prepared-request",
+      "--prepare-only"
+    ],
+    "owner": "scripts/ops/legal_ir/run_owned_validation.py",
+    "result": "prepared=True/admitted=False/authority_granted=False/admission_attempted=False plus explicit job/binding hashes; no autodiscovered trust.",
+    "signature": "job_path, *, expected_job_sha256, binding_path, expected_binding_sha256, request_path, inspection_timeout_seconds=5"
+  },
+  "actual_stdlib_checks": {
+    "closed_receipt": {
+      "bytes": 982,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/check_stdlib.closed.json",
+      "sha256": "23eec4b1382c136eace2b1b01a58a9ec1824768833f8af4bcccb145d842f97d8"
+    },
+    "returncode": 0,
+    "scope": "AST/syntax compile without execution, original public signatures/old test bytes preserved, all old controller AST except main unchanged, strict readonly/deadline/no-acquire literal checks. Not normal qualification.",
+    "script": {
+      "bytes": 3316,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/check_stdlib.py",
+      "sha256": "9ce3567f624dd58c9f53b334502b67bf6a75a569581fbc9f226a338d9de79676"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/check_stdlib.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 367,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/check_stdlib.stdout",
+      "sha256": "6ee781f0c58cc6d19c3eb9f2c8de448c71431623a9110a0e2a60f1e0f42e38ad"
+    }
+  },
+  "before_binding": {
+    "bytes": 800,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/before-binding.json",
+    "sha256": "19c5274180639725a95cc00ae2781cefc1e145b1cad7399638dcc839bbdf4369"
+  },
+  "behavior": [
+    "Reuses snapshot, maintained V5 shape/source/lifecycle guards, host path/root identity and exclusive fsynced immutable_json. Actual indented request<=1MiB before IO/write.",
+    "Strict open_existing_scheduler inspection_only=True under finite existing resource_admission_deadline, existing sibling lock required; no acquisition, creation, persistence or capacity claim.",
+    "Automatic mode freezes normal V5 request/hash, then enters SAME existing main constructor/open/child/cleanup path. Optional prepare-only returns before admission/payload.",
+    "No SDK edits, new Root/ledger/scheduler/profile/queue/controller or eager project import. Preparation lazily imports verified same-root resource helpers."
+  ],
+  "closed_contracts": {
+    "BINDING": {
+      "exact_fields": [
+        "schema",
+        "resource_ledger",
+        "expected_roots",
+        "expected_ledger_limit_bytes",
+        "scheduler_state_path",
+        "expected_scheduler_policy_sha256"
+      ],
+      "root_identity_fields": [
+        "path",
+        "device",
+        "inode"
+      ],
+      "schema": "owned-validation-existing-binding/v1"
+    },
+    "JOB": {
+      "exact_fields": [
+        "schema",
+        "argv",
+        "cwd",
+        "selected_checks",
+        "source_sha256",
+        "timeout_seconds",
+        "storage_bytes",
+        "memory_mb",
+        "cpu_slots",
+        "child_process_slots",
+        "attempt_directory",
+        "process_scope"
+      ],
+      "schema": "owned-validation-job/v1"
+    },
+    "scope": "Independently pinned existing store/root/limit and policy; existing ordinary sampled_birth_bound_descendants profile. No mutable whole-ledger hash or new defaults."
+  },
+  "expected_static_cases": 61,
+  "files": [
+    {
+      "before": {
+        "bytes": 230866,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/before/scripts/ops/legal_ir/run_owned_validation.py",
+        "sha256": "cf9f89e73dffcc506a36353a4ca717ad3cd94c242ee717eb4a16b5cfe8049910"
+      },
+      "diff": {
+        "bytes": 14009,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/run_owned_validation.product-v02.diff",
+        "sha256": "c1a30bd53ff3d7bd9ce219309e960a9683c93622a6dfaace331aa8e9898948b6"
+      },
+      "post": {
+        "bytes": 243354,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/sealed-v01/posts/scripts/ops/legal_ir/run_owned_validation.py",
+        "sha256": "d732494dc3739537bf57a4d7c3805a0ad999e0e987412eb1505f57287b589424"
+      },
+      "role": "scripts/ops/legal_ir/run_owned_validation.py",
+      "working_post": {
+        "bytes": 243354,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/post/scripts/ops/legal_ir/run_owned_validation.py",
+        "sha256": "d732494dc3739537bf57a4d7c3805a0ad999e0e987412eb1505f57287b589424"
+      }
+    },
+    {
+      "before": {
+        "bytes": 661288,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/before/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py",
+        "sha256": "0856863350228c73a7fe279c49b217333eb6a5996675d50bad39281dbc8e1298"
+      },
+      "diff": {
+        "bytes": 24279,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/test_validation_run_resources.final.diff",
+        "sha256": "b80f07898d67e5f7f0dbfb7dbbeeab0b4da875a461174b9d2449bb8e5677af84"
+      },
+      "post": {
+        "bytes": 684773,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/sealed-v01/posts/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py",
+        "sha256": "f9a886c12cdf2abb494d50b3e2192b317eef76dec6c0c0ce3f4e32310fa58dd2"
+      },
+      "role": "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py",
+      "working_post": {
+        "bytes": 684773,
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/post/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py",
+        "sha256": "f9a886c12cdf2abb494d50b3e2192b317eef76dec6c0c0ce3f4e32310fa58dd2"
+      }
+    }
+  ],
+  "focused_selectors": {
+    "bytes": 6633,
+    "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/focused-selectors-v01.json",
+    "sha256": "3d64dc9363b09951e6f16c375f08ad9789b40cd6a183a140c906bd337a6d89c1"
+  },
+  "handoff": {
+    "canonical_adoption_resource_grant_decoder51_models_DB_network_or_scientific_credit": false,
+    "normal_owner": "startup_wiring_review in selected resource-cli-model-free-local-setup-v01-1vm9qut0 bank",
+    "selected_sequence": "61 new, then parent-selected retained42 capacity and11 legacy pre-admission controls, separate rosters"
+  },
+  "preserved_variants": {
+    "fixture_delta": {
+      "bytes": 2184,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/variants/v02/oversized-request-fixture.diff",
+      "sha256": "218aa5a9c372457c09d14af2493987ac2cda1ef8e75f0992596b3b44c19a90e0"
+    },
+    "history": "Interim c97 announced stable too early;31B path-copy finalization produced573 and bank pin guard stopped pre-pytest. Padding fixture then corrected with bounded12-step pure-shape search, assertions retained. No result erased/invented.",
+    "product_delta": {
+      "bytes": 1190,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/product-v01-to-v02.diff",
+      "sha256": "1bd2205ee32d53e51047ac3310589b9df14b922ca35ac96a5d60b88016b33425"
+    },
+    "product_v01": {
+      "bytes": 243206,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/variants/product-v01/post/scripts/ops/legal_ir/run_owned_validation.py",
+      "sha256": "5bd1a6308334f02500d6f18aca527b91de22f753854f30a4a785010cc704a59a"
+    },
+    "product_v02": {
+      "bytes": 243354,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/variants/product-v02/post/scripts/ops/legal_ir/run_owned_validation.py",
+      "sha256": "d732494dc3739537bf57a4d7c3805a0ad999e0e987412eb1505f57287b589424"
+    },
+    "test_573": {
+      "bytes": 684148,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/variants/v01/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py",
+      "sha256": "573d781e9435439d7aa19d5371d0c66c6b524075b86cbd2c39cb7e9cb4959bb7"
+    },
+    "test_c97": {
+      "bytes": 684117,
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/variants/reconstructed-c97/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py",
+      "sha256": "c97c3d82cbd84108d0a66a0c90933b86d013eb656289d0c2b698626e06f56d4d"
+    }
+  },
+  "selector_functions": 16,
+  "status": "SEALED_PRIVATE_TWO_FILE_IMPLEMENTATION_READY_FOR_SELECTED_NORMAL_TESTS",
+  "tests": {
+    "append": {
+      "bytes": 23485,
+      "sha256": "df5f4b23b47fefdec3f9ce8e4fca258694339245065b4473f8d077cc868e93bf"
+    },
+    "coverage": [
+      "Actual helper materialization and actual SDK constructor legacy equivalence",
+      "Forwarded real inspector/finite clock and no acquisition/statewrite",
+      "Malformed hashes/contracts/budgets/sources; stale roots/limit/policy; alias/overwrite refusal",
+      "Unrelated reservations may change; repeated preparation ROOT count stable",
+      "Missing inspection lock is not created",
+      "Prepare-only no owner/Popen; mixed modes before IO; fresh-package guards",
+      "Actual main+SDK constructor routes reach named owner.open sentinel",
+      "Shape-valid >1MiB indented request refuses before source IO/write"
+    ],
+    "mock_scope": "Named forwarding inspector spy and pre-admission open sentinel; module.sys view copies path/modules, real sys.modules unchanged. These controls do not qualify actual grants/Native/Source/model execution.",
+    "normal_tests_by_author": "UNRUN",
+    "old_prefix": {
+      "bytes": 661288,
+      "sha256": "0856863350228c73a7fe279c49b217333eb6a5996675d50bad39281dbc8e1298"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+--- a/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py
++++ b/tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py
+@@ -11583,14 +11583,28 @@
+     original = deepcopy(case['job']['source_sha256']); missing = 512-len(original)
+     def fill(padding):
+         return dict(original, **{'/unopened-size-fixture/%04d-'%i+'x'*padding:'a'*64 for i in range(missing)})
+-    case['job']['source_sha256'] = fill(1900)
+-    compact = json.dumps(case['job'],sort_keys=True,separators=(',',':')).encode()+b'\n'
+-    padding = 1900+(limit-1024-len(compact))//missing
+-    case['job']['source_sha256'] = fill(padding)
++    # The maintained gate bounds its compact common projection as well as the
++    # job. Select the largest accepted padding without writing candidate jobs.
++    low, high, best = 0, 4000, None
++    for _ in range(12):
++        if low > high: break
++        padding = (low+high)//2
++        sources = fill(padding)
++        candidate = dict(case['job'],source_sha256=sources)
++        compact = json.dumps(candidate,sort_keys=True,separators=(',',':'),allow_nan=False).encode()+b'\n'
++        expected = _ordinary_job_binding_expected(case)
++        expected['source_sha256'] = sources
++        raw = json.dumps(expected,sort_keys=True,indent=2,allow_nan=False).encode()+b'\n'
++        if len(compact) <= limit and module._ordinary_scratch_no_child_request_shape(expected,raw):
++            best = sources, expected, raw, compact
++            low = padding+1
++        else:
++            high = padding-1
++    assert low > high and best is not None
++    sources, expected, raw, compact = best
++    assert len(compact) <= limit < len(raw)
++    case['job']['source_sha256'] = sources
+     _write_json(case['job_path'],case['job'])
+-    expected = _ordinary_job_binding_expected(case)
+-    expected['source_sha256'] = case['job']['source_sha256']
+-    raw = json.dumps(expected,sort_keys=True,indent=2,allow_nan=False).encode()+b'\n'
+     assert len(case['job_path'].read_bytes()) <= limit < len(raw)
+     assert module._ordinary_scratch_no_child_request_shape(expected,raw) is True
+     before = _ordinary_job_binding_state(c)

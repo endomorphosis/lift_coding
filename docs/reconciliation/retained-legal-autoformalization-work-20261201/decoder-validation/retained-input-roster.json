@@ -1,0 +1,581 @@
+{
+  "compared_published_trees": {
+    "datasets": "2638a4587f8952bb7fefe55bdf42f5150bbc1e7c",
+    "root": "0b91735fcb713d77fc6a16ddd27d42d8574e4f07"
+  },
+  "latest_archive_tree_change": {
+    "commit": "feedf82a51955f3b18625c85567365a36644e82c",
+    "commit_utc": "2026-11-30T16:40:28Z",
+    "tree": "1d60f7987b7e91447eae296b28d4e94f38531840"
+  },
+  "pending_private_3ed_object_pack": {
+    "commit": "3ed16770c9df96f0246cf08721dc6edc8fb6340d",
+    "condition": "Must retain exact 1 commit and 8 trees and verify ordered import given current public prerequisites + d6 and 44f. This roster contains the merge record only.",
+    "manifest": {
+      "bytes": 7709,
+      "git_blob": "2b63bc1a8cd2bf310d60a950b556acf186aab01e",
+      "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/currentf894-private-integration-v01-qzzuCMYW/private-currentf894-integration-v01.json",
+      "sha256": "819ac93c127d7ec77409f4d33bce87c8fe66d51c602cbc77056deca1307a9eaa",
+      "source_full9": [
+        "66306",
+        "17735440",
+        "33204",
+        "1",
+        "1000",
+        "1000",
+        "7709",
+        "1796087649234951158",
+        "1796087649234951158"
+      ]
+    },
+    "parents": [
+      "f8942087d8b829f3603c10bbdea016ecd87fc481",
+      "44f0f71bbd5127a4a545eceb0eb70b2fd04511f5"
+    ],
+    "source_ref": "refs/heads/codex/decoder-currentf894-integration-v01",
+    "source_store": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/currentf894-private-integration-v01-qzzuCMYW/integration.git",
+    "tree": "86e584dddc41f0a4d3dcf5b7028807958bbe4108",
+    "verified_delta_objects": [
+      {
+        "bytes": 6100,
+        "oid": "0ac387d84b19ab4a7d3217c9ad8b097ddd024bb9",
+        "type": "tree"
+      },
+      {
+        "bytes": 1270,
+        "oid": "10fbe6452bcc9c43e4bbc119bec9cb9454dd388a",
+        "type": "tree"
+      },
+      {
+        "bytes": 488,
+        "oid": "3ed16770c9df96f0246cf08721dc6edc8fb6340d",
+        "type": "commit"
+      },
+      {
+        "bytes": 5344,
+        "oid": "512eea81d66dedd67e241843f34aa6022003f446",
+        "type": "tree"
+      },
+      {
+        "bytes": 2647,
+        "oid": "86e584dddc41f0a4d3dcf5b7028807958bbe4108",
+        "type": "tree"
+      },
+      {
+        "bytes": 2816,
+        "oid": "9c8d5da4aee0df4d142f1ccee3c609af69a3e77b",
+        "type": "tree"
+      },
+      {
+        "bytes": 26433,
+        "oid": "b84a4a3f2e6988d96184cee30f03bbfa7c6bd990",
+        "type": "tree"
+      },
+      {
+        "bytes": 37406,
+        "oid": "c3c2d926c43ce612e50ebca7388f9c018c93a8b3",
+        "type": "tree"
+      },
+      {
+        "bytes": 10390,
+        "oid": "e04163c7330071501c5ccd232ad5abfec34cd364",
+        "type": "tree"
+      }
+    ]
+  },
+  "record_count": 14,
+  "records": [
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/decoder-pinned325d-ordered-integration-v01.tar.DATA",
+      "members_verified": [
+        {
+          "bytes": 708501,
+          "name": "complete-public-base-nine-path.bundle",
+          "sha256": "147ec2edea728010dc2e7d0c3b3ea529e4a09967b3273ca41b6b03899d92f4d1"
+        },
+        {
+          "bytes": 50657,
+          "name": "ordered-transport-descriptor-v02.json",
+          "sha256": "90860d1b8e0885c056c54268086fa3b11d597b1ef7fc30513841ef2d4f620da7"
+        },
+        {
+          "bytes": 20242,
+          "name": "pinned325d-integration-after-qualified4f7.bundle",
+          "sha256": "f75ef67c844ff0b963437bd512ff73562cf11a625152bef9cd5f5cd2d162e842"
+        },
+        {
+          "bytes": 561,
+          "name": "proofs/coordinator-status-observation-v02.json",
+          "sha256": "900da303fa8104b092faed00c67a62f40dce579c6cd16790e801caf9e84fa631"
+        },
+        {
+          "bytes": 2687,
+          "name": "proofs/existing-interpreter-installed-metadata-v01.json",
+          "sha256": "630cb2084a9ee414b61494793b545a8b3266f639c24114b653aac252ee6c74f2"
+        },
+        {
+          "bytes": 1689,
+          "name": "proofs/existing-package-location-metadata-v01.json",
+          "sha256": "9cdf2f1938e9cd93692294f0635642dec21145d6101d881a405d103fd9d7ea62"
+        },
+        {
+          "bytes": 8999,
+          "name": "proofs/independent-pinned-integration-review.json",
+          "sha256": "f94d0162ef4c48b55cbb093ff137235d3e3dea7eae93b323ff36dfa2419a7d62"
+        },
+        {
+          "bytes": 311983,
+          "name": "proofs/normal-source-layout-preparation-v01.json",
+          "sha256": "826c16a090a0b585cb6eb80d6b10a40382cb35bb1bf2d492a1bcd1f0b2de8e10"
+        },
+        {
+          "bytes": 26308,
+          "name": "proofs/ordered-pair-acceptance-result-v01.json",
+          "sha256": "d80a5fc42eb67cfdb33a61cb8f88d174dd96d782153cba77627aa1e818599178"
+        },
+        {
+          "bytes": 44842,
+          "name": "proofs/ordered-transport-descriptor-v01.json",
+          "sha256": "f1b69b81850cd1d11eca6ff0eab4d5545113e8ca2261562374824ac637c94eea"
+        },
+        {
+          "bytes": 24763,
+          "name": "proofs/private-bundle-custody-closed-v03.json",
+          "sha256": "90f5a1546d7fb7201223e84435ceab8c381ebd6f5e25641f9f1b5d5baca5a0da"
+        },
+        {
+          "bytes": 7369,
+          "name": "proofs/private-nine-postimage-layout-manifest-v01.json",
+          "sha256": "4069f08b8878f09a62608febba24fd7c00c0f505b9a34cf4602f7a638544e99c"
+        },
+        {
+          "bytes": 2246,
+          "name": "proofs/private-pinned325d-integration-v01.json",
+          "sha256": "ebad457625401607f3f5b24006c29e30b03ca9921d5c654fbdb306f6ce492256"
+        },
+        {
+          "bytes": 40755,
+          "name": "proofs/qualification-recipe-recovery-v01.json",
+          "sha256": "341333c1e5b9097c88ace5222d2fcf4d432ca8022c5ad3cffb250dbdf1e81e35"
+        }
+      ],
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Two ordered prerequisite bundles and durable project evidence",
+      "restore_order": [
+        {
+          "member": "complete-public-base-nine-path.bundle",
+          "prerequisites": [
+            "01c517e46da3c51c386a867275b0b0bbc9f846ca"
+          ],
+          "provides": "4f7defd6509eed793b31fd992a3c875ad2bedc7b",
+          "step": 1
+        },
+        {
+          "member": "pinned325d-integration-after-qualified4f7.bundle",
+          "prerequisites": [
+            "4f7defd6509eed793b31fd992a3c875ad2bedc7b",
+            "7edb136d238e977d35f18fe4981b0aa847bc7827",
+            "9bcd13bd72c29900e6cd429a01b46f5ea2b9c26b",
+            "325d5de25b598bbdb0ec0122161162f41074f047"
+          ],
+          "provides": "d6a880c2c52c23523566580960a43cb5737edcff",
+          "step": 2
+        }
+      ],
+      "source": {
+        "bytes": 1269760,
+        "git_blob": "915f7b69f0e78287e63a534e8e42a82b1c620184",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/public-base-transport-v01/decoder-pinned325d-ordered-integration-v01.tar",
+        "sha256": "d31a9132b4ab158feadc92a8046c2d0c99bac338ec97887e6b747e135e7a218e",
+        "source_full9": [
+          "66306",
+          "28213231",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "1269760",
+          "1796077513589919406",
+          "1796077513589919406"
+        ]
+      },
+      "status": "accepted isolated transport; historical only"
+    },
+    {
+      "dependencies": [
+        "d31a9132b4ab158feadc92a8046c2d0c99bac338ec97887e6b747e135e7a218e"
+      ],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/archive-closeout-v01.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Exact archive and ordered acceptance closeout",
+      "source": {
+        "bytes": 812,
+        "git_blob": "ff2e1f8d39bc4d452857cc00e82f8fe91dae835e",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/public-base-transport-v01/archive-closeout-v01.json",
+        "sha256": "488d0b888f683ccc048b719ee2a921c32f6d04ea56c3aa9f9f0372a02825dde6",
+        "source_full9": [
+          "66306",
+          "28213285",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "812",
+          "1796077513603083979",
+          "1796077513603083979"
+        ]
+      },
+      "status": "project evidence"
+    },
+    {
+      "dependencies": [
+        "5bb84c1d0d207bd5406dcfb1f04c84ff11a61325",
+        "d6a880c2c52c23523566580960a43cb5737edcff"
+      ],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current5bb-integration-after-d6.bundle.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Stores 44f0f71b delta objects",
+      "source": {
+        "bytes": 18550,
+        "git_blob": "1c7539a76d1d4d86ffeed5ebae3b1bae6b0ca209",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/current5bb-integration-after-d6.bundle",
+        "sha256": "6de7091ac5369875ae28095ae07cc06587a7fd117a4204d6e67d89195536bd55",
+        "source_full9": [
+          "66306",
+          "85624373",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "18550",
+          "1796084438593064319",
+          "1796084438593064319"
+        ]
+      },
+      "status": "accepted isolated incremental transport; historical only"
+    },
+    {
+      "dependencies": [
+        "6de7091ac5369875ae28095ae07cc06587a7fd117a4204d6e67d89195536bd55"
+      ],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current5bb-incremental-transport-v01.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Records 44f bundle prerequisites and pre-import custody",
+      "source": {
+        "bytes": 3083,
+        "git_blob": "83e7069d0cbd8837235967f7b82c6e8bd5f46e08",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-private-integration-v01-3heh2umt/incremental-transport-v01/current5bb-incremental-transport-v01.json",
+        "sha256": "77a50a795bd5866a38c520446c8ba59453b5cf3c60991753f1801a9156015782",
+        "source_full9": [
+          "66306",
+          "85624379",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "3083",
+          "1796084438719554544",
+          "1796084438719554544"
+        ]
+      },
+      "status": "historical metadata"
+    },
+    {
+      "dependencies": [
+        "6de7091ac5369875ae28095ae07cc06587a7fd117a4204d6e67d89195536bd55"
+      ],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current5bb-transport-acceptance-v01.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Records separate actual 44f isolated consumer import",
+      "source": {
+        "bytes": 2975,
+        "git_blob": "df234b86eed85ecbf9dc6cb44a17b6903641679a",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/current5bb-transport-acceptance-v01-na3aa8xf/current5bb-transport-acceptance-v01.json",
+        "sha256": "39cc04d5ecd98491e7b0b45654cb3c33af3e38f4182303a97350fa8aaa8ccc1d",
+        "source_full9": [
+          "66306",
+          "85624501",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "2975",
+          "1796084501704614250",
+          "1796084501704614250"
+        ]
+      },
+      "status": "project evidence"
+    },
+    {
+      "dependencies": [
+        "f8942087d8b829f3603c10bbdea016ecd87fc481",
+        "44f0f71bbd5127a4a545eceb0eb70b2fd04511f5"
+      ],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/private-currentf894-integration-v01.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Records private 3ed merge and exact local object inventory",
+      "source": {
+        "bytes": 7709,
+        "git_blob": "2b63bc1a8cd2bf310d60a950b556acf186aab01e",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/currentf894-private-integration-v01-qzzuCMYW/private-currentf894-integration-v01.json",
+        "sha256": "819ac93c127d7ec77409f4d33bce87c8fe66d51c602cbc77056deca1307a9eaa",
+        "source_full9": [
+          "66306",
+          "17735440",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "7709",
+          "1796087649234951158",
+          "1796087649234951158"
+        ]
+      },
+      "status": "3ed delta pack pending"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/decoder-training-experiment-manifest-v434.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Maintained decoder design or handoff",
+      "source": {
+        "bytes": 904463,
+        "git_blob": "ba6974d1f70534767eb85f84055f13241200ef86",
+        "path": "/tmp/decoder-training-experiment-manifest-v434.json",
+        "sha256": "72d1462af4af8fdc14b52e742e879c2511dbce4b098409bc19d48779a179cb1d",
+        "source_full9": [
+          "66306",
+          "560049",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "904463",
+          "1796109262357409975",
+          "1796109262357409975"
+        ]
+      },
+      "status": "review and operational selections remain pending"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/decoder-training-integration-plan-v3.580.md.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Maintained decoder design or handoff",
+      "source": {
+        "bytes": 1879523,
+        "git_blob": "a86e510046086bb644c8abb09e40ababe97ce650",
+        "path": "/tmp/decoder-training-integration-plan-v3.580.md",
+        "sha256": "95cb6dc9a32cec77c4e53fbc35c5ee50ab04c1f1de880bf1dbef1a2be160a277",
+        "source_full9": [
+          "66306",
+          "560083",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "1879523",
+          "1796109262335409657",
+          "1796109262335409657"
+        ]
+      },
+      "status": "review and operational selections remain pending"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/decoder-training-operator-handoff-v69.md.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Maintained decoder design or handoff",
+      "source": {
+        "bytes": 3933,
+        "git_blob": "ec7f3438d3bc1e4b134a7542a2206fbd1a3b932d",
+        "path": "/tmp/decoder-training-operator-handoff-v69.md",
+        "sha256": "845623fc53a78ef845fa13db49406278982dd7e309bf3879e32b218fe29e68a7",
+        "source_full9": [
+          "66306",
+          "560071",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "3933",
+          "1796109262325506170",
+          "1796109262325506170"
+        ]
+      },
+      "status": "review and operational selections remain pending"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/sealed-ordinary-job-binding-preparation-v01.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Private reviewed candidate and historical variant provenance",
+      "source": {
+        "bytes": 11292,
+        "git_blob": "d2b818bca5985519f78e182a601218bf78b4e7d4",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/sealed-ordinary-job-binding-preparation-v01.json",
+        "sha256": "4957716908df89a293041d0010641d7c46b69b0a87d71ad6ccfca67cfb621079",
+        "source_full9": [
+          "66306",
+          "19975361",
+          "33152",
+          "1",
+          "1000",
+          "1000",
+          "11292",
+          "1796103755186898918",
+          "1796103755186898918"
+        ]
+      },
+      "status": "historical qualification only"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/closed-actual-normal114-v01.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Model-free private qualification with 114 unique unit passes; no decoder51 run or production admission",
+      "source": {
+        "bytes": 13253,
+        "git_blob": "58bfb56ec438da584aeca256832c302654d8c7d1",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/resource-cli-model-free-local-setup-v01-1vm9qut0/dependency-repair-retry-v02/closed-actual-normal114-v01.json",
+        "sha256": "85bcbb154502e37cd035aa09b6450aff53ddeef097ad0e0fe03375bfde2bb738",
+        "source_full9": [
+          "66306",
+          "79458402",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "13253",
+          "1796104672725349921",
+          "1796104672725349921"
+        ]
+      },
+      "status": "historical qualification only"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/independent-job-binding-normal114-readback-v01.json.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Saved independent readback of the private qualification",
+      "source": {
+        "bytes": 1507,
+        "git_blob": "e1aededfbf6bcd08c708d10bab4bc691cd91ea6a",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/independent-job-binding-normal114-readback-v01.json",
+        "sha256": "e37ce16c3e7e742c2c703e63ada1b560de43a505de58991b4ab9828d1cd3bc7b",
+        "source_full9": [
+          "66306",
+          "17216633",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "1507",
+          "1796104775021890004",
+          "1796104775021890004"
+        ]
+      },
+      "status": "historical qualification only"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/product-v01-to-v02.diff.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Preserved historical implementation delta; no current product overwrite",
+      "source": {
+        "bytes": 1190,
+        "git_blob": "90eef7835e2d2fa85aa498f2e7b28d4ae7af7c94",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/product-v01-to-v02.diff",
+        "sha256": "1bd2205ee32d53e51047ac3310589b9df14b922ca35ac96a5d60b88016b33425",
+        "source_full9": [
+          "66306",
+          "19975352",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "1190",
+          "1796102969479874992",
+          "1796102969479874992"
+        ]
+      },
+      "status": "historical qualification only"
+    },
+    {
+      "dependencies": [],
+      "destination": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/oversized-request-fixture.diff.DATA",
+      "published_tree_contains_exact_blob": {
+        "datasets": false,
+        "root": false
+      },
+      "purpose": "Preserved historical oversized-request fixture repair and pre-pytest refusal lineage; no current test overwrite",
+      "source": {
+        "bytes": 2184,
+        "git_blob": "3bc588cbe9226ddfcb266fb2c3b66cf423b42387",
+        "path": "/tmp/decoder-pinned325d-held-source-intake-v01-jjswep44/ordinary-job-binding-preparation-private-v01-opx1vzax/variants/v02/oversized-request-fixture.diff",
+        "sha256": "218aa5a9c372457c09d14af2493987ac2cda1ef8e75f0992596b3b44c19a90e0",
+        "source_full9": [
+          "66306",
+          "85899020",
+          "33204",
+          "1",
+          "1000",
+          "1000",
+          "2184",
+          "1796103468173055145",
+          "1796103468173055145"
+        ]
+      },
+      "status": "historical qualification only"
+    }
+  ],
+  "residual_working_snapshot": {
+    "latest_saved_readback": "/tmp/LegalIR-d035-ordered53-H16vGKVL/final-path-body-matches/actual-thirteen-path-only-archive-body-readbacks-closed.json",
+    "next_boundary": "Existing source-owner binds freshness and file provenance for selected residual paths; policy-sensitive/runtime/generated and 38 nonregular rows remain withheld from a blanket snapshot.",
+    "old_reconciled_evidence": "17 paths exact by saved body, 3214 entries unclassified"
+  },
+  "schema": "private-unpublished-project-work-first-batch-roster/v1",
+  "scope": "Finite closed LegalIR decoder artifacts collected into a private roster. No live logs or outputs, new code adoption, transport dispatch, publication, or model/runtime/authority inference. Root owns publication.",
+  "total_bytes": 4120234,
+  "withheld_candidates": []
+}
