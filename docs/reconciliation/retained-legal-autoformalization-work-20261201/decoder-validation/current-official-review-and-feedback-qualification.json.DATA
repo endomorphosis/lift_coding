@@ -1,0 +1,381 @@
+{
+  "actual_tests": {
+    "baseline-three": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/dev/null",
+        "--noconftest",
+        "--rootdir",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/baseline-three/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/baseline-three/cache",
+        "--junitxml",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/baseline-three/junit.xml",
+        "-q",
+        "tests/unit/logic/autoformal/test_corpus_source_review.py::test_official_occurrence_same_raw_alternate_view_requires_alignment",
+        "tests/unit/logic/formalization/autoencoder/test_alignment_richer_embeddings.py::test_spacy_package_links_and_size_refused[large]",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py::test_selected_legacy_port_is_explicit_and_preserves_genuine_producer"
+      ],
+      "by_module": {
+        "tests.unit.logic.autoformal.test_corpus_source_review": 1,
+        "tests.unit.logic.formalization.autoencoder.test_alignment_richer_embeddings": 1,
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval": 1
+      },
+      "errors": 0,
+      "failed": 2,
+      "junit": {
+        "bytes": 6461,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/baseline-three/junit.xml",
+        "sha256": "6e7d25d602d10a7cfe9a786e3bd50510ec7bbfbf8138e5f361ff911c88c10ac0"
+      },
+      "log": {
+        "bytes": 8753,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/baseline-three/output.log",
+        "sha256": "71bd6eca8c914fb212d0fceace39f51f21674740cbd98621dd6391ade78ccbae"
+      },
+      "passed": 1,
+      "seconds": 5.171908506192267,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 1945,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/baseline-three/terminal.json",
+        "sha256": "dcbb1eaed4c980d0e80b9d1977780387b80fea1d5a7b46bc2e64958d1052dbf0"
+      }
+    },
+    "green-focused-normal": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets/pytest.ini",
+        "--rootdir",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-focused-normal/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-focused-normal/cache",
+        "--junitxml",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-focused-normal/junit.xml",
+        "-q",
+        "tests/unit/logic/autoformal/test_corpus_source_review.py::test_official_occurrence_same_raw_alternate_view_requires_alignment",
+        "tests/unit/logic/formalization/autoencoder/test_alignment_richer_embeddings.py::test_spacy_package_links_and_size_refused",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py::test_selected_legacy_port_is_explicit_and_preserves_genuine_producer"
+      ],
+      "by_module": {
+        "tests.unit.logic.autoformal.test_corpus_source_review": 1,
+        "tests.unit.logic.formalization.autoencoder.test_alignment_richer_embeddings": 4,
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval": 1
+      },
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 1256,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-focused-normal/junit.xml",
+        "sha256": "1bce0a35f84dffe2fec955776f2b575f700f8c4e904aebfa81048e81f3d435be"
+      },
+      "log": {
+        "bytes": 899,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-focused-normal/output.log",
+        "sha256": "5e9dca3f2acffff34085f3d5b27ff79c19a416a4332476fa50a592ecc3cce31d"
+      },
+      "passed": 6,
+      "seconds": 4.059646192006767,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 2009,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-focused-normal/terminal.json",
+        "sha256": "5742de203ae0f40e39fb0f11c984a54b563693474e779bedd9a4815aeab5fcfb"
+      }
+    },
+    "green-owning-normal": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets/pytest.ini",
+        "--rootdir",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-owning-normal/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-owning-normal/cache",
+        "--junitxml",
+        "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-owning-normal/junit.xml",
+        "-q",
+        "tests/unit/logic/autoformal/test_corpus_source_review.py",
+        "tests/unit/logic/formalization/autoencoder/test_alignment_richer_embeddings.py",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py::test_selected_legacy_port_is_explicit_and_preserves_genuine_producer",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py::test_selected_legacy_real_source_weights_and_query_outputs_match",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py::test_selected_legacy_port_refuses_mixed_or_unknown_recipe",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py::test_selected_legacy_port_does_not_rewrite_saved_asset"
+      ],
+      "by_module": {
+        "tests.unit.logic.autoformal.test_corpus_source_review": 154,
+        "tests.unit.logic.formalization.autoencoder.test_alignment_richer_embeddings": 86,
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval": 10
+      },
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 112829,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-owning-normal/junit.xml",
+        "sha256": "b0e92fe06f7a6f7d05b902b8fb0112d9c4f9345cc6c6050e63ce149ee7adcd7c"
+      },
+      "log": {
+        "bytes": 1219,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-owning-normal/output.log",
+        "sha256": "eb57c205c3f1c43552dd3a0685d442a7cd27cb1e5d2d64400df7d6e9660ad64e"
+      },
+      "passed": 250,
+      "seconds": 325.6367579745129,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 2329,
+        "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/green-owning-normal/terminal.json",
+        "sha256": "3b6115d9aef25d2665155297a390f25e7a18e6ca137cf20e4b7bacda397f135f"
+      }
+    }
+  },
+  "archive_path": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-official-review-and-feedback-qualification.json.DATA",
+  "baseline_diagnostics": {
+    "test_official_occurrence_same_raw_alternate_view_requires_alignment": "Failed: DID NOT RAISE <class 'ipfs_datasets_py.logic.autoformal.corpus_contracts.CorpusContractError'>",
+    "test_spacy_package_links_and_size_refused[large]": "OSError: [Errno 27] File too large"
+  },
+  "changed_paths": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_review.py": {
+      "postimage_bytes": 67017,
+      "postimage_oid": "870cde61970943187ec6f29ac3118280cb9eb828",
+      "postimage_path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets/ipfs_datasets_py/logic/autoformal/corpus_source_review.py",
+      "postimage_sha256": "239dbea2d870a7b8492362179af94058c80931db1a53ae83dd696b9355b99965",
+      "preimage": {
+        "bytes": 66620,
+        "mode": "100644",
+        "oid": "04dd9c44facba2a2ac0346c76a3b4e10ff71467d",
+        "sha256": "eca8f8aaad0ca02a7ac12f64ab2db24f4c0c857fde6600d6cf322602ec6bdcd8"
+      }
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/corpus_source_review.md": {
+      "postimage_bytes": 7898,
+      "postimage_oid": "34952bfc37b388aedf0ab744fea0d8f1c6a94474",
+      "postimage_path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/corpus_source_review.guide.after.md",
+      "postimage_sha256": "50293dd91eaa722b81bba0b5000d2820bd6e3569e113b11f07bafa1e440ee174",
+      "preimage": {
+        "bytes": 7363,
+        "mode": "100644",
+        "oid": "48e0fabc3626dfcc92d86601b9d7fd6cf1a1003a",
+        "sha256": "67538cf91c4cf4211d2fdacebb211e78aa0795b9535aaa6fd2baf8ce6443cda1"
+      }
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_proof_feedback_replay.py": {
+      "postimage_bytes": 74815,
+      "postimage_oid": "d75b1b691921c934a485233e10c1c15295ded6b3",
+      "postimage_path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_proof_feedback_replay.py",
+      "postimage_sha256": "6831fff4ca51016f4c083b9b19fcac7553213dcea94a1d91342260ef420aae84",
+      "preimage": {
+        "bytes": 74443,
+        "mode": "100644",
+        "oid": "a1f5abf0409791a417211a26b40c54530287a496",
+        "sha256": "ab9ae1f2dce7afed5878b0b3fe1cf71fbb0113691d49cfe2db18d73a1772174e"
+      }
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_review.py": {
+      "postimage_bytes": 67610,
+      "postimage_oid": "c7fc8146600f0fd35c6644b5c20f664a2a331123",
+      "postimage_path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets/tests/unit/logic/autoformal/test_corpus_source_review.py",
+      "postimage_sha256": "3a6221124efff043bf790a1bd46462da6b3f080c1e575a446bb256c2ce942b3c",
+      "preimage": {
+        "bytes": 63920,
+        "mode": "100644",
+        "oid": "9723621721acfe69e753d51d7563fa46c29142ec",
+        "sha256": "5ef75007a0488b04e54bcfecc3409521b0163de0345457e5b3663d8a08c9dc6e"
+      }
+    },
+    "tests/unit/logic/formalization/autoencoder/test_alignment_richer_embeddings.py": {
+      "postimage_bytes": 22030,
+      "postimage_oid": "6ed30364cdc1de2fe7018a720caca90abd8cc613",
+      "postimage_path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets/tests/unit/logic/formalization/autoencoder/test_alignment_richer_embeddings.py",
+      "postimage_sha256": "33ed0bf097307d49232cf1276acbd2d2db671872de2f8efd851a98249659b78b",
+      "preimage": {
+        "bytes": 21187,
+        "mode": "100644",
+        "oid": "7949cf38af233fce4569d0a208f86bba33b7c4a4",
+        "sha256": "19fda9b7056e15ce87bfdbedc0d6a7af0785b6ace87aad9149543006e7bd72bd"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py": {
+      "postimage_bytes": 26001,
+      "postimage_oid": "a225b76507fd715a117e9a599c80ae46f5c35ec8",
+      "postimage_path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py",
+      "postimage_sha256": "2ad48b8478dfda3850398c7a655bc1184674ea8828b3fe772489be88d796649f",
+      "preimage": {
+        "bytes": 20098,
+        "mode": "100644",
+        "oid": "6a5422e8fd417cf6b023f4d16dd9a7668c0f3e1a",
+        "sha256": "c53386a3a615edb7fbeb4c214c1b72e515936ac554b67bd1bd593f0a3f0a24f6"
+      }
+    }
+  },
+  "current_base": "aac595486b406b1379bbf7ce47a0500b386b1695",
+  "feedback_source": {
+    "bytes": 854049,
+    "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/actual-green-frozen-source.json",
+    "sha256": "c26a22a10e424058534117b05c49b4bb64354136ab204e30c76209ee4c239a12"
+  },
+  "feedback_tests": {
+    "alias-extra-red": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets/pytest.ini",
+        "--rootdir",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-extra-red/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-extra-red/cache",
+        "--junitxml",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-extra-red/junit.xml",
+        "-q",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py",
+        "-k",
+        "v2-flattened-aliases or trusted-receipt-alias or trusted-fresh-receipt-alias or checked-proof-alias or draft-proof-alias"
+      ],
+      "by_module": {
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_proof_feedback_replay": 9
+      },
+      "errors": 0,
+      "failed": 9,
+      "junit": {
+        "bytes": 7690,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-extra-red/junit.xml",
+        "sha256": "4812570c3e267d7059dacebd9455a248f9321b101f035a0281551285672448ef"
+      },
+      "log": {
+        "bytes": 7291,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-extra-red/output.log",
+        "sha256": "a9ccc0f6028531ffe76d0c7972dd6b7272c86b0eb758d247e18fb375da0557d7"
+      },
+      "passed": 0,
+      "seconds": 2.9650541758164763,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 1741,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-extra-red/terminal.json",
+        "sha256": "dc87e1f9ab8f99d010066265aba7f33f70a2f04a6b0137d7c319813b0550ef99"
+      }
+    },
+    "alias-red": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets/pytest.ini",
+        "--rootdir",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-red/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-red/cache",
+        "--junitxml",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-red/junit.xml",
+        "-q",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py::test_conflicting_executor_mapping_authority_never_enters_feedback_or_cache",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py::test_agreeing_executor_mapping_authority_aliases_retain_feedback_and_cache"
+      ],
+      "by_module": {
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_proof_feedback_replay": 29
+      },
+      "errors": 0,
+      "failed": 28,
+      "junit": {
+        "bytes": 23423,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-red/junit.xml",
+        "sha256": "9d801f50dafee371fc4945b6f87a065731211ec486007abb8d4c1e34f0a40daa"
+      },
+      "log": {
+        "bytes": 20733,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-red/output.log",
+        "sha256": "b227fb332a2ca6017a1ced1765c5e7107f395499ae9add5bf1e0ff8a2fd6264e"
+      },
+      "passed": 1,
+      "seconds": 4.057293089106679,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 1821,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/alias-red/terminal.json",
+        "sha256": "22e83130eb2fc57ba0c0a114da95b5caed28eb4d8f5c86645969bbdb69bc85d6"
+      }
+    },
+    "feedback-owning-normal": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets/pytest.ini",
+        "--rootdir",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/feedback-owning-normal/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/feedback-owning-normal/cache",
+        "--junitxml",
+        "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/feedback-owning-normal/junit.xml",
+        "-q",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py"
+      ],
+      "by_module": {
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_proof_feedback_replay": 83
+      },
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 18698,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/feedback-owning-normal/junit.xml",
+        "sha256": "1d78d1055eb168d591558086b9566b2a785a546a93420dae966244c5d681c8ef"
+      },
+      "log": {
+        "bytes": 801,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/feedback-owning-normal/output.log",
+        "sha256": "e19714d28de633bacea1b9971fbd9e7a392de3ce5b6f54dacca813190259173e"
+      },
+      "passed": 83,
+      "seconds": 4.570942539721727,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 1636,
+        "path": "/tmp/LegalIR-aac-proof-feedback-alias-eK8npC39/feedback-owning-normal/terminal.json",
+        "sha256": "0a05ac866dfcfd73368240c7c9e617cfe77082a0be290c257791cb9bdc8023e6"
+      }
+    }
+  },
+  "handoff_append": "### Keep physical official-review occurrences in one extraction view\n\nThe official-source intake now binds one extracted-text digest per exact\nraw document digest in the selected population. The regression reproduces\nan alternate view that shifts offsets for the same quote and was accepted\nas a second group. Independent disjoint ranges in a common view still\nproduce separate pending requests. Governing edition, legal meaning and\nall use and admission decisions stay pending.\n\nThe retrieval size fixture now checks a real file at 16 MiB and reports\none extra byte to the metadata check in a scoped test. The test process\nkeeps its existing 16 MiB file limit. Ten legacy retrieval controls used\nthe exact fixture already tracked by Git. With the normal pytest config,\nall 250 selected tests passed. The two baseline failures and the six\nfocused confirmation passes are recorded separately. The full retrieval\nCI step and resource-bound encoder cases remain separate.\n\n### Require agreement across historical proof-feedback authority flags\n\nReplay now checks every supplied Boolean authority flag across the outer\nresult and the existing proof and reconstruction receipt aliases. Conflicts\nstop before feedback or a cache write. Agreeing aliases still produce\nthe same fictional feedback and support warm replay.\n\nThe existing authority profile advances to v3. Earlier cache rows stay\nimmutable and require current execution for reuse because flattened flags\ncannot establish original agreement. All 83 owning tests passed. The\ntwo baseline runs record 37 failures, including reuse of a v2 cache entry.\nThese are injected software fixtures. No proof or training run follows.\n\n[Qualification report](https://github.com/endomorphosis/lift_coding/blob/main/docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-official-review-and-feedback-qualification.json.DATA)\n",
+  "legacy_fixture": {
+    "bytes": 20198,
+    "oid": "63039a5e660e403ecd5b5ebe0c3e675032295a5f",
+    "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/datasets/tests/fixtures/legal_ir/joint_retrieval/legacy_source_577698.py",
+    "sha256": "577698c99d0cdd2209bdaaee01b40778f46251e9e1256d7537312d6655cdcb9d"
+  },
+  "scope": "local source/retrieval software; no native, model, statutory or corpus qualification",
+  "source": {
+    "bytes": 853252,
+    "path": "/tmp/LegalIR-aac-pilot-view-retrieval-fixture-TUdC9tgN/actual-green-frozen-source.json",
+    "sha256": "55b6108e74e1e6fbdaf5d2df3eb4d0d997611187f9cd55c578909b0583f46068"
+  }
+}
