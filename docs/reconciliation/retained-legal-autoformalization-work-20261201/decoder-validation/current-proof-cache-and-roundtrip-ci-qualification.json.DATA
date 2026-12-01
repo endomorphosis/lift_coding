@@ -1,0 +1,117 @@
+{
+  "archive_path": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-proof-cache-and-roundtrip-ci-qualification.json.DATA",
+  "cache_tests": {
+    "final": {
+      "error": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 38436,
+        "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/full-proof-cache-current/junit.xml",
+        "sha256": "fd9b1a11d7641832a4a60d3f46b0a59bf389f367cde0f2c197d913698a10d962"
+      },
+      "passed": 240,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 1609,
+        "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/full-proof-cache-current/terminal.json",
+        "sha256": "81dad95bf78b53c210d05bee9135318295242c801bc10662940a6192d1e3b352"
+      },
+      "total": 240
+    },
+    "first_all_file": {
+      "error": 0,
+      "failed": 9,
+      "junit": {
+        "bytes": 98102,
+        "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/full-proof-cache-green/junit.xml",
+        "sha256": "ee05df8d796cbd9b0559e60d0facb2ddc998bafdd25e2680540a97bf3e285fa5"
+      },
+      "passed": 231,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 1592,
+        "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/full-proof-cache-green/terminal.json",
+        "sha256": "033688684ee55a35bb7113bb5918babbdffac1938de5df78f9abca83aadeb744"
+      },
+      "total": 240
+    },
+    "reproduced": {
+      "error": 0,
+      "failed": 6,
+      "junit": {
+        "bytes": 15619,
+        "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/warm-selectors-red/junit.xml",
+        "sha256": "2e97df042cf9c4c7bedb685271c4ef6fa847e812436ad6fcffd0ea621b441a70"
+      },
+      "passed": 1,
+      "skipped": 0,
+      "terminal": {
+        "bytes": 1601,
+        "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/warm-selectors-red/terminal.json",
+        "sha256": "71823c4f7e7fd125fc0a77fc3c91ddae4860d113c0b4a597ff238498e6bc3e27"
+      },
+      "total": 7
+    }
+  },
+  "changed_paths": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "postimage_bytes": 72894,
+      "postimage_oid": "8b5fe60a9cb4ca7092d216b2940ef67a66d68a5d",
+      "postimage_path": "/tmp/LegalIR-3d05bd4-roundtrip-ci-routing-eiPmAzcx/legal-v2-reasoner-ci.candidate.yml",
+      "postimage_sha256": "66b534ceda1e98e97e586af911d6fa833bac554d0752f07dea75e15c334e44dc",
+      "preimage": {
+        "bytes": 72731,
+        "mode": "100644",
+        "oid": "2ab941e329072ffb946c64a4fea4df5f7e43ec04",
+        "sha256": "d654135513844efb350aa65dc697ab64dfefa91fc811e0e3904f302dc7962efd"
+      }
+    },
+    "ipfs_datasets_py/logic/legal_ir/proof_cache.py": {
+      "postimage_bytes": 69175,
+      "postimage_oid": "8a78c72e67b1074bd7ff6082eb1f5b562198a8c5",
+      "postimage_path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/datasets/ipfs_datasets_py/logic/legal_ir/proof_cache.py",
+      "postimage_sha256": "44c6b3b734be06e7bbfe9367af5ff87ea9e3a4a358cb8b2b7339940d58659c37",
+      "preimage": {
+        "bytes": 69008,
+        "mode": "100644",
+        "oid": "e24e77bd61fc48c8e6ed4ee61a2e6b6cac952f73",
+        "sha256": "c8d0e28147efd4ffb84f67bf589c10f2a2d8debdfdab8d1f3365470642e57f4c"
+      }
+    },
+    "tests/unit/logic/legal_ir/test_proof_cache.py": {
+      "postimage_bytes": 143261,
+      "postimage_oid": "99568b253e9a91c1c1364ad8d759163653384f58",
+      "postimage_path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/datasets/tests/unit/logic/legal_ir/test_proof_cache.py",
+      "postimage_sha256": "424eb17dbd14a2096624fae297ac9989bfb51e2a8af5dabe82758ede321657fa",
+      "preimage": {
+        "bytes": 138157,
+        "mode": "100644",
+        "oid": "c4c87fc96a7925b5a5e6007d99ffdf1cf55d71b1",
+        "sha256": "dc9be1d3a616f0db4047a973d92cfbc8d972b4b665833ce2a384715282eda765"
+      }
+    }
+  },
+  "contracts_cases": 612,
+  "contracts_subtests": 26,
+  "current_base": "3d05bd460f0463722d84eede999400ac474cef17",
+  "current_cache_source": {
+    "bytes": 577828,
+    "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/actual-green-corrected-frozen-source.json",
+    "sha256": "0d062f8e72185d8668ef84516f412d29e9d4f1e4424e6f23e940ac60d761b5bb"
+  },
+  "expanded_contracts": {
+    "bytes": 2973,
+    "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/actual-current-expanded-contracts-closeout.json",
+    "sha256": "7901c3bb58bb601d2a35233e217f185d067d6ff36abc20c97cdc63506697b3bf"
+  },
+  "fresh_native_or_hosted_ci": false,
+  "model_run": false,
+  "prelaunch_red_mode_failure": {
+    "bytes": 203,
+    "path": "/tmp/LegalIR-3d05-current-proof-retention-ozvG6SBz/stage-red.stderr",
+    "sha256": "1eba0bc2d3df14866cdb537c06ed854afa82091df3de2bf110a3d347a3240bae"
+  },
+  "retained_cache_count": 233,
+  "schema": "current-proof-cache-and-roundtrip-contracts-qualification/v1",
+  "statutory_review_admission": false
+}
