@@ -1,0 +1,153 @@
+{
+  "base": "b2589948da7fe60c9a1874cf6ce505683eeb8b19",
+  "changed_paths": [
+    ".github/workflows/legal-v2-reasoner-ci.yml"
+  ],
+  "corpus_admitted": false,
+  "current_base_source": {
+    "bytes": 747080,
+    "path": "/tmp/LegalIR-5762-physical-native-ci-local-WMbnvA2C/current-D-cooperative-Git-fence-closed.json",
+    "sha256": "48f2f3cce61f2f4a95c72969cc1e7e303b91a38b7e9c724221861e637c0eb379"
+  },
+  "guard_negative_controls": [
+    {
+      "diagnostic": "expected the exact selected installed Lean replay case to pass once",
+      "label": "wrong-test",
+      "returncode": 1
+    },
+    {
+      "diagnostic": "expected the exact selected installed Lean replay case to pass once",
+      "label": "skip",
+      "returncode": 1
+    },
+    {
+      "diagnostic": "expected the exact selected installed Lean replay case to pass once",
+      "label": "duplicate",
+      "returncode": 1
+    },
+    {
+      "diagnostic": "expected one closed native build with 30 conditional obligations",
+      "label": "compiler-not-executed",
+      "returncode": 1
+    },
+    {
+      "diagnostic": "expected one closed native build with 30 conditional obligations",
+      "label": "axiom-report",
+      "returncode": 1
+    },
+    {
+      "diagnostic": "expected one retained physical replay build receipt",
+      "label": "extra-receipt",
+      "returncode": 1
+    },
+    {
+      "diagnostic": "Unknown physical replay shard: 4",
+      "label": "unknown-shard",
+      "returncode": 2
+    }
+  ],
+  "hosted_workflow_executed": false,
+  "independent_legal_review": false,
+  "job_deadline_minutes": 10,
+  "model_execution": false,
+  "real_local_native_results": {
+    "bytes": 15435,
+    "path": "/tmp/LegalIR-1e09801-native-replay-final-A26TeMJd/actual-native-replay-shards-qualification.json",
+    "sha256": "bda3129b865bec5cbaf1b9c77de5881ab84c5f86aa2c9178fb334045c99fc3ce"
+  },
+  "tested_files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "bytes": 72731,
+      "path": "/tmp/LegalIR-5762-physical-native-ci-local-WMbnvA2C/datasets/.github/workflows/legal-v2-reasoner-ci.yml",
+      "sha256": "d654135513844efb350aa65dc697ab64dfefa91fc811e0e3904f302dc7962efd"
+    }
+  },
+  "tested_patch": {
+    "bytes": 7284,
+    "path": "/tmp/LegalIR-5762-physical-native-ci-local-WMbnvA2C/physical-native-ci.forward.patch",
+    "sha256": "d4a3407cb000f6b564acdf05fb9a41d3ae31680f642579add0286fea84359136"
+  },
+  "workflow_changes_verified": true,
+  "workflow_result_guard_replays": {
+    "compiled-artifact": {
+      "build_receipt": {
+        "bytes": 263271,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-prhxzzxk/attempt/tmp/pytest/reviewed-legacy-physical-native-live-uzv4hhp9/original-request-bound-physical-build/build-receipt.json",
+        "sha256": "12581a581d7cdb0c2fe68d92bd6168c671009a257e7da4e5bc719fb058dc4910"
+      },
+      "guard": {
+        "diagnostic": "",
+        "label": "compiled-artifact",
+        "returncode": 0
+      },
+      "junit": {
+        "bytes": 423,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-prhxzzxk/attempt/exports/reviewed-physical-native.xml",
+        "sha256": "24e3c8ed1de1ae11349c2ddd52ca9c11c2f42bbedc00d79d0f57c6bae6bc6853"
+      },
+      "lane": "physical-compiled-artifact",
+      "repository_role_count": 257,
+      "test": "test_reviewed_physical_native_refuses_changed_release_pins[compiled-artifact]"
+    },
+    "legacy-success": {
+      "build_receipt": {
+        "bytes": 263271,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-jx8sc80u/attempt/tmp/pytest/reviewed-legacy-physical-native-live-f9nx8vnn/original-request-bound-physical-build/build-receipt.json",
+        "sha256": "67ab42319a5e52b123c5b3ef1af762f006e61a9abf326a43ef843621ef786f58"
+      },
+      "guard": {
+        "diagnostic": "",
+        "label": "legacy-success",
+        "returncode": 0
+      },
+      "junit": {
+        "bytes": 421,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-jx8sc80u/attempt/exports/reviewed-physical-native.xml",
+        "sha256": "9d0e1bb422c1f6b452581a3a7a74f38ad6aa4ad38336be4c60ee7577d95992cb"
+      },
+      "lane": "physical-legacy",
+      "repository_role_count": 257,
+      "test": "test_reviewed_physical_native_binds_planned_request_to_original_live_handle"
+    },
+    "official-success": {
+      "build_receipt": {
+        "bytes": 269267,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-_4n0p03l/attempt/tmp/pytest/test_reviewed_official_dual_view_installed_nativ-le8f7dd8/original-request-bound-physical-build/build-receipt.json",
+        "sha256": "019a2cad26a6f7c080881e9e9b07a7913d104562fe276b39aabc56069017d826"
+      },
+      "guard": {
+        "diagnostic": "",
+        "label": "official-success",
+        "returncode": 0
+      },
+      "junit": {
+        "bytes": 423,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-_4n0p03l/attempt/exports/reviewed-physical-native.xml",
+        "sha256": "5f5ed780caa4318419e719285358c11eab93bc6a2172868290d795219e411600"
+      },
+      "lane": "physical-official-dual-view",
+      "repository_role_count": 257,
+      "test": "test_reviewed_official_dual_view_installed_native_checks_both_definition_uses"
+    },
+    "review-policy": {
+      "build_receipt": {
+        "bytes": 263265,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-39u26n76/attempt/tmp/pytest/reviewed-legacy-physical-native-live-bfhh2gjg/original-request-bound-physical-build/build-receipt.json",
+        "sha256": "df8025f6d3bd8cef1c4eb2ff678dec58b61a8a899a0975bb655d7a582c3ecbfe"
+      },
+      "guard": {
+        "diagnostic": "",
+        "label": "review-policy",
+        "returncode": 0
+      },
+      "junit": {
+        "bytes": 419,
+        "path": "/tmp/pytest-of-barberb/managed-current-reviewed-physical-native-39u26n76/attempt/exports/reviewed-physical-native.xml",
+        "sha256": "7d788c0c8cbd793a7011d51f223e404ede92f3185a0f35c06176a1dc4cd244b2"
+      },
+      "lane": "physical-review-policy",
+      "repository_role_count": 257,
+      "test": "test_reviewed_physical_native_refuses_changed_release_pins[review-policy]"
+    }
+  }
+}
