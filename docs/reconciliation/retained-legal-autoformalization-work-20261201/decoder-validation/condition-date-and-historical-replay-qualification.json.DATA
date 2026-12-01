@@ -1,0 +1,201 @@
+{
+  "changed_files": [
+    {
+      "bytes": 73701,
+      "git_blob": "8ab794a11a5350eab5bba343c4d667eb00723283",
+      "name": "legal-v2-reasoner-ci.yml",
+      "path": ".github/workflows/legal-v2-reasoner-ci.yml",
+      "sha256": "3dba392f97e7fb73c85f1332e067f41e969a95945ac63f5c8f87fdc59cdc0579"
+    },
+    {
+      "bytes": 1266507,
+      "git_blob": "ece7d85508bcd76d8f595fed0ae9a0d4e15f087b",
+      "name": "HANDOFF.md",
+      "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "73cfbfe3bc6bf5d9317a5dabe023a690194807710230ff25e5b22d7a701ecbcf"
+    },
+    {
+      "bytes": 36551,
+      "git_blob": "a888b729379d2fb1b6dd6a8acd86d39a10562ca7",
+      "name": "decoder.py",
+      "path": "ipfs_datasets_py/logic/deontic/decoder.py",
+      "sha256": "912129ea5eb7a989df62c4031ef7e00f703934d755ead6b79fd9ffd5f98bca0f"
+    },
+    {
+      "bytes": 338109,
+      "git_blob": "a203d1c3519f94a87978bdce2d78a90023dd0b10",
+      "name": "deontic_parser.py",
+      "path": "ipfs_datasets_py/logic/deontic/utils/deontic_parser.py",
+      "sha256": "b7b2f020f8a231718900c177db184843d0789d870eb58c343ac9de3b240effce"
+    },
+    {
+      "bytes": 43642,
+      "git_blob": "1ec589acec3946dbfaa865efeb9c841a7bb19483",
+      "name": "canonical_compiler.py",
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py",
+      "sha256": "59e139dd6d51ecce3b36185c60cf86db5c4d8472cbfc3c8a2084f590d1f70d8f"
+    },
+    {
+      "bytes": 37249,
+      "git_blob": "01b7f0c3982bce4c4d31f7923d80cc81026b17c2",
+      "name": "test_canonical_compiler.py",
+      "path": "tests/unit/logic/legal_ir/test_canonical_compiler.py",
+      "sha256": "9aa594f4ae8c84eb7f52bc7467859f98e5d2482ed1c3eabe52278fa952139f59"
+    },
+    {
+      "bytes": 7763,
+      "git_blob": "b30d4fb0d2ed1a2b1346cde99f305b167a54f5dc",
+      "name": "test_deontic_ir.py",
+      "path": "tests/unit/logic/test_deontic_ir.py",
+      "sha256": "bd1bcfb38ea4cfbc220a65af6c842376b3af57c557b20615efc61bfd91d5e513"
+    },
+    {
+      "bytes": 12262,
+      "git_blob": "6e0469fb2c55aaf781006280759f88e162f50c4a",
+      "name": "test_deontic_reference_readiness_integration.py",
+      "path": "tests/unit/logic/test_deontic_reference_readiness_integration.py",
+      "sha256": "17876616935d5c4be3b4fd32bc73840ccd1afe928dd4aa9fe7a37d1df5a3ed5c"
+    },
+    {
+      "bytes": 10507,
+      "git_blob": "f291082bb04b5ae9365771e36f9bf1073ab2a312",
+      "name": "test_temporal_constraint_inventory.py",
+      "path": "tests/unit/logic/test_temporal_constraint_inventory.py",
+      "sha256": "af2934f7075dbd8fcee11772549eaddba99a91b22dc9d6fa1be92689cfb421c2"
+    },
+    {
+      "bytes": 21459,
+      "git_blob": "b2badb648552cfd0bda24bd9e3438c911d5b7648",
+      "name": "test_legal_norm_ir.py",
+      "path": "tests/unit_tests/logic/deontic/test_legal_norm_ir.py",
+      "sha256": "066202bd624388b7ce8bfd5a54920c4b131db9b613049bb5453959bdf6e69ce1"
+    }
+  ],
+  "datasets_base": "12dd0e8b98d73c5c694c075037b2781fc791aed5",
+  "datasets_commit": "7d0e25b957756082eec34a1cfa73fcdd2ed07a52",
+  "historical_reads": {
+    "bytes_verified": 50765279,
+    "code_revision": "12dd0e8b98d73c5c694c075037b2781fc791aed5",
+    "crosswalk_candidates": 150,
+    "fresh_exact_report_replay": true,
+    "historical_data_revision": "60501f3e920f6c9050cfc452e0d9fcc2b7c184f3",
+    "inputs_verified": 13,
+    "qualification": {
+      "failed": 0,
+      "junit": {
+        "bytes": 769,
+        "name": "historical-two.xml",
+        "sha256": "6e305e9eac4805af8e0da100f25fb5f4a9c5d7828e4ac563bab7b9d4deb6fae7"
+      },
+      "passed": 2,
+      "passed_subtests": 0
+    },
+    "replay_receipt": {
+      "bytes": 5761,
+      "name": "qualified-current-12dd-historical-16-rows.json",
+      "sha256": "e504fbd34141df98a4582c12378848e72ee6fda7c19556c0374de72d7b1c7d97"
+    },
+    "selected_occurrences": 0,
+    "verified_intake_records": 16,
+    "whole_report_digests": [
+      "b05a74e67d8f5b8d2dae7578e5fac2160bb917b97f269c514d0e71f76c84917d",
+      "4a26f9b89d0f33478848e42a7e0107d03950d1198bc3eb0032a4015a6c4dffec"
+    ]
+  },
+  "named_date_transition": {
+    "from": {
+      "failed": 15,
+      "junit": {
+        "bytes": 61553,
+        "name": "baseline-date-boundary.xml",
+        "sha256": "c5fe7892eac2006207cab8449eb886acb826c34ad4e4005d90eb4ca2ef862481"
+      },
+      "passed": 0,
+      "passed_subtests": 0
+    },
+    "inclusive_reverse_renderer_status": "explicit typed abstention for reserved or in the current grammar",
+    "source_receipt": {
+      "bytes": 44491,
+      "name": "qualified-named-calendar-date-boundaries.json",
+      "sha256": "1da527b1a1a6555338d21ca351a0d7461be63fc9267e11bbecde516831c2dcb7"
+    },
+    "to": {
+      "failed": 0,
+      "junit": {
+        "bytes": 3354,
+        "name": "candidate-date-boundary.xml",
+        "sha256": "b914a104ab1228c51525f379d5dd16eefbfb5e3cb503aff23d39c406dc4a90aa"
+      },
+      "passed": 15,
+      "passed_subtests": 0
+    }
+  },
+  "schema": "legalir-condition-date-and-historical-replay-qualification/v1",
+  "scopes": {
+    "new_model_training": false,
+    "new_native_qualification": false,
+    "reviewed_statutory_meaning_or_corpus_admission": false
+  },
+  "test_runs": {
+    "combined_deontic_and_temporal_owners": {
+      "failed": 0,
+      "junit": {
+        "bytes": 382636,
+        "name": "condition-and-date-owning.xml",
+        "sha256": "8a8c3ccecead6c6a8f8810fcd0e6b74c8cc5ab38b88885b04e535cd7794e1f17"
+      },
+      "log": {
+        "bytes": 348192,
+        "name": "condition-and-date-owning.log",
+        "sha256": "e0ca5446d330dbbf5020bcecaeb81b3db2feb0a5377ae9953d48bb482648c0de"
+      },
+      "passed": 1338,
+      "passed_subtests": 0
+    },
+    "final_source_withheld_workflow_step": {
+      "failed": 0,
+      "junit": {
+        "bytes": 107599,
+        "name": "condition-and-date-source-withheld-ci-final.xml",
+        "sha256": "71a729be8b5f0225195955409e67a095fc5e8a6c91dc2ec9f0cb61c9be6ce82f"
+      },
+      "log": {
+        "bytes": 2344,
+        "name": "condition-and-date-source-withheld-ci-final.log",
+        "sha256": "c4dc533523562c7021ece6f3ee523fc9f75dc2617c4dc6d3ede2c9de0df91bc1"
+      },
+      "passed": 789,
+      "passed_subtests": 26
+    },
+    "first_candidate_repeated_condition": {
+      "failed": 1,
+      "junit": {
+        "bytes": 1153,
+        "name": "condition-repeated-first-candidate.xml",
+        "sha256": "2095ed8f858251155c4d732eb83ec033f165df1c85ca768da78ad93d46153115"
+      },
+      "log": {
+        "bytes": 1866,
+        "name": "condition-repeated-first-candidate.log",
+        "sha256": "d4df2803be6fb7ac98afa922b94a1113ed1001b1a04a1792ea165ca5d3aca22a"
+      },
+      "passed": 0,
+      "passed_subtests": 0
+    },
+    "published_decoder_baseline": {
+      "failed": 10,
+      "junit": {
+        "bytes": 15755,
+        "name": "condition-relations-baseline.xml",
+        "sha256": "9760fc3d5707042b66b8ba05219d87cd3a492e553e5e89aad653125f4c30f110"
+      },
+      "log": {
+        "bytes": 15144,
+        "name": "condition-relations-baseline.log",
+        "sha256": "45cadfda0774e4ca2d2aef36227ec3b561fd73c4b87634657a644aefb626127f"
+      },
+      "passed": 29,
+      "passed_subtests": 0
+    }
+  }
+}
