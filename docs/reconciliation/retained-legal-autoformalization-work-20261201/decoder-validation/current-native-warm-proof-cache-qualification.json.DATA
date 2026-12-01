@@ -1,0 +1,89 @@
+{
+  "case_count": 1,
+  "current_base": "a796429c093704fef88f47ba12fd1d4441929b61",
+  "exact_reuse_native_calls": 0,
+  "fixture_pin_red": {
+    "bytes": 1939,
+    "path": "/tmp/LegalIR-a796-native-warm-proof-cache-9sZA8FC8/fixture-pin-red/terminal.json",
+    "sha256": "6f969a5cd5381fd76f84bcbd635ab18f47b4afc2607704007365398a329bd9ee"
+  },
+  "junit": {
+    "bytes": 391,
+    "path": "/tmp/pytest-of-barberb/managed-current-P1-cache-json-9aeux27w/attempt/exports/lean-current-cache-profile.xml",
+    "sha256": "e32c083b67bab602d09bd102ab0316228b36248a28f1242595518cc42f4d7c65"
+  },
+  "lean_version": "4.34.1",
+  "local_proof_contracts": {
+    "bytes": 3024,
+    "path": "/tmp/LegalIR-a796-native-warm-proof-cache-9sZA8FC8/local-proof-contracts-current/terminal.json",
+    "sha256": "9d372d9969125a8ea7ad59ec1fa41f7adbc5a0ff7faa4ec26041f038f1f211f3"
+  },
+  "local_proof_contracts_passed": 1062,
+  "native_and_parent_leaders_reaped": true,
+  "native_candidate": "bb43d32f93e324373e01a85a6de2f940b22067f1",
+  "native_candidate_tree": "df8d924d0a0694fa4ceb507871c38112232772b0",
+  "native_compiles": 2,
+  "native_profile_and_ledger_scope_unchanged": true,
+  "native_version_probes": 1,
+  "ordinary_component_qualification": {
+    "bytes": 91031,
+    "path": "/tmp/LegalIR-a796-native-warm-proof-cache-9sZA8FC8/current-native-cache-source-plan.json",
+    "sha256": "81df7939aa5707603331e1d150e8ce9e23cd44d6d78d68c35044e171aed1950c"
+  },
+  "owner_execution": {
+    "bytes": 1294,
+    "path": "/tmp/pytest-of-barberb/managed-current-P1-cache-json-9aeux27w/attempt/logs/execution.json",
+    "sha256": "8ed6c399ca126b53e1d98f4112cc25fc0439bbfdb1dc29b43bdd70d757ed6ffc"
+  },
+  "owner_terminal": {
+    "bytes": 206,
+    "path": "/tmp/LegalIR-a796-native-warm-proof-cache-9sZA8FC8/managed-native-cache-json-v01/actual-owner-terminal.json",
+    "sha256": "97501533b67a3d57b06ee5793f8522aca7971b34b6cf461beb7c651df19836b2"
+  },
+  "recorded_native_cache": {
+    "bytes": 148881,
+    "path": "/tmp/pytest-of-barberb/managed-current-P1-cache-json-9aeux27w/attempt/tmp/pytest/test_lean_native_v3_proof_cache_round_trip_and_e-5py94rga/native-lean-proof-cache-v3.json",
+    "sha256": "ea11f3e4a6953b192c5daf0a38215b5f22034c408a6b9c78b40f458b250807a7"
+  },
+  "rejected_artifact_facets": [
+    "source",
+    "obligation",
+    "assumptions"
+  ],
+  "rejected_context_facets": [
+    "declaration",
+    "proposition",
+    "toolchain",
+    "backend-profile",
+    "interpretation",
+    "dependency"
+  ],
+  "request": {
+    "bytes": 47750,
+    "path": "/tmp/LegalIR-a796-native-warm-proof-cache-9sZA8FC8/managed-native-cache-json-v01/request.json",
+    "sha256": "d351fe9ea3b333a10f43d81e1221f2d5fb8191c442be06549f514e20b42bcdb1"
+  },
+  "resource_and_source_closed": true,
+  "schema": "current-Lean-verification-profile-managed-native-cache-closeout/v1",
+  "source_selection": {
+    "bytes": 2086,
+    "path": "/tmp/LegalIR-a796-native-warm-proof-cache-9sZA8FC8/managed-native-cache-json-v01/actual-Root-selected.json",
+    "sha256": "4d9cb7b063c4853f7fff9ddd252b5a8a2b4ea128fd739332dc6da5ffc6974f5b"
+  },
+  "sparse_role_preparation_failure_retained": {
+    "bytes": 4785,
+    "path": "/tmp/LegalIR-a796-native-warm-proof-cache-9sZA8FC8/stage-private-current-without-cid-role.py",
+    "sha256": "359657c77c0d7122e375edd2ae777fff90a1882640bf5410d6be87196b2b59b0"
+  },
+  "statutory_or_model_qualification": false,
+  "tests_failed_or_skipped": 0,
+  "verification_profile": "lean-kernel-verification/v3",
+  "warm_selector_cross_instance": {
+    "current_bound_cid": "bafkreibldgbnlcfgfuxzudm2seahpjziyl3ds5svdf7ebu2rsudi6ej32q",
+    "historical_exact_cid_access_retained": true,
+    "native_commands_added": 0,
+    "previous_archive_cid": "bafkreigwrvp6jfb766aklzn4ymfwz7pk5esdgtv5k4qylxaops7sxvml7q",
+    "profile_selected_cid": "bafkreibldgbnlcfgfuxzudm2seahpjziyl3ds5svdf7ebu2rsudi6ej32q",
+    "source_profile_selected_cid": "bafkreibldgbnlcfgfuxzudm2seahpjziyl3ds5svdf7ebu2rsudi6ej32q"
+  }
+}
