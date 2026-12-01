@@ -1,0 +1,570 @@
+{
+  "archive_path": "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-temporal-and-retrieval-ci-qualification.json.DATA",
+  "changed_paths": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "postimage_bytes": 72991,
+      "postimage_oid": "886a7940736646d581555b04990399b01deb1c19",
+      "postimage_path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/datasets/.github/workflows/legal-v2-reasoner-ci.yml",
+      "postimage_sha256": "650688ee104a0b995a2a5ec901bd9fe1acd03b0c5b6a289a79802ee029debfa3",
+      "preimage": {
+        "bytes": 72894,
+        "mode": "100644",
+        "oid": "8b5fe60a9cb4ca7092d216b2940ef67a66d68a5d",
+        "sha256": "66b534ceda1e98e97e586af911d6fa833bac554d0752f07dea75e15c334e44dc"
+      }
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": {
+      "postimage_bytes": 43183,
+      "postimage_oid": "16cd4e5ac11f40d18231c513bad3aab76da06323",
+      "postimage_path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py",
+      "postimage_sha256": "5c3da864eefba6d8b65a7cbbcbbdf9109ba8b35345e565afd906040ea8a3e6b4",
+      "preimage": {
+        "bytes": 43007,
+        "mode": "100644",
+        "oid": "cfc05acacc26927228441c961bddd994cb77e7dd",
+        "sha256": "6d75cc1fce524bf5db35806785167609a55858f7f7f9338b19da82d2b7d7eb26"
+      }
+    },
+    "tests/unit/logic/legal_ir/test_canonical_compiler.py": {
+      "postimage_bytes": 31883,
+      "postimage_oid": "b5d3a261bdcc93ffbe1a658e4e111917445b89a9",
+      "postimage_path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets/tests/unit/logic/legal_ir/test_canonical_compiler.py",
+      "postimage_sha256": "6c48c184e420969b060cdce0650fde5407cdadf0966a41bf80d782738161e862",
+      "preimage": {
+        "bytes": 29054,
+        "mode": "100644",
+        "oid": "c9e8d15bc4bbcdfbb693bbaff2895705fea9bbcb",
+        "sha256": "9c9c0d4d577d04aa276d24c6fcbda38ee370a94dfcf45a4ab00e10e22639ac09"
+      }
+    }
+  },
+  "compiler_tests": {
+    "baseline_day": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/dev/null",
+        "--noconftest",
+        "--rootdir",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/wrong-day-reproduction/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/wrong-day-reproduction/cache",
+        "--junitxml",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/wrong-day-reproduction/junit.xml",
+        "-q",
+        "tests/unit/logic/legal_ir/test_canonical_compiler.py::test_structured_calendar_date_projection_preserves_relation",
+        "-k",
+        "rejects-wrong-day"
+      ],
+      "errors": 0,
+      "failures": 2,
+      "junit": {
+        "bytes": 5959,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/wrong-day-reproduction/junit.xml",
+        "sha256": "940b2b7d57887328daed3874650a64f08fdcfe0412740217d5327b0de623eeaf"
+      },
+      "log": {
+        "bytes": 5905,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/wrong-day-reproduction/output.log",
+        "sha256": "8002cc4f01a67217cd4060747d45a657dde59beed5f86dcccbb432ee0e1bfe21"
+      },
+      "modules": {
+        "tests.unit.logic.legal_ir.test_canonical_compiler": 2
+      },
+      "nonpassing_cases": [
+        {
+          "message": "Failed: DID NOT RAISE <class 'ipfs_datasets_py.logic.legal_ir.canonical_contracts.CanonicalContractError'>",
+          "name": "test_structured_calendar_date_projection_preserves_relation[before-rejects-wrong-day]",
+          "type": "failure"
+        },
+        {
+          "message": "Failed: DID NOT RAISE <class 'ipfs_datasets_py.logic.legal_ir.canonical_contracts.CanonicalContractError'>",
+          "name": "test_structured_calendar_date_projection_preserves_relation[after-rejects-wrong-day]",
+          "type": "failure"
+        }
+      ],
+      "passed": 0,
+      "skips": 0,
+      "terminal": {
+        "bytes": 1645,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/wrong-day-reproduction/terminal.json",
+        "sha256": "8e26dba82ae0e2fdf274ba102d4012208dc0bf32ef9b0ec038437e9c083248d9"
+      },
+      "wall_seconds": 4.48365527484566
+    },
+    "baseline_direction": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/dev/null",
+        "--noconftest",
+        "--rootdir",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/reproduction/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/reproduction/cache",
+        "--junitxml",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/reproduction/junit.xml",
+        "-q",
+        "tests/unit/logic/legal_ir/test_canonical_compiler.py::test_structured_calendar_date_projection_preserves_relation",
+        "tests/unit/logic/legal_ir/test_canonical_compiler.py::test_canonical_compiler_reports_unsupported_calendar_relation_substitution"
+      ],
+      "errors": 0,
+      "failures": 3,
+      "junit": {
+        "bytes": 7528,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/reproduction/junit.xml",
+        "sha256": "841962f02a063dc6397e88fc515be0610817f5cdc8260eee7ac719fb9f19d31e"
+      },
+      "log": {
+        "bytes": 6587,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/reproduction/output.log",
+        "sha256": "1a2cf73da0558629b2acb949b6b3546c01de55145b1c05aacf96b23047c72da0"
+      },
+      "modules": {
+        "tests.unit.logic.legal_ir.test_canonical_compiler": 5
+      },
+      "nonpassing_cases": [
+        {
+          "message": "Failed: DID NOT RAISE <class 'ipfs_datasets_py.logic.legal_ir.canonical_contracts.CanonicalContractError'>",
+          "name": "test_structured_calendar_date_projection_preserves_relation[before-cannot-become-after]",
+          "type": "failure"
+        },
+        {
+          "message": "Failed: DID NOT RAISE <class 'ipfs_datasets_py.logic.legal_ir.canonical_contracts.CanonicalContractError'>",
+          "name": "test_structured_calendar_date_projection_preserves_relation[after-cannot-become-before]",
+          "type": "failure"
+        },
+        {
+          "message": "AssertionError: assert <OperationStatus.SUCCESS: 'success'> is <OperationStatus.ABSTAINED: 'abstained'>\n +  where <OperationStatus.SUCCESS: 'success'> = CompilerResult(status=<OperationStatus.SUCCESS: 'success'>, request_cid='baguqeerayo44kfmf4lo4wz6w37okhldoy5wx4addkyzo...uqeerajnf7u65riuf3eelrk3rdyu6toctyplxgvdtq6oljdvesnyoslj5q', deterministic=True, model_receipt_cid=None),), error=None).status\n +  and   <OperationStatus.ABSTAINED: 'abstained'> = OperationStatus.ABSTAINED",
+          "name": "test_canonical_compiler_reports_unsupported_calendar_relation_substitution",
+          "type": "failure"
+        }
+      ],
+      "passed": 2,
+      "skips": 0,
+      "terminal": {
+        "bytes": 1689,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/reproduction/terminal.json",
+        "sha256": "2cb70e6f187ebcaec9fb126022306c6446d27f7053051c5f3c74d10f955b88e8"
+      },
+      "wall_seconds": 5.211626797914505
+    },
+    "complete": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets/pytest.ini",
+        "--rootdir",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-verified/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-verified/cache",
+        "--junitxml",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-verified/junit.xml",
+        "-q",
+        "tests/unit/logic/legal_ir/test_canonical_compiler.py",
+        "tests/unit/logic/legal_ir/test_canonical_decompiler.py",
+        "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "junit": {
+        "bytes": 38800,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-verified/junit.xml",
+        "sha256": "d55ecb4c41a160f46fd73837ced9b8cf39d752c574133b0786929f6e7e58fdda"
+      },
+      "log": {
+        "bytes": 1037,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-verified/output.log",
+        "sha256": "922e485f2d25a2d381b47d40f5c0b240e44d6639f424130dd94c907d9b801d38"
+      },
+      "modules": {
+        "tests.unit.logic.legal_ir.test_canonical_compiler": 68,
+        "tests.unit.logic.legal_ir.test_canonical_decompiler": 80,
+        "tests.unit.logic.legal_ir.test_canonical_explicit_qualifiers": 58
+      },
+      "nonpassing_cases": [],
+      "passed": 206,
+      "skips": 0,
+      "terminal": {
+        "bytes": 1768,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-verified/terminal.json",
+        "sha256": "7ba11f2fa24d2e370572bf193a45e2c66b99a4e54d57159ac1213c7d4fdf0fb3"
+      },
+      "wall_seconds": 10.75587962847203
+    },
+    "missing_projected_parity_fixture": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets/pytest.ini",
+        "--rootdir",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-complete/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-complete/cache",
+        "--junitxml",
+        "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-complete/junit.xml",
+        "-q",
+        "tests/unit/logic/legal_ir/test_canonical_compiler.py",
+        "tests/unit/logic/legal_ir/test_canonical_decompiler.py",
+        "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py"
+      ],
+      "errors": 0,
+      "failures": 1,
+      "junit": {
+        "bytes": 39314,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-complete/junit.xml",
+        "sha256": "d29a049652e5df05ffe4cf0b1291255c4beb8fecdfb3ae3b1b503765bae52c78"
+      },
+      "log": {
+        "bytes": 1781,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-complete/output.log",
+        "sha256": "a6a70c65bbe8db9217d03438ea415956460c7b51a4271e44c350dc252b45ff8c"
+      },
+      "modules": {
+        "tests.unit.logic.legal_ir.test_canonical_compiler": 68,
+        "tests.unit.logic.legal_ir.test_canonical_decompiler": 80,
+        "tests.unit.logic.legal_ir.test_canonical_explicit_qualifiers": 58
+      },
+      "nonpassing_cases": [
+        {
+          "message": "AssertionError: assert 'policy_validation' == 'component_validation'\n  \n  - component_validation\n  + policy_validation",
+          "name": "test_old_frozen_orchestrator_rejects_alternative_configuration_before_execution",
+          "type": "failure"
+        }
+      ],
+      "passed": 205,
+      "skips": 0,
+      "terminal": {
+        "bytes": 1767,
+        "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip-complete/terminal.json",
+        "sha256": "f900f36890c006ef248f9f64535f5ab87192883e9f99f65df97dbe5710899361"
+      },
+      "wall_seconds": 11.065925385802984
+    },
+    "missing_projected_test": {
+      "bytes": 1710,
+      "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/compiler-and-roundtrip/terminal.json",
+      "sha256": "a83d67743a1c42aad9451dc7ab134937181496c18c1ae74291952035b5a55f29"
+    }
+  },
+  "current_base": "3ff21c360c04a96c4e603d200596918091cf7b6c",
+  "handoff_append": "### Preserve structured before/after dates in the canonical compiler\n\nA typed before/after deadline now binds the complete observed date phrase.\nReversed directions and changed calendar days produce the existing\nunmapped-temporal abstention. Valid examples retain their exact atoms and\nthe compiler projection identity advances to v5. The frozen five cases\nretain their existing L1 parity checks. All 206 compiler, decompiler and\nexplicit-qualifier cases passed with the original parity fixtures restored\nto the local projection. The two reproduction runs and two earlier fixture\nprojection failures remain in the qualification record.\n\n### Exercise historical proof feedback in legal CI\n\nThe existing proof-feedback step now selects the historical replay suite.\nIts exact collected set grew from 178 to 261 and retained every earlier\ncase. All 261 passed locally using the existing Z3 4.15.4 dependency.\n\n### Local reviewed-retrieval contracts\n\nThe published retrieval step collected 1,148 tests. The first two local\ncohorts passed all 770 selected ordinary cases. The 370-case evaluation\ncohort reached its CPU bound before writing JUnit. It remains recorded as\nincomplete, and the evaluation nodes are assigned to smaller local scopes.\nEight pinned GTE cases still require an asset-capable operator binding.\n\n[Qualification report](https://github.com/endomorphosis/lift_coding/blob/main/docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/current-temporal-and-retrieval-ci-qualification.json.DATA)\n",
+  "proof_tests": {
+    "baseline_collected": {
+      "bytes": 1684,
+      "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/collect-published-proof-step/terminal.json",
+      "sha256": "3ba460e4a577f86cfeb9085c1218526076ac882889506b1bd3b26f613b0a72ed"
+    },
+    "baseline_count": 178,
+    "candidate_collected": {
+      "bytes": 1777,
+      "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/collect-candidate-proof-step/terminal.json",
+      "sha256": "af7e6d8fbf288df8f5ca2f4910eca5dabe30af57feee062936af2a9d2c181026"
+    },
+    "complete": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/dev/null",
+        "--noconftest",
+        "--rootdir",
+        "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-with-retained-z3/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-with-retained-z3/cache",
+        "--junitxml",
+        "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-with-retained-z3/junit.xml",
+        "-q",
+        "tests/unit/logic/integration/test_hammer.py",
+        "tests/unit/logic/integration/test_legal_ir_hammer_translation.py",
+        "tests/unit/logic/integration/test_legal_ir_proof_feedback.py",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "junit": {
+        "bytes": 51589,
+        "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-with-retained-z3/junit.xml",
+        "sha256": "3705c031c079834683b3adaa01bf78f870afeb43f2864fa2dfdc28711f652f10"
+      },
+      "log": {
+        "bytes": 441,
+        "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-with-retained-z3/output.log",
+        "sha256": "68938c4f9fcc5d80aa4e9533b97d06785f2dfeda33ba3e5577d5cbd3cb80b1af"
+      },
+      "modules": {
+        "tests.unit.logic.integration.test_hammer": 8,
+        "tests.unit.logic.integration.test_legal_ir_hammer_translation": 84,
+        "tests.unit.logic.integration.test_legal_ir_proof_feedback": 86,
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_proof_feedback_replay": 83
+      },
+      "nonpassing_cases": [],
+      "passed": 261,
+      "skips": 0,
+      "terminal": {
+        "bytes": 1759,
+        "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-with-retained-z3/terminal.json",
+        "sha256": "a603971e4fa421e502d1b5f7cce022e4f39f17d48687fa22244f92647e7b33b2"
+      },
+      "wall_seconds": 8.399053504690528
+    },
+    "solver": {
+      "bytes": 6680,
+      "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/actual-retained-z3-dependency.json",
+      "sha256": "b158b9cd5b4a53e0dc262dca750a739da1654ee8ee53f3aefa10ab8b326b30f2"
+    },
+    "without_z3": {
+      "argv": [
+        "/home/barberb/lift_coding/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-c",
+        "/dev/null",
+        "--noconftest",
+        "--rootdir",
+        "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/datasets",
+        "--basetemp",
+        "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-candidate/tmp/pytest",
+        "-o",
+        "cache_dir=/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-candidate/cache",
+        "--junitxml",
+        "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-candidate/junit.xml",
+        "-q",
+        "tests/unit/logic/integration/test_hammer.py",
+        "tests/unit/logic/integration/test_legal_ir_hammer_translation.py",
+        "tests/unit/logic/integration/test_legal_ir_proof_feedback.py",
+        "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "junit": {
+        "bytes": 51829,
+        "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-candidate/junit.xml",
+        "sha256": "67fe31bef803a47f224a4ee6031af38f86847be6b04dce0eed2abe80a23d909b"
+      },
+      "log": {
+        "bytes": 445,
+        "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-candidate/output.log",
+        "sha256": "91daded74e5771a6d9d379818c12e0b2d77599601e29e61abf2f769c8bb7828f"
+      },
+      "modules": {
+        "tests.unit.logic.integration.test_hammer": 8,
+        "tests.unit.logic.integration.test_legal_ir_hammer_translation": 84,
+        "tests.unit.logic.integration.test_legal_ir_proof_feedback": 86,
+        "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_proof_feedback_replay": 83
+      },
+      "nonpassing_cases": [
+        {
+          "message": "could not import 'z3': No module named 'z3'",
+          "name": "test_typed_legal_ir_conjunct_is_not_lowered_as_an_opaque_goal",
+          "type": "skipped"
+        }
+      ],
+      "passed": 260,
+      "skips": 1,
+      "terminal": {
+        "bytes": 1724,
+        "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/proof-trust-candidate/terminal.json",
+        "sha256": "4b030929f9dd98117f480b2b762fdb51d804f39be7068e98e0c41465000653e6"
+      },
+      "wall_seconds": 8.218787013553083
+    }
+  },
+  "retrieval": {
+    "asset_dependent_unrun": [
+      "tests/unit/logic/formalization/autoencoder/test_alignment_lane_bundle.py::test_native384_receipt_lane_actual_cached_encoder_complete_reviewed_sources",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py::test_native384_complete_formal_IR_chunks_cover_every_byte_and_actual_forward",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py::test_actual_complete_GTE_source_formal_vectors_reach_reviewed_v3_masked_joint_fit",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py::test_actual_GTE_fixed_heldout_queries_compare_lexical_raw_and_joint_without_reference_payload",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py::test_actual_GTE_ranked_context_capacity_and_source_only_T5_baseline",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py::test_actual_GTE_shorttag_complete_context_reaches_local_T5[lexical]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py::test_actual_GTE_shorttag_complete_context_reaches_local_T5[raw]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py::test_actual_GTE_shorttag_complete_context_reaches_local_T5[joint]"
+    ],
+    "collection": {
+      "bytes": 2817,
+      "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/collect-workflow-nodeids/terminal.json",
+      "sha256": "94999d05fc6794e6f82206867b6ba83930286cf90f92a99aae52ba32d863c38e"
+    },
+    "complete_hosted_ci_or_encoder_measured": false,
+    "evaluation_ordered_scope": {
+      "bytes": 62221,
+      "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/actual-evaluation-ordered-scopes.json",
+      "sha256": "043ac905219cf2bf6f42bb119fef916d86764688b83a71d33910b7486fce3336"
+    },
+    "incomplete_evaluation_terminal": {
+      "bytes": 1329,
+      "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/evaluation/terminal.json",
+      "sha256": "70db6986fc072b0bd53b8aab4214050d0e4bcd3a2315d08608886082e3b35c36"
+    },
+    "ordinary": {
+      "alignment": {
+        "argv": [
+          "/home/barberb/lift_coding/.venv/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "-c",
+          "/dev/null",
+          "--noconftest",
+          "--rootdir",
+          "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/datasets",
+          "--basetemp",
+          "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/alignment/tmp/pytest",
+          "-o",
+          "cache_dir=/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/alignment/cache",
+          "--junitxml",
+          "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/alignment/junit.xml",
+          "-q",
+          "tests/unit/logic/formalization/autoencoder/test_alignment_relation_declarations.py",
+          "tests/unit/logic/formalization/autoencoder/test_alignment_relation_mask_handoff.py",
+          "tests/unit/logic/formalization/autoencoder/test_alignment_masked_contrastive.py",
+          "tests/unit/logic/formalization/autoencoder/test_alignment_richer_embeddings.py"
+        ],
+        "errors": 0,
+        "failures": 0,
+        "junit": {
+          "bytes": 152472,
+          "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/alignment/junit.xml",
+          "sha256": "fd9db37a7648f6042cd4f5059af9b48ec0cef588c428ba8664a54337b1c31f2b"
+        },
+        "log": {
+          "bytes": 595,
+          "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/alignment/output.log",
+          "sha256": "40504ff862bb4cd00da57040b229fd7a37b60d915c01765e924b57a1fb5b24d4"
+        },
+        "modules": {
+          "tests.unit.logic.formalization.autoencoder.test_alignment_masked_contrastive": 69,
+          "tests.unit.logic.formalization.autoencoder.test_alignment_relation_declarations": 85,
+          "tests.unit.logic.formalization.autoencoder.test_alignment_relation_mask_handoff": 161,
+          "tests.unit.logic.formalization.autoencoder.test_alignment_richer_embeddings": 86
+        },
+        "nonpassing_cases": [],
+        "passed": 401,
+        "skips": 0,
+        "terminal": {
+          "bytes": 1738,
+          "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/alignment/terminal.json",
+          "sha256": "7d93866c2b6e1ef395b68aa0336a3538f86d2ceace09f523c3652e33b034c7a7"
+        },
+        "wall_seconds": 266.364539119415
+      },
+      "embedding": {
+        "argv": [
+          "/home/barberb/lift_coding/.venv/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "-c",
+          "/dev/null",
+          "--noconftest",
+          "--rootdir",
+          "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/datasets",
+          "--basetemp",
+          "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/embedding/tmp/pytest",
+          "-o",
+          "cache_dir=/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/embedding/cache",
+          "--junitxml",
+          "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/embedding/junit.xml",
+          "-q",
+          "tests/unit/logic/formalization/autoencoder/test_alignment_lane_bundle.py",
+          "tests/unit/logic/formalization/autoencoder/test_source_embeddings_384_device.py",
+          "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py",
+          "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_production.py",
+          "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py",
+          "--deselect",
+          "tests/unit/logic/formalization/autoencoder/test_alignment_lane_bundle.py::test_native384_receipt_lane_actual_cached_encoder_complete_reviewed_sources",
+          "--deselect",
+          "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py::test_native384_complete_formal_IR_chunks_cover_every_byte_and_actual_forward",
+          "--deselect",
+          "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py::test_actual_complete_GTE_source_formal_vectors_reach_reviewed_v3_masked_joint_fit",
+          "--deselect",
+          "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py::test_actual_GTE_fixed_heldout_queries_compare_lexical_raw_and_joint_without_reference_payload"
+        ],
+        "errors": 0,
+        "failures": 0,
+        "junit": {
+          "bytes": 74315,
+          "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/embedding/junit.xml",
+          "sha256": "04ef773c44a04f8786297abbaad94692690d6c0cf8e3da55d3e362ffdaf561c4"
+        },
+        "log": {
+          "bytes": 1753,
+          "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/embedding/output.log",
+          "sha256": "878e3f1327b4546ec17bb3b605692409535425e6685634d82ecf71935ec48473"
+        },
+        "modules": {
+          "tests.unit.logic.formalization.autoencoder.test_alignment_lane_bundle": 179,
+          "tests.unit.logic.formalization.autoencoder.test_source_embeddings_384_device": 3,
+          "tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_embedding_production": 77,
+          "tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_embedding_runtime": 17,
+          "tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval": 93
+        },
+        "nonpassing_cases": [],
+        "passed": 369,
+        "skips": 0,
+        "terminal": {
+          "bytes": 2579,
+          "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/embedding/terminal.json",
+          "sha256": "18a6d4e68d23de19b92ccd3dbe1b27e09d233e392de9959c5fdb9e90d94d85b5"
+        },
+        "wall_seconds": 186.4823382468894
+      }
+    },
+    "ordinary_passed": 770,
+    "partition": {
+      "bytes": 271265,
+      "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/actual-workflow-node-partition.json",
+      "sha256": "0936ddb699b2d2b4e8eb47144e4186b36fefd4020f755488272c3f68e4e69104"
+    },
+    "previous_asset_attempt": {
+      "bytes": 3170,
+      "path": "/tmp/LegalIR-3388-reviewed-retrieval-local-jwmZcJpr/actual-reviewed-retrieval-local-validation-boundaries.json",
+      "sha256": "bbc0e2eebde37868330dabb62811b020a526551f90414f22f6028f3054b4dc46"
+    },
+    "remaining_evaluation_cases": 370
+  },
+  "scope": "current compiler dates, local proof-feedback CI step, and ordinary reviewed-retrieval tests",
+  "source": {
+    "compiler": {
+      "bytes": 854976,
+      "path": "/tmp/LegalIR-3ff-calendar-relation-4iqbQHCr/actual-parity-green-frozen-source.json",
+      "sha256": "85387959f5d8044e9c8d09384442f46b58ebdc2316a714d6e1776da9dc96acd5"
+    },
+    "proof": {
+      "bytes": 854876,
+      "path": "/tmp/LegalIR-3ff-feedback-ci-fMNkhN2a/actual-green-frozen-source.json",
+      "sha256": "c893f28e6e060942ec9f26a36e66292e6f824841bf30d75bbf5369a20e017bc8"
+    },
+    "retrieval": {
+      "bytes": 852900,
+      "path": "/tmp/LegalIR-3ff-retrieval-ci-dm7jVWmd/actual-ci-frozen-source.json",
+      "sha256": "9ca3d14c952f697d313ebc6ea2505d7a8fcd6e3df4fa8c2d4b161dedc9ff5f24"
+    }
+  }
+}
