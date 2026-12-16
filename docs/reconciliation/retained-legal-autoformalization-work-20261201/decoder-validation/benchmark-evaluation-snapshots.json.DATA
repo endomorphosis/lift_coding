@@ -1,0 +1,158 @@
+{
+  "base": "5c261b3335770afe1ef3a07bd9aa9b5877519eb7",
+  "datasets": "5b0a3b0820585c8b5ed5096f53e1b06ce17885e9",
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "bytes": 79152,
+      "oid": "659b34683a56d96b7cb97ec07f340d73c31120a8",
+      "sha256": "7f4829bf73a21c93ad83bfd493b89526f2d16c51d9fc95c60a3e007690500ab2"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1283375,
+      "oid": "b12eacb1fdb0523ca4281d13d96872ea62a526e0",
+      "sha256": "eb5720b314bb5fbcb6e51a6858ab657c8bb7168f62e9ac28f89c0d18417744e4"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_ir_split_membership.md": {
+      "bytes": 4425,
+      "oid": "f7749762d53e8f0830d877fbf7b86cd436e731c6",
+      "sha256": "71d65b111d79490dadb9e0c23ac5c2c66cf7c465981c601b98c5df289059064e"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": {
+      "bytes": 42794,
+      "oid": "d1c1b7ad5950a6041cdb794c6432350b08e58c75",
+      "sha256": "ae0826227d77223f880c54c27f59677af02b1b019be73d253efab51baa0db2c9"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+      "bytes": 42586,
+      "oid": "4043d49acfed6fa594868ea43d03ba2592c38551",
+      "sha256": "0cad3793f3935694887f7c92811a7ad46e6198942fafb577cd327f98496cdd61"
+    }
+  },
+  "final_counts": {
+    "compiler_promotion": 36,
+    "errors": 0,
+    "evaluator": 104,
+    "external_validity": 65,
+    "failures": 0,
+    "native_deselections": 4,
+    "prior_step_cases": 1219,
+    "skipped": 0,
+    "unique_passes": 1424
+  },
+  "method": "Local pytest -c /dev/null --noconftest using the existing CI command with private temp, cache and result paths. No hosted run, native compiler, training or external inference.",
+  "observations": [
+    "The expanded step contains the original 1219 cases in order and all 205 cases from the focused run in order. Do not sum overlapping runs.",
+    "The unchanged evaluator failed 13 tests, then 16 with the full set of new controls. The second baseline used the exact final evaluator tests.",
+    "Fixtures cover reference mutation, multiple reads of a declared digest, conflicting candidate answers between scoring facets and lost trailing whitespace. No independent statutory review, verified proof or model benchmark is implied."
+  ],
+  "patch_sha256": "c6729f80ddaa9b163bbacdcd0f7408ce3c363bd3d456855bca512ac6dee7fafb",
+  "prior_evidence_sha256": "69c07f5789027446d11d295d8ffc9e1b00e50c5e769ce4b957bda52a07bd3bb5",
+  "prior_step_junit_sha256": "0a31b19f0b0fe91aa2ed5cd7fb1ef5449bc9edd657b2137954fd6bf7292aff38",
+  "runs": {
+    "before": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 13,
+      "inputs_sha256": "307bc5c8fa3669013527c4ab82453681b864f1a915ff6c2ec69830e01cd72415",
+      "junit_sha256": "f929d9f3640c85716934bdedd9c69ca7250a3884eac110ff1941a4f2b2ea908b",
+      "output_sha256": "4568b6e1e4e219881e61ca516d68e1820a75151e2db6363d0c78012440bfcaf4",
+      "passed": 88,
+      "roster_sha256": "1e02c94828d9576f2df68ae911815b92c6061e07529f22009ac4d6940124f08f",
+      "seconds": 1.1341283960500732,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 101,
+      "unique": 101
+    },
+    "before-full": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 16,
+      "inputs_sha256": "90e3e40b24ed0cfb9fcbe7d95a1fca33216be8e1106d9cbdb76b886b80288508",
+      "junit_sha256": "de1568df4c7fde18ee0e21b77b6dfec5eb76567b888562ba1c42da641849715d",
+      "output_sha256": "18534cad92d0eded6f123e242d8ddf93a570f70bd542d502fddb74e2765e33b6",
+      "passed": 88,
+      "roster_sha256": "62dfce4dfee5ba21c848a209fb378a62cf97cb8b79d5d660b9f3f29b0fc05319",
+      "seconds": 1.1298345669638366,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 104,
+      "unique": 104
+    },
+    "ci": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "4307dcce67afd5dd22498d5fcd1461020baa21b2f08e033c93763b737d994bdd",
+      "junit_sha256": "065f9033c317f11b26a3679b55e34cefb560ec2514798dd1937b3fc9396d6428",
+      "output_sha256": "9a326fa3dd874b88f31ae82d4126e5293a56073c367a541d59c5556281a391e5",
+      "passed": 1424,
+      "roster_sha256": "adc4e69a107f554f3cf7637d4eb225e2911d41b63733320615b4c335b1016a1d",
+      "seconds": 44.95533388108015,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1424,
+      "unique": 1424
+    },
+    "snapshots": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "332458667582396e41d90cfc5552a6aa89499c8f7325566142fc312bc58b4a30",
+      "junit_sha256": "7236c835cda884998c9310cff6241155f682f02610faa9729d4198c17cf72e4f",
+      "output_sha256": "2817a00e3f742787fd00a6eb0102a753555ef3fef39b9211bde63f0f1be6b17a",
+      "passed": 205,
+      "roster_sha256": "c37309624bbf2956f2a077799e40c31a5134c8c184538b0668e72844b3d98263",
+      "seconds": 2.8093773470027372,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 205,
+      "unique": 205
+    }
+  },
+  "selected_input_sha256": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": "7f4829bf73a21c93ad83bfd493b89526f2d16c51d9fc95c60a3e007690500ab2",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_build_v2.py": "2f79102cda593acfd714b920e24334a9e0b479ded8e07149ce2c0ac766040d07",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_native_v2.py": "619d6bc80fb29838ab85c04f14ea724e9b444078ab3543c9424352f2fa13a7c7",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_preservation_elaboration_native_v2.py": "0bdf9dcf13cd4d86864f1a1be088188074133e42b9ed5fd44b36b644b650eef3",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_preservation_native_v2.py": "24a0f961fd230d65ca41520d8a3ac1763cae8da05870b47541e2736372994694",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py": "38a849976efa45bace9739c00b062362f34c5cc2830b72e5614e747054e4bdab",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_lake.py": "a6cf4cce00d352e1c3ae9367f6971a6fc84a1b209e6f44774de3e6128cd2abbe",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py": "ef851a5e8a8055f8c6cc948625745654a835952bc486da000ae73deb6ba64b03",
+    "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation_native.py": "c1045bee49c91a3182a45451877dcd57c34cba4153c904c1da3daad528d2ec17",
+    "ipfs_datasets_py/logic/backends/kernel/lean.py": "7752734b7aba585bc66ea0236bfe8f369a94eabfe5044b0828fc139e4aade81e",
+    "ipfs_datasets_py/logic/legal_ir/proof_cache.py": "ffb3f3e79def528f16e4ce3855b414bfe1850eef2390a12f26598a09f04da81d",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": "5d118d78779d6c1068815eb95013a5c252ad0d5c5f19865267a6465ff2b2d6e7",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": "ae0826227d77223f880c54c27f59677af02b1b019be73d253efab51baa0db2c9",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": "4ec0f449e0e811f9d3175d009ce08d07096f906f7c581f8a4c147891e3c04987",
+    "scripts/__init__.py": "8bae0240c318680619db09765fadb6f8159d857d1ade30d030148a24da0c585e",
+    "scripts/ops/__init__.py": "4c9d3c43d6e3f9cf1ef247346a713679a5a93f3c4c47345ad8e2780983132a5a",
+    "scripts/ops/legal_ir/__init__.py": "f01f69ade8a699c97cfcad8ba04a79fab4b219f4ac39e3b5a47b0d4a8a4426c5",
+    "scripts/ops/legal_ir/hammer_leanstral_rollout_gate.py": "5e74ce8241567f7ea3b9df9b59f41122f6f3c0d2cf3777a140ecc6a61f8e1f81",
+    "tests/fixtures/legal_ir/external_expert_benchmark.jsonl": "fb9a76552e2b938369d93d73a2a25aa76a963101cac96fd487a246bc43c54971",
+    "tests/fixtures/legal_ir/proof_cache/verifier_v3/fictional_bound_proof_record.json": "9d94e067e0fc2005edb3ab13c411111d9e2bbc85ce27ca7551d0dbda26009d7f",
+    "tests/integration/logic/backends/test_kernel_backends.py": "45ad2b1d6b20101a91d4d74cbfb3d50688009494290318e79d2f91cf9224c47c",
+    "tests/unit/logic/autoformal/test_corpus_graph.py": "21c435ec23a11cb10bcbeb968e57b1bd32ce27db2b2a095a77815c12640bb3d2",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_build_v2.py": "a136abcf4ca07591124843bcccb9fe37113f67a55c38eb9e4f1830c52182d00b",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_native_v2.py": "75cd61c78693265ca89d8ae162685202ddfc365e4ff5f20e55a88f85f5f09180",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_preservation_elaboration_v2.py": "cabfd1e30fb26feaa434a814e92175c181b8cc57e6a4a893acdf8da2e636a732",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_preservation_native_v2.py": "c0a54f6e861c5716959304b0f4e01bd13512f1393f22feca16a3b03f39c66f1a",
+    "tests/unit/logic/autoformal/test_legal_corpus_incremental.py": "db3554d04f04425581f92459600ab61520b3e3561fe09a7cfddeb446f4913809",
+    "tests/unit/logic/autoformal/test_legal_corpus_shared_lake.py": "573766abba5c8f1e9715a9d67bc8a9a6d58e39d78296a0353ccf4e9ec120cb5a",
+    "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9",
+    "tests/unit/logic/autoformal/test_legal_graph_review.py": "88b3a0c05161f9c3535cdf4faa8983cd47df792339437fd472c79c0bb1779a54",
+    "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py": "26e6133045306f1632f8965dfc04c6b209a2506e79604bb886a024535fdfb3ee",
+    "tests/unit/logic/legal_ir/test_proof_cache.py": "d696ce1c6734de5b6853a05dc59b03a252cf31ff7a142df6442d19371a4e0038",
+    "tests/unit/logic/test_duckdb_proof_migration.py": "80bb60bf8377b2aed67e5de95d75d5e6b348de5fec36984014acf8edcd6aeed9",
+    "tests/unit/logic/test_duckdb_proof_store.py": "52044c063ac0143e81486fedbeaf6abf4090c5e4dfadc7188a58399bee56312f",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_storage_capacity.py": "b729214fec4919b74d6ce3a01e2cbeb74bf977931c4662728ab701a2b6f02d60",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_compiler_system_promotion_gate.py": "4384ceef5a8d2655d395aace8277572807a2c3db0714ab6783b4fd176e1f4e52",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_cycle_throughput_benchmark.py": "b1f9510340df38c000bc50ea5a0d57aeadfddaf98820abb0ebaeb97ca27bb749",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py": "43310794ed521ea27d338082fd15971633e88c59a71afaafcedf6b6007d23d8e",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": "0cad3793f3935694887f7c92811a7ad46e6198942fafb577cd327f98496cdd61",
+    "tests/unit/utils/test_cid_utils.py": "74517195d6fd4d7010c4b3fdae47c9cc393ff261aed14cab73634a475b503470"
+  },
+  "tasks": [
+    "LIR-23"
+  ]
+}
