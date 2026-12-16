@@ -35,7 +35,7 @@ conflicting destination is reported instead of replacing its contents.
 ## Verified release evidence
 
 The [December followthrough receipts](reports/evidence/autoformalization-publication-followthrough-20261216/)
-record anonymous full-body readback of the pinned Publicus paths for the two
+record anonymous full-body readback of the pinned Publicus paths for the four
 checkpoint experiments and four native proof-cache variants. The receipts
 retain the failed overall `ci-native6` outcome with its passing cache case.
 These experiments used authored inputs, and the native case attestations apply
@@ -45,3 +45,15 @@ published Publicus path and was reused.
 The earlier [reconciliation index](publication_reconciliation_20261216.md)
 records historical repository and Publicus coverage. The new publisher can
 resume one selected manifest at a time without reuploading that history.
+
+The parent and direct submodules were compared with live GitHub main tips.
+Both surviving `/tmp` worktrees have published base commits. All 17 patches
+whose durable checkout paths were missing matched exact Git blobs in the
+published parent tree. The local source snapshot and artifact scans did not
+recover loose checkpoints or proof caches from `/tmp`.
+
+The Accelerator source pin advances to the independently published CLI help
+and owner-input recovery documentation. Eleven affected local tests and all
+four Documentation Gates passed locally. GitHub accepted the normal push and
+reported that its expected `documentation-gates` check had been bypassed by
+the account. Qualification for this pin comes from the local runs.
