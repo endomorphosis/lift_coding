@@ -1,0 +1,187 @@
+{
+  "coverage": {
+    "added": 48,
+    "normal": 166,
+    "old_trainer": 118,
+    "overlap": 166,
+    "unique": 427,
+    "workflow": 427
+  },
+  "datasets": "78b2f634372cd1bb302832aafee62367c5fb39eb",
+  "deployment": {
+    "decoder51_selected": false,
+    "hosted_ci_pass_claimed": false,
+    "operator_binding_supplied": false,
+    "production_model_updated": false,
+    "statutory_admission": false
+  },
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "bytes": 80717,
+      "oid": "31c28eea7338715a3a201a03be4c2677da7c72a0",
+      "sha256": "33cbaf0656239a5a17b40a30a494db49cfac641298e9733d40e710f097b38979"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 255214,
+      "oid": "a05dcd4e5481c6bd3bf08fe45ac4dddf9e3c4221",
+      "sha256": "1b1b9992719f71b21cf10fc492e939c08285bcb2ec82b6366932da1a94014a04"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1298052,
+      "oid": "bdf85b3bfce000018394dbdeb332236718d068ca",
+      "sha256": "fa484f6c759b43331b24df5f1b90bc73617f156d733edc571c41f51bf5e82540"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_feedback.py": {
+      "bytes": 77056,
+      "oid": "a306aa51b8ad90840df6c74d3511f982caa787fc",
+      "sha256": "bb7a7be04b5b7239378118a854589bf95dd963581c06d6a465480280959db319"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder.py": {
+      "bytes": 1429791,
+      "oid": "62195b855a9f0ec6e40b6fe1826566ecb58ccd3a",
+      "sha256": "5bc2c1b5b33b5b5d6e6a657e0720233132d8bd0030688706d09ec1ab39087031"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/trusted_feedback_trainer.py": {
+      "bytes": 44719,
+      "oid": "ad10189f74bca325c86564d15fbcd0297241bbcc",
+      "sha256": "7fb0f2a8b79e109c80e8fce167050c17810d317547d086c87ecf8330756efbaf"
+    },
+    "tests/unit/logic/integration/test_trusted_feedback_weight_updates.py": {
+      "bytes": 88474,
+      "oid": "12704763ac77cbf1450f4595504dc5b024a8498d",
+      "sha256": "d68c0fffd1c9ffabc9e475de75bf27d5fddf5bffe4a0bce8929ca74246a51a97"
+    }
+  },
+  "local_checks": {
+    "baseline44": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 13.300988705013879,
+      "errors": 0,
+      "exit": 1,
+      "failures": 29,
+      "junit_sha256": "6f66ba130cbcad7123cd48aaf98a8df28ccb7c9b35dbc20cade87829b21ec61f",
+      "ordered_ids_sha256": "b2e6c6f75a98bdc81f88fe4fdc73bb3a2ca9f522e748284160dff2354f2fcba6",
+      "passed": 15,
+      "selected_sha256": "c8045c6b79c7c6ce3e4bc30ea5a89a579e18e059fa472356b7f04c254453a3bb",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "7032415bb44c49b6255756adce48499de4c259a55b9ce17f9c11c082eb05ef57",
+      "unique": 44
+    },
+    "before": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 9.19183886400424,
+      "errors": 0,
+      "exit": 1,
+      "failures": 18,
+      "junit_sha256": "2081bc400a7c92ee255ebaf129282da3a74a60941a96408f833822ca1008251b",
+      "ordered_ids_sha256": "d43d006e89c59d3bc2098906c16ac971f921d9ebd30f6aa0f1545e529549c546",
+      "passed": 9,
+      "selected_sha256": "31d3e02bdfc01d7f20a5c0bd8c13886110e8e1464d12a4da71e97beb329d1d7c",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "10d61724a4272e9dfe5a94fbcbb7a29ef7a6b1d3bd167623af33b7fc2865d7e4",
+      "unique": 27
+    },
+    "ci-bound": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 55.66467443492729,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "158b2a24dfb1e0e800ed2698c50eea2eb6582c75e6d09fee4de6efbf1452617c",
+      "ordered_ids_sha256": "e32e511fa24b2a924866cfaabc4606c0daf6b480f58d20243b1579e1d0831c1a",
+      "passed": 427,
+      "selected_sha256": "e9b14d9112eb3dfbd130c806a9302da465fe10d1e71863d729aec4136133a70d",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "6a2af5f836b0f1695017178378006015cb13af275c7275ce5ad1d38277690135",
+      "unique": 427
+    },
+    "ci-final": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 55.013732971972786,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "a4949e51abe68038b2e94087a1d6f9216e6210fc5d1a1e99821c439ed26eabc1",
+      "ordered_ids_sha256": "dcd9eb7fd522ec2d1608cfc479846e45c067f97e5c49c12584ef0bbe7ebdf8d9",
+      "passed": 427,
+      "selected_sha256": "784442cea6e26bbe3d9278581cfc20f62a15cd0e4effb6b0b2ea2ea1faa30b28",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "9953fa643030a08387e83accbca42b1a081851d944a474bbbce3754c4c2220d4",
+      "unique": 427
+    },
+    "ci-preflight": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 53.78943242400419,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "5832d48c64d5be1cafbcf6be92bc07ff5d914d2e8314049bf218c30323e64eb3",
+      "ordered_ids_sha256": "dd2a453b4cb12a7dc5c2190350ee1c65f877c6ce3800eb7c720190947729207c",
+      "passed": 422,
+      "selected_sha256": "9a6e37fd873e358311d47a92b48ca50be5f520bc7ffbd48d003b9c6e93c17711",
+      "skipped": 1,
+      "source_read_closed": true,
+      "terminal_sha256": "6a6a64a5c01e6806989b25c12a8717e31517b648c94de833dbd2b180953a8525",
+      "unique": 423
+    },
+    "focused44": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 15.298566007986665,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "d7d4f903e0ed71d00bf6da300411f49feb2311e42350d345a97c03b363a80f4f",
+      "ordered_ids_sha256": "b2e6c6f75a98bdc81f88fe4fdc73bb3a2ca9f522e748284160dff2354f2fcba6",
+      "passed": 44,
+      "selected_sha256": "eb96ab7ee07f2704ddf4d90d4b0f17ca87300f2112229bc432d9af8b821aa937",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "becb824ff3df7da30e84487b1f17848c79d03afccbd1493fffa6ff6b8647e8c4",
+      "unique": 44
+    },
+    "late4": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 3.9270928819896653,
+      "errors": 0,
+      "exit": 1,
+      "failures": 1,
+      "junit_sha256": "e62e3be58fb626315c49c86cb759ff593e3e8aabd3aef351db285ade3f9087a7",
+      "ordered_ids_sha256": "552d61ac59e6bfa644a6e57bcccd1c4123cc1760ac2ef941b868863cebb6a619",
+      "passed": 3,
+      "selected_sha256": "2db0fb853b0aeec5933347f057bee312258392e999906055ce99b613ed7cf1f0",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "ef58a9c4b1f156125e4af5b52e95b84c0a80fdc7a50fd1cec09d1db634b49d34",
+      "unique": 4
+    },
+    "normal-owning": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 23.174856457975693,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "5d249a07779b85f46318f2a889cd2004addb1f804f65707de96a57395d48bd86",
+      "ordered_ids_sha256": "0fc3c22f8748ac6e8fc6ed41426c6e44ed4f66c1304bef1042da35d7c577c656",
+      "passed": 166,
+      "selected_sha256": "b768a067349f67ab482c7f2b5acded55d317fa1b9a8b13fbbec202347a9d764a",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "54698b26e3d2d2088b51e6e8757691babaedeacd559a496dbaad22ef1dbcd659",
+      "unique": 166
+    }
+  },
+  "observations": {
+    "intermediate": "The initial correction passed those 44 but a second embedding read invalidated an earlier sample. One of four additional controls failed. Final identity checks avoid reopening the embedding iterator.",
+    "original": "On the unchanged proof feedback owners 29 of 44 cases failed, including drift of the proof, assumptions or sampled IR, late argument reads, and failure to roll back applied updates. The first 27 were a subset.",
+    "workflow": "The first workflow run skipped a Z3 case. The installed z3-solver 4.15.4.0 package was exposed separately after checking installed file hashes. Without rootdir all 427 tests passed but the JUnit classnames were empty. The final command specifies the workspace root and retains all names in order."
+  },
+  "parent": "418b40762d379330e6141172a14b10dc9394c754",
+  "probe_sha256": "2f3caa66b5323807a4a4b8074189b489e6b4c290407d1b2cfd0cd8e0e086096f",
+  "scope": "Check the selected sample and legal proof when projecting feedback, after batch inputs, before the first update and at transaction commit. Preserve versions, negative controls and the numerical objective. No cross-thread atomicity guarantee for arbitrary external mutation.",
+  "verification": "Raw XML verified for the existing training module under pytest.ini and for the updated five-file workflow step locally under -c /dev/null --noconftest. All 166 normal IDs occur in order within the 427 final module-qualified IDs. Unchanged controls and rollback use fictional fixtures. No fresh native Lean call.",
+  "workflow_sha256": "33cbaf0656239a5a17b40a30a494db49cfac641298e9733d40e710f097b38979"
+}
