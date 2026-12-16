@@ -1,0 +1,311 @@
+{
+  "additional_proof_contracts": 25,
+  "archive_fixture_v4": {
+    "bytes": 52015,
+    "oid": "c5c15badb68c5db74f3a22c89f16712a01648979",
+    "sha256": "135f3d0a7a35a88e6be21d5d6f2d535a7e8d7f08d40ef1a7837145929b0be70b"
+  },
+  "boundaries": {
+    "hosted_ci_pass_claimed": false,
+    "local_model_fit": false,
+    "real_legal_admission": false,
+    "statutory_proof": false
+  },
+  "coverage": "bound-v2-coherent-coverage/v3",
+  "datasets": "5ad87c50e77394cbf3ad0f1427a7521c94e88fae",
+  "files": {
+    "ipfs_datasets_py/logic/autoformal/README.md": {
+      "bytes": 53724,
+      "oid": "b2148a3e415f04737f5003caaea4bdc46aece6ce",
+      "sha256": "3f59c30f6714ef1b8b712d25dbcba118586c25f24cbebdd6fb64685fbf93dbfe"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 253656,
+      "oid": "251a99e6d9757d24e1a9ea4f1ffea8828aaac4d0",
+      "sha256": "59ec29fead4db37b86b959ea783a27996b8c3844145b0563e92d8aad7a84d143"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1294626,
+      "oid": "6950740359309eb35bf35b46bd2b8323aeb5f937",
+      "sha256": "7f65d1e6b89ae84d8e472360703365c708471d99cf03097cc779c7c5df0af0cf"
+    },
+    "ipfs_datasets_py/logic/backends/kernel/lean.py": {
+      "bytes": 110520,
+      "oid": "0d3870d0291917f956784cdfb8b9bb610499e202",
+      "sha256": "7df1e73e59c6e11eac1d7a2ef4c898427cb782bc30c1a892274f0c9e42fad08a"
+    },
+    "ipfs_datasets_py/logic/common/duckdb_proof_store.py": {
+      "bytes": 113451,
+      "oid": "69a4bb954430bc4c0f4e3a35868b6717d216e882",
+      "sha256": "d1cfdaf2eb10b0f85a1039153d311778ea8019511eeceb389da8758feb24723b"
+    },
+    "ipfs_datasets_py/logic/legal_ir/proof_cache.py": {
+      "bytes": 71284,
+      "oid": "94a98f0e6caabe2db7fd3ff4a10c55a9df4b03f8",
+      "sha256": "2831a3666357d20b5bf9d09c551dfee334631b909adddc3772058cf78d389b7a"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py": {
+      "bytes": 58709,
+      "oid": "da94c3e6ef250239188d685ec74725c0233b72a3",
+      "sha256": "ba7984d14181b0a33f6c65dc69ecc2db8e626203bc359028f32f2bc1e415401b"
+    },
+    "tests/fixtures/legal_ir/proof_cache/verifier_v4/fictional_bound_proof_record.json": {
+      "bytes": 52015,
+      "oid": "c5c15badb68c5db74f3a22c89f16712a01648979",
+      "sha256": "135f3d0a7a35a88e6be21d5d6f2d535a7e8d7f08d40ef1a7837145929b0be70b"
+    },
+    "tests/integration/logic/backends/test_kernel_backends.py": {
+      "bytes": 161948,
+      "oid": "6ae57ed6392cc9f3fb3daea1c1009ea0174998ab",
+      "sha256": "ca7b4ff85143f1511ccdff46f4c456779b55e3f8d091d81f6bd4a15056f45132"
+    },
+    "tests/unit/logic/legal_ir/test_proof_cache.py": {
+      "bytes": 154822,
+      "oid": "9aa5e9302e00971f75f12c2d99ecefec1ab06d1f",
+      "sha256": "53e6b6db910eff3668853b9fe378129c2a1d3703780d8eac0f73b1e38b2d457d"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_consumer_binding.py": {
+      "bytes": 97887,
+      "oid": "dd8b532fd2960e03675c108d0265760273009c5c",
+      "sha256": "3b5a666b0dd76dec6c2d79468cc550a996186275ac3993333897c65ed84a063c"
+    }
+  },
+  "local_checks": {
+    "admission-shard-0": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 161.39052446500864,
+      "errors": 0,
+      "exit": 1,
+      "failures": 1,
+      "junit_sha256": "1181789f5f9a11624c57a781da8759c46a4cc07a08bbd7c11a50bfe24715ee4a",
+      "ordered_ids_sha256": "4ffc52559b3bcfb73c7515c61b7a54d79833f2b2b2512ffc571d46e238f02522",
+      "passed": 202,
+      "selected_sha256": "1fdd3ac7bba863e2dabc9c804d82d49c5178d69b10f791987d172aa5cb98c019",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "fb320ed5bdc184c5bf6ace845df5ed5e56cc9aa86ee072941557f82d5a40dfdb",
+      "unique": 203
+    },
+    "admission-shard-0-final": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 180.41561408701818,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "cf183da627b1357df644ccd4745fc8b6d55b7e1dc90e225d9e7378e360614173",
+      "ordered_ids_sha256": "4ffc52559b3bcfb73c7515c61b7a54d79833f2b2b2512ffc571d46e238f02522",
+      "passed": 203,
+      "selected_sha256": "5b42f3898a85f3b0fdb1ffb0b1439438342265dd8e29fcef1ab8504d8c3b54a9",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "9dde29df54847284f3aa8a09fe68aed4b6d18dd0548dd24a0628a824d30e55db",
+      "unique": 203
+    },
+    "after-proof": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 3.173636883031577,
+      "errors": 0,
+      "exit": 1,
+      "failures": 23,
+      "junit_sha256": "56d894a37188c41de88171588a66f8869be8e1bac932f51922b0acd53d5327b5",
+      "ordered_ids_sha256": "5ffc478ebd2fd92e88dc6a5259980790e842be8bd6d5e027de326dc4f70c185f",
+      "passed": 24,
+      "selected_sha256": "7d3d08c45298bc34205a7363cf26af24265a28385bd53046bcc3c17d24fdb3a4",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "ce16950390fdd31e1c61590c537275f9746f45ca2eeec56e90f54b2ddb2ffb36",
+      "unique": 47
+    },
+    "alias-after": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 4.177858623093925,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "53943663c9ec5261e28537e5d92895764a3945e30293cc8ee6a2e47f554786ea",
+      "ordered_ids_sha256": "242a3a04ab53875d0bda32b5e31135ad32ce173a61323e6ff2f3879ad0b27fca",
+      "passed": 11,
+      "selected_sha256": "02958f8bb62b5d4ddd2993143da7406a4687c61c6de270cf9b68c70ca932f6e9",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "36e22114f59ba1a8639b71132e155d21ca65cab230b4a1fd256be572f49646c8",
+      "unique": 11
+    },
+    "alias-before": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 4.479072710964829,
+      "errors": 0,
+      "exit": 1,
+      "failures": 10,
+      "junit_sha256": "394a9e9ac853c62eb9102fff8e6354a363100f14d32f505909b3a2890064388b",
+      "ordered_ids_sha256": "242a3a04ab53875d0bda32b5e31135ad32ce173a61323e6ff2f3879ad0b27fca",
+      "passed": 1,
+      "selected_sha256": "2d6a51ea3a926a8e7f6cc9eab821115635679c1c9ff42b2ce4e918d699396c74",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "d5fefdf4eff5b233eabd1067b0597800ddeb50f00bb5203938e90f0a372fa897",
+      "unique": 11
+    },
+    "before-proof": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 3.2751707220450044,
+      "errors": 0,
+      "exit": 1,
+      "failures": 23,
+      "junit_sha256": "2792f51743f41dc9e4f178e7d19536ab0c758b22e23e231cd6e4bfcadf51c5d2",
+      "ordered_ids_sha256": "5ffc478ebd2fd92e88dc6a5259980790e842be8bd6d5e027de326dc4f70c185f",
+      "passed": 24,
+      "selected_sha256": "ffd2fef0ea0d4759beb85eee038573ad4b98a69da065d8d1f1817229f14306f6",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "86b618017a59459a011bbbaf0010644db61bdd76a91d7bb2e04ee85647bac9b4",
+      "unique": 47
+    },
+    "contracts-v5": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 49.628650058060884,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "0e8788f604ecc81b757fe932e89f14d767624f1bef8567ea105bdb8a0b7fe61d",
+      "ordered_ids_sha256": "fe7e397c351a67ebcef8a143397fb39bfec84dbe0bce9f4d3c7f5b5782b07d4a",
+      "passed": 1544,
+      "selected_sha256": "842496d48681e887ed3a6a3a3ef1358334ffd293ff4dabe19345d567695d8e28",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "7e03f281fca70079e7f9a0b9453de3ffb267c1d71f6ab3b3b34bb28639f37132",
+      "unique": 1544
+    },
+    "fixed-proof": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 2.6288920280057937,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "67c53a9f4000937aaeee0e4257b80477d18cd600d048d9230487ea6071272cfa",
+      "ordered_ids_sha256": "5ffc478ebd2fd92e88dc6a5259980790e842be8bd6d5e027de326dc4f70c185f",
+      "passed": 47,
+      "selected_sha256": "c776b9d3a859ca29b0278f8d2779148ee375f40e94d8d23267a8a364162bebd7",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "7e18233932f9495f0db15aee679480f9e7bf2733673730674b8270e94c7c2c51",
+      "unique": 47
+    },
+    "namespaced": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 1.0179978859378025,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "50f2eee2c652a7030408891eceb6c9ba47bee0009f54ce2979448feae0c21a2e",
+      "ordered_ids_sha256": "fae2084f32e7e2f7483aacc8cbe4fd1c380b57c65726855abfa76d3ad722d9b4",
+      "passed": 1,
+      "selected_sha256": "5de10e0fbd57efbaa3fa9da07c831e612974b6b7578514cb855c6013f811588b",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "fc0b2e89bafafebb99da2ec31da3b70df0680450a63634d79f94e7519ea473e9",
+      "unique": 1
+    },
+    "native3": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 3.178049444919452,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "6873bdd0023d191fc96fb1c4667c8b6ad11c47e018bd9508791d1b9cb12e320f",
+      "ordered_ids_sha256": "4ddda93b0cb3bee36f253784d351a1370b8d59049224baf2bbddf27536a43fc3",
+      "passed": 3,
+      "selected_sha256": "02cc6582e693f1afc5e1b0b60157e26b8d4fd8db233f6c2a9dac81badd647b5c",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "0ef5fd3cafd553d99932bb60fcdb6127911e99f275a1b097c4f87135cc849a22",
+      "unique": 3
+    },
+    "normal-v5": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 36.24217361002229,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "bf7c5cc7aaf1181ca1f4d6478aec013dc734152788cb4071ce72e8aeca01dd4d",
+      "ordered_ids_sha256": "dabc4b5d4dc6fd1294a22d67d76ef0432f8e8c30af045d16c45ac45ed7ab178b",
+      "passed": 760,
+      "selected_sha256": "ed0cf574758a0c6e32851f4bdc0c51fbd655f79e052491fba6423f3752d2f276",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "e21ebc6ec93d9d78fab99129f76c2243bd6a6cb2cf946f645cc04291dceb9a8b",
+      "unique": 760
+    }
+  },
+  "native": {
+    "acquisitions": 11,
+    "active_at_close": 0,
+    "cache_native_commands": 3,
+    "exercised_lean": 3,
+    "fixture_only": true,
+    "lean_binary_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+    "refused_before_dispatch": 1,
+    "releases": 11,
+    "reuse_native_commands": 0,
+    "version": "4.34.1"
+  },
+  "parent": "bb2f51bf5ad00937e52c1afe2963fda05ae97835",
+  "prior_proof_contracts_retained": 1519,
+  "proof_cache_export": {
+    "all_other_prior_paths_preserved": true,
+    "all_remote_files_verified": true,
+    "commit_oid": "19a5821e4f5be35d9c652ded4bf6dd26e93ba4de",
+    "files": [
+      {
+        "bytes": 148889,
+        "path": "validated/native-lean-proof-cache-v3.json",
+        "sha256": "13c69767d005f99e274135c6527c5a9746a234123ef07087bbf05e0e4bb1e21c"
+      },
+      {
+        "bytes": 439,
+        "path": "validated/native-proof-cache/index.json",
+        "sha256": "1e8ff47e6ec360c4d2b5e0badb4f81f448fbfacc0aa24a29b7c48c6e285384e0"
+      },
+      {
+        "bytes": 39425,
+        "path": "validated/native-proof-cache/records/bafkreihdeokxajwozphouobqgdfrcaxyu5hguzafovmvygdwnjnp6x4nxm.json",
+        "sha256": "f0802b84637a4b7c113cbbeff4e325f76dc9d68c1827bb346039c983606e3022"
+      },
+      {
+        "bytes": 501,
+        "path": "validated/warm-native-proof-cache/index.json",
+        "sha256": "0da579ad901df171a31bb62f8f9a47012a97ad433008725c92e74d1d6a202e60"
+      },
+      {
+        "bytes": 25374,
+        "path": "validated/warm-native-proof-cache/records/bafkreigwrvp6jfb766aklzn4ymfwz7pk5esdgtv5k4qylxaops7sxvml7q.json",
+        "sha256": "a21675ef300ce1ac153c0f36c54ddd0f0fa96a31f4c39bc07570ddd2e9be1038"
+      },
+      {
+        "bytes": 39425,
+        "path": "validated/warm-native-proof-cache/records/bafkreihdeokxajwozphouobqgdfrcaxyu5hguzafovmvygdwnjnp6x4nxm.json",
+        "sha256": "f0802b84637a4b7c113cbbeff4e325f76dc9d68c1827bb346039c983606e3022"
+      },
+      {
+        "bytes": 2408,
+        "path": "validated/manifest.json",
+        "sha256": "e80aaa672e0717eedb11b2bbeebcfd7101d0d1bb12ed84b7af47900c7c60f545"
+      }
+    ],
+    "offline_preflight_failures_before_any_hub_commit": 2,
+    "parent_revision": "a4298e63f29d86f982cfa4ba210d313b52e6ba44",
+    "prefix": "releases/20261216-proof-verifier-v5",
+    "repo_id": "Publicus/autoformalization-artifacts",
+    "repo_type": "dataset"
+  },
+  "reproductions": {
+    "admission-shard-0": "202 passed. The remaining test attempted to pickle a live Ed25519 private key. The final run copies only the modified mapping and checks the original pin.",
+    "consumer": "A held-out source reached training callbacks on the original, V2 and V3 paths. Ten padded-ID tests failed on the unchanged owner.",
+    "native_preparation": "Corrected the acquisition counter used for observation before any native invocation.",
+    "proof": "23 of 47 failed before the change. An escaped dependency marker on stderr was ignored. after-proof is a second unchanged run after an in-memory edit error."
+  },
+  "scope": "Focused local CI steps only. All focused and normal results overlap with the final workflow runs. No training, statutory review, corpus release, decoder run or new resource binding.",
+  "verifier": "lean-kernel-verification/v5",
+  "workflow_sha256": "3c64409a6ae22b42330cc6dab0280ddc31819187b7f16d6a50858e287b4e13a8",
+  "workflow_test_ids_distinct": 1751
+}
