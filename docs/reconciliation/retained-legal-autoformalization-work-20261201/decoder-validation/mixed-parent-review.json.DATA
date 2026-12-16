@@ -1,0 +1,722 @@
+{
+  "repository": "endomorphosis/ipfs_datasets_py",
+  "tasks": [
+    "LIR-05",
+    "LIR-06"
+  ],
+  "base": "ad9470f0d0b3219343404e2be9395aec6381d38a",
+  "commit": "4cdc2d7cac240513edefe77bb49c799c4648d10b",
+  "tree": "4f61220848f10ad118fef65dc187c8f66be3b06d",
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "original": "31c28eea7338715a3a201a03be4c2677da7c72a0",
+      "blob": "df3b87326b2de76c1be29dab4396415aae3b2515",
+      "bytes": 83319,
+      "sha256": "1f22ee3f54ebb78b955dbb3a35890a0ca60adc47fd123b22daa07b80b791a2fd"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "original": "be3561095321bc5e3577def64a58d2f1e5a2e943",
+      "blob": "187954c60e5cd92b9b5ec5e436848c364bc9a3b8",
+      "bytes": 257578,
+      "sha256": "7a8afd5a49521d4a716e51ba2f312cea53d27a2c516c5c750a0a1703a44fdb3b"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "original": "44d57cc718f21b9077e68b4c54abff6f125677b0",
+      "blob": "75d85e5b2d57e871b36d99ee5be3ac9be5e3e6b0",
+      "bytes": 1303017,
+      "sha256": "48b7c8826cb11f058efc856d413ea46ec28cef589b857e8e6cf252607e0adf0a"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_content_adjudication_v1.md": {
+      "original": "10422350377d26ba958bbc790aea9a1cb6a22f9a",
+      "blob": "7970dd5a7b89eac03e6f45888d02f585e9ee9290",
+      "bytes": 10538,
+      "sha256": "53ca88d2feed175df297ef244e7be0147214496d5872c6bc784cb15688eb25f3"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_content_responses_v1.md": {
+      "original": "b66cf4c62604c16f2b038fbcc4781690173b7c96",
+      "blob": "6567636ed98508f97b80f48ba64a5b3a9e062bcd",
+      "bytes": 14253,
+      "sha256": "30c130b664ed0b2619b0024ba0dec7d4fccd523a3adf45407a24e01f792e40a8"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_interpretation_review_v1.md": {
+      "original": "0a427bb100833e4520e870ef59d3371a41ceaaa9",
+      "blob": "2af261d9186a824e4e5a510f3529bcb66dfebac1",
+      "bytes": 19850,
+      "sha256": "c968833b4598400e485d1af2241ecd201d11c1e318e96e43f2ecee339873d270"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_norm_scope_correspondence_v1.md": {
+      "original": "535c862291290bbcdd83f9aa170685965a042d39",
+      "blob": "603c48e70222e1c2a2e5f01d1c5c2f02ae842871",
+      "bytes": 18239,
+      "sha256": "dff183cc6cb20a7ac58b683d6d2264c221bf5bc9fcf0d4998a4b445b490fdad3"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_norm_scope_v1.md": {
+      "original": "470fc0096958879d3084b77c9b046c000f9aa4cb",
+      "blob": "54e68d556abedaaf254b278b25d32a56e037271b",
+      "bytes": 13931,
+      "sha256": "b1decc5fa896c980947cca780a978309ab75f9cbbf73032c658530a2e6cff426"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/work_catalog.json": {
+      "original": "7b6db06510a0700808a39cf7fc2203dd0c49a771",
+      "blob": "d0aacd7a1d82dfe04cd24313022efe4fd3f5376a",
+      "bytes": 2607795,
+      "sha256": "acd29b45c85d2889960c55c3416d70a5f530efc1fa87736ceea05b1c74292b25"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_adjudication_v1.py": {
+      "original": "405227010c9699ae084ab39f463ebadeff50dfa1",
+      "blob": "43cf6cf57274e6a6f6778c6158880e0f8162baeb",
+      "bytes": 96392,
+      "sha256": "80749cfc3e379fd16cbc990e7d19e312ad03bb8aba99df50c1eb42f373945642"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_responses_v1.py": {
+      "original": "50cac97e120eb95ed0b9989d87484cf0b31e51d7",
+      "blob": "35ab041b73121d10d356f96d12d90737cb69b6df",
+      "bytes": 93012,
+      "sha256": "e491b4b8b26e49550a38a8c11777638ec1f510c56ee5d70cec4c7bef6d886f56"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": {
+      "original": "f5adb26616ec906bd02fac01a8437aa6578c04bc",
+      "blob": "77ec80da66a190a9bf29eec41b5e1a1b96066195",
+      "bytes": 64485,
+      "sha256": "25accce926d81d1c27a7250b612f6af2d54d2794c3d5902ab710be2ed8b1d078"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py": {
+      "original": "fe1be1aed31e57193de8cf17f6487227b9aeeb82",
+      "blob": "09931648bc2fa4a0a900e215bc40bb969f4705ee",
+      "bytes": 43933,
+      "sha256": "a93c73dccd7b4c6f64b9d0e08d3adbd99614fe98a4e8573722efca864abc145d"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_reviewed_norm_admission_v3.py": {
+      "original": "23624f8080e1cf05849c454586e4398135c74c3a",
+      "blob": "e99c70ed15ff18140db511fb734562275e77fa6e",
+      "bytes": 35814,
+      "sha256": "7ea62190e7722886aca7b2d61ae59ce71dd768ce742dd85b606f513e71352f3c"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_semantic_graph.py": {
+      "original": "47f4ab05360511aa5265920a8ea9ffb9bd5b61f9",
+      "blob": "550457f35ddd750fc823a5ab5b6eea989b164b90",
+      "bytes": 50752,
+      "sha256": "e4893ac4f20c1cc324e7b3045781f7e3680ef205534ea70a0adb066880af4201"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_source_norm_scope_v1.py": {
+      "original": "ed2969a01a72e568a53123d9ce45cf14857d239f",
+      "blob": "2a68b3a5e195a499452353500c19f96c1c58d43a",
+      "bytes": 40912,
+      "sha256": "dc646c3915b0bfe22aa8fb551b7f5221f7dc30ddccf520d4eccd10df70f0ed78"
+    },
+    "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": {
+      "original": "b5e020de2f02cb9906ac7e29c5e111e65660b2c3",
+      "blob": "c65afc948b51cfb7648f3bf1599ff71007bcde24",
+      "bytes": 92472,
+      "sha256": "d5b9df62c00814ba98b67853771974cca8fe05bfe069af4857e034dab9f68f75"
+    },
+    "tests/unit/logic/autoformal/test_legal_norm_scope_correspondence_v1.py": {
+      "original": "93c4cfc94ade1ac0c7ca4fa1c192efafcbd89171",
+      "blob": "421dfc078253c8fc00a29944231b3b17283e3b38",
+      "bytes": 65897,
+      "sha256": "582502dfc7064802f7d4ef0ed18e90ae3bc511edcb556c7f9492f0aaaa340fd2"
+    },
+    "tests/unit/logic/autoformal/test_legal_relational_norm_v1.py": {
+      "original": "6679b2f4f930f148daa1329a840d8199e8c61417",
+      "blob": "317d89bc4af5d7edd6935d06e1f69bbd87dcdd78",
+      "bytes": 83883,
+      "sha256": "106fa3f1ee5d216940224c4787e5768c540db3a1d394e326bb7c1154be7e46ea"
+    },
+    "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py": {
+      "original": "820131a99d9b932253f3bfde2c19cfd7008914e4",
+      "blob": "18a524fb7f603b71b2a63d4e1a558344f388c516",
+      "bytes": 75977,
+      "sha256": "9f1380f80c2f6d13b28b28e2f88f25af355242a6d5f5571cc17178f4e24f35e0"
+    },
+    "tests/unit/logic/autoformal/test_legal_source_norm_scope_v1.py": {
+      "original": "9ae87c2822ec3d233bebd3ad84221a5c7f7b4d99",
+      "blob": "e252d76168c166bfdc54b886f69a01bdfe51d325",
+      "bytes": 51456,
+      "sha256": "692fcdf731548d6ec387562fe96ab124e073f0680f5bac5ff8b60a13abb42107"
+    }
+  },
+  "patch_sha256": "278838bd69a393d608104737c70ea8d3b0665a4b75b631cba2c6b6e4bf0508ab",
+  "other_tracked_paths_unchanged": 41289,
+  "unique_passing_ids": 1380,
+  "local_results": {
+    "workflow": 746,
+    "normal": 666,
+    "normal_two_modules": 273,
+    "overlap": 32,
+    "distinct": 1380,
+    "unique_roster_sha256": "0d9b2346991b27750451883d32e1785ca0f538cd03515f229303e4f6f55802e2"
+  },
+  "counting": "Count each distinct JUnit class and case name once. The three local admission selections (212, 502 and 32) share 32 IDs with the normal pytest runs. The normal 666 include both full review and response modules (273), scope (86), correspondence (143), graph and non-native relational (164). One installed Lean case was deselected.",
+  "normal_review_and_response_collection_sha256": "1042747b1446459599b23d57d9233a771dc4fd0df21c610b771bebd93580898d",
+  "local_packages": {
+    "pytest": "8.3.4",
+    "pyarrow": "25.0.1",
+    "beautifulsoup4": "4.15.0",
+    "cryptography": "44.0.0",
+    "PyYAML": "6.0.2"
+  },
+  "runs": {
+    "baseline-assessments": {
+      "exit": 0,
+      "elapsed": 108.1903503589565,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 169,
+      "unique": 169,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "4df2afd089a5327e691460265a42d3be6b471bdd97b7b665ffd09c68e1f68b95",
+        "output.log": "04d45729b07db99ab858b0b3c40ea26ab4f431d2f61f8b46f298f0a3cc7b0f54",
+        "junit.xml": "7ad6fd34f22405cddacdd756f87de50d1b26f2382b9d8dfebce1ead5a86f36a2"
+      },
+      "terminal_sha256": "f030b014e929cb8eb496578184ce331d44c6e679e9aa9c96b0bf03a6c76c0dcc",
+      "roster_sha256": "7fb78ff797a882e4902ff7a8050aff83ff556d0500d46b8c700156c192bfa6ae"
+    },
+    "normal-object": {
+      "exit": 0,
+      "elapsed": 184.2066206940217,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 36,
+      "unique": 36,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "67b268ac38f4a234497205d6f71c8d5a07b24b15f564a3221193c8f43405292b",
+        "output.log": "ad01650603eff440cd8ac15ab5b6447260a4a647243df8b3836d1c3715e5bc5a",
+        "junit.xml": "be5a45663467f4e248a818a4c9a591ee39c97a18dafeca7cd92f1d216c42a44c"
+      },
+      "terminal_sha256": "1fdda7bb356c57301e44ac4aa3b465cf647dbef8381591b61864aa5af753fb5c",
+      "roster_sha256": "13d9188170095f37eb614a8a4225b67706ffdf00ce2198f58bdc98e9d74bb3ea"
+    },
+    "normal-worksheet": {
+      "exit": 0,
+      "elapsed": 207.21852611296345,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 18,
+      "unique": 18,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "339cd8d2f78bb832b87f2f9b63468776214090024da5fb20c7770cc56d97ab34",
+        "output.log": "8cfcae0f118d9b911804c0a889ebdafff411d77d04227748ad355c1e65e2eeb7",
+        "junit.xml": "52d9fa9408140d9b9a6e974af4c0aa961d93285f191dd850f480aa3def15265d"
+      },
+      "terminal_sha256": "92c53497a6fdced9f21571875ba0d43277831873a196a212385628ee964a537d",
+      "roster_sha256": "fc378af20a5bd80eae48d37919293ca7a544b10b9bfb4f8cacc57e78377b2016"
+    },
+    "normal-response": {
+      "exit": 0,
+      "elapsed": 135.50555066892412,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 20,
+      "unique": 20,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "a408b7191a7765f048cc37c7463f3485028f9f6c0a48561327a4f8da3084f357",
+        "output.log": "dbd8ef3092451d8f5eb58fdfadb10fb89c7c0e273a4a1c52487ce64705ad3e30",
+        "junit.xml": "a297ad884661c41567dccd64cdcb0120a426469eaf44be7b0e2b958aaf771966"
+      },
+      "terminal_sha256": "ed2059c4837d2d4e0aa53c3f7b53a877ff2e4d4fbc0a0561ef658d5ca0a5ae67",
+      "roster_sha256": "ad51ecb8e9c50098d29a4b1d88786c0ee4001be0e0c48d355adb214e577909f9"
+    },
+    "normal-mixed": {
+      "exit": 0,
+      "elapsed": 175.6708901799284,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 13,
+      "unique": 13,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "ef3c55bf957e3b0f520d1b75e65cce4ec0c446a974b388ba841f7b24c20f5fd3",
+        "output.log": "1ac3be527d27ac34b4b7bb1b20edcbdd1a2409d92990cf19d8053009a9566d8b",
+        "junit.xml": "838e0e395ddf612af1d7ebeb2388a8af00bc4012ea5c59c5dbae4073070fe2b6"
+      },
+      "terminal_sha256": "070f808b71e9dff5f63e982dbad7cdfb63c3872ae62c4a849df8d4a9347a537d",
+      "roster_sha256": "38149767ebcfc4de989750b6566779ab9f6142014bb9f0e4ee3a9a915fa00cca"
+    },
+    "normal-collection-0": {
+      "exit": 0,
+      "elapsed": 84.8140299289953,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 6,
+      "unique": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "0a2377ff78b2adbb1b6fd8b3b6c7070d8c52dc2692504a56260ac76c34357e72",
+        "output.log": "0b3033e0f00b1a9fc19fb688aeb18ce061b5b77bb55f0822304fdf02ee6eb919",
+        "junit.xml": "e9f2cc7f1cf5d1fd8f6ed7cb26d26ecebb8a8773795a415a444f5c82a1bcaf0c"
+      },
+      "terminal_sha256": "745f97282614eb562fcec936fb440c121eb96f823225a0f7622051eea2909fad",
+      "roster_sha256": "5dc16d93439a74f82c4b8108183277aee05af0c0362b93d06d47101223c2e708"
+    },
+    "normal-collection-1": {
+      "exit": 0,
+      "elapsed": 101.71444976597559,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 4,
+      "unique": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "a6501f627b87e7750c90c2d8e4d9e02a9355fbfef0e6f5021637d449ad4541f8",
+        "output.log": "f9771329ad5b7bdaae24c08a6d04ed7f7c62ddc19f9c003c930a4031e83d089f",
+        "junit.xml": "d9daa02414d82b93d3a7f013a05bd52ef6418f7755060d59bdf2b973c4946c42"
+      },
+      "terminal_sha256": "6f78ff2bd5fe54e8ea2f7b6c61e26e08c1002c138e9fed567b0d1d6006b51ed0",
+      "roster_sha256": "7b51ec8cde97e90d36ff0d3d1fab64902716e5621eb10b53f722f16ce0f0752f"
+    },
+    "normal-collection-2": {
+      "exit": 0,
+      "elapsed": 100.67568473203573,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 7,
+      "unique": 7,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "6f7b08daa074cf81ce0bcc522276e89505ad2c6e3eb1e16d6f0a9ed5168e72d5",
+        "output.log": "fefff02ea8c5447c4b2e92f6aee4779487ee57d40318773ea5e4d9522dea7981",
+        "junit.xml": "0f5ab013f3a5c49c2f04bad64a06df01428ffe652327c4a52990e3d787ef7c89"
+      },
+      "terminal_sha256": "ae23e0e3298bbf66833063c3592b68e1defd1a98cb68dd883bfb1ad22f9ab5db",
+      "roster_sha256": "fb2e18b452fea9493cc5489ed0ce879469f9d8eabf015409e770753fd2a2ad7d"
+    },
+    "ci-worksheets": {
+      "exit": 0,
+      "elapsed": 213.39991648099385,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 32,
+      "unique": 32,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "f63c04e6cd986e46dcccc3de1c32de0678594425433d5f37530fd7963f672355",
+        "output.log": "fafe920abb765f0d3bcbc363d606d9a8f32a8118342d8227f1bf992050f53cf5",
+        "junit.xml": "01ff482d9ebf197ba8df924bec54a2c99515ce18bf92ff875642262090569caa"
+      },
+      "terminal_sha256": "56c8c6754dcc4b311c1b1afc88c4e91484f0c0ae5349413b18e14cb059efc6c4",
+      "roster_sha256": "1801d66ab41ce5e66f29ce4969a4cb0e19c6e013529f5e38052fc5fec03b5010"
+    },
+    "ci-admission-evidence": {
+      "exit": 0,
+      "elapsed": 309.7220001720125,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 502,
+      "unique": 502,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "16d0dec2c67aa20ef7cdee0d7a8eb0e08999d79dcb4047555165f9f9ad78f6cc",
+        "output.log": "2449bafb549624cc5e438785781f775af056cc11dc185324a0ad43f8b55267ee",
+        "junit.xml": "5b0a6a2138ce53ba70048751dc68d38de201814a08ff81c5d76eff47848b3dbf"
+      },
+      "terminal_sha256": "3a42d4d9afa5519ab0d42503fcafde6d9c03ef81847aa8c1a17d766de3a628d9",
+      "roster_sha256": "df5ce7ff3c3f0776d0ed24cfd1f6547120debda66cb84a0475af66b9d7253504"
+    },
+    "ci-consumer": {
+      "exit": 0,
+      "elapsed": 187.09080046997406,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 212,
+      "unique": 212,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "a0f4c808451b36a28d350708acc7698d978643394f7617c4cab4c3227ef9de0c",
+        "output.log": "d27ad2e223a8530cd729ed5f6e5e70c7a5fdb6e72940c06d9eb5ce4111c7681d",
+        "junit.xml": "c412c33ec7ad728a15734a0659c23d0d060fb62899103404060667896c72fb18"
+      },
+      "terminal_sha256": "69e1143361ba755eaa81653cbad6fb7a3fd3e09c90e588a6f505b125eb3d349b",
+      "roster_sha256": "7e4509c21d0cf17011a45e07290866441d4305ac4a95cc0f6ad4f2f950494c4d"
+    },
+    "physical-scope": {
+      "exit": 0,
+      "elapsed": 19.2052056719549,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 86,
+      "unique": 86,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "4c5c570fa7bd14ae50cb42acacb6e14c09311bb1e5bb7a22ed3457875cbe97f5",
+        "output.log": "211769bbe995c1a17a3c9a92809b8191fd84f69e652827aea0e5f1d2f0895b9c",
+        "junit.xml": "eddca75e6bf093ce5ece4aa4f5149f3ca471d162c2252c55ba45145b00aa6232"
+      },
+      "terminal_sha256": "730ca06513063dab9960261b1bfc8a5cfb13dc1c7d486a6eb1ea775f60e72ec2",
+      "roster_sha256": "9bb2268d438a8af9ac5e29c20d6cf5ff4387bd3a1e89e0acaed9048541844786"
+    },
+    "correspondence": {
+      "exit": 0,
+      "elapsed": 82.31047542497981,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 143,
+      "unique": 143,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "d06835b7c4feb48789acaef2e6386113ce3f0eaa84eae2bf336b31366fe8907c",
+        "output.log": "4ab8fdd65e06383d27b488fdd68e6f5ec3f3fdd7d651f3d930a92dba7792c602",
+        "junit.xml": "c526138a1e0d28f3c26588ace8c6aa8e6fdc820065dc5a28d20a74551e97fb63"
+      },
+      "terminal_sha256": "4a118925f71cb9f46263ed65bff62636d0ba980792d908e4dbb039e65a89704c",
+      "roster_sha256": "0fabd3099cce3c606193102f98a8fbce9431c0d12ac3c38c14e78e85ad725b74"
+    },
+    "graph-relational": {
+      "exit": 0,
+      "elapsed": 17.17532143299468,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 164,
+      "unique": 164,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "b223e4746e6d6d1e5ff352e6dee1faf3108b509147bb5b9b27a2c335da5a55e1",
+        "output.log": "0149f07bc430972ac7e27aa79d2e91f445fc32167b2543632c80c1f675003614",
+        "junit.xml": "b6cab7488bf83b65f17b1c0f72e4703ec2f938e2f41759f3d3fdfbcf0569a084"
+      },
+      "terminal_sha256": "582d22729ee442454f1880a95129fec4a2439db8a468d3035bbbcce52cde80aa",
+      "roster_sha256": "cc336b7bad570641eaed94c0f67d0235f51b7412caca82a38eaa83b8b81f2d54"
+    }
+  },
+  "prior_attempts_outside_totals": {
+    "original-reproduction": {
+      "exit": 1,
+      "elapsed": 18.027145453961566,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 5,
+      "unique": 5,
+      "failed": 4,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "9be6435930cc7884979368177be073a48cc8161bdbc3586db3c6a4bcd3bff115",
+        "output.log": "b28c9816600be3288287a5fc1d06a2e94f9c5fd5a7ab41744f4e639443902c4d",
+        "junit.xml": "d57598680e4b395f0c15d1bb6a3d5f47f4c09d6ec77690fa42ccef6dc7e185e7"
+      },
+      "terminal_sha256": "ddaab8cc0cc181c3365dce3dd6d8ca40bc6cb74315e70df8fb16621606fa7f66",
+      "roster_sha256": "9d5ea1bd518ee4da0f491e48084a6e18b882367b9d10499170d5221c2f7f9464"
+    },
+    "parent-original-api": {
+      "exit": 1,
+      "elapsed": 0.6667331720236689,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 1,
+      "unique": 1,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "676f9651cc50f3f6b6987fad979e4c6d511131ba646516d68f2ffd9ca5f3cd9f",
+        "output.log": "3f033511faef3aa4e7748554f093347f14e906230291ac578fd152a19fe03b6b",
+        "junit.xml": "9df60c224cce0f7fc0c3ba8b1d64dbaf781be79a1b45dd9dcd40d17d6ba84cb3"
+      },
+      "terminal_sha256": "6cc3c4685246f0e300a4a9114218c1fa5853eb4b16e1190c7e47e3a123535c9e",
+      "roster_sha256": "6434e78b83425506c4b5d4d4fd3ae5711af427257c0bca1cd3a7cb3efbf4e050"
+    },
+    "candidate-reproduction": {
+      "exit": 1,
+      "elapsed": 25.588953276979737,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 5,
+      "unique": 5,
+      "failed": 5,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "5cfceb20ee0690a44d5a28134b4f07fd811b20e335ef700d3477ba8e6df5734a",
+        "output.log": "d5463930b2d747740539b25857ddd539a760c258aac4123844de1e84e59a610b",
+        "junit.xml": "6e109f99e8038cd543207589e828ec0de57cb7c2b364049465d9f687478f18e4"
+      },
+      "terminal_sha256": "6c99c5ad94c0a4f320e4ebcb5c1c93528dc480ea975616117e8a278298d006c5",
+      "roster_sha256": "3b70c601ceadaa6ca80593d4d06bc5450cadc46915687c72731c611ccbd0db05"
+    },
+    "admission-baseline": {
+      "exit": 1,
+      "elapsed": 56.141214131959714,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 34,
+      "unique": 34,
+      "failed": 28,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "9ad14bbfcc8372a9f9a1c23abdd3684695dd275087127c93f0d1d11881b8ae95",
+        "output.log": "d69928dbd74aa3c4f3bfeb13476ee5c94dc7f3621368691f0ee3daa6e347f5fc",
+        "junit.xml": "4efd7604d9cd30c093a34aa4ca6fc93a67a86d5aab61aa81b22eac6bd1acbb50"
+      },
+      "terminal_sha256": "b102d5809a00de4226e303968cc2562e93182f741d8d06b0db642edc48fad7e5",
+      "roster_sha256": "49bb69ccd5caacce6b107833af42241d8620a1db2928ea92918d8345d84573d1"
+    },
+    "doc-pins-without-join": {
+      "exit": 1,
+      "elapsed": 2.522499248967506,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 2,
+      "unique": 2,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "1952268d911d2f4c288ba733d90e14a91a1bdb838da74eca495421a6a1a8c01e",
+        "output.log": "9860efec9d3311c36d7c066442f0020f6cbeaa90ce7402f863ffe2a7d04ac152",
+        "junit.xml": "205223ca3ca994b7dba4e35629dc9b1de0874c36a5fdbe339e3278e8fc1a7c44"
+      },
+      "terminal_sha256": "252abbd00b624e5a617f1e611fcf49aeeafaa5aa0632bab6d866a2d5311853c8",
+      "roster_sha256": "b0a812641681c9fae32f75caf0bb656ee9c06885e1788d6f243753d63f483a8b"
+    },
+    "documentary-review-before": {
+      "exit": 1,
+      "elapsed": 4.174595856922679,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 18,
+      "unique": 18,
+      "failed": 8,
+      "errors": 2,
+      "skipped": 0,
+      "files": {
+        "selected.json": "6d9e8d9d24f4100a1c59fb302d0c031bd219b2b73fd5c8aa79331d3edd47f6fe",
+        "output.log": "33fbcc011011c12260e8725afa50d592218a4d20255e65899523ad844b780a33",
+        "junit.xml": "92836822b52c7205f77768036176a6c2873ef3c39a50f3b268a089e476a0c89a"
+      },
+      "terminal_sha256": "ee8a10438f69e56a26e8eec55f932b7cfb0f755ed26847b0e8c64ac4abf8c7f9",
+      "roster_sha256": "4631c85e39fee17ec516371a84c5097794f46eb664524eb846a10ef361fa2479"
+    },
+    "documentary-review-v2": {
+      "exit": 0,
+      "elapsed": 26.51574130600784,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 18,
+      "unique": 18,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "2d26aa9aeef056b13bcf7793fd484ec21555835076fb3b1bf281b235a450745a",
+        "output.log": "decea493629c7c2f9d3b041276c5456b55a5794e0ca36f1890bbb72215bd9c7d",
+        "junit.xml": "5361421d2c22237a0ba034d6496ac0c39c31c3ff4d3e94e115f75736ded5f96e"
+      },
+      "terminal_sha256": "162117e109aa319f1c0d3baba8be66198f91159f7c429107ea937583c44bdc06",
+      "roster_sha256": "4631c85e39fee17ec516371a84c5097794f46eb664524eb846a10ef361fa2479"
+    },
+    "mixed-and-import": {
+      "exit": 0,
+      "elapsed": 152.60644314298406,
+      "source_read_closed": true,
+      "source_stable": true,
+      "tests": 11,
+      "unique": 11,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "selected.json": "6c6e8577d8c45219c14459c559a62fadcdea886851743d4ed714ad5f1dd0e46f",
+        "output.log": "aa721bd8313cca69fc76e5e54ad7814bd27993ac79d04ec57bd15bd4fe8d99e9",
+        "junit.xml": "9461389b14a439ea76aa13b04ed1bde90cbf254917a19fb77dc6fea9f0037bf1"
+      },
+      "terminal_sha256": "4c2dbc33ba9503c2c811b73c368f401079bbf47b53c661016788e692efc1f064",
+      "roster_sha256": "b13b4acb00dd26910db45b583c6701b08318f3f5242aaa121e58e8ff85cf7bfa"
+    }
+  },
+  "prior_ids_absent_from_final": {
+    "original-reproduction": 0,
+    "parent-original-api": 0,
+    "candidate-reproduction": 0,
+    "admission-baseline": 0,
+    "doc-pins-without-join": 0,
+    "documentary-review-before": 0,
+    "documentary-review-v2": 0,
+    "mixed-and-import": 0
+  },
+  "history": [
+    "The original API lacked mixed parent preparation and a documentary parent subspan. Late producer changes also escaped review and worksheet encoding checks.",
+    "The first mixed candidate failed all five targeted cases, including the isolated import expectation. The earlier documentary run also exposed two fixture directory collisions and a missing producer join.",
+    "Before the V2 and V3 independent process evidence fix, 28 of 34 targeted cases failed. Signed fictional fixtures now reject empty attachments and recognized drafts as sole process evidence. Opaque contents still require substantive review.",
+    "All earlier test IDs in this record are represented in the final local runs. Intermediate results are retained separately."
+  ],
+  "workflow": {
+    "job": "legal-autoformal-validation",
+    "new_selectors": 16,
+    "local_execution": "Local pytest selections with isolated cache and temporary directories. The workflow pins pyarrow 23.0.1 and beautifulsoup4 4.14.3. Installed local versions differ.",
+    "hosted": "https://github.com/endomorphosis/ipfs_datasets_py/actions/runs/49834621540",
+    "checks": [
+      {
+        "id": 153551536355,
+        "name": "Legal autoformal validation (admission-evidence)",
+        "steps": 0,
+        "reason": "GitHub account billing lock before job start"
+      },
+      {
+        "id": 153551536372,
+        "name": "Legal autoformal validation (admission)",
+        "steps": 0,
+        "reason": "GitHub account billing lock before job start"
+      },
+      {
+        "id": 153551536416,
+        "name": "Legal autoformal validation (admission-worksheets)",
+        "steps": 0,
+        "reason": "GitHub account billing lock before job start"
+      }
+    ]
+  },
+  "documentary_replay": {
+    "receipt_sha256": "63c16a9be8d3c53c51ab65d8df4d878e935f376830fa3611830ec8f5bcf67918",
+    "receipt_bytes": 10471,
+    "original_replay_sha256": "34c4cd2f1371a45b8532d6e823b780d6fce251874004bc290b1581ebf5ddbd46",
+    "source_occurrence": "baguqeeraiqiy4osl3pppznv3yjqawhquis4s3zt2ciwze73ecx2dbmydqn2a",
+    "distinct_occurrences": 1,
+    "characters_half_open": [
+      407,
+      570
+    ],
+    "utf8_bytes_half_open": [
+      408,
+      571
+    ],
+    "physical_producers": 19,
+    "producer_order": [
+      "correspondence",
+      "review preparation",
+      "worksheet"
+    ],
+    "alternatives": [
+      {
+        "cap_modal_ancestry": [
+          "P"
+        ],
+        "correspondence_sha256": "d4b8fbec1eecfa88686d1d42f34630580e7fa3936add08c55533e74b0ce85cac",
+        "counts": {
+          "authored_scaffolding": 100,
+          "proposed_links": 12,
+          "source_anchors": 11,
+          "typed_targets": 111
+        },
+        "id": "7214:cap_within_permission",
+        "mapping": "bd66a9f49a5b037e7b2ee2ba9157dbe1b6ffb6503e06281a744bc71077074889",
+        "obligations": {
+          "interpretation_questions": 7,
+          "obligations": 19,
+          "original_parent_context": 6,
+          "original_unresolved_issues": 6
+        },
+        "old_mapping": "365e99c9aaa23eaccf48cac235ceb6c468343f4103b00c429b0a30d3ba9879d5",
+        "preparation_sha256": "cb8faa18cf02deceaa48b2d7f9f5e8e97337e30f06131aef8703f6d778ecf8a9",
+        "producer_counts": [
+          37,
+          39,
+          40
+        ],
+        "typed_sha256": "22ceca124b2e7888e71aa1e2e69e78f11b3a9fd233327b24995c37a2077f7174",
+        "unanswered": 19,
+        "worksheet_sha256": "04600496b3de6030548f61e7351307fcb638ca5a8763daa07b382b200394fe5f"
+      },
+      {
+        "cap_modal_ancestry": [],
+        "correspondence_sha256": "a1a280d15226d4a4c36a6573f9a1e827773c82d1941e51a19f084a75e9592d52",
+        "counts": {
+          "authored_scaffolding": 100,
+          "proposed_links": 12,
+          "source_anchors": 11,
+          "typed_targets": 111
+        },
+        "id": "7214:cap_as_permission_guard",
+        "mapping": "7c381bc71b98c94d30c9490bf835338fa33d74809fc207c25b2d8a880098f92b",
+        "obligations": {
+          "interpretation_questions": 7,
+          "obligations": 19,
+          "original_parent_context": 6,
+          "original_unresolved_issues": 6
+        },
+        "old_mapping": "77bd68d1ae51620d2c43c795254bd9755399e7a5ba17336373252ee7eb1a6c54",
+        "preparation_sha256": "a94576a41aa1df6744c033f41493dff1d31b96c470565a9f6f1e2aa45ee4342c",
+        "producer_counts": [
+          37,
+          39,
+          40
+        ],
+        "typed_sha256": "9bf9c04620a74e7d49d4e8d876ba23fc14e5fb5ab9a52cf81c98fe0bc93a36d2",
+        "unanswered": 19,
+        "worksheet_sha256": "9e781ae9361b93cd6dbed6b376f142a9c153b2cd71d697ca9196efe0192a78fa"
+      }
+    ],
+    "commitments": "Each archived typed expression, anchor and mapping array is unchanged. In each mapping only scope_report_sha256 and relational_report_sha256 changed with the current producers.",
+    "execution": "The original replay produced a receipt after the source read closed. Its outer shell exit status was unavailable. A separate invocation validated both saved worksheets against the physical inputs and exited zero.",
+    "saved_validation": {
+      "input_sha256": "63c16a9be8d3c53c51ab65d8df4d878e935f376830fa3611830ec8f5bcf67918",
+      "checked_files": 14,
+      "owners": 40,
+      "elapsed": 59.926471711019985,
+      "source_read_closed": true,
+      "results": [
+        {
+          "alternative": "7214:cap_within_permission",
+          "worksheet": "04600496b3de6030548f61e7351307fcb638ca5a8763daa07b382b200394fe5f",
+          "open_answers": 19,
+          "submitted": false
+        },
+        {
+          "alternative": "7214:cap_as_permission_guard",
+          "worksheet": "9e781ae9361b93cd6dbed6b376f142a9c153b2cd71d697ca9196efe0192a78fa",
+          "open_answers": 19,
+          "submitted": false
+        }
+      ]
+    },
+    "saved_validation_log_sha256": "9a81dc7529322e5eaf58c055054acd56e79d78d5c44719539381b5914adbbc6f",
+    "independent_reviews": 0,
+    "approved_interpretation": null,
+    "governing_edition": null,
+    "admission": false,
+    "training_mask": 0,
+    "evaluation_gold_mask": 0
+  },
+  "limits": [
+    "The Title 10 findings concern documentary consistency for one section 7214 occurrence. Both proposals remain unsigned. Independent source, definition, applicability, legal and formal review are outstanding.",
+    "The separate section 7213 occurrence and its relation to section 101 must be established independently. Legacy cache lineage remains unresolved.",
+    "No installed Lean, model, training, proof or corpus qualification in this selection. No hosted test result."
+  ],
+  "local_evidence": {
+    "private": true,
+    "files": 169,
+    "sha256": "50167bee8a7b9155d7d3a060c040227e00f5dc16c64f84baf51d6864571567c0",
+    "bytes": 2382721
+  }
+}
