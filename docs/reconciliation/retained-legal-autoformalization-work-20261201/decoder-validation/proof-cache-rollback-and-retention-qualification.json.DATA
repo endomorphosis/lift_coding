@@ -1,0 +1,574 @@
+{
+  "changed_paths": [
+    {
+      "bytes": 1271995,
+      "git_blob_oid": "a39e541e8e1316fc7538a31de56f15c782104bcc",
+      "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "dfa7e34b03ca473f8287d837067cb4ab8dd3b0cd97053feb4cf0786ce78e9104"
+    },
+    {
+      "bytes": 71127,
+      "git_blob_oid": "48a266938fc02c584c909ece4842f6889ea2e6ab",
+      "path": "ipfs_datasets_py/logic/legal_ir/proof_cache.py",
+      "sha256": "cf37fb0441e50b453cdcb294bdb77f4d11d357e2a911f47c6fd04854926c37b7"
+    },
+    {
+      "bytes": 164660,
+      "git_blob_oid": "164d0facdd80375369a2909e86eba669078701bf",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+      "sha256": "62883e074d5bec7139c692afd1d9f7664fbc60dceabc55985843da3581bdf5f3"
+    },
+    {
+      "bytes": 156670,
+      "git_blob_oid": "8159c27102a3c283eec9448c0896da7bcdc5b244",
+      "path": "tests/integration/logic/backends/test_kernel_backends.py",
+      "sha256": "ae260bc938da665ce1c0d15584d1eec85420f8f4819340c6de022a9a93724b06"
+    },
+    {
+      "bytes": 152695,
+      "git_blob_oid": "6180180ece43b4a356b9f48f7558ec9458cf27af",
+      "path": "tests/unit/logic/legal_ir/test_proof_cache.py",
+      "sha256": "dc588ebbea36fed73ff96a7050ace9674c43ecd1a4ff2f60aa2a2cacda4131e8"
+    },
+    {
+      "bytes": 323226,
+      "git_blob_oid": "662d40943dd61cabf511a09da0189e30e39f8a53",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py",
+      "sha256": "33b89082d5e82e006cd4c7df9ef2e0be3f46e54151e06d7b04fdbfa49a5c02e9"
+    }
+  ],
+  "datasets_base": "06e96183b641ff3993cf5aeb0cdc58b19a220e47",
+  "datasets_commit": "bbd3beef2cd9cf424df7c4afc57c16c81aaf3a67",
+  "external_storage": {
+    "known_gap": "Qwen TRAIN3 model and optimizer bytes were already absent from the prior published inventory.",
+    "previous_receipts_checked_against_remote_metadata": [
+      {
+        "bytes": 357287383,
+        "matched_paths": 238,
+        "method": {
+          "Git id": 4,
+          "LFS digest and Git id": 234
+        },
+        "repo_id": "Publicus/legal-ir-autoencoder",
+        "revision": "13859c7d9cfc52407627ba4cda8fce2e72698db4"
+      },
+      {
+        "bytes": 499134,
+        "matched_paths": 16,
+        "method": {
+          "Git id": 16
+        },
+        "repo_id": "Publicus/autoformalization-artifacts",
+        "revision": "86df29dccb2432b0f43d60893a6e7c335c338f99"
+      }
+    ],
+    "proof_release": {
+      "all_remote_files_verified": true,
+      "commit_oid": "46694be58e8d75daa0a2e7dd3fa9233d0022cefb",
+      "parent_revision": "86df29dccb2432b0f43d60893a6e7c335c338f99",
+      "prior_files_preserved_exact_git_and_LFS_identities": true,
+      "release_url": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/46694be58e8d75daa0a2e7dd3fa9233d0022cefb/releases/20261216-proof-cache-recovery-v1",
+      "selected_bytes": 511914,
+      "selected_file_count": 14
+    },
+    "publication_receipt": {
+      "bytes": 6997,
+      "name": "publication.json",
+      "sha256": "d31da02fc398dc71bb84610541fde3b32cd42ac64e4bb8ae1cd190ee86a55b2e"
+    }
+  },
+  "native_cache_reports": [
+    {
+      "actual_cache_native_command_count": 3,
+      "cache_record_cid": "bafkreiaplk4uj7yz5oyyt6rjsymhdqcuprq5mjabxosyhpdhpf2stpkmxi",
+      "compiler_output_mocked": false,
+      "disk_round_trip_and_exact_reuse_passed": true,
+      "fictional_source_fixture_only": true,
+      "native_Lean_executed": true,
+      "native_processes_during_reuse_or_mismatch_checks": 0,
+      "report": {
+        "bytes": 148887,
+        "name": "native-lean-proof-cache-v3.json",
+        "sha256": "19190dddebc070d2bc57cbada7d26700b9bc94cc6c1d16dc212eec9b5ff6b06e"
+      },
+      "run": "pre_shutdown",
+      "statutory_meaning_or_corpus_admission": false,
+      "warm_selector_cross_instance": {
+        "current_bound_cid": "bafkreiaplk4uj7yz5oyyt6rjsymhdqcuprq5mjabxosyhpdhpf2stpkmxi",
+        "historical_exact_cid_access_retained": true,
+        "native_commands_added": 0,
+        "previous_archive_cid": "bafkreigwrvp6jfb766aklzn4ymfwz7pk5esdgtv5k4qylxaops7sxvml7q",
+        "profile_selected_cid": "bafkreiaplk4uj7yz5oyyt6rjsymhdqcuprq5mjabxosyhpdhpf2stpkmxi",
+        "source_profile_selected_cid": "bafkreiaplk4uj7yz5oyyt6rjsymhdqcuprq5mjabxosyhpdhpf2stpkmxi"
+      }
+    },
+    {
+      "actual_cache_native_command_count": 3,
+      "cache_record_cid": "bafkreige7v7psdzpuq4kgk4ozknluvkcusyblhra2hsty6pvyzukhi74be",
+      "compiler_output_mocked": false,
+      "disk_round_trip_and_exact_reuse_passed": true,
+      "fictional_source_fixture_only": true,
+      "native_Lean_executed": true,
+      "native_processes_during_reuse_or_mismatch_checks": 0,
+      "report": {
+        "bytes": 148892,
+        "name": "native-lean-proof-cache-v3.json",
+        "sha256": "bfd92d046821a37c8fba935f55263d569d89f75093de0cd820e470cc079e4745"
+      },
+      "run": "resumed",
+      "statutory_meaning_or_corpus_admission": false,
+      "warm_selector_cross_instance": {
+        "current_bound_cid": "bafkreige7v7psdzpuq4kgk4ozknluvkcusyblhra2hsty6pvyzukhi74be",
+        "historical_exact_cid_access_retained": true,
+        "native_commands_added": 0,
+        "previous_archive_cid": "bafkreigwrvp6jfb766aklzn4ymfwz7pk5esdgtv5k4qylxaops7sxvml7q",
+        "profile_selected_cid": "bafkreige7v7psdzpuq4kgk4ozknluvkcusyblhra2hsty6pvyzukhi74be",
+        "source_profile_selected_cid": "bafkreige7v7psdzpuq4kgk4ozknluvkcusyblhra2hsty6pvyzukhi74be"
+      }
+    }
+  ],
+  "pre_shutdown": {
+    "cache_files": {
+      "contracts": {
+        "command_exit": 4,
+        "errors": 0,
+        "failed": 0,
+        "junit": {
+          "bytes": 236,
+          "name": "cache-index-commit-contracts.xml",
+          "sha256": "bec584a311ee1716c8be336d92c2966b91fd8e7c02356a3db5070df9b056207f"
+        },
+        "log": {
+          "bytes": 1659,
+          "name": "cache-index-commit-contracts.log",
+          "sha256": "eb9eeb21a9fc25c1ec603bf83ac15fdfe29fe2522459896abf6d340c4a153282"
+        },
+        "ordered_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "passed": 0,
+        "skips": 0,
+        "unique_ids": 0
+      },
+      "contracts-final": {
+        "command_exit": 0,
+        "errors": 0,
+        "failed": 0,
+        "junit": {
+          "bytes": 197727,
+          "name": "cache-index-commit-contracts-final.xml",
+          "sha256": "70023612bf7ca8cc4f44cddd0bbbb0da750708b86e5de0ca27e87c9d98f66915"
+        },
+        "log": {
+          "bytes": 2812,
+          "name": "cache-index-commit-contracts-final.log",
+          "sha256": "6e226f6908e9e0a0f6c04cbc0a89a6f68c51dd61a00d3a448aa8899fc027fc4b"
+        },
+        "ordered_ids_sha256": "89cde6982c79e9d3501501696464b0b5c406ae3d3f984e8ee179568d1826aa33",
+        "passed": 1071,
+        "skips": 0,
+        "unique_ids": 1071
+      },
+      "native": {
+        "command_exit": 1,
+        "errors": 0,
+        "failed": 1,
+        "junit": {
+          "bytes": 2085,
+          "name": "cache-index-commit-native.xml",
+          "sha256": "24e3602a6430a6ddca5815a06d749148c59b38a17ba4e57c12bebb9516f169e6"
+        },
+        "log": {
+          "bytes": 2897,
+          "name": "cache-index-commit-native.log",
+          "sha256": "1831446b1ab96f933f9a92d2fd34b265b3273601f454f34a0da9fdd865c7a33d"
+        },
+        "ordered_ids_sha256": "4ddda93b0cb3bee36f253784d351a1370b8d59049224baf2bbddf27536a43fc3",
+        "passed": 2,
+        "skips": 0,
+        "unique_ids": 3
+      },
+      "native-final": {
+        "command_exit": 0,
+        "errors": 0,
+        "failed": 0,
+        "junit": {
+          "bytes": 722,
+          "name": "cache-index-commit-native-final.xml",
+          "sha256": "79f3cba8163aaa0092933fb7f4612e79024da2f0d5d02e708a83f817605c2e2c"
+        },
+        "log": {
+          "bytes": 1507,
+          "name": "cache-index-commit-native-final.log",
+          "sha256": "567b4177dd25cd1f6af1bfb59c56baf276a1da1eb0b0b3c862283121ccff3ab0"
+        },
+        "ordered_ids_sha256": "4ddda93b0cb3bee36f253784d351a1370b8d59049224baf2bbddf27536a43fc3",
+        "passed": 3,
+        "skips": 0,
+        "unique_ids": 3
+      },
+      "owning": {
+        "command_exit": 0,
+        "errors": 0,
+        "failed": 0,
+        "junit": {
+          "bytes": 39891,
+          "name": "cache-index-commit-owning.xml",
+          "sha256": "64498156cb68e75697e082fc7b277a8d999f065b38061a15b9dd2fe1d3baab9f"
+        },
+        "log": {
+          "bytes": 341,
+          "name": "cache-index-commit-owning.log",
+          "sha256": "97bb81ce720d8966bf4d81b7a7a98905eecdce702e988b294cd22aadfbc3be5d"
+        },
+        "ordered_ids_sha256": "a61e9b4f9993f939ae77304e7ddbcb53a17275a53b9ec571a2091872bd18c488",
+        "passed": 249,
+        "skips": 0,
+        "unique_ids": 249
+      },
+      "red": {
+        "command_exit": 1,
+        "errors": 0,
+        "failed": 6,
+        "junit": {
+          "bytes": 3033,
+          "name": "cache-index-commit-red.xml",
+          "sha256": "58a6c85e0f56a04aa1bc27605ccb376e7c0a03d35082fbf7cad24f1d6ac138c7"
+        },
+        "log": {
+          "bytes": 2937,
+          "name": "cache-index-commit-red.log",
+          "sha256": "d37b8ce821bb49f8a6dbefa9aaaefa4113627f41730039c9b29fa31b954a9e11"
+        },
+        "ordered_ids_sha256": "7e6b73f699d9479cf839226c23be0a9c3f11ad5fe7a6f9cca203a5ac5716a57c",
+        "passed": 0,
+        "skips": 0,
+        "unique_ids": 6
+      },
+      "red-v2": {
+        "command_exit": 1,
+        "errors": 0,
+        "failed": 6,
+        "junit": {
+          "bytes": 3618,
+          "name": "cache-index-commit-red-v2.xml",
+          "sha256": "26d3c78ec1fc77a970940e76726233a1098b4484f87b26e40b29b20470a8de87"
+        },
+        "log": {
+          "bytes": 3123,
+          "name": "cache-index-commit-red-v2.log",
+          "sha256": "bbbf9899779dac7b70fb913c5336c70e27a9f227bd68e67c0bebf1c1e9dfd4bf"
+        },
+        "ordered_ids_sha256": "5bf9f7361c5c33210ffd58a7b47457e87305fe40bfa0a5f0ce059e6b2383644b",
+        "passed": 1,
+        "skips": 0,
+        "unique_ids": 7
+      }
+    },
+    "note": "Earlier cache working copy. The initial test contained a misplaced assertion. Corrected red-v2 retained six product failures and one passing retry. The first contracts attempt lacked a tracked test file in a sparse checkout. The first native attempt rejected the changed fixture pin. The final runs followed restoration of that file and verification of the old fixture constructors. Historical passes overlap and are separate from current tests.",
+    "original_patch": {
+      "bytes": 18040,
+      "name": "surviving-work.patch",
+      "sha256": "db23b614437079588c58e48234282db2b6cd23481d57934f948501329f6dd7f2"
+    },
+    "original_working_hashes": {
+      "bytes": 649,
+      "name": "original-sha256",
+      "sha256": "f30aa096cea5e74ced0e5bc724c36504af05e709bdb7499c724708a11385d398"
+    }
+  },
+  "recovered_qualification": {
+    "incorrect_working_directory_contracts": {
+      "command_exit": 4,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 236,
+        "name": "legal-autoformal-contracts-junit.xml",
+        "sha256": "3d2ea0e5569b15e9dc71e8af16a766d6f14f7365a4321fe833806f8a25dc52dd"
+      },
+      "log": {
+        "bytes": 117,
+        "name": "contracts.log",
+        "sha256": "a8568da8959f9292ce68b96b05d192c96a326c53f2c2ac5ddd1c635bf90b0387"
+      },
+      "ordered_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "passed": 0,
+      "skips": 0,
+      "unique_ids": 0
+    },
+    "incorrect_working_directory_native": {
+      "command_exit": 4,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 236,
+        "name": "native-lean-v3-junit.xml",
+        "sha256": "cae4f5d8a275fb069af52ba686e78c8b70cfc2c3cdeacecc91df3bae65e98120"
+      },
+      "log": {
+        "bytes": 748,
+        "name": "native.log",
+        "sha256": "e2bd9e6ceb81deb26705997b842075a2e6f92a29fc220fa7a1d1c2828a052ae1"
+      },
+      "ordered_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "passed": 0,
+      "skips": 0,
+      "unique_ids": 0
+    },
+    "native_lean_controls": {
+      "command_exit": 0,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 722,
+        "name": "native-lean-v3-junit.xml",
+        "sha256": "07bce722e59342297599626a1e8036e5b77bfceb2fcc8e913fb15dc62f2033e9"
+      },
+      "log": {
+        "bytes": 1018,
+        "name": "native.log",
+        "sha256": "e5a5dec8c17de6b06edd684a1f2f9bf4f7fab56f08836a45cad9e63b0bc045aa"
+      },
+      "ordered_ids_sha256": "4ddda93b0cb3bee36f253784d351a1370b8d59049224baf2bbddf27536a43fc3",
+      "passed": 3,
+      "skips": 0,
+      "step_with_external_output_paths": {
+        "bytes": 1987,
+        "name": "native.sh",
+        "sha256": "e0ca825ce404e85e27c81cb75f897204c1f3bc31bbce6a0ce49ffb7a64a96212"
+      },
+      "unique_ids": 3
+    },
+    "native_lean_namespaced": {
+      "command_exit": 0,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 416,
+        "name": "native-lean-namespaced-junit.xml",
+        "sha256": "1fddb5bb3385c2bc240897871b0979225e6621274e84e9ec14580372a493eb59"
+      },
+      "log": {
+        "bytes": 771,
+        "name": "namespaced.log",
+        "sha256": "4c5607d956e1b4c127df1c4c69e1a9741c99d4ee696b7bb50786c85994fda1dc"
+      },
+      "ordered_ids_sha256": "fae2084f32e7e2f7483aacc8cbe4fd1c380b57c65726855abfa76d3ad722d9b4",
+      "passed": 1,
+      "skips": 0,
+      "step_with_external_output_paths": {
+        "bytes": 1468,
+        "name": "namespaced.sh",
+        "sha256": "1a5e22d92912e6c38d94e859a6af84e0075a1e3bfb4ff30971d675d2a5d07c36"
+      },
+      "unique_ids": 1
+    },
+    "proof_cache_storage": {
+      "command_exit": 0,
+      "deselected_native": 4,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 198182,
+        "name": "legal-autoformal-contracts-junit.xml",
+        "sha256": "9f5cabeeff4fac566718727f73a5b03c5f750e6d03abc4ba6215d894b089cbf8"
+      },
+      "log": {
+        "bytes": 1236,
+        "name": "contracts.log",
+        "sha256": "5370f9b24b41cdccdf34095cbb95bbcf4d7d34e4baa8a16dd2e77dcfd137fcec"
+      },
+      "ordered_ids_sha256": "19c6d37f9596175a28e734815dc37e1e4e25d90bf463168e762c59390606a215",
+      "passed": 1074,
+      "skips": 0,
+      "step_with_external_output_paths": {
+        "bytes": 1828,
+        "name": "contracts.sh",
+        "sha256": "9466c7b20b697a512224d46b24ece4fb69bdcf68c86ef7f69cb9df94a9f934e8"
+      },
+      "unique_ids": 1074
+    },
+    "retention_baseline": {
+      "command_exit": 1,
+      "errors": 0,
+      "failed": 3,
+      "junit": {
+        "bytes": 5027,
+        "name": "panel-baseline.xml",
+        "sha256": "c5d68f952c91bd85ff63ebe8a811988ea8eb362d941cb8338a6d5162c19c6fe0"
+      },
+      "log": {
+        "bytes": 5884,
+        "name": "panel-baseline.log",
+        "sha256": "af326b1a5f8872242fda72d5b2672a4793fb26fc0abe4b6efde2fc6eaa485d69"
+      },
+      "ordered_ids_sha256": "e83563e50011a75148aaceb62ac1528ae2d593060ebcea39bfc8c71b897021fd",
+      "passed": 0,
+      "skips": 0,
+      "unique_ids": 3
+    },
+    "retention_reviewed": {
+      "command_exit": 0,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 8948,
+        "name": "saved41.xml",
+        "sha256": "4e3719b4eac4b20e08d8e405a162ce68b9b8ddf1402ee9652ccddf65d296593d"
+      },
+      "log": {
+        "bytes": 8362,
+        "name": "saved41.log",
+        "sha256": "cfe2928773939c2a27df8d7d95eeaa15d2adb1d8b0f04034d6a7b2de5dad4a17"
+      },
+      "ordered_ids_sha256": "dbd8cf2a4605790a22b70377c3e6ef3c9dc649c47cd146b564361e98db6c9ddc",
+      "passed": 41,
+      "skips": 0,
+      "unique_ids": 41
+    },
+    "retention_source_only": {
+      "command_exit": 0,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 3137,
+        "name": "source14.xml",
+        "sha256": "259bf9d6f0fd8afb0c439dda69d6fd6b970f5af04485418f77c0746cd9e86cfb"
+      },
+      "log": {
+        "bytes": 3259,
+        "name": "source14.log",
+        "sha256": "c1a641a8c97641e8d9540397f11012e48109ae7e7cfe6a6fec4f26e55ddcb822"
+      },
+      "ordered_ids_sha256": "655a811c0afd8c85ac4252cd57e0a8da7915affa7732c40d2734093558f32e5c",
+      "passed": 14,
+      "skips": 0,
+      "unique_ids": 14
+    },
+    "rollback_controls": {
+      "command_exit": 0,
+      "errors": 0,
+      "failed": 0,
+      "junit": {
+        "bytes": 1970,
+        "name": "cache-rollback-green.xml",
+        "sha256": "cd0cb6ae0af659788539e556dc451ea2fde714ec309d99733139a586d3baf475"
+      },
+      "log": {
+        "bytes": 115,
+        "name": "cache-rollback-green.log",
+        "sha256": "0babcdab9db6053b6874fdf71ea31095514e5f39568f39b5408e8d90b9dbb7ef"
+      },
+      "ordered_ids_sha256": "e2c59107af942ab238d6f17eeacbd639b90e0f76b78d7cb167b58f8673b941a1",
+      "passed": 11,
+      "skips": 0,
+      "unique_ids": 11
+    },
+    "rollback_metadata_and_concurrency_before": {
+      "command_exit": 1,
+      "errors": 0,
+      "failed": 3,
+      "junit": {
+        "bytes": 2616,
+        "name": "cache-race-red.xml",
+        "sha256": "67fccdf79e4f6a79466ef5271d9f1711aa89e825a62b774ea91e3bb9c9c059ad"
+      },
+      "log": {
+        "bytes": 2019,
+        "name": "cache-race-red.log",
+        "sha256": "aef7f0b72590333e3010d22d32a1ad895383d61e1ac97558b69cbe905f33bc69"
+      },
+      "ordered_ids_sha256": "f00d1b4846fc567255fec21cfb28e9c25a93f002a316d8c3e2857bcbbccaa5fc",
+      "passed": 0,
+      "skips": 0,
+      "unique_ids": 3
+    }
+  },
+  "recovery": {
+    "archive_bytes": 114085577,
+    "archive_files_restored": 380,
+    "archive_paths": [
+      "docs/reconciliation/2026-11-30-legalir-ordered-release",
+      "docs/reconciliation/2026-11-30-original-supervisor-worktree",
+      "docs/reconciliation/retained-legal-autoformalization-work-20261201",
+      "docs/reconciliation/worktree-main-reconciliation-20261127"
+    ],
+    "decoder_ordered_bundles": [
+      {
+        "commit": "4f7defd6509eed793b31fd992a3c875ad2bedc7b",
+        "file": "complete-public-base-nine-path.bundle",
+        "sha256": "147ec2edea728010dc2e7d0c3b3ea529e4a09967b3273ca41b6b03899d92f4d1"
+      },
+      {
+        "commit": "d6a880c2c52c23523566580960a43cb5737edcff",
+        "file": "pinned325d-integration-after-qualified4f7.bundle",
+        "sha256": "f75ef67c844ff0b963437bd512ff73562cf11a625152bef9cd5f5cd2d162e842"
+      },
+      {
+        "commit": "44f0f71bbd5127a4a545eceb0eb70b2fd04511f5",
+        "file": "current5bb-integration-after-d6.bundle.DATA",
+        "sha256": "6de7091ac5369875ae28095ae07cc06587a7fd117a4204d6e67d89195536bd55"
+      },
+      {
+        "commit": "3ed16770c9df96f0246cf08721dc6edc8fb6340d",
+        "file": "decoder-f894-nine-object-successor.bundle.DATA",
+        "sha256": "58104c3a45a5c646f0906dfd77ddff7927d5e7e8f465d88896a528bca4ecb22f"
+      }
+    ],
+    "git_revision": "90d97a80f446a1b23d660482081742b300fa7f18",
+    "original_later_commit_missing": "6ea888be2aa855373855422e5fc65e3b5ff7bb2b",
+    "partial_worktree_archive_subtree": "renewed-all-work-20261129",
+    "prior_working_file_inventory": {
+      "distinct_regular_paths": 3231,
+      "logical_bytes": 57835802,
+      "shared_device_inode_groups": 2
+    },
+    "scope": "Surviving registrations from 17 local Git stores. Untracked or unstaged files in vanished directories cannot be accounted for by this check.",
+    "snapshot_check": {
+      "belongs_to_public_baselines": true,
+      "original_commit_6ea888be_recovered": false,
+      "standalone": false,
+      "verified_new_blobs": 46,
+      "verified_snapshots": [
+        {
+          "bytes": 5217881266,
+          "missing_blobs": 0,
+          "public": "77837dc63a1cf74e28ce929b2621a0d9cbf452c2",
+          "resolved": 23,
+          "total_visible_blob_entries": 41275,
+          "treeish": "a287454a0b694e2c399a060a1f8d028ba5a0fbbe"
+        },
+        {
+          "bytes": 5217711959,
+          "missing_blobs": 0,
+          "public": "f8942087d8b829f3603c10bbdea016ecd87fc481",
+          "resolved": 36,
+          "total_visible_blob_entries": 41274,
+          "treeish": "3ed16770c9df96f0246cf08721dc6edc8fb6340d"
+        }
+      ]
+    },
+    "snapshot_scope": "The nine private files from 3ed16770 applied to public 77837dc6 reproduce the exact recorded tree. The original merge commit was not synthesized. Public objects are provided by the retained Git alternate and verified fetched blobs. No submodule, large-file payload or complete history claim follows.",
+    "title10_documentary_bank": "d7cc1cd8d74821ebc50ad5abe2cf442b48dea78d",
+    "verified_later_private_tree": "a287454a0b694e2c399a060a1f8d028ba5a0fbbe",
+    "working_inventory_scope": "Metadata check only. 3106 paths matched all recorded fields. The other 125 regular paths were counted and sized. No missing unstaged edits can be inferred from metadata alone.",
+    "worktree_admin_check": {
+      "detached_heads": 6,
+      "heads_contained_in_named_local_refs": 18,
+      "heads_without_containing_ref": 0,
+      "missing_registrations": 18,
+      "readable_commits_and_recursive_trees": 18,
+      "repositories_checked": 17,
+      "staged_differences": 0,
+      "unmerged_entries": 0
+    }
+  },
+  "root_base": "90d97a80f446a1b23d660482081742b300fa7f18",
+  "test_scope": [
+    "Local checks on AArch64 using Lean 4.34.1 and Python 3.12.3. Workflow contracts and native selectors ran with output paths redirected and the local installed dependencies. No hosted job or full CI claim.",
+    "On the recovered pre-publication code, two readers saw a pending payload and a metadata error caused deletion of a previously committed CID on rollback. The 11 focused checks are included in the 1074 contracts. Four distinct native selectors passed in two separate runs.",
+    "The initial post-reboot launches ran from the evidence directory and collected zero cases. Both setup failures remain recorded above.",
+    "The retention baseline used the original evaluator at the Datasets base with the new tests. All three cases reached scoring prematurely. Current runs selected 41 and 14 disjoint saved controls under pytest.ini with conftest disabled. Missing earlier temporary retention reports were not recreated as historical results.",
+    "Tests cover synchronous errors and cooperating readers, not crash consistency across filesystem replacements. No fresh statutory review, model training, admission or corpus release was performed."
+  ],
+  "title": "Proof cache index rollback, saved retention checks and local recovery"
+}
