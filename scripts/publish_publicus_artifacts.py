@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Resume a manifest-pinned Publicus checkpoint or proof-cache publication."""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+from tempfile import NamedTemporaryFile
+
+
+@dataclass(frozen=True)
+class Artifact:
+    source: Path
+    path: str
+    size: int
+    sha256: str
+    git_blob_sha1: str
+
+
+def read_manifest(raw):
+    manifest = json.loads(raw)
+    repo = manifest['repo_id']
+    repo_type = manifest['repo_type']
+    if not re.fullmatch(r'Publicus/[A-Za-z0-9][A-Za-z0-9._-]*', repo):
+        raise ValueError('expected an existing Publicus repository')
+    if repo_type not in ('model', 'dataset'):
+        raise ValueError('expected a model or dataset repository')
+    artifacts = []
+    for row in manifest['files']:
+        target = row['path']
+        relative = PurePosixPath(target)
+        if (relative.is_absolute() or relative.as_posix() != target or not relative.parts
+                or any(part.startswith('.') for part in relative.parts) or '\\' in target
+                or any(ord(char) < 32 for char in target)
+                or target.lower() in ('readme.md', 'config.json')):
+            raise ValueError(f'invalid artifact destination {target!r}')
+        source = Path(row['source'])
+        if not source.is_absolute():
+            raise ValueError('artifact source must be absolute')
+        size, sha256, git_blob = row['bytes'], row['sha256'], row['git_blob_sha1']
+        if (type(size) is not int or size < 0 or not re.fullmatch(r'[0-9a-f]{64}', sha256)
+                or not re.fullmatch(r'[0-9a-f]{40}', git_blob)):
+            raise ValueError(f'invalid artifact identity for {target}')
+        artifacts.append(Artifact(source, target, size, sha256, git_blob))
+    if not artifacts or len({row.path for row in artifacts}) != len(artifacts):
+        raise ValueError('expected nonempty, unique artifact destinations')
+    return repo, repo_type, artifacts
+
+
+def _sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _seal(path, write):
+    """Write and fsync before linking a complete file into its final name."""
+    with NamedTemporaryFile(dir=path.parent, prefix='.staging-') as pending:
+        write(pending)
+        pending.flush()
+        os.fchmod(pending.fileno(), 0o400)
+        os.fsync(pending.fileno())
+        try:
+            os.link(pending.name, path)
+        except FileExistsError:
+            pass
+        _sync_directory(path.parent)
+
+
+def _check_bytes(path, artifact, destination=None):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as source:
+        before = os.fstat(fd)
+        if not stat.S_ISREG(before.st_mode) or before.st_size != artifact.size:
+            raise ValueError(f'unexpected file type or size for {artifact.path}')
+        sha256 = hashlib.sha256()
+        git_blob = hashlib.sha1(f'blob {artifact.size}\0'.encode(), usedforsecurity=False)
+        count = 0
+        while block := source.read(min(1024 * 1024, artifact.size + 1 - count)):
+            count += len(block)
+            if count > artifact.size:
+                raise ValueError(f'artifact grew while reading {artifact.path}')
+            sha256.update(block)
+            git_blob.update(block)
+            if destination is not None:
+                destination.write(block)
+        after = os.fstat(fd)
+        pathname = path.lstat()
+        if (count != artifact.size or sha256.hexdigest() != artifact.sha256
+                or git_blob.hexdigest() != artifact.git_blob_sha1
+                or (before.st_dev, before.st_ino, before.st_mtime_ns, before.st_ctime_ns)
+                != (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_ctime_ns)
+                or (after.st_dev, after.st_ino) != (pathname.st_dev, pathname.st_ino)):
+            raise ValueError(f'artifact bytes or identity changed for {artifact.path}')
+
+
+def _stage(objects, artifact):
+    path = objects / artifact.sha256
+    if not os.path.lexists(path):
+        _seal(path, lambda output: _check_bytes(artifact.source, artifact, destination=output))
+    _check_bytes(path, artifact)
+    return path
+
+
+def _retain_manifest(raw, state, digest):
+    state = state.resolve()
+    if state.is_relative_to('/tmp'):
+        raise ValueError('publication state must survive temporary directory cleanup')
+    state.mkdir(mode=0o700, parents=True, exist_ok=True)
+    _sync_directory(state.parent)
+    objects, manifests = state / 'objects', state / 'manifests'
+    for directory in (objects, manifests):
+        directory.mkdir(mode=0o700, exist_ok=True)
+        if not stat.S_ISDIR(directory.lstat().st_mode):
+            raise ValueError(f'publication state requires a real directory at {directory}')
+    _sync_directory(state)
+    saved_manifest = manifests / f'{digest}.json'
+    _seal(saved_manifest, lambda output: output.write(raw))
+    if saved_manifest.read_bytes() != raw:
+        raise ValueError('saved publication manifest has different bytes')
+    return state, objects, saved_manifest
+
+
+def stage_manifest(raw, state):
+    """Retain a worker handoff without contacting the Hub."""
+    repo, _, artifacts = read_manifest(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    _, objects, saved_manifest = _retain_manifest(raw, state, digest)
+    for row in artifacts:
+        _stage(objects, row)
+    return {"repo_id": repo, "manifest_sha256": digest, "manifest": str(saved_manifest),
+            "staged_files": len(artifacts)}
+
+
+def _remote_state(api, repo, repo_type, revision, artifacts, *, anonymous):
+    listing = api.get_paths_info(repo, [row.path for row in artifacts], repo_type=repo_type,
+                                 revision=revision, token=False if anonymous else None)
+    entries = {entry.path: entry for entry in listing}
+    missing = []
+    for row in artifacts:
+        if row.path not in entries:
+            missing.append(row)
+            continue
+        entry = entries[row.path]
+        lfs = getattr(entry, 'lfs', None)
+        identity_ok = (lfs.sha256 == row.sha256 if lfs is not None
+                       else getattr(entry, 'blob_id', None) == row.git_blob_sha1)
+        if getattr(entry, 'size', None) != row.size or not identity_ok:
+            raise ValueError(f'remote artifact conflicts at {row.path}')
+    return missing
+
+
+def reconcile(raw, state, *, api, add_operation, apply=False):
+    repo, repo_type, artifacts = read_manifest(raw)
+    info = api.repo_info(repo, repo_type=repo_type, revision='main')
+    revision = info.sha
+    anonymous = not info.private
+    missing = _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous)
+    digest = hashlib.sha256(raw).hexdigest()
+    if not apply:
+        return {'repo_id': repo, 'revision': revision, 'manifest_sha256': digest,
+                'verified_files': len(artifacts) - len(missing), 'missing': [row.path for row in missing]}
+    state, objects, _ = _retain_manifest(raw, state, digest)
+    if missing:
+        operations = [add_operation(path_in_repo=row.path, path_or_fileobj=_stage(objects, row))
+                      for row in missing]
+        commit = api.create_commit(repo, repo_type=repo_type, revision='main', parent_commit=revision,
+                                   operations=operations, commit_message=f'Preserve artifacts {digest[:12]}')
+        revision = commit.oid
+        if _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous):
+            raise ValueError('publication did not contain every manifest entry')
+    receipt = {'repo_id': repo, 'repo_type': repo_type, 'revision': revision, 'manifest_sha256': digest,
+               'anonymous_verification': anonymous, 'files': [
+                   {'path': row.path, 'bytes': row.size, 'sha256': row.sha256, 'git_blob_sha1': row.git_blob_sha1}
+                   for row in artifacts]}
+    receipt_path = state / f'{digest}-{revision}.json'
+    _seal(receipt_path, lambda output: output.write((json.dumps(receipt, sort_keys=True) + '\n').encode()))
+    if json.loads(receipt_path.read_bytes()) != receipt:
+        raise ValueError(f'publication receipt conflicts at {receipt_path}')
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('manifest', type=Path, help='JSON with repo_id, repo_type, and pinned files')
+    parser.add_argument('--state', type=Path, required=True, help='durable object and receipt directory')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--stage', action='store_true', help='retain a local handoff without contacting the Hub')
+    mode.add_argument('--apply', action='store_true', help='upload missing files and save verification receipt')
+    args = parser.parse_args()
+    raw = args.manifest.read_bytes()
+    if args.stage:
+        result = stage_manifest(raw, args.state)
+    else:
+        from huggingface_hub import CommitOperationAdd, HfApi
+
+        result = reconcile(raw, args.state, api=HfApi(endpoint='https://huggingface.co'),
+                           add_operation=CommitOperationAdd, apply=args.apply)
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
