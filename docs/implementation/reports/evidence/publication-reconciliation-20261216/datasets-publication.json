@@ -1,0 +1,98 @@
+{
+  "active_files": [
+    {
+      "bytes": 57488,
+      "path": "ipfs_datasets_py/logic/formalization/autoencoder/ir_legal_text_roundtrip.py",
+      "sha256": "d4952d64e61c98abe3fa5f21763b64de57952a7945e287a22569e762459302a4"
+    },
+    {
+      "bytes": 100315,
+      "path": "tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py",
+      "sha256": "97743d719d66f5134b638fd7d0d877162e5d39fc0782fabf99ae719009221b61"
+    },
+    {
+      "bytes": 52299,
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/cycle_throughput_benchmark.py",
+      "sha256": "272c86670a544e935c2ea70042dc061db960126194b2f0bdb584874c96b87383"
+    },
+    {
+      "bytes": 24691,
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_cycle_throughput_benchmark.py",
+      "sha256": "beab83468a6be074b072063558f52df4db0e2e7cdf785824d245af5dcc25514b"
+    }
+  ],
+  "archive_bytes": 6322061,
+  "archive_file_count": 28,
+  "archive_home": "ipfs_datasets_py/logic/autoformal/docs/history/worktree-reconciliation-20261216",
+  "checks": [
+    "per-body SHA256 and archive CRC",
+    "provider-token, private-key, Mailgun and JWT-shaped string scan across source and all archive members/XML/patches",
+    "JSON/XML/patch parse",
+    "four active source/test postimage SHA256 and AST",
+    "active source/docs whitespace; byte-exact historical patch context retained",
+    "source leases released",
+    "normal nonforce push and exact remote readback"
+  ],
+  "hash_addressed_archive_members": {
+    "late-recovery-variants.zip": 7,
+    "outside-recovery-variants.zip": 18,
+    "source-variants.zip": 132,
+    "supplemental-variants.zip": 7
+  },
+  "limits": [
+    "117 remote-only source alternatives are indexed immutable historical references on Main, not active implementations.",
+    "Nine raw historical snapshot heads are content-covered but not imported as ancestry.",
+    "Source inventory is bounded to recorded observation times; subsequent concurrent work is not claimed captured.",
+    "Recovered tests are not fresh validation of the combined concurrent Main tree."
+  ],
+  "nested_recovery_snapshot_tip_content_covered": 6,
+  "original_local_heads": {
+    "already_ancestors": 254,
+    "count": 265,
+    "new_verified_equivalent_ancestry_merges": 8,
+    "raw_historical_snapshot_heads_not_merged": 3,
+    "raw_snapshot_tip_content_covered": 3
+  },
+  "outside_recovery": {
+    "accelerator_workaround_repositories_delegated": 1,
+    "additional_two_source_records": 14,
+    "datasets_bare_verification_stores_without_refs": 3,
+    "datasets_source_worktrees": 13,
+    "first_eleven_source_records": 21,
+    "git_config_locations": 18,
+    "missing_sparse_checkout_paths_not_applied_as_deletions": 25641,
+    "parent_bare_repositories": 1
+  },
+  "preserved": [
+    "all original worktrees and dirty indexes",
+    "all source/proof/training qualifications and their scopes",
+    "all branches and active-owner state"
+  ],
+  "recorded_at_utc": "2026-12-16T09:25:29.006332+00:00",
+  "recorded_remote_refs": {
+    "count": 125,
+    "historical_immutable_source_references": 117,
+    "now_ancestors_via_equivalent_merges": 8,
+    "unique_non_main_blobs_referenced": 734
+  },
+  "recovered_qualification": {
+    "concurrent_main_preserved": "089f33d0148463902633e8c1e58e54cf7d062838",
+    "deliberate_baseline_failures": 6,
+    "new_tests_executed": false,
+    "original_base": "78b2f634372cd1bb302832aafee62367c5fb39eb",
+    "roundtrip_pass": 1075,
+    "roundtrip_subtests": 26,
+    "throughput_pass": 307
+  },
+  "remote_main": "6863c282ec1de2f749c920512593b9619090d139",
+  "schema": "datasets-publication-summary/v1",
+  "selected_primary_and_worktree_records": {
+    "already_published_records": 527,
+    "archived_variant_records": 134,
+    "source_records": 661,
+    "unique_archived_bodies": 132
+  },
+  "supplemental_records": 7,
+  "url": "https://github.com/endomorphosis/ipfs_datasets_py/commit/6863c282ec1de2f749c920512593b9619090d139",
+  "working_tree_clean": true
+}

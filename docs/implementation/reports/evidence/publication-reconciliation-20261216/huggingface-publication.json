@@ -1,0 +1,230 @@
+{
+  "checkpoint_categories": {
+    "additional_recorded_training_diagnostic_containers": 3,
+    "full_original_state_supplement_containers": 125,
+    "full_state_supplement_prior_saved_states_verified": 130,
+    "full_state_supplement_prior_weights_only_capsules_verified": 125,
+    "initial_delta_containers": 65,
+    "initialization_or_parent_anchor_containers_within_initial_delta": 15,
+    "rejected_or_failed_count": null,
+    "rejected_or_failed_count_reason": "Original selection, admission, improvement and failure flags are retained per artifact; heterogeneous historical schemas do not justify one inferred rejection count."
+  },
+  "completed_utc_date": "2026-12-16",
+  "deduplication": {
+    "already_published_native_cache_and_codebase_proof_index_content_preserved": true,
+    "existing_compressed_raw_checkpoint_copies_verified": 364,
+    "existing_exact_remote_unique_payloads_in_candidate_census": 1041,
+    "existing_weights_only_capsules_verified_and_supplemented_with_full_originals": 125
+  },
+  "exclusions_and_limits": [
+    "Explicitly untrained synthetic 4096D architecture control and mutated paragraph-boundary fixture excluded from training counts.",
+    "Unit mutation fixtures, controller snapshots, downloaded third-party producer weights, Python import-path files and captured test logs excluded.",
+    "Filename-based inventory includes accessible artifact/workspace and temporary paths; unreadable or disappeared paths are not claimed recovered.",
+    "Active control databases were not opened or exported; no completeness claim for records available only through their typed owners.",
+    "An historically reported missing Qwen TRAIN3 payload remains unresolved; no replacement training was performed.",
+    "Historical native cache publication preserves the original report, effect/request/toolchain bindings and qualification limits; it is not a new proof."
+  ],
+  "new_checkpoint_containers": 193,
+  "new_checkpoint_original_bytes": 278376114,
+  "new_distinct_native_cache_records": 1,
+  "new_files": 210,
+  "repositories": [
+    {
+      "immutable_repository_url": "https://huggingface.co/Publicus/autoencoder-decoder-checkpoints/tree/85e135b70361296683121568c63f226d3d598dd7",
+      "new_checkpoint_containers": 9,
+      "new_distinct_native_cache_records": 0,
+      "new_files_verified": 10,
+      "prior_files_preserved": 700,
+      "private": true,
+      "releases": [
+        {
+          "checkpoint_containers": 9,
+          "files": 10,
+          "manifest_url": "https://huggingface.co/Publicus/autoencoder-decoder-checkpoints/blob/85e135b70361296683121568c63f226d3d598dd7/releases/20261216-reconciliation-checkpoints-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/autoencoder-decoder-checkpoints/tree/85e135b70361296683121568c63f226d3d598dd7/releases/20261216-reconciliation-checkpoints-v1",
+          "revision": "85e135b70361296683121568c63f226d3d598dd7",
+          "uploaded_bytes": 509875
+        }
+      ],
+      "repo_id": "Publicus/autoencoder-decoder-checkpoints",
+      "repo_type": "model",
+      "revision": "85e135b70361296683121568c63f226d3d598dd7",
+      "uploaded_bytes": 509875
+    },
+    {
+      "immutable_repository_url": "https://huggingface.co/Publicus/intent-ir-autoencoder/tree/797d61ffd89ab3e10ec6f7cc4be70913779f9547",
+      "new_checkpoint_containers": 62,
+      "new_distinct_native_cache_records": 0,
+      "new_files_verified": 64,
+      "prior_files_preserved": 56,
+      "private": false,
+      "releases": [
+        {
+          "checkpoint_containers": 15,
+          "files": 16,
+          "manifest_url": "https://huggingface.co/Publicus/intent-ir-autoencoder/blob/028fe006c2911b1387bf0c34cbb9b8329bf950d9/releases/20261216-reconciliation-checkpoints-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/intent-ir-autoencoder/tree/028fe006c2911b1387bf0c34cbb9b8329bf950d9/releases/20261216-reconciliation-checkpoints-v1",
+          "revision": "028fe006c2911b1387bf0c34cbb9b8329bf950d9",
+          "uploaded_bytes": 3925537
+        },
+        {
+          "checkpoint_containers": 47,
+          "files": 48,
+          "manifest_url": "https://huggingface.co/Publicus/intent-ir-autoencoder/blob/797d61ffd89ab3e10ec6f7cc4be70913779f9547/releases/20261216-full-checkpoint-state-supplement-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/intent-ir-autoencoder/tree/797d61ffd89ab3e10ec6f7cc4be70913779f9547/releases/20261216-full-checkpoint-state-supplement-v1",
+          "revision": "797d61ffd89ab3e10ec6f7cc4be70913779f9547",
+          "uploaded_bytes": 5771463
+        }
+      ],
+      "repo_id": "Publicus/intent-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "797d61ffd89ab3e10ec6f7cc4be70913779f9547",
+      "uploaded_bytes": 9697000
+    },
+    {
+      "immutable_repository_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/tree/563f1bf3be38a74e665aedb1ca703ad2fb13eeac",
+      "new_checkpoint_containers": 51,
+      "new_distinct_native_cache_records": 0,
+      "new_files_verified": 54,
+      "prior_files_preserved": 6722,
+      "private": false,
+      "releases": [
+        {
+          "checkpoint_containers": 20,
+          "files": 21,
+          "manifest_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/93c039e87a1c5957d8b6c89cee55da786d630f8c/releases/20261216-reconciliation-checkpoints-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/tree/93c039e87a1c5957d8b6c89cee55da786d630f8c/releases/20261216-reconciliation-checkpoints-v1",
+          "revision": "93c039e87a1c5957d8b6c89cee55da786d630f8c",
+          "uploaded_bytes": 17273546
+        },
+        {
+          "checkpoint_containers": 28,
+          "files": 29,
+          "manifest_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/563a0f5f2cd60a4c6a83a2c5bee71a8f127bdee2/releases/20261216-full-checkpoint-state-supplement-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/tree/563a0f5f2cd60a4c6a83a2c5bee71a8f127bdee2/releases/20261216-full-checkpoint-state-supplement-v1",
+          "revision": "563a0f5f2cd60a4c6a83a2c5bee71a8f127bdee2",
+          "uploaded_bytes": 1698036
+        },
+        {
+          "checkpoint_containers": 3,
+          "files": 4,
+          "manifest_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/563f1bf3be38a74e665aedb1ca703ad2fb13eeac/releases/20261216-retained-training-diagnostics-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/tree/563f1bf3be38a74e665aedb1ca703ad2fb13eeac/releases/20261216-retained-training-diagnostics-v1",
+          "revision": "563f1bf3be38a74e665aedb1ca703ad2fb13eeac",
+          "uploaded_bytes": 527520
+        }
+      ],
+      "repo_id": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "563f1bf3be38a74e665aedb1ca703ad2fb13eeac",
+      "uploaded_bytes": 19499102
+    },
+    {
+      "immutable_repository_url": "https://huggingface.co/Publicus/security-ir-autoencoder/tree/5e42898ce87dd78d847912a20814bda8bdd7cf43",
+      "new_checkpoint_containers": 28,
+      "new_distinct_native_cache_records": 0,
+      "new_files_verified": 30,
+      "prior_files_preserved": 85,
+      "private": false,
+      "releases": [
+        {
+          "checkpoint_containers": 5,
+          "files": 6,
+          "manifest_url": "https://huggingface.co/Publicus/security-ir-autoencoder/blob/fac5bd497a2cb6f053acf4f6ab1fd4d7cac999e9/releases/20261216-reconciliation-checkpoints-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/security-ir-autoencoder/tree/fac5bd497a2cb6f053acf4f6ab1fd4d7cac999e9/releases/20261216-reconciliation-checkpoints-v1",
+          "revision": "fac5bd497a2cb6f053acf4f6ab1fd4d7cac999e9",
+          "uploaded_bytes": 430192
+        },
+        {
+          "checkpoint_containers": 23,
+          "files": 24,
+          "manifest_url": "https://huggingface.co/Publicus/security-ir-autoencoder/blob/5e42898ce87dd78d847912a20814bda8bdd7cf43/releases/20261216-full-checkpoint-state-supplement-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/security-ir-autoencoder/tree/5e42898ce87dd78d847912a20814bda8bdd7cf43/releases/20261216-full-checkpoint-state-supplement-v1",
+          "revision": "5e42898ce87dd78d847912a20814bda8bdd7cf43",
+          "uploaded_bytes": 1729688
+        }
+      ],
+      "repo_id": "Publicus/security-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "5e42898ce87dd78d847912a20814bda8bdd7cf43",
+      "uploaded_bytes": 2159880
+    },
+    {
+      "immutable_repository_url": "https://huggingface.co/Publicus/ui-ux-ir-autoencoder/tree/fd1edbd0d4af78ae174d97d67b58c0d3e6dab710",
+      "new_checkpoint_containers": 43,
+      "new_distinct_native_cache_records": 0,
+      "new_files_verified": 45,
+      "prior_files_preserved": 211,
+      "private": false,
+      "releases": [
+        {
+          "checkpoint_containers": 16,
+          "files": 17,
+          "manifest_url": "https://huggingface.co/Publicus/ui-ux-ir-autoencoder/blob/80d9992a66179e6e4b22eaf5b5d4d7141e33ffa1/releases/20261216-reconciliation-checkpoints-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/ui-ux-ir-autoencoder/tree/80d9992a66179e6e4b22eaf5b5d4d7141e33ffa1/releases/20261216-reconciliation-checkpoints-v1",
+          "revision": "80d9992a66179e6e4b22eaf5b5d4d7141e33ffa1",
+          "uploaded_bytes": 3172902
+        },
+        {
+          "checkpoint_containers": 27,
+          "files": 28,
+          "manifest_url": "https://huggingface.co/Publicus/ui-ux-ir-autoencoder/blob/fd1edbd0d4af78ae174d97d67b58c0d3e6dab710/releases/20261216-full-checkpoint-state-supplement-v1/manifest.json",
+          "release_url": "https://huggingface.co/Publicus/ui-ux-ir-autoencoder/tree/fd1edbd0d4af78ae174d97d67b58c0d3e6dab710/releases/20261216-full-checkpoint-state-supplement-v1",
+          "revision": "fd1edbd0d4af78ae174d97d67b58c0d3e6dab710",
+          "uploaded_bytes": 2814490
+        }
+      ],
+      "repo_id": "Publicus/ui-ux-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "fd1edbd0d4af78ae174d97d67b58c0d3e6dab710",
+      "uploaded_bytes": 5987392
+    },
+    {
+      "immutable_repository_url": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/c1886110d3b5191dd2efbdb5b4413cf194ed8bd0",
+      "new_checkpoint_containers": 0,
+      "new_distinct_native_cache_records": 1,
+      "new_files_verified": 7,
+      "prior_files_preserved": 60,
+      "private": false,
+      "releases": [],
+      "repo_id": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "c1886110d3b5191dd2efbdb5b4413cf194ed8bd0",
+      "uploaded_bytes": 257845
+    },
+    {
+      "immutable_repository_url": "https://huggingface.co/datasets/Publicus/codebase-ir-proof-index/tree/57c2bbf12ab14a597148cfbc874947ca17481ca3",
+      "new_checkpoint_containers": 0,
+      "new_distinct_native_cache_records": 0,
+      "new_files_verified": 0,
+      "prior_files_preserved": 412,
+      "private": false,
+      "releases": [],
+      "repo_id": "Publicus/codebase-ir-proof-index",
+      "repo_type": "dataset",
+      "revision": "57c2bbf12ab14a597148cfbc874947ca17481ca3",
+      "uploaded_bytes": 0
+    }
+  ],
+  "schema": "publicus-reconciliation-public-summary/v1",
+  "scope": {
+    "blanket_logs_or_active_control_databases_uploaded": false,
+    "new_model_execution": false,
+    "new_native_proof_execution": false,
+    "new_training": false,
+    "original_native_cache_is_historical_fictional_source_fixture": true,
+    "statutory_source_semantics_qualified": false
+  },
+  "status": "published_and_exact_revision_verified",
+  "uploaded_bytes": 38111094,
+  "verification": {
+    "all_new_files_exact_revision_checked": true,
+    "credential_pattern_matches": 0,
+    "original_checkpoint_bytes_recovered_by_gzip": true,
+    "prior_remote_paths_preserved": true,
+    "repository_visibility_preserved": true,
+    "root_READMEs_or_model_defaults_changed": false,
+    "selected_original_files_credential_pattern_screened": 199,
+    "source_read_leases_released": true
+  }
+}

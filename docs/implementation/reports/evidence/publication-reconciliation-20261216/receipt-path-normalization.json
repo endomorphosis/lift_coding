@@ -1,0 +1,30 @@
+{
+  "schema": "publication-receipt-prefix-normalization/v1",
+  "changes": "Only local filesystem prefixes normalized; original receipts retained in private working inventory.",
+  "files": [
+    {
+      "path": "other-repositories/README.md",
+      "original_sha256": "6506b82aa6496d7a10ea1d2ae2f3aafee7447545e2440d30c4db79ea5a06902b",
+      "published_sha256": "6506b82aa6496d7a10ea1d2ae2f3aafee7447545e2440d30c4db79ea5a06902b",
+      "filesystem_prefix_normalized": false
+    },
+    {
+      "path": "other-repositories/nested-accelerate-frontier.json",
+      "original_sha256": "dfa259c621250789241f1a5a3939073a9205eea4925c45895c9a97f497a32324",
+      "published_sha256": "a5d47b85a93980e78402cd9d2c6e7c42d9bf0259915f7830c525bc948a98940d",
+      "filesystem_prefix_normalized": true
+    },
+    {
+      "path": "other-repositories/publication-receipt.json",
+      "original_sha256": "7e8c9efd2492dd01e21acd63d0ea009caa5b09cfc0540b674902c90425a32598",
+      "published_sha256": "5ee86a1b42f1b03d9de87965a6e7d33fec54e652b0f7f0d719d13140e862347a",
+      "filesystem_prefix_normalized": true
+    },
+    {
+      "path": "other-repositories/recursive-repository-coverage.json",
+      "original_sha256": "3c14584f7f27f4fd78cd6e67cb356a0103738b2aee0b3475abfe10208192ee3c",
+      "published_sha256": "79b1fa87bc120459c5abf799364ab2983f6fe383aeafd38fce96836de5137de8",
+      "filesystem_prefix_normalized": true
+    }
+  ]
+}

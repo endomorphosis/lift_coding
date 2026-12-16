@@ -1,0 +1,63 @@
+{
+  "all_original_payloads_covered": true,
+  "archive_compressed_bytes_hashed": 2072243783,
+  "archive_count": 8,
+  "archives": [
+    {
+      "archive": "data-000006.tar.zst",
+      "bytes": 261142506,
+      "selected_members": 53,
+      "sha256": "07e230542e7bc9c3f7ddee13b915e5756116e284c78e32e5bcee5d305cdd1bc9"
+    },
+    {
+      "archive": "data-000007.tar.zst",
+      "bytes": 260119530,
+      "selected_members": 60,
+      "sha256": "c8a91000848bc818bcbbec84ef2b94a9b223acfeace4600d6422d0134f8b2ac0"
+    },
+    {
+      "archive": "data-000008.tar.zst",
+      "bytes": 257028019,
+      "selected_members": 109,
+      "sha256": "891e0f5c1ade6911c08ca8fd6675baebb8d2a740304c972cae7d3371c7b94b8e"
+    },
+    {
+      "archive": "data-000009.tar.zst",
+      "bytes": 258808965,
+      "selected_members": 34,
+      "sha256": "0ac20871b27ce0e688f1bf6d76e99ebb001e48e5a17f23ea143188638e520094"
+    },
+    {
+      "archive": "data-000010.tar.zst",
+      "bytes": 258110931,
+      "selected_members": 74,
+      "sha256": "cd4132e38bc23086ec62fa584ec98ef24f35b66d805567bf97cd7cf009f3b8df"
+    },
+    {
+      "archive": "data-000011.tar.zst",
+      "bytes": 258351627,
+      "selected_members": 93,
+      "sha256": "772ba8ad541a95ddae7dffc53ab661d98e4bc6ec11581e1c6b68d681b12eb5f0"
+    },
+    {
+      "archive": "data-000012.tar.zst",
+      "bytes": 256355490,
+      "selected_members": 162,
+      "sha256": "ad661085f1011f1b358a83ad39782df7da56de44628ff3875fecc5851a1b794e"
+    },
+    {
+      "archive": "data-000013.tar.zst",
+      "bytes": 262326715,
+      "selected_members": 124,
+      "sha256": "900db19fad0031f7a2616bdc9fb6f4ce1f46bd1db7e995ab35ef3d4f036a426f"
+    }
+  ],
+  "new_upload": false,
+  "raw_reconstruction_method": "independently streamed local archive with identical remote SHA256; selected compressed chunk hash, bounded decompression and full raw SHA256",
+  "remote_archive_identity_method": "current immutable HF revision LFS SHA256 and size",
+  "repo_id": "Publicus/codebase-ir-proof-index",
+  "revision": "57c2bbf12ab14a597148cfbc874947ca17481ca3",
+  "schema": "thirdparty-source-existing-HF-archive-verification/v1",
+  "source_bytes": 8326583,
+  "source_files": 709
+}

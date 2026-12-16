@@ -1,0 +1,353 @@
+{
+  "accelerator_publication": {
+    "candidate_patches": 64,
+    "commit": "e60581b9ea25d8c5000519baa5ecf6c59e2dc091",
+    "explicit_bypass_or_admin_flag": false,
+    "historical_evidence_paths_excluded": 92,
+    "historical_source_patches": 3,
+    "initial_push_protection_rejection": "Historical raw JUnit evidence contained Mailgun-shaped text. Raw XML/evidence excluded with hashes; no secret-protection bypass. First unpublished commit replaced before successful push.",
+    "largest_safe_capture_blob_bytes": 3511440,
+    "manifest_sha256": "1e097768eae1e4295be096b058be88d4290ab6812377374baa5b926822bdd71f",
+    "normal_nonforce_push": true,
+    "original_archive_files_unchanged_on_current_main": true,
+    "parents": [
+      "759351a5cfeae1fc27af09d66378b54bb2cd7829",
+      "866722dc817266800d7f0c932f79aef9b0f64461"
+    ],
+    "path": "docs/agent_supervisor/evidence/source-preservation-20261216",
+    "publication_is_ancestor_of_current_main": true,
+    "publication_scope_unchanged_at_commit": "e60581b9ea25d8c5000519baa5ecf6c59e2dc091",
+    "raw_legacy_parents_merged": false,
+    "remote": "https://github.com/endomorphosis/ipfs_accelerate_py",
+    "remote_main_verified": "bc112d2cb254a16fe50b2ebf523233bc365e0d7b",
+    "rules_changed": false,
+    "runtime_and_defaults_identical_to_previous_main": true,
+    "safe_capture_credential_like_matches": 0,
+    "safe_capture_new_blobs_scanned": 138,
+    "server_reported_automatic_status_bypass": true,
+    "source_validation": {
+      "JSON_parses": 14,
+      "candidate_patch_roundtrips": 64,
+      "historical_source_patch_roundtrips": 3,
+      "python_AST_parses": 48
+    }
+  },
+  "concurrent_writer_update": {
+    "authored_or_pushed_by_this_subtask": false,
+    "behavior_qualified_by_this_subtask": false,
+    "changed_paths": 50,
+    "commit": "cee201f14e69211149a0f0f3a0e16a2405d06b87",
+    "parents": [
+      "e60581b9ea25d8c5000519baa5ecf6c59e2dc091",
+      "fa0d9480bd61f3397a68af2bfaf7b904c4771c39"
+    ],
+    "preservation_commit_retained": true,
+    "route_commit_subject": "Route supervisor requests to Grok 4.7 with a guarded GPT-6.1 Terra fallback",
+    "scope_note": "Runtime/default invariance and local gates above are bound to the preservation commit e60581, not the later concurrent runtime change.",
+    "subject": "Integrate the tested supervisor route and retain the incoming recovery records"
+  },
+  "documentation_validation": {
+    "final_local_check_binding": "bc112d2cb254a16fe50b2ebf523233bc365e0d7b",
+    "final_remote_annotations": [
+      "The job was not started because your account is locked due to a billing issue."
+    ],
+    "final_remote_check_id": 153304301404,
+    "final_remote_conclusion": "failure",
+    "final_remote_workflow_run": "https://github.com/endomorphosis/ipfs_accelerate_py/actions/runs/49763585536",
+    "local_checks": [
+      {
+        "command": "python scripts/docs/check_agent_supervisor_docs.py",
+        "exit_code": 0,
+        "stdout": "OK: primary agent-supervisor docs are free of board-prefix ticket IDs"
+      },
+      {
+        "command": "python scripts/docs/check_current_docs_links.py",
+        "exit_code": 0,
+        "stdout": "OK: 46 allowlisted documentation files have resolvable relative links (anchors checked)"
+      },
+      {
+        "command": "Exact packaging-version Python body extracted from .github/workflows/documentation-gates.yml, executed without imports from the package",
+        "exit_code": 0,
+        "stdout": "OK: packaging pins aligned at 0.0.45"
+      }
+    ],
+    "local_checks_repeated_after_concurrent_baseline_change": true,
+    "passing_remote_CI_claimed": false,
+    "remote_annotation": "The job was not started because your account is locked due to a billing issue.",
+    "remote_check_id": 153298380785,
+    "remote_conclusion": "failure",
+    "remote_steps_executed": 0,
+    "remote_workflow_run": "https://github.com/endomorphosis/ipfs_accelerate_py/actions/runs/49761829508"
+  },
+  "independent_december_checkouts": {
+    "codex_recovery_accelerator_clones": 1,
+    "codex_recovery_census_owner": "publish_huggingface",
+    "codex_recovery_no_origin_content_identification": "Private-A checkout lacked an origin and was subsequently identified from source/receipt content; preserved by the follow-up above.",
+    "durable_CAS_pending_Grok_source_preserved_nonactive": "Preserved nonactive at e60581; a concurrent writer subsequently integrated a tested route variant at cee201f14e, outside this subtask qualification.",
+    "other_two_accelerator_checkouts_clean_at_previous_main": true
+  },
+  "recorded_at_utc": "2026-12-16T09:26:10.833311+00:00",
+  "recovered_advisory_filter_publication": {
+    "archive_path": "docs/agent_supervisor/evidence/source-preservation-20261216/recovered-advisory-filter",
+    "bypass_flag_or_rule_change_used": false,
+    "candidate_patch_sha256": "dca4f03194ccaded0763f78fa891073a70695c38dc331ad7c08c056683cf806a",
+    "commit": "bc112d2cb254a16fe50b2ebf523233bc365e0d7b",
+    "historical_green_and_retention_cases": 71,
+    "historical_red_panel": {
+      "fail": 5,
+      "pass": 6
+    },
+    "manifest_sha256": "347bddde2915a2c17b8f7046a06a0bbcb64a68947c3443ccfad2ed5596798a69",
+    "new_tests_executed": false,
+    "normal_nonforce_push": true,
+    "original_git_database_modified": false,
+    "original_observations_recovered_hash_checked_recounted": true,
+    "parent": "cee201f14e69211149a0f0f3a0e16a2405d06b87",
+    "patch_bytes": 7518,
+    "runtime_activated": false,
+    "server_reported_automatic_status_bypass": true,
+    "source_commit_reported": "628a658d8c5b305150537bafb4d0face8c12dce5",
+    "source_files_reconstructed_and_AST_parsed": 3
+  },
+  "recursive_coverage": {
+    "accelerator_independent_tips": 47,
+    "accelerator_original_nonancestor_alias_refs": 3006,
+    "november_snapshot_commits": 73,
+    "november_snapshot_tip_with_exact_history_blobs": 1,
+    "ordinary_snapshot_source_blobs_missing_from_owned_origin_main_history": 0,
+    "origin_strings": 36,
+    "publication_snapshot_tips_with_exact_history_blobs": 13,
+    "raw_snapshot_ancestry_promoted": false,
+    "sanitized_tips_verified_on_main": 33,
+    "third_party_unique_blobs_exact_existing_public_archive": 709,
+    "unique_git_common_directories": 109
+  },
+  "repositories": [
+    {
+      "initial_nonancestor_refs": [
+        {
+          "ancestor": false,
+          "counts": "12905\t28",
+          "head": "04fbb09b4a8b34e77d11bd8da6642e0978baa02c",
+          "name": "refs/heads/archive/pgir-authority-20260817"
+        },
+        {
+          "ancestor": false,
+          "counts": "1020\t8",
+          "head": "d065233b1ed4f5f8ba9fa9bfb1a7d872240b3791",
+          "name": "refs/heads/codex/candidate-owner-continuation-20261015"
+        },
+        {
+          "ancestor": false,
+          "counts": "2025\t404",
+          "head": "49569f1f2a9aa233e532e92c27f74ba5c004fd48",
+          "name": "refs/heads/publication/main-20261004/accelerate"
+        }
+      ],
+      "local_branch_count": 140,
+      "main_after": "bc112d2cb254a16fe50b2ebf523233bc365e0d7b",
+      "main_before": "759351a5cfeae1fc27af09d66378b54bb2cd7829",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/endomorphosis/ipfs_accelerate_py (fetch)\norigin\thttps://github.com/endomorphosis/ipfs_accelerate_py (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "81b5e11f3c6063486a7cadc6c3d4c6ea50e85bb2\n"
+      },
+      "publication_commit": "e60581b9ea25d8c5000519baa5ecf6c59e2dc091",
+      "registered_worktrees": 36,
+      "repository": "external/ipfs_accelerate",
+      "status": "pending_source_preserved_on_main_runtime_unchanged"
+    },
+    {
+      "initial_nonancestor_refs": [],
+      "local_branch_count": 2,
+      "main_after": "b15442e490dc39d046a911ea663c73c99ed3c755",
+      "main_before": "b15442e490dc39d046a911ea663c73c99ed3c755",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/endomorphosis/ipfs_kit_py (fetch)\norigin\thttps://github.com/endomorphosis/ipfs_kit_py (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "f5de9ad4a52b37cc771a0d904b91da746e825553\n"
+      },
+      "registered_worktrees": 3,
+      "repository": "external/ipfs_kit",
+      "status": "behavior_already_published_only_cosmetic_signature_difference_not_reintroduced"
+    },
+    {
+      "initial_nonancestor_refs": [],
+      "local_branch_count": 1,
+      "main_after": "453a30b01e62b6acdd1c54070821dbacfbf7908e",
+      "main_before": "453a30b01e62b6acdd1c54070821dbacfbf7908e",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/endomorphosis/swissknife (fetch)\norigin\thttps://github.com/endomorphosis/swissknife (push)\nupstream\thttps://github.com/dnakov/anon-kode.git (fetch)\nupstream\thttps://github.com/dnakov/anon-kode.git (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "e3e1e771400a6c2b51c7eff325871769e4436ebb\n"
+      },
+      "registered_worktrees": 1,
+      "repository": "swissknife",
+      "status": "already_published_no_new_source_commit"
+    },
+    {
+      "initial_nonancestor_refs": [],
+      "local_branch_count": 1,
+      "main_after": "33c0c56e9423e11945837657e3a82fe865c60f91",
+      "main_before": "33c0c56e9423e11945837657e3a82fe865c60f91",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/endomorphosis/Mcp-Plus-Plus.git (fetch)\norigin\thttps://github.com/endomorphosis/Mcp-Plus-Plus.git (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "628bb6e7b01867f3bc252a3c276c0e6ef6acd5b0\n"
+      },
+      "registered_worktrees": 1,
+      "repository": "Mcp-Plus-Plus",
+      "status": "already_published_no_new_source_commit"
+    },
+    {
+      "initial_nonancestor_refs": [],
+      "local_branch_count": 1,
+      "main_after": "f75b49d70e60969b10783961253916a55ce7a1a0",
+      "main_before": "f75b49d70e60969b10783961253916a55ce7a1a0",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/endomorphosis/hallucinate_app.git (fetch)\norigin\thttps://github.com/endomorphosis/hallucinate_app.git (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "16d73f200ba972af595c1116be690e973fe1c3d3\n"
+      },
+      "registered_worktrees": 1,
+      "repository": "hallucinate_app",
+      "status": "gitlink_only_local_differences_children_source_already_published_no_gratuitous_dependency_upgrade"
+    },
+    {
+      "initial_nonancestor_refs": [],
+      "local_branch_count": 4,
+      "main_after": "810e8bd91b14fd945e086840ccd0e2874a7910c3",
+      "main_before": "810e8bd91b14fd945e086840ccd0e2874a7910c3",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/endomorphosis/JevOps (fetch)\norigin\thttps://github.com/endomorphosis/JevOps (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "0491349bd3e92e02dc50992e79b0c0a97a521ede\n"
+      },
+      "registered_worktrees": 1,
+      "repository": "JevOps",
+      "status": "already_published_no_new_source_commit"
+    },
+    {
+      "initial_nonancestor_refs": [],
+      "local_branch_count": 1,
+      "main_after": "ac96bd402621789c2b88ee5e3d504a96c76cbf9a",
+      "main_before": "ac96bd402621789c2b88ee5e3d504a96c76cbf9a",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/facebook/meta-wearables-dat-android (fetch)\norigin\thttps://github.com/facebook/meta-wearables-dat-android (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "f4371bc9f90249d51eb07d7f8a61e8d829294f16\n"
+      },
+      "registered_worktrees": 1,
+      "repository": "external/meta-wearables-dat-android",
+      "status": "already_published_no_new_source_commit"
+    },
+    {
+      "initial_nonancestor_refs": [],
+      "local_branch_count": 1,
+      "main_after": "09602d1a9983a9e9635b4d582f20ca784908200f",
+      "main_before": "09602d1a9983a9e9635b4d582f20ca784908200f",
+      "origin": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "origin\thttps://github.com/facebook/meta-wearables-dat-ios (fetch)\norigin\thttps://github.com/facebook/meta-wearables-dat-ios (push)\n"
+      },
+      "original_head": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "bbae597cd1c748cd29b9375a1624a8d75b1c9e14\n"
+      },
+      "registered_worktrees": 1,
+      "repository": "external/meta-wearables-dat-ios",
+      "status": "already_published_no_new_source_commit"
+    }
+  ],
+  "schema": "publication-reconciliation-other-repositories/v1",
+  "scope_limits": [
+    "Third-party upstream branches were not written; their exact source variants already exist in the reviewed historical archive.",
+    "No training, model inference, GPU/native test campaign, database opening, lease takeover, original index reset, branch deletion or worktree deletion.",
+    "These source snapshots preserve pending/superseded code without claiming new runtime qualification.",
+    "Parent owner handles GitHub root/submodule pointers and final externalized artifact verification."
+  ],
+  "supporting_local_inputs": [
+    {
+      "bytes": 602692,
+      "path": "workspace/publication-reconcile-20261216T085554Z/other-repos/fetched-inventory.json",
+      "sha256": "e1159af500f6ecc08289dbedb6c5a9b64ca57d79b92fd7c5c24b74ed45edfc82"
+    },
+    {
+      "bytes": 677478,
+      "path": "workspace/publication-reconcile-20261216T085554Z/other-repos/recursive-initialized-repositories.json",
+      "sha256": "6ff77400eadd6adcfd65baf78d5994244e4a26e412489cb72836dc40249f82fd"
+    },
+    {
+      "bytes": 23020,
+      "path": "workspace/publication-reconcile-20261216T085554Z/other-repos/nested-accelerate-history-mappings.json",
+      "sha256": "09997f2cf31a2a98c394b1ac56667037193895ecc3c3932e8ced45d14cbafb86"
+    },
+    {
+      "bytes": 58789,
+      "path": "workspace/publication-reconcile-20261216T085554Z/other-repos/nested-small-publication-snapshots.json",
+      "sha256": "d970b69e1e7558a242970a4905aa0767f3fc5717a35d0dc7cb0839e6ff4f8f9d"
+    },
+    {
+      "bytes": 37111249,
+      "path": "workspace/publication-reconcile-20261216T085554Z/other-repos/nested-sync-blob-coverage.json",
+      "sha256": "caa2c494e961b7a3b2ce94d6b9f180a3e02b72973382efae001c2096f4da79a0"
+    },
+    {
+      "bytes": 394989,
+      "path": "workspace/publication-reconcile-20261216T085554Z/other-repos/thirdparty-archive-coverage.json",
+      "sha256": "3a80fe18ba18245c8c7e30709588a0ec894687224be0eaac0e86529f695bb8e5"
+    },
+    {
+      "bytes": 3600,
+      "path": "workspace/publication-reconcile-20261216T085554Z/other-repos/independent-checkout-inventory.json",
+      "sha256": "42ec5bee056885c49108505e08bbcdbe67aba9e5719d893a2e01984c9e09f116"
+    }
+  ],
+  "third_party_remote_archive_verification": {
+    "archive_shards": 8,
+    "exact_regular_blobs": 709,
+    "immutable_revision": "57c2bbf12ab14a597148cfbc874947ca17481ca3",
+    "owner_receipt": "workspace-root/workspace/publication-reconcile-20261216T085554Z/huggingface/thirdparty-existing-hf-public-summary.json",
+    "owner_receipt_sha256": "792668ff4cc86a3df00c615c07db6c616d3c04421e52998ac85baae37dda5855",
+    "raw_bytes": 8326583,
+    "repository": "Publicus/codebase-ir-proof-index",
+    "verification": "Every raw blob reconstructed from local shards whose compressed hashes match actual immutable Hugging Face LFS payload metadata. No new upload."
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "schema": "publication-receipt-byte-verification/v1",
+  "check": "original internal receipt file hashes independently recomputed by parent publisher",
+  "internal_index_sha256": "0d1f826775287765cb816f8d62ad942ca08c2c6de71f0c8ec6dc7a679ea21d45",
+  "verified_files": 89,
+  "files": [
+    {
+      "relative_path": "README.md",
+      "bytes": 1921,
+      "sha256": "8dded8a36b9ff7b21030280278f62eb0ab500edc585520d2ff41fb65ae1bbf73"
+    },
+    {
+      "relative_path": "archive-manifest-crosscheck.json",
+      "bytes": 2264,
+      "sha256": "b22174e9a292f7b5bd8bea14b28c790d0079d476a03b328fca7d426ac3916ac4"
+    },
+    {
+      "relative_path": "archive-manifest-discovery-errors.txt",
+      "bytes": 129,
+      "sha256": "5f92f8e46725a2600838f65f5062ec3da4b19a8553c803de756a2ef79cfff648"
+    },
+    {
+      "relative_path": "archive-manifest-paths.txt",
+      "bytes": 715,
+      "sha256": "4eded8aa950c55920c827add0b469b5fd1dacb372f8c0be32ee578f7310ce56e"
+    },
+    {
+      "relative_path": "autoencoder-decoder-checkpoints-plan.json",
+      "bytes": 4992,
+      "sha256": "3fe2e77643747bc59d5fc7af61230d5b2d81fad2cca9db7eb9c4322d85b6c7c8"
+    },
+    {
+      "relative_path": "autoencoder-decoder-checkpoints-publication.json",
+      "bytes": 10872,
+      "sha256": "9f5f33f8081f746f2d3bc213190cc71b573db363d480df30c3d13a17fa00d99a"
+    },
+    {
+      "relative_path": "candidate-paths.txt",
+      "bytes": 3473603,
+      "sha256": "1bdbb185fabab0d21d6933d833c09e3c931235f6fcd9a439bc9cd623d06b4b49"
+    },
+    {
+      "relative_path": "census_codex_recovery.py",
+      "bytes": 3977,
+      "sha256": "e9affda3d2ee65079675dd5ac8acb403ac35452ba8520564ee6d5563df9f6d1b"
+    },
+    {
+      "relative_path": "classify_unknown.py",
+      "bytes": 1758,
+      "sha256": "b0a535e376a4281411b46eaf57e27c74dd64fb96bb72ce6e5dc09f4187e3adbe"
+    },
+    {
+      "relative_path": "codex-recovery-additional-candidates.txt",
+      "bytes": 21469,
+      "sha256": "9c7d46113366384ea9b9ff6e9c9ff666d0e96c1baf086687ba731dfc164b89a6"
+    },
+    {
+      "relative_path": "codex-recovery-additional-errors.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "codex-recovery-candidates.txt",
+      "bytes": 1459,
+      "sha256": "f44b43b7dc32a63d35fa3ce172b4f3b68ba4b6fbe4d1dde8cc4ef21025f7b344"
+    },
+    {
+      "relative_path": "codex-recovery-census-closure.json",
+      "bytes": 101753,
+      "sha256": "10dfff4dbbf42d2c1430e52d8b1b9074ac5c8932ebb137b5ffe1679586caddcc"
+    },
+    {
+      "relative_path": "codex-recovery-census.json",
+      "bytes": 94085,
+      "sha256": "2a6ee6d48647dceeae22aabed1d808f6e9e398414f22fa16997d4325cceaa4fb"
+    },
+    {
+      "relative_path": "codex-recovery-discovery-errors.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "codex-recovery-git-discovery-errors.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "codex-recovery-git-paths.txt",
+      "bytes": 1788,
+      "sha256": "ecb7bb26bc6b3fa88da22314ecc0039f8928e2dce2ffa073bfd5019831816b24"
+    },
+    {
+      "relative_path": "codex-recovery-public-closure.json",
+      "bytes": 898,
+      "sha256": "85335a4dbe143625143ecedb42979ff576d7d9e82dc38491280be017c33fa2fb"
+    },
+    {
+      "relative_path": "compressed-dedup-verification.json",
+      "bytes": 648377,
+      "sha256": "325d7b80675f11b6e72dcbb361720542dc51357f5e40df593fa2e84f13de83bf"
+    },
+    {
+      "relative_path": "compressed-stage-paths.txt",
+      "bytes": 322371,
+      "sha256": "bc3ad8d188e7db44f1c0e4bade1b7ab9dca7a47a71bd14e8f75f75ba0e985b56"
+    },
+    {
+      "relative_path": "diagnostic-supplement/legal-ir-autoencoder-plan.json",
+      "bytes": 2205,
+      "sha256": "0d1e502681274db796937e339b6ee6323d8a82190ae0fba3b805a0f0cf92010c"
+    },
+    {
+      "relative_path": "diagnostic-supplement/legal-ir-autoencoder-publication.json",
+      "bytes": 5004,
+      "sha256": "2efd41f90474f9a30dbfe75a554151c97c87ba0b85c5acf28ce710df3e7d7d7c"
+    },
+    {
+      "relative_path": "diagnostic-supplement/model-publication-summary.json",
+      "bytes": 1319,
+      "sha256": "e8b1d8ca4ca6c1851648480a691879f426640a658021974a1b75050877f7d951"
+    },
+    {
+      "relative_path": "diagnostic-supplement/prepared-release-summary.json",
+      "bytes": 363,
+      "sha256": "16b550e9c257103dafb7c848ea1ea7129ee43253ca4fc4636d895c57919e8499"
+    },
+    {
+      "relative_path": "diagnostic-supplement/publish_models.py",
+      "bytes": 3531,
+      "sha256": "b6ac9fea1e7038da776e17951e1cadfcc8fa87541abc2994a498979a7ce02540"
+    },
+    {
+      "relative_path": "diagnostic-supplement/selected-checkpoint-delta.json",
+      "bytes": 6040,
+      "sha256": "905c8eeb70585f665fd370ebd47304fc8022610b8bab9df7bc761d7be3d3686b"
+    },
+    {
+      "relative_path": "discovery-errors.txt",
+      "bytes": 21426,
+      "sha256": "1fd4b4478d6235752fa30f23872a8a0e116d97c9717cd8c01d0003966b7a6a80"
+    },
+    {
+      "relative_path": "expanded-credential-review.json",
+      "bytes": 68457,
+      "sha256": "cad745c84b5e20503d33127f5781d237facde799097a48398559da2ec3acdd7b"
+    },
+    {
+      "relative_path": "final-public-summary.json",
+      "bytes": 12239,
+      "sha256": "06560c4c6052de533938a5d2466b7e72ae11f1e64afabcf65a6f28310f8a68a5"
+    },
+    {
+      "relative_path": "final-repository-audit.json",
+      "bytes": 8604,
+      "sha256": "b990fe1ea0029354c7d126f65ff64120be59b33d202880db57aed70f1095cfa7"
+    },
+    {
+      "relative_path": "finalize_report.py",
+      "bytes": 8420,
+      "sha256": "2b04de33c5466d5c976c7fe07817d9a7348897c02a4b1d2d90588a8dc1cf9223"
+    },
+    {
+      "relative_path": "full-state-supplement/intent-ir-autoencoder-plan.json",
+      "bytes": 23956,
+      "sha256": "6ba0dd79ac234da409b09db87b43287c26596461c3b6a38bb25525d3a1f88dca"
+    },
+    {
+      "relative_path": "full-state-supplement/intent-ir-autoencoder-publication.json",
+      "bytes": 49901,
+      "sha256": "45f2cddcaa407bae9ce885cc6f5ac4821b3c7e43331286da739d6016a16e558b"
+    },
+    {
+      "relative_path": "full-state-supplement/legal-ir-autoencoder-plan.json",
+      "bytes": 14518,
+      "sha256": "a3b254798d41b2933ed9921a76a7fa221c072f06a54535be3fd121b96d5c13ac"
+    },
+    {
+      "relative_path": "full-state-supplement/legal-ir-autoencoder-publication.json",
+      "bytes": 30429,
+      "sha256": "238ccb1bc65a915ecf24eed48cf8f028ee38987a1c6f3cb09fd3a50a2a29a22d"
+    },
+    {
+      "relative_path": "full-state-supplement/model-publication-summary.json",
+      "bytes": 2960,
+      "sha256": "9566148bcbbb044f3f6bea53b8b8ace32bc4b948baa98975af9efba3c2623596"
+    },
+    {
+      "relative_path": "full-state-supplement/prepared-release-summary.json",
+      "bytes": 1354,
+      "sha256": "6c540734180e28b422c48638c28c6ed252d9ea5b05d1d579240fad2c2902dd7c"
+    },
+    {
+      "relative_path": "full-state-supplement/publish_models.py",
+      "bytes": 3531,
+      "sha256": "b6ac9fea1e7038da776e17951e1cadfcc8fa87541abc2994a498979a7ce02540"
+    },
+    {
+      "relative_path": "full-state-supplement/security-ir-autoencoder-plan.json",
+      "bytes": 12135,
+      "sha256": "e8078524a1ff456ba1f9b8b91e04d785aa16465f8e5643d2f297615badefb571"
+    },
+    {
+      "relative_path": "full-state-supplement/security-ir-autoencoder-publication.json",
+      "bytes": 25424,
+      "sha256": "5261c0309e4a8af48f3f3065a33a50210bae63d30bf4fd10c8b99a66a12f398e"
+    },
+    {
+      "relative_path": "full-state-supplement/selected-checkpoint-delta.json",
+      "bytes": 314184,
+      "sha256": "11a28b860d7ab96f78bf49d961fd220033a30cb665695423b171ba5323445273"
+    },
+    {
+      "relative_path": "full-state-supplement/ui-ux-ir-autoencoder-plan.json",
+      "bytes": 14035,
+      "sha256": "33d0f8aef102684c309be084bd7b56a1eb92a33322ed82a13382fe59bb329889"
+    },
+    {
+      "relative_path": "full-state-supplement/ui-ux-ir-autoencoder-publication.json",
+      "bytes": 29440,
+      "sha256": "61e1f1f77c8ea1726ca6e1b318356067e30ee8e93797fb4a553c755394ff3638"
+    },
+    {
+      "relative_path": "hash_inventory.py",
+      "bytes": 2449,
+      "sha256": "e399ac29bfd3171c8b9628c6079a8ad5df6c0ea5460fad104d0d4684babfbc7b"
+    },
+    {
+      "relative_path": "hashed-candidates.jsonl",
+      "bytes": 15409508,
+      "sha256": "e45277a493a655524c1d25e34e985afd2337f0876223f933cb175391e939b2e8"
+    },
+    {
+      "relative_path": "historical-git-archive-coverage.json",
+      "bytes": 3521,
+      "sha256": "50df776d84c83204ba37f000aee54364ceb01f78949cae92fa0d6098106487b3"
+    },
+    {
+      "relative_path": "independent-readback.json",
+      "bytes": 2129,
+      "sha256": "7a4557e47da78cc7751ac3fd38b2e1684485098a40c6c7a3bbf9a078d5b5825f"
+    },
+    {
+      "relative_path": "intent-ir-autoencoder-plan.json",
+      "bytes": 7683,
+      "sha256": "a0c6d70315c9ad0e8f794f3325dae98b6f419e3ed6f763892c60dda7a4268d20"
+    },
+    {
+      "relative_path": "intent-ir-autoencoder-publication.json",
+      "bytes": 16710,
+      "sha256": "326fa6de1fe17fff56f7a10a65f4d77554f5263613b74ba0e4c89d9b3f27b616"
+    },
+    {
+      "relative_path": "legal-ir-autoencoder-plan.json",
+      "bytes": 9994,
+      "sha256": "d2ba088101865b0cdcba5dd53edc9d295d997efb31795f4ab910ef0a39cf2b42"
+    },
+    {
+      "relative_path": "legal-ir-autoencoder-publication.json",
+      "bytes": 21631,
+      "sha256": "dddd794cf212f3fa3c6508a4242ce277684ac49a2e302d0f6c19b3a97c093e57"
+    },
+    {
+      "relative_path": "local-file-stat-inventory.json",
+      "bytes": 6377863,
+      "sha256": "e8212f4b8f0e41c00f775d759331fdafbd2099b7bda8c094a2edaf72c9f53b95"
+    },
+    {
+      "relative_path": "model-publication-summary.json",
+      "bytes": 3410,
+      "sha256": "8fa862b3ea8cedd5c56e1b4c26ddd5a9dbd975c8841478fc39974601744bfced"
+    },
+    {
+      "relative_path": "prepare_diagnostic_supplement.py",
+      "bytes": 2805,
+      "sha256": "f9dbec12d26c34fdd0867f21955b7fd67a42eb6f31b6bf650f352d50602b2aeb"
+    },
+    {
+      "relative_path": "prepare_full_state_supplement.py",
+      "bytes": 5552,
+      "sha256": "6f42bbf0d4b6cae7bdfc4741184b1002872e11572b65a6e8c1f1e999552d7422"
+    },
+    {
+      "relative_path": "prepare_releases.py",
+      "bytes": 4877,
+      "sha256": "c8cbaaa47ee8d16d2482b91d0e037221429d966fbae79a289d56b6cfd54d3399"
+    },
+    {
+      "relative_path": "prepared-release-summary.json",
+      "bytes": 1890,
+      "sha256": "b7835061f0d056c70b7419a323297360072f7e7ecfe827b1e582680927734f70"
+    },
+    {
+      "relative_path": "prior-state-capsule-verification.json",
+      "bytes": 197661,
+      "sha256": "9b4b8760c5d8d09594e6a2535060218855a6615a127288813d63b0d183acce38"
+    },
+    {
+      "relative_path": "proof-cache-paths.txt",
+      "bytes": 113199,
+      "sha256": "6e491a50844b2c45154845d8586755659cd06e0a47b5b02e78b45511c6a71e6d"
+    },
+    {
+      "relative_path": "proof-cache-plan.json",
+      "bytes": 3727,
+      "sha256": "b6d6c02a4b8406c10d61ace92f08889db353f03e4ff2fda325a0355553a04e00"
+    },
+    {
+      "relative_path": "proof-discovery-errors.txt",
+      "bytes": 21426,
+      "sha256": "3ca7082f13722b6ee551fb7fdc4c4c99466e4d586f3848e13ccd923372759ff4"
+    },
+    {
+      "relative_path": "publish_models.py",
+      "bytes": 3531,
+      "sha256": "b6ac9fea1e7038da776e17951e1cadfcc8fa87541abc2994a498979a7ce02540"
+    },
+    {
+      "relative_path": "publish_proof_cache.py",
+      "bytes": 17180,
+      "sha256": "c54fa0225fa81b2b0edc9998d97e2c41d7588b90f64060a82b484f7a847e1a9f"
+    },
+    {
+      "relative_path": "remaining-nonjson-candidates.json",
+      "bytes": 18166,
+      "sha256": "34b1694f1fd6ead23b722ea4e61d6e16b2645867e9af895b8c0dd2101509f80a"
+    },
+    {
+      "relative_path": "remaining-payload-boundary-review.json",
+      "bytes": 6354,
+      "sha256": "d166c3ee7cae4a4c15965626bd5cdf13082aece28510548c831ccf95c5d799b5"
+    },
+    {
+      "relative_path": "remaining-payload-candidates.json",
+      "bytes": 8512,
+      "sha256": "12457af178c748bc13e60c55d54806c18ac24cc94023d5106c4292f0def3988e"
+    },
+    {
+      "relative_path": "remote-inventory.json",
+      "bytes": 3176625,
+      "sha256": "8e2fc29ee6ea70f2c1ecc2bea4954be1feb5940ba3e01faf2eb21aef73cca507"
+    },
+    {
+      "relative_path": "remote_inventory.py",
+      "bytes": 1528,
+      "sha256": "8ec2ed1ed84dd2da15effd73e3d103ef3771ad086dec3d2e915be426720ede96"
+    },
+    {
+      "relative_path": "security-ir-autoencoder-plan.json",
+      "bytes": 3035,
+      "sha256": "3531324aa48ac5ff16be10e984b7cb0e83f5f455e17a547e204a46dc5539f26e"
+    },
+    {
+      "relative_path": "security-ir-autoencoder-publication.json",
+      "bytes": 6856,
+      "sha256": "bd1632be22163cbe89210f1a984a3c97f2feeef82fa936da389c721ac6cc686e"
+    },
+    {
+      "relative_path": "select_delta.py",
+      "bytes": 4709,
+      "sha256": "ad5545ef17c0e3952d977efaf36bee9c46dafef5a8349f9977ebb27256cd49f7"
+    },
+    {
+      "relative_path": "selected-cache-delta.json",
+      "bytes": 1922,
+      "sha256": "fe995f6b7021466bc504eb8ad8dac21aab0980f4ae0e7ca8a058d14d254c1c1b"
+    },
+    {
+      "relative_path": "selected-checkpoint-delta.json",
+      "bytes": 2029770,
+      "sha256": "7e2c93444d1cd0ee8f4af8787886e6995d21b62c3b4173ebe2a947672eb1d5dd"
+    },
+    {
+      "relative_path": "thirdparty-chunk-index-join.json",
+      "bytes": 282878,
+      "sha256": "fb3b6fe9aaaa2e62f11dd5b3d4b9f9817ea80d55a9f08bffa058f762165cf04c"
+    },
+    {
+      "relative_path": "thirdparty-existing-hf-coverage.json",
+      "bytes": 707022,
+      "sha256": "c472a8b68e1aa7cb881187cd8efd80d4f50abdd31dce89e821a04492d90962a5"
+    },
+    {
+      "relative_path": "thirdparty-existing-hf-public-summary.json",
+      "bytes": 2186,
+      "sha256": "792668ff4cc86a3df00c615c07db6c616d3c04421e52998ac85baae37dda5855"
+    },
+    {
+      "relative_path": "thirdparty-shard-discovery-errors.txt",
+      "bytes": 19825,
+      "sha256": "503c24316a95b6211a9355067b38551afc73e092d8436b846481664f71b056a3"
+    },
+    {
+      "relative_path": "thirdparty-shard-local-paths.txt",
+      "bytes": 832,
+      "sha256": "2edba38e7188fbf6c3b300dbc3ab744a4d32ec1e716b1686af7b5444ef5123f8"
+    },
+    {
+      "relative_path": "ui-ux-ir-autoencoder-plan.json",
+      "bytes": 8128,
+      "sha256": "18685b7e758d9e45d3c8091f678e4b69cca8a47026a0c32c3f6de4ae8eb06015"
+    },
+    {
+      "relative_path": "ui-ux-ir-autoencoder-publication.json",
+      "bytes": 17671,
+      "sha256": "9f4de1b4d787b224e3c130367d6ff0b56c108a9a63f50f4d19e99973a20e8a03"
+    },
+    {
+      "relative_path": "unmatched-classification.json",
+      "bytes": 4097718,
+      "sha256": "3005be050e474b136dc137ceadd752c41c017fe8f22629001173893c020cc1be"
+    },
+    {
+      "relative_path": "verified-proof-cache-publication/commit-created.json",
+      "bytes": 1534,
+      "sha256": "9824dbbd2489f5d3c47ac0a28cd9234f61282d06c19722fda9653f744c55b099"
+    },
+    {
+      "relative_path": "verified-proof-cache-publication/preflight.json",
+      "bytes": 14267,
+      "sha256": "de6cee1847f5ced867682d6352956ed5f966b51c13a81d326900c4bd25c5aa8b"
+    },
+    {
+      "relative_path": "verified-proof-cache-publication/publication.json",
+      "bytes": 4552,
+      "sha256": "9d58eafad29cc840869462f59dfec4539e5d1d1f008a586040f903acd62e0466"
+    },
+    {
+      "relative_path": "verify_compressed_dedup.py",
+      "bytes": 3665,
+      "sha256": "31b720af0eeb6f4faa6bbe3f031f9cf92fb6ceb4e86c233fd0ca690e09325063"
+    },
+    {
+      "relative_path": "verify_final_repositories.py",
+      "bytes": 4350,
+      "sha256": "e3a7de9d1e70fb7b4286c9d9f7e9eb0340ca0ba781e9aace7047292c37fe3c08"
+    },
+    {
+      "relative_path": "verify_prior_state_capsules.py",
+      "bytes": 2789,
+      "sha256": "e4fab57e25257839ff33d5ea9f76147671eaf9a3c595e6168ac143760c8d1498"
+    },
+    {
+      "relative_path": "verify_publications_readback.py",
+      "bytes": 3358,
+      "sha256": "cf7bb6172ca979cd2afde6ad470365864db391392d3d9163a78ff4e2254c04de"
+    },
+    {
+      "relative_path": "verify_thirdparty_remote_archives.py",
+      "bytes": 4366,
+      "sha256": "1e3b731418bfd6f04481fa586db1bbcd10ef01f51fecaa34433ae3b64ab16f8b"
+    }
+  ]
+}

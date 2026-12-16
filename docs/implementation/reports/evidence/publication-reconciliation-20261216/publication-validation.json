@@ -1,0 +1,121 @@
+{
+  "schema": "root-publication-validation/v1",
+  "recorded_at_utc": "2026-12-16T09:27:51.056245+00:00",
+  "parent_integration_base": "360a16cc58e6fc39c184ed8373a47f3033a8c70b",
+  "submodule_pins": [
+    {
+      "repository": "external/ipfs_datasets",
+      "revision": "6863c282ec1de2f749c920512593b9619090d139",
+      "preserved_concurrent_revision": "089f33d0148463902633e8c1e58e54cf7d062838",
+      "remote_main_verified": "6863c282ec1de2f749c920512593b9619090d139",
+      "preserved_concurrent_revision_is_ancestor": true
+    },
+    {
+      "repository": "external/ipfs_accelerate",
+      "revision": "bc112d2cb254a16fe50b2ebf523233bc365e0d7b",
+      "preserved_concurrent_revision": "cee201f14e69211149a0f0f3a0e16a2405d06b87",
+      "remote_main_verified": "bc112d2cb254a16fe50b2ebf523233bc365e0d7b",
+      "preserved_concurrent_revision_is_ancestor": true
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/implementation/publication_reconciliation_20261216.md",
+      "bytes": 8704,
+      "sha256": "b2bb71ebf0e8c65564a841d20029dc7267ef1ec9b10b884d4d82c52c597d7787"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/codex-recovery-public-closure.json",
+      "bytes": 898,
+      "sha256": "85335a4dbe143625143ecedb42979ff576d7d9e82dc38491280be017c33fa2fb"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/datasets-publication.json",
+      "bytes": 3989,
+      "sha256": "8b31f6f5b1b8420cd2ddf25bccee374b71aeb84a795a3ac4474749f3e975ca13"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/huggingface-historical-archive-coverage.json",
+      "bytes": 3521,
+      "sha256": "50df776d84c83204ba37f000aee54364ceb01f78949cae92fa0d6098106487b3"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/huggingface-local-receipt-verification.json",
+      "bytes": 16253,
+      "sha256": "db37560a0c5e666cfce8768d37c7f799d484f92b43f219ec5d8d5542a07e436e"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/huggingface-publication.json",
+      "bytes": 12239,
+      "sha256": "06560c4c6052de533938a5d2466b7e72ae11f1e64afabcf65a6f28310f8a68a5"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/other-repositories/README.md",
+      "bytes": 3904,
+      "sha256": "6506b82aa6496d7a10ea1d2ae2f3aafee7447545e2440d30c4db79ea5a06902b"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/other-repositories/nested-accelerate-frontier.json",
+      "bytes": 26371,
+      "sha256": "a5d47b85a93980e78402cd9d2c6e7c42d9bf0259915f7830c525bc948a98940d"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/other-repositories/publication-receipt.json",
+      "bytes": 15849,
+      "sha256": "5ee86a1b42f1b03d9de87965a6e7d33fec54e652b0f7f0d719d13140e862347a"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/other-repositories/recursive-repository-coverage.json",
+      "bytes": 95678,
+      "sha256": "79b1fa87bc120459c5abf799364ab2983f6fe383aeafd38fce96836de5137de8"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/parent-fetched-branches.json",
+      "bytes": 17120,
+      "sha256": "b108f085ae22ea13e6b605e5da808b88021d050b41a2df2feb9e9354089dbcf6"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/parent-recovery-bare-coverage.json",
+      "bytes": 454,
+      "sha256": "eb0e1ed41a78c67ee839e304f4cd6d8fae411fdc5d4614162a6847664edde424"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/parent-reviewed-source-coverage.json",
+      "bytes": 37117,
+      "sha256": "57954897ba0d9b3aa9c9b99b83d5aa76c10ded2591b3e3f3d1df09cb2f089c46"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/receipt-path-normalization.json",
+      "bytes": 1414,
+      "sha256": "999f4b17ddee1f45d664611fbde87ab7efaeac5dc322868be989d9b8524aa2fd"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/thirdparty-existing-hf-coverage.json",
+      "bytes": 707022,
+      "sha256": "c472a8b68e1aa7cb881187cd8efd80d4f50abdd31dce89e821a04492d90962a5"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/thirdparty-existing-hf-public-summary.json",
+      "bytes": 2186,
+      "sha256": "792668ff4cc86a3df00c615c07db6c616d3c04421e52998ac85baae37dda5855"
+    },
+    {
+      "path": "docs/implementation/reports/evidence/publication-reconciliation-20261216/tmp-worktree-untracked-review.json",
+      "bytes": 401,
+      "sha256": "f0ec542c1a50b5adc28e0ba5f93ac114f9946cae4b9d8f99f934cb4dc4c8cd13"
+    }
+  ],
+  "checks": {
+    "all_listed_json_parsed": true,
+    "bounded_credential_pattern_matches": 0,
+    "hf_internal_receipts_independently_hash_checked": 89,
+    "datasets_four_qualified_postimages_independently_hash_checked": true,
+    "full_runtime_tests_executed_by_parent_publication": false,
+    "child_publication_remote_revisions_exactly_verified": true
+  },
+  "limits": [
+    "Historical variants are archives or immutable references; raw legacy heads are not uniformly merged into runtime.",
+    "Remote accelerator CI could not start because of billing lock.",
+    "Source capture is bounded to each recorded observation time."
+  ]
+}
