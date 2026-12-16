@@ -1,0 +1,444 @@
+{
+  "base": "ec8beed00c60c1764f2c5781bec63b48115bbe54",
+  "cpu_collection": {
+    "added": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_screens_serialized_targets_before_scoring[annotated]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_screens_serialized_targets_before_scoring[direct]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_screens_serialized_targets_before_scoring[nested]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_screens_serialized_targets_before_scoring[unrelated]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_annotations_scan_quoted_objects_once",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[array-whitespace-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[deep-container-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[duplicate-member-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[malformed-container-prose-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[nested-quoted-target-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[nonfinite-container-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[ordinary-prose-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[quoted-digest-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[quoted-identity-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[quoted-target-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[quoted-unrelated-prose-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards[unrelated-container-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[adjacent-annotations-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[malformed-prefix-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[markdown-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[nested-string-key-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[ordinary-citation-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[quoted-example-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[quoted-title-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[repeated-annotations-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[repeated-citations-False]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[two-documents-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[unmatched-before-object-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples[unmatched-before-quote-True]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_screens_JSON_text_before_producer[annotated-expression]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_screens_JSON_text_before_producer[full-canonical-ir]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_screens_JSON_text_before_producer[nested-expression]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_screens_JSON_text_before_producer[typed-expression]",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_screens_JSON_text_before_producer[unrelated-json]"
+    ],
+    "after_total": 868,
+    "all_eight_disjoint": true,
+    "before_total": 834,
+    "estimates_after": [
+      513,
+      513,
+      513,
+      513,
+      513,
+      513,
+      512,
+      512
+    ],
+    "estimates_before": [
+      461,
+      461,
+      461,
+      461,
+      460,
+      460,
+      460,
+      460
+    ],
+    "ordered_job_counts": [
+      100,
+      107,
+      108,
+      108,
+      109,
+      109,
+      122,
+      105
+    ],
+    "removed": [],
+    "source_lease_closed": true,
+    "steps": [
+      {
+        "collection_sha256": "ffd7da9cef0004f2fa4586d0af5417a80c9307d0062fc3f03f2e2e1c8f860b4d",
+        "exit": 0,
+        "label": "before",
+        "log_sha256": "a1c395da32a3a20bd74b1a3306749adb0a1d7296da6705d959869ec8cc1b726b",
+        "script_sha256": "ca28cec556e68f3f8a919a4efa4ed38e85392ff212475bc6deaa9df533d52894",
+        "seconds": 1.4877098390134051,
+        "shard": 0
+      },
+      {
+        "collection_sha256": "c170cf438be6c0ff155949bf00253d7473f62d016407956dfe3be86a28607dba",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "e49238ba763fec1ef3612fc45611ff02a994850bfced1feb4308c1c2eb91be2a",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.4934539260575548,
+        "shard": 0
+      },
+      {
+        "collection_sha256": "982d5c44ec3c34b6d8d3ec4705d02cbc5a69b5af757453bc9fd7d92e3240033a",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "160c2bd0dce74a2e988e5d898ff924131f2b4b0e04633401e1dc5b5dfdc7c7d8",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.4965631749946624,
+        "shard": 1
+      },
+      {
+        "collection_sha256": "cd87bb5a572949c8f9f6307bef3532241c924b99e30bcd67a5fc0888d7d9c705",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "918786e94b3533d6de089fe4758cd6b5b3d591b5477ec2d3474da5a75cb55f1f",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.5710543770110235,
+        "shard": 2
+      },
+      {
+        "collection_sha256": "f79c130f8a2831f36a52fb8f792864f7897063b6218a301b261aab8e71db8b45",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "29fc06c89c7c0fdf0b78ca6730a3af74f477bd20c6da942860f281d607c045cf",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.4882484509143978,
+        "shard": 3
+      },
+      {
+        "collection_sha256": "6030b22c0ae864062d7ca7092aefecd6928abc9de20a0cb639d416d701146a81",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "2250025afc7e105157a23cf7b074dd857c31b70b55acc691bdcf87586ef1fa28",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.5661835570354015,
+        "shard": 4
+      },
+      {
+        "collection_sha256": "89a288ee8c94a489d6f67cf3801734f729897b99387766ce8c12c6615010b04c",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "eb9f712d9cd2c4b87b06dc8ada02de0cebb443b44df96f7cf4d655b72af94dcc",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.5358761850511655,
+        "shard": 5
+      },
+      {
+        "collection_sha256": "97c48774ad705fa0b841fc93f5470549f58e6723e6bc1635d64665d56a5c02d9",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "e2849ec4a9a26e8c3182e7ac75ad8e5877710f42898ceb90f11907a2100b48f6",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.534333278075792,
+        "shard": 6
+      },
+      {
+        "collection_sha256": "c834c16148b4a6557e100da1c35b3c18839708976b207eedcacdd63644b9f3d1",
+        "exit": 0,
+        "label": "after",
+        "log_sha256": "2c6f131fc7a8a622f49934cfabd4859c2c3c82a9b4c0f979b9653744b9b1218f",
+        "script_sha256": "9e2e883ad6753d7c99581b2dfe8bdb1778ce9ecdccafbf09d972152957de14cd",
+        "seconds": 1.536348229041323,
+        "shard": 7
+      }
+    ]
+  },
+  "datasets": "f39c887a5941256b4149658b2675b1b4bc46830e",
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "bytes": 74778,
+      "oid": "75354acbff42e684d4754eb81432a3f10a27aa76",
+      "sha256": "cb4b629adbb7a9eb1f961484f60758fbb92e6616369fef19e325795467ca18d0"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 247915,
+      "oid": "c5169ff5bfd10556a89a1230a3d26b4319627824",
+      "sha256": "0ee271fb4d8c58e7ae84978f49b929d76d9d1a67521c758eadd198371476c9c1"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1277336,
+      "oid": "de110e1d456ec9503010582e5786cb3a634d9634",
+      "sha256": "2403e696b48235914601240bccd29d2faef1635134a5ea182ab8d55b209f07bb"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_span_consumer_binding.md": {
+      "bytes": 7089,
+      "oid": "4999ab5e28f3dd8bb35211071ead722326e327fa",
+      "sha256": "0b94ad68c9592bd51365188a0a579cad1673685c58623406dc389141171b3839"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": {
+      "bytes": 94567,
+      "oid": "46a104cd1241f7c83d8b9d7a1d54e47d23316eeb",
+      "sha256": "0700049a3b0bc5bda8d94050b5f8054ed1e439dfa871c5b31dc20ceccb0b9292"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py": {
+      "bytes": 333963,
+      "oid": "0ac02296bdf13af24dddeb1e875d748fe39e1fa9",
+      "sha256": "44dfdef21e581aaf3c2aaf5f742f45506168d9f8703ea7737c27ea0e21f1673f"
+    }
+  },
+  "final_counts": {
+    "errors": 0,
+    "existing_tests": 211,
+    "failures": 0,
+    "new_tests": 34,
+    "skipped": 0,
+    "unique_passes": 245
+  },
+  "final_inputs": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": "cb4b629adbb7a9eb1f961484f60758fbb92e6616369fef19e325795467ca18d0",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": "fb06a23e7165cb9f6a463ff6bebf50ebcf45a9b459ff1e7d969b9ba16cf00442",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": "62883e074d5bec7139c692afd1d9f7664fbc60dceabc55985843da3581bdf5f3",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py": "486970780ae774410449c7c5b3e874319e6341d713aca210f3cb63496e46f814",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": "0700049a3b0bc5bda8d94050b5f8054ed1e439dfa871c5b31dc20ceccb0b9292",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py": "44dfdef21e581aaf3c2aaf5f742f45506168d9f8703ea7737c27ea0e21f1673f",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_structured_retrieval.py": "a8d03cfc4562eaea8f88ddce5b2974c1996699c8e0959e8eaabb35089f16f53c"
+  },
+  "final_runs": {
+    "cpu34": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "73134429c6f23b456ac69b8d78f47a2a1d20b6c38b95ca196630cf221f17cd94",
+      "junit_sha256": "c1fd4a6a1fc6291f3db33c2160218fc7bbad02031c64ebe72962509a9ab9d116",
+      "output_sha256": "2cb87dd2135b0118efa24ea08d6f5c3ced98e2da6b6a9d97dd56b5ecba4ef9f0",
+      "passed": 34,
+      "roster_sha256": "cdc6c6663369309b2b3ffd1ba40d593209d04cfeeaa2f4c3831e57897a1fa09f",
+      "seconds": 96.31806881190278,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 34,
+      "unique": 34
+    },
+    "retained-rich": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "73134429c6f23b456ac69b8d78f47a2a1d20b6c38b95ca196630cf221f17cd94",
+      "junit_sha256": "ff07a65d2ecda6f5497211fbb26f7469d005c090f63de340306fd0c295fe79ab",
+      "output_sha256": "e65f760729178d8f95bea329e9f82e3ae6630b7126b218718288022458737d21",
+      "passed": 36,
+      "roster_sha256": "be482110f86531ea6d8a9632ac59e539f81c90af12d2244f09a3b0434ea5785e",
+      "seconds": 95.71968584496062,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 36,
+      "unique": 36
+    },
+    "source-guards": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "73134429c6f23b456ac69b8d78f47a2a1d20b6c38b95ca196630cf221f17cd94",
+      "junit_sha256": "58f4f72c9cdb504323d2720b79fac5f1d6e781a82d58501f1d603949641adc10",
+      "output_sha256": "6e5a84105581d2c3d06be13892ce1305f474dc7b91893e8bbee7c9ca105c3424",
+      "passed": 32,
+      "roster_sha256": "615ec9de5f37e6456ea592f604e27c231c866c76ad03605089e55d2b81fec839",
+      "seconds": 18.114192876964808,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 32,
+      "unique": 32
+    },
+    "structured": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "73134429c6f23b456ac69b8d78f47a2a1d20b6c38b95ca196630cf221f17cd94",
+      "junit_sha256": "34d24ef9a1495289ca26bb8c9982baaa1da5cd56ea54cf43ac64ee8381f1b258",
+      "output_sha256": "353e3b162e47fce0ab90539449b83d9af03c7e66ed581fe25248ed37558db504",
+      "passed": 129,
+      "roster_sha256": "d665941d658943e9cced322360d76eba4d9d294d35282f406ffa9fe163409aac",
+      "seconds": 398.2445143429795,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 129,
+      "unique": 129
+    },
+    "v3-heldout": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "73134429c6f23b456ac69b8d78f47a2a1d20b6c38b95ca196630cf221f17cd94",
+      "junit_sha256": "8c57ce53c551a1cea049a0bd3a441eb2960156105c86bb1677ef0ae20e21d649",
+      "output_sha256": "aaaa5284e42e383ffcf1c303c5e48cd3fe5107c550cd9103f4d1738b00b77ddc",
+      "passed": 14,
+      "roster_sha256": "7f2bb52dc19ddaa71e7ae5255bb818b4dbdd938d46aca8acc8b00bbf29618bf0",
+      "seconds": 41.32787882408593,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 14,
+      "unique": 14
+    }
+  },
+  "final_selectors": {
+    "cpu34": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_screens_JSON_text_before_producer",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_text_filter_keeps_parser_guards",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_screens_serialized_targets_before_scoring",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_screens_embedded_JSON_examples",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_heldout_JSON_annotations_scan_quoted_objects_once"
+    ],
+    "retained-rich": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_single_rich_retention_preserves_existing_v2_and_v3_context_domains",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_keeps_both_complete_train_components_fixed",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_has_no_rate_without_baseline_exact_cases",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_freezes_every_saved_training_receipt_field",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_freezes_full_retrieved_examples_after_resealing",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_refuses_matching_malformed_context_contracts",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_cannot_compare_with_source_only_panel",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_recomputes_scores_after_consistent_outer_resealing",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_requires_independent_complete_artifact_pins",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_is_historical_metadata_only_and_ignores_object_key_order",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_aggregate_rich_retention_validates_both_saved_admissions_before_any_metrics"
+    ],
+    "source-guards": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_source_identity_is_bound_to_current_declaration",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_shared_source_identity_rejects_before_actual_producer",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_rehashed_missing_or_malformed_source_identity_fails_closed",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_original_provision_guard_precedes_source_identity_check",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_reviewed_rich_heldout_same_extracted_view_refuses_before_actual_producer"
+    ],
+    "structured": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_structured_retrieval.py"
+    ],
+    "v3-heldout": [
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_rich_v3_heldout_complete_mixed_context_reaches_existing_producer_without_reference_targets",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_rich_v3_heldout_rechecks_current_review_selection_and_policy_before_dispatch",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_rich_v3_heldout_rechecks_both_components_after_producer_callback",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_rich_v3_heldout_shared_definition_provision_is_rejected_independently_of_split_labels",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_rich_v3_heldout_cannot_relabel_a_v2_training_binding",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_rich_v3_heldout_preserves_the_original_v2_rich_context_domain",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py::test_rich_v3_heldout_replays_profile_near_duplicate_before_producer"
+    ]
+  },
+  "local_pre_correction": {
+    "baseline-16": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 11,
+      "inputs_sha256": "71abd4d23d9c89d094701821ae07436f03c9531d38539905a92b1a839cd3ffb2",
+      "junit_sha256": "d73a547927e30f4046299aa3ed33332e5ed27a7637ad025f367308513960116a",
+      "output_sha256": "a8865540594d1b1fff8c59bf89d205560cc1cf57bf0bdf481748bf4bf788d3b3",
+      "passed": 5,
+      "roster_sha256": "7d37d041305ea25832dddcd4eb92b470bf01d22b105d061955778a3c08d37448",
+      "seconds": 28.442752884002402,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 16,
+      "unique": 16
+    },
+    "baseline-aggregate4": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 3,
+      "inputs_sha256": "71abd4d23d9c89d094701821ae07436f03c9531d38539905a92b1a839cd3ffb2",
+      "junit_sha256": "9e218934860f90bb3f2e1a9c9ab96079dd14f9102b3093bb4dfddcd601931818",
+      "output_sha256": "35e16264648aecb13255dee16c347194d92a5b09f7639abef95f61dff00fe426",
+      "passed": 1,
+      "roster_sha256": "83b16c61df9b4c6568fb54976cf834182c7f538512ec0f3f83bdaa68dc6a812a",
+      "seconds": 80.63478618091904,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 4,
+      "unique": 4
+    },
+    "embedded-prefix-v2": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 3,
+      "inputs_sha256": "dedb55f489271ecc486ac8cf06a08f63efac38e5608d32be148c603add3e9073",
+      "junit_sha256": "124c67763f7d4910eabb29e28e45286085f1d38e7d0b1ccd420ec8e34f74dcb0",
+      "output_sha256": "be87a83b9fab4c31bc36c60440018b47a64600539f01bc8fb59154049df81897",
+      "passed": 9,
+      "roster_sha256": "c87d68b14e024bdd926a62b50a258c6631a8c2893f0655ea0be5627d4133774b",
+      "seconds": 3.1477367270272225,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 12,
+      "unique": 12
+    },
+    "embedded-v2": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "2bb8b0951b427bc51d461389e017455b4656c67ee90ad1b3c691db48862b124d",
+      "junit_sha256": "3a50daf358a263b6a82d66da9654f78039a21f600cba74fcf0dcab4cfb4c2030",
+      "output_sha256": "3de42e7474c0729fa166c2c1b8b4162636c3acf39d44a20194f79cc27688908b",
+      "passed": 25,
+      "roster_sha256": "71b8dc632aa9379a7665bf8514e39930cf9bc2553269a5bf0c2b71f5319c30c6",
+      "seconds": 22.79653580999002,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 25,
+      "unique": 25
+    },
+    "first-embedded": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 5,
+      "inputs_sha256": "c998acaaebd10ac7446683701c67d7e0f82e98d510a8defae9a9bf6566c7e86d",
+      "junit_sha256": "30d557b8f4c79c59e7a22dec2f0a1a85189c521ed5312882b3db14e81da3eaf7",
+      "output_sha256": "e13eb7fab26c2b241b75d91b21556c042f515de47c7b316782e53ddd02fe6e42",
+      "passed": 4,
+      "roster_sha256": "d91806acfff21bbe4d4d15310152170d525846355e815d293d3f979e7d405b53",
+      "seconds": 9.31473298103083,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 9,
+      "unique": 9
+    },
+    "quoted-scan-v2": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 1,
+      "inputs_sha256": "c734710dfcb5afc339b3e28226999655619c2319491aabaa77f3930bdf0c1f2f",
+      "junit_sha256": "8956846c861321efc394548c33ae546d75615f6c7fe044811b6ca71ab40e48b6",
+      "output_sha256": "b2548aad9861e8c10cda52dd085c47b8be9301bc474b4a318494fe1c355fbbaa",
+      "passed": 0,
+      "roster_sha256": "b480e10c504e86c748eda42f679754774d240a847da63abde50e8835de7f75a5",
+      "seconds": 2.608008959912695,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1,
+      "unique": 1
+    },
+    "screen-v3": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "a31a242e1bc391b4025c5ebd8aeabcf2378209686e1e402fc52cb6252c7b9ece",
+      "junit_sha256": "9e2d7601a38c1adaf3333552e469863f0d51e4cf3404344907a6cf8852b69d6d",
+      "output_sha256": "0d52839a1155622bfa1d481f16babe76dca85d91875b07bf40c9edf1e6d8e83b",
+      "passed": 25,
+      "roster_sha256": "904bce5285f951bedbf0af27d6bf5d7edd88135da6d74ca9d50ece5855fd8b5b",
+      "seconds": 2.567764042993076,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 25,
+      "unique": 25
+    }
+  },
+  "method": "Local CPU pytest on Python 3.12 with -c /dev/null, --noconftest and an explicit root. The new 34 cases use the reviewed CPU workflow import and assertion modes. Each run has its own XML and log. Test IDs are JUnit classname and name pairs.",
+  "observations": [
+    "The original shared screen missed serialized answers in TRAIN context and saved reports. The initial standalone JSON correction missed five embedded cases. Tests also caught a false refusal on repeated prose and repeated scans of quoted examples. All earlier case IDs are covered in the final 34.",
+    "The seven listed input hashes were stable around each final selection. Old runs and intermediate attempts do not increase the final count.",
+    "The local workflow collection used both selectors against the expanded tests. All 834 prior IDs remain. The union of the eight disjoint CPU shards contains exactly those and the 34 new test IDs. Weighted seconds are estimates. Only collection was verified for the full matrix.",
+    "The structured retrieval suite includes small fictional CPU model controls. This is not a production run, an experiment comparing retrievers, legal admission, verification of a real corpus, native Lean validation or hosted CI.",
+    "The context check targets exact identities, digests and JSON structures. It cannot exclude semantic paraphrases or arbitrary encodings. Saved-report screening does not reauthenticate historical training approvals."
+  ],
+  "patch_sha256": "98f00f57c04e9bdadfd187622f37aa2d0132432108d49e0aeddb3f2ff02abf97",
+  "task": "LIR-20"
+}
