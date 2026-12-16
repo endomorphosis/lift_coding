@@ -1,0 +1,156 @@
+{
+  "added_unique": 61,
+  "base": "11f5381e2955a7eb8175a407342d8232c537f8ca",
+  "configuration": "Normal pytest.ini and conftest files and isolated -c /dev/null --noconftest. Plugin autoload and native Lean disabled. Local CPU tests.",
+  "datasets": "f958e05ab9c7d55a221b2c4ff80e4a6cc61daedb",
+  "files": {
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 250393,
+      "oid": "21e19f092e27be292532acb31cf2f18089791fa0",
+      "sha256": "ecfb5de3e4d1cb1f87b0cb11920348b904b0a0647424511d66e4f7c6f849689e"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1287806,
+      "oid": "56794ac3e7feff84316f47789eea711344b092c8",
+      "sha256": "a9073823357e5ac085cde6ae98b3cc556c980f2310d41509ae41e677babc1e56"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "bytes": 122961,
+      "oid": "71765324735e8700e56674f28b9d376dc0be6896",
+      "sha256": "8cce6480107767e715fd9f637e2c1335710345980265e5203ad6a8e4d0d62138"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+      "bytes": 46199,
+      "oid": "cd6bb2dc3aacc761d2cf857ef0e7e1da63564d2e",
+      "sha256": "d717481ef9df7a50db95f73b918ab64d68ab337c386d4abafb9f1ea128567ce0"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+      "bytes": 79799,
+      "oid": "d5c900a52cf68fdf681d6a14ab2dfd3f17f27700",
+      "sha256": "f30f6114f212ec1c8986635b897ce87e971dc5c5d5988849b60c0c1125f6d1cd"
+    }
+  },
+  "final_unique": 565,
+  "full_module_counts": {
+    "test_compiler_system_promotion_gate": 36,
+    "test_external_validity_promotion_gate": 65,
+    "test_legal_ir_external_benchmark": 108,
+    "test_legal_ir_hard_negatives": 82,
+    "test_legal_ir_latent_diagnostics": 17,
+    "test_legal_ir_metamorphic_fuzzing": 11,
+    "test_legal_ir_semantic_metrics": 246
+  },
+  "history": "The external benchmark accepted three reassigned actions. The original graph comparisons gave full credit to 16 reassigned relationships. With graph code corrected, the expanded set had 19 remaining role failures. Both complete configurations passed all 565 cases. Counts overlap.",
+  "previous_order_retained": true,
+  "previous_unique": 504,
+  "runs": {
+    "baseline2": {
+      "cases": 2,
+      "errors": 0,
+      "exit": 1,
+      "failed": 1,
+      "input_pins_sha256": "5bd0423ef98283ca4ddf18c5cd41e217e930965a0e51f850ad2c3828c831527c",
+      "junit_sha256": "0e9184f09444bc3a2e6e340f4900b5ade26b3cb3f180292f35a835f3ecbab80a",
+      "output_sha256": "5b85ffcb779481f5530f24644dc09de59d2dbbe1076012ef1ddbdb5e5af0fc80",
+      "passed": 1,
+      "roster_sha256": "9229193386bd8f328ab2a30b859302fc58eea9a91f2419ae74c1549e6c67b962",
+      "seconds": 0.7156066820025444,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 2
+    },
+    "corrected61": {
+      "cases": 61,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "input_pins_sha256": "81dfac088581cceb499e346c73031ffe1288fb48feead2a76dc0e90639eb777c",
+      "junit_sha256": "b8da69734137716c5cc4dedbb31e66ae4ee6c649e8009099c630c7e929e9e680",
+      "output_sha256": "5723048d53b9ae147f9d9e021431bfffc7729b2a7d38354e54fbb0c7590950f2",
+      "passed": 61,
+      "roster_sha256": "b626ec0280853cdcdb76b3d19013a8dbcbb29af3e840dee985b8a0480c6bd2de",
+      "seconds": 0.8669832421001047,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 61
+    },
+    "graph-baseline32": {
+      "cases": 32,
+      "errors": 0,
+      "exit": 1,
+      "failed": 16,
+      "input_pins_sha256": "e066c00f01040455373f594ec6e8edb65669cc334539559d99a1a3f4d8cd25cf",
+      "junit_sha256": "f8fa46b54e0211fef3249a82d0d1ddaf2e2d68b76c9bdd524f63e09bc09180ee",
+      "output_sha256": "c120608e8b58708549e7f0aa76e2c1d1d5f0312a278a3108066b130086bc42c1",
+      "passed": 16,
+      "roster_sha256": "446ac92a771f881f108e812d54733057c9e467efcf73834ab51422bf6aa68443",
+      "seconds": 0.7158962090034038,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 32
+    },
+    "graph-corrected32": {
+      "cases": 32,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "input_pins_sha256": "75c54e838c0723c281d057ec0ae387080c98d9b08958c4e062b876c63be0a067",
+      "junit_sha256": "1006a5f13118f1700b048850ba4d7818e2b74917a02db81c664a7b32fcc23f84",
+      "output_sha256": "6ca43589334d390059cef89201f61d35ec2be30ccdef137afa17c3c07c40b6dd",
+      "passed": 32,
+      "roster_sha256": "446ac92a771f881f108e812d54733057c9e467efcf73834ab51422bf6aa68443",
+      "seconds": 0.5657103940611705,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 32
+    },
+    "graph-fixed-roles-before61": {
+      "cases": 61,
+      "errors": 0,
+      "exit": 1,
+      "failed": 19,
+      "input_pins_sha256": "d9d5ade6ce7300755c7343e22a865074d0723b2e999e4949b727b60c442dcbfa",
+      "junit_sha256": "193b0aedd09795fd38619a33ab522768754792fe00cce50b56021d0e981a2961",
+      "output_sha256": "af59c1642e1305c39a07755b7ef2b88d71cb5acaf880a4fcaefa2421afce74bf",
+      "passed": 42,
+      "roster_sha256": "b626ec0280853cdcdb76b3d19013a8dbcbb29af3e840dee985b8a0480c6bd2de",
+      "seconds": 1.1727581000886858,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 61
+    },
+    "isolated565": {
+      "cases": 565,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "input_pins_sha256": "95cd11ba528936f8ea8e4d9389c901ffe20d5bc924e3256b691cb8a3feae7719",
+      "junit_sha256": "1e175f695601c866e58d0e8092838d76006ed1e1dd3eddf2f6d4bbff86d86155",
+      "output_sha256": "1180e1812227df533ca96cb288005fa94fee0af32c8f87aab3d0738abcd3b5b6",
+      "passed": 565,
+      "roster_sha256": "8234a8a6bfc97dbe47cd82a222e07c47131d4590ef662783b1bc0c1866cf0134",
+      "seconds": 24.660522024030797,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 565
+    },
+    "normal565": {
+      "cases": 565,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "input_pins_sha256": "81dfac088581cceb499e346c73031ffe1288fb48feead2a76dc0e90639eb777c",
+      "junit_sha256": "8ef031440c00013b53aafdc3c9798b64ecc5501c5ad63eb11e95b79891e43aa8",
+      "output_sha256": "28647cecb1c0678835b7d33c067a87d2bc14b6ac75ff3e62c4acc65f05af0a03",
+      "passed": 565,
+      "roster_sha256": "8234a8a6bfc97dbe47cd82a222e07c47131d4590ef662783b1bc0c1866cf0134",
+      "seconds": 24.903149103047326,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 565
+    }
+  },
+  "same_ordered_roster": true,
+  "scope": "Legacy reported role and graph field comparison in the semantic scorer and external benchmark. Synthetic cases. No evidence of source correspondence, reviewed interpretation, model quality, proof, or corpus admission.",
+  "task": "LIR-23"
+}
