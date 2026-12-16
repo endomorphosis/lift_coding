@@ -1,0 +1,32 @@
+{
+  "accelerate": {
+    "base": "bc112d2cb254a16fe50b2ebf523233bc365e0d7b",
+    "commits": 2,
+    "local_documentation_gates_passed": 4,
+    "main": "7892c2b828d259faf0c1f45eca74f2744b5f781d",
+    "owner_local_tests_passed": 11,
+    "server_bypass_reported": true
+  },
+  "datasets": {
+    "base": "11883206f44d8da84279655a8276c13c801fdd33",
+    "bundle_sha256": "c5d4998200e093d8d844bba59e938b1e00bb09e7180a1386989a8b1ff96e10a5",
+    "hosted_ci_used_for_qualification": false,
+    "main": "9e04e683f4b3771e349a3d6419fadc4d36054c76",
+    "owner_local_tests_passed": 460,
+    "qualification_sha256": "4fa3624b6b108bd9c48677ebec85e7daeca66ae894093cbdc67dad650476297e",
+    "unselected_structured_tests": 101,
+    "verified_bundle_commits": 18,
+    "verified_changed_paths": 109
+  },
+  "private_fixture_archive": {
+    "authenticated_readback_bytes": 2038371,
+    "initial_fixture_files": 2,
+    "prior_private_revision_retained": "90ec1c84cbc11ee8c77d66bb339a8357c811655a",
+    "provenance_files": 1,
+    "repo_id": "Publicus/autoencoder-decoder-checkpoints",
+    "revision": "28a50ed2b1bd28f32086a4b7d92800de724c14b0",
+    "statutory_or_production_qualification": false,
+    "trained_fixture_files": 8,
+    "two_failed_run_paths_removed_from_current_archive": true
+  }
+}

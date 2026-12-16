@@ -1,0 +1,87 @@
+{
+  "anonymous_verification": false,
+  "files": [
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 166925,
+      "git_blob_sha1": "1fa171acbcdd95bf7b355c8f69845721e28dfa24",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/index-verification/cases/test_reviewed_checkpoint_repla0/reviewed-joint.json",
+      "sha256": "b6b7bed24bac45f3a2c3d1b55266b918367884d5d8ba1686f7cce2f7307c5e2f"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 260897,
+      "git_blob_sha1": "05122e84be994ff0652936dcd8ed43883c848879",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/retained-joint/cases/test_checkpoint_roundtrip_and_0/retrieval.json",
+      "sha256": "6dff6a0a5d444659b8eb4d07ffd0e0d8dd20d3ff417605eadcdadc3e4308f493"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 296724,
+      "git_blob_sha1": "7e752f407c9b9ae6100f20c427e278fcf65685a8",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/retained-joint/cases/test_reviewed_checkpoint_save_0/reviewed-retrieval-v2.json",
+      "sha256": "649010fc6bbe9bd25137cabe4967c36db00eb15ea592d4ffd5380f4806fd9b42"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 167108,
+      "git_blob_sha1": "2ee1d21f9279c965a9440a5f88d49347b9b58bec",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/retained-joint/cases/test_reviewed_composed_v3_fit_0/composed-fixture-checkpoint.json",
+      "sha256": "4527aca66801543646a4c6f084b4fcc27266040713702e99925eaac2f1f74c06"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 167108,
+      "git_blob_sha1": "f70ac0ce599570f0e8bd7cdbafe288c02555e123",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/retained-joint/cases/test_reviewed_composed_v3_fit_1/composed-fixture-checkpoint.json",
+      "sha256": "5a19e661560559cbdcadb377983c9d9cf3cc060a9bee8c5f7470f2c0081605a8"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 166895,
+      "git_blob_sha1": "8184e9a1f72b0138f5d375be95a54e182c41650b",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/retained-joint/cases/test_reviewed_mixed_v3_joint_u1/reviewed-joint-v3.json",
+      "sha256": "627532e35350b5d8b6efe257c3196acecab558c4962740057b4b669a71459146"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 188513,
+      "git_blob_sha1": "d830f0bf1f65968209d26f2caeee6b1e75552357",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/retained-joint/cases/test_reviewed_v4_tiny_joint_up1/reviewed-v4-tiny.json",
+      "sha256": "f7a30a8c37c938c0c98ceb4324b77b87635528583a42a4770de19badc5e545f6"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 261171,
+      "git_blob_sha1": "12eefc1f187b68b71ef214b04d9d5ecbba620c50",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/trained_fixture/retained-joint/cases/test_selected_legacy_port_does0/selected-legacy.json",
+      "sha256": "be920c9a9ff41342f26bc49f9b6ae673d0e4372ba994e67be2a6026c857a130b"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 166898,
+      "git_blob_sha1": "e5a86877b0de8641aa14e75f6a4ac8ea74756170",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/zero_step_fixture/retained-joint/cases/test_reviewed_mixed_v3_joint_u0/reviewed-joint-v3.json",
+      "sha256": "df482e0b15f1aec2e8808f7c26c04176b1d67bcae7d9947ea508c4bababf7896"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 188515,
+      "git_blob_sha1": "e13681329f1d783d042875d8ffee84d6da99d0ae",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/zero_step_fixture/retained-joint/cases/test_reviewed_v4_tiny_joint_up0/reviewed-v4-tiny.json",
+      "sha256": "3a35fcb985f5faf4256d2c9a60e4cd049b14e8870935c92fd055793a30c5f3e2"
+    },
+    {
+      "authenticated_bytes_verified": true,
+      "bytes": 7617,
+      "git_blob_sha1": "9c79718c0f17285a73f4c95bbbd36500f2f97c19",
+      "path": "experiments/20261216-reviewed-retrieval-fixture-archive-9e04e683/fixture-weights.json",
+      "sha256": "596c81627b4cd08e166fc5f346933dbb225d41f4df54e9e48bb24c4c07149197"
+    }
+  ],
+  "manifest_sha256": "377e201bac5c577d1ed312f8f5214493d9ac811b6c7a8467bf050d23b53de872",
+  "repo_id": "Publicus/autoencoder-decoder-checkpoints",
+  "repo_type": "model",
+  "revision": "28a50ed2b1bd28f32086a4b7d92800de724c14b0",
+  "verified_bytes": 2038371
+}

@@ -57,3 +57,16 @@ and owner-input recovery documentation. Eleven affected local tests and all
 four Documentation Gates passed locally. GitHub accepted the normal push and
 reported that its expected `documentation-gates` check had been bypassed by
 the account. Qualification for this pin comes from the local runs.
+
+The Datasets parent pin advances to the independently restored 18-commit
+reviewed retrieval bundle. Its 109 changed paths match the bundle tree, and
+460 selected tests passed locally. Another 101 structured tests sat outside
+that selection. The [source publication receipt](reports/evidence/autoformalization-publication-followthrough-20261216/source-publication.json)
+records the two repository tips and the scope of the local results.
+
+Eight trained fixture checkpoints, two initialization checkpoints, and the
+original provenance descriptor have exact authenticated readback in the
+existing private Publicus checkpoint repository. The current archive excludes
+two failed-run records that were initially staged in an earlier private
+revision. The records remain recoverable in that revision. Fixture outputs
+carry no production training or statutory qualification.
