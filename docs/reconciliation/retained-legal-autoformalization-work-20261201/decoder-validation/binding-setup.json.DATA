@@ -1,0 +1,153 @@
+{
+  "coverage": {
+    "existing_real_owner_fixtures": 5,
+    "inspector_spy_tests": 62,
+    "new_in_both": 67,
+    "normal": 303,
+    "overlap": 131,
+    "unique": 1783,
+    "workflow": 1611
+  },
+  "datasets": "418b40762d379330e6141172a14b10dc9394c754",
+  "deployment": {
+    "approved_binding": null,
+    "configuration_installed": false,
+    "decoder51_selected": false,
+    "hosted_ci_pass_claimed": false,
+    "resource_grant": false
+  },
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "bytes": 80606,
+      "oid": "d801aeb37426a5ef138ca6129d084f62ddb343c1",
+      "sha256": "6db781cc54d4e4bc05a691f1b94302351da5f33be54bf969927a5cc557ee8425"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 254167,
+      "oid": "ccfcaecfd453c8f135263dffef4c17c2c9bddf44",
+      "sha256": "225c9a1a700c66ea3704beca92366ec9f577efbdfa64005bfef61f9d99c4ecd9"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1296723,
+      "oid": "8f067ea8a366506840e3b7c3eb1f0b7c126510f5",
+      "sha256": "3051e6ecb254d4f0d9cee4512a9b5226bf5877e5f57f5d02ecc9ad9deffb5c7c"
+    },
+    "scripts/ops/legal_ir/run_owned_validation.py": {
+      "bytes": 265265,
+      "oid": "d06b830494ea717a4e7411f3630a51a2c0d86f28",
+      "sha256": "3450058bd300136ffe996c05871f9b840a2053d3df20dffc5b8306cde1d36606"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_binding_setup.py": {
+      "bytes": 15762,
+      "oid": "3ebe30b19593617e42be0420b975349cfd39b0cd",
+      "sha256": "19a42faa0e45ec7246ebaf460b19c565d099acc863d9a36d8dca3fa6a95b85f3"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py": {
+      "bytes": 715181,
+      "oid": "367310f99efb4a6fc216d21fb33061f178e45cd5",
+      "sha256": "8c1497b2517df3551d1a2b1c1c1e92991f33e5eb9c1f82d15b32cf7d317734c5"
+    }
+  },
+  "local_checks": {
+    "before": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 1.7203914319397882,
+      "errors": 0,
+      "exit": 1,
+      "failures": 1,
+      "junit_sha256": "0fcd93e13dedb06140a8f3780fbe07a48d666f5860b4753a5882984010f52d5f",
+      "ordered_ids_sha256": "39825fb45610426d8f892189827a8e5c981691bdb46d9ae27a51e3c52a20da62",
+      "passed": 0,
+      "selected_sha256": "e083bcc85dad1de13a5a125f528ca259b53d59e1971d193bc6a09dc0d80ea546",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "5edeb508c5531ac46baba7351c17007f00630349bc42e683ffae9f5fb5d6616e",
+      "unique": 1
+    },
+    "ci-setup": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 52.78548334806692,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "0e13d13b974aa0c09a01fa4700c270b8baca29eeb1cd5a268d01ba43361e642a",
+      "ordered_ids_sha256": "36d364120e28c89466a5114334f7696df3a1f933513687c35b7d8298f0706b56",
+      "passed": 1611,
+      "selected_sha256": "60ca4a3921d563a03a9719acd79318cf016dbfb08dc9bc3fd961293154d3a5ba",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "162888639901bf34490b5e741a18130845063cb2f31124faeb0cfec391a3935c",
+      "unique": 1611
+    },
+    "fixed-regressions": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 2.122124166926369,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "56358dca0728a6c6150fa2e01477786d7fa0027ae6ce4ffdf5e38a01679f26b7",
+      "ordered_ids_sha256": "59c7e00dc9e4e7b06cd13a3c06ae4335c7fabcac205f17bde40e0ec60bff7c69",
+      "passed": 14,
+      "selected_sha256": "edc0a90b1e51d2ccb610928e32340b142618359aeaf2f876541839cc2f41b761",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "170fcab36d22433c061987c39e31e969389d2e738d73e5e30eadf483324c3289",
+      "unique": 14
+    },
+    "normal-setup": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 16.16441999899689,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "cd8dfe548fd9f1ba915e9a4cb0893258b5076381bae557697522edeab2c70c15",
+      "ordered_ids_sha256": "57e0b33e4c826bdd46af16938a9a4fdf3d3028539feff40e47c83a8376f95448",
+      "passed": 303,
+      "selected_sha256": "2749ca54858e0c1fa0673e2a273457128db6da3c6da5f7121926d016510f4f4e",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "9b0cfe62266c6e5d2a84e32283962cd6b28e4043d980fd9a7c848c2533ce15c8",
+      "unique": 303
+    },
+    "proposal": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 3.574241658905521,
+      "errors": 0,
+      "exit": 1,
+      "failures": 1,
+      "junit_sha256": "5535963b300cfa799910f9d69d8ce5b57bb8f784d2d598d7f322a7b6cf3a56a0",
+      "ordered_ids_sha256": "50d0ae3461d647f2a7274d83174ac274a8178a1ff8baa5230c3f67252d280792",
+      "passed": 58,
+      "selected_sha256": "f86cbf402e69698b89631cb1dc49a5dd9242b25b10a20de7d3be502e17a392e2",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "5d3152904d54b9519ead332ffb5a8d2b22d714d62fcd0427b98bde29d12d303c",
+      "unique": 59
+    },
+    "setup-regressions": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 2.37084374204278,
+      "errors": 0,
+      "exit": 1,
+      "failures": 7,
+      "junit_sha256": "74a306b6dc3e78b353b9071fa9ddc628e41c53a7b16a3348940a1033c31960e4",
+      "ordered_ids_sha256": "59c7e00dc9e4e7b06cd13a3c06ae4335c7fabcac205f17bde40e0ec60bff7c69",
+      "passed": 7,
+      "selected_sha256": "4d8aa9a4b593d64fb4fa282d2d176ba7291ba43ffe1ac0fadfa33503d9f86793",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "5eb5ea01a2934eec7355678d5fe8e0d549a84e6857b3d41e94ec9eaf05d1676c",
+      "unique": 14
+    }
+  },
+  "observations": {
+    "first_proposal": "58 passed, one real-owner case failed because a fixture output had a group-writable ancestor. Used a private protected output directory.",
+    "integrity": "Two existing identical-write and lost-response checks, two ledger type aliases, three changed output controls failed. The same 14 cases passed on the successor.",
+    "original_cli": "Unrecognized --write-binding, one selected case failed."
+  },
+  "parent": "5ad87c50e77394cbf3ad0f1427a7521c94e88fae",
+  "prior_proposal_sha256": "72bb6c7d1f0d659d7c530e75eac943c5070b78ee5b73330aec47d4b0095be41c",
+  "scope": "The existing validation CLI checks independent resource expectations, publishes a complete private V1 file and recovers a lost response only after fresh live checks and exact-byte verification. Approval and configuration remain separate.",
+  "verification": "Both ordered prior rosters retained. The same 67 additional controls passed in each. Fixture resources only. No live setup, scheduler initialization, job admission, model run or legal approval.",
+  "workflow_sha256": "6db781cc54d4e4bc05a691f1b94302351da5f33be54bf969927a5cc557ee8425"
+}
