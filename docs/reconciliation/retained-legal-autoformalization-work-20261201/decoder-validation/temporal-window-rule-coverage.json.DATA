@@ -1,0 +1,125 @@
+{
+  "base": "5b0a3b0820585c8b5ed5096f53e1b06ce17885e9",
+  "datasets": "d93b9584c60519f8dc62fc5d5101fd8e05113803",
+  "files": {
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 249272,
+      "oid": "789cfb7598a75d581f4a132962a84e8d6e6d0c29",
+      "sha256": "daea4867514c09645c023767570ff435942b2f87c7f2e8d29a8ebca0a70a6ea3"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1284739,
+      "oid": "ebad0eaec9ff4c1ae0ff3d7047c901e6ed36f104",
+      "sha256": "49f8d418632a498b4fa0c809fbdbdf8b5dbe1fb5fae07882863ad5242f94e1e0"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "bytes": 121581,
+      "oid": "d4bfe74bf9dd30703b01768b43485dcc3203615a",
+      "sha256": "739ebf76c653cd6fd2fc8cf1febaf43657339444559761030ad2f83617b0aa9b"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+      "bytes": 67779,
+      "oid": "80aafc03cd14e997f5fa6806e99c4823691bd9c0",
+      "sha256": "1da5d98160df35c83be94478ad42a15d15f786b7aad5129f8e9f91ae6dcb7c3d"
+    }
+  },
+  "final_counts": {
+    "compiler_promotion": 36,
+    "errors": 0,
+    "external_benchmark": 104,
+    "external_validity": 65,
+    "failures": 0,
+    "new_metrics": 20,
+    "original_metrics": 142,
+    "skipped": 0,
+    "unique_passes": 367
+  },
+  "method": "Offline local pytest -c /dev/null --noconftest with explicit root, isolated scratch and cache. Existing complete semantic-metrics, external benchmark, compiler-system and external-validity promotion modules. No learned model execution or native compiler result claimed.",
+  "observations": [
+    "The published scorer failed eight of 157 tests on swapped temporal windows. The provisional correction failed five of 27 temporal controls. Parsed values alone lose field names, extra limits, trigger words and repeated rule counts.",
+    "The final rule signature uses normalized structural fields with multiplicity. It excludes metadata and identifiers. Existing global diagnostics and unsupported-input behavior remain separate.",
+    "The last run strengthens the five newest test controls with explicit perfect scores and promotion assertions. The same 367 case identities ran twice. Only the final invocation counts and its 205 downstream cases overlap an earlier qualification.",
+    "This checks reported legacy rule fields. No substantive legal review, model result, source-faithfulness claim or proof follows."
+  ],
+  "patch_sha256": "7fe8ab9f186dd7c94d4188b66eb5e11858a4ce21e7383e3c817d15fbb2c28edd",
+  "runs": {
+    "before": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 8,
+      "inputs_sha256": "a0b98948f2dafae684c77d808bc61974a794cf0cc8f39abe94a9480eea679421",
+      "junit_sha256": "c20f9915b62a4e718f972bb4f72dc16d9c2198cac3722f92523f27495138354f",
+      "output_sha256": "6bbb722a815940ef49bcf86838bfd323e7566f5e795594db97422aecd0c34f50",
+      "passed": 149,
+      "roster_sha256": "ec95d2787b1c0c3105de432090e6912ad3f6ba329c2199efa8d6260a1e349aca",
+      "seconds": 14.291356667992659,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 157,
+      "unique": 157
+    },
+    "candidate": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 5,
+      "inputs_sha256": "00b3a023de7d3885f86d08d9de8dc55f3dc93b432594b85abfeae6549dc25f91",
+      "junit_sha256": "93cdd7d6a4e37d2e48bdd16e53f8922e81ee22f915c6174e2c86293fa7113d7b",
+      "output_sha256": "dde8df9713377e6342d7d71d958efd305f4d73810aba97e926af48eaed937b64",
+      "passed": 22,
+      "roster_sha256": "efe8f3878daae663a7b40f4a1d8b191ff8aa5db9a98cd114d64113a71a7634f2",
+      "seconds": 0.4016711600124836,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 27,
+      "unique": 27
+    },
+    "final": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "ad47797d9713f8bdd1f0aa23445fd9dacb92d08ebe495e28828e0f54b3bcfc23",
+      "junit_sha256": "35f52c33a34ac58b45ee01127096e2d0c76641b467bdec2f8c65b414702327b4",
+      "output_sha256": "d2a441f9bf321791cddc5e28b135ced1d64ede2588fa2ba1329849240193b161",
+      "passed": 367,
+      "roster_sha256": "44611faa764a5f414450c6d6082801776aea385ba50bf52c1d853531d61697c2",
+      "seconds": 16.101204287959263,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 367,
+      "unique": 367
+    },
+    "scoring": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "1f0219dfa3e47e9f7fb2fdbb2b8e802d1452f0d3cfe222004e24d275f40e0a56",
+      "junit_sha256": "757cf9620cd6e01bffe2aad1ac124ca52bbd4039ffe3d1c7ae1d4907efa26d92",
+      "output_sha256": "218f566ec16ea189226850209ca40620a839c11877b940de0f98fbb3cd0f198c",
+      "passed": 367,
+      "roster_sha256": "44611faa764a5f414450c6d6082801776aea385ba50bf52c1d853531d61697c2",
+      "seconds": 16.556880561984144,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 367,
+      "unique": 367
+    }
+  },
+  "selected_input_sha256": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": "7f4829bf73a21c93ad83bfd493b89526f2d16c51d9fc95c60a3e007690500ab2",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": "5d118d78779d6c1068815eb95013a5c252ad0d5c5f19865267a6465ff2b2d6e7",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": "ae0826227d77223f880c54c27f59677af02b1b019be73d253efab51baa0db2c9",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": "739ebf76c653cd6fd2fc8cf1febaf43657339444559761030ad2f83617b0aa9b",
+    "scripts/__init__.py": "8bae0240c318680619db09765fadb6f8159d857d1ade30d030148a24da0c585e",
+    "scripts/ops/__init__.py": "4c9d3c43d6e3f9cf1ef247346a713679a5a93f3c4c47345ad8e2780983132a5a",
+    "scripts/ops/legal_ir/__init__.py": "f01f69ade8a699c97cfcad8ba04a79fab4b219f4ac39e3b5a47b0d4a8a4426c5",
+    "scripts/ops/legal_ir/hammer_leanstral_rollout_gate.py": "5e74ce8241567f7ea3b9df9b59f41122f6f3c0d2cf3777a140ecc6a61f8e1f81",
+    "tests/fixtures/legal_ir/external_expert_benchmark.jsonl": "fb9a76552e2b938369d93d73a2a25aa76a963101cac96fd487a246bc43c54971",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_compiler_system_promotion_gate.py": "4384ceef5a8d2655d395aace8277572807a2c3db0714ab6783b4fd176e1f4e52",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py": "43310794ed521ea27d338082fd15971633e88c59a71afaafcedf6b6007d23d8e",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": "0cad3793f3935694887f7c92811a7ad46e6198942fafb577cd327f98496cdd61",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": "1da5d98160df35c83be94478ad42a15d15f786b7aad5129f8e9f91ae6dcb7c3d"
+  },
+  "tasks": [
+    "LIR-23"
+  ]
+}
