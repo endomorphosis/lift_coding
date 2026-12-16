@@ -1,0 +1,647 @@
+{
+  "repository": "endomorphosis/ipfs_datasets_py",
+  "commit": "46cdc600415b05da82ee8ee03b9c4a0c1df66a18",
+  "base": "4cdc2d7cac240513edefe77bb49c799c4648d10b",
+  "tree": "755be86eba5c27a063cdaf8e3a05b31fbf102044",
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "original": "df3b87326b2de76c1be29dab4396415aae3b2515",
+      "blob": "e55cf6b18d2ddc5fb2fc90e1007e0f47e0abef17",
+      "bytes": 86417,
+      "sha256": "1ef95b1733a750a0de4951a0c1b8457f80d4db34ea251e1aa45c7d9df862ebed"
+    },
+    "ipfs_datasets_py/logic/CEC/native/dcec_integration.py": {
+      "original": "6306716e4d0bc35c7952629f55aaf0ef53737027",
+      "blob": "8dfb474b4e3071927ce07d0f1faa263bf0858c51",
+      "bytes": 20067,
+      "sha256": "a05d80b0ed2cea6559803b48d045b1faa76c1a26b5219640235cb3cae9c36c8b"
+    },
+    "ipfs_datasets_py/logic/CEC/native/prover_core.py": {
+      "original": "b3590dc29697ae91c1c219efecd9870a0408a6c2",
+      "blob": "39de5cab82a63c4b3349f5e0e80fa67b3166009e",
+      "bytes": 18707,
+      "sha256": "c925324fe7fb0bb9a12a18bb0dd9b82cf375cc87f37c806ed3d17acd405d2f66"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "original": "187954c60e5cd92b9b5ec5e436848c364bc9a3b8",
+      "blob": "5e6383ced5136794f66f09787cf34aead45a0aa5",
+      "bytes": 260579,
+      "sha256": "fd979d5bf6ec9fbcd57aa6766f1cd04d97a42bdca25d807b5d29c6f69c6c1913"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "original": "75d85e5b2d57e871b36d99ee5be3ac9be5e3e6b0",
+      "blob": "70370a7eabcd86564a765af34c369a5e64513e95",
+      "bytes": 1305043,
+      "sha256": "abcf77bd20bac6bf1a89e473dca6e03739855f8488693197dc603d1cabbfd2dc"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_span_conditions_fullspan_training_v1.md": {
+      "original": "bc4cd8a5498548ea790d9ca65a2750d19e3f1326",
+      "blob": "7ab8f07552f82836644111985e8339bc5c8e4523",
+      "bytes": 49257,
+      "sha256": "eacc791dd9fa2918e06995e2c5950ec9b2193e45feffba75d7fa30b0ffd940c3"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": {
+      "original": "0db50f0a30682aa4813e83454474d490e7aeccd2",
+      "blob": "401373f5bf2b8ba28c702fd11fe4de40130e47ac",
+      "bytes": 220645,
+      "sha256": "cee9bf7875f2b07e3ebc5829c9f9f6817b29ea05b7d919561e2607af6fac4aac"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/hammer.py": {
+      "original": "8ad360a063308e39fa1a4ba095abf79eedce06c3",
+      "blob": "50a8c5f6b974351f7f5bd523de49f3d95b013ea8",
+      "bytes": 45624,
+      "sha256": "432b69ffa13a8a6a9c485ebb4f14ff459850efbe853136d9791bab62259fa134"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_hammer_coverage.py": {
+      "original": "09cb2f53748a258a974a6548cd01af0a44cc7462",
+      "blob": "278baf9f7728827bf884c2aa094c370dd7e291cd",
+      "bytes": 51655,
+      "sha256": "f3bd0a3d5d42ca7674c9363a55ed1e65b1f353eb45e5d170e9dc763f229b8d99"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_carrying_artifacts.py": {
+      "original": "20f83fb4a740c8f7c0b96277322b51daadba1b03",
+      "blob": "594fa720611b1fd5f5658632ebb6955eeda862fc",
+      "bytes": 78091,
+      "sha256": "b15f2034606ac0cecf4c4f607fead8aca68a6ebda2e45c9e58529dfe8dba527f"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_feedback.py": {
+      "original": "a306aa51b8ad90840df6c74d3511f982caa787fc",
+      "blob": "3fb6c860822002f5a3dea86f152c4b99c50a8210",
+      "bytes": 78168,
+      "sha256": "0af197ef6c5bb34d1651f8c227bbb2c1f3565a17187544e28c07dc4b39cf1a27"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_router.py": {
+      "original": "9635b8c241cd778982caae54a6c9aa0c5e7736e1",
+      "blob": "fa1f58c7b2f86dbb7e1f6e51c4a685d40053035a",
+      "bytes": 57437,
+      "sha256": "72a338d42859a052d321a6b1eb7d6f415b2d4f8cf572ace0950ee6063b8259df"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_roundtrip.py": {
+      "original": "dd7115e4b107096587c8a96188e70106235622a6",
+      "blob": "2d7ef9e03ff769dbf38d10b21b4f427cf5903422",
+      "bytes": 29138,
+      "sha256": "ad915b36679c0942e20d5283433a0b2084d7f9357edd70077f7c7833dacf1ec3"
+    },
+    "ipfs_datasets_py/logic/modal/autoencoder_loop.py": {
+      "original": "12dc7b0cad27d3db063f7d7478df0d3969df0b96",
+      "blob": "9774449ef96f258eefa18adb3c0f371ffc6fbb08",
+      "bytes": 43087,
+      "sha256": "688373e55f2a3dacd1333954ccdf059321a765417886fb4e707178fe5ebfcc90"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral.py": {
+      "original": "2f9336f279fc026fec8a5430f843923d25c1fabe",
+      "blob": "1d0308a17032f5923932d2776f1a36957956d80e",
+      "bytes": 120325,
+      "sha256": "1646da06613b40196c185f0535dd2951f0aafc663a91505f5e7c1febe16120f3"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_theorems.py": {
+      "original": "761e14a11bbf9f8d670d56a47e1371d2af582a85",
+      "blob": "670e59f748dca67de197b60df48b197caba2e999",
+      "bytes": 39465,
+      "sha256": "985c0016e85d1e47d0657b7d256ce1d630ec9a975b1c92bdca31c671207820ef"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_verifier.py": {
+      "original": "fcec00b75d96d08d9cc377db163d0193db3e91a2",
+      "blob": "77e5a17e47e786a9603bfe63cc7b8824a22b37a9",
+      "bytes": 82989,
+      "sha256": "a441cd7b71933849343e3863430c7c09c8ced1d9823e54b2b383be9c371ab1fe"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/formula_generation_metrics.py": {
+      "original": "46d24b25b3febe56e395a02f1d6f659be0760d3c",
+      "blob": "efc0916913f88a9af80a274f73230f552cc0b037",
+      "bytes": 51814,
+      "sha256": "36140fd72950b47e7ccdb6ccdccc6372efbd24daa1072fc4fce2faa6576e6334"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_feedback_ablation.py": {
+      "original": "ec28c41fffdb7013d8b73ccc2ba70f1231316019",
+      "blob": "5ffd9fcd37bda997fd08c426bffc8c9fb85e4261",
+      "bytes": 43409,
+      "sha256": "9938128afa448314c996972349d908a401f2d52944b636fdf0e3e9185b94314a"
+    },
+    "tests/integration/logic/backends/test_kernel_backends.py": {
+      "original": "6814596a87d923190f8bc60d19b6d7445ff82c22",
+      "blob": "a0c2628c02575d0117b7ed7ce18c9a9a25717857",
+      "bytes": 168684,
+      "sha256": "8f88b462bcfb0bc0b6fe235fb3ca9e8be4754e2cbfccfd054ebff1ecaeecc343"
+    },
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": {
+      "original": "e106000555c54030f4e93f35a78a9e77cf579a7f",
+      "blob": "e7a83b6725942a289949eddd1e7b24e8f1bacc54",
+      "bytes": 349145,
+      "sha256": "0a97fcd4ab1fc67c9ab7e0375c6fd983c6c8e4432dee600f5fb1d6ac54cd4cf8"
+    },
+    "tests/unit/logic/integration/test_legal_ir_hammer_coverage.py": {
+      "original": "282e40c923b7adce1100851432315f7e3a2a07e7",
+      "blob": "c3fcbdb7a8fb2cf3ed83f479a854ff31320035fe",
+      "bytes": 14138,
+      "sha256": "32b3b6af3047e3f4544757208b378ac82a0c32d79e7d20692cc88be71f7e5125"
+    },
+    "tests/unit/logic/integration/test_legal_ir_hammer_translation.py": {
+      "original": "0fe3f4d1d3fa35d49a04ab52d0ebe3a47bea839b",
+      "blob": "ea37fd26bfa1be96a530d0c771b6a50535dbd4cb",
+      "bytes": 14985,
+      "sha256": "cc4c4865710f16f885800703363d15cab958b126cecde2488c1becf09fd805c2"
+    },
+    "tests/unit/logic/integration/test_legal_ir_proof_carrying_artifacts.py": {
+      "original": "62df8a252cf05d1ddf896f717888f00dbcdcdb4c",
+      "blob": "207ac934b6619273b8a5fd98c2f35c136be9b2f1",
+      "bytes": 21834,
+      "sha256": "f3f198e252d28eb5d700e41c0fd89d8cdb36aa3db4b8d9955cc8d4b9614becba"
+    },
+    "tests/unit/logic/integration/test_legal_ir_proof_feedback.py": {
+      "original": "facfb2f7be664c678a58b6e37f1e2e96bf4878ae",
+      "blob": "46e3f7d75b9ca32beed5cb2caae2db93a879cac2",
+      "bytes": 38934,
+      "sha256": "4bcb16c6910945610193e987bc4e7a085ce7f4e7ea6cf400d0d32cf0c3d70075"
+    },
+    "tests/unit/logic/integration/test_legal_ir_proof_router.py": {
+      "original": "58284ef47810e01a2e626f70de7d4b8a1591851b",
+      "blob": "e5c5f5e2ed9b1afbf9b1f18a060ad4efaf1b051b",
+      "bytes": 24936,
+      "sha256": "e4331519317188a9174cc0e6e528b7203e7e92a75fc49a48320b62e9c9df0c5a"
+    },
+    "tests/unit/logic/legal_ir/test_semantic_recompilation_gate.py": {
+      "original": "1de5ab05c601d5c702ad21e63227fd65a023c44e",
+      "blob": "4ba3a37e93b9cb1323339400a8d18d059af414c8",
+      "bytes": 21638,
+      "sha256": "5baf3156b48ab45c19c1c650de4dff3e315e8efdd80feb7304e255aca9cb70a4"
+    },
+    "tests/unit/logic/modal/test_leanstral_audit_verifier.py": {
+      "original": null,
+      "blob": "c22b3e89e15df2f5396cf3799c3e8a7608a2c45e",
+      "bytes": 23273,
+      "sha256": "bcabfe656fc0620dfe192bb9f1dcdb933b047774881d040041d6db016ec5d008"
+    },
+    "tests/unit/logic/modal/test_leanstral_hammer_candidate_schema.py": {
+      "original": "6ef2817c007e006ca7ab8cbe98e05d56e87f6921",
+      "blob": "9833581549aa22fb8a1a657c5ff0a5cbd847343b",
+      "bytes": 17100,
+      "sha256": "ca7a779e1c9cabad1ace7141adb68b91e0fa8ab97ec06e0890160f38819ecdac"
+    },
+    "tests/unit/logic/modal/test_leanstral_hammer_verifier.py": {
+      "original": "e099b3b9f0bc799521031db05055c3dab20ceb7c",
+      "blob": "18892678f912a5e97afe85594671012482576ff0",
+      "bytes": 15677,
+      "sha256": "1552a4898c02fd5d5052372cd88359492a2a8a7a9872607d018a6eef79a2ee49"
+    },
+    "tests/unit/logic/test_formula_generation_metrics.py": {
+      "original": "5a93beecdcbe0346821fa5edc8b86fe328c26e5a",
+      "blob": "8fa9e818468799949975f31721cfbb5fbc6335fb",
+      "bytes": 72801,
+      "sha256": "4c3791532677af0743ba95e25add5fb54ed64e667436adb229ed60a74e3de361"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_proof_feedback_ablation.py": {
+      "original": "57ef63daf94a901365822cddb3ea1054fca2646c",
+      "blob": "2746fa43d0ac57d4547945a0e2e36d8c7f9bc9a7",
+      "bytes": 14451,
+      "sha256": "cd357cad3616dbc36d52c1bc812e49e68f1706ac755d897e1d9bf771dd9bed98"
+    },
+    "tests/unit_tests/logic/modal/test_leanstral.py": {
+      "original": "f120375a20bfb4ed966e37cae252b3e0c03aee72",
+      "blob": "53061c356e27c661b176e9ef7d938ca705062fb3",
+      "bytes": 10663,
+      "sha256": "8267d611f7809ae7bb603273c582f67dde596e1f840d260e11db3e5f5ee1ef5c"
+    },
+    "tests/unit_tests/logic/modal/test_leanstral_theorems.py": {
+      "original": "3786715fda0ab0ae5f85ad5d65e73f25efc9afc8",
+      "blob": "6f1beac859b83e9e989b6c25b5441166dfb529bf",
+      "bytes": 8203,
+      "sha256": "d20bbf9e08b9b845b5519589217519adfcebf5c20250038ed7cd077755c8e4e3"
+    },
+    "tests/unit_tests/logic/modal/test_leanstral_verifier.py": {
+      "original": "669b1f441b1c7cdb31259f14fec752c0bb39715b",
+      "blob": "4e588ad555a744ca9d5aa2689e5785a68b3e388f",
+      "bytes": 23831,
+      "sha256": "e05d68f38d0c0b9ad083bb05c6a4e0fe13b0291f24a8047d5ab86ba77364c1f3"
+    },
+    "tests/unit_tests/logic/test_phase4_integration.py": {
+      "original": "621b49c9322b5e0c8f0056f4da0889635c092a37",
+      "blob": "843daf8e86ffc81eb719a7d821c24545763f9282",
+      "bytes": 15850,
+      "sha256": "93d705c427cc26f16cb2b0ed6b46f30479b489567e4162d53927a1d5ebed4a9c"
+    }
+  },
+  "checked_at": "2026-12-16T16:11:20.229537+00:00",
+  "tasks": [
+    "LIR-14",
+    "LIR-21",
+    "LIR-22",
+    "LIR-23"
+  ],
+  "coverage": "Local checks of generated Lean, source replay, typed inference, feedback and evaluation on software fixtures.",
+  "applied_inputs": {
+    "cumulative_candidate": "70472db50cb9c32f3cdf161a50b7fcd7de3ce1b28cba43d264914a7d0a7fa2a1",
+    "candidate_receipt": "2db035ca9fdb15b52c174b375178ebbeab90461a0763e9d210d04edc2cc48909",
+    "superseded_candidate": "70f1d89b",
+    "release_source_version_patch": "26c5671e453df6a05fe5c7349e6c64599e07c54d9cf80ffff8c8b21cfb48af4b",
+    "integration_patch": "b1d046ddefa8918600967155406d4316c79a1918d8916d27a28fb65c5bc3d5b9"
+  },
+  "local_selection": {
+    "distinct_passed": 3651,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "overlap": 582,
+    "identity": "JUnit classname and case name including parameters. The normal subset shares 582 cases with the feedback step. Earlier runs are excluded.",
+    "scope": "The contracts, feedback, roundtrip, native and namespaced selections follow the workflow locally. The release selection covers the three affected test functions in the existing worksheet shard. Ordinary pytest also exercised legacy caller and owner suites.",
+    "groups": {
+      "final-cycle": {
+        "tests": 1105,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "c87fdc10776210e1da7b10021d50b792d0dde720151394f1d5ea980a465a64fe",
+        "order_sha256": "e766648385c4eb745a4e4f4dfc2eb5c3d9babd86732742a22a42dd55195a3ca1",
+        "terminal_sha256": "d4b136cd6e32c8d9605dd62cd6af31b8b747e856956b254bbefa4707fb6cab7e",
+        "normal_configuration": false,
+        "native_lean": false
+      },
+      "final-feedback": {
+        "tests": 839,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "7252bd41cbf83297cbc6321b79a5fc466a9e5d78b18d3857ee2f360dd1b58b74",
+        "order_sha256": "e22252ed68b10e5610b66dc900d93cc78c2c8223369d5cf12b638928417636c7",
+        "terminal_sha256": "4fe0f2f11c161f500855eae3616ce8fcdb276c69dd16088dedbd479ff5db7d59",
+        "normal_configuration": false,
+        "native_lean": false
+      },
+      "final-legacy": {
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "0f96c5c7b46c8567629756965954e6455d1d334da265a9a59ef91c02141c8f26",
+        "order_sha256": "b2e84996bef1a518ead5574280afc797e0bab019320197dec9208513c35f2ec9",
+        "terminal_sha256": "b1f56d64fddd94568373f49dede29cc58e1099bf49fa84e2779f982d5640d9fa",
+        "normal_configuration": true,
+        "native_lean": false
+      },
+      "final-main": {
+        "tests": 1646,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "44408f457b22eab2d924037f2c9ff1f6424bcc10432144662555850ab563f974",
+        "order_sha256": "451cba23e7ff792384e88e467c3ac937dfdb9154309832cb92a0f58ce097134d",
+        "terminal_sha256": "f4f16a6735436caa23ae28ca8fc1a4667a7155fdaec9ef6df1e58eb575d392fe",
+        "normal_configuration": false,
+        "native_lean": false
+      },
+      "final-namespaced": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "d8ee131d12ea7c5ccc9292a4534f64259850136886f9db6bb565cc79e0e2370d",
+        "order_sha256": "fae2084f32e7e2f7483aacc8cbe4fd1c380b57c65726855abfa76d3ad722d9b4",
+        "terminal_sha256": "bcdf88375a2b2ad734644eb7cbb2a07310a8255ce8f4ac4049558aded69297d1",
+        "normal_configuration": false,
+        "native_lean": true
+      },
+      "final-native": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "33891c9de6de594b56aa23a5f84013a04e1a1f74014bf7d1ee6bb59e6bf4583a",
+        "order_sha256": "c784b910b38780352282cd2c200be2d8bc1614c944ee7fc649aa6b05194e652d",
+        "terminal_sha256": "8cfffe95559a7e3979730a272947f8f6d160be08dcab57f013d0a14c1ea11b6c",
+        "normal_configuration": false,
+        "native_lean": true
+      },
+      "final-normal": {
+        "tests": 600,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "a38e7c58438a68b1b48b0d076a278fcb74f35951cd0f69543acaa20b726ee6aa",
+        "order_sha256": "8949ecef8a7076db614c947c9cccfcb9c7330ba5afd7a18b5b5768d86944f2ef",
+        "terminal_sha256": "7f03fa205c5185e26642738e4f1120aa6b62129467ffd584a2363cff6d43d37a",
+        "normal_configuration": true,
+        "native_lean": false
+      },
+      "final-release": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "junit_sha256": "0e712fba4b5b5779a02658a15f09f6086e96d58a399b23c916cf48807ff7d333",
+        "order_sha256": "68ea4bc74a36b9d739dff454106db3a0a3914ad73c1f21afd77f1a5d64c8f113",
+        "terminal_sha256": "bf97d174c9b0bb98bacfc74c60265ad2a8707e2b1e7325ba5efda6110f037139",
+        "normal_configuration": false,
+        "native_lean": false
+      }
+    },
+    "dependencies": {
+      "pytest": "8.3.4",
+      "pyarrow": "25.0.1",
+      "beautifulsoup4": "4.15.0",
+      "cryptography": "44.0.0",
+      "PyYAML": "6.0.2"
+    },
+    "installed_z3_file_identity_manifest": "5fa375c847f7af100c86191bbf9ff524fb02408398e10c7387308ae7f0423336"
+  },
+  "lean": {
+    "version": "4.34.1",
+    "platform": "Linux aarch64",
+    "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+    "installed_cases": 7,
+    "scheduler": [
+      {
+        "group": "final-native",
+        "policy_sha256": "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661",
+        "grants": 26,
+        "releases": 26,
+        "active_after": 0,
+        "waiting_after": 0
+      },
+      {
+        "group": "final-namespaced",
+        "policy_sha256": "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661",
+        "grants": 3,
+        "releases": 3,
+        "active_after": 0,
+        "waiting_after": 0
+      }
+    ],
+    "new_controls": {
+      "test_lean_native_audit_checks_0": {
+        "commands_sha256": "ea6dabbed64323d499003cfc743867f786157b49fd13e309401f4e6ade599e05",
+        "processes": 10,
+        "axiom_free": 9,
+        "type_error_controls": 0,
+        "peak_sampled_rss_bytes": 487985152
+      },
+      "test_lean_native_proposal_requ0": {
+        "commands_sha256": "fbf6b6f409fd4b63367fdd5415cb99469e999982dfaaa3c3a6c951028aaf6d8c",
+        "processes": 5,
+        "axiom_free": 3,
+        "type_error_controls": 1,
+        "peak_sampled_rss_bytes": 525619200
+      },
+      "test_lean_native_registry_targ0": {
+        "commands_sha256": "9011f5b39cb2753ef642006d6b934e118176a09eb6ef8d0ea9d49c2aa4bf53e3",
+        "processes": 3,
+        "axiom_free": 1,
+        "type_error_controls": 1,
+        "peak_sampled_rss_bytes": 462893056
+      }
+    },
+    "resource_observation": "Sampled process memory and child cleanup. One CPU slot, one child slot, 512 MiB RSS. No kernel containment attestation.",
+    "finding": "One fictional rule produced nine distinct accepted registry receipts. The submitted proof checks covered the main goal alone and a main goal with one supplied theorem. Successful new checks had no axiom dependencies. The wrong proposition and the ill-typed supplemental body each caused a type error."
+  },
+  "original_regressions": {
+    "initial-proposal": {
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "027ad6056d8374548b228b433e1b7a9694fda935d5266ce893794788ff9baba5",
+      "order_sha256": "52c7ac338c6ce637d05060e89387d9fa4ca5757eff707663b6cfa3b4641f44f9",
+      "terminal_sha256": "703f55323d0a8cba247c5775136edaf75c212f5d0e8062b5850d53b9113b62a2"
+    },
+    "initial-feedback": {
+      "tests": 40,
+      "failures": 26,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "5fc6b506e05ac458cec2b6fc65c166afd0ff79a3441608f29b2e8ae35e57f94f",
+      "order_sha256": "9c748e57d17461ac3e1521828430c667b2b8b9afda39d4ea6affb4f62bd0e625",
+      "terminal_sha256": "eab4dec59e219612de392d5929a2ee7a39912c4b480ecc12ad1a29b3bb1f25c7"
+    },
+    "initial-metrics": {
+      "tests": 129,
+      "failures": 19,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "9af07db0e5c2184a51eee7c4a80585472aa4df7040d8a31aae137125c008f4eb",
+      "order_sha256": "73bd0249504acf7dfddf771307b9d5a80d6eb0711c21a04c0b5eb303bba57e2a",
+      "terminal_sha256": "df4ed4b125f2e9eef564c8eee2af1664d72840f47acaf85a62e33a469f9b85fc"
+    },
+    "initial-release": {
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "44a77f7f2cbe63ae301dba668f71248a37b43715666c30e3ca216e6cedba5337",
+      "order_sha256": "b3b9a888334b2265e218dcccbc9bc3debf52c99870222fa1df1a795f9ca370b9",
+      "terminal_sha256": "96d3fbd5b0bcedc2225ce34dca1031c1ea190482813cd0fcb824565e39aff93b"
+    }
+  },
+  "retained_intermediate_failures": {
+    "ci-native6": {
+      "tests": 6,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "64ed37563f2538572fb84ab7f6ce9808ca6ee8531b8901efc8e71512b6d1bd1c",
+      "order_sha256": "c784b910b38780352282cd2c200be2d8bc1614c944ee7fc649aa6b05194e652d",
+      "terminal_sha256": "1c87a499fc4f780e7943aab3b4c1aba9a820694efe1b5217b5397bd28ec94e76"
+    },
+    "extension-further-repro": {
+      "tests": 27,
+      "failures": 13,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "17ebf60a1984d4a64bd90b15c015f8f3b6e2d7ee59b9f1f9d15bc5c3e06ebe1d",
+      "order_sha256": "a5cbdb55cb94c05120831462ae9e8022ef01420d36bd55158a007a550902ee61",
+      "terminal_sha256": "0156a6c76de796cd80f36ed3eebff290a6930cf95378b0ca7241c16a68c17b0a"
+    },
+    "extension-repro": {
+      "tests": 35,
+      "failures": 27,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "ac8b181dc18b6361ca3e026dbdc9d10ce8f34b017fa51bd406c79095dbc29252",
+      "order_sha256": "09407114bf4ecd107fbf4a065995ff0ac0a768141043edd488042029365a6722",
+      "terminal_sha256": "d992617c32db4c5bb79a611a9c1966c0cb0add6045c429400f417b25481f0a03"
+    },
+    "f18-sentinel-red": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "57fe3cd6a0ed60847db39f3a83e212e41f1289861418914f0c45c388751230e1",
+      "order_sha256": "83b8782aa151e48812584a16febd6d9fb767ea3082cde1b8e4dc7db3a4c935dd",
+      "terminal_sha256": "b0439ae65ddc41533181cf7590c2adc244295533f5220746cf478135fc6d341c"
+    },
+    "legacy-check": {
+      "tests": 26,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "c22669c764c249ebe09cbecf8a17211e53953d6d228b51d5af19dbda9efadf18",
+      "order_sha256": "345f15c044263658e66bba2921c6a982be45c3e8bc4adb07c7d4bb4f980b4c69",
+      "terminal_sha256": "b3c693f2e235c895dea4a1bd77c99d3dab33be16f839d566c6e721451108849e"
+    },
+    "legacy-checked": {
+      "tests": 28,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "cc237903e9245efdc595ee7c8c8fc2dab710b36d2691f39071c87bb01e87b4fd",
+      "order_sha256": "b2e84996bef1a518ead5574280afc797e0bab019320197dec9208513c35f2ec9",
+      "terminal_sha256": "2c8c805f6cac4d292e6e687d234feec168a707312ae41f871ef807137f71278e"
+    },
+    "legal-loader-red": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "bd5bd0987701d32ce5539b62147cffa254bc9324a9e17c7a530c4581c9f637e0",
+      "order_sha256": "58ea9910b37db4d23696680a08638d9728734d3616b2992bf9815c906a2a2046",
+      "terminal_sha256": "c71925548441858ca578146d9a9359dfaa99de46d67d8f92d6195161a8334a82"
+    },
+    "native-registry": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "e9f8c0aa8ed654536e92062250c98b470c9b415b20c7a05b799a441474426efe",
+      "order_sha256": "73cf45e18ebfbb3ca8d771162ab923075c451ec2eea446e98a7ce2f34a6a3466",
+      "terminal_sha256": "1e9c67a6064c2903d8607a511e47f991d4718b8bdf28350722d5ef2adc2bbd42"
+    },
+    "native-registry-v2": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "f0ba1d955819c97f2b0f9f7d1ee2ab6aca0891e8456ea150710d8471ad20d8f0",
+      "order_sha256": "73cf45e18ebfbb3ca8d771162ab923075c451ec2eea446e98a7ce2f34a6a3466",
+      "terminal_sha256": "c5e5c775de2fc3f17f75541c05d6fa9925cdc3209c273b2cb6ab8fde61b7d486"
+    },
+    "native-registry-v3": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "8e7202026bcf8d59ac53cf68309e79d5f36ebab900ba40c4302db555f254f3ad",
+      "order_sha256": "73cf45e18ebfbb3ca8d771162ab923075c451ec2eea446e98a7ce2f34a6a3466",
+      "terminal_sha256": "6a4993c16f70ba208e0c613409a925fb91ca5b12b482ec1e078cc5dc15a7dff4"
+    },
+    "native-registry-v4": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "6f8c3124159892db235af96dc2065c21c3576d375d208339a2aab7571327d4f5",
+      "order_sha256": "73cf45e18ebfbb3ca8d771162ab923075c451ec2eea446e98a7ce2f34a6a3466",
+      "terminal_sha256": "25e7a947d3c258a168c9660dc9c4f0b34b3ba98496de3ddde0ccac7a3d93cf81"
+    },
+    "native-registry-v5": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "1195c0ec652f9d474953146f03a65162ab260bbd7cdd41cfe3f8b9605de1f896",
+      "order_sha256": "73cf45e18ebfbb3ca8d771162ab923075c451ec2eea446e98a7ce2f34a6a3466",
+      "terminal_sha256": "82db3b2b3e88b67ba001dccc10a926ecce9bd908d6a18891341ebef978d90b32"
+    },
+    "native-registry-v6": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "8978dab4cc325416139295bc56345a609d44e7f8a6f763fb1be280ff7bc216ef",
+      "order_sha256": "73cf45e18ebfbb3ca8d771162ab923075c451ec2eea446e98a7ce2f34a6a3466",
+      "terminal_sha256": "d1510d0574662ad3745e9a3e25d58628457a87c9691d5e1537dabd3e7257acaf"
+    },
+    "native-registry-v7": {
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "5e779eb8103235048c1154ffe239f2f2b5510f26081d7ea08e908103f4249f5f",
+      "order_sha256": "73cf45e18ebfbb3ca8d771162ab923075c451ec2eea446e98a7ce2f34a6a3466",
+      "terminal_sha256": "4bde8aa92138ab4fae18bdf973fbbd9981a803597f3ad155abb7f4cc63f56ee3"
+    },
+    "normal-metrics": {
+      "tests": 278,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "da446dec644114c20718a368cf28295d07e11133a3b213b926eb83ca08c8f13c",
+      "order_sha256": "9ddb91214d83bd45a5ca506e547577de19253816306ffd427f961c689c220cd2",
+      "terminal_sha256": "93e5dcf31ade8a6b81627d855c9157d7e363901f3c895b1824f5e02cefb832e2"
+    },
+    "normal-t1": {
+      "tests": 301,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1,
+      "junit_sha256": "5ade802af217b295434929a3e774fc4798599258d95c4d570d9822f90262df83",
+      "order_sha256": "80b4ffd4f09b94eb199bbae68aa38eb29235c1847581e10106d105eddb1ef7a2",
+      "terminal_sha256": "86723c3d8f129d87416c2b64de0531cf545429493df896332b7312804142dd10"
+    }
+  },
+  "history": [
+    "Candidate extensions exposed ambiguous proof maps, borrowed evidence and mutable scoring inputs. One aggregate still used the original target references.",
+    "Two tracked roundtrip snapshots were missing in the sparse checkout and restored by Git identity. A prior isolated feedback selection skipped Z3. The final run used the verified installed package.",
+    "Earlier native runs exposed memory exhaustion, an incompatible Lean section, axiom dependencies, missing test arguments and a missing test import. The final implementation used byte-based nonemptiness and direct equality proofs without increasing the limit.",
+    "Legacy callers tested a shell exit, obsolete candidate syntax and an old proof-cache expectation. The compatibility suite now checks bound outcomes and replay of both span representations."
+  ],
+  "local_archive": {
+    "file": "bound-lean-receipts-local-evidence.tar.gz",
+    "bytes": 636720,
+    "sha256": "9e02339419666d2068b56cce2be07221402f0e36b11cf8e1c13db8bbdaf0f6e9",
+    "member_count": 216
+  },
+  "hosted": {
+    "url": "https://github.com/endomorphosis/ipfs_datasets_py/actions/runs/49842374492",
+    "jobs": [
+      {
+        "conclusion": "failure",
+        "head_sha": "46cdc600415b05da82ee8ee03b9c4a0c1df66a18",
+        "id": 153579182457,
+        "name": "Legal autoformal validation (native-lean)",
+        "status": "completed",
+        "steps": 0
+      },
+      {
+        "conclusion": "failure",
+        "head_sha": "46cdc600415b05da82ee8ee03b9c4a0c1df66a18",
+        "id": 153579182493,
+        "name": "Legal autoformal validation (contracts)",
+        "status": "completed",
+        "steps": 0
+      }
+    ],
+    "reason": "GitHub billing lock prevented both selected jobs from starting. No hosted test result."
+  },
+  "limitations": [
+    "No legal interpretation, statutory admission or physical corpus release.",
+    "No model training, empirical quality result or external provider call.",
+    "The paired-output checks use authored fixtures. The candidate freeze does not authenticate the parent arm."
+  ],
+  "next_check": "Compare the supplied proof population of a multi-formula installed Lean audit across slicing choices."
+}
