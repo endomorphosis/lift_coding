@@ -318,11 +318,11 @@
   "providerPolicy": {
     "primary": {
       "provider": "grok",
-      "model": "grok-4.5"
+      "model": "grok-4.7"
     },
     "fallback": {
       "provider": "codex",
-      "model": "gpt-5.6-terra",
+      "model": "gpt-6.1-terra",
       "modelReasoningEffort": "high"
     },
     "routingAuthority": "ipfs_accelerate_py.llm_router",

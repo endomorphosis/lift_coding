@@ -52,8 +52,8 @@ def _agent_route_readiness(
         effective_provider=effective_provider,
         reason_code=reason_code,
         failure_kind=failure_kind or None,
-        grok_model="grok-4.5",
-        codex_model="gpt-5.6-terra",
+        grok_model="grok-4.7",
+        codex_model="gpt-6.1-terra",
         codex_reasoning_effort="high",
     )
 
@@ -212,9 +212,9 @@ def test_every_lane_uses_grok_primary_and_automatic_codex_fallback_policy(
     for lane in supervisor.LANES:
         assert lane["provider"] == "grok-codex"
         assert lane["primary_provider"] == "grok"
-        assert lane["primary_model"] == "grok-4.5"
+        assert lane["primary_model"] == "grok-4.7"
         assert lane["fallback_provider"] == "codex"
-        assert lane["fallback_model"] == "gpt-5.6-terra"
+        assert lane["fallback_model"] == "gpt-6.1-terra"
         assert lane["fallback_model_reasoning_effort"] == "high"
         assert lane["fallback_trigger"] == "grok_quota_auth_or_unavailable"
         environment = supervisor._runtime_environment(str(lane["provider"]))
@@ -232,8 +232,8 @@ def test_every_lane_uses_grok_primary_and_automatic_codex_fallback_policy(
         )
         assert environment["IPFS_ACCELERATE_AGENT_IMPLEMENTATION_PROVIDER"] == "grok-codex"
         assert environment["IPFS_ACCELERATE_AGENT_GROK_BIN"] == "/opt/grok/bin/grok"
-        assert environment["IPFS_ACCELERATE_AGENT_GROK_MODEL"] == "grok-4.5"
-        assert environment["IPFS_ACCELERATE_AGENT_CODEX_MODEL"] == "gpt-5.6-terra"
+        assert environment["IPFS_ACCELERATE_AGENT_GROK_MODEL"] == "grok-4.7"
+        assert environment["IPFS_ACCELERATE_AGENT_CODEX_MODEL"] == "gpt-6.1-terra"
         assert environment["IPFS_ACCELERATE_AGENT_CODEX_REASONING_EFFORT"] == "high"
         assert (
             environment["IPFS_ACCELERATE_AGENT_PROVIDER_FALLBACK_POLICY"]
@@ -285,8 +285,8 @@ def test_semantic_merge_resolver_uses_managed_automatic_provider_chain(
     assert "--probe-route-readiness" in command
     assert option("--probe-grok-bin") == "/opt/grok/bin/grok"
     assert option("--probe-codex-bin") == "/opt/codex/bin/codex"
-    assert option("--probe-grok-model") == "grok-4.5"
-    assert option("--probe-codex-model") == "gpt-5.6-terra"
+    assert option("--probe-grok-model") == "grok-4.7"
+    assert option("--probe-codex-model") == "gpt-6.1-terra"
     assert option("--probe-codex-reasoning-effort") == "high"
     assert "--route-stage" not in command
     assert "--route-task-id" not in command
@@ -305,7 +305,7 @@ def test_semantic_merge_resolver_uses_managed_automatic_provider_chain(
         "--grok-bin",
         "/opt/grok/bin/grok",
         "--model",
-        "grok-4.5",
+        "grok-4.7",
         "--max-turns",
         "100000",
         "--mode",
@@ -319,7 +319,7 @@ def test_semantic_merge_resolver_uses_managed_automatic_provider_chain(
         "-C",
         ".",
         "-m",
-        "gpt-5.6-terra",
+        "gpt-6.1-terra",
         "-c",
         'model_reasoning_effort="high"',
         "-",
@@ -375,8 +375,8 @@ def test_semantic_merge_resolver_keeps_router_owned_route_when_grok_is_unready(
     assert "--probe-route-readiness" in command
     assert option("--probe-grok-bin") == "/opt/grok/bin/grok"
     assert option("--probe-codex-bin") == "/opt/codex/bin/codex"
-    assert option("--probe-grok-model") == "grok-4.5"
-    assert option("--probe-codex-model") == "gpt-5.6-terra"
+    assert option("--probe-grok-model") == "grok-4.7"
+    assert option("--probe-codex-model") == "gpt-6.1-terra"
     assert option("--probe-codex-reasoning-effort") == "high"
     assert "--primary-unavailable-kind" not in command
     assert "--route-stage" not in command
@@ -391,7 +391,7 @@ def test_semantic_merge_resolver_keeps_router_owned_route_when_grok_is_unready(
         "--grok-bin",
         "/opt/grok/bin/grok",
         "--model",
-        "grok-4.5",
+        "grok-4.7",
         "--max-turns",
         "100000",
         "--mode",
@@ -406,7 +406,7 @@ def test_semantic_merge_resolver_keeps_router_owned_route_when_grok_is_unready(
         "-C",
         ".",
         "-m",
-        "gpt-5.6-terra",
+        "gpt-6.1-terra",
         "-c",
         'model_reasoning_effort="high"',
         "-",
@@ -1292,10 +1292,10 @@ def test_status_exposes_exact_model_and_automatic_fallback_policy(
     status = supervisor._status_payload()
 
     assert status["provider_policy"] == {
-        "primary": {"provider": "grok", "model": "grok-4.5"},
+        "primary": {"provider": "grok", "model": "grok-4.7"},
         "fallback": {
             "provider": "codex",
-            "model": "gpt-5.6-terra",
+            "model": "gpt-6.1-terra",
             "model_reasoning_effort": "high",
         },
         "routing_authority": "ipfs_accelerate_py.llm_router",
@@ -1426,6 +1426,8 @@ def test_status_rejects_mixed_current_and_stale_live_lanes(
 def test_provider_preflight_uses_codex_when_grok_is_unavailable(
     supervisor: Any, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    # Discovery also checks host install locations outside the test PATH.
+    monkeypatch.setattr(supervisor, "_grok_cli_binary", lambda: "")
     monkeypatch.setattr(
         supervisor.shutil,
         "which",
@@ -1482,10 +1484,10 @@ def test_provider_preflight_reports_grok_as_effective_primary(
     assert "codex_status" not in providers
     assert "grok_version" not in providers
     assert providers["provider_policy"] == {
-        "primary": {"provider": "grok", "model": "grok-4.5"},
+        "primary": {"provider": "grok", "model": "grok-4.7"},
         "fallback": {
             "provider": "codex",
-            "model": "gpt-5.6-terra",
+            "model": "gpt-6.1-terra",
             "model_reasoning_effort": "high",
         },
         "routing_authority": "ipfs_accelerate_py.llm_router",
@@ -1707,7 +1709,7 @@ def test_provider_preflight_rejects_codex_not_logged_in_status(
         if command[-2:] == ["login", "status"]:
             return 0, "Not logged in\n", None
         assert command == ["/opt/grok/bin/grok", "models"]
-        return 0, "Available models:\n  * grok-4.5\n", None
+        return 0, "Available models:\n  * grok-4.7\n", None
 
     monkeypatch.setattr(llm_router, "_bounded_agent_cli_probe", fake_probe)
     monkeypatch.setattr(
@@ -1716,8 +1718,8 @@ def test_provider_preflight_rejects_codex_not_logged_in_status(
         lambda: llm_router.probe_grok_codex_agent_route_readiness(
             grok_bin="/opt/grok/bin/grok",
             codex_bin="/opt/codex/bin/codex",
-            grok_model="grok-4.5",
-            codex_model="gpt-5.6-terra",
+            grok_model="grok-4.7",
+            codex_model="gpt-6.1-terra",
             codex_reasoning_effort="high",
         ),
     )

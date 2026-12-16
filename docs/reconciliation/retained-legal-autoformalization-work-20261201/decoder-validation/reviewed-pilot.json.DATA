@@ -1,0 +1,128 @@
+{
+  "base": "78b2f634372cd1bb302832aafee62367c5fb39eb",
+  "commit": "089f33d0148463902633e8c1e58e54cf7d062838",
+  "files": {
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 255733,
+      "git_blob": "676abb945a084928812c90e02521f2ae632c45d4",
+      "sha256": "f82ca406c6ea74120dd1a834d10a7da5f1a9283d7fbc341b62ad61b011f8c2c2"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1299171,
+      "git_blob": "71ed9e23999099dd28e77756a59ffb1c10512115",
+      "sha256": "b94e03c5a74090a0e15661d298d9f7c6abc1df1e5c0144249cce6d54c0ad86c8"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_adjudication_v1.py": {
+      "bytes": 93960,
+      "git_blob": "405227010c9699ae084ab39f463ebadeff50dfa1",
+      "sha256": "ed497965e2736cb2d1cbe965955c8c1a59a4b38d58aa680538719d707ef09695"
+    },
+    "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py": {
+      "bytes": 68771,
+      "git_blob": "820131a99d9b932253f3bfde2c19cfd7008914e4",
+      "sha256": "e51f85118e1f0637230ff9e21781a252f85f4e275f09237bfde066fd6b3eeb8d"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_structured_retrieval.py": {
+      "bytes": 87473,
+      "git_blob": "baca6f35bd369c3fc094182e8ec395ca2ed0fa4d",
+      "sha256": "ac6f73f2e74497cedc87559f70b909b50446bb6beac589667a2c1ea498185caa"
+    }
+  },
+  "finding": "The canonical projection dropped the chosen nested definition parent. Explicit matching parents are now projected on both canonical IR endpoints with every reviewed predicate occurrence.",
+  "preparation": "One workflow selector mismatch stopped before dispatch. The partial Git store lacked an unrelated pre-existing blob. The unchanged object ID was preserved and the child tree verified against the staged five-path diff.",
+  "repository": "endomorphosis/ipfs_datasets_py",
+  "runs": {
+    "admission-shard0": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 195.5649031860521,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "8d97cf65b22c779ced8f533923a8612a46a9c95eca617b6c2420942b53d455fe",
+      "ordered_ids_sha256": "4ffc52559b3bcfb73c7515c61b7a54d79833f2b2b2512ffc571d46e238f02522",
+      "passed": 203,
+      "selected_sha256": "e2b48e767c6c875f1441cd4ce4a719943639dcafa0fe212307c525edd7f9afb2",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "5717c53d162d7120bdd74c46240d5552a102c65a4d9ff31e4927e5681f6f2517",
+      "unique": 203
+    },
+    "admission-shard1": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 244.46368013997562,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "729513f1dd6a2097e1cbb001a667807ec50405f7c9841bb7f72f2e4f44b4e298",
+      "ordered_ids_sha256": "2daadf0f857f5ee3564c78b69408cddbd297ec85e958dd4ac4cab493cc4b5a8f",
+      "passed": 468,
+      "selected_sha256": "d1f19ffe24710b689aee2ac909310c0e23873f2a78424b4a98cabec523bea5bf",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "95b1e90f1aa5d2d59ec68e39b0d3e57702957371bfa0203c8a4531604a7cda4c",
+      "unique": 468
+    },
+    "baseline-nested": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 6.536073098890483,
+      "errors": 0,
+      "exit": 1,
+      "failures": 4,
+      "junit_sha256": "d88c5437b4599bfce8044c2cc588a19fcc9bf8d4ea8408dabaa5ba4f94675e9c",
+      "ordered_ids_sha256": "d79f38f3a103425bc9338fa5e096929b675c89404518d23d778085701d931cc8",
+      "passed": 0,
+      "selected_sha256": "c2f3c68bb50cf57172fc3442abaf5d9a43a0a8580caf5e18beae310b88de538d",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "74ac90c28464da8cccc2dd49ddec845b3f69497db8318ee2c43a4997134a0323",
+      "unique": 4
+    },
+    "nested-seven": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 8.848268936038949,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "8d03ed6914d33dc822b7f32bac3bef5dd25978ca97f4adb6f1aa33e2058217ee",
+      "ordered_ids_sha256": "eaf6fcbece35da7c0339fbda56dfec4c50fb5801b9ebc8aa5791859f2fb71a7f",
+      "passed": 7,
+      "selected_sha256": "307dc6559f3f88892a78f0833929690a9b25886af79be50155fb8be0b586098f",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "566c498940284736c066f1ba439af9e630ebf6689cf5d86691bb1f1f2aec6520",
+      "unique": 7
+    },
+    "nested-v1": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 6.738451912999153,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "976014066ff8ef90b711a236f12646a9203e6dde8c436f322ad5b85d5ba4d55b",
+      "ordered_ids_sha256": "d79f38f3a103425bc9338fa5e096929b675c89404518d23d778085701d931cc8",
+      "passed": 4,
+      "selected_sha256": "6d6f36e4c4dc4f1241c5796643b29a7c02b2f811d1432536a3e4c8ce9c2d7d34",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "122a5e0f0a42cdc2ca41b55ab93f483b57dcca3ba7f315f6ff0f3df69b08528e",
+      "unique": 4
+    },
+    "rich-ready": {
+      "declared_files_stable": true,
+      "elapsed_seconds": 11.03667713305913,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "077614cb396ba99072e94b0521f30b313b0b13b70d6d42f40631efab943dd4ed",
+      "ordered_ids_sha256": "775eb7c71b88f1315dad8e5a7c2493f0557bebf877f1bca7887deebccd8e3937",
+      "passed": 18,
+      "selected_sha256": "e58109f622123e846140423a2f94e99e2e806304e22b9fc70bee612a9a19a2cd",
+      "skipped": 0,
+      "source_read_closed": true,
+      "terminal_sha256": "6e08e399586304407531ef32ca44383da32bef8006426c323f4ef40df75f7ae9",
+      "unique": 18
+    }
+  },
+  "scope": "Signed fictional V2 and V3 examples. Admission workflow shards 203 and 468, plus 18 selected structured retrieval cases. Focused seven contained in these counts. No review, real law, proof, live model or training authority.",
+  "unique_passing_in_final_selection": 689
+}

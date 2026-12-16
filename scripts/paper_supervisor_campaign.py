@@ -135,9 +135,9 @@ def environment(repo):
                # Real independent quota evidence remains mandatory; provider
                # errors or missing authentication do not authorize fallback.
                IPFS_ACCELERATE_AGENT_IMPLEMENTATION_PROVIDER="grok",
-               IPFS_ACCELERATE_AGENT_GROK_MODEL="grok-4.6",
+               IPFS_ACCELERATE_AGENT_GROK_MODEL="grok-4.7",
                IPFS_ACCELERATE_AGENT_IMPLEMENTATION_FALLBACK_PROVIDER="codex",
-               IPFS_ACCELERATE_AGENT_CODEX_MODEL="gpt-5.6-terra",
+               IPFS_ACCELERATE_AGENT_CODEX_MODEL="gpt-6.1-terra",
                IPFS_ACCELERATE_AGENT_IMPLEMENTATION_FALLBACK_TRIGGER="primary_quota_exhausted",
                IPFS_ACCELERATE_AGENT_CODEX_REASONING_EFFORT="high",
                # The native Docker runner verifies the exact tree/launcher

@@ -1,0 +1,350 @@
+{
+  "base": "759351a5cfeae1fc27af09d66378b54bb2cd7829",
+  "commit": "cee201f14e69211149a0f0f3a0e16a2405d06b87",
+  "files": {
+    "config/legal_autoformalization_bootstrap_scheduler.json": {
+      "blob": "1bd32dcbb58883343e9e2705de2ef34a4cea9dc0",
+      "bytes": 6514,
+      "sha256": "305684d3b0a21c1dd33b29aa1387dc020f76a2e52ec39bfb60429a468218a9dd"
+    },
+    "config/legal_autoformalization_foundations_scheduler.json": {
+      "blob": "c618aaab7965807e63b5b8e32ccff029b0147f0a",
+      "bytes": 4989,
+      "sha256": "e28d170bd762a43e947a9d28efc8edaf8083118dd87e78840ba87647de0fc834"
+    },
+    "config/legal_autoformalization_graphs_scheduler.json": {
+      "blob": "6616a8807639004b17127ac85f47bd06e8625757",
+      "bytes": 3926,
+      "sha256": "badadf1ce17783526a0fe5ae46734a14700dc7eef8c6db371ba11b6fdcae1e8b"
+    },
+    "config/legal_autoformalization_intake_scheduler.json": {
+      "blob": "d061f2a699ce69dc398f52627f03d280225470e8",
+      "bytes": 3932,
+      "sha256": "c3236d8504280047d81eb82bf9c0c51794966a4529d0e97f1322bf4e8fa9b89f"
+    },
+    "config/legal_autoformalization_parent_pages_scheduler.json": {
+      "blob": "a5938df0f8365802626659794915c0bf67c11705",
+      "bytes": 4094,
+      "sha256": "20637fa9560222a4c397a1692a10cf2ba136037b5d04a5f0a9905e878c214838"
+    },
+    "config/legal_autoformalization_primary_scheduler.json": {
+      "blob": "2bc6a4de18aed04098b124a41f0d76f4bd17a6d8",
+      "bytes": 3969,
+      "sha256": "f1fa08e987a958603478b08ac8e0709f1bdaaf6f42d746a303598ad9690f3fda"
+    },
+    "config/legal_autoformalization_source_alignment_scheduler.json": {
+      "blob": "8e6b377dc698920af52ed469bc4c1fca27f72109",
+      "bytes": 4198,
+      "sha256": "196a5665192e7aa9e77f451bdcbfaf1c3606e6010301b3ef0ab9466ebb0a2d70"
+    },
+    "config/legal_autoformalization_source_custody_scheduler.json": {
+      "blob": "9f1c556c1194d0d94684ce1f5f7c2e1c6f323190",
+      "bytes": 4126,
+      "sha256": "cfd454aa35614041602f622d2bc600f9d1d6882a1ded0ff74f1ddc1ed8cfbf23"
+    },
+    "config/legal_autoformalization_source_views_recovery_scheduler.json": {
+      "blob": "aa767e33ef2a3f1297e26c007ea0779c24474b00",
+      "bytes": 4300,
+      "sha256": "6ce8bfdca922c4a59eaab14458043a61ef01c8c21d589c582b07951f522536a4"
+    },
+    "config/legal_autoformalization_source_views_scheduler.json": {
+      "blob": "6ff2b95a14dbcd3e9d07bd22ba378fa9517ab591",
+      "bytes": 4075,
+      "sha256": "7636a1a01a59e684aa04e30613fe82e0fada4d9a4077e024cd03878052875d61"
+    },
+    "config/legal_autoformalization_span_reconstruction_recovery_scheduler.json": {
+      "blob": "265b3f0548d61a2f2411b054185bf8f1ce176596",
+      "bytes": 4506,
+      "sha256": "bc060249a40b96c7fbb893fee085f3f408b9d248289fe2b099c5019ba63912de"
+    },
+    "config/legal_autoformalization_span_reconstruction_scheduler.json": {
+      "blob": "4c7c51e445966d60121aeacf183a1edc9297f153",
+      "bytes": 4273,
+      "sha256": "bb4e85e065a76236c6927849f885cb9b5a62b10bc593b68e6f863a971e0b8d7b"
+    },
+    "config/legal_autoformalization_span_section_recovery_scheduler.json": {
+      "blob": "f166b04e1b2c31e7bccac6a1bc52a46a415ea259",
+      "bytes": 3962,
+      "sha256": "ee97355202a724c18128fbe0c41b4596697bd8e69e147bf97a61b11f7ca8c421"
+    },
+    "config/legal_autoformalization_span_section_scheduler.json": {
+      "blob": "a47d8f9e54129bbe6844abcd0803f88799bd2a81",
+      "bytes": 4076,
+      "sha256": "02d2ba1a0ba8a0001cba904f2235303a274607cd627c3e9a0547921110b27d2f"
+    },
+    "docs/LLM_ROUTER.md": {
+      "blob": "1505d108650fb790e27d6d4d68cd22414ff40210",
+      "bytes": 44870,
+      "sha256": "fb28d5d2c6ef916d33d8eb6bae2beb4190e578c84de9ea49a8396d0a67f35387"
+    },
+    "docs/agent_supervisor/fleet_watchdog.md": {
+      "blob": "5eb86f6f9182d29b7530838f0ce32033cb2f5157",
+      "bytes": 80369,
+      "sha256": "1f604835f39d6f2d56d6f9719b49ade098f3d0560879af52e2011ae9938808e1"
+    },
+    "docs/agent_supervisor/terminal_symbolic_capabilities.md": {
+      "blob": "9ec69743c1b59fb384361ab267ad8a2805bfe29b",
+      "bytes": 103276,
+      "sha256": "98c7554a8a55338ad3f7988767e65432a120dcd64640d30df2a0982f294b63d2"
+    },
+    "ipfs_accelerate_py/agent_implementation_route.py": {
+      "blob": "1871407d82a3d2481b41f6c82a7a2e92c41f0af9",
+      "bytes": 358472,
+      "sha256": "7599a05a9218cf8ca63a2078805904d95fa039c22b4589b7c5f64d766ef2076e"
+    },
+    "ipfs_accelerate_py/agent_supervisor/control/profile_authority.py": {
+      "blob": "79fa67aa5996a3183c5d35c2969cb7f1abb36e39",
+      "bytes": 87461,
+      "sha256": "512874e4f57d57953d0ed1ee831503141ae230de362212d5ddf4dbf42530a122"
+    },
+    "ipfs_accelerate_py/agent_supervisor/entrypoints/provider_route.py": {
+      "blob": "2e997cadfeeb4305cfd0f55cb2243204ed69d5f8",
+      "bytes": 17112,
+      "sha256": "5e098b011c0569ee3d74a48e7f63646d5f2dc3040ded3fc7b50f2a078de9a28f"
+    },
+    "ipfs_accelerate_py/agent_supervisor/integrations/llm_merge_resolver_fallback.py": {
+      "blob": "c34be222632ef9e4c79fdfb6cde146cef12aa3e0",
+      "bytes": 7855,
+      "sha256": "fe56fceac95489550237e8d2853a57d6636314f9845b3e9163c83409b3f873bd"
+    },
+    "ipfs_accelerate_py/agent_supervisor/objectives/objective_daemon.py": {
+      "blob": "84ef01f083b48dd9c3ebd8983b678d1fe52bd959",
+      "bytes": 191652,
+      "sha256": "3a73dfcb56c91899c11c01b4c555eed7cc4128edc50eea6730dc3f34c20c910f"
+    },
+    "ipfs_accelerate_py/agent_supervisor/planning/task_proposal_router.py": {
+      "blob": "a743bd0dade05813823db48c1289f7e079ec6cb4",
+      "bytes": 156041,
+      "sha256": "ed63aa00f15c5378671d7812b5d939b5d359f178bc082090ebfa7b3a041c4c77"
+    },
+    "ipfs_accelerate_py/agent_supervisor/project_adapters/worldwide_legal_search_provider.py": {
+      "blob": "804cae8b4eeeb2da531e5045afc7e2b1ddfc25c7",
+      "bytes": 16723,
+      "sha256": "c263eed9b2fdfec1895e731c0baeccc9debc8cf6456b7d3d15edc3b9f643278d"
+    },
+    "ipfs_accelerate_py/agent_supervisor/prompt/prompt_goal_planner.py": {
+      "blob": "c62f3d3eba1d23d0c9b52b42a1ccb98a0fadef35",
+      "bytes": 132407,
+      "sha256": "acfd95e9098d546754d04cc60b11a2ba3dc86d6822afa90f1f3b47bc5fff3c93"
+    },
+    "ipfs_accelerate_py/agent_supervisor/provider_fallback_runner.py": {
+      "blob": "4d58cd6fdd20a01ff9662099c1999e75a51fb799",
+      "bytes": 33133,
+      "sha256": "b279a9c2a0eebe51fe0ba1c45c31b7e0774ad5bc33f3e19c88ce2b573cc21759"
+    },
+    "ipfs_accelerate_py/agent_supervisor/runtime/configured_board_scheduler.py": {
+      "blob": "87728b2810fa7d45130f780184c0452fd97483e0",
+      "bytes": 266270,
+      "sha256": "3d6ee7a62a44000d36865208a54bbaf71138305819fd8b2786994b147327c0bf"
+    },
+    "ipfs_accelerate_py/agent_supervisor/runtime/grok_cli_runner.py": {
+      "blob": "ed895a64f953f8be68a4520b55beee93b5c4e1a1",
+      "bytes": 646924,
+      "sha256": "0399cf958b8316bb14bd6799d70d23ad0e15167018ab9d1af7180423af25edc1"
+    },
+    "ipfs_accelerate_py/agent_supervisor/todo_daemon/implementation_daemon.py": {
+      "blob": "605739f991e324db7568629877f6bb940a2e22e0",
+      "bytes": 3511227,
+      "sha256": "593a4ca97ccaf081325348487ef64fe29b3fa7cc7896cd739cde57c97f28ad03"
+    },
+    "ipfs_accelerate_py/agent_supervisor/todo_daemon/llm.py": {
+      "blob": "62169228a7cff9bccc3adaeff57d5a6e3b4c5bef",
+      "bytes": 49096,
+      "sha256": "d445a7f653adab2fd4625e1c6ddce12d778bc1510e2933895b914900fe1933d9"
+    },
+    "ipfs_accelerate_py/agent_supervisor/todo_daemon/llm_defaults.py": {
+      "blob": "57de35fa13deeb19551e70d8890c12956596cfe7",
+      "bytes": 1229,
+      "sha256": "3023ad3e19f9479a0c340c40dcb2f236a6f2ab0171c01829e90d46d04b059bf8"
+    },
+    "ipfs_accelerate_py/agent_supervisor/validation/prompt_v3_convergence.py": {
+      "blob": "27e0cd1b80fc5241304895b74133ad0337a0233d",
+      "bytes": 670959,
+      "sha256": "aed64a735aff8fd4e852525657bf0306760422088bc987d5240163152ff02c87"
+    },
+    "ipfs_accelerate_py/llm_router.py": {
+      "blob": "60b88c9befe8d6ae66eeabc54f3684993c4cbd37",
+      "bytes": 600911,
+      "sha256": "6e2087735b481ad240f17d66f937449e1265000fb6b382b621333208e54d3713"
+    },
+    "scripts/ops/agent_supervisor/README.md": {
+      "blob": "4db337c45e2417eaf375c4afb64c62e71dd423cd",
+      "bytes": 7013,
+      "sha256": "d5aa0f53a430f82b845ad5c2bf104e9fc417692bb5630b298ba9a0688fb5fa38"
+    },
+    "scripts/ops/agent_supervisor/ipfs_kit_vfs_symbolic_assurance_control.sh": {
+      "blob": "67c0ec12a5e1dbae10019b3f3b432bbe46a49b3b",
+      "bytes": 50880,
+      "sha256": "0b75cc04ef8dafa02b1d97fa0b7c343474843e86f6624819462ef062f20db658"
+    },
+    "scripts/proof_gated_contract_repair_supervisor.sh": {
+      "blob": "9b9855aec07b4eaa21f448d94c7385c83cb85455",
+      "bytes": 22458,
+      "sha256": "7828f8a4265beef77a069ca0596550e48879c513925d7479e6084e42d66d3cad"
+    },
+    "scripts/tactician_hammer_logic_repair_supervisor.sh": {
+      "blob": "e86e59d9feec49a1edbec23b87a703a1a6ed1b51",
+      "bytes": 37806,
+      "sha256": "bd1db91545a60557feea48b05aaa1a81891c8ad8d21ad339e5bdc091890ee416"
+    },
+    "test/api/test_agent_supervisor_configured_board_scheduler.py": {
+      "blob": "67df81c2fc80b0b585a20033f931e18ce2462206",
+      "bytes": 404629,
+      "sha256": "19d30a2a3d0d585a4d59d393d816cf534fe814e12d5de28f7900bca9e4872a69"
+    },
+    "test/api/test_agent_supervisor_explicit_grok_only.py": {
+      "blob": "9d454eebfe939ed96831bf61b0e69b0115a61413",
+      "bytes": 7381,
+      "sha256": "c82608b6115ee2701db78c9f53d22b52f648a0eacc021b126c9bae9e26d54940"
+    },
+    "test/api/test_agent_supervisor_fleet_install.py": {
+      "blob": "872f39ee7ad4cccb71a8d2a332a8f73d63cdd2db",
+      "bytes": 43542,
+      "sha256": "2d1bfd105d268b1ce9f45c15fd34f10dc7ea97f65d062a831d5e337017c8a437"
+    },
+    "test/api/test_agent_supervisor_fleet_provider_route_contract.py": {
+      "blob": "04af5183daf0ba5fd8f8a221f1d44b990ee244db",
+      "bytes": 9619,
+      "sha256": "c151b57a17467435928a60406915d5a6c66ad404e74821ddd25230fc0adb557d"
+    },
+    "test/api/test_agent_supervisor_fleet_repair.py": {
+      "blob": "462c5e528ae0b3fc16437687e4b9423cbcfc1bc7",
+      "bytes": 217862,
+      "sha256": "931dfc9ebfd94c647aca58674383c7dd7ab65841110b15ba68c14102ba1720e8"
+    },
+    "test/api/test_agent_supervisor_llm_grok_cli.py": {
+      "blob": "9f1869a3f883c7a66b17de78404fba949adfa8bb",
+      "bytes": 8058,
+      "sha256": "644ac18269a700c3cbd8a218afbd38437a53e4158091e1934186f514c0c0e98c"
+    },
+    "test/api/test_agent_supervisor_todo_llm.py": {
+      "blob": "daa7950c46eeb220b870790c449086495da6002b",
+      "bytes": 23744,
+      "sha256": "cd556beb393e28fb11aa7eaa9fc57f4a9b6905d8c5e16a5e4858bd8a9c15a9e8"
+    },
+    "test/api/test_current_model_recovery_provenance.py": {
+      "blob": "7e7b362846ef29e57a25aa8087fca0f78fbbaaa9",
+      "bytes": 1864,
+      "sha256": "10a561af6ac3dc621edb3d2930edbce8eba4b2b28603c005a5772d53bdfb4601"
+    },
+    "test/api/test_current_supervisor_model_authority.py": {
+      "blob": "b284152fda859be9d27ecf1bb39c9be3b1f9eabd",
+      "bytes": 3074,
+      "sha256": "efd90bf32fb0483ce70baac35f108a4338d60a8251a2cc893a9ae94862c07e12"
+    },
+    "test/api/test_supervisor_current_model_route.py": {
+      "blob": "f46a005391c683b3548cad2d8cf8f788f3d85c92",
+      "bytes": 5058,
+      "sha256": "dec5bb050d74e71b0579005986207de2d868fdd133b73e793a780240e5973b32"
+    },
+    "test/api/test_supervisor_retained_donor_scopes.py": {
+      "blob": "c6a05212ba798adeb39bfc4731b3732a9591a18c",
+      "bytes": 7511,
+      "sha256": "adfc519178546c2d68ffe7f3af7c250246e5c565fd3f620cf1c740d1bb545e63"
+    },
+    "test/api/test_terminal_cleanup_observer.py": {
+      "blob": "84f0fa3b91632a42130605361a1e5a5e7a5cf8b3",
+      "bytes": 38778,
+      "sha256": "b59b557c877c17c1932c87fb3e3773a19eb1866945fcb78464fcd961401a4f02"
+    },
+    "test/test_intelligence_index.py": {
+      "blob": "a7613dfa641805f9ed5f311a99c77e2bcf9164ba",
+      "bytes": 12231,
+      "sha256": "da745d8423a916d27163f77bc29e518fe56215ec2c413adcdfb8fe91a53cf119"
+    }
+  },
+  "history": [
+    "Initial sparse imports, cache lock contention and installed package discovery failures were resolved before final verification.",
+    "The original pair used Sol and unpinned text could choose a cost-ranked provider. The first local child command exposed a nonzero temperature. A required CLI alias and a launcher fixture seeing host Grok were corrected before the final passes.",
+    "Final tests used isolated home directories, separate pytest seal databases and existing accelerate 1.8.1 package metadata."
+  ],
+  "incoming_first_parent": "e60581b9ea25d8c5000519baa5ecf6c59e2dc091",
+  "integration": "All 71 incoming preservation records retained byte for byte. The complete full-index diff relative to the first parent matches the tested change relative to its base.",
+  "ordered_implementation": "grok-4.7 to gpt-6.1-terra under the existing quota policy. Separate signed routes retain their own authorization requirements.",
+  "ordinary_text": "The local stand-in executables received grok-4.7 and gpt-6.1-terra once each. Budget, session, side-effect and provider restrictions remain. Explicit auto opts into cost ranking.",
+  "overlap_original_checkout": 29,
+  "parent_base": "fecc7089be2d2e8d918d5eedd3ea6366e9082652",
+  "parent_files": {
+    "config/proof_backed_test_reuse_supervisor.json": {
+      "before": "8b7b645b47bebdd3050b8b954e97df0cc709d661",
+      "blob": "7ff82df3bc5c1e571a6d3f77490ab47f98e3a9ec",
+      "mode": "100644",
+      "sha256": "bf82b7378a3147acb0b0506fed4299cd9743ecebb56b571a8848975fa0cef365"
+    },
+    "config/supervisor_worker_planner_doctor_supervisor.json": {
+      "before": "0d133cd3cd60129124b2f553f231f787de8c0b3d",
+      "blob": "f97639e10d8659a8203a35b985b0b02d06b0cd4b",
+      "mode": "100644",
+      "sha256": "0dc8adbb98c1ed3cc7fc0f6c81a830258565a051d4d6df03db909598fd793c9b"
+    },
+    "scripts/launch_uiir_grok_lanes.sh": {
+      "before": "d0115353344f6d2a11de47c78eadadda214f2c6d",
+      "blob": "62240202266e71f43cf49c5d3e054829ba2245da",
+      "mode": "100755",
+      "sha256": "2dbb84ec9b3acbac2b1a5f5d9881308684e3f72a55f95b7504e6a988b36be5de"
+    },
+    "scripts/paper_supervisor_campaign.py": {
+      "before": "fe2144735f0f36440dcaa9be282160e0c82fcf5f",
+      "blob": "75411abd191e39109f5df556ab4236e79076e3ab",
+      "mode": "100644",
+      "sha256": "40b7a1cf7dcedf2d8c37704579572bb06174ae11cbdfd4e836d49c2e91cfd5fa"
+    },
+    "scripts/supervisor_worker_planner_doctor_supervisor.sh": {
+      "before": "8811db48fb2cda1494db1718777c760b516affdd",
+      "blob": "761e4d1e293a80e63c46ea528f246cd2ca43762f",
+      "mode": "100755",
+      "sha256": "e4dc296bc4b7dba2fae5cf60366fb42cf724fba286536923bcaed212b6a26fda"
+    },
+    "tests/test_paper_supervisor_campaign.py": {
+      "before": "13ad66706b5522f4f8018e79d8d183d30c5d1d76",
+      "blob": "1a0406e3fbd814e0561ea7ee2e9bd02b970848e9",
+      "mode": "100644",
+      "sha256": "8d160083d02ef70ef7c749397aee527a0e335ab09713248eeb42347831999939"
+    },
+    "tests/test_proof_backed_test_reuse_supervisor.py": {
+      "before": "00e8abe42b8013cec799fe95563d1906663feb07",
+      "blob": "6042ac35428eaeb3c675f011c30877b29327d6a8",
+      "mode": "100644",
+      "sha256": "dcc15426925c7cf5a8833fe857e1de1fe48acd7965b00d5bf796907999d6f605"
+    }
+  },
+  "repository": "endomorphosis/ipfs_accelerate_py",
+  "runs": {
+    "core-final": {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "d14bbc1894ae022e4db7eccfca5a75b4c4353029e7af5900c0d61db44caf6622",
+      "ordered_roster_sha256": "10b660727ba91976f9391e2bdf0957d9f4a3573e537989fbf4cd76407fb31379",
+      "passed": 193,
+      "skipped": 0
+    },
+    "planner-and-support": {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "bd81ab07868f4c925622fe8bb61bb48b7d725bc30a491f0ffd872ff8ae0203cc",
+      "ordered_roster_sha256": "89e902e3f55be5bba54b944357e23bcb097384aea1391289df022b311432ae48",
+      "passed": 124,
+      "skipped": 0
+    },
+    "root-routes-clean": {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "f0b228c47d6ed0bcb696cb691f1facd33acbbb15951b0b06388aae9c1be8dee1",
+      "ordered_roster_sha256": "cf8425987e7a8452b73bb244e15c49ab5c00286c5629808ef359864841b3f218",
+      "passed": 24,
+      "skipped": 0
+    },
+    "worktree-smoke": {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "e6c6402179a4af2d12010f0c73d963674a4fef50b349a43b83f2ee44370c4e1d",
+      "ordered_roster_sha256": "f74b2b559b59c49906c80b0333ef7d00a62f5fbcc8ecaee723b01080e12cf73c",
+      "passed": 29,
+      "skipped": 0
+    }
+  },
+  "scope": "Local software and generated subprocess commands only. No live provider calls, credential checks, supervisor restart or external authorization.",
+  "tested_commit": "fa0d9480bd61f3397a68af2bfaf7b904c4771c39",
+  "unique_accelerate": 317,
+  "unique_parent": 24
+}

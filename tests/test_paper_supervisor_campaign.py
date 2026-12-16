@@ -69,9 +69,9 @@ class CampaignTests(unittest.TestCase):
     def test_environment_selects_complete_terra_high_quota_route_and_scrubs_foreign_scope(self):
         expected = {
             "IPFS_ACCELERATE_AGENT_IMPLEMENTATION_PROVIDER": "grok",
-            "IPFS_ACCELERATE_AGENT_GROK_MODEL": "grok-4.6",
+            "IPFS_ACCELERATE_AGENT_GROK_MODEL": "grok-4.7",
             "IPFS_ACCELERATE_AGENT_IMPLEMENTATION_FALLBACK_PROVIDER": "codex",
-            "IPFS_ACCELERATE_AGENT_CODEX_MODEL": "gpt-5.6-terra",
+            "IPFS_ACCELERATE_AGENT_CODEX_MODEL": "gpt-6.1-terra",
             "IPFS_ACCELERATE_AGENT_IMPLEMENTATION_FALLBACK_TRIGGER": "primary_quota_exhausted",
             "IPFS_ACCELERATE_AGENT_CODEX_REASONING_EFFORT": "high",
             "IPFS_ACCELERATE_AGENT_WORKTREE_POOL_ENABLED": "false",
@@ -109,7 +109,7 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual((route.primary_provider_id, route.primary_model_id,
                           route.fallback_provider_id, route.fallback_model_id,
                           route.fallback_trigger, route.fallback_reasoning_effort),
-                         ("grok_cli", "grok-4.6", "codex", "gpt-5.6-terra", "primary_quota_exhausted", "high"))
+                         ("grok_cli", "grok-4.7", "codex", "gpt-6.1-terra", "primary_quota_exhausted", "high"))
         self.assertFalse(route.permits_authentication_unavailable)
         self.assertIsNone(route.authorization)
         self.assertIsNone(route.invocation_binding)
