@@ -1,0 +1,719 @@
+{
+  "base": "be357031715f2352f4e073ce729adb4af863aa52",
+  "datasets": "5c261b3335770afe1ef3a07bd9aa9b5877519eb7",
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "bytes": 78218,
+      "oid": "97a2d4c42b5cb75f66214f28e2c918fd991cc14e",
+      "sha256": "d1da2fa3e1614d894a3a6b9ed750465284cc4e0e934a59533e18c963c1ff5202"
+    },
+    "ipfs_datasets_py/logic/autoformal/README.md": {
+      "bytes": 53583,
+      "oid": "b73d3a9a722ba86103c80efa9b22b57092d413d8",
+      "sha256": "c0f4b7a8ce40aa3b830c8a47c3dd39bb5b09fe569d4aba6014a7444d3b6014fe"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 248344,
+      "oid": "7f4fa17c558edff2b695f6ac71944ebd98d2ef66",
+      "sha256": "6d299fa2f4c1a7e0b1a4f2734b323f9b493c88f26daf695be1efe7a93b4893c9"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1281954,
+      "oid": "4525ca01c21b4af4ab8941b059f9d0a3f016658a",
+      "sha256": "bf0fdbab8fdfe1b1d74e62f98581706a46651e61817976ca67badfdb3f2d231c"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_definition_use_native_v2.md": {
+      "bytes": 108302,
+      "oid": "80b702c222d6860ef86a275195414fcca75672c2",
+      "sha256": "ed6333fd39d1340c9a7d5ada5c7bec7d1dcf1e6976b662b5fb99a8e5c443924e"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_corpus_incremental.md": {
+      "bytes": 23144,
+      "oid": "d1e95281e86f6d86e7b587d355a12c72d1bd32d4",
+      "sha256": "acc4ace53f9c96e555e7e419c5c61caafe263e89f5bc9b767245c243943c1650"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_native_ast_preservation.md": {
+      "bytes": 27747,
+      "oid": "d3203428310c9ba829182a633905abe61b59307b",
+      "sha256": "f63e51cefc56c2d42702aaade47ab85956847404b1ed3b4366305154320bc0f4"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_build_v2.py": {
+      "bytes": 27905,
+      "oid": "8c893155c2ca5ea098f1ed15babce854e5725ac6",
+      "sha256": "2f79102cda593acfd714b920e24334a9e0b479ded8e07149ce2c0ac766040d07"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_native_v2.py": {
+      "bytes": 423686,
+      "oid": "239bcfc4f1a10b82394b5042ccaff59db8fa286b",
+      "sha256": "619d6bc80fb29838ab85c04f14ea724e9b444078ab3543c9424352f2fa13a7c7"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_preservation_elaboration_native_v2.py": {
+      "bytes": 61494,
+      "oid": "518a528fe3d4aea2da19efe25dd5db881302c929",
+      "sha256": "0bdf9dcf13cd4d86864f1a1be088188074133e42b9ed5fd44b36b644b650eef3"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_preservation_native_v2.py": {
+      "bytes": 37693,
+      "oid": "8409c9c913503b1e3da459f13ac6bd854d4e53d5",
+      "sha256": "24a0f961fd230d65ca41520d8a3ac1763cae8da05870b47541e2736372994694"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py": {
+      "bytes": 137261,
+      "oid": "45693d0c2ea40a8a00e7ce6ed824f6e948c214fb",
+      "sha256": "38a849976efa45bace9739c00b062362f34c5cc2830b72e5614e747054e4bdab"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_lake.py": {
+      "bytes": 22159,
+      "oid": "a17b377c783b90a59e36cf33cad35e65d595bde3",
+      "sha256": "a6cf4cce00d352e1c3ae9367f6971a6fc84a1b209e6f44774de3e6128cd2abbe"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py": {
+      "bytes": 214547,
+      "oid": "5d7c9365e8e93c900c3cedd2560b25092f4c095b",
+      "sha256": "ef851a5e8a8055f8c6cc948625745654a835952bc486da000ae73deb6ba64b03"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation_native.py": {
+      "bytes": 57854,
+      "oid": "184a97dc7caa89dbddd0be1e098cce5df14166a3",
+      "sha256": "c1045bee49c91a3182a45451877dcd57c34cba4153c904c1da3daad528d2ec17"
+    },
+    "ipfs_datasets_py/logic/backends/kernel/lean.py": {
+      "bytes": 110166,
+      "oid": "59ada4c79ab620cda46e79c3430f013ceef39273",
+      "sha256": "7752734b7aba585bc66ea0236bfe8f369a94eabfe5044b0828fc139e4aade81e"
+    },
+    "ipfs_datasets_py/logic/legal_ir/proof_cache.py": {
+      "bytes": 71284,
+      "oid": "f72fb03abe68694f66bc8232063ea4f881064ac8",
+      "sha256": "ffb3f3e79def528f16e4ce3855b414bfe1850eef2390a12f26598a09f04da81d"
+    },
+    "tests/fixtures/legal_ir/proof_cache/verifier_v3/fictional_bound_proof_record.json": {
+      "bytes": 52015,
+      "oid": "029257996fa29ba358b4a5ed380f2bac516e7b41",
+      "sha256": "9d94e067e0fc2005edb3ab13c411111d9e2bbc85ce27ca7551d0dbda26009d7f"
+    },
+    "tests/integration/logic/backends/test_kernel_backends.py": {
+      "bytes": 159257,
+      "oid": "acf705dedd74188967457cafea4900571cbe71a6",
+      "sha256": "45ad2b1d6b20101a91d4d74cbfb3d50688009494290318e79d2f91cf9224c47c"
+    },
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_build_v2.py": {
+      "bytes": 25151,
+      "oid": "90c36ef63e2609bd4b5c0536cf17cd16f13ac7fb",
+      "sha256": "a136abcf4ca07591124843bcccb9fe37113f67a55c38eb9e4f1830c52182d00b"
+    },
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_native_v2.py": {
+      "bytes": 472415,
+      "oid": "1561e68f57599f3faee2d249eb1dcc756dc20426",
+      "sha256": "75cd61c78693265ca89d8ae162685202ddfc365e4ff5f20e55a88f85f5f09180"
+    },
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_preservation_elaboration_v2.py": {
+      "bytes": 58076,
+      "oid": "9036e2840f36fce16a12ae82874cbb4bfcef42b2",
+      "sha256": "cabfd1e30fb26feaa434a814e92175c181b8cc57e6a4a893acdf8da2e636a732"
+    },
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_preservation_native_v2.py": {
+      "bytes": 34062,
+      "oid": "603699ffc48a63dde9436ade47b39b1a98b797f2",
+      "sha256": "c0a54f6e861c5716959304b0f4e01bd13512f1393f22feca16a3b03f39c66f1a"
+    },
+    "tests/unit/logic/autoformal/test_legal_corpus_incremental.py": {
+      "bytes": 201697,
+      "oid": "143faf5a75853e8a22f4de497afec9e7a4308341",
+      "sha256": "db3554d04f04425581f92459600ab61520b3e3561fe09a7cfddeb446f4913809"
+    },
+    "tests/unit/logic/autoformal/test_legal_corpus_shared_lake.py": {
+      "bytes": 218535,
+      "oid": "a5ca91b236146c4a09a526bfc8cbd37e3f0154c9",
+      "sha256": "573766abba5c8f1e9715a9d67bc8a9a6d58e39d78296a0353ccf4e9ec120cb5a"
+    },
+    "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py": {
+      "bytes": 116180,
+      "oid": "13f80ea726a847cc3ac4b6adb54a4335368a4185",
+      "sha256": "26e6133045306f1632f8965dfc04c6b209a2506e79604bb886a024535fdfb3ee"
+    },
+    "tests/unit/logic/legal_ir/test_proof_cache.py": {
+      "bytes": 154740,
+      "oid": "d6dc20634d75526cf5e24e064093d930e846b4dd",
+      "sha256": "d696ce1c6734de5b6853a05dc59b03a252cf31ff7a142df6442d19371a4e0038"
+    }
+  },
+  "final_counts": {
+    "additional_software": 303,
+    "errors": 0,
+    "failures": 0,
+    "installed_toolchain_cases": 29,
+    "kernel_cases": 4,
+    "native_preservation": 21,
+    "physical_replay": 4,
+    "preservation_contracts": 671,
+    "proof_cache_contracts": 1219,
+    "quoted_identifier_prelaunch_refusals": 1,
+    "skipped": 0,
+    "software_passes": 2193,
+    "unique_passes": 2222
+  },
+  "final_runs": {
+    "final-contracts": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "188b393de1a785dffa6be360ab90567e01e0ef11914f2323f8752ed5cb218b65",
+      "junit_sha256": "0a31b19f0b0fe91aa2ed5cd7fb1ef5449bc9edd657b2137954fd6bf7292aff38",
+      "local_step_sha256": "0e6b932e1f35bc7079e10824df7fb03ec2fc5635b8edad19f58832815257455a",
+      "output_sha256": "959e060570f8bbb89cc194cf4ba6e3fc9fd6be42a745145d469e03630caaac22",
+      "passed": 1219,
+      "roster_sha256": "2f812fafc444148c5958fc162d98445fec04cdf38e61590f6891af9cd18c391c",
+      "seconds": 42.43955922301393,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1219,
+      "unique": 1219
+    },
+    "final-namespaced": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "d9c0f7531918225eefbc172019efc1050c855f9f177675ef67a9c9d236ae4212",
+      "junit_sha256": "79a8e3f3616a095f75dde9a41af03cf07164f18ac1b2b5a4fc81c81a4ed6c20c",
+      "local_step_sha256": "a3d957db53fccfb6cbcd3cce075f79eb34ca0d00e07226109b27fd51e14ed8a8",
+      "output_sha256": "889d4632a43ae3f9b58d94eb997c5d6d3204a561b02cbbbbcc2c9959d6850e7b",
+      "passed": 1,
+      "roster_sha256": "fae2084f32e7e2f7483aacc8cbe4fd1c380b57c65726855abfa76d3ad722d9b4",
+      "seconds": 1.029884510091506,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1,
+      "unique": 1
+    },
+    "final-native21": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "d9c0f7531918225eefbc172019efc1050c855f9f177675ef67a9c9d236ae4212",
+      "junit_sha256": "5e6f65b2bae0276bd368dae220450688be39dce552f8c345d7cb36b17a5af479",
+      "local_step_sha256": "693b6224f3ad74ad1845b91ecef3b0a0a413670c1c5eb340a14d6b22b8526d21",
+      "output_sha256": "0380f91f65d9c80acc347a8191f8db468bd83968d2b39280302de95e8faa8378",
+      "passed": 21,
+      "roster_sha256": "969896a679ea402efc9e023f42a8cc77b61f9586b19f449275dc596a8958b9db",
+      "seconds": 93.89244556403719,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 21,
+      "unique": 21
+    },
+    "final-native3": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "d9c0f7531918225eefbc172019efc1050c855f9f177675ef67a9c9d236ae4212",
+      "junit_sha256": "8fd61fc3990a8e3bc587d5aa8257cb38ead9a49032433011c9e4812ad883f877",
+      "local_step_sha256": "afba9df6c1c944e457a14cf225e68b48d7efac6e91ea33b2e6b6c5c29c53d073",
+      "output_sha256": "a19528d81eedf62804fffdd65186c05d8303fa109b60032dbd17108be4fd93b2",
+      "passed": 3,
+      "roster_sha256": "4ddda93b0cb3bee36f253784d351a1370b8d59049224baf2bbddf27536a43fc3",
+      "seconds": 3.0091365629341453,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 3,
+      "unique": 3
+    },
+    "final-preservation": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "afce9251ea9537488d2fa280b26a8e79546b71273f3cb618db27dc6f6ac6d6bc",
+      "junit_sha256": "955e4814c8cdbf89c178eac188f2e122daeed92a5ff1face5c250af5f34acce5",
+      "local_step_sha256": "c2f636665839b823bdaea0869462c562c786eab9be683ce4001da3fbdc5e6f2c",
+      "output_sha256": "bc64b59c8c0fba9390a70657d58d4882ed3b75458867bdc6d31f5bb39aea2a9b",
+      "passed": 671,
+      "roster_sha256": "08ec29f8c4ffa424b885528c6d8ff77f2729c095c41e352b37cb8ed44d621b9b",
+      "seconds": 198.81030945002567,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 671,
+      "unique": 671
+    },
+    "other-contracts": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "98efdcfb0e53c90de10790e057fac8250a7d1df468bf443004c98d9bf1915e0a",
+      "junit_sha256": "a9e41b1afdc05a37298b57921cdea9cc4eeff2eea1cb77d539b263e3a2a0d054",
+      "output_sha256": "fd48506ed5423be76f1548fc8121e1fa3f748ac85a2669d5f814e8282ff05228",
+      "passed": 303,
+      "roster_sha256": "4ea3ed8c289a76c0461631c04750656c1455c93322ab00533b31e74710091299",
+      "seconds": 634.3561036550673,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 303,
+      "unique": 303
+    },
+    "physical0": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "81fea34d4aa5fa03fa962a37712756711d7c5433655c9376dea288f092906d64",
+      "junit_sha256": "f3b85a25a3d98264457a986307ecbab791ce0078a8edd9b7efd0f0d876df8fba",
+      "local_step_sha256": "75cb78b6e63ac1ab97e24cf4c389707e46e3d7f42d24a108796e2c2198cc8a1b",
+      "output_sha256": "1227e1b776b8f56a116b0b14c97f91235bef518c3a193a024995f08863e9e964",
+      "passed": 1,
+      "roster_sha256": "e132572160ccdfafc2797e72c7a59cf5a4517bc59d82e9f86577c93c4b0900c9",
+      "seconds": 216.47904153494164,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1,
+      "unique": 1
+    },
+    "physical1": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "81fea34d4aa5fa03fa962a37712756711d7c5433655c9376dea288f092906d64",
+      "junit_sha256": "994a36530c8abde505904ec6f0b30aad12e2828270dfeccfd96e556427ee88f5",
+      "local_step_sha256": "8b4fed2ecb38ed783b53e9a540e30305dcc088a498eb47557ccab70b55d77042",
+      "output_sha256": "73ae4f9ebc7a4aa0459583ad0e3d77417d1c4c4908fa898625da363d4ffc039d",
+      "passed": 1,
+      "roster_sha256": "b56eff3667347ea0739ab0ff034e7760973bb88726c478fbcb8662ffed3fc5d4",
+      "seconds": 174.21383329096716,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1,
+      "unique": 1
+    },
+    "physical2": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "81fea34d4aa5fa03fa962a37712756711d7c5433655c9376dea288f092906d64",
+      "junit_sha256": "739adbf58a911037f39a8e79e0ef12c640eb19222990933b31baffde2159df11",
+      "local_step_sha256": "9b60fbe955a4e139d6c4def67689f862ad6cc34bca704c9cc4d42120ffc869e9",
+      "output_sha256": "93e221c331f0ed04f462fd03f5e972a1f9a2f6cc3fe92391154118dabc63b8c8",
+      "passed": 1,
+      "roster_sha256": "6dc0cb81974415eb24169e1c4c7df685d418c58b96c051ebf1b76b5b7829363b",
+      "seconds": 178.27525959408376,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1,
+      "unique": 1
+    },
+    "physical3": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "81fea34d4aa5fa03fa962a37712756711d7c5433655c9376dea288f092906d64",
+      "junit_sha256": "19454f78f753568694643ca06586b794406cdedd9c5cd8603a411ea7e05fe4a7",
+      "local_step_sha256": "5815fbac31306d3a2c00790da8b878dad0f1f7319e2a1750a2cef17cd2ee2734",
+      "output_sha256": "b7dc996a0afb427b9e6018a64a397b2dbad9dd3539fc66627f37e8d14e23cb41",
+      "passed": 1,
+      "roster_sha256": "6a101ef5e14545fcdad3235483a87c83ede72944a73f5b41a61364bde65df6c9",
+      "seconds": 212.7036922709085,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1,
+      "unique": 1
+    }
+  },
+  "installed_toolchain_sha256": {
+    "lake": "f80f50cbab5322e35bcb0bf88937e22e9d908b5e4e336e83ddfc30eb1506aacf",
+    "lean": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085"
+  },
+  "kernel_readback": {
+    "cache": {
+      "exact_reuse": true,
+      "mismatches_refused": true,
+      "native_commands_during_reuse": 0,
+      "sha256": "950741f99e77f01de94cc7bcbc4a4cede5cd09a6c36dadb4174ea0ab7485e967"
+    },
+    "final-namespaced": {
+      "accepted_by_case": {
+        "namespaced_wrong_type": false,
+        "root_positive": true
+      },
+      "sha256": "6818a45f231ce13f814810fb3fedc598f5f9bc480844b033a16cd491997c707b"
+    },
+    "final-native3": {
+      "accepted_by_case": {
+        "positive": true,
+        "unapproved_dependency": false,
+        "wrong_type": false
+      },
+      "sha256": "ad866cfcbca124d3c835a15b342610e46fc16f601230eb96ff2f1b15583e006b"
+    },
+    "quoted_identifier": {
+      "refused_before_compile": true,
+      "sha256": "c366680a2778419be4348d370feab86b6be8713a770e5ac47df809e214c331ed"
+    }
+  },
+  "method": "Local workflow commands and additional corpus unit tests with pytest -c /dev/null --noconftest, explicit root and separate result, cache and scratch paths. Native steps used installed AArch64 ELF pins and the existing bounded owners. All selected sources were checked under the shared source lease. No hosted run or AMD64 release archive.",
+  "observations": [
+    "Pre-change 44-case group had 32 failures. It covers native stdout, JSON diagnostics and archival handling. The archived fictional v3 envelope was saved from the untouched producer.",
+    "The 23-case builder group reproduced 12 false acceptances. Six further controls caught non-JSON padding, the path bound, trailing text and callback identity. Three fixture-loader checks required updating the hash of the reviewed test producer. All intermediate results remain separate.",
+    "Only distinct classname and case-name pairs from the final steps count. Earlier results and deselections are excluded. Separate native tests cover all four kernel exclusions and all 19 installed AST exclusions.",
+    "Readback verified all retained compiler logs, executed inputs and artifacts against each build receipt. Counts represent project observations, not distinct statutory claims. Native process ownership was sampled, without a kernel containment attestation.",
+    "No substantive legal review, statutory corpus approval, decoder qualification or model run follows from the software or compiler results."
+  ],
+  "patch_sha256": "2beecdd81e9cba78ecea71a095b12051564e4ba2d571ea6770cf15c43582b15c",
+  "physical_replay_receipts": {
+    "physical0": {
+      "empty_reports": 30,
+      "inputs": 39,
+      "modules": 10,
+      "receipt_sha256": "a6189e403c24c3bc7649afccfda2213460ae34965e4c21b4d6933769fa781d02",
+      "scope": "whole_norm"
+    },
+    "physical1": {
+      "empty_reports": 30,
+      "inputs": 39,
+      "modules": 10,
+      "receipt_sha256": "48c67e02f234b00648c12e8d3dd765a600fb71cbc58ef84870b99a2dc18271b5",
+      "scope": "whole_norm"
+    },
+    "physical2": {
+      "empty_reports": 30,
+      "inputs": 39,
+      "modules": 10,
+      "receipt_sha256": "259d5c489398eddb470d318915765db1323901a88baee75e09800dd1067d469b",
+      "scope": "whole_norm"
+    },
+    "physical3": {
+      "empty_reports": 30,
+      "inputs": 39,
+      "modules": 10,
+      "receipt_sha256": "c5fef1f0617559163cce48a7e3e88b6f28e92dbbf75df801b3891a4508a050ca",
+      "scope": "whole_norm"
+    }
+  },
+  "pre_correction_and_intermediate": {
+    "baseline": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 32,
+      "inputs_sha256": "ef01a0581bd9755187ed2c4dab4bba9b4771ea22584024a65aff642c98aa6ad6",
+      "junit_sha256": "b9ee52743856daa995ce7eccadf9749299b9ead92cd93e7e042787641b12a042",
+      "output_sha256": "211a8e167ed5adf21a95776f9810d34d0a7627150157f8f9d5f74c7592e95146",
+      "passed": 12,
+      "roster_sha256": "71c75e15595e9cfd279fa949d83d7bdcd2239522a56997bebf9ab258a27bc795",
+      "seconds": 67.11543573404197,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 44,
+      "unique": 44
+    },
+    "builders-before": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 12,
+      "inputs_sha256": "215fff54b371ea5b1ecf3acc6a0f18b3addb432619b550cf6f97abebc9c66090",
+      "junit_sha256": "451b97f6753e9f4a72601d104e0591c949c6eff0e055898560d53acf644e166c",
+      "output_sha256": "3afcfcddfcfdf515c5fb7f9d55a2b7fa5426c30126dd947fffa0378b5584da56",
+      "passed": 11,
+      "roster_sha256": "4690c074c5ad92883a3a38c184eecd69c180cfea991a988a027b3b413eb1b936",
+      "seconds": 37.01053791097365,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 23,
+      "unique": 23
+    },
+    "builders-final": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "b95a8a5c9108dc689199690b6b45d926a5ec480d4d4f5cbcc2225e30bf07fba7",
+      "junit_sha256": "fa19052ebb4fd44495d589fa208a3373bb82a2e9e2d9df17458798c46f9c12ad",
+      "output_sha256": "61a0b38e4eb66dafe5c52bdb7a9a4e9d754e83f8a9e973958298086c8036d560",
+      "passed": 23,
+      "roster_sha256": "4690c074c5ad92883a3a38c184eecd69c180cfea991a988a027b3b413eb1b936",
+      "seconds": 41.42792032205034,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 23,
+      "unique": 23
+    },
+    "contracts": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 3,
+      "inputs_sha256": "af752c9362e419cbb4f3f68c4d08bab1276232f4bc86708ebf5ec77ad2f752f0",
+      "junit_sha256": "390190a3c9ea28145f8b2be8dfa45744a6d1a0e1ab9909f5fa3c8d0f4634b557",
+      "local_step_sha256": "b31c3a3de34b8fb8b96ebc459435ade291cae90cd24f23c02902f54601d5536f",
+      "output_sha256": "ffce9211ed46e6c3975093dd4fc1884dfb43ae265f750e77f07aa77a637f9710",
+      "passed": 1213,
+      "roster_sha256": "ff9caf9c4cd360e4369334cd02f347a0e29e7070a9a92188c7b1c51cba2e5b05",
+      "seconds": 42.78643660701346,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 1216,
+      "unique": 1216
+    },
+    "edge-before": {
+      "errors": 0,
+      "exit": 1,
+      "failures": 6,
+      "inputs_sha256": "4c0d9c50217cf7155b80f9f2a5ff1fd684334690f99d7ea6477fd9339861830c",
+      "junit_sha256": "e88fb13a3f0fd61bad981ad5b1156f79a0c58b0449cb7a77c443e1c14b4672c0",
+      "output_sha256": "bc962557296bae01f7f2d7f2f4d9603f33aadd1c1db36903adef2029f5fe8999",
+      "passed": 0,
+      "roster_sha256": "9ff15c6b776aafd461a848978234e626b09c19cee4748ba38c6af1ccffbd054a",
+      "seconds": 1.2285578000592068,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 6,
+      "unique": 6
+    },
+    "edge-fixed": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "2eeed1be2ac5e4aebaaa51c7fae08687f723aea8a43086a2264fe1742ad8e9c2",
+      "junit_sha256": "7e39175572d49ce47c5e0e237294ea4c77b75406b840d88b11ef041e8e9cb1de",
+      "output_sha256": "4ac8e0f0a8820c06ffcaf025377a20db83cb3c952000c6e5a6254ba52e49c5b0",
+      "passed": 6,
+      "roster_sha256": "9ff15c6b776aafd461a848978234e626b09c19cee4748ba38c6af1ccffbd054a",
+      "seconds": 1.0796006759628654,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 6,
+      "unique": 6
+    },
+    "native21": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "aaad4cda1cd9f9cef9fd54f40a174c6441fc4e20614e4cb2f5c3edc1373a143c",
+      "junit_sha256": "b878abc78126c5214948e919060ef38710406fb98ef84b0e32775c58b67f2a4a",
+      "local_step_sha256": "cf4c1455f80ba8f832d897441bdaa368d3f1e256bd27759ac3221ac1422e35fc",
+      "output_sha256": "994c741750c216f3deb48048b39cd960c940b4d9d1aba4fe73a5a6c6ba046f48",
+      "passed": 21,
+      "roster_sha256": "969896a679ea402efc9e023f42a8cc77b61f9586b19f449275dc596a8958b9db",
+      "seconds": 95.39133742800914,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 21,
+      "unique": 21
+    },
+    "preservation": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "29d487dfb73e815b27deb805be882cbc089847aeeebcb0976e1991fe8b151359",
+      "junit_sha256": "15897d84965d6d44eab5d9b6bda738b6ddf22cdcce69eb5ad9af6c5c27725cb8",
+      "local_step_sha256": "59be596ae4f46b6243d8539ba035d20fa4f9ce8e6d6bb1aa1c1ae64199aa39d6",
+      "output_sha256": "eabf873c20d04ede7533b09d3ea6b6e68f1c83c97cf9f6ce7fdd7ab011f5396d",
+      "passed": 668,
+      "roster_sha256": "91fdc254c664f9695b5b652115bca9ee8d2bcea4e2ff6450b01d1871499538d9",
+      "seconds": 206.20437285699882,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 668,
+      "unique": 668
+    },
+    "recheck": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs_sha256": "414d84f8167ccda6f63d99c0ba1a56ef8cb25d9b846c27e70d0f724f1df1e31f",
+      "junit_sha256": "994a9a0d97e0c1e253a280a35e8946a7cfb8e747a2ddae9756dee7a9a43e5042",
+      "output_sha256": "c76c82090a9b7da289eaa0e3b5d0c9f795c199b11526e6f9165dfc1203cced8b",
+      "passed": 44,
+      "roster_sha256": "71c75e15595e9cfd279fa949d83d7bdcd2239522a56997bebf9ab258a27bc795",
+      "seconds": 64.56579380703624,
+      "skips": 0,
+      "source_lease_closed": true,
+      "total": 44,
+      "unique": 44
+    }
+  },
+  "preservation_receipts": [
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "caff5e5e7a75ebf8d7b29edb259829e6928256b08057958e2f676cb8242ecc12",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 3,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "dc0ba89f5fe0aa56418d863c50d35548db6eb88762ba627c5cd96342cff854e3",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "96212d7da1cc8a908b14b78d52b7fba927d363ac13aebb5c5cc2f891ef9bac77",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "a4884440a1e08f025ed5e9fe1d4267eed37891ffdc45da13c77e0b0c3959c6f0",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "192c81aa2d8cb92b12ac630b7ed79e5101b25a6c8aa34ac17f729bc059e5f499",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "72f83c341a405bd6285fd406eb0959fac7c97f1e02d8db3822238fcf8a5e72ed",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "ae1dfcc5b5a52b25242d89eaf0ca3a8defda682d153f179d22678568c4ee0f78",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "62f55f6c92c3b0737f527f8f1bfcfcc394e18f2cdb877e2de11e73b2ab781e9e",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 8,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "00e83d7e4deb10c314b6df955a38ec50157a546063ddec159125e06905010d1a",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 8,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "320a3d5ad8c9c7789121b95b58780a84a90d246f3ff430cfb9781ef8954f6c60",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 8,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "08553d81ce40061831fef8064fc31bffb6f19126085c7dbe2d77b0139edc66cf",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 8,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "93d23118fb6fe12087dd8b32ffaf988f9a91505c352094ea1416c8c6a6a4020b",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "3dc1110d641962eacdc0360f45758be03823e64f111477d8205491a30de103f0",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "2c4fa8fd9d745e10e27114fde2dbcc8e938d9609eb7e9c9decce23528bc5510e",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 5,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "6556d11cbc2e3f8649fbac24e193eb4630c052ad9a14353da354297cfb51c82e",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 4,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "5e73ff92942acb3e10db248444468d8c5a185946d741bfa476b57d337d38c330",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 4,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "343bf200992f64de5686e71e4d3f0c083e703d2c7a0599822e93f10ce6383f0b",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 4,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "e55bde0612f7a631d53e8dbd28921a52b804e8bd1e4f8ea164e8af3d6b3bbef2",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 4,
+      "inputs": 7,
+      "modules": 4,
+      "receipt_sha256": "61d25b80e2f2bf3fef68f54101f337fef48aa77cc46b494dd45aef4aff620f29",
+      "scope": "ast"
+    },
+    {
+      "empty_reports": 30,
+      "inputs": 39,
+      "modules": 10,
+      "receipt_sha256": "a5eba852fb78e6bc4481a64bd42136651a5cda6ceb9dd6b3586884c3daacd12d",
+      "scope": "whole_norm"
+    },
+    {
+      "empty_reports": 30,
+      "inputs": 39,
+      "modules": 10,
+      "receipt_sha256": "5d09517814f507090a6ceca9cccd1ad3226dbfd50d3f7263adf2e740ebae4b2e",
+      "scope": "whole_norm"
+    }
+  ],
+  "receipt_schema": "lean-kernel-receipt/v3",
+  "selected_input_sha256": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": "d1da2fa3e1614d894a3a6b9ed750465284cc4e0e934a59533e18c963c1ff5202",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_build_v2.py": "2f79102cda593acfd714b920e24334a9e0b479ded8e07149ce2c0ac766040d07",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_native_v2.py": "619d6bc80fb29838ab85c04f14ea724e9b444078ab3543c9424352f2fa13a7c7",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_preservation_elaboration_native_v2.py": "0bdf9dcf13cd4d86864f1a1be088188074133e42b9ed5fd44b36b644b650eef3",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_preservation_kernel_requests_v2.py": "c0b0752f0508e2e955ab6d78bac20e75a13cb6be2056d32d467ebf517af1fcb6",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_preservation_native_v2.py": "24a0f961fd230d65ca41520d8a3ac1763cae8da05870b47541e2736372994694",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py": "38a849976efa45bace9739c00b062362f34c5cc2830b72e5614e747054e4bdab",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_lake.py": "a6cf4cce00d352e1c3ae9367f6971a6fc84a1b209e6f44774de3e6128cd2abbe",
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py": "ef851a5e8a8055f8c6cc948625745654a835952bc486da000ae73deb6ba64b03",
+    "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation_native.py": "c1045bee49c91a3182a45451877dcd57c34cba4153c904c1da3daad528d2ec17",
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": "80e92793df339270aceafc063d891d9c19ae8734fc9db38ccb000138fba27850",
+    "ipfs_datasets_py/logic/backends/kernel/lean.py": "7752734b7aba585bc66ea0236bfe8f369a94eabfe5044b0828fc139e4aade81e",
+    "ipfs_datasets_py/logic/legal_ir/proof_cache.py": "ffb3f3e79def528f16e4ce3855b414bfe1850eef2390a12f26598a09f04da81d",
+    "tests/fixtures/legal_ir/proof_cache/verifier_v3/fictional_bound_proof_record.json": "9d94e067e0fc2005edb3ab13c411111d9e2bbc85ce27ca7551d0dbda26009d7f",
+    "tests/integration/logic/backends/test_kernel_backends.py": "45ad2b1d6b20101a91d4d74cbfb3d50688009494290318e79d2f91cf9224c47c",
+    "tests/unit/logic/autoformal/test_corpus_graph.py": "21c435ec23a11cb10bcbeb968e57b1bd32ce27db2b2a095a77815c12640bb3d2",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": "d26be60fabb462a3e9c229190443f4b47f64e14d8c0a0f5f481555389ebfb9f5",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_build_v2.py": "a136abcf4ca07591124843bcccb9fe37113f67a55c38eb9e4f1830c52182d00b",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_native_v2.py": "75cd61c78693265ca89d8ae162685202ddfc365e4ff5f20e55a88f85f5f09180",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_preservation_elaboration_v2.py": "cabfd1e30fb26feaa434a814e92175c181b8cc57e6a4a893acdf8da2e636a732",
+    "tests/unit/logic/autoformal/test_legal_corpus_definition_use_preservation_native_v2.py": "c0a54f6e861c5716959304b0f4e01bd13512f1393f22feca16a3b03f39c66f1a",
+    "tests/unit/logic/autoformal/test_legal_corpus_incremental.py": "db3554d04f04425581f92459600ab61520b3e3561fe09a7cfddeb446f4913809",
+    "tests/unit/logic/autoformal/test_legal_corpus_lake.py": "1eaae663573e6b56e243a4f0c22562442e772c626b147b310a21598be1a063e2",
+    "tests/unit/logic/autoformal/test_legal_corpus_shared_lake.py": "573766abba5c8f1e9715a9d67bc8a9a6d58e39d78296a0353ccf4e9ec120cb5a",
+    "tests/unit/logic/autoformal/test_legal_graph_dependencies.py": "77e5ec3a11d08c6fbdadf11e53397e38baaf0d31aab52b03d9e6c1ae2e6f4ed9",
+    "tests/unit/logic/autoformal/test_legal_graph_review.py": "88b3a0c05161f9c3535cdf4faa8983cd47df792339437fd472c79c0bb1779a54",
+    "tests/unit/logic/autoformal/test_legal_native_ast_preservation.py": "8a2afb48bf852d2ac17689c7638356a75779a2645d9371cebae2d6cac9080ade",
+    "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py": "26e6133045306f1632f8965dfc04c6b209a2506e79604bb886a024535fdfb3ee",
+    "tests/unit/logic/legal_ir/test_proof_cache.py": "d696ce1c6734de5b6853a05dc59b03a252cf31ff7a142df6442d19371a4e0038",
+    "tests/unit/logic/test_duckdb_proof_migration.py": "80bb60bf8377b2aed67e5de95d75d5e6b348de5fec36984014acf8edcd6aeed9",
+    "tests/unit/logic/test_duckdb_proof_store.py": "52044c063ac0143e81486fedbeaf6abf4090c5e4dfadc7188a58399bee56312f",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_storage_capacity.py": "b729214fec4919b74d6ce3a01e2cbeb74bf977931c4662728ab701a2b6f02d60",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_cycle_throughput_benchmark.py": "b1f9510340df38c000bc50ea5a0d57aeadfddaf98820abb0ebaeb97ca27bb749",
+    "tests/unit/utils/test_cid_utils.py": "74517195d6fd4d7010c4b3fdae47c9cc393ff261aed14cab73634a475b503470"
+  },
+  "tasks": [
+    "LIR-07",
+    "LIR-14",
+    "LIR-15"
+  ],
+  "verification_profile": "lean-kernel-verification/v4"
+}
