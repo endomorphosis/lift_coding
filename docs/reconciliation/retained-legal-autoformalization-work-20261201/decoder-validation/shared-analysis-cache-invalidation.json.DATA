@@ -1,0 +1,278 @@
+{
+  "base": "adf29a3549453340e2dc16a39cd8c99f2194e0cb",
+  "changes": {
+    "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py": {
+      "blob": "8f10f17441e18f3505797d79eaa0fa84c3a45d8e",
+      "bytes": 114624,
+      "sha256": "e81c04ac52c25c77ad0d4e14cb95d3d846f334a2de095aa49f12953db2af2deb"
+    },
+    "test/api/test_agent_supervisor_program_analysis_cache.py": {
+      "blob": "12c57367ed34d1b72dcab8c81c24383397cf334b",
+      "bytes": 47554,
+      "sha256": "b68474febcf0baef06662cbfe4830c3fe2e59da014da2808cbb7e597149d6592"
+    }
+  },
+  "commit": "759351a5cfeae1fc27af09d66378b54bb2cd7829",
+  "final": {
+    "errors": 0,
+    "failures": 0,
+    "new_cases": 15,
+    "program_analysis_cache": 59,
+    "retained_prior_cases": 65,
+    "runtime_cas": 21,
+    "skips": 0,
+    "unique_passes": 80
+  },
+  "github_check": {
+    "conclusion": "failure",
+    "id": 153161083827,
+    "reason": "GitHub Actions account billing lock. GitHub reported a bypass of the expected documentation-gates check during the normal fast-forward push.",
+    "run": "https://github.com/endomorphosis/ipfs_accelerate_py/actions/runs/49720023847",
+    "steps_started": 0
+  },
+  "local_documentation_gates": {
+    "closed": "2026-12-16T04:40:18.046878+00:00",
+    "commit": "759351a5cfeae1fc27af09d66378b54bb2cd7829",
+    "hosted": false,
+    "python": "3.12.3",
+    "read_lease_closed": true,
+    "steps": [
+      {
+        "command_sha256": "5127e5e56f7edefb3d3d3c1e8030703769e8a9e2b44d6da60c15eec2d30333bb",
+        "exit": 0,
+        "log_sha256": "8be454e062447d45dad3557d627eb43375fc1e49d4177aa71cb29bb0402e6555",
+        "name": "Supervisor primary-doc vocabulary"
+      },
+      {
+        "command_sha256": "3f1f5e10d828601775947c885528f104e40cdc821cc4015a28c65cdc5190b544",
+        "exit": 0,
+        "log_sha256": "3813659ed5f44a1eb37d0667dfac72ae79955e80939583586d37f18f2dfb8b7a",
+        "name": "Maintained-surface relative links"
+      },
+      {
+        "command_sha256": "dd9f0d61eac6272365739debbd752c76a27a87e08639bcf457901bda2379acf7",
+        "exit": 0,
+        "log_sha256": "f0dc43d8c650aebdd4176518bdcb44cc085a655144d0b6f629e2f707dc79b780",
+        "name": "Packaging version pin alignment"
+      },
+      {
+        "command_sha256": "994fe2a947e83ce3ed2c9c7b63ce19c4f078ed970ef5822640c54cbaeb3f32e1",
+        "exit": 0,
+        "log_sha256": "4cf9ea0515604a43f0a1abc22e4a57b7876794fc938373536054115a3b098b1b",
+        "name": "Closeout navigation markers"
+      }
+    ],
+    "workflow": "0a46fa5b8905600cb9f74adaaec8b8aeb5f89878612a43fb7a847e586bde3763"
+  },
+  "patch_sha256": "0797139d892d2f8679cff0e5ca21ed985581e15760fbdda730c41fcfedc7ace4",
+  "private_packet_sha256": "64e046643e2c6b59193c47202634336c357563f63dffd3b39381d0579fe384e3",
+  "qualification": {
+    "candidate-fallback": {
+      "closed": "2026-12-16T04:36:25.154926+00:00",
+      "elapsed": 17.604321641963907,
+      "errors": 0,
+      "exit": 1,
+      "failed_names": [
+        "test_invalidate_component_recovers_current_shared_root_before_stale_hint[True-False]",
+        "test_invalidate_component_recovers_current_shared_root_before_stale_hint[True-True]",
+        "test_invalidate_component_reloads_index_after_root_receipt_eviction[False]",
+        "test_invalidate_component_reloads_index_after_root_receipt_eviction[True]",
+        "test_invalidate_component_missing_current_host_does_not_target_previous",
+        "test_invalidate_component_ignores_malformed_index_hint"
+      ],
+      "failures": 6,
+      "files": {
+        "fresh-seal.duckdb": "fead843fc372274c4221bf1992308c1650051e02a8f0cce82dedf96bda087ea3",
+        "junit.xml": "9cd4c12fb472a1e627875dfcdc5613592a6ff53e8eee8e143cead323863c64e8",
+        "log": "27c1fde7cd4ff437c80f709011adfd84039c4c38bd1448f351bd52b3ac23e89c",
+        "selected.json": "67b1656bcc0f5174f2c4afa022c943389cef2736cb8e4222aec972a2a69256df"
+      },
+      "inputs": {
+        "ipfs_accelerate_py/agent_supervisor/analysis/analysis_cache.py": "5069bf34e34b5d034881e84d69ac2d8a3feb459430cef6a40e96c677d9bd1d81",
+        "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py": "f3c3460d35b277e5444bffc79c11e450ea4029b89d37f7daa7a5bc540b847644",
+        "ipfs_accelerate_py/agent_supervisor/runtime/runtime_cas.py": "38e61b11c9a1c638f0d39521f68137fd5d0fb2a5d1ee072af4b59c39a05c1be8",
+        "ipfs_accelerate_py/testing/pytest_ast_seal.py": "42930334f4de159e71e6c345075a05b863fe427992bc1782f0cfbdf62b44ff9e",
+        "test/api/test_agent_supervisor_program_analysis_cache.py": "f4cc63d4e03b549d679590483486d0e54d361d924f57a09c48eec6279eef8fb9",
+        "test/api/test_agent_supervisor_runtime_cas.py": "2916fc183e8e1edf4f464fe00917c77c686a71e205423d6f1bbf94ee2ba2b731",
+        "test/conftest.py": "9fe7f7c2b4384c376a937e7007cf1e8539ca3d979b2890d454ae22948ffd33c5",
+        "test/pytest.ini": "209e5d648c8bd655f432472e5b1acf4d19ccdebc9f1cc4ae7b24fd2bd03b42d0"
+      },
+      "passed": 8,
+      "reaped": true,
+      "skips": 0,
+      "source_read_closed": true,
+      "total": 14,
+      "unique": 14
+    },
+    "candidate-v03": {
+      "closed": "2026-12-16T04:35:22.854572+00:00",
+      "elapsed": 18.520165517926216,
+      "errors": 0,
+      "exit": 1,
+      "failed_names": [
+        "test_invalidate_component_recovers_current_shared_root_before_stale_hint[True-False]",
+        "test_invalidate_component_recovers_current_shared_root_before_stale_hint[True-True]",
+        "test_invalidate_component_reloads_index_after_root_receipt_eviction[False]",
+        "test_invalidate_component_reloads_index_after_root_receipt_eviction[True]"
+      ],
+      "failures": 4,
+      "files": {
+        "fresh-seal.duckdb": "84018d09e9cb3df0f4facdcdd123f78d749c5a17733560bb7de1341529f142a2",
+        "junit.xml": "39caf5989ce0a8f0ae84fb9804f2d60553e90bb9b9ec48b5dba37a36f1d59b52",
+        "log": "f5406e56ec04fe02d6f15adb6ef8555285eed13096f7ca2c33798c18644d4692",
+        "selected.json": "f700214b6ab13c26a11ea6fdceac2bb418fb4545e8dc919ca1685274dc4235fc"
+      },
+      "inputs": {
+        "ipfs_accelerate_py/agent_supervisor/analysis/analysis_cache.py": "5069bf34e34b5d034881e84d69ac2d8a3feb459430cef6a40e96c677d9bd1d81",
+        "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py": "f3c3460d35b277e5444bffc79c11e450ea4029b89d37f7daa7a5bc540b847644",
+        "ipfs_accelerate_py/agent_supervisor/runtime/runtime_cas.py": "38e61b11c9a1c638f0d39521f68137fd5d0fb2a5d1ee072af4b59c39a05c1be8",
+        "ipfs_accelerate_py/testing/pytest_ast_seal.py": "42930334f4de159e71e6c345075a05b863fe427992bc1782f0cfbdf62b44ff9e",
+        "test/api/test_agent_supervisor_program_analysis_cache.py": "8e6275a1816ebccf995ea61317b43f6dcbb48d5256ea5df9f371737b4e967d22",
+        "test/api/test_agent_supervisor_runtime_cas.py": "2916fc183e8e1edf4f464fe00917c77c686a71e205423d6f1bbf94ee2ba2b731",
+        "test/conftest.py": "9fe7f7c2b4384c376a937e7007cf1e8539ca3d979b2890d454ae22948ffd33c5",
+        "test/pytest.ini": "209e5d648c8bd655f432472e5b1acf4d19ccdebc9f1cc4ae7b24fd2bd03b42d0"
+      },
+      "passed": 8,
+      "reaped": true,
+      "skips": 0,
+      "source_read_closed": true,
+      "total": 12,
+      "unique": 12
+    },
+    "current-full": {
+      "closed": "2026-12-16T04:37:14.592522+00:00",
+      "elapsed": 28.331909628002904,
+      "errors": 0,
+      "exit": 0,
+      "failed_names": [],
+      "failures": 0,
+      "files": {
+        "fresh-seal.duckdb": "3e92e56e1554036af75ae5138390481281b5086ae8282cc3ccaf19de95b40ebb",
+        "junit.xml": "080b1323197d0938d0bca938b9fc3718bf3f653b33fa8f64392a7875bb9ad9ac",
+        "log": "f9563727b98ee7410eac90fbdc5231a7f41d366bfca1a6c92c55ddc783e6fa3c",
+        "selected.json": "2d33e365c3e7a5130783f4fdf512f0d499d571a24df412885728b5eb9ff22388"
+      },
+      "inputs": {
+        "ipfs_accelerate_py/agent_supervisor/analysis/analysis_cache.py": "5069bf34e34b5d034881e84d69ac2d8a3feb459430cef6a40e96c677d9bd1d81",
+        "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py": "3c47578a49a8da87bead680ea0ad8f03efad750dd1101e20aa1a4288eac6b96a",
+        "ipfs_accelerate_py/agent_supervisor/runtime/runtime_cas.py": "38e61b11c9a1c638f0d39521f68137fd5d0fb2a5d1ee072af4b59c39a05c1be8",
+        "ipfs_accelerate_py/testing/pytest_ast_seal.py": "42930334f4de159e71e6c345075a05b863fe427992bc1782f0cfbdf62b44ff9e",
+        "test/api/test_agent_supervisor_program_analysis_cache.py": "f4cc63d4e03b549d679590483486d0e54d361d924f57a09c48eec6279eef8fb9",
+        "test/api/test_agent_supervisor_runtime_cas.py": "2916fc183e8e1edf4f464fe00917c77c686a71e205423d6f1bbf94ee2ba2b731",
+        "test/conftest.py": "9fe7f7c2b4384c376a937e7007cf1e8539ca3d979b2890d454ae22948ffd33c5",
+        "test/pytest.ini": "209e5d648c8bd655f432472e5b1acf4d19ccdebc9f1cc4ae7b24fd2bd03b42d0"
+      },
+      "passed": 79,
+      "reaped": true,
+      "skips": 0,
+      "source_read_closed": true,
+      "total": 79,
+      "unique": 79
+    },
+    "final-full": {
+      "closed": "2026-12-16T04:38:43.390619+00:00",
+      "elapsed": 29.19309561897535,
+      "errors": 0,
+      "exit": 0,
+      "failed_names": [],
+      "failures": 0,
+      "files": {
+        "fresh-seal.duckdb": "19c2db515f99745ff9ab95280059cdf8ec9703cf70fead8fb933909d70dade5e",
+        "junit.xml": "172c39fe08143fbd056f48d2939bb41955369fe4a2a902a624501290af8e3fd7",
+        "log": "eccc57819739f756bbffb5a56c3bd3da2fd8d53ac53301d3f69d58652b27fa2b",
+        "selected.json": "579e19daf2c87198bf9af7a87c9f1a7ee3a442b94dffcae258569e9c36b21df4"
+      },
+      "inputs": {
+        "ipfs_accelerate_py/agent_supervisor/analysis/analysis_cache.py": "5069bf34e34b5d034881e84d69ac2d8a3feb459430cef6a40e96c677d9bd1d81",
+        "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py": "e81c04ac52c25c77ad0d4e14cb95d3d846f334a2de095aa49f12953db2af2deb",
+        "ipfs_accelerate_py/agent_supervisor/runtime/runtime_cas.py": "38e61b11c9a1c638f0d39521f68137fd5d0fb2a5d1ee072af4b59c39a05c1be8",
+        "ipfs_accelerate_py/testing/pytest_ast_seal.py": "42930334f4de159e71e6c345075a05b863fe427992bc1782f0cfbdf62b44ff9e",
+        "test/api/test_agent_supervisor_program_analysis_cache.py": "b68474febcf0baef06662cbfe4830c3fe2e59da014da2808cbb7e597149d6592",
+        "test/api/test_agent_supervisor_runtime_cas.py": "2916fc183e8e1edf4f464fe00917c77c686a71e205423d6f1bbf94ee2ba2b731",
+        "test/conftest.py": "9fe7f7c2b4384c376a937e7007cf1e8539ca3d979b2890d454ae22948ffd33c5",
+        "test/pytest.ini": "209e5d648c8bd655f432472e5b1acf4d19ccdebc9f1cc4ae7b24fd2bd03b42d0"
+      },
+      "passed": 80,
+      "reaped": true,
+      "skips": 0,
+      "source_read_closed": true,
+      "total": 80,
+      "unique": 80
+    },
+    "original-owner": {
+      "closed": "2026-12-16T04:34:21.049927+00:00",
+      "elapsed": 17.00847590493504,
+      "errors": 0,
+      "exit": 1,
+      "failed_names": [
+        "test_invalidate_component_uses_completed_shared_replacement[True]",
+        "test_invalidate_component_uses_completed_shared_replacement[False]",
+        "test_invalidate_component_does_not_follow_foreign_local_hint",
+        "test_invalidate_component_uses_expired_current_shared_replacement",
+        "test_invalidate_component_recovers_current_shared_root_before_stale_hint[False]",
+        "test_invalidate_component_recovers_current_shared_root_before_stale_hint[True]"
+      ],
+      "failures": 6,
+      "files": {
+        "fresh-seal.duckdb": "b16fa1f6a15c5a04980f022193a118af603882301920da5bcc44e34b7f70b72a",
+        "junit.xml": "c0845db5204a35eea2a3c6440c56b66091d285f1de8ecf42f53dfd890ef98b1b",
+        "log": "e837489d9c0f9f98281f7f188d18ad90e4800e58ac64705dff532808e02a88d9",
+        "selected.json": "1c957c8f428c67347bbb0ec3e1670ecb1216ec6fdcfe8a0a240725802b62e484"
+      },
+      "inputs": {
+        "ipfs_accelerate_py/agent_supervisor/analysis/analysis_cache.py": "5069bf34e34b5d034881e84d69ac2d8a3feb459430cef6a40e96c677d9bd1d81",
+        "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py": "fa5c0c7304023cee245e83da589025137e9395eb75e618401fa4daa2aaa4bd25",
+        "ipfs_accelerate_py/agent_supervisor/runtime/runtime_cas.py": "38e61b11c9a1c638f0d39521f68137fd5d0fb2a5d1ee072af4b59c39a05c1be8",
+        "ipfs_accelerate_py/testing/pytest_ast_seal.py": "42930334f4de159e71e6c345075a05b863fe427992bc1782f0cfbdf62b44ff9e",
+        "test/api/test_agent_supervisor_program_analysis_cache.py": "9ff551c538d84c1c4902841fd6fe1e87ee084e2f543f228ce3e340a89f3f39b2",
+        "test/api/test_agent_supervisor_runtime_cas.py": "2916fc183e8e1edf4f464fe00917c77c686a71e205423d6f1bbf94ee2ba2b731",
+        "test/conftest.py": "9fe7f7c2b4384c376a937e7007cf1e8539ca3d979b2890d454ae22948ffd33c5",
+        "test/pytest.ini": "209e5d648c8bd655f432472e5b1acf4d19ccdebc9f1cc4ae7b24fd2bd03b42d0"
+      },
+      "passed": 2,
+      "reaped": true,
+      "skips": 0,
+      "source_read_closed": true,
+      "total": 8,
+      "unique": 8
+    },
+    "prior-object-removed": {
+      "closed": "2026-12-16T04:37:55.969645+00:00",
+      "elapsed": 14.195074815070257,
+      "errors": 0,
+      "exit": 1,
+      "failed_names": [
+        "test_invalidate_component_reloads_index_after_root_receipt_eviction[removed]"
+      ],
+      "failures": 1,
+      "files": {
+        "fresh-seal.duckdb": "3ff109278069d1e6ae5f2226e70a2af1e2c5655be1125b5925eea6e1fe048943",
+        "junit.xml": "1bc76e3154ac9dea428fc31de6563c86f0dce08a9ac2be1e3063b813a93c1791",
+        "log": "6382c44ee13e28139fbd26239bf8428d6d12c889b4aee22581096dca1cae0bcc",
+        "selected.json": "79f622a6129871b54bac8a501665fedf40f84566786b32c09c498e4f02af6f1f"
+      },
+      "inputs": {
+        "ipfs_accelerate_py/agent_supervisor/analysis/analysis_cache.py": "5069bf34e34b5d034881e84d69ac2d8a3feb459430cef6a40e96c677d9bd1d81",
+        "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py": "3c47578a49a8da87bead680ea0ad8f03efad750dd1101e20aa1a4288eac6b96a",
+        "ipfs_accelerate_py/agent_supervisor/runtime/runtime_cas.py": "38e61b11c9a1c638f0d39521f68137fd5d0fb2a5d1ee072af4b59c39a05c1be8",
+        "ipfs_accelerate_py/testing/pytest_ast_seal.py": "42930334f4de159e71e6c345075a05b863fe427992bc1782f0cfbdf62b44ff9e",
+        "test/api/test_agent_supervisor_program_analysis_cache.py": "b68474febcf0baef06662cbfe4830c3fe2e59da014da2808cbb7e597149d6592",
+        "test/api/test_agent_supervisor_runtime_cas.py": "2916fc183e8e1edf4f464fe00917c77c686a71e205423d6f1bbf94ee2ba2b731",
+        "test/conftest.py": "9fe7f7c2b4384c376a937e7007cf1e8539ca3d979b2890d454ae22948ffd33c5",
+        "test/pytest.ini": "209e5d648c8bd655f432472e5b1acf4d19ccdebc9f1cc4ae7b24fd2bd03b42d0"
+      },
+      "passed": 2,
+      "reaped": true,
+      "skips": 0,
+      "source_read_closed": true,
+      "total": 3,
+      "unique": 3
+    }
+  },
+  "scope": [
+    "Two cache instances sharing a store can observe different index generations. Resolve a verified current receipt, or refresh the persisted index after compact receipt eviction. Require matching component, namespace, authority and binding.",
+    "Rehydrate a missing host envelope before deriving the dependent closure. Shared-store recovery clears the process cache to avoid a warm hit skipping host restoration. This can make unrelated local lookups cold. Unavailable or inconsistent current evidence cannot select a superseded root.",
+    "Normal local pytest configuration, conftests and fresh per-run seal database with private temporary and state paths. Four fork deprecation warnings in the existing multiprocessing test. Previous private thread-limit timeout and partial runs remain distinct. Only the final run is counted.",
+    "The workloads cover completed shared writes and invalidation. They make no linearizability claim for concurrent replacements, live service activation, model qualification or Lean verification."
+  ]
+}
