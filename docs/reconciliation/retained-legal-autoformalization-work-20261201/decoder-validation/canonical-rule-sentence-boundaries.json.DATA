@@ -1,0 +1,282 @@
+{
+  "datasets": "2600ae21b840acb97e265190ad194f1ab2662080",
+  "base": "b40b1a8585074541733545254b3f755cd17830ad",
+  "files": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "sha256": "1b33175ad414b6aa12b696ff59abbc8dec2b499081ad26647d3d8aa4750c5e90",
+      "oid": "89e66855c3e56758fa534028c781305fcce0a692"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": {
+      "sha256": "73c75e612fb8c5a53cb54f492a54774b9d78ae4f97f00e5b0ad3438918f0212f",
+      "oid": "00b06dba3a442e7ab94e2be20593ee71568901a2"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": {
+      "sha256": "f903c91c7625a32668b980f08343e9d162543ce75ae4150c496b1fab2df8c8d2",
+      "oid": "a45f71a0df7356b881a8809322612cabe0069d40"
+    }
+  },
+  "prior_api_observations": [
+    {
+      "opaque": {
+        "ir": "baguqeeraqgfbsrvmhlk6ujuobvkjv3laule2cna3mfwgzzkxrh36rl4hthea",
+        "count": 1,
+        "result": "success",
+        "text": "Agency must file report. Court may reject notice.",
+        "sentences": [
+          "Agency must file report",
+          "Court may reject notice"
+        ]
+      },
+      "explicit": {
+        "ir": "baguqeera5gz3tjzybod5bpsh6dx76k75naoe2m4lm4dpyosjabimpo5oljbq",
+        "count": 2,
+        "result": "success",
+        "text": "Agency must file report. Court may reject notice.",
+        "sentences": [
+          "Agency must file report",
+          "Court may reject notice"
+        ]
+      },
+      "adjacent": {
+        "ir": "baguqeeraqr6lgf6zl5ag2lz52ezgr7pykytbp62f5mgweyhmo4vpwitpvjxa",
+        "count": 1,
+        "result": "success",
+        "text": "Agency must file report. Court may reject notice.",
+        "sentences": [
+          "Agency must file report",
+          "Court may reject notice"
+        ]
+      },
+      "abbreviation": {
+        "ir": "baguqeeralycd4bgsxflucgqj5knr2ngqeayvfcoy7agwuko47w25f2dgt4aa",
+        "count": 1,
+        "result": "success",
+        "text": "Agency must file report under 10 U.S.C. 7214.",
+        "sentences": [
+          "Agency must file report under 10 USC 7214"
+        ]
+      },
+      "decimal": {
+        "ir": "baguqeerak6fiklq5f2lxspr3qwrgsefznrxrht55bl6uca5i34k2betmhsda",
+        "count": 1,
+        "result": "success",
+        "text": "Agency must file report under 2.5 percent.",
+        "sentences": [
+          "Agency must file report under 2.5 percent"
+        ]
+      }
+    },
+    {
+      "report_in_U.S": [
+        {
+          "ir": "baguqeera62pmf3quvzfvf7orhndeexplhfgvcz46cbuzjpedqrkfqbbwv4ha",
+          "count": 1,
+          "result": "success",
+          "text": "Agency must file report in U.S. Court may reject notice.",
+          "sentences": [
+            "Agency must file report in US Court may reject notice"
+          ]
+        },
+        {
+          "ir": "baguqeeraa6ncg6dvfrwsah7vpsz5i5t53kzxsi56xrsft725gib5kl3bqz5q",
+          "count": 2,
+          "result": "success",
+          "text": "Agency must file report in U.S. Court may reject notice.",
+          "sentences": [
+            "Agency must file report in US Court may reject notice"
+          ]
+        }
+      ],
+      "report_per_Sec": [
+        {
+          "ir": "baguqeeraegpghakujrgs4gpiqbhp5zd7dgblzzls3s3fifevxbauewjk5e3q",
+          "count": 1,
+          "result": "success",
+          "text": "Agency must file report per Sec. Court may reject notice.",
+          "sentences": [
+            "Agency must file report per Sec Court may reject notice"
+          ]
+        },
+        {
+          "ir": "baguqeerafyjpizwzljmu5lx733zwgynspfuvauz7dff2qls2bhgrabymow3a",
+          "count": 2,
+          "result": "success",
+          "text": "Agency must file report per Sec. Court may reject notice.",
+          "sentences": [
+            "Agency must file report per Sec Court may reject notice"
+          ]
+        }
+      ],
+      "request_under_10_U.S.C": [
+        {
+          "ir": "baguqeeraawrpqcixowal4du2xa6cq733s24ogx7phgzwyitque6jw3iwi3oq",
+          "count": 1,
+          "result": "success",
+          "text": "Agency must file request under 10 U.S.C. Court may reject notice.",
+          "sentences": [
+            "Agency must file request under 10 USC Court may reject notice"
+          ]
+        },
+        {
+          "ir": "baguqeera2julqubbwap3qnutpg6b5haiyer7qprlxe3xmog3j5nj5lv4rx6a",
+          "count": 2,
+          "result": "success",
+          "text": "Agency must file request under 10 U.S.C. Court may reject notice.",
+          "sentences": [
+            "Agency must file request under 10 USC Court may reject notice"
+          ]
+        }
+      ],
+      "report": [
+        {
+          "ir": "baguqeeraqgfbsrvmhlk6ujuobvkjv3laule2cna3mfwgzzkxrh36rl4hthea",
+          "count": 1,
+          "result": "success",
+          "text": "Agency must file report. Court may reject notice.",
+          "sentences": [
+            "Agency must file report",
+            "Court may reject notice"
+          ]
+        },
+        {
+          "ir": "baguqeera5gz3tjzybod5bpsh6dx76k75naoe2m4lm4dpyosjabimpo5oljbq",
+          "count": 2,
+          "result": "success",
+          "text": "Agency must file report. Court may reject notice.",
+          "sentences": [
+            "Agency must file report",
+            "Court may reject notice"
+          ]
+        }
+      ],
+      "report_under_2.5_percent": [
+        {
+          "ir": "baguqeeraj25bb7rgfn2omvh64rjinekaoluqesqnuy3hzn4cmded2wswrsqa",
+          "count": 1,
+          "result": "success",
+          "text": "Agency must file report under 2.5 percent. Court may reject notice.",
+          "sentences": [
+            "Agency must file report under 2.5 percent",
+            "Court may reject notice"
+          ]
+        },
+        {
+          "ir": "baguqeerag77j63d735faxymrpnxeq4nahd6i5wpyc3szmb24sv533qp2radq",
+          "count": 2,
+          "result": "success",
+          "text": "Agency must file report under 2.5 percent. Court may reject notice.",
+          "sentences": [
+            "Agency must file report under 2.5 percent",
+            "Court may reject notice"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Canonical rendering of fictional rules, frozen and named-calendar profiles. No legal acceptance, kernel proof, model or deployment claim.",
+  "observed": "Six opaque facets and joins tested. Both profiles abstain on parser sentence-count disagreement and withhold the receipt.",
+  "local_ci_step": "Run source-withheld surface cycle and canonical regressions",
+  "local_ci_context": "Local pytest with -c /dev/null --noconftest, workflow checkout, offline environment and isolated pytest cache. Stable inputs recorded before the subsequent handoff-only append.",
+  "initial_invocation": {
+    "exit": 4,
+    "reason": "Wrong working directory. No cases ran. The corrected invocation used the repository root.",
+    "log_sha256": "11387003ddfd26af33ef1da2753b1be793dffa418060788abd90feed6b46e1ac"
+  },
+  "unchanged_suite": {
+    "ordered_test_pairs_sha256": "bacec5f4a7674dc248cee8ba79a0f0353b599d35f3ee7922c90cdb0a0dd4e598",
+    "source_lease_closed": true,
+    "exit": 0,
+    "seconds": 11.777303379029036,
+    "hashes_stable": {
+      "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": "668fadcef1e85c9ee4b9a525e67bd8316c886ea1d0c5f0cd3316b095b06822ad",
+      "tests/unit/logic/legal_ir/test_canonical_decompiler.py": "4450b04a38046d70554ddcdb0ea9c4e1cd3035dfff7cdab34e2d1a70a7854715",
+      "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": "07192e729f4cb3b7cd4c7a3eed6d54c515cebd410f6057a9f9009aed14bebc1a",
+      ".github/workflows/legal-v2-reasoner-ci.yml": "9aa79c0ac0f21747f804dac7f359d916f43cf8f1ae598b4d37c0e93d7bef31bb",
+      "tests/unit/logic/legal_ir/test_extended_decompiler.py": "3b51ba61b429b4620a15c0ecae067e253b016838403c0b7330b84801d05d2f93",
+      "tests/unit/logic/legal_ir/test_canonical_compiler.py": "9aa594f4ae8c84eb7f52bc7467859f98e5d2482ed1c3eabe52278fa952139f59",
+      "tests/unit/logic/legal_ir/test_canonical_decompiler_reconstruction.py": "dc3767afec785f79261c3bc96b227b49977b9a06ac51c8ba289f8d8705a79df5",
+      "tests/unit/logic/autoformal/test_legal_compact_producer_bindings.py": "c932a6eb377a86cb04f0348fcce592a23fc807a4710d2d1480453f747be24141",
+      "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py": "8700d8851bd10b0b7c96390c93dc159feeae207c6d472443dd2207b773dd99b6",
+      "tests/unit/logic/legal_ir/test_canonical_source_grounding.py": "1b5fa0cc2accb20126790595b774b3fbe08c3563a308fe0c462f0beb80b38e0d",
+      "tests/unit/logic/test_deontic_ir.py": "bd1bcfb38ea4cfbc220a65af6c842376b3af57c557b20615efc61bfd91d5e513",
+      "tests/unit/logic/test_deontic_reference_readiness_integration.py": "17876616935d5c4be3b4fd32bc73840ccd1afe928dd4aa9fe7a37d1df5a3ed5c",
+      "tests/unit/logic/test_temporal_constraint_inventory.py": "af2934f7075dbd8fcee11772549eaddba99a91b22dc9d6fa1be92689cfb421c2",
+      "tests/unit_tests/logic/deontic/test_legal_norm_ir.py": "066202bd624388b7ce8bfd5a54920c4b131db9b613049bb5453959bdf6e69ce1",
+      "tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py": "9c8c98e3a7f2543f4411e37b1305f573c5cb6edfaa540afb352f1c190d4b385f"
+    },
+    "workflow_command_sha256": "03d6e1a44a633c4908a1eec6af26d5a5ffdc0348e28bceb6083f1a66a707927b",
+    "log_sha256": "c86d132d84b3f177f4392ecd87385d0eb81141bc6b193552a4baeb69be15912d",
+    "junit_sha256": "5b882e45a65b7e0b199b425a651f1ed21565f085ea6b9b2922526b0e0296c95c",
+    "cases": 1009,
+    "unique": 1009,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "same_regressions_before": {
+    "ordered_test_pairs_sha256": "539274a24f7f15b503ed0ecdf31a2def6da77541dacbea7e16a75029fc6feee9",
+    "exit": 1,
+    "seconds": 1.0473496040794998,
+    "source_lease_closed": true,
+    "owner": "668fadcef1e85c9ee4b9a525e67bd8316c886ea1d0c5f0cd3316b095b06822ad",
+    "test": "f903c91c7625a32668b980f08343e9d162543ce75ae4150c496b1fab2df8c8d2",
+    "junit_sha256": "62e528fd394d024eb3f3970e630ee0b1a3bfca312a3a2e7653b0a4ac95286205",
+    "output_sha256": "146882a28495c530daa85db5d4128458abbae53db249dc6c157e193f002645cd",
+    "unique": 62,
+    "total": 62,
+    "failures": 48,
+    "errors": 0,
+    "skips": 0
+  },
+  "same_regressions_after": {
+    "ordered_test_pairs_sha256": "539274a24f7f15b503ed0ecdf31a2def6da77541dacbea7e16a75029fc6feee9",
+    "exit": 0,
+    "seconds": 0.6565151599934325,
+    "source_lease_closed": true,
+    "owner": "73c75e612fb8c5a53cb54f492a54774b9d78ae4f97f00e5b0ad3438918f0212f",
+    "test": "f903c91c7625a32668b980f08343e9d162543ce75ae4150c496b1fab2df8c8d2",
+    "junit_sha256": "79184e41927bb36f8fe3fafc91fba426f8cd4319547222891812e8a8973bd840",
+    "output_sha256": "6bd77b5f188d7e2bdc6f9a3ce94e3aa6b33a15817ab82370824c192006cb0704",
+    "unique": 62,
+    "total": 62,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "integrated": {
+    "ordered_test_pairs_sha256": "c8f55a2796edca2dd4e9bb93bffb4ed19e260ed9762fd65d8fedcd1eeccb7f9e",
+    "source_lease_closed": true,
+    "exit": 0,
+    "seconds": 11.498165135039017,
+    "hashes_stable": {
+      "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": "73c75e612fb8c5a53cb54f492a54774b9d78ae4f97f00e5b0ad3438918f0212f",
+      "tests/unit/logic/legal_ir/test_canonical_decompiler.py": "f903c91c7625a32668b980f08343e9d162543ce75ae4150c496b1fab2df8c8d2",
+      "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": "07192e729f4cb3b7cd4c7a3eed6d54c515cebd410f6057a9f9009aed14bebc1a",
+      ".github/workflows/legal-v2-reasoner-ci.yml": "9aa79c0ac0f21747f804dac7f359d916f43cf8f1ae598b4d37c0e93d7bef31bb",
+      "tests/unit/logic/legal_ir/test_extended_decompiler.py": "3b51ba61b429b4620a15c0ecae067e253b016838403c0b7330b84801d05d2f93",
+      "tests/unit/logic/legal_ir/test_canonical_compiler.py": "9aa594f4ae8c84eb7f52bc7467859f98e5d2482ed1c3eabe52278fa952139f59",
+      "tests/unit/logic/legal_ir/test_canonical_decompiler_reconstruction.py": "dc3767afec785f79261c3bc96b227b49977b9a06ac51c8ba289f8d8705a79df5",
+      "tests/unit/logic/autoformal/test_legal_compact_producer_bindings.py": "c932a6eb377a86cb04f0348fcce592a23fc807a4710d2d1480453f747be24141",
+      "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py": "8700d8851bd10b0b7c96390c93dc159feeae207c6d472443dd2207b773dd99b6",
+      "tests/unit/logic/legal_ir/test_canonical_source_grounding.py": "1b5fa0cc2accb20126790595b774b3fbe08c3563a308fe0c462f0beb80b38e0d",
+      "tests/unit/logic/test_deontic_ir.py": "bd1bcfb38ea4cfbc220a65af6c842376b3af57c557b20615efc61bfd91d5e513",
+      "tests/unit/logic/test_deontic_reference_readiness_integration.py": "17876616935d5c4be3b4fd32bc73840ccd1afe928dd4aa9fe7a37d1df5a3ed5c",
+      "tests/unit/logic/test_temporal_constraint_inventory.py": "af2934f7075dbd8fcee11772549eaddba99a91b22dc9d6fa1be92689cfb421c2",
+      "tests/unit_tests/logic/deontic/test_legal_norm_ir.py": "066202bd624388b7ce8bfd5a54920c4b131db9b613049bb5453959bdf6e69ce1",
+      "tests/unit/logic/formalization/autoencoder/test_ir_legal_text_roundtrip.py": "9c8c98e3a7f2543f4411e37b1305f573c5cb6edfaa540afb352f1c190d4b385f"
+    },
+    "workflow_command_sha256": "03d6e1a44a633c4908a1eec6af26d5a5ffdc0348e28bceb6083f1a66a707927b",
+    "log_sha256": "9d13fb2e4eaed20c7ca566769940f9b55e1e0bf4842230a581f53002c3a68166",
+    "junit_sha256": "d0c614434b5ebc0f35f0a456c75961c3691fb3d4054aab956db139353557f2d1",
+    "cases": 1071,
+    "unique": 1071,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "unmodified_order_of_prior_cases": true,
+  "integrated_test_pairs_exact_disjoint_union": true,
+  "integrated_subtests_passed": 26,
+  "roster_note": "The workflow leaves JUnit class names empty. All 1071 names were unique.",
+  "delta_sha256": "48545581264adc09b8715f19194927ab2bedd386ccb1a41b6503eee6e54815f9"
+}
