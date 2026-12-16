@@ -1,0 +1,265 @@
+{
+  "base": "bbbcae02c094099ad22316a39f04bd52cc7289be",
+  "baseline": {
+    "empty_worker": 78,
+    "explicit_pair": 0,
+    "retained_probe_sha256": "a6ab2aafa69a1895392fa2522f7b17c15e033344500ec68d05cee5fe88a5aa68",
+    "unrecognized_setup_arguments": 2
+  },
+  "datasets": "bb2f51bf5ad00937e52c1afe2963fda05ae97835",
+  "files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": {
+      "bytes": 79867,
+      "oid": "50dc20097d7a333a12616911ca626b7e52d8bead",
+      "sha256": "3c64409a6ae22b42330cc6dab0280ddc31819187b7f16d6a50858e287b4e13a8"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 253096,
+      "oid": "e3038e155b1d25f94844431463603dd794c6e7c3",
+      "sha256": "532d4b97806175648c80d05aa29e3d19ef7f7bad3d8883671c461eadd298546b"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1292457,
+      "oid": "ba734cd0950204e1a42694fd662833eb68002804",
+      "sha256": "f192ae42895fe146f442f3d8c31fd0b5caa1d71ea77346cae1585f5adb0f149d"
+    },
+    "scripts/ops/legal_ir/run_owned_validation.py": {
+      "bytes": 257191,
+      "oid": "a793fd26b1051f7685369c1872e89bc3052e5ad0",
+      "sha256": "48232cd121f089d01d8049986a64158de9ed2cc17c9d504ec4b87fd3f1f52749"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_operator_config.py": {
+      "bytes": 19730,
+      "oid": "2d9ebcdb3d797b066d8644eaff2891433bf973fc",
+      "sha256": "1a45286e1120e5f4dca1ba6f2d213e73af1b819f14b3e5b9d8da2c31bfe83501"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_validation_run_resources.py": {
+      "bytes": 711740,
+      "oid": "4dadaef0e3463e573b220165985867d379b39fd9",
+      "sha256": "43bced5e32ae4b85c007216f502b453199096699b07dc3dad9e6c056a6c5bc1b"
+    }
+  },
+  "final": {
+    "normal_deselected": 1079,
+    "normal_pytest": {
+      "elapsed_seconds": 13.84596261603292,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "1560e41d7d2b8754c115303f521f309c9a3c6f57502ae8bc43472c2ac4747426",
+      "ordered_cases_sha256": "22ef9eecb7bb93cb2fd4d7b14724e4725b5b90c3d564978568ed223e5dd141fa",
+      "passed": 236,
+      "run_record_sha256": "6db50bcfc233a9cf0a534e1c726e63960a06794a3f03c6b07cc2f3f96ffb1b14",
+      "selected": 236,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "normal_selector": "test_validation_operator_config or test_operator_binding or test_ordinary_job_binding or test_ordinary_v5_capacity or test_ordinary_scratch_v5",
+    "unique_across_both": 1691,
+    "workflow": "legal-v2-reasoner-ci.yml",
+    "workflow_command_sha256": "5d8df89a69ddad947d1a5fa881d948d581cd9f002bd311aef0a966e38d194003",
+    "workflow_contracts_local": {
+      "elapsed_seconds": 48.94329096795991,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "8b01d83e19d49cfd92ad75655763101415337209c9ce1334cdb9ae6b1725d9d9",
+      "ordered_cases_sha256": "f5323ebe4062f659dafd15c6bb3ba61f44f7343030837cbebdea0023d96eb2c2",
+      "passed": 1519,
+      "run_record_sha256": "8246b8b88efc4815f9a5bf75d8bfe9342e839a8d63d74a227b88511b13fad3d5",
+      "selected": 1519,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "workflow_local_changes": [
+      "interpreter path and -B",
+      "isolated cache, basetemp and JUnit output locations"
+    ],
+    "workflow_matching_config_cases": 64,
+    "workflow_native_deselected": 4,
+    "workflow_step": "Run focused proof, cache and storage contracts"
+  },
+  "history": [
+    "The candidate exposed the config name before file sync and missed directory creation sync.",
+    "Null environment values and replacement during resolution selected a saved binding.",
+    "Sparse checkout lacked benchmarks.logic_pipeline. The first contracts collection failed. Restored 49 tracked Python dependencies at the exact base before running the unchanged selectors.",
+    "The initial setup could occupy missing control paths. The final setup refuses all nine path intersections before creating directories."
+  ],
+  "intermediate": {
+    "after": {
+      "elapsed_seconds": 1.8778330169152468,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "3bc2d73876574a2081b199beb1135563efe258b12d83b4fd69bae9f96a4d9b58",
+      "ordered_cases_sha256": "fcf41669356a983240ff375d94f647bf60566580fd4b04fce5a75427a0e279a6",
+      "passed": 7,
+      "run_record_sha256": "b860ccb3f275138f7508c5643212e1760006ef736d3b873aa4a94eaa6f82dbc4",
+      "selected": 7,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "candidate": {
+      "elapsed_seconds": 1.973374960012734,
+      "errors": 0,
+      "exit": 1,
+      "failed": 3,
+      "junit_sha256": "626e27525aea5772c66273a265fc47cd492dac21c6b37a30e4d64f05e3508cd2",
+      "ordered_cases_sha256": "fcf41669356a983240ff375d94f647bf60566580fd4b04fce5a75427a0e279a6",
+      "passed": 4,
+      "run_record_sha256": "eb7ab17feaad6bb4b041d89bb736e018ba8f59116f36beb2871688ea587f4ab3",
+      "selected": 7,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "ci-contracts": {
+      "elapsed_seconds": 3.2339823299553245,
+      "errors": 1,
+      "exit": 2,
+      "failed": 0,
+      "junit_sha256": "0660a86f8146f535f61b94ac4c1fccd3548805c510e7b89ac1a1bdf2e847fab0",
+      "ordered_cases_sha256": "882217b93daad72ed88d67d5f382e4b65d855d04537413bbe2cde02bf5722995",
+      "passed": 0,
+      "run_record_sha256": "f0affe7aae0c77a0cc89eedc88e1d02990f76b6fe92e27ad6897213f81e71c9b",
+      "selected": 1,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "contracts-local": {
+      "elapsed_seconds": 49.63854909595102,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "9dd9e2e00bde7da9f3ccee7608b1fb1687968cbce5b6297e40aa3da87727c501",
+      "ordered_cases_sha256": "8ab593d2484439f4205b878c84d873864223b37c66241da100efe744156f58ef",
+      "passed": 1510,
+      "run_record_sha256": "bfbaf85cb01b2d0d51f3c73de602e3e8be1f116efc94b710fb9fde7b2ce66174",
+      "selected": 1510,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "drift-after": {
+      "elapsed_seconds": 1.7709415160352364,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "bc763371c8e651a5efda1c63150b0d4928a924c1933f89ecc381008b793d4293",
+      "ordered_cases_sha256": "aff52e2d9ee799453a33c80b27d4ade47832dce917da87932e3e214d7fdada98",
+      "passed": 6,
+      "run_record_sha256": "3b33ce7c963d1ce61cb18709860d4c22a6cfa39acf0fab72f2d5d3e6b29172f0",
+      "selected": 6,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "drift-baseline": {
+      "elapsed_seconds": 1.9244847040390596,
+      "errors": 0,
+      "exit": 1,
+      "failed": 5,
+      "junit_sha256": "16d10a92a2557de34038586570611aba67f43e08b576f3bbb29f0fb9c19f3b4c",
+      "ordered_cases_sha256": "aff52e2d9ee799453a33c80b27d4ade47832dce917da87932e3e214d7fdada98",
+      "passed": 1,
+      "run_record_sha256": "4a122ca436ec9abae15f2e7fc4c2fa3500a9905dbb8dd0d02a42dc90483fd297",
+      "selected": 6,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "drift-before": {
+      "elapsed_seconds": 1.7705965919885784,
+      "errors": 0,
+      "exit": 1,
+      "failed": 4,
+      "junit_sha256": "c233850a9df54fd5a1e44ddcc3733e9f2d0fe82e2df495e74c393b0b801d4ae6",
+      "ordered_cases_sha256": "7179a26fedaec51e2380059a0983ea329f08a7fd01450b36e453a17b215ffa83",
+      "passed": 1,
+      "run_record_sha256": "8c1a713d049b6f1b7d5211d059ad480bd2dc61ea59823f78240fa52e192af6c7",
+      "selected": 5,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "normal-final": {
+      "elapsed_seconds": 13.911455606925301,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "66f8dfe827c5e49d77d18b067c991d5bfe193de47c0692ed55544f935000394a",
+      "ordered_cases_sha256": "d682a3a84c94b320a2e7598f699816a41182e6053525fc9039d24b74194085d7",
+      "passed": 227,
+      "run_record_sha256": "793c6d94ee30e0baa27cc95628e23f5ddea165d791264713c7d94f24393f56d7",
+      "selected": 227,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "ordinary": {
+      "elapsed_seconds": 13.31497419194784,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "772457cf6023fb807c4cefacef1d07912c7d1b162e0255e5bfb76ce65a0516e1",
+      "ordered_cases_sha256": "593384892a4db9ce7f3de2e8d8a1474355df72664318fc981e5b01f6ff4e37ed",
+      "passed": 221,
+      "run_record_sha256": "d0e33842cf065905ce4d4adc4eedc976fb94912b0a8b511bebb066cbecb8311a",
+      "selected": 221,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "resource-paths-after": {
+      "elapsed_seconds": 1.9279878219822422,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "junit_sha256": "3a20413fa268ecdf2e327d1f0ab0711516a41ac0a8458de3d8ad27998de8dde7",
+      "ordered_cases_sha256": "c1b0d61d99fbc59f2ea70231c03ef319753e3f5c22f5ca097d9b21ea89bcfca9",
+      "passed": 9,
+      "run_record_sha256": "7a34d6deb0c7c70b185d58f50950b73f64cbcafdf1e68ca85fac5fffdbefc356",
+      "selected": 9,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    },
+    "resource-paths-before": {
+      "elapsed_seconds": 1.9782991589745507,
+      "errors": 0,
+      "exit": 1,
+      "failed": 9,
+      "junit_sha256": "9ef9fcc501ab90e15e83f20bc88f0d81c8d89d66917aed3b5fd2b8e9667b3b95",
+      "ordered_cases_sha256": "c1b0d61d99fbc59f2ea70231c03ef319753e3f5c22f5ca097d9b21ea89bcfca9",
+      "passed": 0,
+      "run_record_sha256": "b43e63e41eade9a3442e7acfb0607035131ebdb5328c285ef7d3fba207131b02",
+      "selected": 9,
+      "selected_inputs_stable": true,
+      "skipped": 0,
+      "source_read_closed": true
+    }
+  },
+  "origin": {
+    "private_candidate_superseded": true,
+    "private_design_receipt_sha256": "dcad14dcde5101f9f39ad212a918b05416c959ea2a8b25c244c28c70b4e78bdd",
+    "private_diff_sha256": "ec0cfc26ce407af967a6303c5334697ef68309eab046947a9b01850577721e38"
+  },
+  "previous_parent": "e89ecd510a7fac0775cb25388d1097cd0daac6ef",
+  "remaining": "The validation operator must supply a persistent approved binding and independent SHA-256. Reconcile the separate decoder checkout and obtain fresh source and resource admission before any run.",
+  "schema": "local-operator-config-recovery-qualification/v1",
+  "status": {
+    "decoder51": false,
+    "existing_host_resources_selected": false,
+    "hosted_ci_claim": false,
+    "installed_lean": false,
+    "legal_admission": false,
+    "live_worker_started": false,
+    "model": false,
+    "operator_selection_installed": false
+  },
+  "utc": "2026-12-16T07:54:04.453897+00:00"
+}
