@@ -1,0 +1,166 @@
+{
+  "added_to_477": 27,
+  "base": "d93b9584c60519f8dc62fc5d5101fd8e05113803",
+  "configuration": "python -m pytest -c /dev/null --noconftest --rootdir <datasets>, normal504 used pytest.ini and conftests with the same ordered roster. Plugin autoload and Native disabled",
+  "datasets": "11f5381e2955a7eb8175a407342d8232c537f8ca",
+  "eligibility": "No legal, model, source, proof, deployment, training or corpus qualification. No change to the frozen decoder checkout.",
+  "external_probe": {
+    "after": "3f0c6d16bd693b1342f392e08b3b6be46cd573ba7ddddd4dd7702d06c1d7243b",
+    "before": "2f4920e164e48c0ef51a5e225a33ddcbed6d919b0c3b0cb94dd051492ac74735"
+  },
+  "failure_history": "The original external benchmark accepted exchanged exceptions. The original scorer failed 14 of 189 tests. A separate 109/110 baseline revealed an outdated latent diagnostics fixture. Earlier selections overlap the final count.",
+  "files": {
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "bytes": 249800,
+      "oid": "2a2ec44304366c87cd32894e1bac2a2aacdd372d",
+      "sha256": "785669f1839717dce3fc13169a662a399bdb7c9f6cef371052cd743fa23881df"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1286390,
+      "oid": "6cc9e89f1111f70d8e78d45cebd39f2cab043190",
+      "sha256": "e4ddc6a58ac0667f3aa165ddd022be67f0f13ae44c9aeb4622be45778cd757f2"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "bytes": 122991,
+      "oid": "c039ed472b910cf6ddabd328fd56a0361b89224d",
+      "sha256": "a0b5b4bb5f0863df21060a8957f67f8d8e4d693d4e395e4578de18e1175da131"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+      "bytes": 44224,
+      "oid": "d01879c706fe50b4d94f134b798f4ca1171e3d24",
+      "sha256": "6f7f251a12146122f507a71af8bdfe20c1a9f9098a959639bd12d01dc38c5933"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_latent_diagnostics.py": {
+      "bytes": 15183,
+      "oid": "cfe16a390207b8f097b3fbc0b2ce670a732c226a",
+      "sha256": "daad920d837dc994624c3857af6d0e1565ef1614564bc2c50dc6317acfca8341"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+      "bytes": 74515,
+      "oid": "2acab677554a84edddedf8b6961bcf16a71526fb",
+      "sha256": "564b3b91f8ad422bc76477060048a5c6507a6fdee69946e74474220d3c551968"
+    }
+  },
+  "final_by_file": {
+    "test_compiler_system_promotion_gate": 36,
+    "test_external_validity_promotion_gate": 65,
+    "test_legal_ir_external_benchmark": 106,
+    "test_legal_ir_hard_negatives": 82,
+    "test_legal_ir_latent_diagnostics": 17,
+    "test_legal_ir_metamorphic_fuzzing": 11,
+    "test_legal_ir_semantic_metrics": 187
+  },
+  "other_tested_files": {
+    ".github/workflows/legal-v2-reasoner-ci.yml": "7f4829bf73a21c93ad83bfd493b89526f2d16c51d9fc95c60a3e007690500ab2",
+    "ipfs_datasets_py/logic/formalization/training_contracts.py": "13ca49f43b52338a66d8518dd522dd2fdd7315012010bf573fea1abb87ed3f71",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": "5d118d78779d6c1068815eb95013a5c252ad0d5c5f19865267a6465ff2b2d6e7",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": "ae0826227d77223f880c54c27f59677af02b1b019be73d253efab51baa0db2c9",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_fuzzing.py": "4e9e09eeb9501281897c98ba73de1dcafe9f2dfdc3ea4a1e01e06bf41341fc13",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_hard_negatives.py": "b8f432cc9f720a3e7a10883f1032e77fff3d6d2256a243b965e97bd610d8d9f8",
+    "scripts/__init__.py": "8bae0240c318680619db09765fadb6f8159d857d1ade30d030148a24da0c585e",
+    "scripts/ops/__init__.py": "4c9d3c43d6e3f9cf1ef247346a713679a5a93f3c4c47345ad8e2780983132a5a",
+    "scripts/ops/legal_ir/__init__.py": "f01f69ade8a699c97cfcad8ba04a79fab4b219f4ac39e3b5a47b0d4a8a4426c5",
+    "scripts/ops/legal_ir/hammer_leanstral_rollout_gate.py": "5e74ce8241567f7ea3b9df9b59f41122f6f3c0d2cf3777a140ecc6a61f8e1f81",
+    "tests/fixtures/legal_ir/external_expert_benchmark.jsonl": "fb9a76552e2b938369d93d73a2a25aa76a963101cac96fd487a246bc43c54971",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_compiler_system_promotion_gate.py": "4384ceef5a8d2655d395aace8277572807a2c3db0714ab6783b4fd176e1f4e52",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py": "43310794ed521ea27d338082fd15971633e88c59a71afaafcedf6b6007d23d8e",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_hard_negatives.py": "ef397ff414c4ee1a226fccff28854bf866a72534517b3f742b12402bb3f0cbff",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_metamorphic_fuzzing.py": "6eca3740b5e21b925aa25e6fe0764042cedeb25bc0912a78453aba38b16be6fb"
+  },
+  "qualifications": {
+    "baseline-callers": {
+      "cases": 110,
+      "errors": 0,
+      "exit": 1,
+      "failed": 1,
+      "input_pins_sha256": "4a2547a4d1ebc53b5b7636a09325c003315f910809428592ea1fbca375ebaf9d",
+      "junit_sha256": "cf5e82a2027e9a91dca5965182254b21170d19f78616a19f3701e5fb15496408",
+      "output_sha256": "76e695f06d48bb987bc826a2be7bf1bff3af2b8b08341250de7b73b9b2046fd7",
+      "passed": 109,
+      "roster_sha256": "44b758a4371e8d35f5d71be1fa7038d96e8ebdc307e044336d45893c1452f915",
+      "seconds": 7.843934450065717,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 110
+    },
+    "final": {
+      "cases": 504,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "input_pins_sha256": "54fe19d2a22db3b6e3b98d63d3f7e1893b8ba83cac1a8aa2802ed93930c60280",
+      "junit_sha256": "e514041f1adc8061fdbcfda87adf44945b5f1e68ffbc804ca58357ea1bdcb33a",
+      "output_sha256": "667e6b52be85d8ef9e5bbd1bb129c4f4d00332352dd2e498dfa868337de29f09",
+      "passed": 504,
+      "roster_sha256": "200807e65d9ccfc86e6d68b07220b6fb005c71f2fb50127e94f3d8886e1a2145",
+      "seconds": 23.787923354073428,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 504
+    },
+    "latent-fixture-fixed": {
+      "cases": 110,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "input_pins_sha256": "3c136879bf4be4186dcb2d540bfa70f2be9843d22de551c822ddf29dc26f74fd",
+      "junit_sha256": "e117764fbb67b0f60421f0e8f062ab00407ed215d7293ba5e3cfec9bc0d2fcf7",
+      "output_sha256": "a86686c071b03dc196e6b1baa3d3a6abaa040081ddb2fdda105da0417c6a64e6",
+      "passed": 110,
+      "roster_sha256": "44b758a4371e8d35f5d71be1fa7038d96e8ebdc307e044336d45893c1452f915",
+      "seconds": 7.8545425300253555,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 110
+    },
+    "normal504": {
+      "cases": 504,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "input_pins_sha256": "c9e181f20946ba1dff8a87b13725c6d5092e9e1f7295b9c537889c8b30570cdf",
+      "junit_sha256": "7de0f47d4bb8f5de117caf868b8cc8ee6b2f061d5a2de56282112ed7f2b20acf",
+      "output_sha256": "54ac8f8070e731dc7799054ab9be1e90b4a4cbbafc5452d4f9bf5ed2f142d4af",
+      "passed": 504,
+      "roster_sha256": "200807e65d9ccfc86e6d68b07220b6fb005c71f2fb50127e94f3d8886e1a2145",
+      "seconds": 24.73702633904759,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 504
+    },
+    "red2": {
+      "cases": 2,
+      "errors": 0,
+      "exit": 1,
+      "failed": 1,
+      "input_pins_sha256": "136924277aa062f866887c8f7a8c0a9e1365586f794effaee889dba72f575364",
+      "junit_sha256": "e57b3236a9fa20285f6626e92fcec53741ebdd852183b8d629c216beebc0fc60",
+      "output_sha256": "e22635eb8d421619752b18c4f1e23dc81c8a94d669bd0cd3502d98dc78cd00da",
+      "passed": 1,
+      "roster_sha256": "534eb9287cdf40ae556cbfb1377632b1725419c27b849a15a34554285bd83604",
+      "seconds": 0.6182332140160725,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 2
+    },
+    "scorer-original": {
+      "cases": 189,
+      "errors": 0,
+      "exit": 1,
+      "failed": 14,
+      "input_pins_sha256": "9447b4596ab510233ebae1c982e2b7a58ee82ed73b76ca5441d4edb2236c8c5c",
+      "junit_sha256": "0c6eb76a77f7f229aa2a61d17f64db6409b68c69522a6047168e0744bbf9f50a",
+      "output_sha256": "9772166a548d41966502162b9c958cf2ec653dd10de97a04d9be30b59d1bf705",
+      "passed": 175,
+      "roster_sha256": "c403d45f5cc9696f499075b85cb10984a80c18a075c2709d4c31849d429e6115",
+      "seconds": 13.979187406948768,
+      "skipped": 0,
+      "source_lease_closed": true,
+      "unique": 189
+    }
+  },
+  "scope": "Local reported-rule software and downstream benchmark checks on fictional examples",
+  "tasks": [
+    "LIR-23"
+  ]
+}
