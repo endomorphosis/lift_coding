@@ -1,0 +1,247 @@
+{
+  "schema": "reviewed-split-evidence/v1",
+  "repository": "endomorphosis/ipfs_datasets_py",
+  "commit": "11883206f44d8da84279655a8276c13c801fdd33",
+  "parent": "46cdc600415b05da82ee8ee03b9c4a0c1df66a18",
+  "tree": "db6a340343fc5bae364b8a0db3ae049c9f86d13e",
+  "history": {
+    "prior_submission_sha256": "70472db50cb9c32f3cdf161a50b7fcd7de3ce1b28cba43d264914a7d0a7fa2a1",
+    "previous_publication": "46cdc600415b05da82ee8ee03b9c4a0c1df66a18",
+    "applied_once": true,
+    "unchanged_files_outside_handoff_in_previous_publication": 35,
+    "worksheet_files": {
+      "alternative-1-worksheet.json": {
+        "bytes": 1847040,
+        "sha256": "04600496b3de6030548f61e7351307fcb638ca5a8763daa07b382b200394fe5f"
+      },
+      "alternative-2-worksheet.json": {
+        "bytes": 1672257,
+        "sha256": "9e781ae9361b93cd6dbed6b376f142a9c153b2cd71d697ca9196efe0192a78fa"
+      }
+    },
+    "worksheet_handoff_section_sha256": "7c9ba83d2333cfb028e1e627472f2ba70c8ad574d6c2f8b9bcc5400d094adef8",
+    "verified_preimage_count": 10,
+    "prior_publication_overlap": [
+      "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+    ]
+  },
+  "paths": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "original": "70370a7eabcd86564a765af34c369a5e64513e95",
+      "blob": "5e2bf401b04da7f2f92da3d56436fd8f1c232e9d",
+      "bytes": 1307257,
+      "sha256": "6b459570abc59f2ee214d4e7325145a8bdc292291bf3d075ef52e29cf569aafc"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_span_consumer_binding.md": {
+      "original": "4999ab5e28f3dd8bb35211071ead722326e327fa",
+      "blob": "564a775041f9e8443b343ba1378d077719be2187",
+      "bytes": 7413,
+      "sha256": "fc92171473e1194bd3007396cb609299ab6e9dacc2487514f1ad5d30a19e3131"
+    },
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": {
+      "original": "e618fc2db29a770b726cc34e164c3cf16c90eed6",
+      "blob": "86a50b6eb1b7affc099c7ab1dbb552beec7da9bb",
+      "bytes": 210725,
+      "sha256": "7cc33ea44a23c7c1ba5ebe9b186c4905ef500d96ea3b0b84bbde75b7f5de8bb5"
+    },
+    "ipfs_datasets_py/logic/formalization/autoencoder/alignment_relation_declarations.py": {
+      "original": "5452289fc78c0adaa443c028e9d0aed2eaf01e18",
+      "blob": "d21525649dfdfe5a444bbd4e16188491e0fc4667",
+      "bytes": 41820,
+      "sha256": "bc6bc4f5786c9604b0a07f6dd43f2d41e5b4782eb74436c373a3516f2a85e646"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": {
+      "original": "0cbd8b9ff50eeee53fc9d4f2fc53a09f8ffb819d",
+      "blob": "9b7b3ea453a6574f0a0134f20284ee4cd7e3ad96",
+      "bytes": 72921,
+      "sha256": "47423ad3f0a93cdbc5d76008c3f094799e4119ee30732c9ab4838e752f4c49bc"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": {
+      "original": "46a104cd1241f7c83d8b9d7a1d54e47d23316eeb",
+      "blob": "ea5afc80bec7d2aba79a58c572892422d4204a68",
+      "bytes": 94973,
+      "sha256": "cacf44091e0852e9b02dce0d1c7b10e4a3d2e548303d87398656e8b949b51c4b"
+    },
+    "tests/unit/logic/formalization/autoencoder/test_alignment_relation_declarations.py": {
+      "original": "5c417790d86f5567c2d6cbcf8972cc26df102eb4",
+      "blob": "ea8cfdcc104cbad4199b904c2fa40a57705900ca",
+      "bytes": 65200,
+      "sha256": "dd99ae150e1b38cbaa34a16ee44d7a122083d5342ade64e019a9f6e9181ea6a8"
+    },
+    "tests/unit/logic/test_autoformal_campaign_training_inputs.py": {
+      "original": "a897654b9caf0f243b2e811af0c4774111c92681",
+      "blob": "72e242daf006e39e6ba2517a9163323f893a6b2c",
+      "bytes": 252102,
+      "sha256": "2ffc4ba18a8a74fc91ab5fad3974a0791fff0b35c55bf4f14cace3f41f3336b7"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py": {
+      "original": "5cd282061f0b843533451e148cdca2f849b8a21f",
+      "blob": "8f5ffe81ace6c5f349bec8dc975722bce7b95130",
+      "bytes": 54135,
+      "sha256": "e08a8ed190dac592ea72f5b625c38989b126a14acc51ee94f50d183353efff48"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py": {
+      "original": "0ac02296bdf13af24dddeb1e875d748fe39e1fa9",
+      "blob": "04617ac5ecdc24bee6f37b9a0fc5471fbea03750",
+      "bytes": 335011,
+      "sha256": "1142636723ae74077d69d71069ab7eb864cb420cb7000c989b3b6ef921ea0698"
+    }
+  },
+  "unmodified_paths": 41301,
+  "patch_sha256": "60c636094aec1166ee373ae6100d614e0f34af43a00c0b381cfa872c1890ca56",
+  "submitted": {
+    "base": "4cdc2d7cac240513edefe77bb49c799c4648d10b",
+    "patch_bytes": 21986,
+    "patch_sha256": "4f26121b23a69762bae1482cd59c972fc747a4d5b5fd55f69131f59dbd990b26",
+    "qualification_bytes": 15146,
+    "qualification_sha256": "dc4262c01dab3ac04544d7c97bc6f14a8862761d858000d379cd54926754c600",
+    "exact_preimages": 9,
+    "reconciled_document": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "prior_submission": "70472db5",
+    "confirmed_supplied_cases": 591
+  },
+  "implementation": [
+    "Recompute reviewed source and formal endpoint fingerprints from source text. Nonempty grouped profiles require a valid threshold even without builder metadata.",
+    "Validate the retained split and preserve all saved refusals and restricted operations across nested, direct and alias forms.",
+    "Require V4 endpoint pins and compare component split commitments with each positive stage and both training bindings. Keep the existing proof format.",
+    "Screen the codec form of held-out typed expressions with content_digest omitted, including the hash and prefixed hash. Apply to both producer inputs and saved retention."
+  ],
+  "normal_distinct": 649,
+  "normal_failure_error_skip": [
+    0,
+    0,
+    0
+  ],
+  "ordinary_groups": [
+    "pair",
+    "splits",
+    "ancestry-complete",
+    "heldout"
+  ],
+  "phases": {
+    "pair": {
+      "tests": 252,
+      "passed": 252,
+      "failures": 0,
+      "junit_bytes": 57951,
+      "junit_sha256": "2f69caa416657b51478a978df3467f53578a079154167287f7c59dfd6f9e4127",
+      "order_sha256": "e6abfb59abb0edbe9017d22bd289e5a28c3ef9b23515123ea1c4680761938cc0",
+      "terminal_sha256": "6340cd655ffa4cda79e07cf4a33f38b8a8651c70efbd184fcc64f314dfa408a3",
+      "elapsed": 130.03120470803697
+    },
+    "splits": {
+      "tests": 335,
+      "passed": 335,
+      "failures": 0,
+      "junit_bytes": 68531,
+      "junit_sha256": "5f6546002423abbb496ba5a6dfeeef1f02c0104e9358a01cfcc64691114ca9a2",
+      "order_sha256": "152754516cfbaa0476294c5d3c2b19ed67fc0cfcc8ea1444ab94d9e1ded90a4a",
+      "terminal_sha256": "0466b0052023ed84ca559f4e259dcc12c44158b43652211681a4086185e56e68",
+      "elapsed": 5.031231073080562
+    },
+    "ancestry-complete": {
+      "tests": 22,
+      "passed": 22,
+      "failures": 0,
+      "junit_bytes": 4937,
+      "junit_sha256": "c2de54c37a4f82ce70e4ada8679d4d29fe4e715440bb94281bdaeb4dbc7bb31d",
+      "order_sha256": "f9a09a62c89f8db057e06e5620aa062b3ec6c7b0cef8627529f10fde58783367",
+      "terminal_sha256": "c9d69e1e79972e7ffcaa500ac729731f2977609bd4f7b9f09eb0ab46389d0ddb",
+      "elapsed": 364.91249178303406
+    },
+    "heldout": {
+      "tests": 40,
+      "passed": 40,
+      "failures": 0,
+      "junit_bytes": 8541,
+      "junit_sha256": "f0017de06d15858780f4ac2b9a89d80ecdea02cda3c9fd0872dbbff25b2e6eee",
+      "order_sha256": "42a422178c39f8cf6fd26562547fdd7e690621fca0d5ce30a414f5e99d5219bd",
+      "terminal_sha256": "f9a98a12ba5dffe7ba8741163f2e979c0387fba965a263e8579bfdf230e7a2f9",
+      "elapsed": 116.05252804898191
+    },
+    "isolated-importlib": {
+      "tests": 53,
+      "passed": 53,
+      "failures": 0,
+      "junit_bytes": 11090,
+      "junit_sha256": "efdbc8c08648822e336deb8a450502756a04030100320dfebd4dd9d3785fb19c",
+      "order_sha256": "7dba1ac4ec9c6be106ff39342418261a6849db2f347b7353a8c3edcb78c5de7c",
+      "terminal_sha256": "9af79ab0ae965dc4c190463ae61165e5c0dcfb2783771d9fb9f9ac4f96d6a480",
+      "elapsed": 158.03531744296197
+    },
+    "baseline": {
+      "tests": 24,
+      "passed": 11,
+      "failures": 13,
+      "junit_bytes": 14205,
+      "junit_sha256": "5579963f7b0a2b91b6023b97f0dc66ad35044b0b81fed5b8e5a3e04f08d2e135",
+      "order_sha256": "3105be3e622f6f92f79fae95dd68378e44a034f86daeb0f20215fd861c60b877",
+      "terminal_sha256": "230435c4f836d6f3a2dd08c20b4fe1b541929466fc218835d896e27e9a9d522d",
+      "elapsed": 58.44237120391335
+    },
+    "candidate-guards": {
+      "tests": 28,
+      "passed": 22,
+      "failures": 6,
+      "junit_bytes": 10725,
+      "junit_sha256": "f54ca5cc9aa6bdb1f9529c9b74a08d5050756f7ce762ff56f56a14fdb5e656ff",
+      "order_sha256": "e29d15976e763596854d05b29741f7c16721fe507aea8e6233286837596831c1",
+      "terminal_sha256": "14074dea7388a65f8daf9fc64820b65860f67ed72e19b62143d8348ef151637d",
+      "elapsed": 5.390731227002107
+    },
+    "candidate-v4": {
+      "tests": 7,
+      "passed": 3,
+      "failures": 4,
+      "junit_bytes": 3080,
+      "junit_sha256": "0f3bb40b63c86316cb4852915cb95b8707e429ae7b907c0cf6dd3a90c23f078e",
+      "order_sha256": "055f03b07c63ed8244d3e381f3398858f6ff59bc7f57b7afffdc50e5da602f58",
+      "terminal_sha256": "1869737ce1c9ad80d5d61b298ed8c8f3a05608f65c03e558471ae0eb4deda677",
+      "elapsed": 46.77812281099614
+    }
+  },
+  "repeated_isolated_cases": 53,
+  "original_case_roster_retained": true,
+  "failure_history": [
+    "On the current parent with the submitted tests, 13 of 24 cases failed across the four areas.",
+    "After the supplied patch, six guard checks and four ancestry checks still failed. All ten appear in the final passing roster.",
+    "An isolated run without repository config failed test-package collection. The workflow importlib setting collected 53 cases. Collection is excluded from the test count.",
+    "The initial 320-second local ancestry test timeout expired while preparing V5. The same 22 cases ran with a 600-second local pytest timeout. No application or admission limits changed."
+  ],
+  "dependencies": {
+    "pytest": "8.3.4",
+    "pyarrow": "25.0.1",
+    "beautifulsoup4": "4.15.0",
+    "cryptography": "44.0.0",
+    "PyYAML": "6.0.2"
+  },
+  "local_accelerate_checkout": "a2f7213b63989df96a8bb5b6b84b8d47ec7f7e08",
+  "final_results_sha256": "e50fb22eb4ddf25b97637c9244ab8d3a63e3cfbbec742c37913d94df3e56c2df",
+  "ordered_roster_sha256": "575571fae7cc3a64e0cd2276e1a49731c21d3e412b4527900d8c9c59ec5f936d",
+  "hosted": {
+    "workflow": ".github/workflows/legal-v2-reasoner-ci.yml",
+    "run": 49847372321,
+    "observed": [
+      {
+        "id": 153596930978,
+        "name": "Legal autoformal validation (contracts)",
+        "steps": 0,
+        "reason": "GitHub account billing lock before job startup"
+      },
+      {
+        "id": 153596930938,
+        "name": "Legal autoformal validation (native-lean)",
+        "steps": 0,
+        "reason": "GitHub account billing lock before job startup"
+      }
+    ],
+    "hosted_qualification": false
+  },
+  "local_evidence_archive": {
+    "file": "reviewed-split-local-evidence.tar.gz",
+    "bytes": 80172,
+    "sha256": "d9c60ac662008c8f50da865f1bdda837a21d7f24b3291424b0a64739d63b7e37",
+    "member_count": 71
+  },
+  "scope": "Local software tests on fictional examples. No statutory worksheet, historical source, checkpoint or prior qualification has been replaced. No new model run, training, Lean claim, review decision or operational authorization."
+}
