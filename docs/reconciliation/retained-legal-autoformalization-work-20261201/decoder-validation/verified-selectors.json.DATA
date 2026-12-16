@@ -1,0 +1,272 @@
+{
+  "base": "6863c282ec1de2f749c920512593b9619090d139",
+  "commit": "ad9470f0d0b3219343404e2be9395aec6381d38a",
+  "counted_groups": [
+    "contracts-v3",
+    "native3",
+    "namespaced",
+    "admission-0",
+    "normal-split"
+  ],
+  "files": {
+    "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md": {
+      "before_bytes": 255733,
+      "before_sha256": "f82ca406c6ea74120dd1a834d10a7da5f1a9283d7fbc341b62ad61b011f8c2c2",
+      "blob": "be3561095321bc5e3577def64a58d2f1e5a2e943",
+      "bytes": 256639,
+      "sha256": "fa2eb5ee51ef2c08b0697aabfb7d3216a8eba2f7c04a0e70b637c65b7df859fc"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "before_bytes": 1299171,
+      "before_sha256": "b94e03c5a74090a0e15661d298d9f7c6abc1df1e5c0144249cce6d54c0ad86c8",
+      "blob": "44d57cc718f21b9077e68b4c54abff6f125677b0",
+      "bytes": 1301329,
+      "sha256": "2b3002a200401f62c70eba27774d8f7457fba7adf205c3305423c5f3d522f814"
+    },
+    "ipfs_datasets_py/logic/legal_ir/proof_cache.py": {
+      "before_bytes": 71284,
+      "before_sha256": "2831a3666357d20b5bf9d09c551dfee334631b909adddc3772058cf78d389b7a",
+      "blob": "eaa55ace6fb8cfd99b380362cdf13bcbe0ef45eb",
+      "bytes": 74722,
+      "sha256": "8b055fea31bac2a1dfd0bfcf5ca3755d19bb26fa23985593e6d7f5f97561ee93"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py": {
+      "before_bytes": 58709,
+      "before_sha256": "ba7984d14181b0a33f6c65dc69ecc2db8e626203bc359028f32f2bc1e415401b",
+      "blob": "cc70b19bd7fa9ec4f4c65c94745b06a4564bceac",
+      "bytes": 58861,
+      "sha256": "0663057d95394e603f02ee6c699a826265932e741da6039342bbb546c17ec005"
+    },
+    "tests/integration/logic/backends/test_kernel_backends.py": {
+      "before_bytes": 161948,
+      "before_sha256": "ca7b4ff85143f1511ccdff46f4c456779b55e3f8d091d81f6bd4a15056f45132",
+      "blob": "6814596a87d923190f8bc60d19b6d7445ff82c22",
+      "bytes": 161948,
+      "sha256": "cd93cb934691e805ee2a1280e32a5294d4d7021c5f537c1acf727b9369e1f49e"
+    },
+    "tests/unit/logic/legal_ir/test_proof_cache.py": {
+      "before_bytes": 154822,
+      "before_sha256": "53e6b6db910eff3668853b9fe378129c2a1d3703780d8eac0f73b1e38b2d457d",
+      "blob": "71cb592e3d663d0c8e6bb0f63cb32c145c232d15",
+      "bytes": 169785,
+      "sha256": "9b2fbaf17aa0b8a3c6e6d22a6889020986959e27980703658bd9595805e13011"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_consumer_binding.py": {
+      "before_bytes": 97887,
+      "before_sha256": "3b5a666b0dd76dec6c2d79468cc550a996186275ac3993333897c65ed84a063c",
+      "blob": "63f751b146214b0d546d21e6ed34d08964161ca1",
+      "bytes": 101093,
+      "sha256": "e017c11cb00264348a0316964abaeeeaea24f81f5f9d818ee1b24b98d0827cb0"
+    }
+  },
+  "focused_regression_subset": 40,
+  "history": [
+    "The first 28 controls exposed 17 failures. The first correction retained 7 failures. Adding inventory controls exposed 10 failures across 32. The revised 32 passed.",
+    "Eight more tests failed on warm, uncommitted or symlinked state before the final correction. All 40 new regression cases passed together and are included in the unique total.",
+    "Two CI collection errors came from missing tracked scripts in a sparse checkout. After restoring exact Git objects the step ran. The final 1646 include all prior 1638.",
+    "The 212-case admission shard and 76 split controls ran on the published span owner before the final proof-only correction. All 579 cache, span and split tests passed in a single normal run with the final sources. Counts below are deduplicated by fully qualified class and case name."
+  ],
+  "limitations": [
+    "A lone valid record with no index may be legacy data or an interrupted first write. Existing single-record behavior is preserved.",
+    "Unprovided split rows require separate source evidence. No statutory decision, training or model result is asserted. Only the selected local CI steps are covered."
+  ],
+  "native": {
+    "binary_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+    "cache_record_cid": "bafkreib2v4l7ds7c24svqknupegaae6zomgszxpv5tfh4btmw76iblmnhm",
+    "descriptions": [
+      "Lean version probe",
+      "two Lean compilations"
+    ],
+    "fixture_only": true,
+    "lean": "4.34.1",
+    "outcomes": {
+      "namespaced_wrong_type": false,
+      "positive": true,
+      "root_positive": true,
+      "unapproved_dependency": false,
+      "wrong_type": false
+    },
+    "report_commands": 3,
+    "report_sha256": "a0a85404431e26fb54def485a6651bb7db71a9a0bf7fadd05048f813094340d3",
+    "reused_without_extra_command": true
+  },
+  "normal_configuration_subset": 579,
+  "ordered_roster_sha256": "ba63c2194ee9e26bdce83f70811a2ee3b8fd77b3e0891faeefa4b88f1f75d667",
+  "owners": [
+    "kernel-proof-evidence-integrity",
+    "source-span-consumer-binding"
+  ],
+  "patch_sha256": "48b47ece359e09b5b862bd5fecf02433686709bef52388dc0188a7137171f32d",
+  "proof_cache": "Missing index recovery requires unique choices. Partial maps retain explicit profile and source selections. Unlisted files are available by exact CID and stay outside the durable inventory across unrelated commits. An absent index requires a fresh disk check.",
+  "published_cache": {
+    "all_remote_files_verified": true,
+    "commit_oid": "55596112ac9482b967a36fa2e75dcc36b06fd7fb",
+    "parent_revision": "c1886110d3b5191dd2efbdb5b4413cf194ed8bd0",
+    "prefix": "releases/20261216-proof-cache-recovery-ad9470f0d0",
+    "prior_files_preserved_exact_git_and_LFS_identities": true,
+    "release_url": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/55596112ac9482b967a36fa2e75dcc36b06fd7fb/releases/20261216-proof-cache-recovery-ad9470f0d0",
+    "repo_id": "Publicus/autoformalization-artifacts",
+    "selected_bytes": 256459,
+    "selected_file_count": 7
+  },
+  "repository": "endomorphosis/ipfs_datasets_py",
+  "runs": {
+    "admission-0": {
+      "elapsed_seconds": 199.85964706598315,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "6c74f6e4e1869ef081788ffb430c1c9e8529b67699bc886bb650fc2697e464b6",
+      "ordered_roster_sha256": "caf530d27aeebc4a175be5497ae659baa29aa3f5e16b449b8718d0f9a5b93ecf",
+      "passed": 212,
+      "skipped": 0
+    },
+    "contracts-final": {
+      "elapsed_seconds": 3.4738177299732342,
+      "errors": 2,
+      "exit": 2,
+      "failures": 0,
+      "junit_sha256": "b3e5921bd2f618466c80d8163ed7e380045cdbaf73b297653479d9c02217ba07",
+      "ordered_roster_sha256": "1bb4a294a2969f6bb149ab2068409ecbd2e2c9a4827a90e247b4a984d361a3a1",
+      "passed": 0,
+      "skipped": 0
+    },
+    "contracts-v2": {
+      "elapsed_seconds": 58.24920007807668,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "9533a559a83901e7d6c7453881a01879cf0fa0298acf62eb94e71aa81e5ad39f",
+      "ordered_roster_sha256": "4d75f21e8cf122088f8ced5524a3a2e40b00268a36177acddb56ad737093fb59",
+      "passed": 1638,
+      "skipped": 0
+    },
+    "contracts-v3": {
+      "elapsed_seconds": 61.394879022962414,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "a0bc41224ab9364edfbfa61867eef19aee0084346467b57dc4b5be443225da5f",
+      "ordered_roster_sha256": "451cba23e7ff792384e88e467c3ac937dfdb9154309832cb92a0f58ce097134d",
+      "passed": 1646,
+      "skipped": 0
+    },
+    "corrected-32": {
+      "elapsed_seconds": 11.7928565350594,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "7c8f796ef72d50c17c53dab007924eb819f9c4738ecfcd5f657ff24f5983afae",
+      "ordered_roster_sha256": "a9c220496808293ad03fa3c3f58a823a15f8b0feef331e21e2ff0d33db735033",
+      "passed": 32,
+      "skipped": 0
+    },
+    "final-40": {
+      "elapsed_seconds": 14.814791826996952,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "a89e472eeffd472d45e19bad705c0d839b677abb947d1cfdb3cc29a3f8eb56a8",
+      "ordered_roster_sha256": "893ccd90f5afa0ef89b4363bd6fc3772239ebdc39c9a48df3d32dea4a9e47c83",
+      "passed": 40,
+      "skipped": 0
+    },
+    "first-integration-28": {
+      "elapsed_seconds": 11.04110327095259,
+      "errors": 0,
+      "exit": 1,
+      "failures": 7,
+      "junit_sha256": "6c5c6b0836bca6c5db290b4bfd462ad268276073827c5a3627736eaae8a48ec2",
+      "ordered_roster_sha256": "4c41cd376653bf25694a06153c03c3392ff54af216af27f7d29c1613fcfa42e3",
+      "passed": 21,
+      "skipped": 0
+    },
+    "first-integration-32": {
+      "elapsed_seconds": 11.787888691062108,
+      "errors": 0,
+      "exit": 1,
+      "failures": 10,
+      "junit_sha256": "0c628ea8220898f275a175ed8e472b68b2783d9d6ce026d40029c000ea70553e",
+      "ordered_roster_sha256": "a9c220496808293ad03fa3c3f58a823a15f8b0feef331e21e2ff0d33db735033",
+      "passed": 22,
+      "skipped": 0
+    },
+    "initial-28": {
+      "elapsed_seconds": 10.591761737014167,
+      "errors": 0,
+      "exit": 1,
+      "failures": 17,
+      "junit_sha256": "3d7e400533b9b0bb23dc5ccc62090d10b3e9f3d255aee3a40d993b5f981240bf",
+      "ordered_roster_sha256": "4c41cd376653bf25694a06153c03c3392ff54af216af27f7d29c1613fcfa42e3",
+      "passed": 11,
+      "skipped": 0
+    },
+    "namespaced": {
+      "elapsed_seconds": 1.016697981976904,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "b40353f1e449e117f995866e8bfddf2de97faca0197691ade1ca5c65cf7da3aa",
+      "ordered_roster_sha256": "fae2084f32e7e2f7483aacc8cbe4fd1c380b57c65726855abfa76d3ad722d9b4",
+      "passed": 1,
+      "skipped": 0
+    },
+    "native3": {
+      "elapsed_seconds": 6.0288249279838055,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "7a84dc4bf270ea921a5195eb728bba8ec8aedcf3bef8db8496ac341b2bf1ebc2",
+      "ordered_roster_sha256": "4ddda93b0cb3bee36f253784d351a1370b8d59049224baf2bbddf27536a43fc3",
+      "passed": 3,
+      "skipped": 0
+    },
+    "normal-complete": {
+      "elapsed_seconds": 240.024881387013,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "4f00cf840063c70135a9f858ad03c2085a5d7f568d3ba7171ee2eec04f1b16d4",
+      "ordered_roster_sha256": "a1d8b2125c6843e73812b180f15f2f47834b06fbae03fb25db7b32b90d1a1c1b",
+      "passed": 579,
+      "skipped": 0
+    },
+    "normal-split": {
+      "elapsed_seconds": 3.32074208103586,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "5ae4c879a96cd98dd4f439e0a00a9326b96793744882cc98fdd84b6261d94bb2",
+      "ordered_roster_sha256": "23f871dd7c5e4c0f57f4f548539559cd1c8f07de1d904100b0cb9480f9df3470",
+      "passed": 76,
+      "skipped": 0
+    },
+    "warm-green-8": {
+      "elapsed_seconds": 2.725618912023492,
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "6890f6ea04273a8e05b954e870050251c02996bb4eb482ca32157f5de4e92426",
+      "ordered_roster_sha256": "989cb993689b4a7817238f67a592c1eebdc716a6e2129c163a65e83504bd11fc",
+      "passed": 8,
+      "skipped": 0
+    },
+    "warm-red-8": {
+      "elapsed_seconds": 2.1690851059975103,
+      "errors": 0,
+      "exit": 1,
+      "failures": 8,
+      "junit_sha256": "650c43b31e33295d791e43f5fd7eba07a3d2b2b97b06dcbfd488017c7e248c91",
+      "ordered_roster_sha256": "989cb993689b4a7817238f67a592c1eebdc716a6e2129c163a65e83504bd11fc",
+      "passed": 0,
+      "skipped": 0
+    }
+  },
+  "split_boundary": "V1, V2 and V3 replay source token fingerprints when the split declares a threshold or a campaign/Unicode profile. A changed fingerprint with valid content hash had bypassed the guard.",
+  "unique_passing_ids": 1938,
+  "workflow": {
+    "path": ".github/workflows/legal-v2-reasoner-ci.yml",
+    "scope": "Local proof, cache and storage contracts, both installed generic Lean steps, and admission shard zero. Normal pytest for the combined cache, span and split suites.",
+    "sha256": "33cbaf0656239a5a17b40a30a494db49cfac641298e9733d40e710f097b38979"
+  }
+}
