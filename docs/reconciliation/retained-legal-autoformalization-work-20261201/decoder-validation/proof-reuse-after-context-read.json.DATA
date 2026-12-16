@@ -1,0 +1,112 @@
+{
+  "actual_local_ci_steps": {
+    "contracts": {
+      "additional_names": [
+        "test_proof_reuse_rechecks_record_after_expected_context_read[obligation]",
+        "test_proof_reuse_rechecks_record_after_expected_context_read[receipt-assumptions]",
+        "test_proof_reuse_rechecks_record_after_expected_context_read[unchanged]"
+      ],
+      "count": 1077,
+      "junit_sha256": "933745058dc7b5c64f0880015ea36f43998b475f6d5980024337b2ca6407d4b4",
+      "log_sha256": "75418efcacacade6a2c4d28d895f44af32626ad49b7585de1a233751c0c74608",
+      "step_sha256": "893971bbab12205ade59734826ef7c84aee7749059e3fe0d87b618654c746bf1"
+    },
+    "namespaced": {
+      "count": 1,
+      "junit_sha256": "c098e175beb6f15da88cb403d788310015eed3d1db94e68a063aff16582f924d",
+      "log_sha256": "dd917bd2516243e4cf3342f1c233516da1ad7ba81326e9a6b52fa36024de9346",
+      "step_sha256": "fef98dbf3dbc41decfd154343c5d972a92ebe4672ec12403d7a771724da09e4b"
+    },
+    "native": {
+      "count": 3,
+      "junit_sha256": "0514e67f990f33b3d0c9a1cf08bb8ec5bd873f3bea580141c6f85cec424e4815",
+      "log_sha256": "72efc1b55338d3b8c1f8ca832b003b367c11b6ba985877c4534c02d772856a3a",
+      "step_sha256": "f4bca608fb8e4c6de38c15acffad8de26c7c0780fd5bc8a3b5753532027f2b82"
+    }
+  },
+  "changed_files": [
+    {
+      "bytes": 1273042,
+      "git_blob": "f60eae85a777b4810392d16a959200bc8dad32d1",
+      "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "07192e729f4cb3b7cd4c7a3eed6d54c515cebd410f6057a9f9009aed14bebc1a"
+    },
+    {
+      "bytes": 71315,
+      "git_blob": "b834487a61800e8787e71dc77e8df7929a561414",
+      "path": "ipfs_datasets_py/logic/legal_ir/proof_cache.py",
+      "sha256": "6c2342b5a1bfbf1b7372ec77577f2317ab8bf5245872c89bc4b82cdd5b96157e"
+    },
+    {
+      "bytes": 156670,
+      "git_blob": "46452c3ef6be2a8908c20349ed0a0d80f5f3f5f6",
+      "path": "tests/integration/logic/backends/test_kernel_backends.py",
+      "sha256": "a150d68c1b1e1a43fe2aa8a0a736df0ce1dc90738cb828e0aa5b3faea66d694d"
+    },
+    {
+      "bytes": 154593,
+      "git_blob": "0466cd4a15664ac04b07ac911799f4c7e7da3240",
+      "path": "tests/unit/logic/legal_ir/test_proof_cache.py",
+      "sha256": "04cfb082e3e288319c43b78035b1f507ac03f9f5fc1246ee740888498640b763"
+    }
+  ],
+  "datasets": "b40b1a8585074541733545254b3f755cd17830ad",
+  "datasets_base": "bbd3beef2cd9cf424df7c4afc57c16c81aaf3a67",
+  "diagnosis": "A valid context mapping can mutate the selected record while being read. Reuse reached the caller after changes to a formal obligation or the receipt assumption list. Check record integrity again after context matching.",
+  "focused_reproduction_and_qualification": {
+    "green": {
+      "failed": 0,
+      "junit_sha256": "b71fbe8973586d03df0116d7007885522dca2e5c64ab044387f1c6e15b8b9467",
+      "passed": 3,
+      "terminal_sha256": "8245d896b4f02b396354f50fbd52a1422f200439c200c820ff731cb497c581a4"
+    },
+    "red": {
+      "failed": 2,
+      "junit_sha256": "3f19b6ba366e52c01ba8690526f07b6819e46b858337ad9d836c8cddc2abf519",
+      "passed": 1,
+      "terminal_sha256": "ccdd3c8b0dedf112d922c3b8bcbddffb4bad3f16ef549ba0284e9c1fe7ab7e36"
+    },
+    "retention": {
+      "failed": 0,
+      "junit_sha256": "aa2a4f54650d1f2436b7162bbc8c9917caab945d2078921bdffe76941ee18d0b",
+      "passed": 57,
+      "terminal_sha256": "80a2a97c64c44a33d9bdea0543ab8c6f2aebeabc2604d494ff157566dad0c8ed"
+    }
+  },
+  "focused_scope": "Normal repository configuration with real software fixtures. Red and green used the same three ordered nodes. All 60 positive and negative controls are contained in the contracts run.",
+  "full_evidence": {
+    "bytes": 15262,
+    "name": "CLOSED-current-cache-context-read-actual60-qualification.json",
+    "sha256": "4a9fd984c20164a822245c565f7646804cb4adf39759c97d5131967398b3e5f5"
+  },
+  "limits": "Persistent in-call record mutations are rejected. No complete object immutability, power-loss atomicity, statutory acceptance, corpus release or training success is established.",
+  "native_report": {
+    "bytes": 148884,
+    "name": "native-lean-proof-cache-v3.json",
+    "sha256": "77aa4124e48f2a724d68302610a4f0af93e5e84c8b1d67d6d57e971f1b1052d4"
+  },
+  "proof_cache": {
+    "all_remote_files_verified": true,
+    "commit_oid": "a4298e63f29d86f982cfa4ba210d313b52e6ba44",
+    "parent_revision": "46694be58e8d75daa0a2e7dd3fa9233d0022cefb",
+    "prior_files_preserved_exact_git_and_LFS_identities": true,
+    "release_url": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/a4298e63f29d86f982cfa4ba210d313b52e6ba44/releases/20261216-proof-context-read-v1",
+    "selected_bytes": 255969,
+    "selected_file_count": 7
+  },
+  "qualification_manifest": {
+    "bytes": 2766,
+    "name": "CLOSED-current-cache-context-read-actual60-small.json",
+    "sha256": "9fcfdafe8d47b5c0d690982f44988810af0b77bc8ec3114b100bada33808d8d4"
+  },
+  "recovery_addendum": {
+    "additional_head": "7c956aac20a91d9937124813b3bd0c8c73479d08",
+    "additional_repository": "external/ipfs_kit",
+    "limits": "This covers surviving Git registrations and indexes. Unstaged and untracked edits in missing directories remain unknown.",
+    "observed_total_missing_worktrees": 19,
+    "prior_count": 18,
+    "readable_referenced_commits": 19,
+    "staged_changes_found": 0
+  },
+  "step_scope": "AArch64 local workflow selections using installed Lean 4.34.1. All 1077 selected contracts passed and four deselected native tests passed separately in groups of three and one. Fresh execution, zero failures, errors or skips. No hosted CI claim."
+}

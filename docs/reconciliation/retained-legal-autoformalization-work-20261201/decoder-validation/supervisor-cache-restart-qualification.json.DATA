@@ -1,0 +1,146 @@
+{
+  "base": "3826e8b997ac849bbc022e27b33dabb96c6c7499",
+  "commit": "adf29a3549453340e2dc16a39cd8c99f2194e0cb",
+  "defaults": "RuntimeCAS defaults to a persistent local state directory. ProgramAnalysisCache uses the program-analysis subdirectory. Absolute XDG_STATE_HOME or IPFS_ACCELERATE_RUNTIME_CAS_ROOT overrides are supported. Explicit paths retain caller selection.",
+  "files": [
+    {
+      "after": {
+        "blob": "293c5fcf73212c8169819978f0c7e21fc3019856",
+        "bytes": 105882,
+        "mode": "100644",
+        "sha256": "38e61b11c9a1c638f0d39521f68137fd5d0fb2a5d1ee072af4b59c39a05c1be8"
+      },
+      "before": {
+        "blob": "5cc44d570613b25017f791511f505e1ec02c21c1",
+        "bytes": 103488,
+        "mode": "100644",
+        "sha256": "cb7a6696266ad15013480b4913ab3eadb74cf847a6a597950590142c860bd28f"
+      },
+      "incoming_sha256": "4287ef23555d85d505f13d02f2bcb4694ebc18c7d43c6066ac07bcb859f19942",
+      "path": "ipfs_accelerate_py/agent_supervisor/runtime/runtime_cas.py"
+    },
+    {
+      "after": {
+        "blob": "75324c034fc04d412b5b022faf48c9a4c9d8b480",
+        "bytes": 30849,
+        "mode": "100644",
+        "sha256": "2916fc183e8e1edf4f464fe00917c77c686a71e205423d6f1bbf94ee2ba2b731"
+      },
+      "before": {
+        "blob": "5416c6ac78e79d5c2f776ab5b341bfae61027e3f",
+        "bytes": 21759,
+        "mode": "100644",
+        "sha256": "21033656aeee44c02193aa8b800d7dd7a149e53c7cba1371539692eea697d4c6"
+      },
+      "incoming_sha256": "f5916b7cee1ec6ae15c60b75b5bb4ac479d85ce6536b708d58206fe2aa68fa85",
+      "path": "test/api/test_agent_supervisor_runtime_cas.py"
+    },
+    {
+      "after": {
+        "blob": "e25eb9a444be65304eb6a2133235d8e10d267151",
+        "bytes": 47607,
+        "mode": "100644",
+        "sha256": "de81e90dbc69e20075d0d0ebd1a07aafa11091a0c621264a35b52de7ffb3aa0e"
+      },
+      "before": {
+        "blob": "2dbf70aa7138154020668a8877c21059dc291929",
+        "bytes": 45844,
+        "mode": "100644",
+        "sha256": "36a0815d5559962dae6a57eca26f7c1baac63a27e9158b98d01b5d8d6787b046"
+      },
+      "incoming_sha256": "d530384762a39c9abc29c9c61f7a00f2f5ab2a42590efe40c7327b4d2ea0c406",
+      "path": "ipfs_accelerate_py/agent_supervisor/runtime/README.md"
+    },
+    {
+      "after": {
+        "blob": "b6a2664cdf858900694798653919eb5a3c3311ba",
+        "bytes": 112185,
+        "mode": "100644",
+        "sha256": "fa5c0c7304023cee245e83da589025137e9395eb75e618401fa4daa2aaa4bd25"
+      },
+      "before": {
+        "blob": "9e9cd7d255ddae5b6bc91d246d56123f51b9b94a",
+        "bytes": 112073,
+        "mode": "100644",
+        "sha256": "c429a31ba89689a603f920ea9c3616277af84e9eafc594ab661aadcc57a8cc5b"
+      },
+      "incoming_sha256": "3ad5feadb87d713944f2abbf874965e06a642560408d6c37fc61300f5e27cd98",
+      "path": "ipfs_accelerate_py/agent_supervisor/analysis/program_analysis_cache.py"
+    },
+    {
+      "after": {
+        "blob": "f4941687c3549af95849132765875cfb2542e3c1",
+        "bytes": 36233,
+        "mode": "100644",
+        "sha256": "379a78b9d78d6ca1e050d392a9ad72fba19b36644207c2fcc7835cde9298eef6"
+      },
+      "before": {
+        "blob": "3012cd6dcb480b564588dbd09a4cea1a0b803578",
+        "bytes": 32889,
+        "mode": "100644",
+        "sha256": "e77065450ca34c5d37692a57f195257d5abf72a17c2eba77c0bb791f5ee5a738"
+      },
+      "incoming_sha256": "1b726201e3459448859c8e072fea36bd082aa62c6133327a8e7f55adf423f249",
+      "path": "test/api/test_agent_supervisor_program_analysis_cache.py"
+    }
+  ],
+  "notes": [
+    "Two initial sparse-checkout collection failures preceded restoring test/common and ipfs_accelerate_py/utils. The original five-file patch then passed 22 focused tests.",
+    "New cases exposed missing optional open flags, directory access on a search-only parent and incomplete state directory sync in the consumer. The final 26 controls are included in the 65 tests across both owning modules.",
+    "Four Python 3.12 fork deprecation warnings appeared in the passing cross-process single-flight test.",
+    "The restart smoke used distinct processes in isolated XDG state on Linux. No service deployment, physical power-cut simulation, old task replay, new legal review or model training."
+  ],
+  "prior_qualification_sha256": "49d4e57f09e0c6963e1660f5728740017b5c1ed001cd3f9dfb57b8ad6d16b178",
+  "qualified_software": [
+    {
+      "errors": 0,
+      "failed": 0,
+      "junit_sha256": "65ab23c304c31022f8e557d2c2ae8448825f7953299b98a3bd46ac78a592be5f",
+      "log_sha256": "2e0fd8e392bcb6e164732452764557c44267b3e8aa03922df9601a1908455406",
+      "passed": 22,
+      "run": "exact-incoming-22-with-common-utils",
+      "skips": 0
+    },
+    {
+      "errors": 0,
+      "failed": 3,
+      "junit_sha256": "462939039f072749c8db1d7e185b7106a796e4b3e5cd38210854e5e8e002e7bf",
+      "log_sha256": "fdf07de7b012cb459f3b943c68e1bd758fdd94bafd8f91735b10924a4c32ded2",
+      "passed": 1,
+      "run": "regression-red",
+      "skips": 0
+    },
+    {
+      "errors": 0,
+      "failed": 0,
+      "junit_sha256": "b35448743183aafabb46d3b8ef8cf7d041f50ca34e822f04163481d4f1d612fa",
+      "log_sha256": "960c793649331e797249fb6da5102571c30d92a5506315e4881f554ae90d6c9b",
+      "passed": 26,
+      "run": "final-focused-26",
+      "skips": 0
+    },
+    {
+      "errors": 0,
+      "failed": 0,
+      "junit_sha256": "c7d6a42183548def2344f04c3aa3f9fba6f04678c99f6346170c9e52e674eaf4",
+      "log_sha256": "9844de6ace7ba6cd5d97288d0098f6a33fad89b0f13d2060fc417ecfa13ca327",
+      "passed": 65,
+      "run": "full-owning-tests",
+      "skips": 0
+    }
+  ],
+  "reader_report_sha256": "d4bff414c7b02d227550f02dbfd70cdce8a0c724a658654d6f209e8bdf86a362",
+  "repo": "https://github.com/endomorphosis/ipfs_accelerate_py.git",
+  "restart": {
+    "analysis": "runtime-artifact:sha256:92b7923440e72f3445516e95d26bb1aca50a20885e8b841eeda41beacf44933b",
+    "analysis_hit": true,
+    "artifact_id": "runtime-artifact:sha256:76861679b93786ea6b13f5ac1f42e269b23cb2491fdb40e3257f1c2888f97d82",
+    "digest": "sha256:76bdf8f4afb78d7661ca7eab23ac8fcb9a3784807cce07a74d4963220c3fbe37",
+    "receipt": "inventory-receipt-1",
+    "tier": "host_durable",
+    "writer_exited": true,
+    "writer_scratch_removed": true
+  },
+  "tree": "c1487c1434b0daa53a7f21d20ce0c36be56c59e6",
+  "writer_report_sha256": "314811c98803d1f3361a691bc9951d69469ff709427644f90dc7751a8e57486e"
+}
