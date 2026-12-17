@@ -84,3 +84,19 @@ run stopped after 41 of 325 cases and contributes no passes to that count.
 These results cover software fixtures. They leave installed Lean execution,
 hosted CI and substantive statutory review unverified for this selection.
 The Accelerate pin and Hub assets are unchanged.
+
+### LegalIR source trust and replay
+
+The [four-commit update](https://github.com/endomorphosis/ipfs_datasets_py/compare/5bf708e12e56618079654ae629493130429c3c65...71958d1ebfe94173e84092e03da17c8dc1a38bfb)
+carries caller-selected review trust through source replay and V5 training
+lineage. It also rejects error diagnostics in reviewed Lean captures,
+conflicting labels for the same relation, and saved V12 generations whose
+token boundaries disagree with the pinned tokenizer.
+
+A fresh Git download matched the commit, tree and all 13 changed files.
+The [verification record](reports/evidence/autoformalization-publication-followthrough-20261216/source-trust-and-replay.json)
+covers 354 distinct passing local software cases. These used fictional
+signed inputs, authored diagnostics and tokenizer fixtures. The installed
+Lean selection stopped before execution because its validation configuration
+was missing. Hosted CI, statutory review and new model training remain
+unverified for this update. The Accelerate pin and Hub assets are unchanged.
