@@ -100,3 +100,18 @@ signed inputs, authored diagnostics and tokenizer fixtures. The installed
 Lean selection stopped before execution because its validation configuration
 was missing. Hosted CI, statutory review and new model training remain
 unverified for this update. The Accelerate pin and Hub assets are unchanged.
+
+### LegalIR physical source review and fidelity
+
+The [four-commit update](https://github.com/endomorphosis/ipfs_datasets_py/compare/71958d1ebfe94173e84092e03da17c8dc1a38bfb...b244486450642ec854776724dd6a076fca4366ff)
+checks signed source review through V4 release cleanup and verifies the
+complete retrieval context before scoring. It also requires a clean Lean
+version probe and preserves actor identifiers when capitalization would
+change their meaning.
+
+A fresh Git download matched the published commit, tree and all ten changed
+files. The [verification record](reports/evidence/autoformalization-publication-followthrough-20261216/physical-source-review-and-fidelity.json)
+covers 1,595 distinct local passes and nine skipped native tests. The
+fixtures used fictional signed inputs, a simulated viewer and authored Lean
+results. Independent Title 10 reviews remain pending. This update leaves
+the Accelerate pin and Hub assets unchanged.
