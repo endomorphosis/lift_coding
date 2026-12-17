@@ -115,3 +115,18 @@ covers 1,595 distinct local passes and nine skipped native tests. The
 fixtures used fictional signed inputs, a simulated viewer and authored Lean
 results. Independent Title 10 reviews remain pending. This update leaves
 the Accelerate pin and Hub assets unchanged.
+
+### LegalIR official source history and evidence fidelity
+
+The [four-commit update](https://github.com/endomorphosis/ipfs_datasets_py/compare/b244486450642ec854776724dd6a076fca4366ff...dd4359ad87ca7cce7112d1481b90fe7a19189411)
+replays direct official-source applications through signed history.
+Lean proof receipts require confirmation that the recorded compiler process
+finished cleanup. Reconstruction preserves typed exceptions and evaluation
+rejects conflicting decompiler evidence.
+
+A fresh Git download matched the published commit, tree and all ten
+changed files. The [verification record](reports/evidence/autoformalization-publication-followthrough-20261216/official-history-and-evidence-fidelity.json)
+covers 2,577 ordinary passes. All nine tests skipped in that run passed
+in the separate installed Lean 4.34.1 report. The [existing Publicus fixtures](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/dec410a1a6936fb532aae7200c8730481ee6d2f6/releases/20261217-installed-lean-custody-dd4359ad)
+contain fictional cache and policy evidence. Direct official-source binding
+and independent Title 10 review remain open. The Accelerate pin is unchanged.
