@@ -70,3 +70,17 @@ existing private Publicus checkpoint repository. The current archive excludes
 two failed-run records that were initially staged in an earlier private
 revision. The records remain recoverable in that revision. Fixture outputs
 carry no production training or statutory qualification.
+
+### LegalIR source coordinates and compiler checks
+
+The [Datasets update](https://github.com/endomorphosis/ipfs_datasets_py/commit/5bf708e12e56618079654ae629493130429c3c65)
+adds checks for source coordinates, comparative deadline wording, the Lean
+and Lake executables, and the amount of proof text generated for a whole
+norm. A fresh Git download matched all 86 changed files across 68 commits.
+
+The [source receipt](reports/evidence/autoformalization-publication-followthrough-20261216/coordinate-language-native-source.json)
+records 755 distinct passing local software cases. A separate shared Lake
+run stopped after 41 of 325 cases and contributes no passes to that count.
+These results cover software fixtures. They leave installed Lean execution,
+hosted CI and substantive statutory review unverified for this selection.
+The Accelerate pin and Hub assets are unchanged.
