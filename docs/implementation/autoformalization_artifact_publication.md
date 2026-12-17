@@ -130,3 +130,19 @@ covers 2,577 ordinary passes. All nine tests skipped in that run passed
 in the separate installed Lean 4.34.1 report. The [existing Publicus fixtures](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/dec410a1a6936fb532aae7200c8730481ee6d2f6/releases/20261217-installed-lean-custody-dd4359ad)
 contain fictional cache and policy evidence. Direct official-source binding
 and independent Title 10 review remain open. The Accelerate pin is unchanged.
+
+### Direct official source binding
+
+[Datasets 2bf4e008](https://github.com/endomorphosis/ipfs_datasets_py/commit/2bf4e008d8e8c758daeb8a1be2b5b37cac51e036)
+now carries direct official occurrences through signed source binding.
+A replacement context must match the signed declaration and retain the
+original references. Applicability evidence can cite a different document
+in the verified population. Separate meaning review and permission checks
+still govern downstream use.
+
+An independent download matched the commit, tree and all six changed
+files. The [verification record](reports/evidence/autoformalization-publication-followthrough-20261216/direct-official-source-binding.json)
+covers 22 local tests on this revision. The 541 checks on an earlier
+draft are recorded separately. The fictional examples reached graph and
+preservation preparation without running Lean. The Title 10 review
+remains open. This update leaves Accelerate and Publicus unchanged.
