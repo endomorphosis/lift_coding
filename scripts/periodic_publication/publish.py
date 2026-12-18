@@ -326,12 +326,27 @@ def verify_published(job, plan, result):
     required = {"origin", "before", "after", "status"}
     # Detailed transport logs from earlier publishers carry the same four authoritative fields.
     detailed = required | {"advertised_tip_guard_sha256", "source_ref", "push", "started", "verified_utc"}
+    # The three-repository publisher records role and process outcome in
+    # addition to the ordered old and new commits. Accept its exact wire.
+    transport = required | {"role", "returncode", "normal_fast_forward"}
+    roles = {
+        "ipfs_datasets_py.git": "Datasets",
+        "hallucinate_app.git": "Hallucinate",
+        "lift_coding.git": "Workspace",
+    }
     for step, row in zip(plan["steps"], result["steps"]):
-        require(type(row) is dict and set(row) in (required, detailed)
+        require(type(row) is dict and set(row) in (required, detailed, transport)
                 and row["origin"] == github_origin(step["origin"]) and row["after"] == step["commit"]
                 and row["status"] in ("published", "present_after_push_error", "already_published")
                 and row["before"] == (step["commit"] if row["status"] == "already_published" else step["base"]),
                 "saved Git readback differs from the selected step")
+        if set(row) == transport:
+            repository = urlsplit(row["origin"]).path.rsplit("/", 1)[-1].lower()
+            require(repository in roles and row["role"] == roles[repository]
+                    and row["normal_fast_forward"] is True
+                    and type(row["returncode"]) is int and row["returncode"] == 0
+                    and row["status"] == "published",
+                    "saved Git transport differs from the selected step")
 
 
 def drain_git_queue(state, inspect, local_ci_only):

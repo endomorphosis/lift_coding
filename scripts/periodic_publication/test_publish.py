@@ -537,3 +537,49 @@ def test_missing_second_bundle_blocks_delivery_before_the_first_push(tmp_path):
     assert blocked["blocker"] and not blocked["steps"]
     assert run(tmp_path / "first.git", "rev-parse", "main") == base_a
     assert run(tmp_path / "second.git", "rev-parse", "main") == base_b
+
+
+@pytest.mark.parametrize("change", [
+    None,
+    ("role", "Hallucinate"),
+    ("normal_fast_forward", False),
+    ("normal_fast_forward", 1),
+    ("returncode", 1),
+    ("returncode", False),
+    ("status", "pending"),
+    ("before", "3" * 40),
+    ("after", "a" * 40),
+    ("origin", "https://github.com/endomorphosis/lift_coding.git"),
+    ("extra", "unrecognized"),
+])
+def test_saved_publication_roles_match_exact_successful_fast_forwards(tmp_path, change):
+    steps, records = [], []
+    for index, (repo, role) in enumerate([
+        ("ipfs_datasets_py", "Datasets"), ("hallucinate_app", "Hallucinate"),
+        ("lift_coding", "Workspace"),
+    ]):
+        origin = "https://github.com/endomorphosis/" + repo + ".git"
+        base, tip = str(index + 1) * 40, str(index + 4) * 40
+        steps.append(git_step(tmp_path, origin, base, tip))
+        records.append(dict(origin=origin, role=role, before=base, after=tip, status="published",
+                            returncode=0, normal_fast_forward=True))
+    plan = {"steps": steps}
+    job = tmp_path / ("1" * 64)
+    saved = {"job": job.name, "steps": records}
+    if change is None:
+        publish.verify_published(job, plan, saved)
+        return
+    records[0][change[0]] = change[1]
+    with pytest.raises(publish.PublicationError):
+        publish.verify_published(job, plan, saved)
+
+
+def test_unknown_publication_role_cannot_close_a_different_origin(tmp_path):
+    base, tip = "1" * 40, "2" * 40
+    origin = "https://github.com/endomorphosis/other.git"
+    job = tmp_path / ("3" * 64)
+    plan = {"steps": [git_step(tmp_path, origin, base, tip)]}
+    row = dict(origin=origin, before=base, after=tip, status="published", role="Workspace",
+               returncode=0, normal_fast_forward=True)
+    with pytest.raises(publish.PublicationError):
+        publish.verify_published(job, plan, {"job": job.name, "steps": [row]})

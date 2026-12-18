@@ -54,6 +54,12 @@ plan.
 A completed job retains its plan, evidence and ordered remote readbacks.
 Every cycle checks the job digest, evidence digest, step order, destinations,
 old and new commits, and outcome of each step before skipping the job.
+The Datasets, Hallucinate and Workspace publisher also records each
+repository role, normal fast-forward flag and return code. The reader
+checks those exact roles against the selected origins and requires
+a successful fast-forward with an integer exit code of zero. A valid
+receipt prevents a second push even when a newer commit has landed.
+
 An interruption before the receipt becomes visible leaves the job ready for
 another check of the remote tip. If that tip already matches, the publisher
 records the match without pushing again. A damaged or inconsistent receipt
