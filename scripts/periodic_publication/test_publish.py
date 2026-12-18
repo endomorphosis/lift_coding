@@ -859,3 +859,113 @@ def test_unknown_publication_role_cannot_close_a_different_origin(tmp_path):
                returncode=0, normal_fast_forward=True)
     with pytest.raises(publish.PublicationError):
         publish.verify_published(job, plan, {"job": job.name, "steps": [row]})
+
+
+@pytest.mark.parametrize("phase", ["steady", "transport", "after", "recovery"])
+@pytest.mark.parametrize("child_in_plan", [False, True])
+def test_parent_rechecks_child_publication(tmp_path, monkeypatch, phase, child_in_plan):
+    child, child_origin, start = make_repo(tmp_path, "child")
+    parent, parent_origin, parent_base = make_repo(tmp_path, "parent")
+    selected = change(child, "selected")
+    peer = change(child, "peer")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{selected},external/child")
+    run(parent, "commit", "-m", "pin child")
+    parent_tip = run(parent, "rev-parse", "HEAD")
+    links = [{"path": "external/child", "origin": child_origin, "commit": selected}]
+    steps = []
+    if child_in_plan:
+        steps.append(git_step(child, child_origin, start, selected))
+    else:
+        run(child, "push", "origin", f"{selected}:refs/heads/main")
+    steps.append(git_step(parent, parent_origin, parent_base, parent_tip, links))
+    state, job = stage(tmp_path, steps)
+    folder = state / "git-ready" / job
+    preview, = publish.publish_git(state, True)
+    assert [s["status"] for s in preview["steps"]] == ["ready"] * len(steps)
+    calls = []
+    real_git = publish.git
+
+    def advance():
+        run(child, "push", "origin", f"{peer}:refs/heads/main")
+
+    def observe(repo, *args, **kwargs):
+        if args[0] == "push" and run(repo, "remote", "get-url", "origin") == parent_origin:
+            calls.append("parent")
+            if phase == "transport":
+                advance()
+            response = real_git(repo, *args, **kwargs)
+            if phase == "after":
+                advance()
+            return response
+        return real_git(repo, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", observe)
+    if phase == "recovery":
+        # Both tips had landed but the process exited before saving the receipt.
+        if child_in_plan:
+            run(child, "push", "origin", f"{selected}:refs/heads/main")
+        run(parent, "push", "origin", "HEAD:refs/heads/main")
+        advance()
+    outcome, = publish.publish_git(state, False)
+    if phase == "steady":
+        assert remote_tips(tmp_path) == (selected, parent_tip)
+        assert (folder / "published.json").is_file() and "blocker" not in outcome
+        advance()
+        # A verified immutable receipt stays historical after new work lands.
+        assert publish.publish_git(state, False) == []
+        assert calls == ["parent"]
+        return
+    assert remote_tips(tmp_path) == (peer, parent_base if phase == "transport" else parent_tip)
+    assert "blocker" in outcome
+    assert not (folder / "published.json").exists()
+    assert all((folder / f"{i}.bundle").is_file() for i in range(len(steps)))
+    retry, = publish.publish_git(state, False)
+    assert "blocker" in retry and not (folder / "published.json").exists()
+    assert calls == ([] if phase == "recovery" else ["parent"])
+
+
+@pytest.mark.parametrize("point", ["between", "last"])
+@pytest.mark.parametrize("leaf", ["plan.json", "evidence", "0.bundle", "bundle-pins.json", "both"])
+def test_retains_handoff_if_recovery_inputs_change_during_push(tmp_path, monkeypatch, leaf, point):
+    child, child_origin, start = make_repo(tmp_path, "child")
+    parent, parent_origin, parent_base = make_repo(tmp_path, "parent")
+    child_tip = change(child, "update")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{child_tip},external/child")
+    run(parent, "commit", "-m", "pin child")
+    selected = run(parent, "rev-parse", "HEAD")
+    link = {"path": "external/child", "origin": child_origin, "commit": child_tip}
+    steps = [git_step(child, child_origin, start, child_tip),
+             git_step(parent, parent_origin, parent_base, selected, [link])]
+    state, job = stage(tmp_path, steps)
+    folder = state / "git-ready" / job
+    pins = folder / "bundle-pins.json"
+    saved = pins.read_bytes()
+    changing = folder / ("0.bundle" if leaf == "both" else leaf)
+    original = changing.read_bytes()
+    written = []
+    git = publish.git
+
+    def interleave(repo, *args, **kwargs):
+        reply = git(repo, *args, **kwargs)
+        if args[0] == "push":
+            written.append(run(repo, "remote", "get-url", "origin"))
+            if len(written) == (1 if point == "between" else 2):
+                changing.write_bytes(b"partial")
+                if leaf == "both":
+                    values = publish.read_json(pins)
+                    values[0] = publish.digest(changing)
+                    pins.write_bytes(publish.json_bytes(values))
+        return reply
+
+    monkeypatch.setattr(publish, "git", interleave)
+    outcome, = publish.publish_git(state, False)
+    assert "blocker" in outcome
+    assert remote_tips(tmp_path) == (child_tip, parent_base if point == "between" else selected)
+    assert not (folder / "published.json").exists()
+    assert (folder / "1.bundle").is_file()
+    changing.write_bytes(original)
+    pins.write_bytes(saved)
+    complete, = publish.publish_git(state, False)
+    assert [row["after"] for row in complete["steps"]] == [child_tip, selected]
+    assert written == [child_origin, parent_origin]
+    assert (folder / "published.json").is_file()
