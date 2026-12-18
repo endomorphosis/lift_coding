@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 from datetime import UTC, datetime
 import fcntl
 import hashlib
@@ -68,8 +69,10 @@ def write_report(path, value):
     sync_dir(path.parent)
 
 
-def git(repo, *args, alternates=None):
+def git(repo, *args, alternates=None, allow_promisor=False):
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
+    if allow_promisor:
+        env.pop("GIT_NO_LAZY_FETCH")
     for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
                 "GIT_COMMON_DIR", "GIT_ALTERNATE_OBJECT_DIRECTORIES"):
         env.pop(key, None)
@@ -215,15 +218,31 @@ def publish_step(job, index, step, inspect, checked):
     with TemporaryDirectory(prefix=".restore-", dir=job) as temporary:
         checkout = Path(temporary)
         git(checkout, "init", "--bare")
-        git(checkout, "fetch", "--no-tags", "--filter=blob:none", "--depth=1", origin,
+        git(checkout, "remote", "add", "origin", origin)
+        git(checkout, "fetch", "--no-tags", "--filter=blob:none", "--depth=1", "origin",
             "refs/heads/main:refs/heads/publication-base")
         require(git(checkout, "rev-parse", "refs/heads/publication-base") == before,
                 "origin/main changed during checkout")
-        git(checkout, "fetch", "--no-tags", str(bundle), f"{STAGED_REF}:{STAGED_REF}")
+        # A thin bundle can reference a blob in the verified base. This
+        # scratch repository has only the selected origin as its promisor.
+        git(checkout, "fetch", "--no-tags", str(bundle), f"{STAGED_REF}:{STAGED_REF}", allow_promisor=True)
         require(git(checkout, "rev-parse", STAGED_REF) == step["commit"], "restored Git commit differs")
         git(checkout, "merge-base", "--is-ancestor", before, step["commit"])
         check_links(checkout, step)
         require(remote_main(checkout, origin) == before, "origin/main changed before push")
+        hooks = checkout / "publication-hooks"
+        hooks.mkdir()
+        hook = hooks / "pre-push"
+        hook.write_text(
+            "#!/bin/sh\n"
+            "IFS=' ' read -r source_ref source_oid remote_ref remote_oid || exit 1\n"
+            f'[ "$source_ref" = "{STAGED_REF}" ] && [ "$source_oid" = "{step["commit"]}" ] && '
+            f'[ "$remote_ref" = "refs/heads/main" ] && [ "$remote_oid" = "{before}" ] || exit 1\n'
+            "! IFS= read -r extra\n",
+            encoding="ascii",
+        )
+        hook.chmod(0o700)
+        git(checkout, "config", "core.hooksPath", str(hooks))
         push_error = None
         try:
             git(checkout, "push", "--porcelain", origin, f"{STAGED_REF}:refs/heads/main")
@@ -231,10 +250,30 @@ def publish_step(job, index, step, inspect, checked):
             push_error = str(error)
         after = remote_main(checkout, origin)
         require(after == step["commit"], push_error or "remote readback differs from the selected commit")
-        return {"origin": origin, "before": before, "after": after, "status": "published"}
+        return {"origin": origin, "before": before, "after": after,
+                "status": "present_after_push_error" if push_error else "published"}
 
 
-def publish_git(state, inspect):
+def publish_git(state, inspect, coordination_lock=None):
+    if inspect or coordination_lock is None:
+        lock_context = nullcontext()
+    else:
+        try:
+            lock_context = coordination_lock.open("r+b")
+        except OSError:
+            return [{"status": "publication_lock_unavailable"}]
+    with lock_context as lock:
+        if lock is not None:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return [{"status": "waiting_for_publication_owner"}]
+            except OSError:
+                return [{"status": "publication_lock_unavailable"}]
+        return drain_git_queue(state, inspect)
+
+
+def drain_git_queue(state, inspect):
     outcomes = []
     jobs = (state / "git-ready").glob("[0-9a-f]*")
     for job in sorted(jobs, key=lambda path: (path.stat().st_mtime_ns, path.name)):
@@ -317,25 +356,28 @@ def main():
     state = args.state.resolve()
     require(not state.is_relative_to("/tmp"), "publication state requires durable storage")
     state.mkdir(parents=True, exist_ok=True)
+    if args.command == "stage-git":
+        print(stage_git(state, args.manifest))
+        return
     with (state / "publication.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             print("The publication queue already has a running owner.")
             return
-        if args.command == "stage-git":
-            print(stage_git(state, args.manifest))
-            return
         from hf_publish import run_pending_hub
 
         config = read_json(args.config)
         publisher = Path(config["hub_publisher"])
         require(digest(publisher) == config["hub_publisher_sha256"], "maintained Hub publisher bytes changed")
+        git_lock = Path(config["git_publication_lock"]) if "git_publication_lock" in config else None
+        require(git_lock is None or (git_lock.is_absolute() and not git_lock.is_relative_to("/tmp")),
+                "the shared Git publication lock must use a durable absolute path")
         now = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         reports = state / "runs"
         reports.mkdir(exist_ok=True)
         report = {"time_utc": now, "inspect": args.inspect,
-                  "github": publish_git(state, args.inspect),
+                  "github": publish_git(state, args.inspect, git_lock),
                   "huggingface": run_pending_hub(Path(config["hub_state"]), publisher, inspect=args.inspect),
                   "git_inventory": save_inventory(state, Path(config["workspace"]))}
         path = reports / f"{now}.json"
