@@ -340,3 +340,200 @@ def test_local_ci_only_checks_the_selected_commit_before_git_push(tmp_path, monk
         assert actual == base
         assert outcome["blocker"]
         assert not (ready / "published.json").exists()
+
+
+@pytest.mark.parametrize("fault", [
+    "untouched", "empty", "duplicate", "aliased", "job", "partial", "origin",
+    "before", "after", "status", "inconsistent_reuse", "evidence",
+])
+def test_validate_saved_publication_before_skipping(tmp_path, monkeypatch, fault):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "selected [skip ci]")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    folder = state / "git-ready" / job
+    publish.publish_git(state, False, local_ci_only=True)
+    receipt = folder / "published.json"
+    result = publish.read_json(receipt)
+    assert result["steps"][0]["after"] == selected
+    if fault == "empty":
+        receipt.write_bytes(b"")
+    elif fault == "duplicate":
+        receipt.write_bytes(b'{"job":"another",' + receipt.read_bytes()[1:])
+    elif fault == "aliased":
+        target = receipt.rename(receipt.with_suffix(".original"))
+        receipt.symlink_to(target)
+    elif fault == "evidence":
+        (folder / "evidence").write_text("other evidence")
+    elif fault != "untouched":
+        if fault == "job":
+            result["job"] = "0" * 64
+        elif fault == "partial":
+            result["steps"] = []
+        elif fault == "inconsistent_reuse":
+            result["steps"][0]["status"] = "already_published"
+        else:
+            result["steps"][0][fault] = {
+                "origin": "file:///wrong", "before": selected, "after": base, "status": "ready",
+            }[fault]
+        receipt.write_bytes(publish.json_bytes(result))
+    existing = receipt.read_bytes()
+    monkeypatch.setattr(publish, "remote_main", lambda *a: pytest.fail("unnecessary Git retry"))
+    for inspect in [True, False]:
+        outcomes = publish.publish_git(state, inspect)
+        if fault == "untouched":
+            assert not outcomes
+        else:
+            assert len(outcomes) == 1 and outcomes[0].get("blocker")
+            assert outcomes[0]["job"] == job
+    assert receipt.read_bytes() == existing
+    assert run(tmp_path / "project.git", "rev-parse", "main") == selected
+
+
+def test_interrupted_publication_record_recovers_without_a_second_push(tmp_path, monkeypatch):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "restartable")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    receipt = state / "git-ready" / job / "published.json"
+    calls = []
+    git = publish.git
+
+    def observe(repository, *args, **kwargs):
+        if args[0] == "push":
+            calls.append(args[-1])
+        return git(repository, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", observe)
+    with monkeypatch.context() as interruption:
+        def stop(_fd):
+            raise OSError("interrupted before receipt became durable")
+
+        interruption.setattr(os, "fsync", stop)
+        interrupted, = publish.publish_git(state, False)
+        assert interrupted["blocker"] == "OSError"
+        assert run(tmp_path / "project.git", "rev-parse", "main") == selected
+        assert not receipt.exists()
+    recovered, = publish.publish_git(state, False)
+    assert recovered["steps"][0]["status"] == "already_published"
+    assert publish.read_json(receipt) == recovered
+    assert not publish.publish_git(state, False)
+    assert len(calls) == 1
+
+
+def test_aliased_shared_lock_never_grants_a_second_git_owner(tmp_path):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "selected")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    lock = tmp_path / "shared.lock"
+    other = tmp_path / "different.lock"
+    other.touch()
+    lock.symlink_to(other)
+    assert publish.publish_git(state, False, lock) == [{"status": "publication_lock_unavailable"}]
+    assert run(tmp_path / "project.git", "rev-parse", "main") == base
+    assert not (state / "git-ready" / job / "published.json").exists()
+
+
+def test_retained_multi_origin_receipt_requires_publication_order(tmp_path, monkeypatch):
+    first, origin_a, base_a = make_repo(tmp_path, "first")
+    second, origin_b, base_b = make_repo(tmp_path, "second")
+    state, job = stage(tmp_path, [
+        git_step(first, origin_a, base_a, change(first, "a")),
+        git_step(second, origin_b, base_b, change(second, "b")),
+    ])
+    receipt = state / "git-ready" / job / "published.json"
+    outcome, = publish.publish_git(state, False)
+    monkeypatch.setattr(publish, "remote_main", lambda *a: pytest.fail("unexpected retry"))
+    # Earlier publishers attached optional transport telemetry to successful steps.
+    outcome["steps"][0].update(advertised_tip_guard_sha256="7" * 64,
+                                source_ref="refs/heads/review/check", push="local transport",
+                                started="2026-12-18T08:00:00Z", verified_utc="2026-12-18T08:00:08Z")
+    outcome["steps"][1]["status"] = "present_after_push_error"
+    receipt.write_bytes(publish.json_bytes(outcome))
+    assert not publish.publish_git(state, True)
+    outcome["steps"].reverse()
+    receipt.write_bytes(publish.json_bytes(outcome))
+    blocked, = publish.publish_git(state, False)
+    assert blocked["blocker"] and not blocked["steps"]
+
+
+def test_publication_lock_replaced_during_acquisition_is_unavailable(tmp_path, monkeypatch):
+    lock = tmp_path / "owner.lock"
+    lock.touch()
+    acquire = fcntl.flock
+
+    def rotate(stream, operation):
+        acquire(stream, operation)
+        lock.rename(tmp_path / "prior.lock")
+        lock.touch()
+
+    monkeypatch.setattr(fcntl, "flock", rotate)
+    assert publish.publish_git(tmp_path, False, lock) == [{"status": "publication_lock_unavailable"}]
+
+
+def test_write_report_never_overwrites_an_existing_record(tmp_path):
+    path = tmp_path / "published.json"
+    publish.write_report(path, {"job": "original"})
+    with pytest.raises(FileExistsError):
+        publish.write_report(path, {"job": "another"})
+    assert publish.read_json(path) == {"job": "original"}
+
+
+@pytest.mark.parametrize("change_kind", ["intact", "missing_bundle", "wrong_bundle", "wrong_evidence", "aliased_bundle", "wrong_count"])
+def test_repeated_staging_requires_the_actual_recovery_files(tmp_path, change_kind):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "independent-branch")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    directory = state / "git-ready" / job
+    source.rename(tmp_path / "closed-checkout")
+    payload = directory / "0.bundle"
+    if change_kind == "intact":
+        assert publish.stage_git(state, tmp_path / "plan.json") == job
+        return
+    if change_kind == "missing_bundle":
+        payload.unlink()
+    elif change_kind == "wrong_bundle":
+        payload.write_bytes(b"truncated")
+    elif change_kind == "wrong_evidence":
+        (directory / "evidence").write_bytes(b"unrelated")
+    elif change_kind == "aliased_bundle":
+        payload.symlink_to(payload.rename(tmp_path / "external-copy"))
+    else:
+        pins = directory / "bundle-pins.json"
+        pins.write_bytes(publish.json_bytes(publish.read_json(pins) * 2))
+    with pytest.raises((publish.PublicationError, OSError)):
+        publish.stage_git(state, tmp_path / "plan.json")
+    assert run(tmp_path / "project.git", "rev-parse", "main") == base
+
+
+@pytest.mark.parametrize("fault", ["unchanged", "truncated", "aliased"])
+def test_inventory_never_claims_a_missing_or_changed_snapshot(tmp_path, fault):
+    source, _, _ = make_repo(tmp_path, "project")
+    state = tmp_path / "state"
+    state.mkdir()
+    first = publish.save_inventory(state, source)
+    assert first["worktree_entries"] == first["branch_refs"] == 1
+    snapshot = Path(first["path"])
+    if fault == "unchanged":
+        assert publish.save_inventory(state, source) == first
+        return
+    if fault == "truncated":
+        snapshot.write_text("[]")
+    else:
+        snapshot.symlink_to(snapshot.rename(tmp_path / "outside.json"))
+    prior = snapshot.read_bytes()
+    with pytest.raises((publish.PublicationError, OSError)):
+        publish.save_inventory(state, source)
+    assert snapshot.read_bytes() == prior
+
+
+def test_missing_second_bundle_blocks_delivery_before_the_first_push(tmp_path):
+    first, origin_a, base_a = make_repo(tmp_path, "first")
+    second, origin_b, base_b = make_repo(tmp_path, "second")
+    state, job = stage(tmp_path, [
+        git_step(first, origin_a, base_a, change(first, "change-a")),
+        git_step(second, origin_b, base_b, change(second, "change-b")),
+    ])
+    (state / "git-ready" / job / "1.bundle").unlink()
+    blocked, = publish.publish_git(state, False)
+    assert blocked["blocker"] and not blocked["steps"]
+    assert run(tmp_path / "first.git", "rev-parse", "main") == base_a
+    assert run(tmp_path / "second.git", "rev-parse", "main") == base_b

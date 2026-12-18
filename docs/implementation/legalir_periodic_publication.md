@@ -10,8 +10,10 @@ are stored in the durable publication state.
 
 Use the existing artifact publisher's `--stage` command with the configured
 `hub_state`. Give it the run's exact manifest and its selected proof-cache
-exports or model checkpoint files. Staging copies and verifies the selected
-bytes before they can enter the periodic run. A worker can stage files from
+exports, Lean translations and compiled modules, or model checkpoints with
+their optimizer state. Retain source hashes and the Lean toolchain identity
+with compiled outputs. Keep the approved repository visibility for each run.
+Staging copies and verifies the selected bytes before the periodic run. A worker can stage files from
 a temporary directory before its checkout closes. Preserve the run's original
 qualification and provenance files with the manifest.
 
@@ -36,6 +38,11 @@ python publish.py run --inspect
 ```
 
 Staging saves the commit chain and its receipt outside the worker checkout.
+On a repeated staging request, the publisher checks the stored evidence,
+plan and every bundle before it confirms that the staged copy is usable.
+Retain the original worktree until staging succeeds. At publication time
+the runner checks the full set of bundle digests before the first push,
+then checks each selected bundle again when it is needed.
 Agents can stage independent work while a publication run is active.
 If the original worktree disappears, the publisher restores the selected
 chain in an isolated repository. If a bundle references an older blob, the
@@ -43,9 +50,21 @@ restore can read it from the verified GitHub base. The publisher checks the
 remote head advertised during the push. A changed remote head or child pin
 is reported with the staged bundle intact so the agent can reconcile a new
 plan.
+
+A completed job retains its plan, evidence and ordered remote readbacks.
+Every cycle checks the job digest, evidence digest, step order, destinations,
+old and new commits, and outcome of each step before skipping the job.
+An interruption before the receipt becomes visible leaves the job ready for
+another check of the remote tip. If that tip already matches, the publisher
+records the match without pushing again. A damaged or inconsistent receipt
+blocks that job. Preserve it and reconcile the remote history with the
+original plan before restoring a verified copy. Other jobs can still run.
+
 Dirty or divergent work stays in the inventory until its owning agent stages
 a commit or a reviewed recovery archive. The runner never commits a worktree
-automatically.
+automatically. Each inventory is checked against its content digest. A
+failed check appears under `git_inventory.blocker` in the run report,
+alongside the separate GitHub and Hugging Face outcomes.
 
 ## Host configuration
 

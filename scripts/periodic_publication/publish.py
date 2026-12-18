@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
@@ -38,6 +39,17 @@ def json_bytes(value):
     return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
+def open_record(path):
+    """Open a queued file without following an alias or waiting on a FIFO."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        require(stat.S_ISREG(os.fstat(fd).st_mode), "publication record must be a regular file")
+        return os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+
+
 def read_json(path):
     def unique(items):
         result = {}
@@ -46,11 +58,12 @@ def read_json(path):
             result[key] = value
         return result
 
-    return json.loads(path.read_bytes(), object_pairs_hook=unique)
+    with open_record(path) as stream:
+        return json.load(stream, object_pairs_hook=unique)
 
 
 def digest(path):
-    with path.open("rb") as stream:
+    with open_record(path) as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
@@ -63,10 +76,14 @@ def sync_dir(path):
 
 
 def write_report(path, value):
-    with path.open("xb") as stream:
-        stream.write(json_bytes(value))
-        stream.flush()
-        os.fsync(stream.fileno())
+    # A crash before the link leaves no final name. An existing report wins.
+    with TemporaryDirectory(prefix=".pending-", dir=path.parent) as directory:
+        pending = Path(directory) / "report"
+        with pending.open("xb") as stream:
+            stream.write(json_bytes(value))
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(pending, path)
     sync_dir(path.parent)
 
 
@@ -91,6 +108,7 @@ def git(repo, *args, alternates=None, allow_promisor=False):
 
 
 def github_origin(value):
+    require(type(value) is str, "expected a GitHub origin")
     if value.startswith("git@github.com:"):
         value = "https://github.com/" + value.split(":", 1)[1]
     url = urlsplit(value)
@@ -151,6 +169,22 @@ def validate_plan(plan):
         origins.add(origin)
 
 
+def verify_staged_bundles(directory, plan):
+    """Check the complete handoff before relying on any one step."""
+    pins = read_json(directory / "bundle-pins.json")
+    require(type(pins) is list and len(pins) == len(plan["steps"]), "expected one bundle per Git step")
+    for index, sha256 in enumerate(pins):
+        require(digest(directory / f"{index}.bundle") == sha256, "staged Git bundle digest differs")
+
+
+def verify_staged_copy(directory, plan):
+    require(stat.S_ISDIR(directory.lstat().st_mode), "expected staged Git directory")
+    with open_record(directory / "plan.json") as stream:
+        require(stream.read() == json_bytes(plan), "saved Git plan differs")
+    require(digest(directory / "evidence") == plan["evidence"]["sha256"], "staged publication evidence differs")
+    verify_staged_bundles(directory, plan)
+
+
 def stage_git(state, path):
     plan = read_json(path)
     validate_plan(plan)
@@ -160,7 +194,7 @@ def stage_git(state, path):
     ready.mkdir(parents=True, exist_ok=True)
     target = ready / job
     if target.is_dir():
-        require((target / "plan.json").read_bytes() == raw, "saved Git plan differs")
+        verify_staged_copy(target, plan)
         return job
     with TemporaryDirectory(prefix=".stage-", dir=ready) as temporary:
         directory = Path(temporary)
@@ -197,7 +231,9 @@ def stage_git(state, path):
         try:
             directory.rename(target)
         except OSError:
-            require((target / "plan.json").read_bytes() == raw, "concurrent Git staging differs")
+            if not target.is_dir():
+                raise
+            verify_staged_copy(target, plan)
         sync_dir(ready)
     return job
 
@@ -266,13 +302,15 @@ def publish_git(state, inspect, coordination_lock=None, local_ci_only=False):
         lock_context = nullcontext()
     else:
         try:
-            lock_context = coordination_lock.open("r+b")
-        except OSError:
+            lock_context = open_record(coordination_lock)
+        except (OSError, PublicationError):
             return [{"status": "publication_lock_unavailable"}]
     with lock_context as lock:
         if lock is not None:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                if not os.path.samestat(os.fstat(lock.fileno()), coordination_lock.lstat()):
+                    return [{"status": "publication_lock_unavailable"}]
             except BlockingIOError:
                 return [{"status": "waiting_for_publication_owner"}]
             except OSError:
@@ -280,24 +318,53 @@ def publish_git(state, inspect, coordination_lock=None, local_ci_only=False):
         return drain_git_queue(state, inspect, local_ci_only)
 
 
+def verify_published(job, plan, result):
+    """A saved readback closes only the exact ordered steps it records."""
+    require(type(result) is dict and set(result) == {"job", "steps"} and result["job"] == job.name
+            and type(result["steps"]) is list and len(result["steps"]) == len(plan["steps"]),
+            "saved Git publication does not match the staged plan")
+    required = {"origin", "before", "after", "status"}
+    # Detailed transport logs from earlier publishers carry the same four authoritative fields.
+    detailed = required | {"advertised_tip_guard_sha256", "source_ref", "push", "started", "verified_utc"}
+    for step, row in zip(plan["steps"], result["steps"]):
+        require(type(row) is dict and set(row) in (required, detailed)
+                and row["origin"] == github_origin(step["origin"]) and row["after"] == step["commit"]
+                and row["status"] in ("published", "present_after_push_error", "already_published")
+                and row["before"] == (step["commit"] if row["status"] == "already_published" else step["base"]),
+                "saved Git readback differs from the selected step")
+
+
 def drain_git_queue(state, inspect, local_ci_only):
     outcomes = []
     jobs = (state / "git-ready").glob("[0-9a-f]*")
-    for job in sorted(jobs, key=lambda path: (path.stat().st_mtime_ns, path.name)):
-        if not job.is_dir() or not DIGEST.fullmatch(job.name) or (job / "published.json").exists():
+    for job in sorted(jobs, key=lambda path: (path.lstat().st_mtime_ns, path.name)):
+        if not DIGEST.fullmatch(job.name):
             continue
         outcome = {"job": job.name, "steps": []}
         try:
+            require(stat.S_ISDIR(job.lstat().st_mode), "expected staged Git directory")
             plan = read_json(job / "plan.json")
             validate_plan(plan)
             require(hashlib.sha256(json_bytes(plan)).hexdigest() == job.name, "staged Git manifest digest differs")
             require(digest(job / "evidence") == plan["evidence"]["sha256"], "staged publication evidence differs")
+            receipt = job / "published.json"
+            try:
+                saved = read_json(receipt)
+            except FileNotFoundError:
+                pass
+            else:
+                verify_published(job, plan, saved)
+                continue
+            # Keep the per-step digest check as well, in case a later bundle
+            # changes while a child repository is being published.
+            verify_staged_bundles(job, plan)
             checked = {}
             for index, step in enumerate(plan["steps"]):
                 outcome["steps"].append(publish_step(job, index, step, inspect, checked, local_ci_only))
                 checked[github_origin(step["origin"])] = step["commit"]
             if not inspect:
-                write_report(job / "published.json", outcome)
+                verify_published(job, plan, outcome)
+                write_report(receipt, outcome)
         except (OSError, ValueError, TypeError, KeyError, PublicationError) as error:
             outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__
         outcomes.append(outcome)
@@ -345,6 +412,7 @@ def save_inventory(state, workspace):
     path = folder / f"{sha256}.json"
     if not path.exists():
         write_report(path, repos)
+    require(digest(path) == sha256, "stored Git inventory differs from the observed snapshot")
     return {"path": str(path), "sha256": sha256, "repository_stores": len(repos),
             "owned_origins": len({repo["origin"] for repo in repos if repo["origin"]}),
             "branch_refs": sum(len(repo["branches"]) for repo in repos),
@@ -387,8 +455,12 @@ def main():
         reports.mkdir(exist_ok=True)
         report = {"time_utc": now, "inspect": args.inspect,
                   "github": publish_git(state, args.inspect, git_lock, local_ci_only=local_ci_only),
-                  "huggingface": run_pending_hub(Path(config["hub_state"]), publisher, inspect=args.inspect),
-                  "git_inventory": save_inventory(state, Path(config["workspace"]))}
+                  "huggingface": run_pending_hub(Path(config["hub_state"]), publisher, inspect=args.inspect)}
+        try:
+            report["git_inventory"] = save_inventory(state, Path(config["workspace"]))
+        except (OSError, PublicationError) as error:
+            report["git_inventory"] = {"blocker": str(error) if isinstance(error, PublicationError)
+                                       else type(error).__name__}
         path = reports / f"{now}.json"
         write_report(path, report)
         print(path)
