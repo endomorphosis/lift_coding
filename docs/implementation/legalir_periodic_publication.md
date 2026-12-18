@@ -54,6 +54,12 @@ Put `config.json` beside the installed script or pass `--config`. Set
 Set `git_publication_lock` to the absolute path of the existing shared Git
 publisher lock on hosts that already use one. When its owner is active,
 Git jobs stay staged while the Hugging Face queue can proceed.
+For work qualified locally, set `local_ci_only` to `true`. Put `[skip ci]`
+on every selected GitHub tip, including parent commits that update
+gitlinks. The runner restores and checks each tip before pushing, and
+leaves an unmarked commit staged. GitHub's marker covers workflows that
+respond to push and pull request events. See
+[GitHub's workflow documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
 Keep the state directory durable and private. The runner uses the user's
 existing GitHub and Hugging Face authentication. Copy the supplied user units
 to the user systemd directory and enable `legalir-periodic-publication.timer`.
