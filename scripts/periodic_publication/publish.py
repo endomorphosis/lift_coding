@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import stat
 import subprocess
 from tempfile import TemporaryDirectory
@@ -232,6 +233,7 @@ def verify_staged_bundles(directory, plan):
     require(type(pins) is list and len(pins) == len(plan["steps"]), "expected one bundle per Git step")
     for index, sha256 in enumerate(pins):
         require(digest(directory / f"{index}.bundle") == sha256, "staged Git bundle digest differs")
+    return tuple(pins)
 
 
 def verify_staged_copy(directory, plan):
@@ -239,7 +241,7 @@ def verify_staged_copy(directory, plan):
     with open_record(directory / "plan.json") as stream:
         require(stream.read() == json_bytes(plan), "saved Git plan differs")
     require(digest(directory / "evidence") == plan["evidence"]["sha256"], "staged publication evidence differs")
-    verify_staged_bundles(directory, plan)
+    return verify_staged_bundles(directory, plan)
 
 
 def stage_git(state, path):
@@ -295,16 +297,41 @@ def stage_git(state, path):
     return job
 
 
+def child_push_guard(links):
+    """Check the changed submodules again during the parent transport."""
+    commands = []
+    for link in links:
+        source = shlex.quote(github_origin(link["origin"]))
+        expected = shlex.quote(link["commit"] + "\trefs/heads/main")
+        commands.append(f"child=$(git ls-remote --exit-code --refs {source} refs/heads/main) || exit 1\n")
+        commands.append(f'[ "$child" = {expected} ] || exit 1\n')
+    return "".join(commands)
+
+
+def check_publication_tips(job, steps):
+    """Reconcile this attempt before sealing a multi-repository receipt."""
+    expected = {}
+    for step in steps:
+        for item in (step, *step["links"]):
+            origin = github_origin(item["origin"])
+            require(expected.setdefault(origin, item["commit"]) == item["commit"],
+                    "publication selects inconsistent commits for the same origin")
+    for origin, tip in expected.items():
+        require(remote_main(job, origin) == tip,
+                f"origin/main changed before saving the publication receipt for {origin}")
+
+
 def publish_step(job, index, step, inspect, checked, local_ci_only=False):
     origin = github_origin(step["origin"])
     before = remote_main(job, origin)
-    if before == step["commit"]:
-        return {"origin": origin, "before": before, "after": before, "status": "already_published"}
-    require(before == step["base"], "origin/main advanced. Reconcile the selected commit on the new base")
+    require(before in (step["base"], step["commit"]),
+            "origin/main advanced. Reconcile the selected commit on the new base")
     for link in step["links"]:
         child = github_origin(link["origin"])
         require(remote_main(job, child) == link["commit"] or (inspect and checked.get(child) == link["commit"]),
                 "selected child commit is not current on origin/main")
+    if before == step["commit"]:
+        return {"origin": origin, "before": before, "after": before, "status": "already_published"}
     bundle = job / f"{index}.bundle"
     pins = read_json(job / "bundle-pins.json")
     require(digest(bundle) == pins[index], "staged Git bundle digest differs")
@@ -337,7 +364,8 @@ def publish_step(job, index, step, inspect, checked, local_ci_only=False):
             "IFS=' ' read -r source_ref source_oid remote_ref remote_oid || exit 1\n"
             f'[ "$source_ref" = "{STAGED_REF}" ] && [ "$source_oid" = "{step["commit"]}" ] && '
             f'[ "$remote_ref" = "refs/heads/main" ] && [ "$remote_oid" = "{before}" ] || exit 1\n'
-            "! IFS= read -r extra\n",
+            "if IFS= read -r extra; then exit 1; fi\n"
+            + child_push_guard(step["links"]),
             encoding="ascii",
         )
         hook.chmod(0o700)
@@ -427,15 +455,19 @@ def drain_git_queue(state, inspect, local_ci_only):
             else:
                 verify_published(job, plan, saved)
                 continue
-            # Keep the per-step digest check as well, in case a later bundle
-            # changes while a child repository is being published.
-            verify_staged_bundles(job, plan)
+            # A later parent depends on the same recovery files that we
+            # started with, including the bundles for completed children.
+            pins = verify_staged_copy(job, plan)
             checked = {}
             for index, step in enumerate(plan["steps"]):
+                if index and not inspect:
+                    require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
                 outcome["steps"].append(publish_step(job, index, step, inspect, checked, local_ci_only))
                 checked[github_origin(step["origin"])] = step["commit"]
             if not inspect:
                 verify_published(job, plan, outcome)
+                check_publication_tips(job, plan["steps"])
+                require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
                 write_report(receipt, outcome)
         except (OSError, ValueError, TypeError, KeyError, PublicationError) as error:
             outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__

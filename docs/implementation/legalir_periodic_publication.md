@@ -100,6 +100,23 @@ remote head advertised during the push. A changed remote head or child pin
 is reported with the staged bundle intact so the agent can reconcile a new
 plan.
 
+### When another agent publishes during a handoff
+
+Before sending a parent update, the pre-push hook checks the advertised
+parent revision and reads each selected child's current `main`. It stops
+if the child has moved. Between updates the runner checks the saved plan,
+evidence and bundles against the files it started with. Before it writes a
+completion receipt, it checks each selected branch again and verifies
+the recovery files.
+
+Each repository advances separately. If a peer pushes after the hook,
+a parent can already be public when the runner reports a conflict.
+Keep the staged job and inspect both remote heads. If all selected tips
+still match, the runner can recover a missing receipt without repeating
+a push. Restore damaged files from their verified copies before retrying.
+If a branch has advanced beyond the selected commit, preserve the newer
+work and stage a reconciled plan with current bases.
+
 A completed job retains its plan, evidence and ordered remote readbacks.
 Every cycle checks the job digest, evidence digest, step order, destinations,
 old and new commits, and outcome of each step before skipping the job.
