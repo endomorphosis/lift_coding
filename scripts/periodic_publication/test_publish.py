@@ -300,3 +300,43 @@ def test_refuses_undeclared_gitlink_removal(tmp_path, monkeypatch, already_stage
         assert run(remote, "rev-parse", "refs/heads/main") == base
 
     assert run(remote, "ls-tree", "main", "--", registered_path).split()[2] == child_commit
+
+
+@pytest.mark.parametrize("local_ci_marker", [False, True], ids=["held-unmarked-head", "published-marked-head"])
+def test_local_ci_only_checks_the_selected_commit_before_git_push(tmp_path, monkeypatch, local_ci_marker):
+    source, origin, base = make_repo(tmp_path, "project")
+    (source / "prior").write_text("completed prerequisite\n")
+    run(source, "add", "prior")
+    run(source, "commit", "-m", "Prepare candidate history [skip ci]")
+
+    (source / "current").write_text("qualified local integration\n")
+    run(source, "add", "current")
+    body = "Local validation completed.\n\n[skip ci]" if local_ci_marker else "Local validation completed."
+    run(source, "commit", "-m", "Select current integration", "-m", body)
+    selected = run(source, "rev-parse", "HEAD")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    ready = state / "git-ready" / job
+    original_bundle = publish.digest(ready / "0.bundle")
+    source.rename(tmp_path / "removed-source")
+
+    pushes = []
+    original_git = publish.git
+
+    def observe_push(repository, *args, **kwargs):
+        if args[0] == "push":
+            pushes.append(repository)
+        return original_git(repository, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", observe_push)
+    (outcome,) = publish.publish_git(state, False, local_ci_only=True)
+    actual = run(tmp_path / "project.git", "rev-parse", "refs/heads/main")
+    assert publish.digest(ready / "0.bundle") == original_bundle
+    if local_ci_marker:
+        assert len(pushes) == 1
+        assert actual == selected == outcome["steps"][0]["after"]
+        assert (ready / "published.json").is_file()
+    else:
+        assert not pushes
+        assert actual == base
+        assert outcome["blocker"]
+        assert not (ready / "published.json").exists()

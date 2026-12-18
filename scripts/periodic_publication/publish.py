@@ -22,6 +22,7 @@ CONFIG = HOME / "config.json"
 OID = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 STAGED_REF = "refs/heads/staged-publication"
+GITHUB_SKIP_MARKERS = ("[skip ci]", "[ci skip]", "[no ci]", "[skip actions]", "[actions skip]")
 
 
 class PublicationError(Exception):
@@ -201,7 +202,7 @@ def stage_git(state, path):
     return job
 
 
-def publish_step(job, index, step, inspect, checked):
+def publish_step(job, index, step, inspect, checked, local_ci_only=False):
     origin = github_origin(step["origin"])
     before = remote_main(job, origin)
     if before == step["commit"]:
@@ -230,6 +231,10 @@ def publish_step(job, index, step, inspect, checked):
         require(git(checkout, "rev-parse", STAGED_REF) == step["commit"], "restored Git commit differs")
         git(checkout, "merge-base", "--is-ancestor", before, step["commit"])
         check_links(checkout, step)
+        if local_ci_only:
+            message = git(checkout, "show", "-s", "--format=%B", step["commit"])
+            require(any(marker in message for marker in GITHUB_SKIP_MARKERS),
+                    "the selected GitHub tip needs a skip-CI marker for local qualification")
         require(remote_main(checkout, origin) == before, "origin/main changed before push")
         hooks = checkout / "publication-hooks"
         hooks.mkdir()
@@ -256,7 +261,7 @@ def publish_step(job, index, step, inspect, checked):
                 "status": "present_after_push_error" if push_error else "published"}
 
 
-def publish_git(state, inspect, coordination_lock=None):
+def publish_git(state, inspect, coordination_lock=None, local_ci_only=False):
     if inspect or coordination_lock is None:
         lock_context = nullcontext()
     else:
@@ -272,10 +277,10 @@ def publish_git(state, inspect, coordination_lock=None):
                 return [{"status": "waiting_for_publication_owner"}]
             except OSError:
                 return [{"status": "publication_lock_unavailable"}]
-        return drain_git_queue(state, inspect)
+        return drain_git_queue(state, inspect, local_ci_only)
 
 
-def drain_git_queue(state, inspect):
+def drain_git_queue(state, inspect, local_ci_only):
     outcomes = []
     jobs = (state / "git-ready").glob("[0-9a-f]*")
     for job in sorted(jobs, key=lambda path: (path.stat().st_mtime_ns, path.name)):
@@ -289,7 +294,7 @@ def drain_git_queue(state, inspect):
             require(digest(job / "evidence") == plan["evidence"]["sha256"], "staged publication evidence differs")
             checked = {}
             for index, step in enumerate(plan["steps"]):
-                outcome["steps"].append(publish_step(job, index, step, inspect, checked))
+                outcome["steps"].append(publish_step(job, index, step, inspect, checked, local_ci_only))
                 checked[github_origin(step["origin"])] = step["commit"]
             if not inspect:
                 write_report(job / "published.json", outcome)
@@ -375,11 +380,13 @@ def main():
         git_lock = Path(config["git_publication_lock"]) if "git_publication_lock" in config else None
         require(git_lock is None or (git_lock.is_absolute() and not git_lock.is_relative_to("/tmp")),
                 "the shared Git publication lock must use a durable absolute path")
+        local_ci_only = config.get("local_ci_only", False)
+        require(type(local_ci_only) is bool, "local_ci_only must be a boolean")
         now = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         reports = state / "runs"
         reports.mkdir(exist_ok=True)
         report = {"time_utc": now, "inspect": args.inspect,
-                  "github": publish_git(state, args.inspect, git_lock),
+                  "github": publish_git(state, args.inspect, git_lock, local_ci_only=local_ci_only),
                   "huggingface": run_pending_hub(Path(config["hub_state"]), publisher, inspect=args.inspect),
                   "git_inventory": save_inventory(state, Path(config["workspace"]))}
         path = reports / f"{now}.json"
