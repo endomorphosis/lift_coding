@@ -1,0 +1,286 @@
+{
+  "verification_date_utc": "2026-12-18",
+  "scope": "Recovery of a machine-extracted training hypothesis from saved forecasts and two cached proofs. No new generation, optimization, Lean invocation, statutory review or admission.",
+  "software": {
+    "dataset_repository": "https://github.com/endomorphosis/ipfs_datasets_py",
+    "base": "441b4191def3fc83aabeeaa1eddc8bb9f5e3ad76",
+    "tree": "c1627b1bac1f9534fbd9f0bc3b13d46004dec05f",
+    "sources": [
+      {
+        "path": "ipfs_datasets_py/logic/autoformal/legal_source_representability.py",
+        "commit": "1b3e6823b058a486d66d956dccab5883231a6c9a",
+        "git_oid": "64b12c97615e22130ef886518cc956a7e31ff7b4",
+        "bytes": 22800,
+        "sha256": "29fb9f987144663a010d191f9b9f9b4591ed9888cef6509a29d70421210e6a7f"
+      },
+      {
+        "path": "ipfs_datasets_py/logic/autoformal/uscode_proof_feedback.py",
+        "commit": "93e1c656ed5f55c096c80ad279f51feb7e00917a",
+        "git_oid": "f51b1cf4fbda4f3197284cbd2c3ba323ba2d69dc",
+        "bytes": 183637,
+        "sha256": "297746c1f43532db13e2d11033a01e31e53df0aeb6412373db81ef3de7ba64ee"
+      },
+      {
+        "path": "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py",
+        "commit": "1b3e6823b058a486d66d956dccab5883231a6c9a",
+        "git_oid": "9456e05a80a16e20729885ca77e56f47ba68ee6b",
+        "bytes": 35255,
+        "sha256": "541c53a5134152885601cd84b34f8e776ea01275e38c4c6a815daa7194f7792d"
+      },
+      {
+        "path": "ipfs_datasets_py/logic/autoformal/uscode_uslm.py",
+        "commit": "1b3e6823b058a486d66d956dccab5883231a6c9a",
+        "git_oid": "b8ed42223510d73407017420a722b3056f5942c3",
+        "bytes": 41261,
+        "sha256": "53f1eb13694bbd78a11cbc081505291027e36d3fdc308da37b3e01052096e2ab"
+      },
+      {
+        "path": "ipfs_datasets_py/logic/formalization/autoencoder/legal_scope_span_proposal.py",
+        "commit": "1b3e6823b058a486d66d956dccab5883231a6c9a",
+        "git_oid": "aa1039c978b8d80667e3bde417a61954deefcd48",
+        "bytes": 7804,
+        "sha256": "8491ff3b855f10f5474f3c924401157c010d0c9fa997737cec058be171dc8f65"
+      },
+      {
+        "path": "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py",
+        "commit": "1b3e6823b058a486d66d956dccab5883231a6c9a",
+        "git_oid": "00b06dba3a442e7ab94e2be20593ee71568901a2",
+        "bytes": 21487,
+        "sha256": "73c75e612fb8c5a53cb54f492a54774b9d78ae4f97f00e5b0ad3438918f0212f"
+      },
+      {
+        "path": "ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py",
+        "commit": "1b3e6823b058a486d66d956dccab5883231a6c9a",
+        "git_oid": "0e5a3a410174a6dfd7b5bca208e948b2f8722a44",
+        "bytes": 18985,
+        "sha256": "a3e22e15cd670cafd4b91f30e004cc00a6b978390cd67e9615c33562920fc7b1"
+      },
+      {
+        "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py",
+        "commit": "1b3e6823b058a486d66d956dccab5883231a6c9a",
+        "git_oid": "9b7b3ea453a6574f0a0134f20284ee4cd7e3ad96",
+        "bytes": 72921,
+        "sha256": "47423ad3f0a93cdbc5d76008c3f094799e4119ee30732c9ab4838e752f4c49bc"
+      }
+    ],
+    "cohort_producer": {
+      "path": "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py",
+      "prefix_bytes": 17030,
+      "sha256": "59baf3d5eabf48f7ad1e99fe690c8b5b0792c33a6af0dbee0d24081c6680e095"
+    }
+  },
+  "files": [
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/manifest.json",
+      "local": "dataset-manifest.json",
+      "size": 2098,
+      "sha256": "f34d9f4cdc23e9a3d387f99241d61bd1bcba1ae5bbc2b29207fa2a289beb6899"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/0/cache/index.json",
+      "local": "feedback/0/cache/index.json",
+      "size": 499,
+      "sha256": "6a2b1d427809c722c09723b700913009bcd0067e7d0205fb8eca2029c4dc409c"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/0/cache/records/bafkreibrvmwbxjyj4o2ttcfomapanwts3tcflybzc5wcickgrzhmbr2ufq.json",
+      "local": "feedback/0/cache/records/bafkreibrvmwbxjyj4o2ttcfomapanwts3tcflybzc5wcickgrzhmbr2ufq.json",
+      "size": 24752,
+      "sha256": "e6e90797e4c58ea278234d5a1f246c0895a9ce295f2f7ee0ac964915472ead50"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/0/cache/records/bafkreih4lzyw4t3aroowmthui4tvz37eld2dnz754crfpswk5qc6bw5tye.json",
+      "local": "feedback/0/cache/records/bafkreih4lzyw4t3aroowmthui4tvz37eld2dnz754crfpswk5qc6bw5tye.json",
+      "size": 25112,
+      "sha256": "0fcff66964d85900b080ea58129570f30b9e0291b958276a91903adb389d6307"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/0/duplicate.json",
+      "local": "feedback/0/duplicate.json",
+      "size": 18579,
+      "sha256": "6000f9639874ec8770db7df9fde588b936760266381c81e7fd6586640674bcf6"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/0/modal.json",
+      "local": "feedback/0/modal.json",
+      "size": 18467,
+      "sha256": "c69ec90f996bd4d3a946ac6b3d55ccd443c3145ca015d340f57047a5f83e2448"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/0/slot.json",
+      "local": "feedback/0/slot.json",
+      "size": 2213,
+      "sha256": "85757edcf88d144c157947ced8f232c8f6b7c632de76d19c1677714173c0c457"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/evidence.json",
+      "local": "feedback/evidence.json",
+      "size": 1091,
+      "sha256": "141d1de5f41c8f7e2a74c486f1d5448ea9ef408a0a790cb5f702cfc6c15f655e"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/predictions.json",
+      "local": "feedback/predictions.json",
+      "size": 90198,
+      "sha256": "274fb83a8d565f5cfd16525f5f79438ec36bc473d439531f850841ad9c03ad3d"
+    },
+    {
+      "repo": "Publicus/autoformalization-artifacts",
+      "repo_type": "dataset",
+      "revision": "7aaa6e8c064b7efff581687838dcfda3fd802b33",
+      "path": "releases/20261218-uslm-proof-feedback-one-train-v1/feedback/profile.json",
+      "local": "feedback/profile.json",
+      "size": 6435,
+      "sha256": "89ce1599942dd5f6de239496c6978afc01e8fa9fe1e9c78bb91ac8255c6d797d"
+    },
+    {
+      "repo": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "2fd56b0569bfed6f72875111e99ff362370e7314",
+      "path": "releases/20261218-uslm-proof-policy-replay-parent-v1/manifest.json",
+      "local": "model-manifest.json",
+      "size": 1840,
+      "sha256": "3bc9b31686856594d8c77732555e4f497d03f9ee9b752579d0b2bbd3044fb6e1"
+    },
+    {
+      "repo": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "2fd56b0569bfed6f72875111e99ff362370e7314",
+      "path": "releases/20261218-uslm-proof-policy-replay-parent-v1/normalized-h64-1/pointer/candidate.json",
+      "local": "normalized-h64-1/pointer/candidate.json",
+      "size": 1499269,
+      "sha256": "6734d2b840bd65ad0b0d12c4ef452e05f0d726fa0dfefac33f826ac919159957"
+    },
+    {
+      "repo": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "2fd56b0569bfed6f72875111e99ff362370e7314",
+      "path": "releases/20261218-uslm-proof-policy-replay-parent-v1/normalized-h64-1/report.json",
+      "local": "normalized-h64-1/report.json",
+      "size": 5648,
+      "sha256": "d685ffc41c845c27ff731f7bb9c1310f7d25128418e783446219121de36de945"
+    },
+    {
+      "repo": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "2fd56b0569bfed6f72875111e99ff362370e7314",
+      "path": "releases/20261218-uslm-proof-policy-replay-parent-v1/normalized-h64-1/train.json",
+      "local": "normalized-h64-1/train.json",
+      "size": 90197,
+      "sha256": "e711d34feb6a7a1ea678b18182ce9dc1f9eda17a6ef1cdf35e42cb550cab31fd"
+    },
+    {
+      "repo": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "2fd56b0569bfed6f72875111e99ff362370e7314",
+      "path": "releases/20261218-uslm-proof-policy-replay-parent-v1/pairs-02/manifest.json",
+      "local": "pairs-02/manifest.json",
+      "size": 3863,
+      "sha256": "34fed36ace6484721a34c1e9793b8a7dac80660c3b8c9821ecb23417e84e2a32"
+    },
+    {
+      "repo": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "2fd56b0569bfed6f72875111e99ff362370e7314",
+      "path": "releases/20261218-uslm-proof-policy-replay-parent-v1/pairs-02/train.jsonl",
+      "local": "pairs-02/train.jsonl",
+      "size": 144134,
+      "sha256": "a4b03fa057f2a5b80c61b5a82378c1989544f961bb52eb391402be02b0ff7e87"
+    },
+    {
+      "repo": "Publicus/legal-ir-autoencoder",
+      "repo_type": "model",
+      "revision": "2fd56b0569bfed6f72875111e99ff362370e7314",
+      "path": "releases/20261218-uslm-proof-policy-replay-parent-v1/policy/policy.json",
+      "local": "policy/policy.json",
+      "size": 995,
+      "sha256": "0396785c695a197e0eca19b9cff96fd61d61339bc7a1129d83263ce5ff559305"
+    }
+  ],
+  "observed": {
+    "training_rows": 76,
+    "ordered_training_pairs": 209,
+    "matching_predictions": 76,
+    "source_id": "usc05.xml:906:0",
+    "source_sha256": "2f70fa873e2cc03ab873d1b3706f5021cbe47a2a80b4758f6170d092d6eb80b5",
+    "weight_digest": "27db4be9a8c5afd987d6dd65289b8b000c56931443161b0155c041057eb0b50d",
+    "proofs": [
+      {
+        "recipe": "directions",
+        "cid": "bafkreih4lzyw4t3aroowmthui4tvz37eld2dnz754crfpswk5qc6bw5tye",
+        "digest": "sha256:fc5e716e4f608b9d664cf447275cefe458f436e7fde0a257cacaec05e0dbb3c1",
+        "request": "0e76bc47a0d13fa18bc7710e282795b0a23acf2a3f9912615eabba537371e3f5",
+        "receipt": "06cabb94deec645ba44b223757f79df347a0cd67d1208d99d2169362f21f1fc3",
+        "saved_reward": 0.8888888888888888
+      },
+      {
+        "recipe": "product",
+        "cid": "bafkreibrvmwbxjyj4o2ttcfomapanwts3tcflybzc5wcickgrzhmbr2ufq",
+        "digest": "sha256:31ab2c1ba709e3b53988ae601e06da72dcc455e039176c2409468e4ec0c7542c",
+        "request": "cf9782cb04d20746a7c2530fafd2a61ca3abf239b549d63e49d6a5eca1fb0c70",
+        "receipt": "e48768f2890f2668c612b5302c48b466c6f020441eec9d2452fbef44cffabd87",
+        "saved_reward": 0.9687795648060549
+      }
+    ],
+    "rejected_controls": [
+      "changed modality",
+      "duplicated word"
+    ],
+    "reuse_refusals_per_proof": [
+      "axiom_policy_digest",
+      "cohort",
+      "expected_declaration",
+      "expected_proposition",
+      "ground_prelude",
+      "interpretation_digest",
+      "jurisdiction",
+      "kernel_target_theory",
+      "obligation",
+      "row",
+      "source",
+      "toolchain"
+    ],
+    "policy_events": 1,
+    "production_authority": false,
+    "holdout_read": false,
+    "legal_admission": false,
+    "translation_correctness_proved": false
+  },
+  "baseline": {
+    "revision": "441b4191def3fc83aabeeaa1eddc8bb9f5e3ad76",
+    "current_read": "weak source evidence changed",
+    "affected_rows": 76,
+    "changed_fields": [
+      "declared_syntax_sha256",
+      "normalized_syntax_sha256"
+    ],
+    "agreement": "All other regenerated weak proposal fields matched. Preserve the historical hashes for historical replay."
+  }
+}

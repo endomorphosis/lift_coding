@@ -146,3 +146,92 @@ covers 22 local tests on this revision. The 541 checks on an earlier
 draft are recorded separately. The fictional examples reached graph and
 preservation preparation without running Lean. The Title 10 review
 remains open. This update leaves Accelerate and Publicus unchanged.
+
+### Recover one archived U.S. Code training example
+
+The [recovery record](reports/evidence/autoformalization-publication-followthrough-20261216/uslm-feedback-recovery.json)
+pairs the [decoder checkpoint and saved forecasts](https://huggingface.co/Publicus/legal-ir-autoencoder/tree/2fd56b0569bfed6f72875111e99ff362370e7314/releases/20261218-uslm-proof-policy-replay-parent-v1)
+with the [proof cache and two rejected variants](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/7aaa6e8c064b7efff581687838dcfda3fd802b33/releases/20261218-uslm-proof-feedback-one-train-v1).
+Both proof recipes apply to **one machine-extracted reading**. The shorter
+body received the higher recorded score. Neither proof establishes legal
+meaning or permits statutory training.
+
+The check recovered 76 ordered training rows, 209 paired examples and
+all 76 saved predictions. For `usc05.xml:906:0`, the existing reader
+reconstructed both proof requests and their scores. Changing the modality
+or duplicating a word was rejected. Twelve changes to the selected
+context or obligation also failed for each proof. No model or Lean
+process was needed.
+
+**Keep the original compiler hashes.** Running the archived training
+rows through [Datasets 441b4191](https://github.com/endomorphosis/ipfs_datasets_py/commit/441b4191def3fc83aabeeaa1eddc8bb9f5e3ad76)
+changed both syntax evidence hashes on every row even though the other
+regenerated proposal fields matched. The reader reported
+`weak source evidence changed`. All required historical source bytes
+were recovered from GitHub. The cohort producer is the first 17,030 bytes
+of the 35,255-byte training producer.
+
+<details>
+<summary>Repeat the saved proof and policy check offline</summary>
+
+1. Use a disposable copy of the Datasets revision in `software.base`.
+   In that copy only, take the eight files in `software.sources` from the
+   listed commits. Use the complete training producer. The prefix is
+   checked separately.
+2. Fetch the 17 public files in `files` from their pinned revisions.
+   Keep each under its `local` path in a new directory. This preserves both
+   manifests and the relative cache paths. No validation or holdout files
+   are needed.
+3. Run the following Python 3.12 snippet in a fresh process with the
+   Datasets dependencies. Pass the recovery JSON, the downloaded files
+   directory and the disposable Datasets root as the three arguments.
+   It uses the saved forecasts and checks only the selected proof slot.
+   This is an archival comparison. A new run needs its own current
+   source, split and review checks.
+
+```python
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Run with Python assertions enabled")
+record = json.loads(Path(sys.argv[1]).read_bytes())
+root = Path(sys.argv[2]).resolve()
+code = Path(sys.argv[3]).resolve()
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+for item in record["software"]["sources"]:
+    assert digest((code / item["path"]).read_bytes()) == item["sha256"]
+prefix = record["software"]["cohort_producer"]
+body = (code / prefix["path"]).read_bytes()
+assert digest(body[:prefix["prefix_bytes"]]) == prefix["sha256"]
+for item in record["files"]:
+    raw = (root / item["local"]).read_bytes()
+    assert len(raw) == item["size"] and digest(raw) == item["sha256"]
+
+sys.path.insert(0, str(code))
+from ipfs_datasets_py.logic.autoformal import uscode_proof_feedback as feedback
+
+def read(name):
+    return json.loads((root / name).read_bytes())
+
+rows = [json.loads(line) for line in (root / "pairs-02/train.jsonl").read_bytes().splitlines()]
+cohort = digest((root / "pairs-02/manifest.json").read_bytes())
+summary = read("feedback/evidence.json")
+assert summary["cohort_sha256"] == cohort and summary["limit"] == 1
+assert summary["split"] == "train" and summary["holdout_read"] is False
+saved = read("normalized-h64-1/train.json")
+observations, tool = feedback._replay_slots(root / "feedback", summary, rows, saved, cohort)
+(row, scores, rejected), = observations
+policy = read("policy/policy.json")
+assert row["id"] == policy["events"][0]["id"] == record["observed"]["source_id"]
+assert tool == policy["policy"]["toolchain_hash"]
+assert scores == policy["events"][0]["reward"] and len(rejected) == 2
+print(row["id"], scores)
+```
+
+</details>
