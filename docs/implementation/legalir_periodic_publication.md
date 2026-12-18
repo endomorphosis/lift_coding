@@ -34,7 +34,12 @@ Git origins use the project's existing endomorphosis repositories.
 
 For a registered submodule, the selected parent commit must declare exactly
 one path and URL for the changed gitlink. Use the child's GitHub origin
-from that declaration. If the plan also publishes the child, the parent
+from that declaration. Include a link when its registration changes
+repository, even if the child commit stays the same. A change only to
+the tracking branch leaves the link unchanged. Both staging and restoration
+use the root registration file even when the source is a subdirectory.
+
+If the plan also publishes the child, the parent
 must pin that step's exact commit. Editing a working copy of `.gitmodules`
 does not change the selected commit.
 

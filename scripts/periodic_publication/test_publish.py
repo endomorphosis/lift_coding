@@ -324,6 +324,55 @@ def test_gitlink_uses_committed_submodule_origin(tmp_path, monkeypatch, restore,
         assert not (state / "git-ready" / job / "published.json").exists()
 
 
+@pytest.mark.parametrize("restore", [False, True], ids=["stage", "restore"])
+@pytest.mark.parametrize("mode", ["undeclared", "selected", "removed", "extra-url", "metadata"])
+def test_registration_changed_at_same_child_commit(tmp_path, monkeypatch, restore, mode):
+    _, registered, pin = make_repo(tmp_path, "child")
+    run(tmp_path, "clone", "--bare", registered, "peer.git")
+    peer = (tmp_path / "peer.git").as_uri()
+    parent, origin, _ = make_repo(tmp_path, "parent")
+    path = "external/child"
+    modules = parent / ".gitmodules"
+    initial = f'[submodule "child"]\n\tpath = {path}\n\turl = {registered}\n'
+    modules.write_text(initial)
+    run(parent, "add", ".gitmodules")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{pin},{path}")
+    run(parent, "commit", "-m", "register child")
+    run(parent, "push", "origin", "main")
+    base = run(parent, "rev-parse", "main")
+    if mode == "removed":
+        run(parent, "rm", ".gitmodules")
+    else:
+        data = {"extra-url": initial + f"\turl = {peer}\n",
+                "metadata": initial + "\tbranch = main\n"}.get(mode, initial.replace(registered, peer))
+        modules.write_text(data)
+        run(parent, "add", ".gitmodules")
+    run(parent, "commit", "-m", "registration edit [skip ci]")
+    tip = run(parent, "rev-parse", "main")
+    modules.write_text(initial)
+    source = parent / "work"
+    source.mkdir()
+    links = [{"path": path, "origin": peer, "commit": pin}] if mode == "selected" else []
+    steps = [git_step(source, origin, base, tip, links)]
+    allowed = mode in ("selected", "metadata")
+    if not restore and not allowed:
+        with pytest.raises(publish.PublicationError, match="gitlink"):
+            stage(tmp_path, steps)
+        return
+    with monkeypatch.context() as local:
+        if restore:
+            local.setattr(publish, "check_links", lambda *_: None)
+        state, job = stage(tmp_path, steps)
+    parent.rename(tmp_path / "retired")
+    result, = publish.publish_git(state, False, local_ci_only=True)
+    assert run(tmp_path / "parent.git", "rev-parse", "main") == (tip if allowed else base)
+    if allowed:
+        assert result["steps"][0]["after"] == tip
+    else:
+        assert "gitlink" in result["blocker"]
+        assert not (state / "git-ready" / job / "published.json").exists()
+
+
 def test_selected_parent_cannot_pin_an_earlier_child_in_the_same_plan(tmp_path):
     child, origin, base = make_repo(tmp_path, "child")
     selected = change(child, "new-child")

@@ -135,27 +135,12 @@ def gitlinks(repo, commit):
     return links
 
 
-def check_link_origins(repo, step, *, restoring):
-    """Match selected gitlinks to the parent commit, never to its checkout."""
-    if not step["links"]:
-        return
-    path = ".gitmodules"
-    current = git(repo, "ls-tree", "-z", step["commit"], "--", path)
-    previous = git(repo, "ls-tree", "-z", step["base"], "--", path)
-    if not current and not previous:
-        # A raw gitlink in a repository with no submodule registry has only
-        # the explicit origin in its publication plan.
-        return
-    require(current.startswith(("100644 blob ", "100755 blob ")),
+def module_registrations(repo, row, restoring):
+    if not row:
+        return {}
+    require(row.startswith(("100644 blob ", "100755 blob ")),
             "gitlink requires a regular committed .gitmodules file")
-    blob = current.split("\t", 1)[0].split()[2]
-    if not restoring and current == previous:
-        try:
-            git(repo, "cat-file", "-e", blob)
-        except PublicationError:
-            # A tree-only staging store can lack this unchanged base blob.
-            # Only the isolated restore can read it from the checked origin.
-            return
+    blob = row.split("\t", 1)[0].split()[2]
     config = git(repo, "config", "--no-includes", "--null", "--blob", blob, "--list",
                  allow_promisor=restoring)
     modules = {}
@@ -164,21 +149,49 @@ def check_link_origins(repo, step, *, restoring):
         section, _, name = key.rpartition(".")
         if section.startswith("submodule.") and name in ("path", "url"):
             modules.setdefault(section, {}).setdefault(name, []).append(value)
-    for link in step["links"]:
-        matches = [m for m in modules.values() if link["path"] in m.get("path", ())]
-        require(len(matches) == 1 and matches[0]["path"] == [link["path"]]
-                and len(matches[0].get("url", ())) == 1, "gitlink needs one registered path and URL")
-        require(github_origin(matches[0]["url"][0]) == github_origin(link["origin"]),
-                "gitlink origin differs from the committed .gitmodules URL")
+    by_path = {}
+    for fields in modules.values():
+        for path in fields.get("path", ()):
+            by_path.setdefault(path, []).append(fields)
+    return by_path
 
 
 def check_links(repo, step, *, restoring=False):
+    """Check both the selected child commit and its committed repository."""
     previous, current = gitlinks(repo, step["base"]), gitlinks(repo, step["commit"])
     require(previous.keys() <= current.keys(), "publication plan removes an existing gitlink")
     actual = {path: head for path, head in current.items() if previous.get(path) != head}
     expected = {item["path"]: item["commit"] for item in step["links"]}
+    if current:
+        old = git(repo, "ls-tree", "--full-tree", "-z", step["base"], "--", ".gitmodules")
+        new = git(repo, "ls-tree", "--full-tree", "-z", step["commit"], "--", ".gitmodules")
+        if old != new or (actual and new):
+            changed = check_link_origins(repo, step, old, new, restoring=restoring)
+            actual.update((path, current[path]) for path in changed if path in current)
     require(len(expected) == len(step["links"]) and actual == expected, "changed gitlinks differ from the plan")
-    check_link_origins(repo, step, restoring=restoring)
+
+
+def check_link_origins(repo, step, old, new, *, restoring):
+    require(new, "gitlink requires a committed .gitmodules file")
+    if old == new and not restoring:
+        try:
+            git(repo, "cat-file", "-e", new.split("\t", 1)[0].split()[2])
+        except PublicationError:
+            # Tree-only staging can lack an unchanged base blob. The isolated
+            # restore reads it from the verified origin before any parent push.
+            return set()
+    updated = module_registrations(repo, new, restoring)
+    for link in step["links"]:
+        matches = updated.get(link["path"], [])
+        require(len(matches) == 1 and matches[0]["path"] == [link["path"]]
+                and len(matches[0].get("url", ())) == 1, "gitlink needs one registered path and URL")
+        require(github_origin(matches[0]["url"][0]) == github_origin(link["origin"]),
+                "gitlink origin differs from the committed .gitmodules URL")
+    if old == new:
+        return set()
+    # The same commit can be available in multiple repositories.
+    original = module_registrations(repo, old, restoring)
+    return {path for path in original.keys() | updated.keys() if original.get(path) != updated.get(path)}
 
 
 def validate_plan(plan):
