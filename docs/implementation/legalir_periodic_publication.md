@@ -36,9 +36,13 @@ python publish.py run --inspect
 ```
 
 Staging saves the commit chain and its receipt outside the worker checkout.
+Agents can stage independent work while a publication run is active.
 If the original worktree disappears, the publisher restores the selected
-chain in an isolated repository. A changed remote head or child pin is
-reported with the staged bundle intact so the agent can reconcile a new plan.
+chain in an isolated repository. If a bundle references an older blob, the
+restore can read it from the verified GitHub base. The publisher checks the
+remote head advertised during the push. A changed remote head or child pin
+is reported with the staged bundle intact so the agent can reconcile a new
+plan.
 Dirty or divergent work stays in the inventory until its owning agent stages
 a commit or a reviewed recovery archive. The runner never commits a worktree
 automatically.
@@ -47,6 +51,9 @@ automatically.
 
 Put `config.json` beside the installed script or pass `--config`. Set
 `workspace`, `hub_state`, `hub_publisher`, and `hub_publisher_sha256`.
+Set `git_publication_lock` to the absolute path of the existing shared Git
+publisher lock on hosts that already use one. When its owner is active,
+Git jobs stay staged while the Hugging Face queue can proceed.
 Keep the state directory durable and private. The runner uses the user's
 existing GitHub and Hugging Face authentication. Copy the supplied user units
 to the user systemd directory and enable `legalir-periodic-publication.timer`.
