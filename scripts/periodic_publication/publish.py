@@ -143,6 +143,10 @@ def module_registrations(repo, row, restoring):
     blob = row.split("\t", 1)[0].split()[2]
     config = git(repo, "config", "--no-includes", "--null", "--blob", blob, "--list",
                  allow_promisor=restoring)
+    return _registrations_by_path(config)
+
+
+def _registrations_by_path(config):
     modules = {}
     for field in config.split("\0"):
         key, _, value = field.partition("\n")
@@ -440,34 +444,61 @@ def drain_git_queue(state, inspect, local_ci_only):
 
 
 def inventory(workspace):
-    """Find registered worktrees and declared submodules without opening untracked file bodies."""
+    """Keep independent observations even if one checkout has an unreadable index."""
+    workspace = workspace.resolve()
     result, pending, seen = [], [workspace], set()
     while pending:
         path = pending.pop()
         try:
-            if Path(git(path, "rev-parse", "--show-toplevel")).resolve() != path.resolve():
+            # An uninitialized submodule may resolve to the enclosing Git
+            # store. Check the prefix without parsing a printed pathname.
+            if git(path, "rev-parse", "--is-inside-work-tree", "--show-prefix") != "true":
                 continue
             common = Path(git(path, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve()
-            if common in seen:
-                continue
-            seen.add(common)
-            row = {"checkout": str(path)}
+        except (OSError, PublicationError):
+            continue
+        if common in seen:
+            continue
+        seen.add(common)
+        row = {"checkout": str(path)}
+        try:
+            row["origin"] = github_origin(git(path, "remote", "get-url", "--push", "origin"))
+        except (OSError, PublicationError):
+            row["origin"] = None
+
+        for field, command in (
+            ("branches", ("for-each-ref", "--format=%(objectname) %(refname:lstrip=2)", "refs/heads")),
+            ("worktrees", ("worktree", "list", "--porcelain", "-z")),
+            ("local_status", ("status", "--porcelain", "--ignore-submodules=dirty")),
+        ):
             try:
-                row["origin"] = github_origin(git(path, "remote", "get-url", "--push", "origin"))
-            except PublicationError:
-                row["origin"] = None
-            row["branches"] = git(path, "for-each-ref", "--format=%(objectname) %(refname:short)", "refs/heads").splitlines()
-            row["worktrees"] = git(path, "worktree", "list", "--porcelain").splitlines()
-            row["local_status"] = git(path, "status", "--porcelain", "--ignore-submodules=dirty").splitlines()
-            result.append(row)
+                raw = git(path, *command)
+                # Git frames worktree paths with NUL. The other two commands
+                # use LF, which is the only line break to split here.
+                if field == "worktrees":
+                    row[field] = raw.rstrip("\0").split("\0") if raw else []
+                else:
+                    row[field] = raw.split("\n") if raw else []
+            except (OSError, PublicationError):
+                row[field] = None
+                row.setdefault("unavailable", []).append(field)
+        try:
             if (path / ".gitmodules").is_file():
-                children = git(path, "config", "-f", ".gitmodules", "--get-regexp", r"^submodule\..*\.path$").splitlines()
-                for line in children:
-                    child = (path / line.split(None, 1)[1]).resolve()
+                config = git(path, "config", "--no-includes", "--null", "-f", ".gitmodules", "--list")
+                for name in _registrations_by_path(config):
+                    try:
+                        child = (path / name).resolve(strict=True)
+                    except FileNotFoundError:
+                        continue  # An uninitialized submodule need not have a directory.
+                    except (OSError, RuntimeError):  # Symlink loops on older Python.
+                        if "submodules" not in row.setdefault("unavailable", []):
+                            row["unavailable"].append("submodules")
+                        continue
                     if child.is_relative_to(workspace):
                         pending.append(child)
-        except (OSError, ValueError, PublicationError):
-            continue
+        except (OSError, PublicationError):
+            row.setdefault("unavailable", []).append("submodules")
+        result.append(row)
     return result
 
 
@@ -483,8 +514,10 @@ def save_inventory(state, workspace):
     require(digest(path) == sha256, "stored Git inventory differs from the observed snapshot")
     return {"path": str(path), "sha256": sha256, "repository_stores": len(repos),
             "owned_origins": len({repo["origin"] for repo in repos if repo["origin"]}),
-            "branch_refs": sum(len(repo["branches"]) for repo in repos),
-            "worktree_entries": sum(line.startswith("worktree ") for repo in repos for line in repo["worktrees"])}
+            "incomplete_stores": sum("unavailable" in repo for repo in repos),
+            "branch_refs": sum(len(repo["branches"] or ()) for repo in repos),
+            "worktree_entries": sum(line.startswith("worktree ") for repo in repos
+                                    for line in repo["worktrees"] or ())}
 
 
 def main():

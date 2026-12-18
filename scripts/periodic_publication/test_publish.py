@@ -674,6 +674,112 @@ def test_repeated_staging_requires_the_actual_recovery_files(tmp_path, change_ki
     assert run(tmp_path / "project.git", "rev-parse", "main") == base
 
 
+@pytest.mark.parametrize("name", ["feature\u2028one", "first\u0085second", "same-as-tag"])
+def test_inventory_preserves_branch_names(tmp_path, name):
+    source, _, tip = make_repo(tmp_path, "project")
+    run(source, "branch", name)
+    if name == "same-as-tag":
+        run(source, "tag", name)
+    row, = publish.inventory(source)
+    assert sorted(row["branches"]) == sorted([f"{tip} main", f"{tip} {name}"])
+
+
+@pytest.mark.parametrize("name", ["review build", "working\ncopy", "draft\u2029experiment"])
+def test_inventory_preserves_worktree_entries(tmp_path, name):
+    source, _, tip = make_repo(tmp_path, "project")
+    other = tmp_path / name
+    run(source, "worktree", "add", "--detach", str(other), tip)
+    row, = publish.inventory(source)
+    assert [v for v in row["worktrees"] if v.startswith("worktree ")] == [
+        f"worktree {source}", f"worktree {other}",
+    ]
+    assert row["worktrees"].count(f"HEAD {tip}") == 2
+
+
+@pytest.mark.parametrize("name", ["review build", " copy", "second\ncopy", "child\u2028one", "last\n"])
+def test_inventory_preserves_child_paths(tmp_path, name):
+    source, _, _ = make_repo(tmp_path, "project")
+    child, _, tip = make_repo(source, name)
+    run(source, "config", "-f", ".gitmodules", "submodule.example.path", name)
+    rows = publish.inventory(source)
+    assert [r["checkout"] for r in rows] == [str(source), str(child)]
+    assert rows[1]["branches"] == [f"{tip} main"]
+
+
+@pytest.mark.parametrize("operation", ["status", "worktree", "for-each-ref"])
+def test_inventory_keeps_other_observations_if_one_read_fails(tmp_path, monkeypatch, operation):
+    source, _, tip = make_repo(tmp_path, "project")
+    child, _, _ = make_repo(source, "child")
+    run(source, "config", "-f", ".gitmodules", "submodule.example.path", "child")
+    field = {"status": "local_status", "worktree": "worktrees", "for-each-ref": "branches"}[operation]
+    original = publish.git
+
+    def fail_one_read(repo, *args, **kwargs):
+        if repo == source and args[0] == operation:
+            raise publish.PublicationError("fixture read failed")
+        return original(repo, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", fail_one_read)
+    (tmp_path / "receipts").mkdir()
+    snapshot = publish.save_inventory(tmp_path / "receipts", source)
+    assert snapshot["repository_stores"] == 2
+    root, nested = publish.read_json(Path(snapshot["path"]))
+    assert root["checkout"] == str(source) and nested["checkout"] == str(child)
+    assert snapshot["incomplete_stores"] == 1 and root["unavailable"] == [field]
+    assert root[field] is None and "unavailable" not in nested
+    if field != "branches":
+        assert root["branches"] == [f"{tip} main"]
+    if field != "worktrees":
+        assert f"HEAD {tip}" in root["worktrees"]
+
+
+def test_inventory_reports_a_partial_submodule_inventory(tmp_path):
+    source, _, tip = make_repo(tmp_path, "project")
+    (source / ".gitmodules").write_text("[submodule missing-close\n")
+    (tmp_path / "receipts").mkdir()
+    nested = publish.save_inventory(tmp_path / "receipts", source)
+    row, = publish.read_json(Path(nested["path"]))
+    assert row["branches"] == [f"{tip} main"]
+    assert row["unavailable"] == ["submodules"] and nested["incomplete_stores"] == 1
+
+
+def test_inventory_keeps_other_children_after_unresolvable_path(tmp_path):
+    source, _, _ = make_repo(tmp_path, "project")
+    (source / "cycle").symlink_to("cycle")
+    child, _, _ = make_repo(source, "valid")
+    run(source, "config", "-f", ".gitmodules", "submodule.first.path", "cycle/link")
+    run(source, "config", "-f", ".gitmodules", "submodule.second.path", "valid")
+    root, nested = publish.inventory(source)
+    assert root["unavailable"] == ["submodules"]
+    assert nested["checkout"] == str(child) and "unavailable" not in nested
+
+
+def test_inventory_skips_uninitialized_child_and_external_checkout(tmp_path):
+    source, _, _ = make_repo(tmp_path, "project")
+    (source / "empty").mkdir()
+    other, _, _ = make_repo(tmp_path, "other")
+    run(source, "config", "-f", ".gitmodules", "submodule.empty.path", "empty")
+    run(source, "config", "-f", ".gitmodules", "submodule.external.path", str(other))
+    (tmp_path / "receipts").mkdir()
+    report = publish.save_inventory(tmp_path / "receipts", source)
+    row, = publish.read_json(Path(report["path"]))
+    assert row["checkout"] == str(source)
+    assert "unavailable" not in row
+
+
+def test_inventory_preserves_refs_with_unreadable_index(tmp_path):
+    source, _, tip = make_repo(tmp_path, "project")
+    before = run(source, "rev-parse", "HEAD")
+    index = source / ".git/index"
+    index.write_bytes(b"incomplete fixture index")
+    row, = publish.inventory(source)
+    assert row["unavailable"] == ["local_status"]
+    assert row["local_status"] is None and row["branches"] == [f"{tip} main"]
+    assert f"HEAD {tip}" in row["worktrees"]
+    assert run(source, "rev-parse", "HEAD") == before
+    assert index.read_bytes() == b"incomplete fixture index"
+
+
 @pytest.mark.parametrize("fault", ["unchanged", "truncated", "aliased"])
 def test_inventory_never_claims_a_missing_or_changed_snapshot(tmp_path, fault):
     source, _, _ = make_repo(tmp_path, "project")

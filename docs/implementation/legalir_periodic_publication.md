@@ -6,6 +6,22 @@ to each selected GitHub `origin/main`. It reads the Git branch, submodule and
 registered worktree inventory on each cycle. Inventory and attempt receipts
 are stored in the durable publication state.
 
+## Recover work from the Git inventory
+
+Check the latest run's `git_inventory` entry. Verify the SHA-256 of the
+listed file before reading its JSON. Branch entries contain an object ID,
+a space and the exact name under `refs/heads/`. Worktree entries preserve
+Git's porcelain fields, including paths that contain line breaks. Use
+the JSON array boundaries and preserve whitespace inside each value.
+
+If `incomplete_stores` is positive, inspect the affected rows' `unavailable`
+lists. A failed branch, worktree or status read has a null value. An
+unreadable registration can leave part of the submodule tree unobserved.
+Use the surviving commit IDs to locate the corresponding work and recheck
+the missing fields before calling the inventory complete. An inventory
+records names and IDs. Stage the completed change to preserve its Git
+objects independently of the checkout.
+
 ## Stage files for Hugging Face
 
 Use the existing artifact publisher's `--stage` command with the configured
