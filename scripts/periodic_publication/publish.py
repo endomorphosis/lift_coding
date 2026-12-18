@@ -135,12 +135,50 @@ def gitlinks(repo, commit):
     return links
 
 
-def check_links(repo, step):
+def check_link_origins(repo, step, *, restoring):
+    """Match selected gitlinks to the parent commit, never to its checkout."""
+    if not step["links"]:
+        return
+    path = ".gitmodules"
+    current = git(repo, "ls-tree", "-z", step["commit"], "--", path)
+    previous = git(repo, "ls-tree", "-z", step["base"], "--", path)
+    if not current and not previous:
+        # A raw gitlink in a repository with no submodule registry has only
+        # the explicit origin in its publication plan.
+        return
+    require(current.startswith(("100644 blob ", "100755 blob ")),
+            "gitlink requires a regular committed .gitmodules file")
+    blob = current.split("\t", 1)[0].split()[2]
+    if not restoring and current == previous:
+        try:
+            git(repo, "cat-file", "-e", blob)
+        except PublicationError:
+            # A tree-only staging store can lack this unchanged base blob.
+            # Only the isolated restore can read it from the checked origin.
+            return
+    config = git(repo, "config", "--no-includes", "--null", "--blob", blob, "--list",
+                 allow_promisor=restoring)
+    modules = {}
+    for field in config.split("\0"):
+        key, _, value = field.partition("\n")
+        section, _, name = key.rpartition(".")
+        if section.startswith("submodule.") and name in ("path", "url"):
+            modules.setdefault(section, {}).setdefault(name, []).append(value)
+    for link in step["links"]:
+        matches = [m for m in modules.values() if link["path"] in m.get("path", ())]
+        require(len(matches) == 1 and matches[0]["path"] == [link["path"]]
+                and len(matches[0].get("url", ())) == 1, "gitlink needs one registered path and URL")
+        require(github_origin(matches[0]["url"][0]) == github_origin(link["origin"]),
+                "gitlink origin differs from the committed .gitmodules URL")
+
+
+def check_links(repo, step, *, restoring=False):
     previous, current = gitlinks(repo, step["base"]), gitlinks(repo, step["commit"])
     require(previous.keys() <= current.keys(), "publication plan removes an existing gitlink")
     actual = {path: head for path, head in current.items() if previous.get(path) != head}
     expected = {item["path"]: item["commit"] for item in step["links"]}
     require(len(expected) == len(step["links"]) and actual == expected, "changed gitlinks differ from the plan")
+    check_link_origins(repo, step, restoring=restoring)
 
 
 def validate_plan(plan):
@@ -151,7 +189,7 @@ def validate_plan(plan):
     require(set(evidence) == {"path", "sha256"} and Path(evidence["path"]).is_absolute()
             and DIGEST.fullmatch(evidence["sha256"]), "expected pinned publication evidence")
     require(type(plan["steps"]) is list and plan["steps"], "expected at least one selected Git step")
-    origins = set()
+    origins = {}
     all_origins = {github_origin(step["origin"]) for step in plan["steps"]}
     for step in plan["steps"]:
         require(set(step) == {"source", "origin", "base", "commit", "links"}
@@ -166,7 +204,9 @@ def validate_plan(plan):
                     "invalid selected child gitlink")
             child = github_origin(link["origin"])
             require(child not in all_origins or child in origins, "publish submodules before their parent")
-        origins.add(origin)
+            if child in origins:
+                require(link["commit"] == origins[child], "gitlink differs from the selected child commit")
+        origins[origin] = step["commit"]
 
 
 def verify_staged_bundles(directory, plan):
@@ -266,7 +306,7 @@ def publish_step(job, index, step, inspect, checked, local_ci_only=False):
         git(checkout, "fetch", "--no-tags", str(bundle), f"{STAGED_REF}:{STAGED_REF}", allow_promisor=True)
         require(git(checkout, "rev-parse", STAGED_REF) == step["commit"], "restored Git commit differs")
         git(checkout, "merge-base", "--is-ancestor", before, step["commit"])
-        check_links(checkout, step)
+        check_links(checkout, step, restoring=True)
         if local_ci_only:
             message = git(checkout, "show", "-s", "--format=%B", step["commit"])
             require(any(marker in message for marker in GITHUB_SKIP_MARKERS),

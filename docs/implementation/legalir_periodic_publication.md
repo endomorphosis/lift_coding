@@ -32,6 +32,19 @@ absolute Git `source`, its `origin`, the expected remote `base`, the exact
 child `origin`, and pinned child `commit`. Put child steps before the parent.
 Git origins use the project's existing endomorphosis repositories.
 
+For a registered submodule, the selected parent commit must declare exactly
+one path and URL for the changed gitlink. Use the child's GitHub origin
+from that declaration. If the plan also publishes the child, the parent
+must pin that step's exact commit. Editing a working copy of `.gitmodules`
+does not change the selected commit.
+
+Staging checks the committed registration when its bytes are present.
+A tree-only Git store may lack the unchanged registration from the base.
+In that case the isolated publisher reads it from the checked parent
+origin before it pushes the parent. An unresolved or conflicting registration
+keeps the bundle staged. For raw gitlinks with no `.gitmodules` in either
+commit, the plan supplies the child origin.
+
 ```sh
 python publish.py stage-git /absolute/path/to/qualified-publication.json
 python publish.py run --inspect

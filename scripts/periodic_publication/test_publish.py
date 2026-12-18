@@ -264,6 +264,127 @@ def test_remote_ancestor_advance_at_transport_does_not_publish(tmp_path, monkeyp
     assert not (state / "git-ready" / job / "published.json").exists()
 
 
+@pytest.mark.parametrize("restore", [False, True], ids=["stage", "restore"])
+@pytest.mark.parametrize("variant", [
+    "selected", "other-origin", "missing-path", "duplicate-path", "duplicate-url", "removed",
+])
+def test_gitlink_uses_committed_submodule_origin(tmp_path, monkeypatch, restore, variant):
+    _, registered, old = make_repo(tmp_path, "child")
+    other, alternate, _ = make_repo(tmp_path, "other")
+    selected = change(other, "new-child")
+    run(other, "push", "origin", "HEAD:refs/heads/main")
+    parent, origin, _ = make_repo(tmp_path, "parent")
+    modules = parent / ".gitmodules"
+    path = "external/legal source"
+    header = f'[submodule "project.child"]\n\tpath = {path}\n'
+    initial = header + f"\turl = {registered}\n"
+    updated = header + f"\turl = {alternate}\n"
+    modules.write_text(initial)
+    run(parent, "add", ".gitmodules")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{old},{path}")
+    run(parent, "commit", "-m", "record old child")
+    run(parent, "push", "origin", "HEAD:refs/heads/main")
+    base = run(parent, "rev-parse", "HEAD")
+    if variant == "removed":
+        run(parent, "rm", ".gitmodules")
+    else:
+        modules.write_text({
+            "selected": updated,
+            "other-origin": initial,
+            "missing-path": updated.replace(path, "external/different"),
+            "duplicate-path": initial + updated.replace("project.child", "second"),
+            "duplicate-url": initial + f"\turl = {alternate}\n",
+        }[variant])
+        run(parent, "add", ".gitmodules")
+    run(parent, "update-index", "--cacheinfo", f"160000,{selected},{path}")
+    run(parent, "commit", "-m", "pin intended child [skip ci]")
+    tip = run(parent, "rev-parse", "HEAD")
+    # The caller's current file deliberately disagrees with the commit.
+    modules.write_text(initial if variant == "selected" else updated)
+    steps = [git_step(parent, origin, base, tip, [{"path": path, "origin": alternate, "commit": selected}])]
+    if not restore and variant != "selected":
+        with pytest.raises(publish.PublicationError, match="gitlink"):
+            stage(tmp_path, steps)
+        return
+    if restore:
+        with monkeypatch.context() as legacy:
+            legacy.setattr(publish, "check_links", lambda *_: None)
+            state, job = stage(tmp_path, steps)
+    else:
+        state, job = stage(tmp_path, steps)
+    parent.rename(tmp_path / "previous-checkout")
+    outcome, = publish.publish_git(state, False, local_ci_only=True)
+    if variant == "selected":
+        assert outcome["steps"][0]["after"] == tip
+        assert run(tmp_path / "parent.git", "rev-parse", "main") == tip
+    else:
+        assert run(tmp_path / "parent.git", "rev-parse", "main") == base
+        assert "gitlink" in outcome["blocker"]
+        assert (state / "git-ready" / job / "0.bundle").is_file()
+        assert not (state / "git-ready" / job / "published.json").exists()
+
+
+def test_selected_parent_cannot_pin_an_earlier_child_in_the_same_plan(tmp_path):
+    child, origin, base = make_repo(tmp_path, "child")
+    selected = change(child, "new-child")
+    parent, destination, previous = make_repo(tmp_path, "parent")
+    (parent / ".gitmodules").write_text(f'[submodule "child"]\npath = child\nurl = {origin}\n')
+    run(parent, "add", ".gitmodules")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{base},child")
+    run(parent, "commit", "-m", "pin earlier child")
+    tip = run(parent, "rev-parse", "HEAD")
+    with pytest.raises(publish.PublicationError, match="gitlink"):
+        stage(tmp_path, [
+            git_step(child, origin, base, selected),
+            git_step(parent, destination, previous, tip, [{"path": "child", "origin": origin, "commit": base}]),
+        ])
+    assert run(tmp_path / "child.git", "rev-parse", "main") == base
+
+
+@pytest.mark.parametrize("matching", [False, True], ids=["wrong", "declared"])
+def test_gitlink_restores_unchanged_registration_missing_from_staging_store(tmp_path, matching):
+    child, origin, first = make_repo(tmp_path, "child")
+    selected = change(child, "qualified")
+    run(child, "push", "origin", "HEAD:refs/heads/main")
+    _, wrong, _ = make_repo(tmp_path, "unrelated")
+    parent, target, _ = make_repo(tmp_path, "parent")
+    run(tmp_path / "parent.git", "config", "uploadpack.allowFilter", "true")
+    (parent / ".gitmodules").write_text(
+        f'[submodule "code"]\npath = external/child\nurl = {origin if matching else wrong}\n'
+    )
+    run(parent, "add", ".gitmodules")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{first},external/child")
+    run(parent, "commit", "-m", "register")
+    run(parent, "push", "origin", "HEAD:refs/heads/main")
+    base = run(parent, "rev-parse", "HEAD")
+    run(parent, "update-index", "--cacheinfo", f"160000,{selected},external/child")
+    run(parent, "commit", "-m", "update [skip ci]")
+    tip = run(parent, "rev-parse", "HEAD")
+
+    # Workers can stage from a bare tree-only copy with no promisor.
+    packed = subprocess.check_output(
+        ["git", "pack-objects", "--stdout", "--revs", "--filter=blob:none"],
+        cwd=parent, input=(tip + "\n").encode(),
+    )
+    worker = tmp_path / "worker.git"
+    run(tmp_path, "init", "--bare", worker.name)
+    run(worker, "remote", "add", "origin", target)
+    subprocess.run(["git", "index-pack", "--stdin"], cwd=worker, input=packed, check=True)
+    run(worker, "update-ref", "refs/heads/main", tip)
+    manifest_id = run(parent, "rev-parse", "HEAD:.gitmodules")
+    assert f"?{manifest_id}" in run(worker, "rev-list", "--objects", "--missing=print", tip).splitlines()
+    link = {"path": "external/child", "origin": origin, "commit": selected}
+    state, job = stage(tmp_path, [git_step(worker, target, base, tip, [link])])
+    worker.rename(tmp_path / "removed-worker")
+    outcome, = publish.publish_git(state, False, local_ci_only=True)
+    assert run(tmp_path / "parent.git", "rev-parse", "main") == (tip if matching else base)
+    if matching:
+        assert outcome["steps"][0]["after"] == tip
+    else:
+        assert "gitlink" in outcome["blocker"]
+        assert not (state / "git-ready" / job / "published.json").exists()
+
+
 @pytest.mark.parametrize("already_staged", [False, True], ids=["stage", "restore"])
 def test_refuses_undeclared_gitlink_removal(tmp_path, monkeypatch, already_staged):
     _, child_origin, child_commit = make_repo(tmp_path, "child")
