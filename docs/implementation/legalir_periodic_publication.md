@@ -17,6 +17,12 @@ the JSON array boundaries and preserve whitespace inside each value.
 If `incomplete_stores` is positive, inspect the affected rows' `unavailable`
 lists. A failed branch, worktree or status read has a null value. An
 unreadable registration can leave part of the submodule tree unobserved.
+A missing tracked `.gitmodules` file also marks that store incomplete.
+When a registered checkout has a broken Git marker or cannot be read,
+`unreadable_submodules` lists its path on the parent row. Other readable
+stores stay in the same snapshot. An uninitialized child may legitimately
+have no directory or Git marker. If the configured workspace itself is
+missing or is only a subdirectory, look for `git_inventory.blocker`.
 Use the surviving commit IDs to locate the corresponding work and recheck
 the missing fields before calling the inventory complete. An inventory
 records names and IDs. Stage the completed change to preserve its Git

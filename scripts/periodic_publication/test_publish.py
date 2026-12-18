@@ -767,6 +767,104 @@ def test_inventory_skips_uninitialized_child_and_external_checkout(tmp_path):
     assert "unavailable" not in row
 
 
+@pytest.mark.parametrize("kind", ["missing", "subdirectory", "broken"])
+def test_inventory_recovery_requires_the_configured_git_root(tmp_path, kind):
+    source, _, _ = make_repo(tmp_path, "workspace")
+    path = tmp_path / "gone"
+    if kind == "subdirectory":
+        path = source / "nested"
+        path.mkdir()
+    if kind == "broken":
+        path = tmp_path / "detached"
+        path.mkdir()
+        (path / ".git").write_text("gitdir: ../gone\n")
+    state = tmp_path / "state"
+    state.mkdir()
+    with pytest.raises(publish.PublicationError, match="workspace"):
+        publish.save_inventory(state, path)
+    assert not list(state.rglob("*.json"))
+
+
+@pytest.mark.parametrize("problem", ["gitfile", "head", "common", "missing-marker"])
+def test_inventory_recovery_keeps_healthy_siblings(tmp_path, monkeypatch, problem):
+    root, _, base = make_repo(tmp_path, "project")
+    other, _, tip = make_repo(root, "other")
+    child = root / "interrupted"
+    child.mkdir()
+    for name in ("other", "interrupted"):
+        run(root, "config", "-f", ".gitmodules", f"submodule.{name}.path", name)
+    if problem == "gitfile":
+        (child / ".git").write_text("gitdir: ../removed-storage\n")
+    if problem == "head":
+        run(child, "init", "--initial-branch=main")
+        (child / ".git" / "HEAD").write_bytes(b"")
+    if problem == "common":
+        run(child, "init", "--initial-branch=main")
+        git = publish.git
+
+        def unreadable(repo, *args, **kwargs):
+            if repo == child and "--git-common-dir" in args:
+                raise publish.PublicationError("fixture cannot read the common directory")
+            return git(repo, *args, **kwargs)
+
+        monkeypatch.setattr(publish, "git", unreadable)
+    state = tmp_path / "state"
+    state.mkdir()
+    report = publish.save_inventory(state, root)
+    rows = {v["checkout"]: v for v in publish.read_json(Path(report["path"]))}
+    assert rows[str(root)]["branches"] == [f"{base} main"]
+    assert rows[str(other)]["branches"] == [f"{tip} main"]
+    assert report["repository_stores"] == 2
+    if problem == "missing-marker":
+        assert report["incomplete_stores"] == 0
+    else:
+        assert report["incomplete_stores"] == 1
+        assert "submodules" in rows[str(root)]["unavailable"]
+        assert rows[str(root)]["unreadable_submodules"] == ["interrupted"]
+
+
+@pytest.mark.parametrize("problem", ["deleted", "staged", "sparse"])
+def test_inventory_recovery_reports_a_missing_tracked_registration(tmp_path, problem):
+    source, _, _ = make_repo(tmp_path, "project")
+    run(source, "config", "-f", ".gitmodules", "submodule.example.path", "child")
+    run(source, "add", ".gitmodules")
+    run(source, "commit", "-m", "register child")
+    if problem == "sparse":
+        run(source, "update-index", "--skip-worktree", ".gitmodules")
+    (source / ".gitmodules").unlink()
+    if problem == "staged":
+        run(source, "add", "-u")
+    row, = publish.inventory(source)
+    assert row["branches"] == [f"{run(source, 'rev-parse', 'HEAD')} main"]
+    assert row["unavailable"] == ["submodules"]
+    assert not (source / ".gitmodules").exists()
+
+
+def test_inventory_recovery_keeps_similarly_named_files_separate(tmp_path):
+    source, _, _ = make_repo(tmp_path, "project")
+    tip = change(source, ".gitmodules.example")
+    run(source, "rm", ".gitmodules.example")
+    row, = publish.inventory(source)
+    assert row["branches"] == [f"{tip} main"]
+    assert "unavailable" not in row
+
+
+@pytest.mark.parametrize("problem", ["directory", "dangling-link", "absent"])
+def test_inventory_recovery_distinguishes_absent_and_unreadable_registration(tmp_path, problem):
+    source, _, tip = make_repo(tmp_path, "project")
+    modules = source / ".gitmodules"
+    if problem == "directory":
+        modules.mkdir()
+    if problem == "dangling-link":
+        modules.symlink_to("missing")
+    row, = publish.inventory(source)
+    assert row["branches"] == [f"{tip} main"]
+    if problem == "absent":
+        assert "unavailable" not in row
+    else:
+        assert "submodules" in row["unavailable"]
+
+
 def test_inventory_preserves_refs_with_unreadable_index(tmp_path):
     source, _, tip = make_repo(tmp_path, "project")
     before = run(source, "rev-parse", "HEAD")

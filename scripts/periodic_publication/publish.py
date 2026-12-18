@@ -475,19 +475,55 @@ def drain_git_queue(state, inspect, local_ci_only):
     return outcomes
 
 
+def _inventory_registrations(path, status):
+    try:
+        mode = (path / ".gitmodules").lstat().st_mode
+    except FileNotFoundError:
+        # The checkout can omit a tracked file even with a clean status
+        # (skip-worktree). A staged removal no longer appears in the index.
+        if status is not None:
+            removed = any(line[3:] == ".gitmodules" or line[3:].startswith(".gitmodules -> ")
+                          for line in status)
+            require(not removed and not git(path, "ls-files", "--", ".gitmodules"),
+                    "missing tracked registration")
+        return ()
+    require(stat.S_ISREG(mode), "expected a regular submodule registration")
+    config = git(path, "config", "--no-includes", "--null", "-f", ".gitmodules", "--list")
+    return _registrations_by_path(config)
+
+
+def _mark_submodules_unavailable(row, name=None):
+    if "submodules" not in row.setdefault("unavailable", []):
+        row["unavailable"].append("submodules")
+    if name is not None:
+        row.setdefault("unreadable_submodules", []).append(name)
+
+
 def inventory(workspace):
     """Keep independent observations even if one checkout has an unreadable index."""
-    workspace = workspace.resolve()
-    result, pending, seen = [], [workspace], set()
+    try:
+        workspace = workspace.resolve(strict=True)
+    except (OSError, RuntimeError) as error:
+        raise PublicationError("cannot resolve the configured workspace") from error
+    result, pending, seen = [], [(workspace, None, None)], set()
     while pending:
-        path = pending.pop()
+        path, owner, registration = pending.pop()
         try:
-            # An uninitialized submodule may resolve to the enclosing Git
-            # store. Check the prefix without parsing a printed pathname.
+            # A child without a Git marker can resolve to the enclosing
+            # repository. An unreadable marker indicates a partial scan.
             if git(path, "rev-parse", "--is-inside-work-tree", "--show-prefix") != "true":
-                continue
-            common = Path(git(path, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve()
-        except (OSError, PublicationError):
+                if owner is not None:
+                    try:
+                        (path / ".git").lstat()
+                    except FileNotFoundError:
+                        continue
+                raise PublicationError("expected a Git worktree root")
+            common = Path(git(path, "rev-parse", "--path-format=absolute", "--git-common-dir"))
+            common = common.resolve(strict=True)
+        except (OSError, RuntimeError, PublicationError) as error:
+            if owner is None:
+                raise PublicationError("cannot read the configured Git workspace") from error
+            _mark_submodules_unavailable(owner, registration)
             continue
         if common in seen:
             continue
@@ -515,21 +551,20 @@ def inventory(workspace):
                 row[field] = None
                 row.setdefault("unavailable", []).append(field)
         try:
-            if (path / ".gitmodules").is_file():
-                config = git(path, "config", "--no-includes", "--null", "-f", ".gitmodules", "--list")
-                for name in _registrations_by_path(config):
-                    try:
-                        child = (path / name).resolve(strict=True)
-                    except FileNotFoundError:
-                        continue  # An uninitialized submodule need not have a directory.
-                    except (OSError, RuntimeError):  # Symlink loops on older Python.
-                        if "submodules" not in row.setdefault("unavailable", []):
-                            row["unavailable"].append("submodules")
-                        continue
-                    if child.is_relative_to(workspace):
-                        pending.append(child)
+            registrations = _inventory_registrations(path, row["local_status"])
         except (OSError, PublicationError):
-            row.setdefault("unavailable", []).append("submodules")
+            _mark_submodules_unavailable(row)
+            registrations = ()
+        for name in registrations:
+            try:
+                child = (path / name).resolve(strict=True)
+            except FileNotFoundError:
+                continue  # An uninitialized submodule need not have a directory.
+            except (OSError, RuntimeError):  # Symlink loops on older Python.
+                _mark_submodules_unavailable(row, name)
+                continue
+            if child.is_relative_to(workspace):
+                pending.append((child, row, name))
         result.append(row)
     return result
 
