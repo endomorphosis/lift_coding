@@ -1,3 +1,4 @@
+import fcntl
 from pathlib import Path
 import subprocess
 
@@ -93,3 +94,90 @@ def test_remote_advance_preserves_staged_git_bundle(tmp_path):
     assert "advanced" in outcome["blocker"]
     assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == other_tip
     assert (state / "git-ready" / job / "0.bundle").is_file()
+
+
+def test_running_publication_owner_defers_apply_but_allows_inspection(tmp_path, monkeypatch):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "chosen")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    ready = state / "git-ready" / job
+    bundle_sha = publish.digest(ready / "0.bundle")
+    owner_path = tmp_path / "source-publication.lock"
+    readbacks = []
+    original_remote_main = publish.remote_main
+
+    def record_readback(repository, destination):
+        readbacks.append(destination)
+        return original_remote_main(repository, destination)
+
+    monkeypatch.setattr(publish, "remote_main", record_readback)
+    with owner_path.open("a") as owner:
+        fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        outcome = publish.publish_git(state, False, coordination_lock=owner_path)
+        assert outcome == [{"status": "waiting_for_publication_owner"}]
+        assert not readbacks
+        assert not (ready / "published.json").exists()
+        assert publish.digest(ready / "0.bundle") == bundle_sha
+
+        (inspection,) = publish.publish_git(state, True, coordination_lock=owner_path)
+        assert inspection["steps"][0]["status"] == "ready"
+        assert readbacks == [origin]
+        assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == base
+        assert not (ready / "published.json").exists()
+
+    (complete,) = publish.publish_git(state, False, coordination_lock=owner_path)
+    assert complete["steps"][0]["after"] == selected
+    assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == selected
+    assert (ready / "published.json").is_file()
+
+
+def test_git_interlock_is_held_through_child_and_parent_pushes(tmp_path, monkeypatch):
+    child, child_origin, child_base = make_repo(tmp_path, "child")
+    parent, parent_origin, parent_base = make_repo(tmp_path, "parent")
+    child_tip = change(child, "child-recovery")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{child_tip},external/child")
+    run(parent, "commit", "-m", "pin published child")
+    parent_tip = run(parent, "rev-parse", "HEAD")
+    state, _ = stage(tmp_path, [
+        git_step(child, child_origin, child_base, child_tip),
+        git_step(parent, parent_origin, parent_base, parent_tip,
+                 [{"path": "external/child", "origin": child_origin, "commit": child_tip}]),
+    ])
+    owner_path = tmp_path / "source-publication.lock"
+    owner_path.touch()
+    pushed = []
+    original_git = publish.git
+
+    def check_push_lock(repository, *args, **kwargs):
+        if args[0] == "push":
+            with owner_path.open("a") as contender:
+                with pytest.raises(BlockingIOError):
+                    fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            pushed.append(args[-2])
+        return original_git(repository, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", check_push_lock)
+    (complete,) = publish.publish_git(state, False, coordination_lock=owner_path)
+    assert pushed == [child_origin, parent_origin]
+    assert [step["after"] for step in complete["steps"]] == [child_tip, parent_tip]
+    with owner_path.open("a") as contender:
+        fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def test_missing_shared_lock_keeps_the_job_ready_without_creating_a_new_lock(tmp_path, monkeypatch):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "chosen")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    ready = state / "git-ready" / job
+    before = {path.name: publish.digest(path) for path in ready.iterdir()}
+    missing_lock = tmp_path / "source-publication.lock"
+
+    def fail_remote_call(*args):
+        pytest.fail("Git used a remote despite the missing shared lock")
+
+    monkeypatch.setattr(publish, "remote_main", fail_remote_call)
+    outcome = publish.publish_git(state, False, coordination_lock=missing_lock)
+    assert outcome == [{"status": "publication_lock_unavailable"}]
+    assert {path.name: publish.digest(path) for path in ready.iterdir()} == before
+    assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == base
+    assert not missing_lock.exists()

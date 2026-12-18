@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 from datetime import UTC, datetime
 import fcntl
 import hashlib
@@ -234,7 +235,26 @@ def publish_step(job, index, step, inspect, checked):
         return {"origin": origin, "before": before, "after": after, "status": "published"}
 
 
-def publish_git(state, inspect):
+def publish_git(state, inspect, coordination_lock=None):
+    if inspect or coordination_lock is None:
+        lock_context = nullcontext()
+    else:
+        try:
+            lock_context = coordination_lock.open("r+b")
+        except OSError:
+            return [{"status": "publication_lock_unavailable"}]
+    with lock_context as lock:
+        if lock is not None:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return [{"status": "waiting_for_publication_owner"}]
+            except OSError:
+                return [{"status": "publication_lock_unavailable"}]
+        return drain_git_queue(state, inspect)
+
+
+def drain_git_queue(state, inspect):
     outcomes = []
     jobs = (state / "git-ready").glob("[0-9a-f]*")
     for job in sorted(jobs, key=lambda path: (path.stat().st_mtime_ns, path.name)):
@@ -317,25 +337,28 @@ def main():
     state = args.state.resolve()
     require(not state.is_relative_to("/tmp"), "publication state requires durable storage")
     state.mkdir(parents=True, exist_ok=True)
+    if args.command == "stage-git":
+        print(stage_git(state, args.manifest))
+        return
     with (state / "publication.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             print("The publication queue already has a running owner.")
             return
-        if args.command == "stage-git":
-            print(stage_git(state, args.manifest))
-            return
         from hf_publish import run_pending_hub
 
         config = read_json(args.config)
         publisher = Path(config["hub_publisher"])
         require(digest(publisher) == config["hub_publisher_sha256"], "maintained Hub publisher bytes changed")
+        git_lock = Path(config["git_publication_lock"]) if "git_publication_lock" in config else None
+        require(git_lock is None or (git_lock.is_absolute() and not git_lock.is_relative_to("/tmp")),
+                "the shared Git publication lock must use a durable absolute path")
         now = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         reports = state / "runs"
         reports.mkdir(exist_ok=True)
         report = {"time_utc": now, "inspect": args.inspect,
-                  "github": publish_git(state, args.inspect),
+                  "github": publish_git(state, args.inspect, git_lock),
                   "huggingface": run_pending_hub(Path(config["hub_state"]), publisher, inspect=args.inspect),
                   "git_inventory": save_inventory(state, Path(config["workspace"]))}
         path = reports / f"{now}.json"
