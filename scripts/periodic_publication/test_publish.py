@@ -1,4 +1,7 @@
+import fcntl
+import os
 from pathlib import Path
+import random
 import subprocess
 
 import pytest
@@ -93,3 +96,169 @@ def test_remote_advance_preserves_staged_git_bundle(tmp_path):
     assert "advanced" in outcome["blocker"]
     assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == other_tip
     assert (state / "git-ready" / job / "0.bundle").is_file()
+
+
+def test_running_publication_owner_defers_apply_but_allows_inspection(tmp_path, monkeypatch):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "chosen")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    ready = state / "git-ready" / job
+    bundle_sha = publish.digest(ready / "0.bundle")
+    owner_path = tmp_path / "source-publication.lock"
+    readbacks = []
+    original_remote_main = publish.remote_main
+
+    def record_readback(repository, destination):
+        readbacks.append(destination)
+        return original_remote_main(repository, destination)
+
+    monkeypatch.setattr(publish, "remote_main", record_readback)
+    with owner_path.open("a") as owner:
+        fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        outcome = publish.publish_git(state, False, coordination_lock=owner_path)
+        assert outcome == [{"status": "waiting_for_publication_owner"}]
+        assert not readbacks
+        assert not (ready / "published.json").exists()
+        assert publish.digest(ready / "0.bundle") == bundle_sha
+
+        (inspection,) = publish.publish_git(state, True, coordination_lock=owner_path)
+        assert inspection["steps"][0]["status"] == "ready"
+        assert readbacks == [origin]
+        assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == base
+        assert not (ready / "published.json").exists()
+
+    (complete,) = publish.publish_git(state, False, coordination_lock=owner_path)
+    assert complete["steps"][0]["after"] == selected
+    assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == selected
+    assert (ready / "published.json").is_file()
+
+
+def test_git_interlock_is_held_through_child_and_parent_pushes(tmp_path, monkeypatch):
+    child, child_origin, child_base = make_repo(tmp_path, "child")
+    parent, parent_origin, parent_base = make_repo(tmp_path, "parent")
+    child_tip = change(child, "child-recovery")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{child_tip},external/child")
+    run(parent, "commit", "-m", "pin published child")
+    parent_tip = run(parent, "rev-parse", "HEAD")
+    state, _ = stage(tmp_path, [
+        git_step(child, child_origin, child_base, child_tip),
+        git_step(parent, parent_origin, parent_base, parent_tip,
+                 [{"path": "external/child", "origin": child_origin, "commit": child_tip}]),
+    ])
+    owner_path = tmp_path / "source-publication.lock"
+    owner_path.touch()
+    pushed = []
+    original_git = publish.git
+
+    def check_push_lock(repository, *args, **kwargs):
+        if args[0] == "push":
+            with owner_path.open("a") as contender:
+                with pytest.raises(BlockingIOError):
+                    fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            pushed.append(run(repository, "remote", "get-url", args[-2]))
+        return original_git(repository, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", check_push_lock)
+    (complete,) = publish.publish_git(state, False, coordination_lock=owner_path)
+    assert pushed == [child_origin, parent_origin]
+    assert [step["after"] for step in complete["steps"]] == [child_tip, parent_tip]
+    with owner_path.open("a") as contender:
+        fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def test_missing_shared_lock_keeps_the_job_ready_without_creating_a_new_lock(tmp_path, monkeypatch):
+    source, origin, base = make_repo(tmp_path, "project")
+    selected = change(source, "chosen")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    ready = state / "git-ready" / job
+    before = {path.name: publish.digest(path) for path in ready.iterdir()}
+    missing_lock = tmp_path / "source-publication.lock"
+
+    def fail_remote_call(*args):
+        pytest.fail("Git used a remote despite the missing shared lock")
+
+    monkeypatch.setattr(publish, "remote_main", fail_remote_call)
+    outcome = publish.publish_git(state, False, coordination_lock=missing_lock)
+    assert outcome == [{"status": "publication_lock_unavailable"}]
+    assert {path.name: publish.digest(path) for path in ready.iterdir()} == before
+    assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == base
+    assert not missing_lock.exists()
+
+
+def test_staged_modified_file_restores_on_a_blobless_base(tmp_path, monkeypatch):
+    source, origin, _ = make_repo(tmp_path, "project")
+    remote = tmp_path / "project.git"
+    run(remote, "config", "uploadpack.allowFilter", "true")
+    snapshot = source / "snapshot"
+    first = random.Random(23).randbytes(128 * 1024)
+    snapshot.write_bytes(first)
+    run(source, "add", snapshot.name)
+    run(source, "commit", "-m", "first retained snapshot")
+    base = run(source, "rev-parse", "HEAD")
+    base_blob = run(source, "rev-parse", f"HEAD:{snapshot.name}")
+    run(source, "push", "origin", "HEAD:refs/heads/main")
+    updated = first + b"updated snapshot\n"
+    snapshot.write_bytes(updated)
+    run(source, "add", snapshot.name)
+    run(source, "commit", "-m", "extend retained snapshot")
+    selected = run(source, "rev-parse", "HEAD")
+    selected_blob = run(source, "rev-parse", f"HEAD:{snapshot.name}")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    bundle = state / "git-ready" / job / "0.bundle"
+
+    original_git = publish.git
+    observed_imports = []
+
+    def observe_bundle_import(repository, *args, **kwargs):
+        if args[0] == "push":
+            assert "--no-thin" in args
+        is_bundle_fetch = args[0] == "fetch" and str(bundle) in args
+        assert kwargs.get("allow_promisor", False) == (is_bundle_fetch or args[0] == "push")
+        if not is_bundle_fetch:
+            return original_git(repository, *args, **kwargs)
+
+        assert run(repository, "remote").splitlines() == ["origin"]
+        assert run(repository, "remote", "get-url", "origin") == origin
+        assert run(repository, "config", "--get", "remote.origin.promisor") == "true"
+        missing = original_git(repository, "rev-list", "--objects", "--all", "--missing=print")
+        assert f"?{base_blob}" in missing.splitlines()
+        result = original_git(repository, *args, **kwargs)
+        assert original_git(repository, "rev-parse", publish.STAGED_REF) == selected
+        assert original_git(repository, "cat-file", "-s", base_blob) == str(len(first))
+        restored = subprocess.check_output(
+            ["git", "-C", str(repository), "cat-file", "blob", selected_blob],
+            env=dict(os.environ, GIT_NO_LAZY_FETCH="1"),
+        )
+        assert restored == updated
+        observed_imports.append(selected)
+        return result
+
+    source.rename(tmp_path / "removed-checkout")
+    monkeypatch.setattr(publish, "git", observe_bundle_import)
+    (complete,) = publish.publish_git(state, False)
+    assert "blocker" not in complete, complete
+    assert observed_imports == [selected]
+    assert complete["steps"][0]["after"] == selected
+    assert run(remote, "rev-parse", "refs/heads/main") == selected
+
+
+def test_remote_ancestor_advance_at_transport_does_not_publish(tmp_path, monkeypatch):
+    source, origin, base = make_repo(tmp_path, "project")
+    intermediate = change(source, "peer_first_commit")
+    selected = change(source, "selected_next_commit")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    original_git = publish.git
+    advances = []
+
+    def concurrent_git(repo, *args, **kwargs):
+        if "push" in args:
+            advances.append(run(source, "push", "origin", f"{intermediate}:refs/heads/main"))
+        return original_git(repo, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", concurrent_git)
+    outcome, = publish.publish_git(state, False)
+    assert len(advances) == 1
+    assert run(tmp_path / "project.git", "rev-parse", "refs/heads/main") == intermediate
+    assert "blocker" in outcome
+    assert (state / "git-ready" / job / "0.bundle").is_file()
+    assert not (state / "git-ready" / job / "published.json").exists()
