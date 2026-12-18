@@ -1,0 +1,34 @@
+{
+  "applied_to_datasets_main": false,
+  "base_commit": "bffb6359a5e2acb968f394cee0263846a1c630f8",
+  "head_commit": "a8cd9e0f78058a7a7ca24d5154fac3f65f3ff11a",
+  "ordered_commits": [
+    "02232bd0363981dd060b03d58fd48c0b67a33ae3",
+    "a8cd9e0f78058a7a7ca24d5154fac3f65f3ff11a"
+  ],
+  "patch": {
+    "bytes": 24747,
+    "sha256": "ce9e1bcaa5ff88ebb20cd648e1815ac6665db055407bade9907a9887df2f3e11"
+  },
+  "qualification_data": {
+    "CLOSED-official-v2-source-history-candidate-replay.json": {
+      "bytes": 5085,
+      "sha256": "24fb718360e7843dc2f134f392d0fee9406324dee0c60b41777120d4c4206491"
+    },
+    "CLOSED-published-official-chain-qualification.json": {
+      "bytes": 4852,
+      "sha256": "e40eda2b6f91211c6c0d4da9080e0b6d08ad72e604b30224f26dbc87c4f91c5d"
+    },
+    "public-port-check.json": {
+      "bytes": 715,
+      "sha256": "cd2fef8341b20a355e1e248e79fde4a2f1a798694a5ddfbe4267bc31f1cf8430"
+    }
+  },
+  "schema": "autoformalization-git-patch-backup/v1",
+  "source_paths": [
+    "ipfs_datasets_py/logic/autoformal/corpus_source_history.py",
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "ipfs_datasets_py/logic/autoformal/docs/guides/corpus_source_review_responses.md",
+    "tests/unit/logic/autoformal/test_corpus_source_history.py"
+  ]
+}
