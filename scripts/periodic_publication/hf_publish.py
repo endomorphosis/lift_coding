@@ -8,6 +8,7 @@ import re
 import stat
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 
 _REPOSITORIES = {
@@ -39,11 +40,23 @@ def _regular_bytes(path):
     return raw
 
 
-def _manifest(path):
-    raw = _regular_bytes(path)
+def _record(raw):
+    def unique(pairs):
+        data = dict(pairs)
+        if len(data) != len(pairs):
+            raise ValueError("duplicate publication field")
+        return data
+
+    try:
+        return json.loads(raw, object_pairs_hook=unique)
+    except RecursionError as error:
+        raise ValueError("publication record is too deeply nested") from error
+
+
+def _manifest(path, raw):
     if hashlib.sha256(raw).hexdigest() != path.stem:
         raise ValueError("manifest digest differs from filename")
-    data = json.loads(raw)
+    data = _record(raw)
     if type(data) is not dict or data.keys() != {"repo_id", "repo_type", "files"}:
         raise ValueError("invalid staged manifest")
     repo, kind = data["repo_id"], data["repo_type"]
@@ -72,7 +85,7 @@ def _receipt(state, expected):
     for path in sorted(state.glob(f"{digest}-*.json")):
         revision = path.stem.removeprefix(digest + "-")
         try:
-            data = json.loads(_regular_bytes(path))
+            data = _record(_regular_bytes(path))
             if (type(data) is dict and _REVISION.fullmatch(revision)
                     and data.keys() == expected.keys() | {"revision", "anonymous_verification"}
                     and type(data["anonymous_verification"]) is bool
@@ -99,10 +112,35 @@ def _missing_objects(state, files):
     return missing
 
 
+def _inspect_object(path, row):
+    """Check pending bytes offline. The uploader checks again on apply."""
+    fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb") as stream:
+        before = os.fstat(fd)
+        if not stat.S_ISREG(before.st_mode) or before.st_size != row["bytes"]:
+            raise ValueError("unexpected staged file type or size")
+        digest = hashlib.sha256()
+        blob = hashlib.sha1(f'blob {before.st_size}\0'.encode(), usedforsecurity=False)
+        remaining = before.st_size
+        while remaining:
+            block = stream.read(min(1024 * 1024, remaining))
+            if not block:
+                raise ValueError("staged file was truncated")
+            digest.update(block)
+            blob.update(block)
+            remaining -= len(block)
+        after = os.fstat(fd)
+        if (before.st_mtime_ns != after.st_mtime_ns or before.st_ctime_ns != after.st_ctime_ns
+                or after.st_size != before.st_size or not os.path.samestat(after, path.lstat())
+                or digest.hexdigest() != row["sha256"] or blob.hexdigest() != row["git_blob_sha1"]):
+            raise ValueError("staged file differs from the selected artifact")
+
+
 def _run_pending_manifest(path, state, publisher, inspect):
     result = {"manifest_sha256": path.stem}
     try:
-        expected = _manifest(path)
+        manifest_bytes = _regular_bytes(path)
+        expected = _manifest(path, manifest_bytes)
         result.update(repo_id=expected["repo_id"], repo_type=expected["repo_type"])
         receipt, invalid = _receipt(state, expected)
         if receipt is not None:
@@ -110,6 +148,9 @@ def _run_pending_manifest(path, state, publisher, inspect):
         if invalid:
             return dict(result, status="invalid_receipt")
         missing = _missing_objects(state, expected["files"])
+        if inspect and not missing:
+            for row in expected["files"]:
+                _inspect_object(state / "objects" / row["sha256"], row)
     except (OSError, ValueError):
         return dict(result, status="invalid_staged_input")
     if missing:
@@ -118,16 +159,26 @@ def _run_pending_manifest(path, state, publisher, inspect):
         return dict(result, status="ready")
 
     try:
-        if hashlib.sha256(_regular_bytes(publisher)).hexdigest() != _PUBLISHER_SHA256:
+        code = _regular_bytes(publisher)
+        if hashlib.sha256(code).hexdigest() != _PUBLISHER_SHA256:
             return dict(result, status="publisher_identity_mismatch")
-        completed = subprocess.run(
-            [sys.executable, str(publisher), str(path), "--state", str(state), "--apply"],
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=_COMMAND_TIMEOUT_SECONDS,
-            check=False,
-        )
+        # A worker can replace its handoff or upgrade the CLI before exec.
+        # Run only the bytes we checked. Large objects stay in the durable store.
+        with TemporaryDirectory(prefix=".hub-attempt-", dir=state) as directory:
+            command = Path(directory) / "publish_publicus_artifacts.py"
+            manifest = Path(directory) / path.name
+            for snapshot, payload in ((command, code), (manifest, manifest_bytes)):
+                with snapshot.open("xb") as stream:
+                    stream.write(payload)
+                snapshot.chmod(0o400)
+            completed = subprocess.run(
+                [sys.executable, str(command), str(manifest), "--state", str(state), "--apply"],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=_COMMAND_TIMEOUT_SECONDS,
+                check=False,
+            )
     except subprocess.TimeoutExpired:
         return dict(result, status="apply_unconfirmed", reason="timeout")
     except OSError:

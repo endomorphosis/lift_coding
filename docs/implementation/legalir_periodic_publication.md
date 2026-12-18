@@ -37,6 +37,21 @@ The periodic runner uses the existing repo type and Publicus destination from
 the manifest. It retries pending staged artifacts, verifies the published
 file identities, and skips manifests with a matching immutable receipt.
 
+Before removing the source checkout, run `python publish.py run --inspect`
+from the configured publisher directory. Under `huggingface` in the
+resulting report, find your `manifest_sha256`. The `ready` status means
+the local objects match the recorded sizes, SHA-256 and Git blob IDs.
+A completed entry points to its receipt and immutable Hub revision.
+Inspection skips payload reads for those completed entries.
+
+The uploader gets private copies of the checked manifest and publisher
+script for each attempt. It reads large objects from the shared store.
+Workers should use distinct destination prefixes for new results and
+retain the pinned manifest for retries. If a run reports
+`invalid_staged_input` or `invalid_receipt`, compare the record with
+the original handoff. Duplicate JSON fields, even inside a file entry,
+make the record ambiguous. Keep the original evidence during recovery.
+
 ## Stage a Git publication
 
 An agent with a completed integration can stage the exact commit from an

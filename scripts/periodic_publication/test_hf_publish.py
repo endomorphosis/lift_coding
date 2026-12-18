@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -133,3 +134,126 @@ def test_changed_publisher_is_never_executed(state, publisher):
     publisher.write_bytes(publisher.read_bytes() + b"\n")
     assert hf_publish.run_pending_hub(state, publisher)[0]["status"] == "publisher_identity_mismatch"
     assert not (state / "calls").exists()
+
+
+@pytest.mark.parametrize("role", ["manifest", "publisher", "both"])
+def test_invocation_uses_the_checked_manifest_and_publisher(state, publisher, monkeypatch, role):
+    """Replace the queue entries between validation and starting the uploader."""
+    manifest, data, _ = stage(state)
+    checked = publisher.read_bytes()
+    run = hf_publish.subprocess.run
+
+    def replace_before_launch(*args, **kwargs):
+        if role in ("manifest", "both"):
+            other = json.loads(json.dumps(data))
+            other["files"][0]["path"] = "releases/other/checkpoint.bin"
+            peer = state.parent / "other.json"
+            peer.write_text(json.dumps(other))
+            peer.replace(manifest)
+        if role in ("publisher", "both"):
+            publisher.write_bytes(checked.replace(b"'calls'", b"'unselected'"))
+        return run(*args, **kwargs)
+
+    monkeypatch.setattr(hf_publish.subprocess, "run", replace_before_launch)
+    result, = hf_publish.run_pending_hub(state, publisher)
+    assert not (state / "unselected").exists()
+    assert (state / "calls").read_text().splitlines() == [manifest.stem]
+    saved = json.loads((state / f"{manifest.stem}-{_REVISION}.json").read_bytes())
+    assert saved["files"][0]["path"] == data["files"][0]["path"]
+    assert result["status"] == "published"
+    assert not list(state.glob(".hub-attempt-*"))
+
+
+@pytest.mark.parametrize("stage_name", ["manifest", "receipt"])
+@pytest.mark.parametrize("issue", ["destination", "revision", "size", "deep"])
+def test_ambiguous_records_do_not_hide_other_releases(state, publisher, stage_name, issue):
+    manifest, data, _ = stage(state)
+    other, _, _ = stage(state, repo="Publicus/legal-ir-autoencoder", kind="model")
+    path = receipt(state, manifest, data) if stage_name == "receipt" else manifest
+    raw = path.read_bytes()
+    if issue == "deep":
+        changed = b'[' * (sys.getrecursionlimit() + 200) + b'0' + b']' * (sys.getrecursionlimit() + 200)
+    else:
+        key = {"destination": b'path', "size": b'bytes',
+               "revision": b'revision' if stage_name == 'receipt' else b'repo_id'}[issue]
+        marker = b'"' + key + b'":'
+        assert raw.count(marker) == 1
+        changed = raw.replace(marker, marker + b'"other",' + marker)
+    path.write_bytes(changed)
+    if stage_name == "manifest":
+        manifest = path.rename(path.with_name(hashlib.sha256(changed).hexdigest() + ".json"))
+    results = hf_publish.run_pending_hub(state, publisher)
+    status = {item["manifest_sha256"]: item["status"] for item in results}
+    expected = "invalid_staged_input" if stage_name == "manifest" else "invalid_receipt"
+    assert status == {other.stem: "published", manifest.stem: expected}
+    assert (state / "calls").read_text().splitlines() == [other.stem]
+
+
+@pytest.mark.parametrize("issue", ["same-size", "wrong-blob", "wrong-digest"])
+def test_inspection_detects_damaged_pending_payloads(state, publisher, issue):
+    manifest, data, payload = stage(state)
+    if issue == "same-size":
+        payload.write_bytes(bytes([_PAYLOAD[0] ^ 1]) + _PAYLOAD[1:])
+    else:
+        if issue == "wrong-digest":
+            data["files"][0]["sha256"] = "9" * 64
+            payload.rename(payload.with_name("9" * 64))
+        else:
+            data["files"][0]["git_blob_sha1"] = "8" * 40
+        raw = json.dumps(data, sort_keys=True).encode()
+        manifest.write_bytes(raw)
+        manifest.rename(manifest.with_name(hashlib.sha256(raw).hexdigest() + ".json"))
+    result, = hf_publish.run_pending_hub(state, publisher, inspect=True)
+    assert result["status"] == "invalid_staged_input"
+    assert not (state / "calls").exists()
+
+
+@pytest.mark.parametrize("size", [0, 1024 * 1024, 1024 * 1024 + 17])
+def test_pending_check_preserves_exact_chunk_boundaries(state, publisher, size):
+    path, data, payload = stage(state)
+    raw = b"x" * size
+    digest = hashlib.sha256(raw).hexdigest()
+    blob = hashlib.sha1(f"blob {size}\0".encode() + raw, usedforsecurity=False).hexdigest()
+    data["files"][0].update(bytes=size, sha256=digest, git_blob_sha1=blob)
+    payload.write_bytes(raw)
+    payload.rename(payload.with_name(digest))
+    record = json.dumps(data, sort_keys=True).encode()
+    path.write_bytes(record)
+    path.rename(path.with_name(hashlib.sha256(record).hexdigest() + ".json"))
+    result, = hf_publish.run_pending_hub(state, publisher, inspect=True)
+    assert result["status"] == "ready"
+    assert hf_publish.run_pending_hub(state, publisher)[0]["status"] == "published"
+
+
+def test_timeout_leaves_only_the_durable_inputs_and_can_retry(state, publisher, monkeypatch):
+    manifest, _, obj = stage(state)
+    raw = manifest.read_bytes()
+
+    def timeout(cmd, **kwargs):
+        assert Path(cmd[1]).read_bytes() == publisher.read_bytes()
+        assert Path(cmd[2]).read_bytes() == raw
+        assert Path(cmd[1]).parent == Path(cmd[2]).parent
+        assert all(Path(p).stat().st_mode & 0o777 == 0o400 for p in cmd[1:3])
+        raise hf_publish.subprocess.TimeoutExpired(cmd, kwargs["timeout"])
+
+    with monkeypatch.context() as patch:
+        patch.setattr(hf_publish.subprocess, "run", timeout)
+        result, = hf_publish.run_pending_hub(state, publisher)
+    assert result["status"] == "apply_unconfirmed" and result["reason"] == "timeout"
+    assert manifest.read_bytes() == raw and obj.read_bytes() == _PAYLOAD
+    assert not list(state.glob(".hub-attempt-*"))
+    assert hf_publish.run_pending_hub(state, publisher)[0]["status"] == "published"
+
+
+def test_verified_receipt_skips_payload_scan_and_publisher(state, monkeypatch):
+    manifest, data, _ = stage(state)
+    archived = receipt(state, manifest, data)
+
+    def unexpected(*args, **kwargs):
+        raise AssertionError("a completed snapshot has no pending payloads")
+
+    monkeypatch.setattr(hf_publish, "_missing_objects", unexpected)
+    for inspect in (True, False):
+        result, = hf_publish.run_pending_hub(state, state / "unused", inspect=inspect)
+        assert result["status"] == "already_published"
+        assert result["receipt"] == str(archived)
