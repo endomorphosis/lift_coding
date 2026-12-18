@@ -118,6 +118,7 @@ def gitlinks(repo, commit):
 
 def check_links(repo, step):
     previous, current = gitlinks(repo, step["base"]), gitlinks(repo, step["commit"])
+    require(previous.keys() <= current.keys(), "publication plan removes an existing gitlink")
     actual = {path: head for path, head in current.items() if previous.get(path) != head}
     expected = {item["path"]: item["commit"] for item in step["links"]}
     require(len(expected) == len(step["links"]) and actual == expected, "changed gitlinks differ from the plan")

@@ -262,3 +262,41 @@ def test_remote_ancestor_advance_at_transport_does_not_publish(tmp_path, monkeyp
     assert "blocker" in outcome
     assert (state / "git-ready" / job / "0.bundle").is_file()
     assert not (state / "git-ready" / job / "published.json").exists()
+
+
+@pytest.mark.parametrize("already_staged", [False, True], ids=["stage", "restore"])
+def test_refuses_undeclared_gitlink_removal(tmp_path, monkeypatch, already_staged):
+    _, child_origin, child_commit = make_repo(tmp_path, "child")
+    parent, parent_origin, _ = make_repo(tmp_path, "parent")
+    registered_path = "external/child"
+    (parent / ".gitmodules").write_text(
+        f'[submodule "child"]\n\tpath = {registered_path}\n\turl = {child_origin}\n'
+    )
+    run(parent, "add", ".gitmodules")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{child_commit},{registered_path}")
+    run(parent, "commit", "-m", "register the child")
+    base = run(parent, "rev-parse", "HEAD")
+    run(parent, "push", "origin", "HEAD:refs/heads/main")
+    run(parent, "update-index", "--force-remove", "--", registered_path)
+    run(parent, "commit", "-m", "drop the gitlink")
+    selected = run(parent, "rev-parse", "HEAD")
+    assert run(parent, "ls-tree", selected, "--", registered_path) == ""
+    steps = [git_step(parent, parent_origin, base, selected)]
+    remote = tmp_path / "parent.git"
+
+    if already_staged:
+        # Reopen a bundle that could have been queued before deletion checks.
+        with monkeypatch.context() as legacy:
+            legacy.setattr(publish, "check_links", lambda *_: None)
+            state, job = stage(tmp_path, steps)
+        (outcome,) = publish.publish_git(state, False)
+        assert run(remote, "rev-parse", "refs/heads/main") == base
+        assert "gitlink" in outcome["blocker"]
+        assert (state / "git-ready" / job / "0.bundle").is_file()
+        assert not (state / "git-ready" / job / "published.json").exists()
+    else:
+        with pytest.raises(publish.PublicationError, match="gitlink"):
+            stage(tmp_path, steps)
+        assert run(remote, "rev-parse", "refs/heads/main") == base
+
+    assert run(remote, "ls-tree", "main", "--", registered_path).split()[2] == child_commit
