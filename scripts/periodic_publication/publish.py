@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Run the shared, durable publication queue for the LegalIR workspace."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import UTC, datetime
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+
+
+HOME = Path(__file__).resolve().parent
+CONFIG = HOME / "config.json"
+OID = re.compile(r"[0-9a-f]{40}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+STAGED_REF = "refs/heads/staged-publication"
+
+
+class PublicationError(Exception):
+    """A publication precondition failed or the remote result is unresolved."""
+
+
+def require(condition, reason):
+    if not condition:
+        raise PublicationError(reason)
+
+
+def json_bytes(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+def read_json(path):
+    def unique(items):
+        result = {}
+        for key, value in items:
+            require(key not in result, "duplicate JSON field")
+            result[key] = value
+        return result
+
+    return json.loads(path.read_bytes(), object_pairs_hook=unique)
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def sync_dir(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def write_report(path, value):
+    with path.open("xb") as stream:
+        stream.write(json_bytes(value))
+        stream.flush()
+        os.fsync(stream.fileno())
+    sync_dir(path.parent)
+
+
+def git(repo, *args, alternates=None):
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
+    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+                "GIT_COMMON_DIR", "GIT_ALTERNATE_OBJECT_DIRECTORIES"):
+        env.pop(key, None)
+    if alternates:
+        env["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = str(alternates)
+    command = ["git", "-C", str(repo), "-c", "pack.threads=1", "-c", "submodule.recurse=false",
+               "-c", "credential.https://github.com.helper=!/usr/bin/gh auth git-credential", *args]
+    try:
+        process = subprocess.run(command, env=env, capture_output=True, timeout=900)
+    except subprocess.TimeoutExpired as error:
+        raise PublicationError(f"git {args[0]} timed out") from error
+    if process.returncode:
+        raise PublicationError(f"git {args[0]} exited {process.returncode}")
+    return process.stdout.decode("utf-8", errors="surrogateescape").strip("\n")
+
+
+def github_origin(value):
+    if value.startswith("git@github.com:"):
+        value = "https://github.com/" + value.split(":", 1)[1]
+    url = urlsplit(value)
+    path = url.path.removesuffix(".git")
+    require(url.scheme == "https" and url.netloc == "github.com" and not url.query and not url.fragment
+            and re.fullmatch(r"/endomorphosis/[A-Za-z0-9_.-]+", path, re.IGNORECASE)
+            and ".." not in path, "expected an owned GitHub origin")
+    return "https://github.com" + path + ".git"
+
+
+def remote_main(repo, origin):
+    response = git(repo, "ls-remote", "--exit-code", origin, "refs/heads/main").split()
+    require(len(response) == 2 and OID.fullmatch(response[0]) and response[1] == "refs/heads/main",
+            "expected one remote main reference")
+    return response[0]
+
+
+def gitlinks(repo, commit):
+    links = {}
+    for row in git(repo, "ls-tree", "--full-tree", "-r", "-z", commit).split("\0"):
+        if row.startswith("160000 commit "):
+            meta, path = row.split("\t", 1)
+            links[path] = meta.split()[2]
+    return links
+
+
+def check_links(repo, step):
+    previous, current = gitlinks(repo, step["base"]), gitlinks(repo, step["commit"])
+    actual = {path: head for path, head in current.items() if previous.get(path) != head}
+    expected = {item["path"]: item["commit"] for item in step["links"]}
+    require(len(expected) == len(step["links"]) and actual == expected, "changed gitlinks differ from the plan")
+
+
+def validate_plan(plan):
+    require(type(plan) is dict and set(plan) == {"schema", "evidence", "steps"}
+            and plan["schema"] == "git-main-publication/v1",
+            "unsupported Git publication manifest")
+    evidence = plan["evidence"]
+    require(set(evidence) == {"path", "sha256"} and Path(evidence["path"]).is_absolute()
+            and DIGEST.fullmatch(evidence["sha256"]), "expected pinned publication evidence")
+    require(type(plan["steps"]) is list and plan["steps"], "expected at least one selected Git step")
+    origins = set()
+    all_origins = {github_origin(step["origin"]) for step in plan["steps"]}
+    for step in plan["steps"]:
+        require(set(step) == {"source", "origin", "base", "commit", "links"}
+                and Path(step["source"]).is_absolute()
+                and OID.fullmatch(step["base"]) and OID.fullmatch(step["commit"])
+                and step["base"] != step["commit"] and type(step["links"]) is list,
+                "invalid Git publication step")
+        origin = github_origin(step["origin"])
+        require(origin not in origins, "one step per Git origin")
+        for link in step["links"]:
+            require(set(link) == {"path", "origin", "commit"} and OID.fullmatch(link["commit"]),
+                    "invalid selected child gitlink")
+            child = github_origin(link["origin"])
+            require(child not in all_origins or child in origins, "publish submodules before their parent")
+        origins.add(origin)
+
+
+def stage_git(state, path):
+    plan = read_json(path)
+    validate_plan(plan)
+    raw = json_bytes(plan)
+    job = hashlib.sha256(raw).hexdigest()
+    ready = state / "git-ready"
+    ready.mkdir(parents=True, exist_ok=True)
+    target = ready / job
+    if target.is_dir():
+        require((target / "plan.json").read_bytes() == raw, "saved Git plan differs")
+        return job
+    with TemporaryDirectory(prefix=".stage-", dir=ready) as temporary:
+        directory = Path(temporary)
+        evidence = Path(plan["evidence"]["path"])
+        require(evidence.is_file() and not evidence.is_symlink(), "expected regular evidence file")
+        frozen = directory / "evidence"
+        with evidence.open("rb") as source, frozen.open("xb") as destination:
+            while block := source.read(1024 * 1024):
+                destination.write(block)
+            destination.flush()
+            os.fsync(destination.fileno())
+        require(digest(frozen) == plan["evidence"]["sha256"], "publication evidence bytes differ")
+        bundle_pins = []
+        with TemporaryDirectory(dir=state, prefix=".pack-") as scratch:
+            packing = Path(scratch)
+            git(packing, "init", "--bare")
+            for index, step in enumerate(plan["steps"]):
+                source = Path(step["source"])
+                require(github_origin(git(source, "remote", "get-url", "--push", "origin"))
+                        == github_origin(step["origin"]), "source origin differs from the selected destination")
+                git(source, "merge-base", "--is-ancestor", step["base"], step["commit"])
+                check_links(source, step)
+                common = Path(git(source, "rev-parse", "--path-format=absolute", "--git-common-dir"))
+                git(packing, "update-ref", STAGED_REF, step["commit"], alternates=common / "objects")
+                bundle = directory / f"{index}.bundle"
+                git(packing, "bundle", "create", str(bundle), STAGED_REF, "^" + step["base"],
+                    alternates=common / "objects")
+                git(source, "bundle", "verify", str(bundle))
+                with bundle.open("rb") as stream:
+                    os.fsync(stream.fileno())
+                bundle_pins.append(digest(bundle))
+        write_report(directory / "plan.json", plan)
+        write_report(directory / "bundle-pins.json", bundle_pins)
+        try:
+            directory.rename(target)
+        except OSError:
+            require((target / "plan.json").read_bytes() == raw, "concurrent Git staging differs")
+        sync_dir(ready)
+    return job
+
+
+def publish_step(job, index, step, inspect, checked):
+    origin = github_origin(step["origin"])
+    before = remote_main(job, origin)
+    if before == step["commit"]:
+        return {"origin": origin, "before": before, "after": before, "status": "already_published"}
+    require(before == step["base"], "origin/main advanced. Reconcile the selected commit on the new base")
+    for link in step["links"]:
+        child = github_origin(link["origin"])
+        require(remote_main(job, child) == link["commit"] or (inspect and checked.get(child) == link["commit"]),
+                "selected child commit is not current on origin/main")
+    bundle = job / f"{index}.bundle"
+    pins = read_json(job / "bundle-pins.json")
+    require(digest(bundle) == pins[index], "staged Git bundle digest differs")
+    if inspect:
+        return {"origin": origin, "before": before, "selected": step["commit"], "status": "ready"}
+    with TemporaryDirectory(prefix=".restore-", dir=job) as temporary:
+        checkout = Path(temporary)
+        git(checkout, "init", "--bare")
+        git(checkout, "fetch", "--no-tags", "--filter=blob:none", "--depth=1", origin,
+            "refs/heads/main:refs/heads/publication-base")
+        require(git(checkout, "rev-parse", "refs/heads/publication-base") == before,
+                "origin/main changed during checkout")
+        git(checkout, "fetch", "--no-tags", str(bundle), f"{STAGED_REF}:{STAGED_REF}")
+        require(git(checkout, "rev-parse", STAGED_REF) == step["commit"], "restored Git commit differs")
+        git(checkout, "merge-base", "--is-ancestor", before, step["commit"])
+        check_links(checkout, step)
+        require(remote_main(checkout, origin) == before, "origin/main changed before push")
+        push_error = None
+        try:
+            git(checkout, "push", "--porcelain", origin, f"{STAGED_REF}:refs/heads/main")
+        except PublicationError as error:
+            push_error = str(error)
+        after = remote_main(checkout, origin)
+        require(after == step["commit"], push_error or "remote readback differs from the selected commit")
+        return {"origin": origin, "before": before, "after": after, "status": "published"}
+
+
+def publish_git(state, inspect):
+    outcomes = []
+    jobs = (state / "git-ready").glob("[0-9a-f]*")
+    for job in sorted(jobs, key=lambda path: (path.stat().st_mtime_ns, path.name)):
+        if not job.is_dir() or not DIGEST.fullmatch(job.name) or (job / "published.json").exists():
+            continue
+        outcome = {"job": job.name, "steps": []}
+        try:
+            plan = read_json(job / "plan.json")
+            validate_plan(plan)
+            require(hashlib.sha256(json_bytes(plan)).hexdigest() == job.name, "staged Git manifest digest differs")
+            require(digest(job / "evidence") == plan["evidence"]["sha256"], "staged publication evidence differs")
+            checked = {}
+            for index, step in enumerate(plan["steps"]):
+                outcome["steps"].append(publish_step(job, index, step, inspect, checked))
+                checked[github_origin(step["origin"])] = step["commit"]
+            if not inspect:
+                write_report(job / "published.json", outcome)
+        except (OSError, ValueError, TypeError, KeyError, PublicationError) as error:
+            outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__
+        outcomes.append(outcome)
+    return outcomes
+
+
+def inventory(workspace):
+    """Find registered worktrees and declared submodules without opening untracked file bodies."""
+    result, pending, seen = [], [workspace], set()
+    while pending:
+        path = pending.pop()
+        try:
+            if Path(git(path, "rev-parse", "--show-toplevel")).resolve() != path.resolve():
+                continue
+            common = Path(git(path, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve()
+            if common in seen:
+                continue
+            seen.add(common)
+            row = {"checkout": str(path)}
+            try:
+                row["origin"] = github_origin(git(path, "remote", "get-url", "--push", "origin"))
+            except PublicationError:
+                row["origin"] = None
+            row["branches"] = git(path, "for-each-ref", "--format=%(objectname) %(refname:short)", "refs/heads").splitlines()
+            row["worktrees"] = git(path, "worktree", "list", "--porcelain").splitlines()
+            row["local_status"] = git(path, "status", "--porcelain", "--ignore-submodules=dirty").splitlines()
+            result.append(row)
+            if (path / ".gitmodules").is_file():
+                children = git(path, "config", "-f", ".gitmodules", "--get-regexp", r"^submodule\..*\.path$").splitlines()
+                for line in children:
+                    child = (path / line.split(None, 1)[1]).resolve()
+                    if child.is_relative_to(workspace):
+                        pending.append(child)
+        except (OSError, ValueError, PublicationError):
+            continue
+    return result
+
+
+def save_inventory(state, workspace):
+    repos = inventory(workspace)
+    raw = json_bytes(repos)
+    sha256 = hashlib.sha256(raw).hexdigest()
+    folder = state / "inventories"
+    folder.mkdir(exist_ok=True)
+    path = folder / f"{sha256}.json"
+    if not path.exists():
+        write_report(path, repos)
+    return {"path": str(path), "sha256": sha256, "repository_stores": len(repos),
+            "owned_origins": len({repo["origin"] for repo in repos if repo["origin"]}),
+            "branch_refs": sum(len(repo["branches"]) for repo in repos),
+            "worktree_entries": sum(line.startswith("worktree ") for repo in repos for line in repo["worktrees"])}
+
+
+def main():
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--state", type=Path, default=HOME / "state")
+    parser.add_argument("--config", type=Path, default=CONFIG)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("stage-git").add_argument("manifest", type=Path)
+    commands.add_parser("run").add_argument("--inspect", action="store_true")
+    args = parser.parse_args()
+    state = args.state.resolve()
+    require(not state.is_relative_to("/tmp"), "publication state requires durable storage")
+    state.mkdir(parents=True, exist_ok=True)
+    with (state / "publication.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("The publication queue already has a running owner.")
+            return
+        if args.command == "stage-git":
+            print(stage_git(state, args.manifest))
+            return
+        from hf_publish import run_pending_hub
+
+        config = read_json(args.config)
+        publisher = Path(config["hub_publisher"])
+        require(digest(publisher) == config["hub_publisher_sha256"], "maintained Hub publisher bytes changed")
+        now = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
+        reports = state / "runs"
+        reports.mkdir(exist_ok=True)
+        report = {"time_utc": now, "inspect": args.inspect,
+                  "github": publish_git(state, args.inspect),
+                  "huggingface": run_pending_hub(Path(config["hub_state"]), publisher, inspect=args.inspect),
+                  "git_inventory": save_inventory(state, Path(config["workspace"]))}
+        path = reports / f"{now}.json"
+        write_report(path, report)
+        print(path)
+
+
+if __name__ == "__main__":
+    main()

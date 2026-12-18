@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconcile the LegalIR publication queue every six hours
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:17:00 UTC
+Persistent=true
+Unit=legalir-periodic-publication.service
+
+[Install]
+WantedBy=timers.target

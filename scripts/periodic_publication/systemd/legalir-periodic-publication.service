@@ -1,0 +1,13 @@
+[Unit]
+Description=Publish staged LegalIR Git and Publicus artifacts
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/codex-recovery/periodic-publication
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=GIT_TERMINAL_PROMPT=0
+Environment=HF_HUB_DISABLE_PROGRESS_BARS=1
+ExecStart=%h/lift_coding/.venv/bin/python %h/codex-recovery/periodic-publication/publish.py run
+UMask=0077
+TimeoutStartSec=2h

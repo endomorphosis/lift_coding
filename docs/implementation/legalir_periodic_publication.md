@@ -1,0 +1,60 @@
+# Recurring LegalIR publication
+
+The host timer reconciles staged work every six hours. It uses the existing
+Publicus artifact publisher for Hugging Face and normal fast-forward pushes
+to each selected GitHub `origin/main`. It reads the Git branch, submodule and
+registered worktree inventory on each cycle. Inventory and attempt receipts
+are stored in the durable publication state.
+
+## Stage files for Hugging Face
+
+Use the existing artifact publisher's `--stage` command with the configured
+`hub_state`. Give it the run's exact manifest and its selected proof-cache
+exports or model checkpoint files. Staging copies and verifies the selected
+bytes before they can enter the periodic run. A worker can stage files from
+a temporary directory before its checkout closes. Preserve the run's original
+qualification and provenance files with the manifest.
+
+The periodic runner uses the existing repo type and Publicus destination from
+the manifest. It retries pending staged artifacts, verifies the published
+file identities, and skips manifests with a matching immutable receipt.
+
+## Stage a Git publication
+
+An agent with a completed integration can stage the exact commit from an
+isolated branch or worktree. Use a `git-main-publication/v1` JSON manifest.
+Its `evidence` contains the absolute path and SHA-256 of the corresponding
+qualification or archive receipt. Each element of `steps` contains the
+absolute Git `source`, its `origin`, the expected remote `base`, the exact
+`commit`, and `links`. Each changed or newly added gitlink has a `path`,
+child `origin`, and pinned child `commit`. Put child steps before the parent.
+Git origins use the project's existing endomorphosis repositories.
+
+```sh
+python publish.py stage-git /absolute/path/to/qualified-publication.json
+python publish.py run --inspect
+```
+
+Staging saves the commit chain and its receipt outside the worker checkout.
+If the original worktree disappears, the publisher restores the selected
+chain in an isolated repository. A changed remote head or child pin is
+reported with the staged bundle intact so the agent can reconcile a new plan.
+Dirty or divergent work stays in the inventory until its owning agent stages
+a commit or a reviewed recovery archive. The runner never commits a worktree
+automatically.
+
+## Host configuration
+
+Put `config.json` beside the installed script or pass `--config`. Set
+`workspace`, `hub_state`, `hub_publisher`, and `hub_publisher_sha256`.
+Keep the state directory durable and private. The runner uses the user's
+existing GitHub and Hugging Face authentication. Copy the supplied user units
+to the user systemd directory and enable `legalir-periodic-publication.timer`.
+Review `state/runs/` for each attempt and `state/git-ready/` for the staged
+Git receipts. The timer persists across a missed run.
+
+```sh
+systemctl --user enable --now legalir-periodic-publication.timer
+systemctl --user start --no-block legalir-periodic-publication.service
+systemctl --user list-timers legalir-periodic-publication.timer
+```
