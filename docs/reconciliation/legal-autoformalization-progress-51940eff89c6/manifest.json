@@ -1,0 +1,34 @@
+{
+  "applied_to_datasets_main": false,
+  "base_commit": "b92d0905da0fc31e504a681a739030472bd690e4",
+  "branch": "integration/counted-next-compiled-prose",
+  "head_commit": "51940eff89c6710bec098829d8a256975273b999",
+  "ordered_commits": [
+    "2325eb9d410214b4f9e6eb2c8a003d9fd6762dcb",
+    "2d1882a0ec7587bd332c9eb89e27da0442ac9408",
+    "51940eff89c6710bec098829d8a256975273b999"
+  ],
+  "patch": {
+    "bytes": 58753,
+    "sha256": "551d4c44d87124b741409c8b2ac8060efaaa58a5a0050fccb69a088492234fb0"
+  },
+  "qualification": {
+    "backup_publisher": {
+      "junit_sha256": "455655f422fdbd3c0a56b02b79beda8391d82e0012d1fd3a73e87bc4659dba51",
+      "tests": 63
+    },
+    "installed_lean_fol": {
+      "junit_sha256": "a1391b69af52fb42185dafa7e6cbd93a3f7d629fed52f9d6cf9e8eff0f8a6acd",
+      "tests": 1
+    },
+    "legacy_incremental": {
+      "junit_sha256": "17e56680c356c5823fbb7f12dbe63c934b7ae9ed6aa6e3221e6856abe6223b5e",
+      "tests": 7
+    },
+    "strict_incremental": {
+      "junit_sha256": "16f25bce270fb316d4fade2b35da90e1106a878840ca932808248df0360c391c",
+      "tests": 9
+    }
+  },
+  "schema": "autoformalization-git-patch-backup/v1"
+}

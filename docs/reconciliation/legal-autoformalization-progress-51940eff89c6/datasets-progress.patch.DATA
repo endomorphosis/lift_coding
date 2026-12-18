@@ -1,0 +1,1101 @@
+From 2325eb9d410214b4f9e6eb2c8a003d9fd6762dcb Mon Sep 17 00:00:00 2001
+From: benjamin barber <starworks5@gmail.com>
+Date: Fri, 18 Dec 2026 07:59:25 +0000
+Subject: [PATCH 1/3] Bind linked labels to authored String hypotheses and
+ retain source review evidence
+
+---
+ .../logic/autoformal/docs/HANDOFF.md          |  34 +++
+ .../guides/legal_source_typed_norm_join_v1.md |  30 +++
+ ...source_typed_norm_join_linked_string_v1.py | 183 +++++++++++++
+ ...source_typed_norm_join_linked_string_v1.py | 240 ++++++++++++++++++
+ 4 files changed, 487 insertions(+)
+ create mode 100644 ipfs_datasets_py/logic/autoformal/legal_source_typed_norm_join_linked_string_v1.py
+ create mode 100644 tests/unit/logic/autoformal/test_legal_source_typed_norm_join_linked_string_v1.py
+
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+index 41eb34a1b..3d5b0901a 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+@@ -1,5 +1,39 @@
+ # Current handoff
+ 
++## Preserve the linked label in an authored hypothesis
++
++The opt-in linked String association replays the original source
++observation and an independently authored typed request. It checks
++the necessary-condition direction, the four typed clause positions
++and their ordered roles, and the same exact String in both consequence
++clauses. The original relational and counted owner stays byte-for-byte
++identical. The final owning run passed 22 cases. The prior run also
++passed all 257 existing join and compact-example cases.
++
++The positive fixture is fictional. The real §6914a passage remains a
++source observation with external-law applicability unresolved. The
++association supplies no accepted meaning, Lean proof, or learning credit.
++
++[API contract](guides/legal_source_typed_norm_join_v1.md#linked-string-correspondence) · [Exact test and source-identity evidence](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/linked-label-join-boundary-D4y6m7Uk/CLOSED-linked-string-hypothesis-software-qualification.json)
++
++## Reopen held source occurrences from the official XML
++
++Of the 60,444 OLRC 119-102 main-section anchors, 50,847 have complete
++source selections and 9,597 remain held. Of the held anchors, 9,480
++carry a status attribute in the original roster. All 70 held solely
++for missing body regions were reopened against the pinned release XML.
++Their immediate children are headings, numbers, notes, or source
++credits. The classification records source structure and leaves
++legal applicability unresolved.
++
++For §2679c, the top-level subsections and the nested form repeat two
++subsection identifiers. Seven pending selections now use separate
++original XML paths and byte ranges. The existing strict selector
++refuses to treat the combined selection as one operative body. The
++complete-source count and the legal admission state are unchanged.
++
++[Held-roster accounting](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/residual-disposition-summary.json) · [Original XML readbacks](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/CLOSED-held-documentary-geometry.json) · [Distinct §2679c selections](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/CLOSED-2679c-separate-repeated-label-source-review.json)
++
+ ## Regenerate the fictional original-parent handoff inputs
+ 
+ The existing D preparation fixture regenerated matching public
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_typed_norm_join_v1.md b/ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_typed_norm_join_v1.md
+index 45ce7bc00..180de8625 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_typed_norm_join_v1.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_typed_norm_join_v1.md
+@@ -91,6 +91,36 @@ statutory norm. Formal norm, lowering, native output for source, graph and
+ review/admission outputs remain null or false; training/evaluation masks remain
+ integer zero. No model, training or native process executes in either join API.
+ 
++## Linked String correspondence
++
++`legal_source_typed_norm_join_linked_string_v1` provides a separate opt-in
++association for a linked source observation and an independently authored
++String hypothesis. The existing relational and counted entry points retain
++their original inputs and producer identities.
++
++Call `prepare_linked_label_typed_hypothesis_v1` with the original source
++bytes, custody bytes, authored String report, authored request bytes and
++reference bytes. Each input has its own expected SHA-256. The reference
++commits to the observation, the source version and the two ordered source
++occurrences. Its four clause entries identify the expected typed path,
++predicate, ordered roles and corresponding source anchor.
++
++The supported hypothesis has two universal Object binders and one
++implication. The antecedent conjoins the external-law scope and treatment
++predicates. The consequent conjoins the bearing and display predicates.
++Both consequent predicates must use the same String, which must match the
++original linked quote byte for byte. The association retains unresolved
++issues on every typed node, including the applicability of the external
++law. Actual modality and applicability remain unset, and authority and
++learning masks remain false or zero.
++
++`validate_linked_label_typed_hypothesis_v1` requires the complete report's
++independent digest and the original inputs. Compute the canonical digest
++with `source_typed_norm_join_sha256` when retaining the original report.
++Validation replays the complete association. The test fixture authors its
++own predicates and roles. The actual §6914a passage remains at source
++observation.
++
+ ## Retained counted engineering qualification and public source review
+ 
+ The [original counted correspondence receipt](../../../../../docs/autoformalization/evidence/legal-ir-counted-source-correspondence-20261021.json) records 158 authored cases: 98 existing relational/source-only controls and 60 counted v2 controls. No phase total is asserted. That frozen campaign used counted producer `72501580...`; its source/native/storage closeouts retain their original scope. It supplies no statutory meaning or complete norm.
+diff --git a/ipfs_datasets_py/logic/autoformal/legal_source_typed_norm_join_linked_string_v1.py b/ipfs_datasets_py/logic/autoformal/legal_source_typed_norm_join_linked_string_v1.py
+new file mode 100644
+index 000000000..55b469e74
+--- /dev/null
++++ b/ipfs_datasets_py/logic/autoformal/legal_source_typed_norm_join_linked_string_v1.py
+@@ -0,0 +1,183 @@
++"""Associate an authored String hypothesis with a pinned linked-label observation."""
++
++from hashlib import sha256
++import json
++from pathlib import Path
++
++
++REQUEST_SCHEMA = "legal-linked-label-typed-hypothesis-reference/v1"
++SCHEMA = "legal-linked-label-typed-hypothesis-association/v1"
++MAX_REFERENCE_BYTES = 16 * 1024
++_SELF = Path(__file__).resolve()
++_SELF_PIN = sha256(_SELF.read_bytes()).hexdigest()
++_BODY = "/root/arguments/0/arguments/0"
++_PREDICATE_ANCHORS = {
++    "scope": "external_scope",
++    "classification": "treatment_clause",
++    "bearing": "label_introduction",
++    "display": "display_phrase",
++}
++_SCOPE_UNRESOLVED = "external_law_applicability_unresolved"
++_STRUCTURE_UNRESOLVED = "authored_correspondence_unverified"
++
++
++def _predicate_layout(report, reference, source_raw, observation, join):
++    """Check one deliberately narrow, independently authored connective layout."""
++    expression = report["typed_expression"]
++    law = expression["root"]
++    join._need(law["kind"] == "forall", "authored outer law binder required")
++    item, = law["arguments"]
++    join._need(item["kind"] == "forall", "authored inner item binder required")
++    law_name = law["binders"][0]["name"]
++    item_name = item["binders"][0]["name"]
++    join._need(law["binders"][0]["sort"]["name"] == item["binders"][0]["sort"]["name"] == "Object",
++               "law and item must be authored Object binders")
++    implication, = item["arguments"]
++    join._need(implication["kind"] == "implies", "authored necessary-only implication required")
++    antecedent, consequent = implication["arguments"]
++    join._need(antecedent["kind"] == consequent["kind"] == "and",
++               "authored antecedent and consequent conjunctions required")
++    expected_nodes = (
++        ("scope", antecedent["arguments"][0], (("variable", law_name),)),
++        ("classification", antecedent["arguments"][1], (("variable", law_name), ("variable", item_name))),
++        ("bearing", consequent["arguments"][0], (("variable", item_name),)),
++        ("display", consequent["arguments"][1], (("variable", item_name),)),
++    )
++    checked = {row["typed_path"]: row for row in report["structural_mapping"]}
++    anchors = {_BODY: "/surface/cue"}
++    literal_symbols = []
++    for index, (name, node, arguments) in enumerate(expected_nodes):
++        path = _BODY + f"/arguments/{index // 2}/arguments/{index % 2}"
++        field = _PREDICATE_ANCHORS[name]
++        clause = reference["clauses"][name]
++        join._keys(clause, {"typed_path", "source_anchor_path", "predicate_symbol", "argument_roles"}, name)
++        join._need(node["kind"] == "predicate" and clause["typed_path"] == path
++                   and clause["source_anchor_path"] == "/surface/" + field
++                   and clause["predicate_symbol"] == node["symbol"]
++                   and clause["argument_roles"] == checked[path]["argument_roles"],
++                   "typed clause path, predicate, ordered roles or source anchor differs: " + name)
++        actual = tuple((child["kind"], child["symbol"]) for child in node["arguments"])
++        if name in ("bearing", "display"):
++            join._need(len(actual) == 2 and actual[1][0] == "constant",
++                       "bearing and display must name the quoted String")
++            literal_symbols.append(actual[1][1])
++            actual = actual[:1]
++            anchors[path + "/arguments/1"] = "/surface/literal_payload"
++        join._need(actual == arguments, "typed predicate argument binding differs: " + name)
++        anchors[path] = clause["source_anchor_path"]
++    join._need(len({node["symbol"] for _, node, _ in expected_nodes}) == 4,
++               "distinct scope, classification, bearing and display predicates required")
++    join._need(literal_symbols[0] == literal_symbols[1],
++               "bearing and display must use the same named String literal")
++    declarations = {symbol["name"]: symbol for symbol in expression["signature"]["symbols"]}
++    literal = declarations[literal_symbols[0]]["metadata"]["literal"]
++    start, end = observation["surface"]["literal_payload"]["utf8_bytes"]
++    join._need(literal.encode("utf-8") == source_raw[start:end], "authored String differs from the exact source quote")
++    return anchors
++
++
++def _ledger(report, observation, anchors, join):
++    regions = observation["regions"]
++    original_anchors = [
++        {"declaration_path": "/surface/" + field,
++         "source_occurrence_cid": regions[int(field == "literal_payload")]["source_occurrence_cid"],
++         **span}
++        for field, span in observation["surface"].items()
++    ]
++    scope = {"anchor_mappings": original_anchors,
++             "scope_declaration": {"unresolved": [{"code": _SCOPE_UNRESOLVED}]}}
++    paths = report["structural_mapping"]
++    rows = []
++    for entry in paths:
++        path = entry["typed_path"]
++        anchor = anchors.get(path)
++        codes = [_STRUCTURE_UNRESOLVED]
++        if anchor == "/surface/external_scope" or path in (_BODY, _BODY + "/arguments/0"):
++            codes.append(_SCOPE_UNRESOLVED)
++        rows.append({"typed_path": path, "source_anchor_paths": [anchor] if anchor else [],
++                     "unresolved_codes": codes,
++                     "disposition": "lexical_hypothesis" if anchor else "introduced_unresolved",
++                     "rationale": "Independently authored syntax and source coordinates remain unreviewed."})
++    request = {"node_correspondences": rows, "introduced_unresolved": [
++        {"code": _STRUCTURE_UNRESOLVED, "affected_typed_paths": [row["typed_path"] for row in rows]}]}
++    return join._checked_correspondences(request, scope, paths)
++
++
++def prepare_linked_label_typed_hypothesis_v1(
++        source_raw, custody_raw, string_report, string_request_raw, reference_raw, *,
++        expected_source_sha256, expected_custody_sha256, expected_string_report_sha256,
++        expected_string_request_sha256, expected_reference_sha256):
++    """Retain an independently authored hypothesis without resolving its external-law scope.
++
++    The reference selects exact source and authored request identities and
++    discloses the intended predicate, ordered roles and anchor for each clause.
++    It supplies correspondence evidence only.
++    """
++    from . import legal_source_typed_norm_join_v1 as join
++
++    reference = join._load(reference_raw, expected_reference_sha256, "linked label reference", MAX_REFERENCE_BYTES)
++    input_pins = {"source_sha256": expected_source_sha256, "custody_sha256": expected_custody_sha256,
++                  "string_request_sha256": expected_string_request_sha256,
++                  "string_report_sha256": expected_string_report_sha256}
++    join._keys(reference, {"schema", "source_version_cid", "source_occurrence_cids",
++                           "observation_sha256", "clauses", *input_pins}, "linked label reference")
++    join._need(reference["schema"] == REQUEST_SCHEMA and all(reference[key] == value for key, value in input_pins.items()),
++               "independently selected linked source or authored request pins differ")
++    join._keys(reference["clauses"], _PREDICATE_ANCHORS, "linked label reference clauses")
++    detached = join._pinned_copy(string_report, expected_string_report_sha256,
++                                 "authored String report", join.MAX_RELATIONAL_REPORT_BYTES)
++    join._load(string_request_raw, expected_string_request_sha256, "authored String request",
++               join.MAX_RELATIONAL_REQUEST_BYTES)
++
++    from . import legal_quoted_relational_source_v1 as quoted
++    from . import legal_relational_string_literals_v1 as literals
++
++    pins = {str(_SELF): _SELF_PIN, str(Path(join.__file__).resolve()): join._SELF_PIN,
++            str(Path(quoted.__file__).resolve()): quoted._SELF_SHA256,
++            str(Path(literals.__file__).resolve()): literals._SELF_PIN}
++    join._check_producer_pins(pins)
++    observed = quoted.inspect_linked_label_surface_v1(
++        source_raw, custody_raw, expected_source_sha256=expected_source_sha256,
++        expected_custody_sha256=expected_custody_sha256)
++    join._need(observed["schema"] == quoted.LINKED_LABEL_SURFACE_PROFILE and observed["status"] == "observed"
++               and reference["source_version_cid"] == observed["source_version_cid"]
++               and reference["source_occurrence_cids"] == [row["source_occurrence_cid"] for row in observed["regions"]]
++               and reference["observation_sha256"] == join._digest(observed, MAX_REFERENCE_BYTES),
++               "independently selected linked observation or occurrences differ")
++    checked = literals.validate_mixed_string_literal_norm_v1(
++        detached, string_request_raw, expected_request_sha256=expected_string_request_sha256,
++        expected_report_sha256=expected_string_report_sha256)
++    for path, digest in checked["producer_pins"].items():
++        join._need(path not in pins or pins[path] == digest, "linked label producers disagree")
++        pins[path] = digest
++    anchors = _predicate_layout(checked, reference, source_raw, observed, join)
++    result = {"schema": SCHEMA, "status": "unreviewed_linked_hypothesis_retained",
++              "input_pins": {**input_pins, "reference_sha256": expected_reference_sha256},
++              "source_observation": observed, "reference": reference,
++              "typed_expression": checked["typed_expression"], "argument_roles": checked["argument_roles"],
++              "unresolved_codes": [_SCOPE_UNRESOLVED, _STRUCTURE_UNRESOLVED],
++              "provenance_ledger": _ledger(checked, observed, anchors, join),
++              "applicability": None, "selected_external_law": None, "modality": None,
++              "authority": dict.fromkeys(join.AUTHORITY, False), "training_mask": 0, "evaluation_gold_mask": 0,
++              "producer_pins": pins}
++    raw = join._wire(result, join.MAX_REPORT_BYTES)
++    join._check_producer_pins(pins)
++    join._need(join._digest(string_report, join.MAX_RELATIONAL_REPORT_BYTES) == expected_string_report_sha256,
++               "offered authored String report changed during replay")
++    return json.loads(raw)
++
++
++def validate_linked_label_typed_hypothesis_v1(report, *original_inputs, expected_report_sha256, **pins):
++    """Validate the independently pinned complete association by fresh replay."""
++    from . import legal_source_typed_norm_join_v1 as join
++
++    detached = join._pinned_copy(report, expected_report_sha256, "linked label hypothesis", join.MAX_REPORT_BYTES)
++    replayed = prepare_linked_label_typed_hypothesis_v1(*original_inputs, **pins)
++    join._need(join._wire(detached, join.MAX_REPORT_BYTES) == join._wire(replayed, join.MAX_REPORT_BYTES),
++               "linked label hypothesis differs from complete original replay")
++    join._need(join._digest(report, join.MAX_REPORT_BYTES) == expected_report_sha256,
++               "offered linked label hypothesis changed during replay")
++    return replayed
++
++
++__all__ = ["prepare_linked_label_typed_hypothesis_v1", "validate_linked_label_typed_hypothesis_v1"]
+diff --git a/tests/unit/logic/autoformal/test_legal_source_typed_norm_join_linked_string_v1.py b/tests/unit/logic/autoformal/test_legal_source_typed_norm_join_linked_string_v1.py
+new file mode 100644
+index 000000000..b9cd53159
+--- /dev/null
++++ b/tests/unit/logic/autoformal/test_legal_source_typed_norm_join_linked_string_v1.py
+@@ -0,0 +1,240 @@
++"""Fictional, declaration-only controls for the linked label association."""
++
++from copy import deepcopy
++from hashlib import sha256
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++import pytest
++
++from ipfs_datasets_py.logic.autoformal import corpus_contracts as contracts
++from ipfs_datasets_py.logic.autoformal import legal_quoted_relational_source_v1 as quoted
++from ipfs_datasets_py.logic.autoformal import legal_relational_string_literals_v1 as strings
++from ipfs_datasets_py.logic.autoformal import legal_source_typed_norm_join_linked_string_v1 as subject
++from ipfs_datasets_py.logic.syntax_core import ast, signatures
++
++
++CHAPEAU = (
++    "For purposes of any provision of law which requires the labeling of specimens, "
++    "cradle casing shall be treated as lawfully labeled only if it bears the following "
++    "statement, prominently displayed:"
++)
++LABEL = "ÉCO—only if ready; «NÓRTH»"
++BODY = "/root/arguments/0/arguments/0"
++CLAUSES = (
++    ("scope", "ScopeForSpecimens", ["law"], "external_scope", 0, 0),
++    ("classification", "ClassifiedAsLabeled", ["law", "item"], "treatment_clause", 0, 1),
++    ("bearing", "BearsExactLabel", ["item", "label"], "label_introduction", 1, 0),
++    ("display", "LabelDisplayedProminently", ["item", "label"], "display_phrase", 1, 1),
++)
++
++
++def sha(raw):
++    return sha256(raw).hexdigest()
++
++
++def wire(value):
++    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
++
++
++def source_inputs():
++    parts = (CHAPEAU, f"“{LABEL}”.\n")
++    source = "".join(parts).encode()
++    selections = []
++    c, b = 12, 14
++    for part, element, xml_start, xml_end in zip(parts, ("chapeau", "level"), (90, 400), (400, 500), strict=True):
++        raw = part.encode()
++        selections.append({
++            "document_index": 0, "child_path": [{"element": element, "xml_start_byte": xml_start}],
++            "xml_start_byte": xml_start, "xml_end_byte": xml_end,
++            "start_char": c, "end_char": c + len(part), "start_utf8": b, "end_utf8": b + len(raw),
++            "text_sha256": sha(raw), "source_occurrence_cid": contracts.cid_for_dag_json({"fictional_piece": element}),
++        })
++        c, b = c + len(part), b + len(raw)
++    custody = {"schema": "legal-olrc-uslm-source-review-custody/v1", "documents": [
++        {"source_version_cid": contracts.cid_for_dag_json({"fictional_source": "linked label"}),
++         "xml_start_byte": 50, "xml_end_byte": 580}], "selections": selections}
++    return source, wire(custody)
++
++
++def typed_inputs(change=None):
++    obj, text = signatures.LogicSort("Object"), signatures.LogicSort("String")
++    checked = [(name, symbol, tuple(obj if role != "label" else text for role in roles), list(roles))
++               for name, symbol, roles, _, _, _ in CLAUSES
++               if (name, change) not in (("scope", "omit_scope"), ("display", "omit_display"))]
++    nodes = {}
++    for name, symbol, _domain, roles in checked:
++        variables = [role for role in roles if role != "label"]
++        if name == "classification" and change == "swap_arguments":
++            variables.reverse()
++        arguments = [ast.mk_variable(f"fixture:{name}:argument:{i}", var, obj) for i, var in enumerate(variables)]
++        if "label" in roles:
++            constant = "alternateLabel" if change == "different_literal_name" and name == "display" else "requiredLabel"
++            arguments.append(ast.mk_constant(f"fixture:{name}:literal", constant, text))
++        nodes[name] = ast.mk_predicate(f"fixture:{name}", symbol, arguments)
++    scope = nodes.get("scope")
++    display = nodes.get("display")
++    bearing = nodes["bearing"]
++    antecedent = ast.mk_and("fixture:antecedent", scope, nodes["classification"]) if scope else nodes["classification"]
++    consequent = (ast.mk_and("fixture:consequent", display, bearing) if change == "swap_display" else
++                  ast.mk_and("fixture:consequent", bearing, display) if display else bearing)
++    if change == "converse":
++        antecedent, consequent = consequent, antecedent
++    root = ast.mk_forall("fixture:law", [ast.Binder("law", obj)],
++        ast.mk_forall("fixture:item", [ast.Binder("item", obj)],
++            ast.mk_implies("fixture:necessary", antecedent, consequent)))
++    constant_names = ["requiredLabel", "alternateLabel"] if change == "different_literal_name" else ["requiredLabel"]
++    content = LABEL.replace("É", "E\u0301") if change == "other_quote" else LABEL
++    declarations = [signatures.declare_predicate(symbol, domain) for _, symbol, domain, _ in checked]
++    declarations.extend(signatures.SymbolDeclaration(
++        name, signatures.SymbolKind.CONSTANT, range=text, metadata={"literal": content})
++        for name in constant_names)
++    signature = signatures.LogicSignature("fixture:signature", family="tdfol", profile="tdfol_default",
++        sorts=(obj, signatures.LogicSort("EventFrame"), signatures.LogicSort("TimeFrame"), text),
++        symbols=tuple(declarations))
++    roles = [{"symbol": symbol, "roles": list(reversed(roles)) if name == "classification" and change == "swap_roles"
++              else roles} for name, symbol, _, roles in checked]
++    raw = wire({"schema": strings.mixed.MIXED_REQUEST_SCHEMA, "profile": strings.MIXED_STRING_LITERAL_PROFILE,
++                "interpretation_status": "authored_unreviewed_declaration", "source_binding": None,
++                "expression": ast.TypedExpression("fixture:expression", root, signature).to_dict(),
++                "argument_roles": roles})
++    return strings.prepare_mixed_string_literal_norm_v1(raw, expected_request_sha256=sha(raw)), raw
++
++
++def inputs(change=None):
++    source, custody = source_inputs()
++    report, raw = typed_inputs(change)
++    source_sha, custody_sha = sha(source), sha(custody)
++    observation = quoted.inspect_linked_label_surface_v1(
++        source, custody, expected_source_sha256=source_sha, expected_custody_sha256=custody_sha)
++    assert observation["status"] == "observed"
++    reference = {
++        "schema": subject.REQUEST_SCHEMA, "source_sha256": source_sha, "custody_sha256": custody_sha,
++        "observation_sha256": sha(wire(observation)), "source_version_cid": observation["source_version_cid"],
++        "source_occurrence_cids": [row["source_occurrence_cid"] for row in observation["regions"]],
++        "string_request_sha256": sha(raw), "string_report_sha256": sha(wire(report)),
++        "clauses": {name: {"typed_path": BODY + f"/arguments/{side}/arguments/{index}",
++                           "source_anchor_path": "/surface/" + field, "predicate_symbol": symbol,
++                           "argument_roles": roles} for name, symbol, roles, field, side, index in CLAUSES},
++    }
++    return (source, custody, report, raw), reference
++
++
++def prepare(data, reference, **changes):
++    reference_raw = wire(reference)
++    pins = {"expected_" + key: reference[key]
++            for key in ("source_sha256", "custody_sha256", "string_request_sha256", "string_report_sha256")}
++    pins["expected_reference_sha256"] = sha(reference_raw)
++    return subject.prepare_linked_label_typed_hypothesis_v1(*data, reference_raw, **(pins | changes))
++
++
++def test_hypothesis_retains_exact_association_and_explicit_unresolved_scope():
++    data, reference = inputs()
++    result = prepare(data, reference)
++    assert result["status"] == "unreviewed_linked_hypothesis_retained"
++    assert result["authority"] and not any(result["authority"].values())
++    assert result["applicability"] is result["selected_external_law"] is result["modality"] is None
++    assert result["training_mask"] == result["evaluation_gold_mask"] == 0
++    observed = result["source_observation"]
++    assert observed["request_utf8"] is None and observed["training_eligible"] is False
++    ledger = {row["typed_path"]: row for row in result["provenance_ledger"]}
++    assert list(ledger) == [row["typed_path"] for row in data[2]["structural_mapping"]]
++    for name, clause in reference["clauses"].items():
++        evidence = ledger[clause["typed_path"]]
++        assert evidence["argument_roles"] == clause["argument_roles"]
++        assert evidence["source_anchor_paths"] == [clause["source_anchor_path"]]
++        assert evidence["source_anchors"][0]["source_occurrence_cid"] == observed["regions"][0]["source_occurrence_cid"]
++    assert "external_law_applicability_unresolved" in ledger[reference["clauses"]["scope"]["typed_path"]]["unresolved_codes"]
++    strings_ = [row for row in ledger.values() if row["kind"] == "constant"]
++    assert len(strings_) == 2 and all(row["literal_symbol"] == "requiredLabel" for row in strings_)
++    for row in strings_:
++        anchor, = row["source_anchors"]
++        assert anchor["source_occurrence_cid"] == observed["regions"][1]["source_occurrence_cid"]
++        start, end = anchor["utf8_bytes"]
++        assert data[0][start:end] == LABEL.encode()
++
++
++@pytest.mark.parametrize(("damage", "reason"), [
++    ("omit_scope", "antecedent and consequent conjunctions"),
++    ("omit_display", "antecedent and consequent conjunctions"),
++    ("converse", "predicate, ordered roles or source anchor differs"),
++    ("swap_arguments", "typed predicate argument binding differs"),
++    ("swap_roles", "predicate, ordered roles or source anchor differs"),
++    ("swap_display", "predicate, ordered roles or source anchor differs"),
++    ("other_quote", "exact source quote"),
++    ("different_literal_name", "same named String literal"),
++])
++def test_resealed_authored_reports_cannot_change_the_reference_selected_shape(damage, reason):
++    with pytest.raises(ValueError, match=reason):
++        prepare(*inputs(damage))
++
++
++@pytest.mark.parametrize("damage", ["swapped_anchor", "path", "occurrence", "observation", "unpaired"])
++def test_resealed_reference_cannot_reassign_clauses_or_source_anchors(damage):
++    data, reference = inputs()
++    if damage == "swapped_anchor":
++        reference["clauses"]["display"]["source_anchor_path"] = "/surface/literal_payload"
++    elif damage == "path":
++        reference["clauses"]["bearing"]["typed_path"] = reference["clauses"]["display"]["typed_path"]
++    elif damage == "occurrence":
++        reference["source_occurrence_cids"].reverse()
++    elif damage == "observation":
++        reference["observation_sha256"] = "0" * 64
++    else:
++        custody = json.loads(data[1])
++        custody["selections"][0]["end_utf8"] -= 1
++        custody_raw = wire(custody)
++        reference["custody_sha256"] = sha(custody_raw)
++        data = (data[0], custody_raw, *data[2:])
++    with pytest.raises(ValueError, match="source anchor|occurrences differ|selections must be .*adjacent"):
++        prepare(data, reference)
++
++
++@pytest.mark.parametrize("pin", ["source", "custody", "string_request", "string_report", "reference"])
++def test_every_input_pin_is_independent(pin):
++    with pytest.raises(ValueError, match="pin differs|pins differ"):
++        data, reference = inputs()
++        prepare(data, reference, **{f"expected_{pin}_sha256": "0" * 64})
++
++
++def test_validation_replays_and_rejects_a_resealed_applicability_claim():
++    data, reference = inputs()
++    result = prepare(data, reference)
++    reference_raw = wire(reference)
++    inputs_ = (*data, reference_raw)
++    pins = {"expected_" + key: reference[key]
++            for key in ("source_sha256", "custody_sha256", "string_request_sha256", "string_report_sha256")}
++    pins["expected_reference_sha256"] = sha(reference_raw)
++    assert subject.validate_linked_label_typed_hypothesis_v1(
++        result, *inputs_, expected_report_sha256=sha(wire(result)), **pins) == result
++    changed = deepcopy(result)
++    changed["selected_external_law"] = "invented selection"
++    with pytest.raises(ValueError, match="differs from complete original replay"):
++        subject.validate_linked_label_typed_hypothesis_v1(
++            changed, *inputs_, expected_report_sha256=sha(wire(changed)), **pins)
++
++
++def test_linked_hypothesis_never_inherits_a_claim_from_the_reused_join_owner(monkeypatch):
++    from ipfs_datasets_py.logic.autoformal import legal_source_typed_norm_join_v1 as older_join
++
++    monkeypatch.setitem(older_join.AUTHORITY, "accepted", True)
++    assert prepare(*inputs())["authority"]["accepted"] is False
++
++
++def test_linked_hypothesis_public_import_does_not_load_operation_owners():
++    code = """
++import importlib.util, sys
++class Deny:
++    def find_spec(self, name, *args):
++        assert name.split('.')[0] not in ('ipfs_datasets_py', 'torch', 'numpy', 'pyarrow', 'requests')
++sys.meta_path.insert(0, Deny())
++spec = importlib.util.spec_from_file_location('linked_hypothesis', sys.argv[1])
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++assert len(module.__all__) == 2
++"""
++    child = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", code, str(Path(subject.__file__))],
++                           capture_output=True, text=True, check=False, timeout=10)
++    assert child.returncode == 0, child.stderr
+-- 
+2.43.0
+
+
+From 2d1882a0ec7587bd332c9eb89e27da0442ac9408 Mon Sep 17 00:00:00 2001
+From: benjamin barber <starworks5@gmail.com>
+Date: Fri, 18 Dec 2026 08:03:34 +0000
+Subject: [PATCH 2/3] Publish incremental Lean cache only after strict build
+ checks close
+
+---
+ .../logic/autoformal/docs/HANDOFF.md          | 14 ++++
+ .../autoformal/legal_corpus_incremental.py    | 73 +++++++++++++------
+ .../test_legal_corpus_incremental.py          |  4 +-
+ 3 files changed, 68 insertions(+), 23 deletions(-)
+
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+index 3d5b0901a..8ab6f6c33 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+@@ -1,5 +1,19 @@
+ # Current handoff
+ 
++## Delay incremental cache publication until validation closes
++
++Strict parent and reviewed incremental builds retain compiler diagnostics
++first. After the final input and policy checks, they reopen the exact
++project, compiled modules and logs, then write the cache and receipt.
++A write, readback or operation-deadline failure removes the incomplete
++records created by that attempt and retains the diagnostic files.
++
++Nine selected parent and reviewed incremental cases and seven existing
++compatibility cases passed. Both deadline controls now check that the
++cache and receipt are absent when the operation fails to close.
++
++[Strict incremental JUnit](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/strict-publication.xml) · [Compatibility JUnit](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/legacy-publication.xml)
++
+ ## Preserve the linked label in an authored hypothesis
+ 
+ The opt-in linked String association replays the original source
+diff --git a/ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py b/ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py
+index 45693d0c2..246268ca1 100644
+--- a/ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py
++++ b/ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py
+@@ -931,21 +931,19 @@ def _build_incremental_corpus(preparation, *, candidate_inputs=None, component_i
+         observed = shared.joint_owner._read_files(output / "compiled", set(compiled), maximum_files=shared.MAX_REVIEWED_PRESERVATION_MODULES if reviewed else 34)
+         if observed != compiled:
+             _fail("retained parent compiler artifacts differ on exact readback")
+-    for name, raw in (("cache.json", cache_raw), ("toolchain-closure.jsonl", closure_raw),
+-                      ("module-executions.jsonl", observation_raw)):
++    diagnostic_evidence = (("toolchain-closure.jsonl", closure_raw), ("module-executions.jsonl", observation_raw))
++    retained_evidence = diagnostic_evidence if strict else (("cache.json", cache_raw), *diagnostic_evidence)
++    for name, raw in retained_evidence:
+         if strict:
+             _deadline(operation_deadline, cancellation)
+         with (output / name).open("xb") as stream:
+             stream.write(raw)
+         if (output / name).read_bytes() != raw:
+             _fail("retained native build evidence differs on readback")
+-    # Publish the receipt only after all referenced compiler evidence exists.
+-    if strict:
+-        _deadline(operation_deadline, cancellation)
+     receipt_raw = canonical_dag_json_bytes(receipt)
++    closed_receipt = receipt
+     if realization_fence is not None:
+-        # All extensible serialization/writes have completed. Replay original
+-        # caller inputs once more before publishing the detached receipt.
++        # Replay the selected inputs before committing the detached receipt.
+         final_checked = replay(preparation)
+         if contract_fence is not None:
+             contract_fence()
+@@ -961,21 +959,54 @@ def _build_incremental_corpus(preparation, *, candidate_inputs=None, component_i
+         closed_receipt = json.loads(receipt_raw)
+         _deadline(operation_deadline, cancellation)
+         realization_fence()
+-        # Do not re-enter caller cancellation after the final input/policy fence.
+-        _deadline(operation_deadline, None)
+-    with (output / "build-receipt.json").open("xb") as stream:
+-        stream.write(receipt_raw)
+-    if (output / "build-receipt.json").read_bytes() != receipt_raw:
+-        _fail("retained native build receipt differs on readback")
+-    if realization_fence is not None:
+-        _deadline(operation_deadline, None)
+-        # No caller callback follows the final input/policy fence.
+-        return closed_receipt
+-    if strict:
++    elif strict:
+         _deadline(operation_deadline, cancellation)
+-    if reviewed:
+-        _reviewed_policy(**_reviewed_identity_keywords(instance_identity_profile))
+-    return receipt
++        if reviewed:
++            _reviewed_policy(**_reviewed_identity_keywords(instance_identity_profile))
++
++    if not strict:
++        with (output / "build-receipt.json").open("xb") as stream:
++            stream.write(receipt_raw)
++        if (output / "build-receipt.json").read_bytes() != receipt_raw:
++            _fail("retained native build receipt differs on readback")
++        return receipt
++
++    # All caller checks are complete. Reopen the retained evidence before the
++    # two final records, then finish publication without re-entering callbacks.
++    expected_project = {name: body.encode("utf-8") for name, body in checked.files}
++    expected_project[shared.joint_owner.MANIFEST_FILE] = checked.manifest_json.encode("utf-8")
++    if shared.joint_owner._read_files(output / "project", set(expected_project),
++            maximum_files=shared.MAX_FILES) != expected_project:
++        _fail("retained parent compiler project differs on final readback")
++    if shared.joint_owner._read_files(output / "compiled", set(compiled),
++            maximum_files=shared.MAX_REVIEWED_PRESERVATION_MODULES if reviewed else 34) != compiled:
++        _fail("retained parent compiler artifacts differ on final readback")
++    if any((output / name).read_bytes() != raw for name, raw in diagnostic_evidence):
++        _fail("retained native build evidence differs on final readback")
++    _deadline(operation_deadline, None)
++    opened_final_records = {}
++    try:
++        for name, raw in (("cache.json", cache_raw), ("build-receipt.json", receipt_raw)):
++            path = output / name
++            with path.open("xb") as stream:
++                info = os.fstat(stream.fileno())
++                opened_final_records[path] = (info.st_dev, info.st_ino)
++                stream.write(raw)
++            if path.read_bytes() != raw:
++                _fail("retained native publication differs on readback")
++        _deadline(operation_deadline, None)
++    except BaseException as error:
++        for path, identity in reversed(tuple(opened_final_records.items())):
++            try:
++                info = path.stat(follow_symlinks=False)
++                if (info.st_dev, info.st_ino) == identity:
++                    path.unlink()
++            except FileNotFoundError:
++                pass
++            except OSError as cleanup_error:
++                error.add_note(f"could not remove incomplete incremental record: {cleanup_error}")
++        raise
++    return closed_receipt
+ 
+ 
+ def build_incremental_shared_corpus(preparation, *, candidate_inputs, expected_population, toolchain,
+diff --git a/tests/unit/logic/autoformal/test_legal_corpus_incremental.py b/tests/unit/logic/autoformal/test_legal_corpus_incremental.py
+index 113ee27df..ae069321c 100644
+--- a/tests/unit/logic/autoformal/test_legal_corpus_incremental.py
++++ b/tests/unit/logic/autoformal/test_legal_corpus_incremental.py
+@@ -3486,8 +3486,8 @@ def test_realization_incremental_final_receipt_cannot_return_after_operation_dea
+             build_reviewed_incremental_realization_v1(
+                 runtime, control, name, operation_timeout_seconds=60)
+         assert reached == [boundary]
+-        if boundary == "final-policy-fence":
+-            assert not receipt_path.exists()
++        assert not receipt_path.exists()
++        assert not (receipt_path.parent / "cache.json").exists()
+     assert runtime["compiler"].calls
+ 
+ 
+-- 
+2.43.0
+
+
+From 51940eff89c6710bec098829d8a256975273b999 Mon Sep 17 00:00:00 2001
+From: benjamin barber <starworks5@gmail.com>
+Date: Fri, 18 Dec 2026 08:11:49 +0000
+Subject: [PATCH 3/3] Schedule verified GitHub and Hugging Face progress
+ backups
+
+---
+ .../logic/autoformal/docs/HANDOFF.md          |  35 ++-
+ .../autoformalization-progress-backup.service |  12 +
+ .../autoformalization-progress-backup.timer   |   9 +
+ .../backup_autoformalization_progress.py      | 218 ++++++++++++++++++
+ .../test_backup_autoformalization_progress.py |  70 ++++++
+ 5 files changed, 343 insertions(+), 1 deletion(-)
+ create mode 100644 scripts/ops/legal_ir/autoformalization-progress-backup.service
+ create mode 100644 scripts/ops/legal_ir/autoformalization-progress-backup.timer
+ create mode 100644 scripts/ops/legal_ir/backup_autoformalization_progress.py
+ create mode 100644 tests/unit/logic/autoformal/test_backup_autoformalization_progress.py
+
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+index 8ab6f6c33..879d3fb9a 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+@@ -1,5 +1,35 @@
+ # Current handoff
+ 
++## Publish sealed progress on a recurring schedule
++
++The user timer `autoformalization-progress-backup.timer` checks the durable
++publication outbox at 00:00, 06:00, 12:00 and 18:00 UTC. A missed calendar run
++can catch up after a reboot. The worker uses the existing GitHub publication
++lock and writes a receipt only after checking the selected remote ref or
++Hugging Face revision. Its first run verified a two-record Lean cache and
++the two optimizer-bearing checkpoints from the fictional quoted-rule fit.
++
++An integration owner can place a sealed JSON request in the outbox's
++`ready` directory by atomic rename. A GitHub request contains
++`kind: "github"`, a configured `repository` key, the full `commit`, and
++`ref: "refs/heads/main"` or a named backup ref under
++`refs/heads/backup/legal-autoformalization/`. Main requires a normal
++fast-forward, and a changed parent gitlink requires the exact child commit
++on the child's main first. Divergence returns a held result and leaves
++the selected commit available for reconciliation.
++
++A Hugging Face request contains `kind: "huggingface"`, `repo_type`,
++`release`, and the existing byte-pinned IR publication `plan`.
++Use a unique release and include its manifest and the exact approved
++artifacts beneath `releases/<release>/`. The established destinations are
++`Publicus/autoformalization-artifacts` for a proof cache and
++`Publicus/legal-ir-autoencoder` for model and optimizer checkpoints.
++Pending agent work stays in its worktree until its owner seals an exact
++commit or artifact bundle. Successful request receipts are retained in
++`published`, keyed by request SHA-256.
++
++[Worker and systemd units](../../../../scripts/ops/legal_ir/) · [Verified publication receipts](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/publication-outbox/published)
++
+ ## Delay incremental cache publication until validation closes
+ 
+ Strict parent and reviewed incremental builds retain compiler diagnostics
+@@ -11,8 +41,11 @@ records created by that attempt and retains the diagnostic files.
+ Nine selected parent and reviewed incremental cases and seven existing
+ compatibility cases passed. Both deadline controls now check that the
+ cache and receipt are absent when the operation fails to close.
++One installed Lean 4.34.1 FOL case also passed. It checked a cold
++compilation, a warm build with zero compiler calls, an affected build,
++and equality with a clean build.
+ 
+-[Strict incremental JUnit](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/strict-publication.xml) · [Compatibility JUnit](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/legacy-publication.xml)
++[Strict incremental JUnit](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/strict-publication.xml) · [Compatibility JUnit](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/legacy-publication.xml) · [Installed Lean JUnit](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/installed-publication.xml)
+ 
+ ## Preserve the linked label in an authored hypothesis
+ 
+diff --git a/scripts/ops/legal_ir/autoformalization-progress-backup.service b/scripts/ops/legal_ir/autoformalization-progress-backup.service
+new file mode 100644
+index 000000000..e31955665
+--- /dev/null
++++ b/scripts/ops/legal_ir/autoformalization-progress-backup.service
+@@ -0,0 +1,12 @@
++[Unit]
++Description=Publish sealed legal autoformalization backups
++
++[Service]
++Type=oneshot
++UMask=0077
++Environment=PYTHONDONTWRITEBYTECODE=1
++Environment=GIT_TERMINAL_PROMPT=0
++Environment=PATH=/usr/local/bin:/usr/bin:/bin:%h/.local/bin
++EnvironmentFile=%h/.config/autoformalization-progress-backup.env
++ExecStart=%h/.local/bin/python %h/.local/share/autoformalization-progress-backup/scripts/ops/legal_ir/backup_autoformalization_progress.py --state ${BACKUP_STATE} --github-lock ${BACKUP_GITHUB_LOCK} --execute
++TimeoutStartSec=45min
+diff --git a/scripts/ops/legal_ir/autoformalization-progress-backup.timer b/scripts/ops/legal_ir/autoformalization-progress-backup.timer
+new file mode 100644
+index 000000000..399dafac3
+--- /dev/null
++++ b/scripts/ops/legal_ir/autoformalization-progress-backup.timer
+@@ -0,0 +1,9 @@
++[Unit]
++Description=Run the legal autoformalization backup every six hours
++
++[Timer]
++OnCalendar=*-*-* 00,06,12,18:00:00 UTC
++Persistent=true
++
++[Install]
++WantedBy=timers.target
+diff --git a/scripts/ops/legal_ir/backup_autoformalization_progress.py b/scripts/ops/legal_ir/backup_autoformalization_progress.py
+new file mode 100644
+index 000000000..5a0ae0315
+--- /dev/null
++++ b/scripts/ops/legal_ir/backup_autoformalization_progress.py
+@@ -0,0 +1,218 @@
++#!/usr/bin/env python3
++"""Publish sealed project snapshots from a durable, single-writer outbox."""
++
++import argparse
++import fcntl
++import hashlib
++import importlib.util
++import json
++import os
++import re
++import subprocess
++from datetime import datetime, timezone
++from pathlib import Path
++
++
++GITHUB = "https://github.com/endomorphosis/"
++HUB_REPOS = {"model": "Publicus/legal-ir-autoencoder",
++             "dataset": "Publicus/autoformalization-artifacts"}
++MAIN = "refs/heads/main"
++BACKUP_PREFIX = "refs/heads/backup/legal-autoformalization/"
++COMMIT = re.compile(r"[0-9a-f]{40}")
++MAX_REQUEST_BYTES = 1024 * 1024
++
++
++class Deferred(ValueError):
++    """A request still needs a publication prerequisite."""
++
++
++def digest(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def read_request(path):
++    with path.open("rb") as stream:
++        raw = stream.read(MAX_REQUEST_BYTES + 1)
++    if len(raw) > MAX_REQUEST_BYTES:
++        raise ValueError("outbox request exceeds size bound")
++    return raw
++
++
++def git(repository, *args, check=True):
++    return subprocess.run(
++        ["git", "--no-optional-locks", "-C", repository, *args],
++        capture_output=True, text=True, errors="surrogateescape",
++        check=check, timeout=600,
++        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1",
++             "GIT_NO_LAZY_FETCH": "1"},
++    )
++
++
++def remote_tip(repository, url, ref):
++    rows = git(repository, "ls-remote", "--refs", url, ref).stdout.splitlines()
++    if not rows:
++        return None
++    commit, actual_ref = rows[0].split("\t", 1)
++    if len(rows) != 1 or actual_ref != ref or not COMMIT.fullmatch(commit):
++        raise ValueError("unexpected GitHub ref advertisement")
++    return commit
++
++
++def is_ancestor(repository, old, new):
++    return git(repository, "merge-base", "--is-ancestor", old, new, check=False).returncode == 0
++
++
++def gitlinks(repository, commit):
++    output = git(repository, "ls-tree", "-rz", commit).stdout
++    return {path: row.split()[2] for record in output.split("\0") if record
++            for row, path in (record.split("\t", 1),) if row.startswith("160000 commit ")}
++
++
++def github(job, repositories, execute):
++    repo = repositories[job["repository"]]
++    worktree, url = repo["path"], repo["url"]
++    commit, ref = job["commit"], job["ref"]
++    if not re.fullmatch(re.escape(GITHUB) + r"[A-Za-z0-9_.-]+", url):
++        raise ValueError("destination is outside the project GitHub account")
++    if not COMMIT.fullmatch(commit) or git(worktree, "cat-file", "-t", commit).stdout.strip() != "commit":
++        raise ValueError("an exact local commit is required")
++    if ref != MAIN and not re.fullmatch(re.escape(BACKUP_PREFIX) + r"[a-z0-9][a-z0-9-]{0,100}", ref):
++        raise ValueError("ref must be main or a named backup")
++    current = remote_tip(worktree, url, ref)
++    if current == commit or (ref == MAIN and current and is_ancestor(worktree, commit, current)):
++        return {"status": "verified", "remote_ref": ref, "remote_commit": current}
++    if ref == MAIN:
++        if current is None or not is_ancestor(worktree, current, commit):
++            raise Deferred("main needs reconciliation with the current GitHub tip")
++        before = gitlinks(worktree, current)
++        for path, child_commit in gitlinks(worktree, commit).items():
++            if before.get(path) == child_commit:
++                continue
++            child = repositories.get(repo.get("submodules", {}).get(path))
++            if not child or remote_tip(child["path"], child["url"], MAIN) != child_commit:
++                raise Deferred(f"publish the exact child main commit first for {path}")
++    elif current is not None:
++        raise Deferred("the immutable backup ref already names a different commit")
++    if not execute:
++        return {"status": "ready", "remote_ref": ref, "candidate": commit}
++    push = git(worktree, "push", "--porcelain", "--no-follow-tags", "--recurse-submodules=no",
++               url, f"{commit}:{ref}", check=False)
++    seen = remote_tip(worktree, url, ref)
++    if seen != commit and not (ref == MAIN and seen and is_ancestor(worktree, commit, seen)):
++        raise Deferred(f"Git push not verified (exit {push.returncode})")
++    return {"status": "verified", "remote_ref": ref, "remote_commit": seen}
++
++
++class ExistingHubRepository:
++    """Adapt the existing byte-pinned publisher to an existing model or dataset."""
++
++    def __init__(self, api, repo_type):
++        self.api, self.repo_type = api, repo_type
++
++    def model_info(self, repo_id, **kwargs):
++        return self.api.repo_info(repo_id, repo_type=self.repo_type, **kwargs)
++
++    def create_repo(self, *args, **kwargs):
++        raise Deferred("the configured Hub repository must already exist")
++
++    def create_commit(self, repo_id, *, repo_type, **kwargs):
++        return self.api.create_commit(repo_id, repo_type=self.repo_type, **kwargs)
++
++
++def load_hub_publisher():
++    path = (Path(__file__).resolve().parents[3] /
++            "ipfs_datasets_py/logic/formalization/autoencoder/ir_model_hub_publish.py")
++    spec = importlib.util.spec_from_file_location("ir_backup_hub_publisher", path)
++    if spec is None or spec.loader is None:
++        raise ValueError("could not find the existing IR asset publisher")
++    owner = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(owner)
++    return owner
++
++
++def huggingface(job, execute):
++    repo_type, plan = job["repo_type"], job["plan"]
++    hub_id = HUB_REPOS[repo_type]
++    if plan["repository_id"] != hub_id:
++        raise ValueError("unexpected Hugging Face destination")
++    release = job["release"]
++    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,110}", release):
++        raise ValueError("release identifier is invalid")
++    for operation in plan["operations"]:
++        if not operation["path_in_repo"].startswith(f"releases/{release}/"):
++            raise ValueError("all files must use the immutable release prefix")
++    from huggingface_hub import HfApi
++    owner = load_hub_publisher()
++    api = ExistingHubRepository(HfApi(), repo_type)
++    if not execute:
++        captured = owner._capture_plan(plan)
++        payloads = owner._freeze_files(captured)
++        _, _, existing = owner._info(api, hub_id)
++        for operation in captured["operations"]:
++            path = operation["path_in_repo"]
++            if path in existing:
++                owner._verify_file(existing[path], operation, payloads[path])
++        return {"status": "ready", "repo_id": hub_id, "release": release}
++    receipt = owner.publish_ir_model_hub_release(plan, api=api)
++    return {"status": "verified", "repo_id": hub_id, "release": release, "receipt": receipt}
++
++
++def save_receipt(path, data):
++    temporary = path.with_suffix(".pending")
++    with temporary.open("w", encoding="utf-8") as stream:
++        json.dump(data, stream, indent=2, sort_keys=True)
++        stream.write("\n")
++        stream.flush()
++        os.fsync(stream.fileno())
++    os.replace(temporary, path)
++    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        os.fsync(fd)
++    finally:
++        os.close(fd)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--state", required=True, type=Path)
++    parser.add_argument("--github-lock", required=True, type=Path)
++    parser.add_argument("--execute", action="store_true")
++    args = parser.parse_args()
++    state = args.state.resolve(strict=True)
++    repositories = json.loads(read_request(state / "repositories.json"))
++    failures = 0
++    with (state / "publication.lock").open("a+b") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        for request in sorted((state / "ready").glob("*.json")):
++            try:
++                raw = read_request(request)
++                sha = digest(raw)
++                receipt = state / "published" / (sha + ".json")
++                if receipt.exists():
++                    continue
++                job = json.loads(raw)
++                if job["kind"] == "github":
++                    with args.github_lock.open("a+b") as git_lock:
++                        try:
++                            fcntl.flock(git_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++                        except BlockingIOError as error:
++                            raise Deferred("the existing GitHub publisher is active") from error
++                        result = github(job, repositories, args.execute)
++                elif job["kind"] == "huggingface":
++                    result = huggingface(job, args.execute)
++                else:
++                    raise ValueError("unknown publication request type")
++                result.update(request=request.name, request_sha256=sha,
++                              checked_at=datetime.now(timezone.utc).isoformat())
++                if args.execute and result["status"] == "verified":
++                    save_receipt(receipt, result)
++                print(request.name, result["status"], flush=True)
++            except Exception as error:
++                failures += 1
++                detail = str(error) if isinstance(error, Deferred) else type(error).__name__
++                print(request.name, "held", detail, flush=True)
++    return bool(failures)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tests/unit/logic/autoformal/test_backup_autoformalization_progress.py b/tests/unit/logic/autoformal/test_backup_autoformalization_progress.py
+new file mode 100644
+index 000000000..344e6b0e9
+--- /dev/null
++++ b/tests/unit/logic/autoformal/test_backup_autoformalization_progress.py
+@@ -0,0 +1,70 @@
++import importlib.util
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++
++
++def worker():
++    script = (Path(__file__).resolve().parents[4]
++              / "scripts/ops/legal_ir/backup_autoformalization_progress.py")
++    spec = importlib.util.spec_from_file_location("backup_autoformalization_progress", script)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++COMMIT = "1" * 40
++PARENT = "2" * 40
++CHILD = "3" * 40
++REPOSITORIES = {
++    "root": {"path": "/local/root", "url": "https://github.com/endomorphosis/lift_coding",
++             "submodules": {"external/ipfs_datasets": "datasets"}},
++    "datasets": {"path": "/local/datasets",
++                 "url": "https://github.com/endomorphosis/ipfs_datasets_py"},
++}
++JOB = {"repository": "root", "commit": COMMIT, "ref": "refs/heads/main"}
++
++
++def test_divergent_commit_is_held_before_push(monkeypatch):
++    app = worker()
++    commands = Mock(return_value=SimpleNamespace(stdout="commit\n"))
++    monkeypatch.setattr(app, "git", commands)
++    monkeypatch.setattr(app, "remote_tip", lambda *_: PARENT)
++    monkeypatch.setattr(app, "is_ancestor", lambda *_: False)
++    with pytest.raises(app.Deferred, match="main needs reconciliation"):
++        app.github(JOB, REPOSITORIES, execute=True)
++    commands.assert_called_once_with("/local/root", "cat-file", "-t", COMMIT)
++
++
++def test_parent_held_until_child_and_checked_after_push(monkeypatch):
++    app = worker()
++    commands = Mock(side_effect=[SimpleNamespace(stdout="commit\n")] * 2
++                     + [SimpleNamespace(returncode=0)])
++    monkeypatch.setattr(app, "git", commands)
++    monkeypatch.setattr(app, "remote_tip", Mock(side_effect=[PARENT, PARENT, PARENT, CHILD, COMMIT]))
++    monkeypatch.setattr(app, "is_ancestor", lambda _, old, new: (old, new) == (PARENT, COMMIT))
++    monkeypatch.setattr(app, "gitlinks", lambda _, sha: {} if sha == PARENT else {"external/ipfs_datasets": CHILD})
++    with pytest.raises(app.Deferred, match="publish the exact child main commit first"):
++        app.github(JOB, REPOSITORIES, execute=True)
++    assert app.github(JOB, REPOSITORIES, execute=True)["remote_commit"] == COMMIT
++    assert commands.call_args.args == (
++        "/local/root", "push", "--porcelain", "--no-follow-tags", "--recurse-submodules=no",
++        REPOSITORIES["root"]["url"], COMMIT + ":refs/heads/main",
++    )
++
++
++def test_dataset_adapter_preserves_the_parent_commit_and_refuses_creation():
++    app = worker()
++    client = Mock()
++    repo = "Publicus/autoformalization-artifacts"
++    api = app.ExistingHubRepository(client, "dataset")
++    api.model_info(repo, files_metadata=True)
++    api.create_commit(repo, repo_type="model", parent_commit=PARENT, operations=[])
++    client.repo_info.assert_called_once_with(repo, repo_type="dataset", files_metadata=True)
++    client.create_commit.assert_called_once_with(repo, repo_type="dataset",
++                                                 parent_commit=PARENT, operations=[])
++    with pytest.raises(app.Deferred, match="must already exist"):
++        api.create_repo(repo, repo_type="dataset")
++    client.create_repo.assert_not_called()
+-- 
+2.43.0
+
