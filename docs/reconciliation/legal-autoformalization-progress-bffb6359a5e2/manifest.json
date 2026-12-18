@@ -1,0 +1,45 @@
+{
+  "applied_to_datasets_main": false,
+  "base_commit": "51940eff89c6710bec098829d8a256975273b999",
+  "head_commit": "bffb6359a5e2acb968f394cee0263846a1c630f8",
+  "ordered_commits": [
+    "0fa59fdc2f97a36cc224cfb5fc4ef8206ff0491a",
+    "ebd835785962661dfb09e87ee81ae1df51e4a0c1",
+    "bffb6359a5e2acb968f394cee0263846a1c630f8"
+  ],
+  "patch": {
+    "bytes": 32408,
+    "sha256": "858bbf6420255ee541ac6b4572c68ec7301679bb3b2e7c7d7ae3c673972a6058"
+  },
+  "qualification_data": {
+    "CLOSED-held-main-section-documentary-review.json": {
+      "bytes": 26524,
+      "sha256": "c82b65c1128c918515890894eed40d0772eecf103b55dc69975b958c876e791f"
+    },
+    "CLOSED-maintained-premise-retained-replay.json": {
+      "bytes": 105648,
+      "sha256": "18552c13a0a6327f76db71d939567dca496c54c77bd3502c0e8af466b7510e5f"
+    },
+    "CLOSED-quoted-conditional-premise-software-qualification.json": {
+      "bytes": 3720,
+      "sha256": "7c218a75135442d242240f98b9722a3da6b0e74418cd849cf01d0e986d1b386c"
+    },
+    "CLOSED-retained-same-budget-shortest-proposed.json": {
+      "bytes": 8858,
+      "sha256": "f8c0f079fc404836c6862c3fa9c695ebd4f055fcf8570a4cabf4add23b83811d"
+    },
+    "identity-gate-green.xml": {
+      "bytes": 26465,
+      "sha256": "8fe4c05483203e7276f5f769a17f380dda3e855200a0e07b48d714cf8bcfa011"
+    }
+  },
+  "schema": "autoformalization-git-patch-backup/v1",
+  "source_paths": [
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md",
+    "ipfs_datasets_py/logic/autoformal/legal_compiled_string_conditional_premise_v1.py",
+    "ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py",
+    "tests/unit/logic/autoformal/test_legal_compiled_string_conditional_premise_v1.py",
+    "tests/unit/logic/test_uscode_official_xml_archive_inventory.py"
+  ]
+}

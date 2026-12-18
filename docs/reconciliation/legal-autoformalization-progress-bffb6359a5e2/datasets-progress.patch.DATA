@@ -1,0 +1,560 @@
+From 0fa59fdc2f97a36cc224cfb5fc4ef8206ff0491a Mon Sep 17 00:00:00 2001
+From: benjamin barber <starworks5@gmail.com>
+Date: Fri, 18 Dec 2026 08:25:10 +0000
+Subject: [PATCH 1/3] Keep repeated and nested USLM sections at documentary
+ review
+
+---
+ .../logic/autoformal/docs/HANDOFF.md          | 19 +++++++++++++
+ .../uscode_release_catalog.py                 | 23 ++++++++++++++-
+ ...t_uscode_official_xml_archive_inventory.py | 28 +++++++++++++++++++
+ 3 files changed, 69 insertions(+), 1 deletion(-)
+
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+index 879d3fb9a1f7c1f4a57836f81f89e5aa24ca4cdf..c8124722d4027ac0297d582966b593024e208e6c 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+@@ -1,5 +1,24 @@
+ # Current handoff
+ 
++## Keep ambiguous main sections in documentary review
++
++The pinned OLRC reader now checks a selected main section's identifier against
++all main sections in its XML member before preparing operative source. A
++section nested inside another section also requires documentary review. A
++single offered selector cannot resolve a repeated identifier elsewhere in
++the member. The two new physical-preparation tests reproduced the previous
++acceptance, and the full archive suite passed all 133 cases after correction.
++
++The original OLRC 119-102 archive yielded 14 distinct pending documentary
++occurrences for seven repeated identifiers, plus the held parent of §5329.
++The source-review owner replayed all 15 against their original character and
++byte identities. Direct operative replay refused both §3598 occurrences and
++the nested §1 occurrence in Title 25. These packets still require independent
++source and context review. The complete source roster remains 50,847 main
++sections out of 60,444.
++
++[Pending review packets and original byte evidence](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/held-main-section-review-v01/CLOSED-held-main-section-documentary-review.json) · [Archive suite](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/olrc-residual-occurrences-Ozphggz8/identity-gate-green.xml)
++
+ ## Publish sealed progress on a recurring schedule
+ 
+ The user timer `autoformalization-progress-backup.timer` checks the durable
+diff --git a/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py b/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py
+index 5193bd91f60e3908f0ddd33d31f02c89ff97fffe..e265da6187602a0797a1074fe0dc910282adc04f 100644
+--- a/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py
++++ b/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py
+@@ -2959,6 +2959,10 @@ class _XmlReviewSelection:
+                 raise UscodeReleaseCatalogError("operative USLM provision is inside notes or quotation")
+             if self.require_operative and any(node[3] is not None for node in self.nodes):
+                 raise UscodeReleaseCatalogError("operative USLM provision is status-marked")
++            if (self.require_operative and provision["context"] == "main"
++                    and "section_start_byte" in provision
++                    and any(node[0] == _USLM + "section" for node in self.nodes[:-1])):
++                raise UscodeReleaseCatalogError("operative USLM section is nested inside another section")
+             if occurrence in self.documents:
+                 raise UscodeReleaseCatalogError("ambiguous physical XML provision")
+             span = _XmlReviewRange.start(parser, 0, 0)
+@@ -3115,7 +3119,8 @@ def materialize_official_xml_review_sources(*, release_point, xml_archive,
+     concatenation of XML character data for that provision, including whitespace
+     and any notes. Select a specific child to isolate a smaller text region.
+     Operative selection requires a section body child, with documentary and
+-    status-marked scopes excluded.
++    status-marked scopes excluded. A main-section identifier must identify one
++    section throughout the member, and that section must not be nested.
+     """
+     batch = _xml_review_batch(selectors, require_operative)
+     with _open_official_xml_review_archive(release_point, xml_archive, expected_archive_sha256) as replay:
+@@ -3222,6 +3227,22 @@ def _materialize_xml_review_batches(archive, entries, archive_ref, canonical, ve
+         with archive.open(entry) as xml:
+             report = _xml_provisions(xml, entry, archive_sha256=archive_ref["sha256"], title_code=code,
+                 version=version, remaining_provisions=_MAX_PROVISIONS, selection=selection)
++        operative_section_ids = {
++            doc.provision["identifier"]
++            for state, selected in groups if state.require_operative
++            for doc in selected.documents.values()
++            if doc.provision["context"] == "main" and "section_start_byte" in doc.provision
++            and doc.provision["identifier"]
++        }
++        if operative_section_ids:
++            # A single offered selector cannot establish uniqueness. Use the
++            # complete parsed member, including main sections outside the batch.
++            counts = Counter(
++                row["identifier"] for row in report["sections"]
++                if row["context"] == "main" and row["identifier"] in operative_section_ids
++            )
++            if any(count > 1 for count in counts.values()):
++                raise UscodeReleaseCatalogError("operative USLM section identifier is repeated in the main text")
+         _read_xml_review_member(archive, entry, groups=groups, member_sha256=report["xml_sha256"])
+     return [_xml_review_batch_result(state, canonical, archive_ref) for state in states]
+ 
+diff --git a/tests/unit/logic/test_uscode_official_xml_archive_inventory.py b/tests/unit/logic/test_uscode_official_xml_archive_inventory.py
+index be1a1d44fedcfb23eaf9512dc3a172ca63de3e40..5858f50a9d71c55894c9311a9b760f2d1058db02 100644
+--- a/tests/unit/logic/test_uscode_official_xml_archive_inventory.py
++++ b/tests/unit/logic/test_uscode_official_xml_archive_inventory.py
+@@ -816,6 +816,34 @@ def test_operative_materializer_refuses_a_repeated_section_under_nonoperative_an
+         )
+ 
+ 
++@pytest.mark.parametrize("nested", [False, True], ids=["repeated-main-identifier", "nested-main-section"])
++def test_physical_source_review_requires_an_unambiguous_main_section(tmp_path, nested):
++    first = f'<section identifier="{SECTION_ID}"><content>Keep the log.</content>'
++    if nested:
++        source = first + '<section identifier="/us/usc/t1/s2"><content>Close the log.</content></section></section>'
++        message = "operative USLM section is nested inside another section"
++    else:
++        source = first + f'</section><section identifier="{SECTION_ID}"><content>Close the log.</content></section>'
++        message = "operative USLM section identifier is repeated in the main text"
++    inputs = _write_inputs(tmp_path, [("usc01.xml", _document(source))])
++    member, = inventory_official_xml_archive(**inputs)["member_inventory"]
++    selectors = [_review_selector(member, row, ("content", None)) for row in member["sections"]]
++    archive = {key: inputs[key] for key in ("release_point", "xml_archive", "expected_archive_sha256")}
++    prepare = corpus_source_review.prepare_olrc_xml_source_review_requests
++    selection_hash = corpus_source_review.olrc_xml_selection_sha256
++    documentary = prepare(**archive, selectors=selectors, expected_selection_sha256=selection_hash(selectors))
++    requests = documentary["preparation"]["requests"]
++    assert [request["source_occurrence"]["span_text"] for request in requests] == ["Keep the log.", "Close the log."]
++    assert len({request["source_occurrence_cid"] for request in requests}) == 2
++    assert all(request["governing_edition"] is request["applicability"] is None for request in requests)
++
++    physical_selectors = selectors[1:] if nested else selectors
++    for selector in physical_selectors:
++        with pytest.raises(UscodeReleaseCatalogError, match=message):
++            prepare(**archive, selectors=[selector], expected_selection_sha256=selection_hash([selector]),
++                    prepare_physical_source=True)
++
++
+ def test_review_materializer_keeps_exact_self_closing_lexical_end(tmp_path):
+     empty_id = SECTION_ID + "/empty"
+     empty = f'<u:content identifier="{empty_id}" data-test=">" />'
+-- 
+2.43.0
+
+
+From ebd835785962661dfb09e87ee81ae1df51e4a0c1 Mon Sep 17 00:00:00 2001
+From: benjamin barber <starworks5@gmail.com>
+Date: Fri, 18 Dec 2026 08:25:10 +0000
+Subject: [PATCH 2/3] Compare proposed proof length at one attempt on retained
+ Lean receipts
+
+---
+ .../logic/autoformal/docs/TRAINING_HISTORY.md        | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md b/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md
+index 52a071e6fd8abb4abf9b6aeb66da983269055718..2c9f6a0e1f5c69666f64a18873f9b1c83948604e 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md
+@@ -20,7 +20,15 @@ or the corresponding conditional contrapositive.
+ | --- | ---: | ---: |
+ | Caller order | 8 / 8 | 314.375 |
+ | Frozen fitted policy | 8 / 8 | 131 |
+-| Fixed shortest verified recipe | 8 / 8 | 131 |
++| Shortest proposed recipe by byte length | 8 / 8 | 131 |
++| Shortest verified recipe, with check outcomes available | 8 / 8 | 131 |
++
++The shortest-proposed baseline was added in a retrospective replay.
++It selected from all three proposed bodies, including the rejected
++recipe, and used one choice per task. Its decisions were saved before
++reopening the 24 pinned receipts. It chose the same recipe as the
++fitted policy on all eight tasks. This panel establishes no
++advantage over a byte-length ordering at the same attempt budget.
+ 
+ The frozen policy's expected checked reward was 0.63934, compared
+ with 0.55073 for uniformly sampling the same three recipes. The
+@@ -29,7 +37,7 @@ All 24 fresh receipts were reopened. Neither the decoder nor the
+ policy received an update. This experiment gives no statutory proof
+ or source-review credit.
+ 
+-[Exact model-to-proof replay and native receipts](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/learned-quoted-proof-transfer-ioVfA46T/native-proof-transfer-v01/CLOSED-compiled-model-proof-transfer.json)
++[Exact model-to-proof replay and native receipts](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/learned-quoted-proof-transfer-ioVfA46T/native-proof-transfer-v01/CLOSED-compiled-model-proof-transfer.json) · [One-attempt byte-length comparison](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/learned-quoted-proof-transfer-ioVfA46T/same-budget-rank-evidence-v01/CLOSED-retained-same-budget-shortest-proposed.json)
+ 
+ ## Compare frozen flat and factored GRUs on the same rules
+ 
+-- 
+2.43.0
+
+
+From bffb6359a5e2acb968f394cee0263846a1c630f8 Mon Sep 17 00:00:00 2001
+From: benjamin barber <starworks5@gmail.com>
+Date: Fri, 18 Dec 2026 08:29:24 +0000
+Subject: [PATCH 3/3] Bind conditional Lean premises to replayed compiled
+ String fidelity
+
+---
+ .../logic/autoformal/docs/HANDOFF.md          |  17 ++
+ ..._compiled_string_conditional_premise_v1.py | 130 ++++++++++++
+ ..._compiled_string_conditional_premise_v1.py | 198 ++++++++++++++++++
+ 3 files changed, 345 insertions(+)
+ create mode 100644 ipfs_datasets_py/logic/autoformal/legal_compiled_string_conditional_premise_v1.py
+ create mode 100644 tests/unit/logic/autoformal/test_legal_compiled_string_conditional_premise_v1.py
+
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+index c8124722d4027ac0297d582966b593024e208e6c..534d9b5fc9079a9851e57db10aa00ec4cf67fb1c 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+@@ -1,5 +1,22 @@
+ # Current handoff
+ 
++## Use the checked compiled formula as a conditional premise
++
++The opt-in premise planner replays the complete pinned String evaluation.
++For a matched guarded implication, it regenerates the prediction's
++preservation preparation and identifies the exact compiled `.formula`
++declaration and its artifact hashes. A later proof must supply that
++formula as a hypothesis. The planner grants neither proof credit nor
++training eligibility.
++
++The 28 selected software cases passed, including 10 new controls. The
++existing native test was deselected. A separate replay of the retained
++compiled model evidence prepared all eight matched fictional cases and
++refused six earlier successful compilations whose typed output differed
++from the authored target. The replay reused the original Lean receipts.
++
++[Software qualification](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/counted-next-compiled-prose-bBhBFHHw/quoted-conditional-premise-audit-8r0jPqF8/CLOSED-quoted-conditional-premise-software-qualification.json) · [Replay of retained compiled model results](/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/learned-quoted-proof-transfer-ioVfA46T/CLOSED-maintained-premise-retained-replay.json)
++
+ ## Keep ambiguous main sections in documentary review
+ 
+ The pinned OLRC reader now checks a selected main section's identifier against
+diff --git a/ipfs_datasets_py/logic/autoformal/legal_compiled_string_conditional_premise_v1.py b/ipfs_datasets_py/logic/autoformal/legal_compiled_string_conditional_premise_v1.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6439274f946091a80536d087257b5eb7521bbefe
+--- /dev/null
++++ b/ipfs_datasets_py/logic/autoformal/legal_compiled_string_conditional_premise_v1.py
+@@ -0,0 +1,130 @@
++"""Prepare an exact matched compiled String formula as a required hypothesis."""
++
++from pathlib import Path
++
++from . import legal_compiled_string_evaluation_v1 as evaluation
++from . import legal_relational_batch_evaluation_v1 as batch
++
++
++SCHEMA = "legal-compiled-string-conditional-premise-plan/v1"
++
++
++def _require_quoted_conditional(root):
++    """Select the existing two-Object, three-atom guarded implication shape."""
++    refusal = "unsupported quoted conditional shape"
++    binders = []
++    for _ in range(2):
++        batch._need(root["node_type"] == "QuantifiedFormula" and root["quantifier"]["value"] == "∀"
++                    and root["variable"]["sort"] == "Object", refusal)
++        binders.append(root["variable"]["name"])
++        root = root["formula"]
++    batch._need(root["node_type"] == "BinaryFormula" and root["operator"]["value"] == "→", refusal)
++    inner = root["right"]
++    batch._need(inner["node_type"] == "BinaryFormula" and inner["operator"]["value"] == "→", refusal)
++    names = set()
++    literals = 0
++    for atom in (root["left"], inner["left"], inner["right"]):
++        batch._need(atom["node_type"] == "AtomicFormula", refusal)
++        operands = atom["arguments"]
++        batch._need(2 <= len(operands) <= 3
++                    and all(term["node_type"] == "Variable" and term["sort"] == "Object"
++                            for term in operands[:2])
++                    and {term["name"] for term in operands[:2]} == set(binders)
++                    and (len(operands) == 2 or operands[2]["node_type"] == "StringLiteral"), refusal)
++        names.add(atom["name"])
++        literals += len(operands) - 2
++    batch._need(len(names) == 3 and literals == 1, refusal)
++
++
++def prepare_compiled_string_conditional_premise_v1(
++        evaluation_report, population_raw, references_raw, predictions_raw, compiled_raw, *,
++        occurrence_id, expected_evaluation_sha256, expected_population_sha256, expected_references_sha256,
++        expected_predictions_sha256, expected_compiled_sha256):
++    """Select a compiled formula to assume in a subsequent conditional check.
++
++    The caller independently selects the complete evaluation and original
++    transports. The authored reference participates only in the replay of
++    source-target fidelity. The hypothesis points to the compiled prediction's
++    own formula and exact artifacts. No runtime, proof, or admission is invoked.
++    """
++    batch._need(batch._text(occurrence_id, 256), "explicit selected occurrence required")
++    own_path = Path(__file__).absolute()
++    own_source = batch._snapshot(own_path)
++    checked = evaluation.validate_compiled_string_evaluation_v1(
++        evaluation_report, population_raw, references_raw, predictions_raw, compiled_raw,
++        expected_evaluation_sha256=expected_evaluation_sha256, expected_population_sha256=expected_population_sha256,
++        expected_references_sha256=expected_references_sha256, expected_predictions_sha256=expected_predictions_sha256,
++        expected_compiled_sha256=expected_compiled_sha256)
++    occurrence = next((row for row in checked["occurrences"] if row["id"] == occurrence_id), None)
++    batch._need(occurrence is not None and occurrence["status"] == "matched"
++                and occurrence["source_target_check_passed"] is True, "matched occurrence required")
++
++    from . import legal_native_ast_preservation as preparer
++    from . import legal_native_ast_preservation_native as native
++    from . import legal_relational_string_literals_v1 as literals
++
++    predictions = batch._transport(
++        predictions_raw, expected_predictions_sha256, batch.MAX_PREDICTIONS_BYTES, [batch.MAX_JSON_NODES])
++    prediction, = (row for row in predictions["rows"] if type(row) is dict and row.get("id") == occurrence_id)
++    request_raw = prediction["request_utf8"].encode("utf-8")
++    candidate = literals.prepare_mixed_string_literal_norm_v1(
++        request_raw, expected_request_sha256=occurrence["request_sha256"])
++    _require_quoted_conditional(candidate["renderer_ast"]["root"])
++
++    compiled = evaluation._evidence(compiled_raw, expected_compiled_sha256, expected_predictions_sha256,
++                                    {row["id"] for row in checked["occurrences"]})
++    build_raw, _ = compiled[occurrence_id]
++    build = native._parse(build_raw, native.MAX_RECEIPT_BYTES)
++    observations = build["native_observations"]
++    preparation = preparer.prepare_string_literal_relational_ast_preservation(
++        candidate, request_raw, toolchain=build.get("toolchain"),
++        expected_request_sha256=occurrence["request_sha256"],
++        expected_report_sha256=batch._digest(candidate, batch.MAX_REPORT_BYTES))
++    manifest_raw = preparation.manifest_json.encode("utf-8")
++    manifest = native._parse(manifest_raw, native.MAX_RECEIPT_BYTES)
++    modules = manifest["expected_modules"]
++    batch._need(observations["compiled_modules"] == modules
++                and build.get("preparation_cid") == manifest["record_cid"]
++                and build.get("preparation_full_canonical_sha256") == preparer.preparation_sha256(preparation)
++                and build.get("preparation_manifest_sha256") == native._sha(manifest_raw)
++                and all(build.get(key) == manifest[key] for key in ("renderer_ast_sha256", "lean_body_sha256")),
++                "compiled formula preparation differs from the replayed prediction")
++    instance = modules[2]
++
++    producers = {str(own_path): own_source[0]}
++    for pins in (checked["producer_pins"], manifest["producer_pins"]):
++        for path, sha256 in pins.items():
++            batch._need(producers.get(path, sha256) == sha256, "conditional premise producer pins differ")
++            producers[path] = sha256
++    batch._need(all(batch._snapshot(Path(path))[0] == sha256 for path, sha256 in producers.items()),
++                "conditional premise producers changed during preparation")
++    return {
++        "schema": SCHEMA,
++        "status": "conditional_premise_prepared",
++        "inputs": {**checked["inputs"], "evaluation_sha256": expected_evaluation_sha256},
++        "occurrence_id": occurrence_id,
++        "source_sha256": occurrence["source_sha256"],
++        "context_sha256": occurrence["context_sha256"],
++        "request_sha256": occurrence["request_sha256"],
++        "typed_expression_sha256": manifest["typed_expression_sha256"],
++        "argument_roles_sha256": manifest["argument_roles_sha256"],
++        "premise": {
++            "import_module": instance,
++            "declaration": instance + ".formula",
++            "renderer_ast_sha256": manifest["renderer_ast_sha256"],
++            "lean_body_sha256": manifest["lean_body_sha256"],
++            "must_be_supplied_as_hypothesis": True,
++        },
++        "compiled": {
++            **occurrence["compiled"], "toolchain": build["toolchain"], "binary_sha256": observations["binary_sha256"],
++            "artifact_sha256": observations["artifact_sha256"],
++        },
++        "producer_pins": producers,
++        "authority": dict(batch.FALSE_AUTHORITY),
++        "training_mask": 0,
++        "evaluation_gold_mask": 0,
++        "proof_reward_assigned": False,
++    }
++
++
++__all__ = ["prepare_compiled_string_conditional_premise_v1"]
+diff --git a/tests/unit/logic/autoformal/test_legal_compiled_string_conditional_premise_v1.py b/tests/unit/logic/autoformal/test_legal_compiled_string_conditional_premise_v1.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3d7178de1c65345e2aa25db4c2534af5086dc465
+--- /dev/null
++++ b/tests/unit/logic/autoformal/test_legal_compiled_string_conditional_premise_v1.py
+@@ -0,0 +1,198 @@
++"""Fictional transport controls for preparing a compiled rule as a hypothesis."""
++
++import json
++from unittest.mock import patch
++
++import pytest
++
++from ipfs_datasets_py.logic.autoformal import legal_native_ast_preservation_native as native
++from ipfs_datasets_py.logic.autoformal.legal_relational_batch_evaluation_v1 import RelationalBatchEvaluationError
++from ipfs_datasets_py.logic.autoformal.legal_relational_string_literals_v1 import prepare_mixed_string_literal_norm_v1
++from ipfs_datasets_py.logic.syntax_core import ast, signatures
++from tests.unit.logic.autoformal.test_legal_compiled_string_evaluation_v1 import (
++    TOOLCHAIN, evaluate, preparer, sha, wire,
++)
++from tests.unit.logic.autoformal.test_legal_relational_norm_v1 import (
++    Builder, OBJECT, _mixed_literal_label_request,
++)
++
++
++OCCURRENCE = "only-if-use"
++
++
++def quoted_request(*, label='“Café” — "AIR"', expression_id="fixture:prediction-only"):
++    builder = Builder()
++    string = signatures.LogicSort("String")
++    guard = builder.atom("InScope", "entity", "other")
++    condition = builder.atom("Classified", "other", "entity")
++    bearing = ast.mk_predicate(builder.nid(), "BearsLabel", [
++        ast.mk_variable(builder.nid(), "entity", OBJECT),
++        ast.mk_variable(builder.nid(), "other", OBJECT),
++        ast.mk_constant(builder.nid(), "DeclaredLabel", string),
++    ])
++    rule = builder.binary("implies", guard, builder.binary("implies", condition, bearing))
++    root = builder.quantify(rule, [("entity", "forall"), ("other", "forall")])
++    signature = signatures.LogicSignature("fixture:quoted-signature", family="tdfol", profile="tdfol_default",
++        sorts=(OBJECT, signatures.LogicSort("EventFrame"), signatures.LogicSort("TimeFrame"), string),
++        symbols=(
++            signatures.declare_predicate("InScope", (OBJECT, OBJECT)),
++            signatures.declare_predicate("Classified", (OBJECT, OBJECT)),
++            signatures.declare_predicate("BearsLabel", (OBJECT, OBJECT, string)),
++            signatures.SymbolDeclaration("DeclaredLabel", signatures.SymbolKind.CONSTANT,
++                                         range=string, metadata={"literal": label}),
++        ))
++    return {
++        "schema": "legal-mixed-relational-norm-request/v1",
++        "profile": "authored-many-sorted-relational-deontic-string-literals/v1",
++        "interpretation_status": "authored_unreviewed_declaration",
++        "expression": ast.TypedExpression(expression_id, root, signature).to_dict(),
++        "argument_roles": [
++            {"symbol": "InScope", "roles": ["scope", "subject"]},
++            {"symbol": "Classified", "roles": ["subject", "scope"]},
++            {"symbol": "BearsLabel", "roles": ["scope", "subject", "label"]},
++        ],
++        "source_binding": None,
++    }
++
++
++def fictional_receipts(request):
++    """Build receipt-shaped JSON from the real prepared manifest, without a compiler."""
++    raw = wire(request)
++    report = prepare_mixed_string_literal_norm_v1(raw, expected_request_sha256=sha(raw))
++    preparation = preparer.prepare_string_literal_relational_ast_preservation(
++        report, raw, toolchain=TOOLCHAIN, expected_request_sha256=sha(raw),
++        expected_report_sha256=sha(wire(report)))
++    manifest = json.loads(preparation.manifest_json)
++    modules = manifest["expected_modules"]
++    artifact_pins = {".lake/build/lib/lean/" + module.replace(".", "/") + ".olean":
++                     sha(("fictional artifact " + module).encode()) for module in modules}
++    build = wire({
++        "schema": native.BUILD_SCHEMA, "profile": native.STRING_LITERAL_PROFILE,
++        "status": "concrete_native_preservation_checks_passed",
++        "build_passed": True, "kernel_proofs_checked": True, "toolchain": TOOLCHAIN,
++        "preparation_cid": manifest["record_cid"],
++        "preparation_full_canonical_sha256": preparer.preparation_sha256(preparation),
++        "preparation_manifest_sha256": sha(preparation.manifest_json.encode("utf-8")),
++        **{key: manifest[key] for key in (
++            "original_request_sha256", "mixed_report_sha256", "typed_expression_sha256",
++            "argument_roles_sha256", "renderer_ast_sha256", "lean_body_sha256")},
++        "native_observations": {
++            "output_truncated": False, "cleanup_confirmed": True,
++            "axiom_observations_passed": True, "executed_project_readback_passed": True,
++            "post_run_validation_passed": True,
++            "compiled_modules": modules, "artifact_sha256": artifact_pins,
++            "binary_sha256": {"fictional compiler": sha(b"fixture only")},
++        },
++    })
++    readback = wire({
++        "schema": "legal-compiled-relational-string-readback/v1", "status": "passed",
++        "source_text_staged": False, "toolchain": TOOLCHAIN, "build_receipt_sha256": sha(build),
++        "compiled_modules": modules, "artifact_sha256": artifact_pins,
++        "binary_sha256": {"fictional compiler": sha(b"fixture only")},
++        "observed_typed_expression": report["typed_expression"],
++        "observed_argument_roles": report["argument_roles"],
++        "prose_reconstruction": {"measurements": {
++            "typed_structure_equal": True, "canonical_prose_fixed_point": True, "original_utf8_exact": None}},
++    })
++    return build, readback
++
++
++def plan_for(evaluation, raw, pins, *, occurrence_id=OCCURRENCE):
++    from ipfs_datasets_py.logic.autoformal import legal_compiled_string_conditional_premise_v1 as owner
++
++    return owner.prepare_compiled_string_conditional_premise_v1(
++        evaluation, *raw, occurrence_id=occurrence_id,
++        expected_evaluation_sha256=sha(wire(evaluation)), **pins)
++
++
++def test_plan_pins_exact_compiled_formula_and_only_requires_it_as_a_hypothesis():
++    prediction = quoted_request()
++    reference = quoted_request(expression_id="fixture:reference-only")
++    receipts = fictional_receipts(prediction)
++    evaluation, raw, pins = evaluate(reference, prediction, compiled=receipts)
++    assert evaluation["occurrences"][0]["status"] == "matched"
++
++    with patch("subprocess.Popen", side_effect=AssertionError("premise preparation must not start a tool")):
++        plan = plan_for(evaluation, raw, pins)
++    build = json.loads(receipts[0])
++    module = build["native_observations"]["compiled_modules"][2]
++    assert plan["occurrence_id"] == OCCURRENCE
++    assert plan["source_sha256"] == sha(b"authored use")
++    assert plan["premise"] == {
++        "import_module": module, "declaration": module + ".formula",
++        "renderer_ast_sha256": build["renderer_ast_sha256"],
++        "lean_body_sha256": build["lean_body_sha256"],
++        "must_be_supplied_as_hypothesis": True,
++    }
++    assert plan["compiled"]["build_sha256"] == sha(receipts[0])
++    assert plan["compiled"]["readback_sha256"] == sha(receipts[1])
++    assert plan["compiled"]["artifact_sha256"] == build["native_observations"]["artifact_sha256"]
++    assert plan["inputs"]["references_sha256"] == pins["expected_references_sha256"]
++    assert plan["inputs"]["evaluation_sha256"] == sha(wire(evaluation))
++    assert not any(plan["authority"].values())
++    assert plan["training_mask"] == plan["evaluation_gold_mask"] == 0
++    assert plan["proof_reward_assigned"] is False
++    assert b"reference-only" not in wire(plan)
++    assert b"prediction-only" not in wire(plan)
++    assert b"authored use" not in wire(plan)
++
++
++@pytest.mark.parametrize("case", ["semantic-mismatch", "reference-exposed", "unsupported-shape"])
++def test_ineligible_observations_cannot_prepare(case):
++    reference = prediction = quoted_request()
++    if case == "semantic-mismatch":
++        prediction = quoted_request(label='“Cafe\u0301” — "AIR"')
++    if case == "unsupported-shape":
++        reference = prediction = _mixed_literal_label_request()
++    exposed = case == "reference-exposed"
++    evaluation, raw, pins = evaluate(reference, prediction,
++        compiled=None if exposed else fictional_receipts(prediction),
++        mode="reference_exposed" if exposed else None)
++    assert evaluation["occurrences"][0]["status"] == {
++        "semantic-mismatch": "mismatch", "reference-exposed": "unverifiable_generation",
++        "unsupported-shape": "matched",
++    }[case]
++    reason = "unsupported quoted conditional shape" if case == "unsupported-shape" else "matched occurrence required"
++    with pytest.raises(RelationalBatchEvaluationError, match=reason):
++        plan_for(evaluation, raw, pins)
++
++
++@pytest.mark.parametrize(("swap", "reason"), [
++    ("both", "different frozen prediction"), ("readback", "different native build"),
++])
++def test_plan_replays_original_join_before_using_a_success_flag(swap, reason):
++    prediction = quoted_request()
++    receipts = fictional_receipts(prediction)
++    evaluation, raw, pins = evaluate(prediction, prediction, compiled=receipts)
++    donor = fictional_receipts(quoted_request(label="Different label"))
++    packet = json.loads(raw[3])
++    packet["rows"][0]["readback_utf8"] = donor[1].decode()
++    if swap == "both":
++        packet["rows"][0]["build_utf8"] = donor[0].decode()
++    replacement = wire(packet)
++    with pytest.raises(RelationalBatchEvaluationError, match=reason):
++        plan_for(evaluation, (*raw[:3], replacement),
++                 {**pins, "expected_compiled_sha256": sha(replacement)})
++
++
++@pytest.mark.parametrize("field", ["preparation_manifest_sha256", "renderer_ast_sha256", "lean_body_sha256"])
++def test_plan_requires_the_replayed_formula_preparation_pin(field):
++    prediction = quoted_request()
++    build_raw, readback_raw = fictional_receipts(prediction)
++    build = {**json.loads(build_raw), field: sha(b"different preparation")}
++    build_raw = wire(build)
++    readback_raw = wire({**json.loads(readback_raw), "build_receipt_sha256": sha(build_raw)})
++    evaluation, raw, pins = evaluate(prediction, prediction, compiled=(build_raw, readback_raw))
++    assert evaluation["occurrences"][0]["status"] == "matched"
++    with pytest.raises(RelationalBatchEvaluationError, match="formula preparation differs"):
++        plan_for(evaluation, raw, pins)
++
++
++def test_plan_refuses_an_arbitrary_occurrence_and_edited_evaluation():
++    prediction = quoted_request()
++    evaluation, raw, pins = evaluate(prediction, prediction, compiled=fictional_receipts(prediction))
++    with pytest.raises(RelationalBatchEvaluationError, match="matched occurrence required"):
++        plan_for(evaluation, raw, pins, occurrence_id="not-selected")
++    edited = {**evaluation, "partition": "different-partition"}
++    with pytest.raises(RelationalBatchEvaluationError, match="original-bound regeneration"):
++        plan_for(edited, raw, pins)
+-- 
+2.43.0
+
