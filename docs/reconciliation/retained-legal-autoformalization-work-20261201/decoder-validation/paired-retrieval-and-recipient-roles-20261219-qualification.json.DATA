@@ -1,0 +1,164 @@
+{
+  "base": "eb3416d1f05b5791c42ee10248fe0eeb639de0d5",
+  "candidate_blobs": {
+    "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": "2c4ef761da02c99df738f24e02d73199614b445a",
+    "ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py": "5a1e22e8913b88c247d044eaf84b8086fe77229e",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": "e95db2db03aeb08b5faa9037817d4e32fa63d154",
+    "scripts/ops/legal_ir/hammer_leanstral_rollout_gate.py": "38c5524a6ab9526027756d9f3c1fdd62a56a3bc8",
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": "d0201ec6ad8dc402c388d6d5e891bc356f9bddd1",
+    "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py": "3bf1e9525b7ce48d37e3c2fef9df083c86ed40b5",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": "12cfa3cef2bb29a4024f500255023f71ba4fa9a5",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_throughput_remediation_rollout.py": "26e9f0c85489a42a6f98952dc291fb5c198e4dc3"
+  },
+  "exact_candidate_role_counts": {
+    "recipient_roles": 137,
+    "reviewed_joint_retrieval": 131,
+    "semantic_metrics": 146,
+    "throughput_rollout_gate": 18
+  },
+  "external_model_native_or_statutory_review_performed": false,
+  "joint_retrieval_retention_passed": 71,
+  "raw_archived_reports": {
+    "joint-retention-green.xml": {
+      "bytes": 12567,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-paired-reviewed-retrieval-tZd8Ryjf/joint-green.xml",
+      "sha256": "dd1d593f6df312f122496a3485ca3ca8ad285c4cd3fdcf42e82dfe621b2ecb23"
+    },
+    "paired-new-baseline.xml": {
+      "bytes": 4503,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-paired-reviewed-retrieval-tZd8Ryjf/red.xml",
+      "sha256": "6decc3ac8329e9fb4b5a44590501c27db7a83cf49be6819e247bed5bb3d1a87a"
+    },
+    "paired-semantics-green.xml": {
+      "bytes": 111362,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-paired-reviewed-retrieval-tZd8Ryjf/green.xml",
+      "sha256": "ad4d1040c0c43d0beeb93371d1913ed63452554e2efaa4168658aecd610b9e4f"
+    },
+    "recipient-roles-green.xml": {
+      "bytes": 276292,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-recipient-argument-fidelity-bTodQjgv/green.xml",
+      "sha256": "d635d17cb459509ebc58dfb62dc1b2377ed0ef7644078a5cb64d0b39e3cbce76"
+    },
+    "recipient-roles-red.xml": {
+      "bytes": 51408,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-recipient-argument-fidelity-bTodQjgv/red-v02.xml",
+      "sha256": "7d52e1fea2e0765451884ccc867906165be2bac71b40dfbacca266bb4353c7f3"
+    },
+    "three-query-rank-overlap.json": {
+      "bytes": 1684,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-paired-reviewed-retrieval-tZd8Ryjf/actual-retained-three-query-rank-overlap.json",
+      "sha256": "8078549faec8d92fba51da733714c6414a4e42babc575cee02aa415939458cc9"
+    },
+    "throughput-gate-green.xml": {
+      "bytes": 10860,
+      "path": "/home/barberb/codex-recovery/2026-12-16/throughput-required-domain-evidence-c8jdalKe/green.xml",
+      "sha256": "e209b5ce6ee6d857d6c2155197978713aa4238b7f93100002427768ec323ec54"
+    },
+    "throughput-gate-red.xml": {
+      "bytes": 23341,
+      "path": "/home/barberb/codex-recovery/2026-12-16/throughput-required-domain-evidence-c8jdalKe/red.xml",
+      "sha256": "b3e4e897f60f7b0ed006bf9a1a748428bc1f8bf26120f7868523b6bc128175f4"
+    },
+    "throughput-mixed-control-baseline.json": {
+      "bytes": 12654,
+      "path": "/home/barberb/codex-recovery/2026-12-16/throughput-required-domain-evidence-c8jdalKe/baseline-mixed-control-offer.decision.json",
+      "sha256": "12322b636bee474dc9fd4d8eb30a670437cd92ffa5796eae00d8f1a729e05e7a"
+    },
+    "throughput-mixed-control-candidate.json": {
+      "bytes": 12700,
+      "path": "/home/barberb/codex-recovery/2026-12-16/throughput-required-domain-evidence-c8jdalKe/candidate-mixed-control-offer.decision.json",
+      "sha256": "84d919ec4a598deca3438557edd34e1f5dd821379943a98994d47d34179e040c"
+    }
+  },
+  "recipient_fidelity_passed": 1403,
+  "recipient_targeted_baseline_failures": 26,
+  "rollout_gate_baseline_failures": 15,
+  "rollout_gate_passed": 52,
+  "rollout_historical_saved_report_decision_unchanged": true,
+  "rollout_mixed_control_candidate_failure": [
+    "evidence_invalid:matched_benchmark"
+  ],
+  "saved_gte_rank_overlap": {
+    "eligible_physical_candidates_per_query": 4,
+    "method_pairs": {
+      "joint::lexical": {
+        "intersection_sizes_by_cutoff": {
+          "1": [
+            0,
+            0,
+            0
+          ],
+          "2": [
+            1,
+            1,
+            1
+          ],
+          "4": [
+            4,
+            4,
+            4
+          ]
+        },
+        "same_first_physical_candidate": 0,
+        "same_full_order": 0
+      },
+      "joint::raw": {
+        "intersection_sizes_by_cutoff": {
+          "1": [
+            1,
+            1,
+            0
+          ],
+          "2": [
+            2,
+            2,
+            0
+          ],
+          "4": [
+            4,
+            4,
+            4
+          ]
+        },
+        "same_first_physical_candidate": 2,
+        "same_full_order": 1
+      },
+      "lexical::raw": {
+        "intersection_sizes_by_cutoff": {
+          "1": [
+            0,
+            0,
+            0
+          ],
+          "2": [
+            1,
+            1,
+            1
+          ],
+          "4": [
+            4,
+            4,
+            4
+          ]
+        },
+        "same_first_physical_candidate": 0,
+        "same_full_order": 0
+      }
+    },
+    "models_or_embeddings_rerun": false,
+    "query_count": 3,
+    "raw_comparison_identity_only": {
+      "name": "actual-GTE-fixed-heldout-comparison.json",
+      "sha256": "15aba421d0a3d5d371869013e7d3a87268e6e5ca161c07744e4f62d42a101e65"
+    },
+    "readback_bytes": 6977,
+    "readback_sha256": "fa9408267b39ac90dc4ac4004ce9c8a0e6962c74124ad738bcf0051605f02c80",
+    "real_review_granted": false,
+    "relevance_or_applicability_scores": null,
+    "schema": "retained-fictional-retrieval-paired-rank-overlap/v1",
+    "selected_checkpoint_sha256": "45846df2deef9aa2c33da314f87ae749ca913c8f29337fa8621694fedfe7e320"
+  },
+  "schema": "legalir-paired-retrieval-preservation-and-gate-evidence/v1",
+  "semantic_metrics_focused_baseline_missing_option": 6,
+  "semantic_metrics_passed": 536
+}

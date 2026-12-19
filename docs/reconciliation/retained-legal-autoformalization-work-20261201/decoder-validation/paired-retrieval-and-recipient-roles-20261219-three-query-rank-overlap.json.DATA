@@ -1,0 +1,80 @@
+{
+  "eligible_physical_candidates_per_query": 4,
+  "method_pairs": {
+    "joint::lexical": {
+      "intersection_sizes_by_cutoff": {
+        "1": [
+          0,
+          0,
+          0
+        ],
+        "2": [
+          1,
+          1,
+          1
+        ],
+        "4": [
+          4,
+          4,
+          4
+        ]
+      },
+      "same_first_physical_candidate": 0,
+      "same_full_order": 0
+    },
+    "joint::raw": {
+      "intersection_sizes_by_cutoff": {
+        "1": [
+          1,
+          1,
+          0
+        ],
+        "2": [
+          2,
+          2,
+          0
+        ],
+        "4": [
+          4,
+          4,
+          4
+        ]
+      },
+      "same_first_physical_candidate": 2,
+      "same_full_order": 1
+    },
+    "lexical::raw": {
+      "intersection_sizes_by_cutoff": {
+        "1": [
+          0,
+          0,
+          0
+        ],
+        "2": [
+          1,
+          1,
+          1
+        ],
+        "4": [
+          4,
+          4,
+          4
+        ]
+      },
+      "same_first_physical_candidate": 0,
+      "same_full_order": 0
+    }
+  },
+  "models_or_embeddings_rerun": false,
+  "query_count": 3,
+  "raw_comparison_identity_only": {
+    "name": "actual-GTE-fixed-heldout-comparison.json",
+    "sha256": "15aba421d0a3d5d371869013e7d3a87268e6e5ca161c07744e4f62d42a101e65"
+  },
+  "readback_bytes": 6977,
+  "readback_sha256": "fa9408267b39ac90dc4ac4004ce9c8a0e6962c74124ad738bcf0051605f02c80",
+  "real_review_granted": false,
+  "relevance_or_applicability_scores": null,
+  "schema": "retained-fictional-retrieval-paired-rank-overlap/v1",
+  "selected_checkpoint_sha256": "45846df2deef9aa2c33da314f87ae749ca913c8f29337fa8621694fedfe7e320"
+}

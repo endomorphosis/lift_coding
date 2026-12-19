@@ -1,0 +1,482 @@
+{
+  "accepted": false,
+  "evidence_path": "/home/barberb/codex-recovery/2026-12-16/throughput-required-domain-evidence-c8jdalKe/mixed-control-offer.json",
+  "evidence_sha256": "0e43a133c7461bfd918e88c1ac7aaaee8d2fa28a18212e01a76ecc16772c4f37",
+  "failures": [
+    "evidence_invalid:matched_benchmark"
+  ],
+  "metrics": {
+    "ablation_attribution": {
+      "hammer_codex_pipeline_parallelism": {
+        "cycles_per_hour_gain": 25.0,
+        "samples_per_second_gain": 1.6
+      },
+      "persistent_leanstral_reuse": {
+        "cycles_per_hour_gain": 32.0,
+        "samples_per_second_gain": 1.8
+      },
+      "tensorized_cuda_autoencoder": {
+        "cycles_per_hour_gain": 28.0,
+        "samples_per_second_gain": 2.1
+      }
+    },
+    "checkpoint_bytes": 33554432.0,
+    "completed_stages": [
+      "matched_benchmark",
+      "ten_minute_smoke",
+      "one_hour_hparam",
+      "eight_hour_canary",
+      "twenty_four_hour_production"
+    ],
+    "evidence_complete": false,
+    "minimum_samples_per_second_ratio": 1.5,
+    "minimum_warm_cycles_per_hour_ratio": 1.8,
+    "quality_comparisons": {
+      "cec": {
+        "autoencoder_cosine_similarity": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "autoencoder_cross_entropy_loss": {
+          "baseline": 0.18,
+          "candidate": 0.16999999999999998,
+          "regression": false
+        },
+        "holdout": {
+          "baseline": 0.87,
+          "candidate": 0.88,
+          "regression": false
+        },
+        "ir_cosine_similarity": {
+          "baseline": 0.88,
+          "candidate": 0.89,
+          "regression": false
+        },
+        "ir_cross_entropy_loss": {
+          "baseline": 0.2,
+          "candidate": 0.19,
+          "regression": false
+        },
+        "proof_success_rate": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "provenance": {
+          "baseline": 0.98,
+          "candidate": 0.99,
+          "regression": false
+        },
+        "reconstruction_success_rate": {
+          "baseline": 0.89,
+          "candidate": 0.9,
+          "regression": false
+        },
+        "round_trip": {
+          "baseline": 0.94,
+          "candidate": 0.95,
+          "regression": false
+        },
+        "semantic_equivalence": {
+          "baseline": 0.91,
+          "candidate": 0.92,
+          "regression": false
+        },
+        "source_copy_penalty": {
+          "baseline": 0.08,
+          "candidate": 0.07,
+          "regression": false
+        },
+        "uncertainty": {
+          "baseline": 0.12,
+          "candidate": 0.11,
+          "regression": false
+        }
+      },
+      "decompiler": {
+        "autoencoder_cosine_similarity": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "autoencoder_cross_entropy_loss": {
+          "baseline": 0.18,
+          "candidate": 0.16999999999999998,
+          "regression": false
+        },
+        "holdout": {
+          "baseline": 0.87,
+          "candidate": 0.88,
+          "regression": false
+        },
+        "ir_cosine_similarity": {
+          "baseline": 0.88,
+          "candidate": 0.89,
+          "regression": false
+        },
+        "ir_cross_entropy_loss": {
+          "baseline": 0.2,
+          "candidate": 0.19,
+          "regression": false
+        },
+        "proof_success_rate": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "provenance": {
+          "baseline": 0.98,
+          "candidate": 0.99,
+          "regression": false
+        },
+        "reconstruction_success_rate": {
+          "baseline": 0.89,
+          "candidate": 0.9,
+          "regression": false
+        },
+        "round_trip": {
+          "baseline": 0.94,
+          "candidate": 0.95,
+          "regression": false
+        },
+        "semantic_equivalence": {
+          "baseline": 0.91,
+          "candidate": 0.92,
+          "regression": false
+        },
+        "source_copy_penalty": {
+          "baseline": 0.08,
+          "candidate": 0.07,
+          "regression": false
+        },
+        "uncertainty": {
+          "baseline": 0.12,
+          "candidate": 0.11,
+          "regression": false
+        }
+      },
+      "deontic": {
+        "autoencoder_cosine_similarity": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "autoencoder_cross_entropy_loss": {
+          "baseline": 0.18,
+          "candidate": 0.16999999999999998,
+          "regression": false
+        },
+        "holdout": {
+          "baseline": 0.87,
+          "candidate": 0.88,
+          "regression": false
+        },
+        "ir_cosine_similarity": {
+          "baseline": 0.88,
+          "candidate": 0.89,
+          "regression": false
+        },
+        "ir_cross_entropy_loss": {
+          "baseline": 0.2,
+          "candidate": 0.19,
+          "regression": false
+        },
+        "proof_success_rate": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "provenance": {
+          "baseline": 0.98,
+          "candidate": 0.99,
+          "regression": false
+        },
+        "reconstruction_success_rate": {
+          "baseline": 0.89,
+          "candidate": 0.9,
+          "regression": false
+        },
+        "round_trip": {
+          "baseline": 0.94,
+          "candidate": 0.95,
+          "regression": false
+        },
+        "semantic_equivalence": {
+          "baseline": 0.91,
+          "candidate": 0.92,
+          "regression": false
+        },
+        "source_copy_penalty": {
+          "baseline": 0.08,
+          "candidate": 0.07,
+          "regression": false
+        },
+        "uncertainty": {
+          "baseline": 0.12,
+          "candidate": 0.11,
+          "regression": false
+        }
+      },
+      "external_provers": {
+        "autoencoder_cosine_similarity": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "autoencoder_cross_entropy_loss": {
+          "baseline": 0.18,
+          "candidate": 0.16999999999999998,
+          "regression": false
+        },
+        "holdout": {
+          "baseline": 0.87,
+          "candidate": 0.88,
+          "regression": false
+        },
+        "ir_cosine_similarity": {
+          "baseline": 0.88,
+          "candidate": 0.89,
+          "regression": false
+        },
+        "ir_cross_entropy_loss": {
+          "baseline": 0.2,
+          "candidate": 0.19,
+          "regression": false
+        },
+        "proof_success_rate": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "provenance": {
+          "baseline": 0.98,
+          "candidate": 0.99,
+          "regression": false
+        },
+        "reconstruction_success_rate": {
+          "baseline": 0.89,
+          "candidate": 0.9,
+          "regression": false
+        },
+        "round_trip": {
+          "baseline": 0.94,
+          "candidate": 0.95,
+          "regression": false
+        },
+        "semantic_equivalence": {
+          "baseline": 0.91,
+          "candidate": 0.92,
+          "regression": false
+        },
+        "source_copy_penalty": {
+          "baseline": 0.08,
+          "candidate": 0.07,
+          "regression": false
+        },
+        "uncertainty": {
+          "baseline": 0.12,
+          "candidate": 0.11,
+          "regression": false
+        }
+      },
+      "frame_logic": {
+        "autoencoder_cosine_similarity": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "autoencoder_cross_entropy_loss": {
+          "baseline": 0.18,
+          "candidate": 0.16999999999999998,
+          "regression": false
+        },
+        "holdout": {
+          "baseline": 0.87,
+          "candidate": 0.88,
+          "regression": false
+        },
+        "ir_cosine_similarity": {
+          "baseline": 0.88,
+          "candidate": 0.89,
+          "regression": false
+        },
+        "ir_cross_entropy_loss": {
+          "baseline": 0.2,
+          "candidate": 0.19,
+          "regression": false
+        },
+        "proof_success_rate": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "provenance": {
+          "baseline": 0.98,
+          "candidate": 0.99,
+          "regression": false
+        },
+        "reconstruction_success_rate": {
+          "baseline": 0.89,
+          "candidate": 0.9,
+          "regression": false
+        },
+        "round_trip": {
+          "baseline": 0.94,
+          "candidate": 0.95,
+          "regression": false
+        },
+        "semantic_equivalence": {
+          "baseline": 0.91,
+          "candidate": 0.92,
+          "regression": false
+        },
+        "source_copy_penalty": {
+          "baseline": 0.08,
+          "candidate": 0.07,
+          "regression": false
+        },
+        "uncertainty": {
+          "baseline": 0.12,
+          "candidate": 0.11,
+          "regression": false
+        }
+      },
+      "kg": {
+        "autoencoder_cosine_similarity": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "autoencoder_cross_entropy_loss": {
+          "baseline": 0.18,
+          "candidate": 0.16999999999999998,
+          "regression": false
+        },
+        "holdout": {
+          "baseline": 0.87,
+          "candidate": 0.88,
+          "regression": false
+        },
+        "ir_cosine_similarity": {
+          "baseline": 0.88,
+          "candidate": 0.89,
+          "regression": false
+        },
+        "ir_cross_entropy_loss": {
+          "baseline": 0.2,
+          "candidate": 0.19,
+          "regression": false
+        },
+        "proof_success_rate": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "provenance": {
+          "baseline": 0.98,
+          "candidate": 0.99,
+          "regression": false
+        },
+        "reconstruction_success_rate": {
+          "baseline": 0.89,
+          "candidate": 0.9,
+          "regression": false
+        },
+        "round_trip": {
+          "baseline": 0.94,
+          "candidate": 0.95,
+          "regression": false
+        },
+        "semantic_equivalence": {
+          "baseline": 0.91,
+          "candidate": 0.92,
+          "regression": false
+        },
+        "source_copy_penalty": {
+          "baseline": 0.08,
+          "candidate": 0.07,
+          "regression": false
+        },
+        "uncertainty": {
+          "baseline": 0.12,
+          "candidate": 0.11,
+          "regression": false
+        }
+      },
+      "tdfol": {
+        "autoencoder_cosine_similarity": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "autoencoder_cross_entropy_loss": {
+          "baseline": 0.18,
+          "candidate": 0.16999999999999998,
+          "regression": false
+        },
+        "holdout": {
+          "baseline": 0.87,
+          "candidate": 0.88,
+          "regression": false
+        },
+        "ir_cosine_similarity": {
+          "baseline": 0.88,
+          "candidate": 0.89,
+          "regression": false
+        },
+        "ir_cross_entropy_loss": {
+          "baseline": 0.2,
+          "candidate": 0.19,
+          "regression": false
+        },
+        "proof_success_rate": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "regression": false
+        },
+        "provenance": {
+          "baseline": 0.98,
+          "candidate": 0.99,
+          "regression": false
+        },
+        "reconstruction_success_rate": {
+          "baseline": 0.89,
+          "candidate": 0.9,
+          "regression": false
+        },
+        "round_trip": {
+          "baseline": 0.94,
+          "candidate": 0.95,
+          "regression": false
+        },
+        "semantic_equivalence": {
+          "baseline": 0.91,
+          "candidate": 0.92,
+          "regression": false
+        },
+        "source_copy_penalty": {
+          "baseline": 0.08,
+          "candidate": 0.07,
+          "regression": false
+        },
+        "uncertainty": {
+          "baseline": 0.12,
+          "candidate": 0.11,
+          "regression": false
+        }
+      }
+    },
+    "required_stages": [
+      "matched_benchmark",
+      "ten_minute_smoke",
+      "one_hour_hparam",
+      "eight_hour_canary",
+      "twenty_four_hour_production"
+    ],
+    "schema_version": "legal-ir-throughput-remediation-rollout-v1",
+    "summary_bytes": 262144.0
+  },
+  "schema_version": "legal-ir-throughput-remediation-rollout-v1",
+  "warnings": []
+}
