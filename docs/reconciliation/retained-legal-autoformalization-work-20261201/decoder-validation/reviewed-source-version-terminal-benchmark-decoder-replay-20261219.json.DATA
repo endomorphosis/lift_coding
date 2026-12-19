@@ -1,0 +1,184 @@
+{
+  "changed_paths": {
+    "ipfs_datasets_py/logic/autoformal/legal_reviewed_norm_admission_v3.py": {
+      "after_git_blob": "52b98e8001763a55f8233346e8883d932cfd488c",
+      "after_sha256": "4bf11c90b4075a5cd24e3c7632751498344806ffcb8cec9c2dad14363374c920",
+      "before_git_blob": "4f91100391b8353e5c735ae17ff1926735b3eff1"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": {
+      "after_git_blob": "c2e89d80e4737a0255757c83a770482e29d59f62",
+      "after_sha256": "2e54eacd4b0d5a8a9fc43475b077d0dbaae4e0b31f3d0a886f3f4ac172da18df",
+      "before_git_blob": "387edb8c16f91b2ed50e2ebb1b1ec85bdf422ed2"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": {
+      "after_git_blob": "4a0c0a68d711015c6c8273c7533c100b650dc7be",
+      "after_sha256": "ffcf07b75597c562d375f27f42df2b182d596907e403a804a366f0662a0c01e3",
+      "before_git_blob": "6eb792c43564021b0c19a543a2d62f5aca11f0d6"
+    },
+    "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py": {
+      "after_git_blob": "144d3981ea83800d4bb26f8aa4f3003099729d86",
+      "after_sha256": "ff7ee5261e32dc2101d91e4bca292419a70a6fc8bc2fbe0e4962822174ad07e2",
+      "before_git_blob": "956f21a40e10907b02d60dc2344ba32fc15b39cf"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py": {
+      "after_git_blob": "d6b880ff05340f64618bacb7244c3c1097aee942",
+      "after_sha256": "2eb5ed38bb62063ed0cc87c179eb6dcbb79e23ab594bde09bea7ab82cc105c1f",
+      "before_git_blob": "c5cbf0e0e8f48537d82303c4664feb59d697369a"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+      "after_git_blob": "f22a2b977594b662b5d6a357fbd7288d9b5eccd3",
+      "after_sha256": "f818ee7639f59f151f1c8e523fd9de6b5f9e2bd8a9fb9735fd92f67ca0180020",
+      "before_git_blob": "3d3c66a474e64d616c2d147aa43d5f0eb20b39a3"
+    }
+  },
+  "distinct_local_passes": 1275,
+  "distinct_local_tests": 1287,
+  "exact_private_qualifications": {
+    "reviewed_version": {
+      "bytes": 7978,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-exact-document-revision-lMITR0aX/QUALIFIED-private-reviewed-source-version-document-revision-coherence.json",
+      "sha256": "df33c6e1147b4f4ff6f23d2e4ce4c7f67c0ebe16e79a968d58491a9493d3977f"
+    },
+    "terminal_benchmark": {
+      "bytes": 5401,
+      "path": "/home/barberb/codex-recovery/2026-12-16/external-benchmark-terminal-disposition-hzTAKsnX/QUALIFIED-private-external-benchmark-terminal-disposition.json",
+      "sha256": "4c583fdc673bd332ceb66ca97a488ad7de30da2eee289ae8edfd02e7e1279f89"
+    }
+  },
+  "fresh_rechecked_report_roles": {
+    "integrated-affected-role-execution-observations.txt": {
+      "record": {
+        "bytes": 16537,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/integrated-latest/integrated-affected-role-execution-observations.txt",
+        "sha256": "ed6e30bfc4bcc2c95c73dbaa84c637485d0e688d410f921620d6b419121d6432"
+      },
+      "total": 277
+    },
+    "transport-qualified-role-execution-observations.txt": {
+      "record": {
+        "bytes": 13729,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/selected-exact-current/transport-qualified-role-execution-observations.txt",
+        "sha256": "da411a1d0485e27bda54b06afa99cbde6fe9be850910c099416ebb5217ccc95c"
+      },
+      "total": 219
+    }
+  },
+  "isolated_decoder_child_replay_timing": {
+    "bytes": 3351,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/isolated-aggregate-training-transport-exact-current.json",
+    "sha256": "16d06480ff3a2146c2539f3a755d651c72991c31337f1e6caaab9f51f8703f03"
+  },
+  "managed_inference_run_for_this_change": false,
+  "new_training_or_legal_admission": false,
+  "original_regressions": {
+    "reviewed_version": {
+      "bytes": 1023,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-exact-document-revision-lMITR0aX/baseline-revision-v02.xml",
+      "sha256": "8ed320972346035d04f5b043dce13b415b7f1d8c10c8d12e2f7fc4e43c4b6d3b"
+    },
+    "terminal_benchmark": {
+      "bytes": 9847,
+      "path": "/home/barberb/codex-recovery/2026-12-16/external-benchmark-terminal-disposition-hzTAKsnX/terminal-disposition-red.xml",
+      "sha256": "90a879477802beca730bfd1ae4f074ccea8b7d1d649ee6f2944fd39f6f55e7c7"
+    },
+    "transport_repeat": {
+      "bytes": 11535,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/transport-baseline.xml",
+      "sha256": "56f70e5c272a711f797e49bafac3ea719c128df2b35df795e5ab10e90ff16ae2"
+    }
+  },
+  "peer_update_in_rechecked_imported_roles": {
+    "earlier_broad_test_blob": "743f513d192a1e520201b22fa2c9679f053a044f",
+    "fresh_integration_and_publication_blob": "10fb25ff4ca298137c333e8bc5a73030f72218c4",
+    "path": "ipfs_datasets_py/logic/autoformal/supervisor_queue.py"
+  },
+  "publication_base": "f192f5d972591cafe75b090fa1d0d4e10f5a1220",
+  "qualification": {
+    "benchmark_and_promotion_gate": {
+      "distinct_tests": 499,
+      "junit": {
+        "bytes": 106830,
+        "path": "/home/barberb/codex-recovery/2026-12-16/external-benchmark-terminal-disposition-hzTAKsnX/terminal-disposition-ordinary-v02.xml",
+        "sha256": "e278d296cef93a1759186eb8ddecefc6d609e37c69c34e28fa706a7cbb3b93af"
+      },
+      "passed": 499,
+      "skipped": 0
+    },
+    "combined_affected_rerun": {
+      "counted_in_total": false,
+      "distinct_tests": 14,
+      "junit": {
+        "bytes": 3161,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/integrated-latest/integrated-affected.xml",
+        "sha256": "8e6ba696274652ae475249ed86a21f80ce5be29c1ac00cc66d82da916acf9593"
+      }
+    },
+    "graph_and_source": {
+      "distinct_tests": 112,
+      "junit": {
+        "bytes": 21761,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-exact-document-revision-lMITR0aX/qualified-direct-graph-and-source.xml",
+        "sha256": "edd20af0857b37887472cf520808d21cd2eb59b13888d0d82ea6babd5909746b"
+      },
+      "passed": 112,
+      "skipped": 0
+    },
+    "reviewed_admission": {
+      "distinct_tests": 465,
+      "junit": {
+        "bytes": 104934,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-exact-document-revision-lMITR0aX/qualified-v3-admission.xml",
+        "sha256": "d1d4aef622e5c2c5cb22a4cda1ac8006722fa063b1a991d5b28704ef6f2fbb71"
+      },
+      "passed": 465,
+      "setup_recovery": {
+        "junit": {
+          "bytes": 1728,
+          "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-exact-document-revision-lMITR0aX/qualified-v3-admission-setup-recovery-v03.xml",
+          "sha256": "77db9e1d4ec192d1829882056204a1ae593c04a5872d7c25fbbcd07681ba17b4"
+        },
+        "original_materialization_errors": 6
+      },
+      "skipped": 0
+    },
+    "reviewed_decoder_inference": {
+      "distinct_tests": 211,
+      "junit": {
+        "bytes": 50196,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/selected-exact-current/transport-qualified.xml",
+        "sha256": "4ea2293650365d2f61e278ed30438a60fb1a8e61edce6ef3d01d733e3e86ca1c"
+      },
+      "passed": 199,
+      "setup_recovery": {
+        "junit": {
+          "bytes": 430,
+          "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/selected-exact-current/transport-qualified-setup-recovery.xml",
+          "sha256": "96484463df8cde4d00e2bf0218171ffc1533ccd20bd1d09aece416ee176e2ae1"
+        },
+        "original_scheduler_setup_errors": 1,
+        "same_scope_and_limits": true
+      },
+      "skipped": 12
+    }
+  },
+  "qualified_implementation_base": "d37f93742cb9b44e6d69519ac04bd84eacd005f7",
+  "saved_decoder_invalid_first_keys_and_train_echo": {
+    "bytes": 204452,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-decoder-first-key-readback-Sh2YLq2p/CLOSED-saved-decoder-prefix-and-training-example-copy.json",
+    "sha256": "5eb1dc941314f2188973c1616defeb77ae1f14cfc30b9b2f14ac4066acd6a3d3"
+  },
+  "schema": "qualified-reviewed-revision-benchmark-and-replay/v1",
+  "superseded_mixed_source_qualification_retained": {
+    "affected_junit": {
+      "bytes": 3161,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/integrated/integrated-affected.xml",
+      "sha256": "160fd7ac4a912d046d59a6eef6cd356cf9de22112159d4951b01e5f753dbc36a"
+    },
+    "inference_junit": {
+      "bytes": 48272,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/selected/transport-qualified.xml",
+      "sha256": "297412030cab0412c12c61fd020eb9f1d4cb21b7491d3e742c38414578927593"
+    },
+    "reason": "Three imported span/supervisor files were from the earlier publication base."
+  }
+}
