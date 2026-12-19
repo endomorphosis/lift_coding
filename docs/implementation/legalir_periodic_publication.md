@@ -173,6 +173,12 @@ the runner holds any later job that uses that exact head as a base or child
 pin. The next pass can recognize a successful push by its remote commit,
 save its receipt and then continue the chain. Keep the staged files intact.
 
+A parent receipt also checks the exact child heads. If the parent push
+loses its readback or receipt, the runner keeps those child commits in
+place for the rest of that pass. Other parents can still pin a child
+that already has its own receipt. After the next pass confirms the
+parent, queued child updates can proceed without repeating the push.
+
 ### When another agent publishes during a handoff
 
 Before sending a parent update, the pre-push hook checks the advertised

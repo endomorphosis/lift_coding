@@ -537,9 +537,10 @@ def drain_git_queue(state, inspect, local_ci_only):
             outcomes.append(outcome)
 
     unconfirmed = set()
+    pending_parent_pins = set()
     for job in pending if inspect else _delivery_order(pending):
         plan, pins = pending[job]
-        attempted = set()
+        attempted = []
         outcome = {"job": job.name, "steps": []}
         try:
             # A prior handoff may have spent time restoring and publishing.
@@ -548,7 +549,10 @@ def drain_git_queue(state, inspect, local_ci_only):
                 continue
             steps = plan["steps"]
             for step in steps:
-                require((github_origin(step["origin"]), step["base"]) not in unconfirmed,
+                base = github_origin(step["origin"]), step["base"]
+                require(base not in pending_parent_pins,
+                        "an earlier parent delivery still needs this child commit for readback")
+                require(base not in unconfirmed,
                         "a previous delivery of the selected base has no completion receipt")
                 for link in step["links"]:
                     require((github_origin(link["origin"]), link["commit"]) not in unconfirmed,
@@ -569,7 +573,7 @@ def drain_git_queue(state, inspect, local_ci_only):
                         require(inspect_steps(job, steps) == preview, "publication heads changed during restore")
                     for step, checkout in zip(steps, checkouts):
                         require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
-                        attempted.add((github_origin(step["origin"]), step["commit"]))
+                        attempted.append(step)
                         outcome["steps"].append(publish_step(job, step, checkout))
                 verify_published(job, plan, outcome)
                 check_publication_tips(job, plan["steps"])
@@ -579,7 +583,13 @@ def drain_git_queue(state, inspect, local_ci_only):
             outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__
             # A push can land even if its readback failed. Leave the head
             # available for recovery from the remote on the next cycle.
-            unconfirmed.update(attempted)
+            for step in attempted:
+                unconfirmed.add((github_origin(step["origin"]), step["commit"]))
+                # A separate job may already have confirmed this child. Other
+                # parents can pin it, but advancing it would prevent readback.
+                pending_parent_pins.update(
+                    (github_origin(link["origin"]), link["commit"]) for link in step["links"]
+                )
         outcomes.append(outcome)
     return outcomes
 

@@ -1603,3 +1603,62 @@ def test_cyclic_pins_leave_independent_chain_in_order(tmp_path):
             assert not path.exists()
         else:
             assert publish.read_json(path) == row
+
+
+@pytest.mark.parametrize("interruption", ["readback", "receipt"])
+def test_parent_confirmation_keeps_child_pin_available_for_recovery(tmp_path, monkeypatch, interruption):
+    child, child_origin, initial = make_repo(tmp_path, "child")
+    pinned = change(child, "first [skip ci]")
+    later = change(child, "next [skip ci]")
+
+    def parent(name):
+        repo, origin, base = make_repo(tmp_path, name)
+        run(repo, "update-index", "--add", "--cacheinfo", f"160000,{pinned},external/child")
+        run(repo, "commit", "-m", f"{name} pin [skip ci]")
+        link = {"path": "external/child", "origin": child_origin, "commit": pinned}
+        return git_step(repo, origin, base, run(repo, "rev-parse", "HEAD"), [link])
+
+    primary, peer = parent("parent"), parent("peer")
+    state, (first, pin, other, successor) = stage_ordered(
+        tmp_path, [git_step(child, child_origin, initial, pinned)], [primary], [peer],
+        [git_step(child, child_origin, pinned, later)],
+    )
+    pushes = []
+    interrupted = []
+    git, remote, save = publish.git, publish.remote_main, publish.write_report
+
+    def observe(repo, *args, **kwargs):
+        if args[0] == "push":
+            pushes.append(run(repo, "rev-parse", publish.STAGED_REF))
+        return git(repo, *args, **kwargs)
+
+    def read(repo, origin):
+        tip = remote(repo, origin)
+        if interruption == "readback" and tip == primary["commit"] and not interrupted:
+            interrupted.append(tip)
+            raise publish.PublicationError("parent readback interrupted")
+        return tip
+
+    def write(path, data):
+        if interruption == "receipt" and path.parent.name == pin and not interrupted:
+            interrupted.append(primary["commit"])
+            raise OSError("parent receipt interrupted")
+        return save(path, data)
+
+    monkeypatch.setattr(publish, "git", observe)
+    monkeypatch.setattr(publish, "remote_main", read)
+    monkeypatch.setattr(publish, "write_report", write)
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert interrupted == [primary["commit"]]
+    assert remote_tips(tmp_path) == (pinned, primary["commit"])
+    # The other parent can use the confirmed child without advancing it.
+    assert run(tmp_path / "peer.git", "rev-parse", "main") == peer["commit"]
+    assert [r["job"] for r in results if "blocker" in r] == [pin, successor]
+    assert {p.parent.name for p in (state / "git-ready").glob("*/published.json")} == {first, other}
+
+    recovered = publish.publish_git(state, False, local_ci_only=True)
+    assert [r["job"] for r in recovered] == [pin, successor]
+    assert [r["steps"][0]["status"] for r in recovered] == ["already_published", "published"]
+    assert pushes == [pinned, primary["commit"], peer["commit"], later]
+    assert remote_tips(tmp_path) == (later, primary["commit"])
+    assert publish.publish_git(state, False, local_ci_only=True) == []
