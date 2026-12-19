@@ -161,6 +161,20 @@ Put `config.json` beside the installed script or pass `--config`. Set
 Set `git_publication_lock` to the absolute path of the existing shared Git
 publisher lock on hosts that already use one. When its owner is active,
 Git jobs stay staged while the Hugging Face queue can proceed.
+
+The four shared settings above must be present before either publisher
+starts. With complete settings, a missing or changed Hub uploader stops
+only Hub delivery. An invalid Git lock setting or local CI choice stops
+only Git delivery. The other destination can finish, and the runner
+still records the worktree inventory.
+
+For a queue failure, look for `queue_unavailable` and its `blocker` in the
+printed run report. The command exits with status 1 after saving it.
+Check both destinations before retrying. Restore the affected resource
+or setting, leave the original bundles and receipts in place, and run
+`python publish.py run --inspect`. The next pass can reuse completed
+deliveries.
+
 For work qualified locally, set `local_ci_only` to `true`. Put `[skip ci]`
 on every selected GitHub tip, including parent commits that update
 gitlinks. The runner restores and checks each tip before pushing, and

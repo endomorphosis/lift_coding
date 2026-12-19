@@ -1147,3 +1147,116 @@ def test_checked_multi_origin_plan_before_first_push(tmp_path, monkeypatch, case
         assert remote_tips(tmp_path) == (
             child_base, peer if case in ("parent-advanced", "parent-moves-during-restore") else parent_base
         )
+
+
+@pytest.mark.parametrize("inspect", [True, False])
+@pytest.mark.parametrize("problem", [
+    "healthy", "missing-uploader", "different-uploader", "missing-hub-store",
+    "missing-git-queue", "bad-git-lock", "bad-ci-selection",
+])
+def test_scheduled_run_preserves_independent_publications(tmp_path, monkeypatch, inspect, problem):
+    import sys
+    import hf_publish
+
+    source, origin, base = make_repo(tmp_path, "child")
+    tip = change(source, "qualified [skip ci]")
+    state, job = stage(tmp_path, [git_step(source, origin, base, tip)])
+    lock = tmp_path / "shared.lock"
+    lock.touch()
+    hub = tmp_path / "hub"
+    (hub / "manifests").mkdir(parents=True)
+    (hub / "objects").mkdir()
+    publisher = tmp_path / "uploader.py"
+    publisher.write_text("raise AssertionError('fixture uploader must not run')\n")
+    config = dict(workspace=str(source), git_publication_lock=str(lock), local_ci_only=True,
+                  hub_state=str(hub), hub_publisher=str(publisher),
+                  hub_publisher_sha256=publish.digest(publisher))
+    if problem == "missing-uploader":
+        publisher.unlink()
+    elif problem == "different-uploader":
+        publisher.write_text("raise AssertionError('replacement must not run')\n")
+    elif problem == "missing-hub-store":
+        (hub / "objects").rmdir()
+    elif problem == "missing-git-queue":
+        # Preserve the original while testing a file where the queue should be.
+        (state / "git-ready").rename(state / "retained")
+        (state / "git-ready").touch()
+    elif problem == "bad-git-lock":
+        config["git_publication_lock"] = "relative.lock"
+    elif problem == "bad-ci-selection":
+        config["local_ci_only"] = "true"
+    config_path = tmp_path / "config.json"
+    publish.write_report(config_path, config)
+
+    calls = []
+    scan = hf_publish.run_pending_hub
+
+    def observed_scan(*args, **kwargs):
+        calls.append(kwargs["inspect"])
+        return scan(*args, **kwargs)
+
+    monkeypatch.setattr(hf_publish, "run_pending_hub", observed_scan)
+    args = ["publish.py", "--config", str(config_path), "--state", str(state), "run"]
+    monkeypatch.setattr(sys, "argv", args + (["--inspect"] if inspect else []))
+    old_mask = os.umask(0o077)
+    issue = None
+    try:
+        publish.main()
+    except (publish.PublicationError, OSError, ValueError, SystemExit) as error:
+        issue = error
+    finally:
+        os.umask(old_mask)
+
+    git_blocked = problem in ("bad-git-lock", "bad-ci-selection", "missing-git-queue")
+    hub_blocked = problem in ("missing-uploader", "different-uploader", "missing-hub-store")
+    expected = base if inspect or git_blocked else tip
+    assert run(tmp_path / "child.git", "rev-parse", "main") == expected
+    assert calls == ([] if problem in ("missing-uploader", "different-uploader") else [inspect])
+    reports = list((state / "runs").glob("*.json"))
+    assert len(reports) == 1, issue
+    report = publish.read_json(reports[0])
+    assert report["inspect"] is inspect
+    inventory = report["git_inventory"]
+    assert publish.digest(Path(inventory["path"])) == inventory["sha256"]
+    assert inventory["branch_refs"] == inventory["worktree_entries"] == 1
+    if git_blocked or hub_blocked:
+        assert isinstance(issue, SystemExit) and issue.code == 1
+        (failure,) = report["github" if git_blocked else "huggingface"]
+        assert failure["status"] == "queue_unavailable" and failure["blocker"]
+    else:
+        assert issue is None
+    if not git_blocked:
+        (row,) = report["github"]
+        assert row["steps"][0]["status"] == ("ready" if inspect else "published")
+        assert (state / "git-ready" / job / "published.json").is_file() is not inspect
+    if not hub_blocked:
+        assert report["huggingface"] == []
+
+
+@pytest.mark.parametrize("missing", ["workspace", "hub_state", "hub_publisher", "hub_publisher_sha256"])
+def test_incomplete_shared_configuration_cannot_publish(tmp_path, monkeypatch, missing):
+    import sys
+    import hf_publish
+
+    uploader = tmp_path / "uploader.py"
+    uploader.touch()
+    path = tmp_path / "settings.json"
+    config = dict(workspace=str(tmp_path), hub_state=str(tmp_path / "hub"),
+                  hub_publisher=str(uploader), hub_publisher_sha256=publish.digest(uploader))
+    config.pop(missing)
+    publish.write_report(path, config)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("incomplete settings must not reach either publisher")
+
+    monkeypatch.setattr(publish, "publish_git", unexpected)
+    monkeypatch.setattr(hf_publish, "run_pending_hub", unexpected)
+    monkeypatch.setattr(sys, "argv", [
+        "publish.py", "--config", str(path), "--state", str(tmp_path / "state"), "run",
+    ])
+    old_mask = os.umask(0o077)
+    try:
+        with pytest.raises((KeyError, publish.PublicationError)):
+            publish.main()
+    finally:
+        os.umask(old_mask)

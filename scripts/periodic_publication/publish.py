@@ -619,6 +619,29 @@ def save_inventory(state, workspace):
                                     for line in repo["worktrees"] or ())}
 
 
+def _configured_git_queue(state, config, inspect):
+    git_lock = Path(config["git_publication_lock"]) if "git_publication_lock" in config else None
+    require(git_lock is None or (git_lock.is_absolute() and not git_lock.is_relative_to("/tmp")),
+            "the shared Git publication lock must use a durable absolute path")
+    local_ci_only = config.get("local_ci_only", False)
+    require(type(local_ci_only) is bool, "local_ci_only must be a boolean")
+    try:
+        queue = (state / "git-ready").lstat()
+    except FileNotFoundError:
+        pass  # A new installation has no Git queue until the first handoff.
+    else:
+        require(stat.S_ISDIR(queue.st_mode), "expected a Git staging directory")
+    return publish_git(state, inspect, git_lock, local_ci_only=local_ci_only)
+
+
+def _configured_hub_queue(state, config, inspect):
+    from hf_publish import run_pending_hub
+
+    publisher = Path(config["hub_publisher"])
+    require(digest(publisher) == config["hub_publisher_sha256"], "maintained Hub publisher bytes changed")
+    return run_pending_hub(Path(config["hub_state"]), publisher, inspect=inspect)
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -640,30 +663,34 @@ def main():
         except BlockingIOError:
             print("The publication queue already has a running owner.")
             return
-        from hf_publish import run_pending_hub
-
         config = read_json(args.config)
-        publisher = Path(config["hub_publisher"])
-        require(digest(publisher) == config["hub_publisher_sha256"], "maintained Hub publisher bytes changed")
-        git_lock = Path(config["git_publication_lock"]) if "git_publication_lock" in config else None
-        require(git_lock is None or (git_lock.is_absolute() and not git_lock.is_relative_to("/tmp")),
-                "the shared Git publication lock must use a durable absolute path")
-        local_ci_only = config.get("local_ci_only", False)
-        require(type(local_ci_only) is bool, "local_ci_only must be a boolean")
+        shared = {"workspace", "hub_state", "hub_publisher", "hub_publisher_sha256"}
+        require(type(config) is dict and shared <= config.keys(),
+                "incomplete publication configuration")
         now = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         reports = state / "runs"
         reports.mkdir(exist_ok=True)
-        report = {"time_utc": now, "inspect": args.inspect,
-                  "github": publish_git(state, args.inspect, git_lock, local_ci_only=local_ci_only),
-                  "huggingface": run_pending_hub(Path(config["hub_state"]), publisher, inspect=args.inspect)}
+        report = {"time_utc": now, "inspect": args.inspect}
+        # Preserve the independent destination and the inventory even if a
+        # queue is unavailable. Keep the service failure visible after saving.
+        failed = False
+        for name, process in (("github", _configured_git_queue), ("huggingface", _configured_hub_queue)):
+            try:
+                report[name] = process(state, config, args.inspect)
+            except (ImportError, OSError, KeyError, TypeError, ValueError, PublicationError) as error:
+                reason = str(error) if isinstance(error, PublicationError) else type(error).__name__
+                report[name] = [{"status": "queue_unavailable", "blocker": reason}]
+                failed = True
         try:
             report["git_inventory"] = save_inventory(state, Path(config["workspace"]))
-        except (OSError, PublicationError) as error:
+        except (OSError, KeyError, TypeError, ValueError, PublicationError) as error:
             report["git_inventory"] = {"blocker": str(error) if isinstance(error, PublicationError)
                                        else type(error).__name__}
         path = reports / f"{now}.json"
         write_report(path, report)
         print(path)
+        if failed:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
