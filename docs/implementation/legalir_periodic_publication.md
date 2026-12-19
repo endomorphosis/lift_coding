@@ -95,9 +95,16 @@ python publish.py run --inspect
 Staging saves the commit chain and its receipt outside the worker checkout.
 On a repeated staging request, the publisher checks the stored evidence,
 plan and every bundle before it confirms that the staged copy is usable.
-Retain the original worktree until staging succeeds. At publication time
-the runner checks the full set of bundle digests before the first push,
-then checks each selected bundle again when it is needed.
+Retain the original worktree until staging succeeds.
+
+Before the first push, the runner checks all selected branches and child
+pins. It restores each pending commit in a separate temporary repository,
+checks the committed child registrations and enforces the local CI setting
+for each pending tip. It then reads the heads again for multi-repository
+plans. If a parent has already moved or one of the commits fails those
+checks, the runner keeps the entire selection staged. A retry can recognize
+a child that already landed and publish the remaining steps in order.
+An inspection previews the remote refs without restoring or pushing.
 Agents can stage independent work while a publication run is active.
 If the original worktree disappears, the publisher restores the selected
 chain in an isolated repository. If a bundle references an older blob, the
@@ -123,9 +130,12 @@ a push. Restore damaged files from their verified copies before retrying.
 If a branch has advanced beyond the selected commit, preserve the newer
 work and stage a reconciled plan with current bases.
 
-A completed job retains its plan, evidence and ordered remote readbacks.
-Every cycle checks the job digest, evidence digest, step order, destinations,
-old and new commits, and outcome of each step before skipping the job.
+A completed job retains its plan, evidence, bundles and ordered remote
+readbacks. Every cycle checks the saved plan bytes, job and evidence digests,
+each bundle against its recorded digest, step order, destinations, old and
+new commits, and outcome of each step. Missing or damaged backup files are
+reported locally. The receipt stays in place and the runner makes no remote
+request for that job. Restore the affected files from a verified copy.
 The Datasets, Hallucinate and Workspace publisher also records each
 repository role, normal fast-forward flag and return code. The reader
 checks those exact roles against the selected origins and requires

@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 from datetime import UTC, datetime
 import fcntl
 import hashlib
@@ -321,65 +321,87 @@ def check_publication_tips(job, steps):
                 f"origin/main changed before saving the publication receipt for {origin}")
 
 
-def publish_step(job, index, step, inspect, checked, local_ci_only=False):
+def inspect_step(job, step, checked):
     origin = github_origin(step["origin"])
     before = remote_main(job, origin)
     require(before in (step["base"], step["commit"]),
             "origin/main advanced. Reconcile the selected commit on the new base")
     for link in step["links"]:
         child = github_origin(link["origin"])
-        require(remote_main(job, child) == link["commit"] or (inspect and checked.get(child) == link["commit"]),
+        require(checked.get(child) == link["commit"] or remote_main(job, child) == link["commit"],
                 "selected child commit is not current on origin/main")
     if before == step["commit"]:
         return {"origin": origin, "before": before, "after": before, "status": "already_published"}
+    return {"origin": origin, "before": before, "selected": step["commit"], "status": "ready"}
+
+
+def inspect_steps(job, steps):
+    """Preview each parent against its planned children without changing any ref."""
+    checked = {}
+    observed = []
+    for step in steps:
+        row = inspect_step(job, step, checked)
+        observed.append(row)
+        checked[row["origin"]] = step["commit"]
+    return observed
+
+
+def restore_step(job, index, step, pin, stack, local_ci_only):
+    origin = github_origin(step["origin"])
+    before = step["base"]
     bundle = job / f"{index}.bundle"
-    pins = read_json(job / "bundle-pins.json")
-    require(digest(bundle) == pins[index], "staged Git bundle digest differs")
-    if inspect:
-        return {"origin": origin, "before": before, "selected": step["commit"], "status": "ready"}
-    with TemporaryDirectory(prefix=".restore-", dir=job) as temporary:
-        checkout = Path(temporary)
-        git(checkout, "init", "--bare")
-        git(checkout, "remote", "add", "origin", origin)
-        git(checkout, "fetch", "--no-tags", "--filter=blob:none", "--depth=1", "origin",
-            "refs/heads/main:refs/heads/publication-base")
-        require(git(checkout, "rev-parse", "refs/heads/publication-base") == before,
-                "origin/main changed during checkout")
-        # A thin bundle can reference a blob in the verified base. This
-        # scratch repository has only the selected origin as its promisor.
-        git(checkout, "fetch", "--no-tags", str(bundle), f"{STAGED_REF}:{STAGED_REF}", allow_promisor=True)
-        require(git(checkout, "rev-parse", STAGED_REF) == step["commit"], "restored Git commit differs")
-        git(checkout, "merge-base", "--is-ancestor", before, step["commit"])
-        check_links(checkout, step, restoring=True)
-        if local_ci_only:
-            message = git(checkout, "show", "-s", "--format=%B", step["commit"])
-            require(any(marker in message for marker in GITHUB_SKIP_MARKERS),
-                    "the selected GitHub tip needs a skip-CI marker for local qualification")
-        require(remote_main(checkout, origin) == before, "origin/main changed before push")
-        hooks = checkout / "publication-hooks"
-        hooks.mkdir()
-        hook = hooks / "pre-push"
-        hook.write_text(
-            "#!/bin/sh\n"
-            "IFS=' ' read -r source_ref source_oid remote_ref remote_oid || exit 1\n"
-            f'[ "$source_ref" = "{STAGED_REF}" ] && [ "$source_oid" = "{step["commit"]}" ] && '
-            f'[ "$remote_ref" = "refs/heads/main" ] && [ "$remote_oid" = "{before}" ] || exit 1\n'
-            "if IFS= read -r extra; then exit 1; fi\n"
-            + child_push_guard(step["links"]),
-            encoding="ascii",
-        )
-        hook.chmod(0o700)
-        git(checkout, "config", "core.hooksPath", str(hooks))
-        push_error = None
-        try:
-            git(checkout, "push", "--no-thin", "--porcelain", "origin", f"{STAGED_REF}:refs/heads/main",
-                allow_promisor=True)
-        except PublicationError as error:
-            push_error = str(error)
-        after = remote_main(checkout, origin)
-        require(after == step["commit"], push_error or "remote readback differs from the selected commit")
-        return {"origin": origin, "before": before, "after": after,
-                "status": "present_after_push_error" if push_error else "published"}
+    require(digest(bundle) == pin, "staged Git bundle digest differs")
+    checkout = Path(stack.enter_context(TemporaryDirectory(prefix=".restore-", dir=job)))
+    git(checkout, "init", "--bare")
+    git(checkout, "remote", "add", "origin", origin)
+    git(checkout, "fetch", "--no-tags", "--filter=blob:none", "--depth=1", "origin",
+        "refs/heads/main:refs/heads/publication-base")
+    require(git(checkout, "rev-parse", "refs/heads/publication-base") == before,
+            "origin/main changed during checkout")
+    # A thin bundle can reference a blob in the verified base. This
+    # scratch repository has only the selected origin as its promisor.
+    git(checkout, "fetch", "--no-tags", str(bundle), f"{STAGED_REF}:{STAGED_REF}", allow_promisor=True)
+    require(git(checkout, "rev-parse", STAGED_REF) == step["commit"], "restored Git commit differs")
+    git(checkout, "merge-base", "--is-ancestor", before, step["commit"])
+    check_links(checkout, step, restoring=True)
+    if local_ci_only:
+        message = git(checkout, "show", "-s", "--format=%B", step["commit"])
+        require(any(marker in message for marker in GITHUB_SKIP_MARKERS),
+                "the selected GitHub tip needs a skip-CI marker for local qualification")
+    return checkout
+
+
+def publish_step(job, step, checkout):
+    # At delivery time every dependency must already be public.
+    live = inspect_step(job, step, {})
+    if live["status"] == "already_published":
+        return live
+    require(checkout is not None, "previously published step is no longer current")
+    origin, before = live["origin"], live["before"]
+    hooks = checkout / "publication-hooks"
+    hooks.mkdir()
+    hook = hooks / "pre-push"
+    hook.write_text(
+        "#!/bin/sh\n"
+        "IFS=' ' read -r source_ref source_oid remote_ref remote_oid || exit 1\n"
+        f'[ "$source_ref" = "{STAGED_REF}" ] && [ "$source_oid" = "{step["commit"]}" ] && '
+        f'[ "$remote_ref" = "refs/heads/main" ] && [ "$remote_oid" = "{before}" ] || exit 1\n'
+        "if IFS= read -r extra; then exit 1; fi\n"
+        + child_push_guard(step["links"]),
+        encoding="ascii",
+    )
+    hook.chmod(0o700)
+    git(checkout, "config", "core.hooksPath", str(hooks))
+    push_error = None
+    try:
+        git(checkout, "push", "--no-thin", "--porcelain", "origin", f"{STAGED_REF}:refs/heads/main",
+            allow_promisor=True)
+    except PublicationError as error:
+        push_error = str(error)
+    after = remote_main(checkout, origin)
+    require(after == step["commit"], push_error or "remote readback differs from the selected commit")
+    return {"origin": origin, "before": before, "after": after,
+            "status": "present_after_push_error" if push_error else "published"}
 
 
 def publish_git(state, inspect, coordination_lock=None, local_ci_only=False):
@@ -446,7 +468,9 @@ def drain_git_queue(state, inspect, local_ci_only):
             plan = read_json(job / "plan.json")
             validate_plan(plan)
             require(hashlib.sha256(json_bytes(plan)).hexdigest() == job.name, "staged Git manifest digest differs")
-            require(digest(job / "evidence") == plan["evidence"]["sha256"], "staged publication evidence differs")
+            # A remote receipt cannot attest to the current state of the local backup.
+            # Report damaged recovery inputs even for a job we will never push again.
+            pins = verify_staged_copy(job, plan)
             receipt = job / "published.json"
             try:
                 saved = read_json(receipt)
@@ -455,16 +479,24 @@ def drain_git_queue(state, inspect, local_ci_only):
             else:
                 verify_published(job, plan, saved)
                 continue
-            # A later parent depends on the same recovery files that we
-            # started with, including the bundles for completed children.
-            pins = verify_staged_copy(job, plan)
-            checked = {}
-            for index, step in enumerate(plan["steps"]):
-                if index and not inspect:
-                    require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
-                outcome["steps"].append(publish_step(job, index, step, inspect, checked, local_ci_only))
-                checked[github_origin(step["origin"])] = step["commit"]
-            if not inspect:
+            steps = plan["steps"]
+            preview = inspect_steps(job, steps)
+            if inspect:
+                outcome["steps"] = preview
+            else:
+                # A stale parent, broken bundle or missing marker must not leave
+                # a child published when we can detect the problem up front.
+                with ExitStack() as stack:
+                    checkouts = [
+                        restore_step(job, index, step, pins[index], stack, local_ci_only)
+                        if preview[index]["status"] == "ready" else None
+                        for index, step in enumerate(steps)
+                    ]
+                    if len(steps) > 1:
+                        require(inspect_steps(job, steps) == preview, "publication heads changed during restore")
+                    for step, checkout in zip(steps, checkouts):
+                        require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
+                        outcome["steps"].append(publish_step(job, step, checkout))
                 verify_published(job, plan, outcome)
                 check_publication_tips(job, plan["steps"])
                 require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
