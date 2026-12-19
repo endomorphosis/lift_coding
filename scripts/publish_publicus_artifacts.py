@@ -22,8 +22,22 @@ class Artifact:
     git_blob_sha1: str
 
 
+def _unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError('duplicate publication field')
+    return fields
+
+
 def read_manifest(raw):
-    manifest = json.loads(raw)
+    try:
+        manifest = json.loads(raw, object_pairs_hook=_unique_fields)
+    except RecursionError as error:
+        raise ValueError('publication record is too deeply nested') from error
+    if (not isinstance(manifest, dict) or manifest.keys() != {'repo_id', 'repo_type', 'files'}
+            or not isinstance(manifest['repo_id'], str)
+            or not isinstance(manifest['files'], list) or not manifest['files']):
+        raise ValueError('expected a publication manifest with a nonempty file list')
     repo = manifest['repo_id']
     repo_type = manifest['repo_type']
     if not re.fullmatch(r'Publicus/[A-Za-z0-9][A-Za-z0-9._-]*', repo):
@@ -31,8 +45,14 @@ def read_manifest(raw):
     if repo_type not in ('model', 'dataset'):
         raise ValueError('expected a model or dataset repository')
     artifacts = []
+    destinations = []
     for row in manifest['files']:
+        if (not isinstance(row, dict)
+                or row.keys() != {'path', 'source', 'bytes', 'sha256', 'git_blob_sha1'}
+                or not all(isinstance(row[key], str) for key in ('path', 'source', 'sha256', 'git_blob_sha1'))):
+            raise ValueError('invalid artifact descriptor')
         target = row['path']
+        target.encode('utf-8')
         relative = PurePosixPath(target)
         if (relative.is_absolute() or relative.as_posix() != target or not relative.parts
                 or any(part.startswith('.') for part in relative.parts) or '\\' in target
@@ -47,8 +67,13 @@ def read_manifest(raw):
                 or not re.fullmatch(r'[0-9a-f]{40}', git_blob)):
             raise ValueError(f'invalid artifact identity for {target}')
         artifacts.append(Artifact(source, target, size, sha256, git_blob))
-    if not artifacts or len({row.path for row in artifacts}) != len(artifacts):
-        raise ValueError('expected nonempty, unique artifact destinations')
+        destinations.append(relative.parts)
+    # Sort by component so Law and Law/Claim.lean remain adjacent even
+    # when Law.lean is also present. Match periodic publication inspection.
+    destinations.sort()
+    for left, right in zip(destinations, destinations[1:]):
+        if left == right[:len(left)]:
+            raise ValueError('duplicate or overlapping artifact destinations')
     return repo, repo_type, artifacts
 
 
