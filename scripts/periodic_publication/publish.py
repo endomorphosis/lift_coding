@@ -668,10 +668,27 @@ def _indexed_gitlinks(path):
     return {entry.split("\t", 1)[1] for entry in entries.split("\0") if entry.startswith("160000 ")}
 
 
-def _linked_checkout_status(path, common, details):
+def _removed_gitlinks(path, owner):
+    """Find submodule checkouts that may still exist after a staged deletion or type change."""
+    try:
+        # Inspect just the staged delta, even when the user hides submodule
+        # changes. Disabling rename detection gives one NUL-framed path per row.
+        raw = git(path, "-c", "core.fsmonitor=false", "diff", "--cached", "--raw", "-z",
+                  "--no-renames", "--no-ext-diff", "--ignore-submodules=none", "--diff-filter=DT", "--")
+        if not raw:
+            return set()
+        fields = raw.removesuffix("\0").split("\0")
+        require(raw.endswith("\0") and len(fields) % 2 == 0, "incomplete staged deletion list")
+        return {name for meta, name in zip(fields[::2], fields[1::2]) if meta.startswith(":160000 ")}
+    except (OSError, PublicationError):
+        _mark_submodules_unavailable(owner)
+        return set()
+
+
+def _linked_checkout_status(path, common, details, row):
     """Match the listed repository and HEAD before reporting any local edits."""
     owner = _linked_checkout_owner(path, common)
-    links = _indexed_gitlinks(path)
+    links = _indexed_gitlinks(path) | _removed_gitlinks(path, row)
     raw = git(path, "-c", "core.fsmonitor=false", "status", "--porcelain=v2", "--branch", "-z",
               "--no-ahead-behind", "--no-renames", "--ignore-submodules=dirty", "--untracked-files=normal")
     require(_linked_checkout_owner(path, common) == owner, "linked checkout changed during status")
@@ -695,7 +712,7 @@ def _inventory_linked_status(workspace, common, row):
     children = {}
     for path, details in selected.items():
         try:
-            statuses[str(path)], children[path] = _linked_checkout_status(path, common, details)
+            statuses[str(path)], children[path] = _linked_checkout_status(path, common, details, row)
         except (OSError, RuntimeError, PublicationError):
             statuses[str(path)] = None
 
@@ -733,8 +750,8 @@ def inventory(workspace):
                 if path.resolve(strict=True) != path:
                     continue
                 (path / ".git").lstat()
-            except FileNotFoundError:
-                continue  # An uninitialized gitlink has no worktree here.
+            except (FileNotFoundError, NotADirectoryError):
+                continue  # No checkout remains at this path.
             except (OSError, RuntimeError):
                 _mark_submodules_unavailable(owner, registration)
                 continue
@@ -767,7 +784,7 @@ def inventory(workspace):
         for field, command in (
             ("branches", ("for-each-ref", "--format=%(objectname) %(refname:lstrip=2)", "refs/heads")),
             ("worktrees", ("worktree", "list", "--porcelain", "-z")),
-            ("local_status", ("status", "--porcelain", "--ignore-submodules=dirty")),
+            ("local_status", ("status", "--porcelain", "--ignore-submodules=dirty", "--untracked-files=normal")),
         ):
             try:
                 raw = git(path, *command)
@@ -798,6 +815,8 @@ def inventory(workspace):
             if unregistered:
                 _mark_submodules_unavailable(row)
                 indexed_modules.extend((path / name, row) for name in sorted(unregistered))
+        removed = _removed_gitlinks(path, row).difference(registrations)
+        indexed_modules.extend((path / name, row) for name in sorted(removed))
         for name in registrations:
             try:
                 child = (path / name).resolve(strict=True)

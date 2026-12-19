@@ -46,6 +46,18 @@ still records the child's local branches and status when it can read
 the store. If the index fails, check the children found through the
 registration file. Resolve the mismatch before selecting a publication.
 
+A staged removal can leave a live submodule checkout on disk. Until
+the removal is committed, the inventory also checks old gitlink paths
+from the staged diff. This covers a move or a change to a regular file,
+including in linked worktrees. It skips absent checkouts and symlinks.
+If the diff cannot be read, the owner's `unavailable` list includes
+`submodules`. Recover the child's branch and local changes before
+finishing a removal. Publication still refuses a plan that drops a link.
+
+Status includes untracked files or directory names even when the local
+Git preference hides them. Ignored files stay excluded. The inventory
+does not change the checkout's index or preferences.
+
 The inventory keeps status information locally. It neither stages files
 nor backs up uncommitted content. Preserve unfinished files privately and
 stage a qualified Git bundle before retiring the checkout.

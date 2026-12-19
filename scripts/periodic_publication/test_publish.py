@@ -845,6 +845,135 @@ def test_inventory_bounds_primary_index_discovery(tmp_path, monkeypatch, state):
         assert rows[0]["unreadable_submodules"] == [child.name]
 
 
+@pytest.mark.parametrize("checkout", ["primary", "nested", "linked", "linked-nested"])
+@pytest.mark.parametrize("removed", [True, False])
+def test_inventory_keeps_checkout_during_staged_submodule_removal(tmp_path, checkout, removed):
+    if checkout.startswith("linked"):
+        root, _, owner, child = linked_submodule(tmp_path, nested=checkout == "linked-nested")
+    else:
+        root, _, _ = make_repo(tmp_path, "project")
+        owner = root
+        if checkout == "nested":
+            owner, _, _ = make_repo(root, "nested")
+            run(root, "config", "-f", ".gitmodules", "submodule.nested.path", "nested")
+        _, remote, _ = make_repo(tmp_path, "proofs")
+        run(owner, "-c", "protocol.file.allow=always", "submodule", "add",
+            "--name", "proofs", remote, "deps/lean cache")
+        child = owner / "deps/lean cache"
+    path = str(child.relative_to(owner))
+    modules = owner / ".gitmodules"
+    # Keep another registration so the file itself is present at both revisions.
+    run(owner, "config", "-f", str(modules), "submodule.peer.path", "other")
+    run(owner, "add", ".gitmodules")
+    run(owner, "commit", "-m", "record submodules")
+    run(child, "switch", "-c", "agent-work")
+    tip = change(child, "saved-lemma")
+    (child / "new.lean").write_text("private lemma in progress\n")
+    if removed:
+        run(owner, "rm", "--cached", "--", path)
+        run(owner, "config", "-f", str(modules), "--remove-section", "submodule.proofs")
+        run(owner, "add", ".gitmodules")
+    run(owner, "config", "diff.ignoreSubmodules", "all")
+    indices = [Path(run(p, "rev-parse", "--absolute-git-dir")) / "index" for p in (owner, child)]
+    original = [p.read_bytes() for p in indices]
+    (tmp_path / "records").mkdir()
+    report = publish.save_inventory(tmp_path / "records", root)
+    rows = {r["checkout"]: r for r in publish.read_json(Path(report["path"]))}
+    assert [p.read_bytes() for p in indices] == original
+    assert str(child) in rows
+    assert f"{tip} agent-work" in rows[str(child)]["branches"]
+    assert rows[str(child)]["local_status"] == ["?? new.lean"]
+    assert b"private lemma in progress" not in Path(report["path"]).read_bytes()
+
+
+@pytest.mark.parametrize("checkout", ["primary", "nested", "linked"])
+def test_inventory_keeps_untracked_files_when_user_hides_them(tmp_path, checkout):
+    root, _, tip = make_repo(tmp_path, "project")
+    source = root
+    if checkout == "nested":
+        source, _, _ = make_repo(root, "nested")
+        run(root, "config", "-f", ".gitmodules", "submodule.nested.path", "nested")
+    elif checkout == "linked":
+        source = root / "linked"
+        run(root, "worktree", "add", "--detach", str(source), tip)
+    run(source, "config", "status.showUntrackedFiles", "no")
+    (source / "draft.lean").write_text("unsaved proof\n")
+    (source / ".gitignore").write_text("scratch\n")
+    (source / "scratch").write_text("ignored bytes\n")
+    assert run(source, "status", "--porcelain") == ""
+    rows = publish.inventory(root)
+    if checkout == "linked":
+        assert rows[0]["linked_status"][str(source)] == ["? .gitignore", "? draft.lean"]
+    else:
+        row, = (r for r in rows if r["checkout"] == str(source))
+        assert row["local_status"] == ["?? .gitignore", "?? draft.lean"]
+    assert run(source, "status", "--porcelain") == ""
+
+
+@pytest.mark.parametrize("mode", ["changed-type", "removed", "ordinary", "moved", "symlink", "replaced-by-file"])
+def test_inventory_only_recovers_existing_retired_gitlinks(tmp_path, mode, monkeypatch):
+    root, _, _ = make_repo(tmp_path, "project")
+    other, _, tip = make_repo(tmp_path, "other")
+    name = "old path\nwith a\ttab"
+    child = root / name
+    run(root, "update-index", "--add", "--cacheinfo",
+        "100644" if mode == "ordinary" else "160000",
+        run(root, "rev-parse", "HEAD:readme") if mode == "ordinary" else tip, name)
+    run(root, "commit", "-m", "old path")
+    run(root, "update-index", "--force-remove", "--", name)
+    if mode in ("changed-type", "replaced-by-file"):
+        run(root, "update-index", "--add", "--cacheinfo", "100644", run(root, "rev-parse", "HEAD:readme"), name)
+    if mode == "moved":
+        run(root, "update-index", "--add", "--cacheinfo", "160000", tip, "new")
+    if mode == "replaced-by-file":
+        child.write_text("replacement\n")
+    elif mode == "symlink":
+        child.symlink_to(other, target_is_directory=True)
+    elif mode != "removed":
+        run(root, "clone", str(other), name)
+    allowed = mode in ("changed-type", "moved")
+    original_git = publish.git
+
+    def checked(repo, *args, **kw):
+        assert repo == root or (allowed and repo == child)
+        return original_git(repo, *args, **kw)
+
+    monkeypatch.setattr(publish, "git", checked)
+    rows = publish.inventory(root)
+    assert {row["checkout"] for row in rows} == ({str(root), str(child)} if allowed else {str(root)})
+    if not allowed:
+        assert "unavailable" not in rows[0]
+
+
+@pytest.mark.parametrize("linked", [False, True])
+@pytest.mark.parametrize("failure", ["unreadable", "incomplete"])
+def test_inventory_retains_index_on_deleted_link_read_failure(tmp_path, linked, failure, monkeypatch):
+    if linked:
+        root, _, owner, child = linked_submodule(tmp_path)
+    else:
+        root, _, _ = make_repo(tmp_path, "primary")
+        owner = root
+        _, remote, _ = make_repo(tmp_path, "proofs")
+        run(owner, "-c", "protocol.file.allow=always", "submodule", "add", remote, "proofs")
+        child = root / "proofs"
+    original_git = publish.git
+
+    def broken(repo, *args, **kw):
+        if repo == owner and "--cached" in args and "diff" in args:
+            if failure == "incomplete":
+                return ":160000 000000 1234567 0000000 D\0"
+            raise publish.PublicationError("unavailable")
+        return original_git(repo, *args, **kw)
+
+    monkeypatch.setattr(publish, "git", broken)
+    rows = publish.inventory(root)
+    assert {row["checkout"] for row in rows} == {str(root), str(child)}
+    assert rows[0]["unavailable"] == ["submodules"]
+    assert rows[0]["branches"] and rows[0]["worktrees"]
+    if linked:
+        assert rows[0]["linked_status"][str(owner)] is not None
+
+
 def linked_submodule(tmp_path, *, nested=False):
     root, _, tip = make_repo(tmp_path, "project")
     source = root
