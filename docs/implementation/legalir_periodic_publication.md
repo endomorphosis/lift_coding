@@ -131,8 +131,11 @@ An inspection previews the remote refs without restoring or pushing.
 Agents can stage independent work while a publication run is active.
 If the original worktree disappears, the publisher restores the selected
 chain in an isolated repository. If a bundle references an older blob, the
-restore can read it from the verified GitHub base. The publisher checks the
-remote head advertised during the push. A changed remote head or child pin
+restore can read it from the verified GitHub base. For a push over HTTP or
+HTTPS, the temporary repository skips the search for delta bases. This can
+increase the outgoing pack size, but avoids downloading old files just to
+compress their replacements. The publisher checks the remote head
+advertised during the push. A changed remote head or child pin
 is reported with the staged bundle intact so the agent can reconcile a new
 plan.
 

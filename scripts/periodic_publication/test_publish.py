@@ -1260,3 +1260,93 @@ def test_incomplete_shared_configuration_cannot_publish(tmp_path, monkeypatch, m
             publish.main()
     finally:
         os.umask(old_mask)
+
+
+@pytest.fixture
+def local_smart_http(tmp_path, monkeypatch):
+    """Serve only this test's bare origin over Git's HTTP transport."""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+    from urllib.parse import urlsplit
+
+    monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file:http")
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+
+    class Handler(BaseHTTPRequestHandler):
+        def handle_git(self):
+            url = urlsplit(self.path)
+            if url.path not in ("/project.git/info/refs", "/project.git/git-upload-pack",
+                                "/project.git/git-receive-pack"):
+                self.send_error(404)
+                return
+            request = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            result = subprocess.run(
+                ["git", "http-backend"], check=True, timeout=15, input=request, capture_output=True,
+                env={**os.environ, "GIT_PROJECT_ROOT": str(tmp_path),
+                     "REQUEST_METHOD": self.command, "PATH_INFO": url.path, "QUERY_STRING": url.query,
+                     "HTTP_GIT_PROTOCOL": self.headers.get("Git-Protocol", ""),
+                     "CONTENT_TYPE": self.headers.get("Content-Type", ""), "CONTENT_LENGTH": str(len(request)),
+                     "REMOTE_ADDR": "127.0.0.1"},
+            )
+            raw, body = result.stdout.split(b"\r\n\r\n", 1)
+            headers = dict(line.split(": ", 1) for line in raw.decode("ascii").splitlines())
+            self.send_response(int(headers.pop("Status", "200").split()[0]))
+            for key, value in headers.items():
+                self.send_header(key, value)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        do_GET = do_POST = handle_git
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/project.git"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def test_smart_http_push_does_not_fetch_the_replaced_blob(tmp_path, local_smart_http, monkeypatch):
+    source, _, _ = make_repo(tmp_path, "project")
+    remote = tmp_path / "project.git"
+    run(remote, "config", "uploadpack.allowFilter", "true")
+    (remote / "git-daemon-export-ok").touch()
+    run(remote, "config", "http.receivepack", "true")
+    path = source / "snapshot"
+    path.write_bytes(random.Random(20).randbytes(128 * 1024))
+    run(source, "add", path.name)
+    run(source, "commit", "-m", "old snapshot")
+    run(source, "push", "origin", "HEAD:refs/heads/main")
+    base = run(source, "rev-parse", "HEAD")
+    original = run(source, "rev-parse", "HEAD:snapshot")
+    run(source, "remote", "set-url", "origin", local_smart_http)
+    path.write_bytes(random.Random(21).randbytes(128 * 1024))
+    run(source, "commit", "-am", "full replacement [skip ci]")
+    tip = run(source, "rev-parse", "HEAD")
+    replacement = run(source, "rev-parse", "HEAD:snapshot")
+    state, job = stage(tmp_path, [git_step(source, local_smart_http, base, tip)])
+    source.rename(tmp_path / "removed-worker")
+    publish_step = publish.publish_step
+    observed = []
+
+    def local_objects(repo):
+        return set(run(repo, "cat-file", "--batch-all-objects", "--batch-check=%(objectname)").splitlines())
+
+    def observe(directory, step, repo):
+        before = local_objects(repo)
+        assert replacement in before and original not in before
+        result = publish_step(directory, step, repo)
+        observed.append(original in local_objects(repo))
+        return result
+
+    monkeypatch.setattr(publish, "publish_step", observe)
+    complete, = publish.publish_git(state, False, local_ci_only=True)
+    assert "blocker" not in complete, complete
+    assert run(remote, "rev-parse", "main:snapshot") == replacement
+    assert run(remote, "rev-parse", "main") == tip
+    assert (state / "git-ready" / job / "published.json").is_file()
+    assert observed == [False]

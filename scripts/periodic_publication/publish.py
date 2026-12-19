@@ -392,6 +392,10 @@ def publish_step(job, step, checkout):
     )
     hook.chmod(0o700)
     git(checkout, "config", "core.hooksPath", str(hooks))
+    if urlsplit(origin).scheme in ("http", "https"):
+        # Smart HTTP can request a thin pack even with --no-thin. Skip delta
+        # search in this temporary repo so replaced blobs stay on the server.
+        git(checkout, "config", "pack.window", "0")
     push_error = None
     try:
         git(checkout, "push", "--no-thin", "--porcelain", "origin", f"{STAGED_REF}:refs/heads/main",
