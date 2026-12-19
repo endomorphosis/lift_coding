@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Version history</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#152d37;background:#f6f7f5;--edge:#d6dfdf;--mint:#ddf6ec;--teal:#07634f}
+body{margin:0}
+header{background:#102e39;color:white}
+.wrap{max-width:1280px;margin:auto;padding:26px 36px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.kicker,h2,h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin:0 0 10px}
+.kicker{color:#92ecd5}
+h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.025em}
+p{font-size:14px;line-height:1.6;margin:.6em 0;color:#455863}
+header p{color:#c7dcde;margin:10px 0 0}
+code,dt,dd,.node-name{font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+code{font-size:inherit}
+.stats{display:flex;gap:32px}
+.stats div{color:#c7dcde;font-size:13px;white-space:nowrap}
+.stats strong{display:block;color:white;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+main.wrap{display:grid;grid-template-columns:minmax(300px,35%) minmax(0,1fr);gap:24px;align-items:start}
+nav,article{background:white;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+nav{position:sticky;top:14px}
+.filters{padding:18px;border-bottom:1px solid var(--edge)}
+input,select{font:inherit;width:100%;border:1px solid #acbcbc;border-radius:6px;background:white;padding:10px;color:#162f39}
+select{margin-top:8px;font-size:14px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}
+#choices{max-height:56vh;overflow-y:auto}
+button{font:inherit;color:inherit;background:white;cursor:pointer;border:0;text-align:left;padding:0}
+button:hover{background:#edf7f5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb851a;outline-offset:-3px}
+.item{width:100%;padding:13px 18px;display:block;border-bottom:1px solid #edf0ef}
+.item[aria-current=true]{background:var(--mint);box-shadow:inset 4px 0 var(--teal)}
+.item span{display:block}
+.node-name{font-weight:650;line-height:1.48}
+.meta{font-size:12px;color:#51626a;margin-top:6px;overflow-wrap:anywhere}
+#count{padding:11px 18px;border-top:1px solid var(--edge);font-size:13px;color:#435761}
+article{padding:24px 26px}
+article h2{font-size:21px;text-transform:none;letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.4}
+.tag{display:inline-block;color:var(--teal);font-size:12px;font-weight:700;background:var(--mint);border-radius:6px;padding:6px 10px;margin:0 8px 12px 0}
+.old{color:#78421d;background:#fff0cf}
+h3{margin-top:24px;color:#355461}
+dl{margin:16px 0;padding:12px 14px;background:#f4f7f7;border-radius:6px}
+dl div{padding:6px 0;display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px}
+dt{color:#48606b;font:500 13px system-ui,sans-serif}
+dd{margin:0;font-variant-numeric:slashed-zero;line-height:1.4;user-select:all}
+.links{border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.links .item:last-child{border:0}
+details{margin-top:20px}
+summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:650}
+a{color:var(--teal)}
+footer.wrap{padding-top:0}
+@media(max-width:820px){
+ .wrap{padding:18px 16px}.top{align-items:start;flex-direction:column;gap:14px}
+ .stats{gap:22px;flex-wrap:wrap}.stats strong{font-size:22px}
+ main.wrap{grid-template-columns:minmax(0,1fr);gap:14px}nav{position:static}
+ #choices{max-height:180px}article{padding:18px 14px}dl div{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div><div class="kicker">Local registry &nbsp; / &nbsp; Offline snapshot</div>
+ <h1>Version history</h1><p id="asof"></p></div>
+ <div class="stats" id="stats"></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="Names and versions">
+ <div class="filters">
+  <label for="q">Find a name, agent or digest</label>
+  <input id="q" type="search" autocomplete="off" placeholder="Search the registry">
+  <select aria-label="Show versions" id="scope">
+   <option value="latest">Latest version of each name</option>
+   <option value="changed">Added or updated since comparison</option>
+   <option value="earlier">Latest with earlier inputs</option>
+   <option value="all">All versions</option>
+  </select>
+  <select aria-label="Artifact type" id="kind"><option value="">All artifact types</option></select>
+ </div>
+ <div id="choices"></div>
+ <div id="count" role="status"></div>
+</nav>
+<article id="record" tabindex="-1" aria-label="Version details"></article>
+</main>
+<footer class="wrap">
+ <p>Each connection follows an exact version. Earlier inputs can be intentional, for example when resuming from a checkpoint. This snapshot describes recorded metadata. It does not check local files or current remote tips.</p>
+ <details><summary>Comparison snapshots</summary><div id="snapshots"></div></details>
+</footer>
+<noscript>Open this local file with JavaScript enabled to explore its embedded history.</noscript>
+<script id="data" type="application/json"><!--LINEAGE_DATA--></script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {heads,records,updated,added,snapshot,since,before,utc} = JSON.parse(el("data").textContent);
+const latest = id => heads[records[id].name] === id;
+const changed = new Set([...updated,...added]);
+const all = [];
+for (const name of Object.keys(heads).sort()) {
+  for (let id=heads[name]; id; id=records[id].previous) all.push(id);
+}
+function put(parent,tag,text="",cls="") {
+  const e=document.createElement(tag);
+  if (cls) e.className=cls;
+  if(tag==="h2" || cls==="node-name") {
+    const parts=text.split("/");
+    parts.forEach((segment,i)=>{
+      if(i) e.append("/",document.createElement("wbr"));
+      e.append(segment);
+    });
+  } else e.textContent=text;
+  parent.append(e); return e;
+}
+function info(parent,fields) {
+  const dl=put(parent,"dl");
+  for (const [key,value] of Object.entries(fields)) {
+    const row=put(dl,"div");
+    put(row,"dt",key.replaceAll("_"," ")); put(row,"dd",String(value));
+  }
+}
+el("asof").textContent=new Date(utc).toISOString().slice(0,19).replace("T"," ")+" UTC   ·   "+snapshot.slice(0,12);
+info(el("snapshots"),{Snapshot:snapshot,Comparison:since || "Empty registry"});
+for (const [count,title] of [[Object.keys(heads).length,"Names"],[all.length,"Versions"],[added.length,"Added"],[updated.length,"Updated"]]) {
+  const item=put(el("stats"),"div"); put(item,"strong",count); put(item,"span",title);
+}
+for (const k of [...new Set(all.map(id=>records[id].artifact.kind))].sort()) put(el("kind"),"option",k).value=k;
+const index = new Map(all.map(id => {
+  const r=records[id];
+  return [id,[id,r.name,r.agent,...Object.values(r.artifact)].join(" ").toLowerCase()];
+}));
+const detail=el("record");
+let selected="";
+function link(parent,id,context) {
+  const r=records[id], b=put(parent,"button","","item");
+  b.dataset.id=id;
+  b.setAttribute("aria-current",String(id===selected));
+  put(b,"span",r.name,"node-name");
+  const version=latest(id) ? context || (added.includes(r.name) ? "Added" : updated.includes(r.name) ? "Updated" : "Latest") : "Earlier";
+  put(b,"span",[version,r.artifact.kind,id.slice(0,10),r.agent].join("  ·  "),"meta");
+  b.onclick=()=>{ if(location.hash!=="#"+id) location.hash=id; else focusDetails(); };
+}
+function list() {
+  const terms=el("q").value.toLowerCase().trim().split(/\s+/);
+  const kind=el("kind").value, scope=el("scope").value;
+  const ids=all.filter(id=>{
+    const r=records[id];
+    return (scope==="all" || latest(id)) && (scope!=="changed" || changed.has(r.name))
+      && (scope!=="earlier" || r.earlier_inputs.length) && (!kind || r.artifact.kind===kind)
+      && terms.every(t=>index.get(id).includes(t));
+  });
+  el("choices").replaceChildren();
+  for (const id of ids) link(el("choices"),id);
+  el("count").textContent=ids.length===1 ? "1 match" : ids.length.toLocaleString()+" matches";
+}
+function group(label,ids) {
+  if(!ids.length)return;
+  put(detail,"h3",label+"  ·  "+ids.length);
+  const group=put(detail,"div","","links");
+  for (const id of ids) link(group,id,"Latest");
+}
+function focusDetails(){
+  detail.focus({preventScroll:true});
+  if(detail.getBoundingClientRect().top<0 || matchMedia("(max-width: 820px)").matches)
+    detail.scrollIntoView({block:"start"});
+}
+function show(){
+  const hash=location.hash.slice(1);
+  selected=hash ? (Object.hasOwn(records,hash) ? hash : "") :
+    heads[updated[0] || added[0]] || Object.values(heads)[0];
+  detail.replaceChildren();
+  for(const b of el("choices").children)b.setAttribute("aria-current",String(b.dataset.id===selected));
+  if(!selected) {
+    put(detail,"h2","Version unavailable in this snapshot");
+    put(detail,"p","Select a name or open a snapshot that includes the requested version.");
+    return;
+  }
+  const r=records[selected], current=latest(selected);
+  put(detail,"span",current?"Latest in snapshot":"Earlier version",current?"tag":"tag old");
+  put(detail,"span",r.artifact.kind,"tag");
+  put(detail,"h2",r.name);
+  put(detail,"p","Recorded by "+r.agent);
+  info(detail,{version:selected,...r.artifact});
+  if(!current) group("Latest version",[heads[r.name]]);
+  if(r.previous) group("Previous version",[r.previous]);
+  if(current && Object.hasOwn(before,r.name) && before[r.name]!==r.previous)
+    group("At comparison snapshot",[before[r.name]]);
+  if(r.earlier_inputs.length)
+    put(detail,"p","This record uses "+r.earlier_inputs.length+" earlier input "+(r.earlier_inputs.length===1?"version":"versions")+". Select an earlier input to compare it with the latest version.");
+  group("Direct inputs",Object.values(r.inputs));
+  group("Used directly by",r.used_by.slice().sort((a,b)=>records[a].name.localeCompare(records[b].name)));
+  if(!r.used_by.length && !Object.keys(r.inputs).length)put(detail,"p","No recorded dependencies for this version.");
+}
+for(const id of ["q","scope","kind"])el(id).oninput=list;
+window.onhashchange=()=>{show();focusDetails();};
+show();list();
+</script>
+</body>
+</html>
