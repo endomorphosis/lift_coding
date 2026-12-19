@@ -1,0 +1,116 @@
+{
+  "additional_current_snapshot_controls": {
+    "bytes": 1668,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/current-review-snapshot-focused.xml",
+    "sha256": "48c1ab6e383d76d841cf311443ff32294052a9baa3fec4af3e6444c53891377a"
+  },
+  "baseline_failed": 1,
+  "baseline_junit": {
+    "bytes": 1706,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/baseline-repeated-strings-v03.xml",
+    "sha256": "f5ca4ea58bbfe5f7eff8111d1888075337d7acd8e9f99b5eb246d99ea82cb68f"
+  },
+  "baseline_passed": 3,
+  "checked_role_count": 2215,
+  "code": {
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": {
+      "after_blob": "79de9f4f03aed4e0a43beeb3b43aa9f6c3730993",
+      "before_blob": "f22343732743b2891298edcfc4c88f5e0fcc747e",
+      "post": {
+        "bytes": 65679,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/source-current/ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py",
+        "sha256": "bd12dba01a98ed69369c24db2c60f3cf0a293d3e77c0a7ccb37b766b49b2d788"
+      }
+    },
+    "tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py": {
+      "after_blob": "31a945f0eb83b48de7673ba1ff49f714ad5004a4",
+      "before_blob": "edd0a25596e977cc13f375647b5a0a245aad337f",
+      "post": {
+        "bytes": 96496,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/source-current/tests/unit/logic/autoformal/test_legal_norm_interpretation_review_v1.py",
+        "sha256": "4b96996b3f85ebea68186a8dbb791a074407264fd2feed35a2ce53424a8b02c2"
+      }
+    }
+  },
+  "exact_fixture_software_benchmark": {
+    "bytes": 20577,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-context-short-wire-memo-frTyf8/private-exact-fixture-short-wire-memo-microbenchmark-v03.json",
+    "sha256": "816a7db3b5a84132d47197ec96524d0cd8d8df48c7188524d8b97b9dcb4124a3"
+  },
+  "independent_upstream_changes_absent_from_focused_trace": [
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_source_maps.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/trusted_feedback_trainer.py",
+    "tests/unit/logic/integration/test_legal_ir_proof_carrying_artifacts.py"
+  ],
+  "initial_latest_base_missing_fixture": {
+    "bytes": 14538,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/current-dependency-and-worksheet.xml",
+    "sha256": "643128e9da4f8970b15a920bf7cb17ea7fc1604c13e6709128d85b0c508239da"
+  },
+  "interrupted_broad_sparse_run": {
+    "bytes": 67550,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/qualified-review-and-admission.xml",
+    "sha256": "13ad9b9d89d5e972a99ffeecf01892718f4a5838c14aae48c2f9667784f2abb0"
+  },
+  "latest_focused_execution_source_paths": {
+    "bytes": 8179,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/publication-role-execution-observations.txt",
+    "sha256": "24d867f28fe65c5f1088d93c84b4b0c55e5a26e36fdb0956b1c679c22c7280f3"
+  },
+  "latest_focused_junit": {
+    "bytes": 4283,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/publication-current-base-focused-20.xml",
+    "sha256": "95b51b190ac77386d343a3adb5eb41cdc1c91058c958bd2dbc69e678652bb11b"
+  },
+  "latest_focused_test_base": "5382bff7f04c3b9c28aae19d0479941ecea76c57",
+  "latest_focused_test_count_already_in_qualification": 20,
+  "managed_all_frame_profiler_timeout": {
+    "bytes": 6392,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-reviewed-compact-cpu-profile-cq7uo5/compact_source_exemplars/owner-closeout.json",
+    "sha256": "0e9cbaedb778d8ec557720c7caba20af7bbed07ee9d3806b725d3c5065fb799d"
+  },
+  "managed_baseline_selective_diagnostic": {
+    "bytes": 11914,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-compact-selective-timing-EhQqAe/independently-verified-selective-compact.json",
+    "sha256": "ce002a6c34f23255d79bf67b7b0d10ebb21b5efd039c1842e903a247a5b921d7"
+  },
+  "optimizer_steps_taken": 0,
+  "publication_base": "5382bff7f04c3b9c28aae19d0479941ecea76c57",
+  "qualification_junit": {
+    "current-admission-and-consumer": {
+      "bytes": 2840,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/current-admission-and-consumer.xml",
+      "sha256": "bcd9ffdba471c886d1e938685ca941fdd7d2a101ce8a1d5079f40d16ab5c903f"
+    },
+    "current-full-owning-review": {
+      "bytes": 31417,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/current-full-owning-review.xml",
+      "sha256": "2c9e4e2b3fc360c05c9956e2adc7914c60f5e8a83d38d5ea3c7fb737b25f21f6"
+    }
+  },
+  "qualification_passed": 170,
+  "reported_scope": {
+    "exact_legal_ir_baseline_fixture_rows": 0,
+    "independent_exact_input_controls": 38,
+    "isolated_context_pass_after_median_ms": 62.999,
+    "isolated_context_pass_before_median_ms": 85.894,
+    "managed_baseline_evaluation_cpu_seconds": 94.304670144,
+    "managed_baseline_snapshot_cpu_seconds": 45.0543,
+    "postchange_managed_decoder_timing": null
+  },
+  "schema": "reviewed-context-typed-snapshot-software-qualification/v1",
+  "setup_refusals": [
+    {
+      "bytes": 1766,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/baseline-repeated-strings.log",
+      "sha256": "73b6b28208e3481ce456d5f71ee08bfc50da37ab9b02823b9a923b8813e67211"
+    },
+    {
+      "bytes": 1611,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-snapshot-string-frame-Bj7oEE/baseline-repeated-strings-v02.xml",
+      "sha256": "a4ca7787909c90fffa66c0e402a436e76f1015e7b806f886e804d00858249848"
+    }
+  ],
+  "statutory_review_or_model_quality_established": false,
+  "test_base": "4255e9c825aadf21f64babb9045e85298e9b2a42"
+}
