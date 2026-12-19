@@ -515,6 +515,7 @@ def test_local_ci_only_checks_the_selected_commit_before_git_push(tmp_path, monk
 @pytest.mark.parametrize("fault", [
     "untouched", "empty", "duplicate", "aliased", "job", "partial", "origin",
     "before", "after", "status", "inconsistent_reuse", "evidence",
+    "missing-bundle", "damaged-bundle", "damaged-pins", "plan-bytes",
 ])
 def test_validate_saved_publication_before_skipping(tmp_path, monkeypatch, fault):
     source, origin, base = make_repo(tmp_path, "project")
@@ -534,6 +535,15 @@ def test_validate_saved_publication_before_skipping(tmp_path, monkeypatch, fault
         receipt.symlink_to(target)
     elif fault == "evidence":
         (folder / "evidence").write_text("other evidence")
+    elif fault == "missing-bundle":
+        (folder / "0.bundle").unlink()
+    elif fault == "damaged-bundle":
+        (folder / "0.bundle").write_bytes(b"truncated")
+    elif fault == "damaged-pins":
+        (folder / "bundle-pins.json").write_bytes(publish.json_bytes(["0" * 64]))
+    elif fault == "plan-bytes":
+        with (folder / "plan.json").open("ab") as handle:
+            handle.write(b" ")
     elif fault != "untouched":
         if fault == "job":
             result["job"] = "0" * 64
@@ -1067,3 +1077,73 @@ def test_retains_handoff_if_recovery_inputs_change_during_push(tmp_path, monkeyp
     assert [row["after"] for row in complete["steps"]] == [child_tip, selected]
     assert written == [child_origin, parent_origin]
     assert (folder / "published.json").is_file()
+
+
+@pytest.mark.parametrize("case", [
+    "current", "resume-child", "both-present", "parent-advanced", "sibling-advanced",
+    "parent-missing-marker", "wrong-parent-bundle", "parent-moves-during-restore",
+])
+def test_checked_multi_origin_plan_before_first_push(tmp_path, monkeypatch, case):
+    child, child_origin, child_base = make_repo(tmp_path, "child")
+    parent, parent_origin, parent_base = make_repo(tmp_path, "parent")
+    child_tip = change(child, "result [skip ci]")
+    links = [{"path": "external/child", "origin": child_origin, "commit": child_tip}]
+    if case == "sibling-advanced":
+        sibling, sibling_origin, sibling_base = make_repo(tmp_path, "sibling")
+        links.append({"path": "external/sibling", "origin": sibling_origin, "commit": sibling_base})
+        change(sibling, "sibling update")
+        run(sibling, "push", "origin", "HEAD:refs/heads/main")
+    for link in links:
+        run(parent, "update-index", "--add", "--cacheinfo", "160000", link["commit"], link["path"])
+    message = "pin child" if case == "parent-missing-marker" else "pin child [skip ci]"
+    run(parent, "commit", "-m", message)
+    selected = run(parent, "rev-parse", "HEAD")
+    state, job = stage(tmp_path, [
+        git_step(child, child_origin, child_base, child_tip),
+        git_step(parent, parent_origin, parent_base, selected, links),
+    ])
+    folder = state / "git-ready" / job
+    if case == "wrong-parent-bundle":
+        # Both files have valid local checksums, but the second belongs to another step.
+        (folder / "1.bundle").write_bytes((folder / "0.bundle").read_bytes())
+        (folder / "bundle-pins.json").write_bytes(
+            publish.json_bytes([publish.digest(folder / "0.bundle")] * 2)
+        )
+    if case in ("resume-child", "both-present"):
+        run(child, "push", "origin", "HEAD:refs/heads/main")
+    if case == "both-present":
+        run(parent, "push", "origin", "HEAD:refs/heads/main")
+    if case in ("parent-advanced", "parent-moves-during-restore"):
+        run(parent, "switch", "--detach", parent_base)
+        peer = change(parent, "unrelated update")
+        if case == "parent-advanced":
+            run(parent, "push", "origin", "HEAD:refs/heads/main")
+
+    before = publish.verify_staged_copy(folder, publish.read_json(folder / "plan.json"))
+    pushes = []
+    original = publish.git
+
+    def observe(repo, *args, **kwargs):
+        if args[0] == "push":
+            pushes.append(run(repo, "remote", "get-url", "origin"))
+        result = original(repo, *args, **kwargs)
+        if case == "parent-moves-during-restore" and args[0] == "fetch" and str(folder / "1.bundle") in args:
+            run(parent, "push", "origin", "HEAD:refs/heads/main")
+        return result
+
+    monkeypatch.setattr(publish, "git", observe)
+    outcome, = publish.publish_git(state, False, local_ci_only=True)
+    assert publish.verify_staged_copy(folder, publish.read_json(folder / "plan.json")) == before
+    assert not list(folder.glob(".restore-*"))
+    expected = {"current": [child_origin, parent_origin], "resume-child": [parent_origin], "both-present": []}
+    if case in expected:
+        assert pushes == expected[case]
+        assert remote_tips(tmp_path) == (child_tip, selected)
+        assert publish.read_json(folder / "published.json") == outcome
+    else:
+        assert "blocker" in outcome
+        assert not (folder / "published.json").exists()
+        assert not pushes
+        assert remote_tips(tmp_path) == (
+            child_base, peer if case in ("parent-advanced", "parent-moves-during-restore") else parent_base
+        )
