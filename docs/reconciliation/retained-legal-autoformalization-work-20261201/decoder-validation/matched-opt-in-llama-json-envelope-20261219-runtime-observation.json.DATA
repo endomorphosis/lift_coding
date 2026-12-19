@@ -1,0 +1,36 @@
+{
+  "actual_arm_observations": {
+    "envelope": {
+      "capacity_observation": null
+    },
+    "standard": {
+      "capacity_observation": {
+        "bytes": 14471,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison/standard/source_only-fresh-capacity-v03.jsonl",
+        "sha256": "b1b97e350b5d85780406176b33b695c76ba1830e133c14af17f54e09e2e8e8f0"
+      },
+      "eligible_samples": 0,
+      "samples": 80
+    }
+  },
+  "managed_comparison_verified": null,
+  "model_import": {
+    "bytes": 6595,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/vendor-import/owner-closeout.json",
+    "sha256": "25b310e736bddc9112a4292d27fbff077f5a0c015e3b97238997b9308878af95"
+  },
+  "publication_scope_note": "The managed comparison stopped at the existing scheduler capacity check before either generation arm. The separate checkpoint import completed with zero training steps. The local and offline checks establish no model-output or statutory quality.",
+  "runtime_verifier": {
+    "bytes": 16570,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/verify-managed-envelope-comparison-v01.py",
+    "sha256": "857196d48907cacbebbff97ffd6a6b5fad043f72f67fcdc16c202c8f5d99533d"
+  },
+  "schema": "reviewed-llama-json-envelope-comparison-scope/v1",
+  "selected_comparison_plan": {
+    "bytes": 2637,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/exact-matched-envelope-requests.json",
+    "sha256": "07cfd0e972f21fd996b75673ff5f625eaab10951cfb0f8c040d39e82a9700f81"
+  },
+  "terminal_owner_process_returncode": 1,
+  "training_performed": false
+}

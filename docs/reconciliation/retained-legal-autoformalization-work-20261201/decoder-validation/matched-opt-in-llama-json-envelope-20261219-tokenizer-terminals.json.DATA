@@ -1,0 +1,76 @@
+{
+  "candidate": {
+    "bytes": 155664,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_grammar_decoder.py",
+    "sha256": "13ca173cbb1ed89a6f8e3fe536020a59cea8cd53a668ccb3d2222a5d4d966b70"
+  },
+  "completed_envelope_eos_only": true,
+  "extra_nesting_600_refused": true,
+  "initial_legal_token_ids": [
+    2,
+    107,
+    39428
+  ],
+  "interior_eos_refusals": 2003,
+  "model_or_source_run": false,
+  "prior_evidence": [
+    {
+      "bytes": 46322,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/actual-managed-standard-versus-public-layouts.json",
+      "sha256": "24b713ac7019d63525d6803c795bbada737de5c5acbb532e4fe38b37f447e912"
+    },
+    {
+      "bytes": 1117,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/exact-layout-epoch.json",
+      "sha256": "4117b10cb74c8bb55577cce7d496ecef847315232d4db70821c1e4283c695bb2"
+    },
+    {
+      "bytes": 74311,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v03/standard/source_only/request.json",
+      "sha256": "6992de33a787f2a9dc446e8b4bb896f0d0ab4e829bc1f89f372abfc4d9f8ac89"
+    },
+    {
+      "bytes": 73294,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v03/standard/source_only/experiment-closeout.json",
+      "sha256": "5d967e69abd5593ed52432f1d18b0227fe7a5debac0d2553d99f77c2d1b39d8b"
+    },
+    {
+      "bytes": 8490,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v03/standard/source_only/source_only-generation.json",
+      "sha256": "4c975f2f755deb4face72b4a6c5eab5ddc5ce52b07158a8af49e9754dbddfcd8"
+    },
+    {
+      "bytes": 64337,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v03/standard/source_only/source_only-evaluation.json",
+      "sha256": "81648aa7b4f8d6c12bb67d1f4ea9a701b2ebd81cbeb57ef661ac71dc53710b14"
+    },
+    {
+      "bytes": 74318,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v04/field-layouts/source_only/request.json",
+      "sha256": "5b7008bbbbb791eaee2aec1bf6b4df85958d332cdfdb6a985da74178f5a5f87e"
+    },
+    {
+      "bytes": 74017,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v04/field-layouts/source_only/experiment-closeout.json",
+      "sha256": "7491f6880aac92db437d0d452a0bfac1947ca41f0ab6f234afb3ecad0ea89bd7"
+    },
+    {
+      "bytes": 8497,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v04/field-layouts/source_only/source_only-generation.json",
+      "sha256": "8f5befc134546ddddf837e84f33c8625e6ffac6a2479b60cf2fdde5b15fe4b8d"
+    },
+    {
+      "bytes": 64345,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v04/field-layouts/source_only/source_only-evaluation.json",
+      "sha256": "c55637d313b55890aac21e24b8955669d84a81b32c86b4c3474661a168085688"
+    }
+  ],
+  "registered_added_ids_excluded_except_eos": true,
+  "schema": "offline-reviewed-bytelevel-envelope-terminal-conformance/v1",
+  "tokenizer": {
+    "bytes": 2104556,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/tokenizer.json",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "tokenizers_version": "0.23.3"
+}
