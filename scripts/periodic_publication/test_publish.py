@@ -2730,3 +2730,101 @@ def test_nested_project_checks_worktree_registration_and_its_index(tmp_path, mon
     else:
         assert row["linked_status"][str(linked)]
     assert (str(child) in rows) == (kind in ("active", "removed"))
+
+
+@pytest.mark.parametrize("when", ["stable", "before-status", "after-status", "closing-list"])
+@pytest.mark.parametrize("nested", [False, True])
+def test_linked_inventory_binds_status_and_child_paths_to_one_index(tmp_path, monkeypatch, when, nested):
+    root, source, tree, child = linked_submodule(tmp_path, nested=nested)
+    peer = root / "other agent"
+    run(source, "worktree", "add", "--detach", str(peer), "HEAD")
+    (peer / "review.md").write_text("local review")
+    second, _, pin = make_repo(tmp_path, "translation")
+    extra = second.rename(tree / "translated")
+    original = run(tree, "rev-parse", "HEAD")
+    git = publish.git
+    changes = []
+
+    def stage():
+        run(tree, "update-index", "--add", "--cacheinfo", f"160000,{pin},translated")
+        changes.append(pin)
+
+    def concurrent_git(repo, *args, **kwargs):
+        inspecting = repo == tree and "status" in args
+        if inspecting and when == "before-status":
+            stage()
+        result = git(repo, *args, **kwargs)
+        if inspecting and when == "after-status":
+            stage()
+        if repo == source and "worktree" in args and when == "closing-list" and scanned:
+            stage()
+        if inspecting:
+            scanned.append(tree)
+        return result
+
+    scanned = []
+    if when == "stable":
+        stage()
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "git", concurrent_git)
+        rows = {r["checkout"]: r for r in publish.inventory(root, include_nested_project_worktrees=True)}
+    assert changes == [pin] and run(tree, "rev-parse", "HEAD") == original
+    row = rows[str(source)]
+    assert row["linked_status"][str(peer)] == ["? review.md"]
+    if when == "stable":
+        assert row["linked_status"][str(tree)]
+        assert str(child) in rows and str(extra) in rows
+    else:
+        assert row["linked_status"][str(tree)] is None
+        assert "linked_status" in row["unavailable"]
+        assert str(child) not in rows and str(extra) not in rows
+        # A fresh, stable scan recovers both registered children without a commit.
+        retry = {r["checkout"]: r for r in publish.inventory(root, include_nested_project_worktrees=True)}
+        assert str(child) in retry and str(extra) in retry
+        assert retry[str(source)]["linked_status"][str(tree)]
+
+
+@pytest.mark.parametrize("nested", [False, True])
+@pytest.mark.parametrize("when", ["stable", "after-status", "after-links"])
+def test_inventory_marks_changed_primary_index_for_recheck(tmp_path, monkeypatch, nested, when):
+    root, _, _ = make_repo(tmp_path, "project")
+    source = root
+    if nested:
+        run(root, "config", "-f", ".gitmodules", "submodule.package.path", "package")
+        source, _, _ = make_repo(root, "package")
+    known, _, _ = make_repo(source, "existing")
+    run(source, "config", "-f", ".gitmodules", "submodule.existing.path", "existing")
+    module, _, pin = make_repo(tmp_path, "work")
+    extra = module.rename(source / "translated")
+    original = run(source, "rev-parse", "HEAD")
+    git = publish.git
+    changes = []
+
+    def stage():
+        run(source, "update-index", "--add", "--cacheinfo", f"160000,{pin},translated")
+        changes.append(pin)
+
+    def concurrent_git(repo, *args, **kwargs):
+        result = git(repo, *args, **kwargs)
+        if repo == source and ((when == "after-status" and "status" in args)
+                               or (when == "after-links" and "--stage" in args)):
+            stage()
+        return result
+
+    if when == "stable":
+        stage()
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "git", concurrent_git)
+        rows = {r["checkout"]: r for r in publish.inventory(root)}
+    assert changes == [pin] and run(source, "rev-parse", "HEAD") == original
+    assert str(known) in rows
+    row = rows[str(source)]
+    assert row["branches"] and row["worktrees"]
+    if when == "stable":
+        assert row["local_status"] and str(extra) in rows
+    else:
+        assert row["local_status"] is None
+        assert {"local_status", "submodules"} <= set(row["unavailable"])
+        assert str(extra) not in rows
+        fresh = {r["checkout"]: r for r in publish.inventory(root)}
+        assert str(extra) in fresh and fresh[str(source)]["local_status"]

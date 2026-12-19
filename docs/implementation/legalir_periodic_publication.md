@@ -46,6 +46,19 @@ HEAD and branch before recording status. It visits registered worktree
 paths only. Standalone repositories, unregistered files and submodules
 inside these temporary worktrees are outside this status check.
 
+An agent can stage a new submodule while keeping the same branch and
+commit. For each linked checkout the scan compares the Git index file
+identity, size and timestamps before reading staged paths and after
+listing worktrees again. If the index changes, the report sets that
+checkout status to null and omits child paths from that observation.
+Other checkouts remain visible. Let the next stable scan collect the
+staged links or rerun the read-only inspection after staging finishes.
+
+The first checkout of each store also gets an index check. When its
+index changes during a scan, look for an unavailable local status and
+submodules. Branches, worktree registrations and readable children
+listed in the working copy of `.gitmodules` remain in the inventory.
+
 A linked checkout can have its own copy of a submodule. The inventory
 reads gitlinks from each confirmed linked index, including staged links
 and links in a sparse checkout. An initialized child inside the workspace

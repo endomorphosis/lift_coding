@@ -773,9 +773,29 @@ def _removed_gitlinks(path, owner):
         return set()
 
 
+def _index_version(admin):
+    """Git can replace the index without changing the worktree HEAD or branch."""
+    try:
+        entry = (admin / "index").lstat()
+    except FileNotFoundError:
+        return None  # A new worktree can start without a populated index.
+    require(stat.S_ISREG(entry.st_mode), "expected a regular checkout index")
+    return entry.st_dev, entry.st_ino, entry.st_size, entry.st_mtime_ns, entry.st_ctime_ns
+
+
+def _checkout_index(path):
+    # The first checkout of a store may itself use a per-worktree index.
+    try:
+        admin = Path(git(path, "rev-parse", "--absolute-git-dir"))
+        return admin, _index_version(admin)
+    except (OSError, PublicationError):
+        return None
+
+
 def _linked_checkout_status(path, common, details, row, *, temporary=False):
     """Match the listed repository and HEAD before reporting any local edits."""
     owner = _linked_checkout_owner(path, common, temporary=temporary)
+    version = _index_version(owner)
     links = [] if temporary else sorted(_indexed_gitlinks(path) | _removed_gitlinks(path, row))
     raw = git(path, "-c", "core.fsmonitor=false", "status", "--porcelain=v2", "--branch", "-z",
               "--no-ahead-behind", "--no-renames", "--ignore-submodules=dirty", "--untracked-files=normal")
@@ -788,7 +808,7 @@ def _linked_checkout_status(path, common, details, row, *, temporary=False):
     oid = "(initial)" if head and not head.strip("0") else head
     require(head and f"# branch.oid {oid}" in fields and f"# branch.head {branch}" in fields,
             "linked checkout revision changed")
-    return [field for field in fields if not field.startswith("# ")], links
+    return [field for field in fields if not field.startswith("# ")], links, (owner, version)
 
 
 def _inventory_linked_status(workspace, common, row, *, workspace_links, temporary_links):
@@ -799,10 +819,10 @@ def _inventory_linked_status(workspace, common, row, *, workspace_links, tempora
     if not selected:
         return []
     statuses = row["linked_status"] = {}
-    children = {}
+    children, indexes = {}, {}
     for path, details in selected.items():
         try:
-            statuses[str(path)], children[path] = _linked_checkout_status(
+            statuses[str(path)], children[path], indexes[path] = _linked_checkout_status(
                 path, common, details, row, temporary=not path.is_relative_to(workspace))
         except (OSError, RuntimeError, PublicationError):
             statuses[str(path)] = None
@@ -817,6 +837,15 @@ def _inventory_linked_status(workspace, common, row, *, workspace_links, tempora
     for path, details in selected.items():
         if current.get(path) != details:
             statuses[str(path)] = None
+        elif path in indexes:
+            # The gitlink reads and status must describe the same staging area,
+            # including when a peer stages another child during the final list.
+            owner, version = indexes[path]
+            try:
+                if _index_version(owner) != version:
+                    statuses[str(path)] = None
+            except (OSError, PublicationError):
+                statuses[str(path)] = None
     if current != selected or None in statuses.values():
         row.setdefault("unavailable", []).append("linked_status")
     return [path / name for path, names in children.items() if statuses[str(path)] is not None for name in names]
@@ -875,6 +904,7 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nest
         except (OSError, PublicationError):
             row["origin"] = None
 
+        index = _checkout_index(path)
         for field, command in (
             ("branches", ("for-each-ref", "--format=%(objectname) %(refname:lstrip=2)", "refs/heads")),
             ("worktrees", ("worktree", "list", "--porcelain", "-z")),
@@ -903,6 +933,7 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nest
             registrations = ()
         # Registration and index can change independently. Retain readable
         # stores from either source and flag the incomplete registration.
+        unregistered = set()
         try:
             unregistered = _indexed_gitlinks(path).difference(registrations)
         except (OSError, PublicationError):
@@ -910,9 +941,17 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nest
         else:
             if unregistered:
                 _mark_submodules_unavailable(row)
-                indexed_modules.extend((path / name, row) for name in sorted(unregistered))
         removed = _removed_gitlinks(path, row).difference(registrations)
-        indexed_modules.extend((path / name, row) for name in sorted(removed))
+        if index is None or _checkout_index(path) != index:
+            # Preserve the independent registrations and refs, but don't
+            # follow staged paths observed across two different indexes.
+            if row["local_status"] is not None:
+                row["local_status"] = None
+                row.setdefault("unavailable", []).append("local_status")
+            _mark_submodules_unavailable(row)
+        else:
+            indexed_modules.extend((path / name, row) for name in sorted(unregistered))
+            indexed_modules.extend((path / name, row) for name in sorted(removed))
         for name in registrations:
             try:
                 child = (path / name).resolve(strict=True)
