@@ -580,6 +580,236 @@ def test_complete_pending_handoff_at_final_file(selection, monkeypatch, operatio
         assert manifest.read_bytes() == raw
     assert calls == [first, last]
 
+
+def _run_fixture_upload(argv, hub, monkeypatch):
+    import runpy
+    import sys
+
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "argv", argv[1:])
+        patch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(
+            CommitOperationAdd=dict, HfApi=lambda **kw: hub,
+        ))
+        try:
+            runpy.run_path(argv[1], run_name="__main__")
+        except (OSError, ValueError):
+            return SimpleNamespace(returncode=1)
+    return SimpleNamespace(returncode=0)
+
+
+@pytest.mark.parametrize("private", [True, False])
+@pytest.mark.parametrize("interruption", ["before_commit", "lost_response", "before_receipt"])
+@pytest.mark.parametrize("change", ["same", "visibility"])
+def test_retry_first_upload_keeps_visibility(selection, monkeypatch, private, interruption, change):
+    """A directory with no previous Hub files still has an observed visibility."""
+    from scripts.periodic_publication import hf_publish
+
+    _, source, row, state = selection
+    repo = "Publicus/autoformalization-artifacts"
+    raw = json.dumps(dict(repo_id=repo, repo_type="dataset", files=[row])).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    hub = Hub(private=private)
+    hub.repo_info = lambda *a, **kw: SimpleNamespace(sha=hub.tip, private=hub.private)
+    send = hub.create_commit
+    save = publisher._seal
+
+    def attempt(*args, **kwargs):
+        if interruption == "before_commit":
+            raise ConnectionError("interrupted before commit")
+        hub.fail_after_commit = interruption == "lost_response"
+        return send(*args, **kwargs)
+
+    def save_record(path, write):
+        if path == state / f"{digest}-{NEXT}.json":
+            raise OSError("interrupted before receipt")
+        save(path, write)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(hub, "create_commit", attempt)
+        patch.setattr(publisher, "_seal", save_record)
+        with pytest.raises(OSError, match="interrupted|response lost"):
+            publisher.reconcile(raw, state, api=hub, add_operation=dict, apply=True)
+    assert hub.commits == int(interruption != "before_commit")
+    hub.fail_after_commit = False
+    source.unlink()
+    if change == "visibility":
+        hub.private = not private
+
+    def run_cli(argv, **kwargs):
+        return _run_fixture_upload(argv, hub, monkeypatch)
+
+    cli = Path(publisher.__file__)
+    monkeypatch.setattr(hf_publish.subprocess, "run", run_cli)
+    preview, = hf_publish.run_pending_hub(state, cli, inspect=True)
+    result, = hf_publish.run_pending_hub(state, cli)
+    if change == "visibility":
+        assert hub.commits == int(interruption != "before_commit")
+        assert not list(state.glob(f"{digest}-*.json"))
+        assert result["status"] == "apply_unconfirmed"
+    else:
+        assert result["status"] == "published"
+        receipt = json.loads(Path(result["receipt"]).read_bytes())
+        assert receipt["revision"] == NEXT and receipt["anonymous_verification"] is not private
+        assert hf_publish.run_pending_hub(state, cli)[0]["status"] == "already_published"
+        assert hub.commits == 1
+    assert preview["status"] in ("ready", "remote_recheck_required")
+
+
+@pytest.mark.parametrize("some_remote", [True, False])
+@pytest.mark.parametrize("withdraw", [True, False])
+def test_receipt_interruption_does_not_recreate_a_verified_file(selection, monkeypatch, some_remote, withdraw):
+    """After readback, withdrawing a new file is as final as withdrawing an earlier one."""
+    raw, source, row, state = selection
+    hub = Hub()
+    if some_remote:
+        earlier = dict(row, path="releases/earlier.bin")
+        hub.revisions[BASE][earlier["path"]] = SimpleNamespace(
+            path=earlier["path"], size=len(PAYLOAD), blob_id=git_blob(PAYLOAD), lfs=None
+        )
+        raw = json.dumps({**json.loads(raw), "files": [earlier, row]}).encode()
+        selection = raw, source, row, state
+    digest = hashlib.sha256(raw).hexdigest()
+    save = publisher._seal
+
+    def stop_before_receipt(path, write):
+        if path == state / f"{digest}-{NEXT}.json":
+            raise OSError("receipt interrupted")
+        save(path, write)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(publisher, "_seal", stop_before_receipt)
+        with pytest.raises(OSError, match="receipt interrupted"):
+            reconcile(selection, hub)
+    assert hub.commits == 1 and hub.lookups[-1][0] == NEXT
+    source.unlink()
+    hub.tip = "3" * 40
+    hub.revisions[hub.tip] = dict(hub.revisions[NEXT])
+    if withdraw:
+        del hub.revisions[hub.tip][row["path"]]
+        with pytest.raises(ValueError, match="previously observed"):
+            reconcile(selection, hub)
+        assert not list(state.glob(f"{digest}-*.json"))
+    else:
+        assert reconcile(selection, hub)["revision"] == hub.tip
+    assert hub.commits == 1
+
+
+@pytest.mark.parametrize("private", [True, False])
+@pytest.mark.parametrize("phase", ["staging", "readback"])
+def test_upload_checks_visibility_at_handoff(selection, private, phase):
+    """A repository can change visibility without advancing its branch."""
+    raw, _, _, state = selection
+    hub = Hub(private=private)
+
+    def add(**kwargs):
+        if phase == "staging":
+            hub.private = not private
+        return kwargs
+
+    lookup = hub.get_paths_info
+
+    def readback(*args, **kwargs):
+        rows = lookup(*args, **kwargs)
+        if phase == "readback" and kwargs["revision"] == NEXT:
+            hub.private = not private
+        return rows
+
+    hub.get_paths_info = readback
+    with pytest.raises(ValueError, match="visibility"):
+        publisher.reconcile(raw, state, api=hub, add_operation=add, apply=True)
+    assert hub.commits == int(phase == "readback")
+    assert not list(state.glob("*.json"))
+
+
+@pytest.mark.parametrize("change", [
+    "unchanged", "disappears", "replaced", "missing_object", "malformed",
+    "extra_paths", "unknown_field", "empty_legacy",
+])
+def test_timer_rechecks_empty_selection(selection, monkeypatch, change):
+    """An initial empty listing pins visibility but cannot replace a staged object."""
+    from scripts.periodic_publication import hf_publish
+
+    _, _, row, state = selection
+    repo = "Publicus/autoformalization-artifacts"
+    raw = json.dumps(dict(repo_id=repo, repo_type="dataset", files=[row])).encode()
+    digest = publisher.stage_manifest(raw, state)["manifest_sha256"]
+    note = state / f"{digest}.{BASE}.observed"
+    record = dict(manifest_sha256=digest, revision=BASE, private=True, all_missing=True)
+    invalid = {"malformed", "extra_paths", "unknown_field", "empty_legacy"}
+    if change == "malformed":
+        record["all_missing"] = 1
+    if change == "extra_paths":
+        record["paths"] = [row["path"]]
+    if change == "unknown_field":
+        record["verified"] = True
+    if change == "empty_legacy":
+        del record["all_missing"]
+        record["paths"] = []
+    if change == "missing_object":
+        (state / "objects" / row["sha256"]).unlink()
+    note.write_text(json.dumps(record, sort_keys=True) + "\n")
+    hub = Hub(private=True)
+    hub.repo_info = lambda *a, **kw: SimpleNamespace(sha=hub.tip, private=hub.private)
+    calls = []
+
+    def run_cli(argv, **kwargs):
+        calls.append(argv)
+        assert argv[-2] == "--recheck"
+        if change == "disappears":
+            note.unlink()
+        if change == "replaced":
+            hub.private = False
+            note.write_text(json.dumps(dict(record, private=False)))
+        return _run_fixture_upload(argv, hub, monkeypatch)
+
+    monkeypatch.setattr(hf_publish.subprocess, "run", run_cli)
+    cli = Path(publisher.__file__)
+    preview, = hf_publish.run_pending_hub(state, cli, inspect=True)
+    result, = hf_publish.run_pending_hub(state, cli)
+    if change in invalid or change == "missing_object":
+        status = "invalid_staged_input" if change in invalid else "waiting_for_objects"
+        assert preview["status"] == result["status"] == status
+        assert not calls
+        if change in invalid:
+            with pytest.raises(ValueError, match="observation"):
+                publisher.reconcile(raw, state, api=hub, add_operation=dict, apply=True)
+    else:
+        assert preview["status"] == "remote_recheck_required"
+        assert len(calls) == 1
+        assert result["status"] == ("published" if change == "unchanged" else "apply_unconfirmed")
+    assert hub.commits == int(change == "unchanged")
+    assert len(list(state.glob(f"{digest}-*.json"))) == hub.commits
+
+
+@pytest.mark.parametrize("withdraw", [True, False])
+def test_interrupted_commit_readback_keeps_submitted_paths(selection, withdraw):
+    """A returned commit ID requires a recheck even when its first listing failed."""
+    raw, source, row, state = selection
+    hub = Hub()
+    lookup = hub.get_paths_info
+
+    def first_read(*args, **kwargs):
+        if kwargs["revision"] == NEXT:
+            raise TimeoutError("lookup after commit")
+        return lookup(*args, **kwargs)
+
+    hub.get_paths_info = first_read
+    with pytest.raises(TimeoutError, match="lookup after commit"):
+        reconcile(selection, hub)
+    assert hub.commits == 1 and not list(state.glob("*.json"))
+    hub.get_paths_info = lookup
+    source.unlink()
+    hub.tip = "3" * 40
+    hub.revisions[hub.tip] = {} if withdraw else dict(hub.revisions[NEXT])
+    if withdraw:
+        with pytest.raises(ValueError, match="previously observed"):
+            reconcile(selection, hub)
+        assert not list(state.glob("*.json"))
+    else:
+        assert reconcile(selection, hub)["revision"] == hub.tip
+    assert hub.commits == 1
+
+
 @pytest.mark.parametrize("storage", ["git", "lfs"])
 @pytest.mark.parametrize("interruption", ["before_commit", "lost_response"])
 @pytest.mark.parametrize("change", [
@@ -592,9 +822,6 @@ def test_periodic_retry_with_preexisting_remote_file(
     selection, monkeypatch, storage, interruption, change
 ):
     """A previous module is on the Hub and only the new artifact was staged."""
-    import runpy
-    import sys
-
     from scripts.periodic_publication import hf_publish
 
     _, source, new, state = selection
@@ -690,16 +917,7 @@ def test_periodic_retry_with_preexisting_remote_file(
             cached.unlink()
         assert Path(argv[1]).read_bytes() == Path(publisher.__file__).read_bytes()
         assert Path(argv[2]).read_bytes() == raw
-        with monkeypatch.context() as patch:
-            patch.setattr(sys, "argv", argv[1:])
-            patch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(
-                CommitOperationAdd=dict, HfApi=lambda **kw: hub,
-            ))
-            try:
-                runpy.run_path(argv[1], run_name="__main__")
-            except (OSError, ValueError):
-                return SimpleNamespace(returncode=1)
-        return SimpleNamespace(returncode=0)
+        return _run_fixture_upload(argv, hub, monkeypatch)
 
     monkeypatch.setattr(hf_publish.subprocess, "run", run_checked_cli)
     cli = Path(publisher.__file__)

@@ -19,7 +19,7 @@ _REPOSITORIES = {
     "Publicus/security-ir-autoencoder": "model",
     "Publicus/ui-ux-ir-autoencoder": "model",
 }
-_PUBLISHER_SHA256 = "8c1f8728090cdb0ebde544a498807808b1464122b63955760984ee047cf40183"
+_PUBLISHER_SHA256 = "26e6a439dedd6e328af154eec745c47bef2b44ed5e2943d68a4c079b441654ed"
 _COMMAND_TIMEOUT_SECONDS = 1800
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _REVISION = re.compile(r"[0-9a-f]{40}")
@@ -139,22 +139,31 @@ def _remote_observation(state, expected, missing):
     digest = expected["manifest_sha256"]
     selected = {row["path"] for row in expected["files"]}
     observed = set()
+    seen = False
     identity = hashlib.sha256()
     for path in sorted(state.glob(f"{digest}.*.observed")):
         raw = _regular_bytes(path)
         data = _record(raw)
-        if type(data) is not dict or data.keys() != {"manifest_sha256", "revision", "private", "paths"}:
+        fields = {"manifest_sha256", "revision", "private"}
+        if type(data) is not dict:
             raise ValueError("invalid Hub observation")
-        revision, names = data["revision"], data["paths"]
+        if data.keys() == fields | {"all_missing"} and data["all_missing"] is True:
+            names = []
+        elif data.keys() == fields | {"paths"} and data["paths"]:
+            names = data["paths"]
+        else:
+            raise ValueError("invalid Hub observation")
+        revision = data["revision"]
         if (data["manifest_sha256"] != digest or type(data["private"]) is not bool
                 or type(revision) is not str or not _REVISION.fullmatch(revision)
                 or revision == "0" * 40 or path.name != f"{digest}.{revision}.observed"
-                or type(names) is not list or not names or not all(type(s) is str for s in names)
+                or type(names) is not list or not all(type(s) is str for s in names)
                 or names != sorted(set(names)) or not set(names) <= selected):
             raise ValueError("unmatched Hub observation")
         observed.update(names)
         identity.update(hashlib.sha256(raw).digest())
-    if observed and missing <= observed:
+        seen = True
+    if seen and missing <= observed:
         return identity.hexdigest()
     return None
 

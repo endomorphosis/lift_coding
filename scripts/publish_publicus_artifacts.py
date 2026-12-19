@@ -249,10 +249,22 @@ def _hub_revision(value):
     return value
 
 
+def _check_visibility(api, repo, repo_type, private):
+    # Changing repository visibility need not change the branch head.
+    current = api.repo_info(repo, repo_type=repo_type, revision='main')
+    if getattr(current, 'private', None) is not private:
+        raise ValueError('Hub repository visibility changed during publication')
+
+
 def _retain_observation(state, digest, revision, private, present):
     """Record which paths need a fresh Hub check if this attempt is interrupted."""
     path = state / f'{digest}.{revision}.observed'
-    record = dict(manifest_sha256=digest, revision=revision, private=private, paths=sorted(present))
+    record = dict(manifest_sha256=digest, revision=revision, private=private)
+    if present:
+        record['paths'] = sorted(present)
+    else:
+        # Keep empty listings distinct from damaged historical path lists.
+        record['all_missing'] = True
     raw = json.dumps(record, sort_keys=True).encode() + b'\n'
     _seal(path, lambda output: output.write(raw))
     if _retained_record(path) != raw:
@@ -266,12 +278,18 @@ def _check_observations(state, digest, private, present, recheck):
     for path in sorted(state.glob(f'{digest}.*.observed')):
         raw = _retained_record(path)
         record = json.loads(raw, object_pairs_hook=_unique_fields)
-        if type(record) is not dict or record.keys() != {'manifest_sha256', 'revision', 'private', 'paths'}:
+        fields = {'manifest_sha256', 'revision', 'private'}
+        if type(record) is not dict:
+            raise ValueError('invalid Hub observation')
+        if record.keys() == fields | {'all_missing'} and record['all_missing'] is True:
+            names = []
+        elif record.keys() == fields | {'paths'} and record['paths']:
+            names = record['paths']
+        else:
             raise ValueError('invalid Hub observation')
         revision = _hub_revision(record['revision'])
-        names = record['paths']
         if (record['manifest_sha256'] != digest or path.name != f'{digest}.{revision}.observed'
-                or type(names) is not list or not names or not all(type(name) is str for name in names)
+                or type(names) is not list or not all(type(name) is str for name in names)
                 or names != sorted(set(names))):
             raise ValueError('unmatched Hub observation')
         if record['private'] is not private or not set(names) <= present:
@@ -308,18 +326,22 @@ def reconcile(raw, state, *, api, add_operation, apply=False, recheck=None):
                           for row in missing]
             # Retain the verified selection before the first remote write,
             # so a lost response can be reconciled from the same manifest.
-            if present:
-                _retain_observation(state, digest, revision, private, present)
+            _retain_observation(state, digest, revision, private, present)
             _retain_manifest(raw, manifests, digest)
+            _check_visibility(api, repo, repo_type, private)
             commit = api.create_commit(repo, repo_type=repo_type, revision='main', parent_commit=revision,
                                        operations=operations, commit_message=f'Preserve artifacts {digest[:12]}')
             revision = _hub_revision(getattr(commit, 'oid', None))
+            # The Hub accepted the commit. Require every submitted path on
+            # retry, even if the first readback times out before the receipt.
+            _retain_observation(state, digest, revision, private, present | absent)
         if _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous):
             raise ValueError('publication did not contain every manifest entry')
     else:
         # Losing the receipt after a completely remote match also needs a retry.
         _retain_observation(state, digest, revision, private, present)
         _retain_manifest(raw, manifests, digest)
+    _check_visibility(api, repo, repo_type, private)
     receipt = {'repo_id': repo, 'repo_type': repo_type, 'revision': revision, 'manifest_sha256': digest,
                'anonymous_verification': anonymous, 'files': [
                    {'path': row.path, 'bytes': row.size, 'sha256': row.sha256, 'git_blob_sha1': row.git_blob_sha1}
