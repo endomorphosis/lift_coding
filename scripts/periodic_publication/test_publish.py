@@ -2024,6 +2024,121 @@ def test_scheduled_run_preserves_independent_publications(tmp_path, monkeypatch,
         assert report["huggingface"] == []
 
 
+@pytest.mark.parametrize("when", ["before", "damaged", "while-packing", "ready-alias"])
+def test_resubmission_cannot_reactivate_a_retained_plan(tmp_path, monkeypatch, when):
+    import shutil
+
+    source, origin, base = make_repo(tmp_path, "project")
+    tip = change(source, "first choice [skip ci]")
+    state, job = stage(tmp_path, [git_step(source, origin, base, tip)])
+    ready = state / "git-ready"
+    archive = state / "git-retained" / job
+    archive.parent.mkdir()
+    original = (ready / job).rename(tmp_path / "first")
+    if when == "while-packing":
+        write = publish.write_report
+
+        def concurrent_retention(path, data):
+            write(path, data)
+            if path.name == "bundle-pins.json":
+                original.rename(archive)
+
+        monkeypatch.setattr(publish, "write_report", concurrent_retention)
+    else:
+        shutil.copytree(original, archive)
+        if when == "damaged":
+            (archive / "evidence").write_text("damaged")
+        if when == "ready-alias":
+            ready.rmdir()
+            ready.symlink_to(archive.parent, target_is_directory=True)
+
+    error = None
+    try:
+        publish.stage_git(state, tmp_path / "plan.json")
+    except publish.PublicationError as exc:
+        error = str(exc)
+    if when != "ready-alias":
+        publish.publish_git(state, False, local_ci_only=True)
+        assert not (ready / job).exists()
+    assert run(tmp_path / "project.git", "rev-parse", "main") == base
+    assert error and ("retained" in error or "staging directory" in error)
+    assert not (archive / "published.json").exists()
+    assert publish.inspect_retained_git(state)[0]["status"] == (
+        "invalid" if when == "damaged" else "local_copy_verified"
+    )
+
+
+@pytest.mark.parametrize("step", ["inspect", "apply", "after-preview", "final-check"])
+def test_retained_duplicate_never_sends_and_independent_plan_still_runs(tmp_path, monkeypatch, step):
+    import shutil
+
+    source, origin, base = make_repo(tmp_path, "first")
+    other, peer, prior = make_repo(tmp_path, "peer")
+    tip = change(source, "retained [skip ci]")
+    next_tip = change(other, "separate [skip ci]")
+    state, (job, active) = stage_ordered(
+        tmp_path, [git_step(source, origin, base, tip)], [git_step(other, peer, prior, next_tip)]
+    )
+    live = state / "git-ready" / job
+    held = state / "git-retained" / job
+    if step == "after-preview":
+        restore = publish.restore_step
+
+        def retain_during_restore(current, *args):
+            checkout = restore(current, *args)
+            if current == live:
+                shutil.copytree(live, held)
+            return checkout
+
+        monkeypatch.setattr(publish, "restore_step", retain_during_restore)
+    elif step == "final-check":
+        inspect = publish.inspect_step
+
+        def retain_during_check(current, selected, checked, *, awaiting=None):
+            result = inspect(current, selected, checked, awaiting=awaiting)
+            if current == live and awaiting is None:
+                shutil.copytree(live, held)
+            return result
+
+        monkeypatch.setattr(publish, "inspect_step", retain_during_check)
+    else:
+        shutil.copytree(live, held)
+
+    rows = publish.publish_git(state, step == "inspect", local_ci_only=True)
+    assert run(tmp_path / "first.git", "rev-parse", "main") == base
+    assert run(tmp_path / "peer.git", "rev-parse", "main") == (prior if step == "inspect" else next_tip)
+    by_id = {row["job"]: row for row in rows}
+    assert "retained" in by_id[job]["blocker"] and not by_id[job]["steps"]
+    assert "blocker" not in by_id[active]
+    assert not (live / "published.json").exists() and not (held / "published.json").exists()
+    assert publish.digest(live / "0.bundle") == publish.digest(held / "0.bundle")
+
+
+def test_reconciled_plan_can_publish_the_same_origin_after_retention(tmp_path):
+    source, origin, base = make_repo(tmp_path, "project")
+    old = change(source, "superseded [skip ci]")
+    state, job = stage(tmp_path, [git_step(source, origin, base, old)])
+    archive = state / "git-retained" / job
+    archive.parent.mkdir()
+    (state / "git-ready" / job).rename(archive)
+    before = {f.name: publish.digest(f) for f in archive.iterdir()}
+    run(source, "switch", "--detach", base)
+    peer = change(source, "other work [skip ci]")
+    run(source, "push", "origin", "HEAD:main")
+    successor = change(source, "integrated [skip ci]")
+    revised = publish.read_json(tmp_path / "plan.json")
+    revised["steps"] = [git_step(source, origin, peer, successor)]
+    manifest = tmp_path / "current.json"
+    publish.write_report(manifest, revised)
+    selected = publish.stage_git(state, manifest)
+    assert selected != job
+    row, = publish.publish_git(state, False, local_ci_only=True)
+    assert row["job"] == selected and row["steps"][0]["after"] == successor
+    assert run(tmp_path / "project.git", "rev-parse", "main") == successor
+    assert {f.name: publish.digest(f) for f in archive.iterdir()} == before
+    assert not publish.publish_git(state, False, local_ci_only=True)
+
+
 def test_scheduled_reports_retained_handoffs_without_requeuing(tmp_path, monkeypatch):
     import sys
 

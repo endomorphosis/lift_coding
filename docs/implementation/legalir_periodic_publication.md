@@ -284,6 +284,20 @@ On a repeated staging request, the publisher checks the stored evidence,
 plan and every bundle before it confirms that the staged copy is usable.
 Retain the original worktree until staging succeeds.
 
+When a peer publishes a replacement, keep the superseded plan, evidence
+and bundles together in `git-retained/<job>` under the same state directory.
+First verify the replacement on each origin and check the changed files,
+including the parent gitlinks. Hold the publication and shared Git locks
+while moving the original job. The next inventory reports whether the
+retained copy is readable and whether it has a publication receipt.
+
+Retrying the exact plan cannot reactivate a retained job. If a second copy
+is also in `git-ready`, the runner reports a conflict for that job. Keep both
+copies for reconciliation. A damaged retained copy still reserves its job ID.
+A new plan for the same origin can proceed with the current base and its own
+evidence. Check each remote before retrying, since a push already sent can
+finish after an interruption.
+
 Before the first push, the runner checks all selected branches and child
 pins. It restores each pending commit in a separate temporary repository,
 checks the committed child registrations and enforces the local CI setting

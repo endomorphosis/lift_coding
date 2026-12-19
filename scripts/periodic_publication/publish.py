@@ -259,6 +259,18 @@ def read_staged_git_plan(job):
     return plan
 
 
+def _require_active_plan(job):
+    """Keep a retained plan out of the active queue, even on a late retry."""
+    require(stat.S_ISDIR(job.parent.lstat().st_mode), "expected a Git staging directory")
+    retained = job.parent.parent / "git-retained"
+    try:
+        require(stat.S_ISDIR(retained.lstat().st_mode), "expected a retained Git directory")
+        (retained / job.name).lstat()
+    except FileNotFoundError:
+        return
+    raise PublicationError("this Git plan is retained. Preserve it and stage the reconciled plan")
+
+
 def stage_git(state, path):
     plan = read_json(path)
     validate_plan(plan)
@@ -267,8 +279,10 @@ def stage_git(state, path):
     ready = state / "git-ready"
     ready.mkdir(parents=True, exist_ok=True)
     target = ready / job
+    _require_active_plan(target)
     if target.is_dir():
         verify_staged_copy(target, plan)
+        _require_active_plan(target)
         return job
     with TemporaryDirectory(prefix=".stage-", dir=ready) as temporary:
         directory = Path(temporary)
@@ -302,6 +316,8 @@ def stage_git(state, path):
                 bundle_pins.append(digest(bundle))
         write_report(directory / "plan.json", plan)
         write_report(directory / "bundle-pins.json", bundle_pins)
+        # Another agent could have retained the same plan while we packed it.
+        _require_active_plan(target)
         try:
             directory.rename(target)
         except OSError:
@@ -309,6 +325,7 @@ def stage_git(state, path):
                 raise
             verify_staged_copy(target, plan)
         sync_dir(ready)
+        _require_active_plan(target)
     return job
 
 
@@ -455,6 +472,8 @@ def publish_step(job, step, checkout):
         # Smart HTTP can request a thin pack even with --no-thin. Skip delta
         # search in this temporary repo so replaced blobs stay on the server.
         git(checkout, "config", "pack.window", "0")
+    # The final remote read and checkout setup can overlap a retention decision.
+    _require_active_plan(job)
     push_error = None
     try:
         git(checkout, "push", "--no-thin", "--porcelain", "origin", f"{STAGED_REF}:refs/heads/main",
@@ -620,6 +639,7 @@ def drain_git_queue(state, inspect, local_ci_only):
             pins = verify_staged_copy(job, plan)
             if _has_receipt(job, plan):
                 continue
+            _require_active_plan(job)
             pending[job] = (plan, pins)
         except (OSError, ValueError, TypeError, KeyError, PublicationError) as error:
             outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__
@@ -636,6 +656,7 @@ def drain_git_queue(state, inspect, local_ci_only):
             require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
             if _has_receipt(job, plan):
                 continue
+            _require_active_plan(job)
             steps = plan["steps"]
             for step in steps:
                 base = github_origin(step["origin"]), step["base"]
@@ -667,6 +688,7 @@ def drain_git_queue(state, inspect, local_ci_only):
                         require(inspect_steps(job, steps) == preview, "publication heads changed during restore")
                     for step, checkout in zip(steps, checkouts):
                         require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
+                        _require_active_plan(job)
                         awaiting[github_origin(step["origin"])] = step
                         outcome["steps"].append(publish_step(job, step, checkout))
                 verify_published(job, plan, outcome)
