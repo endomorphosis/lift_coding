@@ -1,0 +1,251 @@
+diff --git a/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py b/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py
+index 1822d069d3bd86c9e3aab063528846151035266f..24a78f6d273ea2bfdf12e8765bf9f30aefcc6b36 100644
+--- a/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py
++++ b/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py
+@@ -973,11 +973,9 @@
+     from .canonical_source_guards import (
+         SUBJECT_EXCEPTION_UNREPRESENTED,
+         drops_alternative_clause,
+-        UNREPRESENTED_PERFECT_MODAL_PREDICATE,
+         has_deemed_predicate,
+         has_unrepresented_actor_participation,
+         has_unrepresented_condition_direction,
+-        has_unrepresented_perfect_modal_predicate,
+         separate_scope_provisos,
+         subject_exception_spans,
+     )
+@@ -1087,13 +1085,6 @@
+                 unsupported.append(_UnsupportedProjection(
+                     code="typed_deontic.unrepresented_condition_direction",
+                     message="The flat condition list cannot preserve the relation expressed by this clause.",
+-                    norm=norm,
+-                    norm_index=norm_index,
+-                ))
+-            if has_unrepresented_perfect_modal_predicate(source_text, field_spans=field_spans):
+-                unsupported.append(_UnsupportedProjection(
+-                    code=f"typed_deontic.{UNREPRESENTED_PERFECT_MODAL_PREDICATE}",
+-                    message="A modal over prior completion needs a separate interpretation.",
+                     norm=norm,
+                     norm_index=norm_index,
+                 ))
+diff --git a/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py b/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py
+index 7084d025710e2a56546db03e4729289f9d4b76da..6876b2ebe28082d31168b857d7e667f63edf377d 100644
+--- a/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py
++++ b/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py
+@@ -284,11 +284,9 @@
+                 start = end + 1
+ 
+     from .canonical_source_guards import (
+-        UNREPRESENTED_PERFECT_MODAL_PREDICATE,
+         has_deemed_predicate,
+         has_unrepresented_actor_participation,
+         has_unrepresented_condition_direction,
+-        has_unrepresented_perfect_modal_predicate,
+     )
+ 
+     modal_start = len(actor) + 1
+@@ -315,11 +313,6 @@
+     ):
+         raise _UnsupportedQualifierSurface(
+             "rule", "condition_direction", message="opaque clause changes the flat rule condition",
+-        )
+-    if has_unrepresented_perfect_modal_predicate(sentence, field_spans=field_spans):
+-        raise _UnsupportedQualifierSurface(
+-            "action", UNREPRESENTED_PERFECT_MODAL_PREDICATE,
+-            message="A modal over prior completion needs a separate interpretation.",
+         )
+     if has_deemed_predicate(sentence, field_spans=field_spans):
+         raise _UnsupportedQualifierSurface(
+diff --git a/ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py b/ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py
+index 694cc08f4ecc9bee59781913e586741f6278b76f..435dfd28c5814781bc19ff97888b0640f6285b8f 100644
+--- a/ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py
++++ b/ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py
+@@ -33,10 +33,8 @@
+ from ipfs_datasets_py.logic.legal_ir.canonical_source_guards import (
+     APPROVAL_NECESSITY_UNRESOLVED,
+     DAY_COUNT_MODIFIER_UNREPRESENTED,
+-    UNREPRESENTED_PERFECT_MODAL_PREDICATE,
+     analyze_canonical_source,
+     has_unrepresented_condition_direction,
+-    has_unrepresented_perfect_modal_predicate,
+     separate_scope_provisos,
+     unresolved_duration_spans,
+ )
+@@ -314,11 +312,6 @@
+             f"explicit_qualifier.{APPROVAL_NECESSITY_UNRESOLVED}",
+             "The flat canonical rule cannot determine the scope of this approval requirement.",
+         )
+-    if has_unrepresented_perfect_modal_predicate(body, field_spans=field_spans):
+-        raise _ParseError(
+-            f"explicit_qualifier.{UNREPRESENTED_PERFECT_MODAL_PREDICATE}",
+-            "A modal over prior completion needs a separate interpretation.",
+-        )
+     _, scope_proviso = separate_scope_provisos(body, field_spans=field_spans, conditions=observed_conditions)
+     if scope_proviso:
+         raise _ParseError("explicit_qualifier.unrepresented_scope_proviso",
+diff --git a/ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py b/ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py
+index 6de85b736ff8861754e78454b76b5c5ed8285226..ebbe0302556e7d4c84ebf4c50b78cb87df70a56c 100644
+--- a/ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py
++++ b/ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py
+@@ -78,18 +78,6 @@
+ _SUBJECT_TO_DUTY = re.compile(r"(?:is|are)\s+subject\s+to\s+(?:(?:a|the)\s+)?duty\s+to", re.IGNORECASE)
+ _POST_MODAL_ONLY = re.compile(r"\s+only(?=\s)", re.IGNORECASE)
+ _POST_MODAL_DEEMED = re.compile(r"\s+(?:not\s+)?be\s+deemed\b", re.IGNORECASE)
+-UNREPRESENTED_PERFECT_MODAL_PREDICATE = "unrepresented_perfect_modal_predicate"
+-_POST_MODAL_PERFECT = re.compile(
+-    r"\s+(?:(?P<leading>already|previously)\s+)?have\s+"
+-    r"(?:(?P<trailing>already|previously)\s+)?"
+-    r"(?:(?P<been>been)|[a-z]+ed|done|gone|paid|sent|written|withdrawn)\b",
+-    re.IGNORECASE,
+-)
+-_PERFECT_COMPLEMENT = re.compile(
+-    r"\s+(?:a|an|the|this|that|these|those|some|any|my|your|his|her|its|our|their|it|them)\b"
+-    r"|\s*\Z",
+-    re.IGNORECASE,
+-)
+ _CONDITION_HEAD_PATTERN = re.compile(rf"{_CONDITION_HEAD}\b", re.IGNORECASE)
+ _ALTERNATIVE_CLAUSE = re.compile(r"\bwhether\s+or\s+not\b", re.IGNORECASE)
+ _PUNCTUATED_EXCEPTION_HEAD = re.compile(r"\b(?:unless|except)(?=[,;:.!?–—-]|\s*\Z)", re.IGNORECASE)
+@@ -766,25 +754,6 @@
+     return match is not None and not any(_quoted_mask(source_text)[match.start():match.end()])
+ 
+ 
+-def has_unrepresented_perfect_modal_predicate(source_text: object, *, field_spans: object) -> bool:
+-    """Identify a verbal perfect without deciding what the preceding modal means."""
+-    if not isinstance(source_text, str) or not isinstance(field_spans, Mapping):
+-        return False
+-    modal = _local_span(field_spans.get("modal"), len(source_text))
+-    action = _local_span(field_spans.get("action"), len(source_text))
+-    if modal is None or action is None or modal[1] > action[0]:
+-        return False
+-    match = _POST_MODAL_PERFECT.match(source_text, modal[1], action[1])
+-    if match is None or any(_quoted_mask(source_text)[match.start():match.end()]):
+-        return False
+-    # Bare "have signed copies" can be an ordinary possessive construction.
+-    # Require a completion marker, auxiliary "been", or a verbal complement.
+-    return bool(
+-        match["leading"] or match["trailing"] or match["been"]
+-        or _PERFECT_COMPLEMENT.match(source_text, match.end(), action[1])
+-    )
+-
+-
+ def wrapped_scope_limit_end(
+     source: str, position: int, *, quoted: bytearray, after_condition: bool = False,
+ ) -> int | None:
+diff --git a/tests/unit/logic/legal_ir/test_canonical_compiler.py b/tests/unit/logic/legal_ir/test_canonical_compiler.py
+index 4e9bf9c8906085f6abf10bfc109d749c977d60be..bb4e7bd819cf7f5fef0361cca1865d3534bc38e0 100644
+--- a/tests/unit/logic/legal_ir/test_canonical_compiler.py
++++ b/tests/unit/logic/legal_ir/test_canonical_compiler.py
+@@ -3935,24 +3935,3 @@
+     assert {
+         source[entry.start:entry.end].rstrip(".") for entry in result.source_map
+     } == {"Company A shall withdraw notice"}
+-
+-
+-def test_perfect_predicate_partial_diagnostic_cannot_promote_or_remove_the_independent_rule():
+-    reported = "The clerk may have filed the notice."
+-    unaffected = "The registrar must retain record."
+-    source = f"{reported} {unaffected}"
+-    vocabulary = CanonicalAtomVocabulary(
+-        actors=("clerk", "registrar"), actions=("have_filed", "retain"), objects=("the_notice", "record"),
+-    )
+-    owner = TypedDeonticCanonicalCompiler()
+-    strict = owner.compile(_request(source, vocabulary=vocabulary))
+-    assert strict.status is OperationStatus.ABSTAINED and strict.canonical_ir is None
+-    partial = owner.compile(_request(source, vocabulary=vocabulary, allow_explicit_partial=True))
+-    assert partial.status is OperationStatus.SUCCESS
+-    assert partial.canonical_ir.rules == (CanonicalRule("O", "registrar", "retain", "record"),)
+-    issue, = partial.unsupported_semantics
+-    assert issue.code == "typed_deontic.unrepresented_perfect_modal_predicate"
+-    assert source[issue.start:issue.end].rstrip(".") == reported.rstrip(".")
+-    assert {source[entry.start:entry.end].rstrip(".") for entry in partial.source_map} == {
+-        unaffected.rstrip("."),
+-    }
+diff --git a/tests/unit/logic/legal_ir/test_canonical_decompiler.py b/tests/unit/logic/legal_ir/test_canonical_decompiler.py
+index 0ea079f0f45ab787c5c565696b40637a7d749f7e..a00a1c7d0da5ace330c00f9de7449f307274464e 100644
+--- a/tests/unit/logic/legal_ir/test_canonical_decompiler.py
++++ b/tests/unit/logic/legal_ir/test_canonical_decompiler.py
+@@ -2183,52 +2183,3 @@
+         assert inverse.error.code is CanonicalErrorCode.UNSUPPORTED_SEMANTICS
+         assert inverse.error.details == {"facet": "rule", "delimiter": "unrepresented_cardinality"}
+         assert inverse.text is inverse.text_cid is None and inverse.component_trace == () and receipt is None
+-
+-
+-@pytest.mark.parametrize("calendar_profile", [False, True], ids=("frozen", "named-calendar"))
+-@pytest.mark.parametrize(("modality", "spoken_modal", "action", "object_atom", "conditions", "accepted"), [
+-    pytest.param("P", "may", "have_filed", "the_notice", (), False, id="possible-prior-filing"),
+-    pytest.param("O", "must", "have", "filed_the_notice", (), False, id="prior-inference-across-atoms"),
+-    pytest.param("F", "cannot", "have", "filed_the_notice", (), False, id="impossible-prior-filing"),
+-    pytest.param("O", "shall", "have_already_filed", "notice", (), False, id="already-completed"),
+-    pytest.param("P", "may", "already_have_submitted", "notice", (), False, id="pre-have-adverb"),
+-    pytest.param("P", "may", "have_paid", "the_fee", (), False, id="irregular-participle"),
+-    pytest.param("O", "must", "have_been", "approved", (), False, id="perfect-passive"),
+-    pytest.param("O", "must", "have", "a_valid_permit", (), True, id="required-possession"),
+-    pytest.param("O", "must", "have", "signed_copies", (), True, id="participle-adjective-in-object"),
+-    pytest.param("O", "must", "file", "notice", ("fees_have_been_paid",), True, id="completed-action-in-condition"),
+-    pytest.param("O", "must", "file", 'a_guide_titled_"May_Have_Filed_The_Notice"', (), True,
+-                 id="quoted-phrase-in-object"),
+-])
+-def test_flat_profiles_distinguish_perfect_predicates_from_ordinary_actions(
+-        calendar_profile, modality, spoken_modal, action, object_atom, conditions, accepted):
+-    from ipfs_datasets_py.logic.legal_ir.canonical_compiler import TypedDeonticCanonicalCompiler
+-
+-    rule = CanonicalRule(modality, "clerk", action, object_atom, conditions=conditions)
+-    ir = CanonicalRoundTripIR((rule,))
+-    request = _calendar_request(ir) if calendar_profile else _request(rule)
+-    clauses = f" if {conditions[0].replace('_', ' ')}" if conditions else ""
+-    text = f"Clerk {spoken_modal} {action.replace('_', ' ')} {object_atom.replace('_', ' ')}{clauses}."
+-    vocabulary = CanonicalAtomVocabulary(
+-        actors=("clerk",), actions=(action,), objects=(object_atom,), qualifiers=conditions,
+-    )
+-    forward = TypedDeonticCanonicalCompiler().compile(
+-        CompilerRequest(text, "completed-action-boundary", atom_vocabulary=vocabulary)
+-    )
+-    inverse, receipt = SourceWithheldCanonicalDecompiler(profile=request.profile).decompile_with_receipt(request)
+-
+-    if accepted:
+-        assert forward.status is inverse.status is OperationStatus.SUCCESS
+-        assert forward.canonical_ir == ir
+-        assert inverse.text == text and receipt is not None
+-    else:
+-        assert forward.status is OperationStatus.ABSTAINED
+-        assert forward.canonical_ir is None
+-        assert [issue.code for issue in forward.unsupported_semantics] == [
+-            "typed_deontic.unrepresented_perfect_modal_predicate",
+-        ]
+-        assert inverse.status is OperationStatus.ABSTAINED
+-        assert inverse.error.code is CanonicalErrorCode.UNSUPPORTED_SEMANTICS
+-        assert inverse.error.details == {"facet": "action", "delimiter": "unrepresented_perfect_modal_predicate"}
+-        assert inverse.text is inverse.text_cid is None
+-        assert inverse.component_trace == () and receipt is None
+diff --git a/tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py b/tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py
+index 5ac5ee17ab090ff4cc538e17bff9848250ecfe49..96a37c1570aed98e47713e545c2ec801a28a075d 100644
+--- a/tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py
++++ b/tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py
+@@ -786,26 +786,3 @@
+         rule, = result.canonical_ir.rules
+         assert (rule.action, rule.object) == (action, object_atom)
+         assert (rule.temporal, rule.conditions, rule.exceptions) == (temporal, conditions, exceptions)
+-
+-
+-@pytest.mark.parametrize("profile", [subject.PROFILE, subject.CALENDAR_DATE_QUALIFIER_PROFILE])
+-@pytest.mark.parametrize(("predicate", "action", "object_atom", "accepted"), [
+-    pytest.param("have paid the fee", "have", "paid_the_fee", False, id="completed-action"),
+-    pytest.param("have a valid permit", "have", "a_valid_permit", True, id="possessive"),
+-])
+-def test_explicit_profile_perfect_predicate_requires_distinct_interpretation(profile, predicate, action, object_atom, accepted):
+-    vocabulary = CanonicalAtomVocabulary(
+-        actors=("clerk",), actions=(action,), objects=(object_atom,),
+-    )
+-    result = subject.ExplicitQualifierCanonicalCompiler(profile=profile).compile(
+-        CompilerRequest(f"Clerk must {predicate}.", "completed-action-boundary", vocabulary)
+-    )
+-    if accepted:
+-        assert result.status is OperationStatus.SUCCESS
+-        assert result.canonical_ir.rules[0].object == object_atom
+-    else:
+-        assert result.status is OperationStatus.ABSTAINED
+-        assert result.canonical_ir is None and result.source_map == ()
+-        assert [issue.code for issue in result.unsupported_semantics] == [
+-            "explicit_qualifier.unrepresented_perfect_modal_predicate",
+-        ]

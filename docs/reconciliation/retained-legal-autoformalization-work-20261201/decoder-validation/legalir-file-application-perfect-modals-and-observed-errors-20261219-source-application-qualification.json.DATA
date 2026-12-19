@@ -1,0 +1,172 @@
+{
+  "actual_fixture_reports": {
+    "all_pending": {
+      "adjudication_report_sha256": "695ea55b604a12aee50d8e4eaed14716478ba221305be44195a9711a60e5ae50",
+      "counts": {
+        "activated_answer_slots": 0,
+        "activated_candidate_answer_snapshots": 0,
+        "application_bodies": 0,
+        "authenticated_application_claims": 0,
+        "blocked_active_slots": 36,
+        "blocked_groups": 4,
+        "deferred_questions": 28,
+        "groups": 4,
+        "pages": 1,
+        "physical_governing_bindings_applied": 0,
+        "source_decisions_applied": 0
+      },
+      "report": {
+        "bytes": 108589,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/green-temp/test_assess_official_source_ap1/application-report",
+        "sha256": "7db6c9610d3745e5d4b4e8c4ad24db6a106b17d8d4fa3aa9afab35ccfcba4ace"
+      }
+    },
+    "exact_candidate_references": {
+      "adjudication_report_sha256": "695ea55b604a12aee50d8e4eaed14716478ba221305be44195a9711a60e5ae50",
+      "counts": {
+        "activated_answer_slots": 9,
+        "activated_candidate_answer_snapshots": 1,
+        "application_bodies": 1,
+        "authenticated_application_claims": 2,
+        "blocked_active_slots": 27,
+        "blocked_groups": 3,
+        "deferred_questions": 28,
+        "groups": 4,
+        "pages": 1,
+        "physical_governing_bindings_applied": 0,
+        "source_decisions_applied": 0
+      },
+      "report": {
+        "bytes": 117495,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/green-temp/test_assess_official_source_ap0/application-report",
+        "sha256": "063499ac7bccb61dd076e05045c79e21f63afc1a37062d512e52ccaf7ffb025c"
+      }
+    }
+  },
+  "actual_statutory_review_signing_or_source_application_performed": false,
+  "base_tree": "f7a35b5c017b4f9d6400f2c2266277c805ced8f4",
+  "command": "assess-official-source-applications",
+  "covered_scenarios": [
+    "exact candidate snapshot",
+    "complete ordered all-pending report",
+    "different adjudication report root",
+    "different application registry pin",
+    "incomplete application groups"
+  ],
+  "executed_role_drift": {},
+  "file_roles": [
+    "source-replay",
+    "adjudication-inputs",
+    "adjudication-report",
+    "application-inputs",
+    "selection"
+  ],
+  "first_red": {
+    "bytes": 9387,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/red.xml",
+    "sha256": "6721e060702989a569659237dbdb570f19cb54497dea4920785a8dcf72c9ff46"
+  },
+  "forward_inverse_roundtrip_exact": true,
+  "full_owner_and_reused_predecessor": {
+    "active_roles": 77,
+    "errors": 0,
+    "exact_roles": {
+      "bytes": 47285,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/actual-roles-and-publication-tip-readback.json",
+      "sha256": "6d1c53a5c0c8e417ccfe0f22360e04cb09dd580ca9c72828bbc98d5a15338652"
+    },
+    "failures": 0,
+    "log": {
+      "bytes": 1349,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/green.log",
+      "sha256": "a0a74f22ca05402a73c5e578b58575d80728999bb8725ae0d4f47e593d6437c8"
+    },
+    "passes": 476,
+    "skips": 0,
+    "terminal": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/green.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "unique_cases_by_module": {
+      "tests.unit.logic.autoformal.test_corpus_source_adjudication": 225,
+      "tests.unit.logic.autoformal.test_corpus_source_application": 251
+    },
+    "xml": {
+      "bytes": 1145700,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/green.xml",
+      "sha256": "c81ad64571f408e0c6012ff73df0b9f7367bfd9ed6fd085a2d547b291d9b3c0c"
+    }
+  },
+  "matched_red": {
+    "failures": 5,
+    "log": {
+      "bytes": 6960,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/matched-red.log",
+      "sha256": "0d7386c13f858cbd3c0fab08d75348feb22ffcec54177867269f08fa5ca4379d"
+    },
+    "xml": {
+      "bytes": 9394,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/matched-red.xml",
+      "sha256": "7de1df524275a8ab6313cb5daee42f22e81d197d9bf64ca815879546f2548601"
+    }
+  },
+  "native_model_live_source_write_or_publication": false,
+  "open_real_pilot_dependency": "Independent completed source returns and registered source/adjudication/application authority selections are still prerequisites. Later governing source binding, meaning reviews and checked corpus eligibility are separately required.",
+  "origin_main_at_closeout": "dbc7a5af08cb345bcc914c6dacf77b699779b1c8",
+  "patches": {
+    "forward": {
+      "bytes": 18625,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/forward.patch.DATA",
+      "sha256": "825548939a9bd3fd0aae3befb6bfcebe20ea911e51fd1b0c78d1614da1553f13"
+    },
+    "inverse": {
+      "bytes": 18625,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/inverse.patch.DATA",
+      "sha256": "78206eeef141bc71d02b57459c6aed1631ac3ba891babe953421c4ee5fd47055"
+    }
+  },
+  "qualification_base": "846ccfc7407e7a8f84680b57cc1702ab63b2dea8",
+  "same_five_green": {
+    "passes": 5,
+    "xml": {
+      "bytes": 1351,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/first-green.xml",
+      "sha256": "fef3b211f904a0394572a4d98b151fcb963d5d612b3275507a9844a41f0bd7b9"
+    }
+  },
+  "schema": "phase2-file-source-snapshot-assessment-transition/v1",
+  "scope": "Assessment only. It records exact candidate source answer references using existing independent authority and replay checks. No governing binding, semantic use or training authority follows.",
+  "two_selected_changes": {
+    "scripts/ops/legal_ir/check_legal_review_admission.py": {
+      "after": {
+        "bytes": 48442,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/cli-after.py.DATA",
+        "sha256": "82c22183dcf17e69b8a8f3ae02dbab9e733fdce7c14db3bc42b5ba5d2a960f7f"
+      },
+      "before": {
+        "bytes": 43322,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/cli-before.py.DATA",
+        "sha256": "bdff42ce5d05c0f17c6968bd5820da5dbb47de3d0daeeaaa80e9f6aa37d429d0"
+      },
+      "before_git_blob": "4f6d85f1bcdf25d5a8c13ddb0eda5fb6d3df0ae5",
+      "candidate_git_blob": "22f80b7732d220c07e34a0f07983b17d0a78f56a",
+      "mode": "100644"
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_application.py": {
+      "after": {
+        "bytes": 89853,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/test-after.py.DATA",
+        "sha256": "a1bc50b13be8f811e764831102947b27c5a8c3858e80e90ecfbac1f64322d549"
+      },
+      "before": {
+        "bytes": 84200,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-file-source-snapshot-transition-8wwtQ1AD/test-before.py.DATA",
+        "sha256": "0267a374838782996f14c71705c746a6f79a45f0d469f1c9d643990b9929701f"
+      },
+      "before_git_blob": "cdb6372c239470562c782a44b60d879878907cf8",
+      "candidate_git_blob": "403419ba5ed676c1834834a778f65edfa90e3845",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "base": {
+    "head": "5173bb2f625ee57faae25f710be44d5feceb877e",
+    "subsequent_base_delta_outside_executed_and_changed_roles": true,
+    "tested_prior_head": "846ccfc7407e7a8f84680b57cc1702ab63b2dea8",
+    "tree": "0b187b12700e056f23c49f9da14e178a4139863e"
+  },
+  "baseline": {
+    "failure": 17,
+    "log": {
+      "bytes": 17578,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/red.log",
+      "sha256": "e0ce8c233117c2ceeefe45b0cf1f04f78a7e65d4b8d53ddd8d45052cb124f11f"
+    },
+    "pass": 10,
+    "rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/red.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "xml": {
+      "bytes": 27419,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/red.xml",
+      "sha256": "48ee3f552ffc2d14042d488ac44506d1adbe4e5329a966547365aae575777e6a"
+    }
+  },
+  "candidate": {
+    "error": 0,
+    "failure": 0,
+    "log": {
+      "bytes": 2609,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/green.log",
+      "sha256": "e1190280241d706c34d86e9bca05fb9e0af201352f1bc6bc60e63bd77d427eac"
+    },
+    "pass": 1522,
+    "rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/green.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "same_new_cases": true,
+    "skip": 0,
+    "xml": {
+      "bytes": 300601,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/green.xml",
+      "sha256": "8e8877071acace9a7f99c217f370660a4c5a08214bb9284db6c9aa7e2cfdd783"
+    }
+  },
+  "candidate_tree": "a1bc190341e30cd4eb31ff2e0693f469e882ba5f",
+  "closed_defect": "Both directions certified may, must or cannot have filed the notice as an ordinary permission, duty, or prohibition.",
+  "direct_observation": {
+    "after": {
+      "bytes": 13858,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/after.jsonl",
+      "sha256": "d1486762e8dcf5ff1dc42a0534fdcd42dbc28dac1928182fc982d8bd173b8bcc"
+    },
+    "before": {
+      "bytes": 13962,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/before.jsonl",
+      "sha256": "d1d6419e7bb18ac08785cb259e907e7711c36663a0cf122b51544f6386ce62ee"
+    },
+    "driver": {
+      "bytes": 3697,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/probe.py",
+      "sha256": "0af5448a7cdec26b064971ec9cd7938fbb3e25ed28caf904295e418ca314a213"
+    }
+  },
+  "execution_role_proof": {
+    "bytes": 62971,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/exact-perfect-modal-boundary-executed-role-joins.json",
+    "sha256": "9fd300cd1d051ad9dfb6822226bfdfcfea5d80b624645b3a244259afd0492c99"
+  },
+  "execution_roles": 137,
+  "external_source_managed_model_lean_or_publication": false,
+  "inverse_restores_exact_base_tree": true,
+  "observed_later_main_changed_paths": [
+    "ipfs_datasets_py/logic/autoformal/corpus_index.py",
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md",
+    "ipfs_datasets_py/logic/autoformal/legal_relational_contrast.py",
+    "ipfs_datasets_py/logic/autoformal/uscode_proof_feedback.py",
+    "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py",
+    "tests/unit/logic/autoformal/test_legal_relational_contrast.py",
+    "tests/unit/logic/autoformal/test_uscode_definition_index.py",
+    "tests/unit/logic/autoformal/test_uscode_proof_feedback.py"
+  ],
+  "patches": {
+    "forward": {
+      "bytes": 14501,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/perfect-modal-predicate-boundary.forward.patch.DATA",
+      "sha256": "4f7dd45d24923a14a57740a4b72947c24a606486cb890f62ed06faa668e2bdbd"
+    },
+    "inverse": {
+      "bytes": 14501,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/perfect-modal-predicate-boundary.inverse.patch.DATA",
+      "sha256": "e8a2c7d3a2c5bb78e5ad3cd3534bbe37e5890d6e7f2b1d395c1cf181f58a5e33"
+    }
+  },
+  "prior_ordered_roster": {
+    "pass": 1495,
+    "xml": {
+      "bytes": 295031,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/green.xml",
+      "sha256": "c30c3000dc0e5985044183dcce6bb9d4310a806e4535d11c5e0b1a390510db8d"
+    }
+  },
+  "pytest_config": {
+    "bytes": 1536,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/source/pytest.ini",
+    "sha256": "01737eaafcd2b7e7e1a8db2368a93d4a28053ba44e611a10b1c87d2155dc65ff"
+  },
+  "remaining_boundary": "Surface guard of selected constructions, not a general English perfect-aspect parser and not an interpretation of the selected modality.",
+  "roles": {
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": {
+      "after": {
+        "bytes": 86417,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/compiler-after.py.DATA",
+        "sha256": "b0e76d9ce32ea89283119db0b9f8f013e027f55991af6c835eb2aa86669cf80b"
+      },
+      "base_blob": "24a78f6d273ea2bfdf12e8765bf9f30aefcc6b36",
+      "before": {
+        "bytes": 85894,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/compiler-before.py.DATA",
+        "sha256": "b6ad6a7567ab6abf00e7f3a11c6a459e1eee41fc3bae8b2a1c962090d1f1333e"
+      },
+      "candidate_blob": "1822d069d3bd86c9e3aab063528846151035266f",
+      "mode": "100644"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": {
+      "after": {
+        "bytes": 35056,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/decompiler-after.py.DATA",
+        "sha256": "8b7e88625f808af83aa58af0f25222fe35f76b3585a9d5e04ad75646b150b66f"
+      },
+      "base_blob": "6876b2ebe28082d31168b857d7e667f63edf377d",
+      "before": {
+        "bytes": 34672,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/decompiler-before.py.DATA",
+        "sha256": "430dd52983b45d4780b67a2890643e4463fee1c1ba4ae3d787f62c4bfd990b61"
+      },
+      "candidate_blob": "7084d025710e2a56546db03e4729289f9d4b76da",
+      "mode": "100644"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py": {
+      "after": {
+        "bytes": 23647,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/explicit-after.py.DATA",
+        "sha256": "e7e4d9d962a70ca5f85cdbf16ab0a30f6154b5543f5913e1a88cdfe120c4ab41"
+      },
+      "base_blob": "435dfd28c5814781bc19ff97888b0640f6285b8f",
+      "before": {
+        "bytes": 23286,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/explicit-before.py.DATA",
+        "sha256": "e4eedb910678d23edc600835dfd04638876773f8b4740c1219998c238f885366"
+      },
+      "candidate_blob": "694cc08f4ecc9bee59781913e586741f6278b76f",
+      "mode": "100644"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py": {
+      "after": {
+        "bytes": 45628,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/source-guards-after.py.DATA",
+        "sha256": "2e56156b4e946e887d7598065441515e5a19ba26963ffdcc84bae9a6dc0e6ebb"
+      },
+      "base_blob": "ebbe0302556e7d4c84ebf4c50b78cb87df70a56c",
+      "before": {
+        "bytes": 44147,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/source-guards-before.py.DATA",
+        "sha256": "53befcfc34ec3d1835ef023f7e3a38c23cfb04bc2356feb8ad9cc97b3bf19812"
+      },
+      "candidate_blob": "6de85b736ff8861754e78454b76b5c5ed8285226",
+      "mode": "100644"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_compiler.py": {
+      "after": {
+        "bytes": 186454,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/compiler-tests-after.py.DATA",
+        "sha256": "3e166f1a2eb51d20bc4a1d8f2fef169298bdc574a58fcda2969122c7df324ffd"
+      },
+      "base_blob": "bb4e7bd819cf7f5fef0361cca1865d3534bc38e0",
+      "before": {
+        "bytes": 185281,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/compiler-tests-before.py.DATA",
+        "sha256": "3822ee11d65e3f40829d5e46c5889e2133c9b8c0fe737edf815eb18715d6265c"
+      },
+      "candidate_blob": "4e9bf9c8906085f6abf10bfc109d749c977d60be",
+      "mode": "100644"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": {
+      "after": {
+        "bytes": 123307,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/decompiler-tests-after.py.DATA",
+        "sha256": "ae11a82a2e07a586b85df9a3114494c9f79e317358b2ef49b9386f5105d83bd4"
+      },
+      "base_blob": "a00a1c7d0da5ace330c00f9de7449f307274464e",
+      "before": {
+        "bytes": 120073,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/decompiler-tests-before.py.DATA",
+        "sha256": "f948ac90529344a67afccb3aaa0691d1c75b14dbc587ee82308108a733111522"
+      },
+      "candidate_blob": "0ea079f0f45ab787c5c565696b40637a7d749f7e",
+      "mode": "100644"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py": {
+      "after": {
+        "bytes": 44992,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/explicit-tests-after.py.DATA",
+        "sha256": "2c597927f38108e4ea3fb32723cb0457385616bf35005a98945c3dd18a79d42f"
+      },
+      "base_blob": "96a37c1570aed98e47713e545c2ec801a28a075d",
+      "before": {
+        "bytes": 43766,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/explicit-tests-before.py.DATA",
+        "sha256": "8d5edd1d00aff915978248717f0e6ac9badd113cbdafc851dd3cdb95bc974d27"
+      },
+      "candidate_blob": "5ac5ee17ab090ff4cc538e17bff9848250ecfe49",
+      "mode": "100644"
+    }
+  },
+  "runner": {
+    "bytes": 1061,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/run-suite.py",
+    "sha256": "60b4f3d36cee21ea724b02ff7846bf7caaf42688e3331d688733f3c68036201a"
+  },
+  "schema": "phase36-perfect-modal-predicate-boundary-qualification/v1",
+  "scope": "Withhold supported shapes of direct perfect predicates in typed and explicit forward owners and both inverse profiles, preserving ordinary possession, quoted text and independently typed conditions."
+}
