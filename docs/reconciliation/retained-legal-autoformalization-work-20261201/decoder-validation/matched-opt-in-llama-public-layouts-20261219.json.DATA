@@ -1,0 +1,85 @@
+{
+  "executed_role_paths": {
+    "bytes": 7238,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/profile-integrated/layout-composed-role-execution-observations.txt",
+    "sha256": "45033c00d5d3682819f87360a71aee7132d7638639a41772bc1cf81795c48380"
+  },
+  "local_junit": {
+    "bytes": 6132,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-reviewed-transport-commitment-ETdS8G/profile-integrated/layout-composed.xml",
+    "sha256": "ee79d8efa1abe0f38060f618b813793b911c67f473748a9c99c040f74ea58800"
+  },
+  "local_tests": 29,
+  "managed_same_checkpoint_comparison": {
+    "bytes": 46322,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/actual-managed-standard-versus-public-layouts.json",
+    "sha256": "24b713ac7019d63525d6803c795bbada737de5c5acbb532e4fe38b37f447e912"
+  },
+  "observed_private_source_ancestor": "f21640fb83eae7d5959b87a3fe8bac208f995be9",
+  "private_qualification": {
+    "bytes": 13291,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-public-field-layouts-private-4xMsgEDX/QUALIFIED-private-llama-public-field-layouts-four-role.json",
+    "sha256": "d95feec72ce018eb62e7cd3f4c0850c20dca8c248211a266e9c0dd3ded9ceaf6"
+  },
+  "public_checkpoint_claim": false,
+  "publication_parent": "12ed6760a88c5a59a707d70c458a4f51364548e0",
+  "real_statutory_quality_claim": false,
+  "results": {
+    "field-layouts": {
+      "allowed_first_keys": 1,
+      "body_tokens": 223,
+      "cpu_seconds": 51.31917379200001,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 2,
+        "invalid": 1,
+        "unsupported": 0
+      },
+      "output_tokens": 224,
+      "profile": "llama-chatml-field-layouts/v1"
+    },
+    "standard": {
+      "allowed_first_keys": 2,
+      "body_tokens": 255,
+      "cpu_seconds": 49.000929856,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 2,
+        "invalid": 1,
+        "unsupported": 0
+      },
+      "output_tokens": 256,
+      "profile": "chatml-complete-legal-ir/v1"
+    }
+  },
+  "retained_prior_refusals": {
+    "first_layout_resource_inspection": {
+      "bytes": 30530,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v03/field-layouts/source_only/owner-closeout.json",
+      "sha256": "6fcc6e97e265bd5fae131a8ad259eea8855a70e2177e25e92d5a04d191a8fb40"
+    },
+    "private_profiler_setup": {
+      "bytes": 5380,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v02/standard/source_only/owner-closeout.json",
+      "sha256": "0392b350f0e3819366fcb59b64276126f9676893b4b9ad6cf8dfc3d3b496a1db"
+    },
+    "vendor_capacity": {
+      "bytes": 1717,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import/owner-closeout.json",
+      "sha256": "4e3d2bdc4fcb14c351966ee57b3070d2e4d1b6d46d33cf26b6bb0d025f5186fd"
+    }
+  },
+  "role_count": 112,
+  "schema": "current-reviewed-llama-public-layout-composed-evidence/v1",
+  "staged_restore_inputs": {
+    "bytes": 4364,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/publicus-layout-restore/release-manifest.json",
+    "sha256": "b452fe3937e9b1b45d1c24de14cef3022b2662ff7b565231220a119de25a6955"
+  }
+}
