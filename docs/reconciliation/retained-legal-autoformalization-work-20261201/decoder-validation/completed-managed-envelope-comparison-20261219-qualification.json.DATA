@@ -1,0 +1,137 @@
+{
+  "actual_capacity_and_launch": {
+    "bytes": 2295,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-envelope-dedicated-v06.log",
+    "sha256": "052135c0ba9c46691f96973368effc7bcf688e2f361ac64e258c42b355d748a2"
+  },
+  "earlier_capacity_refusals": {
+    "dedicated_capacity_samples": {
+      "bytes": 14453,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/source_only-fresh-capacity-resume-v05.jsonl",
+      "sha256": "7686aa4e53e916dc5699868797e148b38785647d616a8f8d54b180c38461a228"
+    },
+    "dedicated_observation": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-envelope-dedicated-v05.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "standard_then_envelope": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-envelope-retry-v03.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  },
+  "earlier_standard_baseline": {
+    "bytes": 10505,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-standard-arm-envelope-retry-v03.json",
+    "sha256": "377a7e0685d37640cd9d29c2ebe2c6e59a3ca7fd7bfa2620d3a0a07a2133aff8"
+  },
+  "experiment": {
+    "envelope": {
+      "custody": {
+        "receipt": {
+          "bytes": 37166,
+          "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/source_only/owner-closeout.json",
+          "sha256": "8cca70df972320bc09c92c1a33d40838b44c1bd7d4d97e38bf5db662b5a8e653"
+        },
+        "source_closed": true,
+        "workspace_cleaned": true
+      },
+      "emitted_tokens": 312,
+      "evaluation_process_cpu_seconds": 64.00838257599999,
+      "evaluation_wall_seconds": 66.99712723097764,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 3,
+        "invalid": 0,
+        "unsupported": 0
+      },
+      "owner_wall_seconds": 82.29538342892192,
+      "peak_sampled_rss_bytes": 2231132160,
+      "rows": [
+        {
+          "emitted_tokens": 106,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 102,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 104,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        }
+      ]
+    },
+    "standard": {
+      "custody": {
+        "receipt": {
+          "bytes": 29343,
+          "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/owner-closeout.json",
+          "sha256": "17fd68e66dae94e2e024017386b9527b377e1fc6775bc550388a40341d0aa8b8"
+        },
+        "source_closed": true,
+        "workspace_cleaned": true
+      },
+      "emitted_tokens": 233,
+      "evaluation_process_cpu_seconds": 46.995824128,
+      "evaluation_wall_seconds": 53.531147747067735,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 2,
+        "invalid": 1,
+        "unsupported": 0
+      },
+      "owner_wall_seconds": 68.63724066107534,
+      "peak_sampled_rss_bytes": 2540261376,
+      "rows": [
+        {
+          "emitted_tokens": 105,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 27,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "outcome": "invalid",
+          "reason": "invalid_complete_norm_json"
+        },
+        {
+          "emitted_tokens": 101,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        }
+      ]
+    }
+  },
+  "frozen_source_commit": "dd6a1b62b66b06d7efc0bf98c8812a48cfa4ce6c",
+  "sample_scope": "three independently pinned signed fictional protected source-only queries",
+  "schema": "completed-managed-envelope-source-only-summary/v1",
+  "statutory_admission_or_generalization_measured": false,
+  "training_performed": false,
+  "verification": {
+    "constrained_saved_token_admissibility_verified": true,
+    "generation_profile_is_only_selected_change": true,
+    "matched_full_prompt_token_vectors": true,
+    "matched_same_frozen_checkpoint_source_and_heldouts": true
+  },
+  "whole_verifier_receipt": {
+    "bytes": 21561,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-managed-standard-versus-json-envelope-retry-v03.json",
+    "sha256": "7b166341cb15227714e6ba09881e1258afa38ca2aa1889465848d45d360cd34c"
+  }
+}
