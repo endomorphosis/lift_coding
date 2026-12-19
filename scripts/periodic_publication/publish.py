@@ -357,6 +357,42 @@ def inspect_steps(job, steps, *, awaiting=None):
     return observed
 
 
+def _restore_base(checkout, bundle, before):
+    # The staged bundle excludes the full history of the selected main.
+    # A merge can also have a parent on an older branch of that history.
+    # Read only Git's prerequisite records, before the binary pack.
+    missing = set()
+    with bundle.open("rb") as stream:
+        for line in stream:
+            if line == b"\n":
+                break
+            if line.startswith(b"-"):
+                oid = line[1:41].decode("ascii", errors="replace")
+                require(OID.fullmatch(oid), "invalid staged Git prerequisite")
+                missing.add(oid)
+    ref = "refs/heads/publication-base"
+    missing.discard(before)
+    depth = 1
+    previous = 0
+    while True:
+        git(checkout, "fetch", "--no-tags", "--filter=blob:none", f"--depth={depth}", "origin",
+            f"refs/heads/main:{ref}")
+        require(git(checkout, "rev-parse", ref) == before, "origin/main changed during checkout")
+        if not missing:
+            return
+        # A lazy fetch of a single older commit cannot connect it across
+        # a shallow boundary. The push may then resend its entire history.
+        ancestry = git(checkout, "rev-list", ref).splitlines()
+        require(len(ancestry) > previous, "Git restore could not reach the staged prerequisites")
+        previous = len(ancestry)
+        missing.difference_update(ancestry)
+        if not missing:
+            return
+        require(git(checkout, "rev-parse", "--is-shallow-repository") == "true",
+                "staged Git prerequisite is outside the selected main history")
+        depth *= 8
+
+
 def restore_step(job, index, step, pin, stack, local_ci_only):
     origin = github_origin(step["origin"])
     before = step["base"]
@@ -365,10 +401,7 @@ def restore_step(job, index, step, pin, stack, local_ci_only):
     checkout = Path(stack.enter_context(TemporaryDirectory(prefix=".restore-", dir=job)))
     git(checkout, "init", "--bare")
     git(checkout, "remote", "add", "origin", origin)
-    git(checkout, "fetch", "--no-tags", "--filter=blob:none", "--depth=1", "origin",
-        "refs/heads/main:refs/heads/publication-base")
-    require(git(checkout, "rev-parse", "refs/heads/publication-base") == before,
-            "origin/main changed during checkout")
+    _restore_base(checkout, bundle, before)
     # A thin bundle can reference a blob in the verified base. This
     # scratch repository has only the selected origin as its promisor.
     git(checkout, "fetch", "--no-tags", str(bundle), f"{STAGED_REF}:{STAGED_REF}", allow_promisor=True)

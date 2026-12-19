@@ -242,7 +242,14 @@ a child that already landed and publish the remaining steps in order.
 An inspection previews the remote refs without restoring or pushing.
 Agents can stage independent work while a publication run is active.
 If the original worktree disappears, the publisher restores the selected
-chain in an isolated repository. If a bundle references an older blob, the
+chain in an isolated repository. For a linear update it fetches the
+selected base at depth one. A merge can depend on an older fork. The
+publisher then deepens the history until it can reach all the commits
+listed as bundle prerequisites from the same main tip. This keeps
+previously deleted files out of the outgoing pack. If main moves or the
+history stops growing before the fork is visible, the job stays staged.
+
+If a bundle references an older blob, the
 restore can read it from the verified GitHub base. For a push over HTTP or
 HTTPS, the temporary repository skips the search for delta bases. This can
 increase the outgoing pack size, but avoids downloading old files just to

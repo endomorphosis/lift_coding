@@ -2554,3 +2554,92 @@ def test_failed_retry_holds_the_other_step_of_a_delivered_plan(tmp_path, monkeyp
     assert [r["job"] for r in recovered] == [pair, a, b]
     assert [s["status"] for s in recovered[0]["steps"]] == ["already_published"] * 2
     assert [r["steps"][0]["after"] for r in recovered[1:]] == [s["commit"] for s in later]
+
+
+@pytest.mark.parametrize("merged", [False, True], ids=["linear", "joined"])
+def test_staged_branch_keeps_old_deletions_out_of_the_push(tmp_path, monkeypatch, merged):
+    source, origin, _ = make_repo(tmp_path, "project")
+    remote = tmp_path / "project.git"
+    run(remote, "config", "uploadpack.allowFilter", "true")
+    run(remote, "config", "uploadpack.allowAnySHA1InWant", "true")
+    (source / "retired").write_bytes(random.Random(42).randbytes(256 * 1024))
+    run(source, "add", "retired")
+    run(source, "commit", "-m", "previously published artifact")
+    retired = run(source, "rev-parse", "HEAD:retired")
+    run(source, "rm", "retired")
+    run(source, "commit", "-m", "remove the artifact before the fork")
+    if merged:
+        run(source, "switch", "-c", "review")
+        change(source, "reviewed")
+        run(source, "switch", "main")
+    change(source, "peer-work")
+    base = change(source, "peer-publication")
+    run(source, "push", "origin", "main")
+    run(remote, "config", "receive.maxInputSize", "65536")
+    if merged:
+        run(source, "merge", "--no-ff", "-m", "include the reviewed branch", "review")
+    tip = change(source, "handoff [skip ci]")
+    state, job = stage(tmp_path, [git_step(source, origin, base, tip)])
+    source.rename(tmp_path / "removed-source")
+
+    trace = tmp_path / "local-packets"
+    monkeypatch.setenv("GIT_TRACE_PACKET", str(trace))
+    outcome, = publish.publish_git(state, False, local_ci_only=True)
+    assert "blocker" not in outcome, outcome
+    assert run(remote, "rev-parse", "main") == tip
+    assert (state / "git-ready" / job / "published.json").is_file()
+    assert f"want {retired}" not in trace.read_text()
+
+
+@pytest.mark.parametrize("response", ["stable", "advanced", "stalled"])
+def test_old_review_branches_recheck_main_during_restore(tmp_path, monkeypatch, response):
+    source, origin, _ = make_repo(tmp_path, "project")
+    remote = tmp_path / "project.git"
+    run(remote, "config", "uploadpack.allowFilter", "true")
+    run(remote, "config", "uploadpack.allowAnySHA1InWant", "true")
+    run(source, "switch", "-c", "older")
+    older = change(source, "first-review")
+    run(source, "switch", "main")
+    for i in range(9):
+        change(source, f"peer-{i}")
+    run(source, "switch", "-c", "recent")
+    recent = change(source, "second-review")
+    run(source, "switch", "main")
+    base = change(source, "peer-base")
+    run(source, "push", "origin", "main")
+    run(source, "merge", "--no-ff", "-m", "join both reviews [skip ci]", "older", "recent")
+    selected = run(source, "rev-parse", "HEAD")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+
+    original_git = publish.git
+    checkpoints = []
+
+    def observe_restore(repo, *args, **kwargs):
+        if args[0] == "fetch" and "origin" in args:
+            if checkpoints and response == "advanced":
+                run(source, "push", "origin", f"{selected}:refs/heads/main")
+            if response == "stalled" and checkpoints:
+                assert len(checkpoints) == 1, "publisher kept fetching an unchanged shallow graph"
+                args = checkpoints[0]
+            checkpoints.append(args)
+        return original_git(repo, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", observe_restore)
+    outcome, = publish.publish_git(state, False, local_ci_only=True)
+    receipt = state / "git-ready" / job / "published.json"
+    if response != "stable":
+        reason = ("origin/main changed during checkout" if response == "advanced"
+                  else "Git restore could not reach the staged prerequisites")
+        assert reason in outcome["blocker"]
+        assert not receipt.exists()
+        assert (state / "git-ready" / job / "0.bundle").is_file()
+    else:
+        assert len(checkpoints) >= 2
+        assert "blocker" not in outcome, outcome
+        assert receipt.is_file()
+    if response == "stalled":
+        assert run(remote, "rev-parse", "main") == base
+        return
+    assert run(remote, "rev-parse", "main") == selected
+    for commit in (older, recent, base):
+        run(remote, "merge-base", "--is-ancestor", commit, "main")
