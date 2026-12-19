@@ -1,0 +1,156 @@
+{
+  "current": "80790f90ec2d242c4f89e133786b0d8a6c56f56f",
+  "exact_candidate_posts": {
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": {
+      "after": {
+        "bytes": 349319,
+        "git_blob": "fc7ba69c1c8d5a67e3dbb0553d6621e92c1ba4b2",
+        "sha256": "902ed8fe698a6ff4cc7ef03972a93784b63dd1afe7fdf51a774cccc1988b018d"
+      },
+      "before": {
+        "bytes": 349064,
+        "git_blob": "3e01c558ffd5c00cd2f6ab5cd42e98f6d5de663d",
+        "sha256": "5fcaac7697f9971393c9a65d68db58cde678710c519a7087e6d5393461153aa7"
+      }
+    },
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": {
+      "after": {
+        "bytes": 661883,
+        "git_blob": "fe8693131b32163eb7a18f8ad56f9fa98004789a",
+        "sha256": "1b583fd601dab3079fd25005155ac692971081215ff007659cc6c4273c02bf80"
+      },
+      "before": {
+        "bytes": 660900,
+        "git_blob": "582a9c55f8db69d0adbbc7be68e19349f3f2e107",
+        "sha256": "3410b63bf4944abae4ec309891482d1d976ae908217f25dc53bf22e9631bf2a9"
+      }
+    }
+  },
+  "prior_base": "f5523932b33f4353f27161d80786a846874f788d",
+  "prior_preflight_refused_on_copied_documentation_mismatch": true,
+  "prior_qualification": {
+    "bytes": 9601,
+    "git_blob": "c04cabcacc92602a68178d00246e5b4892f42399",
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/CLOSED-private-retained-checked-toolchain-join-f552.json",
+    "sha256": "c17e7f4dcc277763229de52835fbe376dd6921fe2e62177c98654c1d5ddc50d7"
+  },
+  "rebound": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "copied_input": {
+        "bytes": 1912319,
+        "git_blob": "f6a3e727f79ca31e341ac0a3f6349806a7730bda",
+        "sha256": "0785bba8ba34ddae8a013925f217bd191be1c02ede56213d97796363ad06f2c7"
+      },
+      "current": {
+        "bytes": 1924978,
+        "git_blob": "423c98aa976dc6d09a2e1aba90ed206c28e97f84",
+        "sha256": "15c89f5c4692e4898e53af823542cca00c7e19f6f2a4f30c369f6674216a3209"
+      },
+      "former_tree_blob": "180be219be1846d952f0468a326b2f73f4dde31e"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/work_catalog.json": {
+      "copied_input": {
+        "bytes": 2682594,
+        "git_blob": "91614bda1befa0bc98f3ce658eff0cec3bd3cdd5",
+        "sha256": "890be9618e9ee77e19005610f0389087de660988bf86dbc6ff98262e5f270f29"
+      },
+      "current": {
+        "bytes": 2684581,
+        "git_blob": "925929014c6d7200e55c5fa6ccd2b56f70c92aab",
+        "sha256": "5e1549f6279ff6767f11c7172ba4b6694cf76a91e5aee736a216603374b3791b"
+      },
+      "former_tree_blob": "f42e852708eaf8f8c1cc8bbdc88c9a6400fcfd0c"
+    },
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": {
+      "copied_input": {
+        "bytes": 248344,
+        "git_blob": "fcbd9137c1c4ea81a5c57fc41a89957367d497ad",
+        "sha256": "23dbd59761827e4f228cda5f7d85f613f691d3a6624913491c46f2412c5512b3"
+      },
+      "current": {
+        "bytes": 254778,
+        "git_blob": "8b631834071fb2148aff93bdaf205f58dc7cb03d",
+        "sha256": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628"
+      },
+      "former_tree_blob": "fcbd9137c1c4ea81a5c57fc41a89957367d497ad"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "copied_input": {
+        "bytes": 663405,
+        "git_blob": "7d12fe08d7276d1b880b7d3aaa4550afc00bf6c3",
+        "sha256": "f6b011445ec5d66f0f4b09d1f045399059d3a431544ab5505bcddd6f71b3829e"
+      },
+      "current": {
+        "bytes": 669752,
+        "git_blob": "1102de94b7a860ce1ac30c1548097d03d7f8f262",
+        "sha256": "a3d01234d17510edc75d941c641fea232017f7591fa06ede6b73b1aa257316d8"
+      },
+      "former_tree_blob": "7d12fe08d7276d1b880b7d3aaa4550afc00bf6c3"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "copied_input": {
+        "bytes": 223869,
+        "git_blob": "e95db2db03aeb08b5faa9037817d4e32fa63d154",
+        "sha256": "382f6b094776048f9d32629796ea04c9b5bf91d555b4563b3416d7e0045614fb"
+      },
+      "current": {
+        "bytes": 224002,
+        "git_blob": "06423d7d3d712f84b1384a83f24972b1fe2b2565",
+        "sha256": "08e0b700359fd9357cd2566573e6e563dc2652fad46c913ca14b00f8a0812e66"
+      },
+      "former_tree_blob": "e95db2db03aeb08b5faa9037817d4e32fa63d154"
+    },
+    "tests/unit/logic/test_autoformal_campaign_training_inputs.py": {
+      "copied_input": {
+        "bytes": 346547,
+        "git_blob": "9cb6bae871ffac9817d588b43a1815aa669729fc",
+        "sha256": "25ba67d5753c573be17898697497780c3a3425e05ec3d3483bf912dbe73f9a14"
+      },
+      "current": {
+        "bytes": 350053,
+        "git_blob": "9d2833af38b8c91caf4adb38419a02e6280c6490",
+        "sha256": "f639ec5a9a014cbee9f3dd86b3bba16793787829e48d763e8abe7b9ac0e826c0"
+      },
+      "former_tree_blob": "9cb6bae871ffac9817d588b43a1815aa669729fc"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": {
+      "copied_input": {
+        "bytes": 1296635,
+        "git_blob": "ae26c33a0056e10802f9f9624def717c02156ed2",
+        "sha256": "8fe66d4c3758e3ac51427d945205fb9e51d0215674034c0d7ad7c9ea260f1ea8"
+      },
+      "current": {
+        "bytes": 1300219,
+        "git_blob": "b9e70b9841224853cfd2f2fa10e1c67e786278ca",
+        "sha256": "9247652be3e0e0ee1a726b54c2d28a8191e977fe9cc9ff0d2d6eacdd81757529"
+      },
+      "former_tree_blob": "ae26c33a0056e10802f9f9624def717c02156ed2"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+      "copied_input": {
+        "bytes": 103202,
+        "git_blob": "f22a2b977594b662b5d6a357fbd7288d9b5eccd3",
+        "sha256": "f818ee7639f59f151f1c8e523fd9de6b5f9e2bd8a9fb9735fd92f67ca0180020"
+      },
+      "current": {
+        "bytes": 104243,
+        "git_blob": "2ae977976fce1f7b979b6c3b2501006a12d04ecf",
+        "sha256": "21cf024c5820391e1d552b22df0a30093b327a75f7b592245ec7ffe4f3f7656f"
+      },
+      "former_tree_blob": "f22a2b977594b662b5d6a357fbd7288d9b5eccd3"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+      "copied_input": {
+        "bytes": 199294,
+        "git_blob": "12cfa3cef2bb29a4024f500255023f71ba4fa9a5",
+        "sha256": "0b5ae053dd10e089f14d7111cc328ed60a1965393c696c6188f18a859d300fac"
+      },
+      "current": {
+        "bytes": 200601,
+        "git_blob": "533745c93e8a3c2b4090c491694b237d03838337",
+        "sha256": "65d710e2db3af151b487055643e63131be1d54b9c554b3c6d82f32b3e7cc9054"
+      },
+      "former_tree_blob": "12cfa3cef2bb29a4024f500255023f71ba4fa9a5"
+    }
+  }
+}

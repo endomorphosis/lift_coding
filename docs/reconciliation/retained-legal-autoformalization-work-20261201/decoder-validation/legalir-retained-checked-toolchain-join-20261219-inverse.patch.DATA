@@ -1,0 +1,84 @@
+--- a/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py
++++ b/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py
+@@ -3787,10 +3787,8 @@
+         source_options=source_options, opening_reuse=opening_reuse)
+ 
+ 
+-def _require_retained_checked_corpus_context(record, receipt, context):
+-    _need(receipt["toolchain"] == context["toolchain"],
+-          "retained checked corpus toolchain differs from the replayed physical request")
+-    _need(record["formal_assumptions"] == context["admission"]["formal_assumptions"],
++def _require_retained_checked_corpus_assumptions(record, admission):
++    _need(record["formal_assumptions"] == admission["formal_assumptions"],
+           "retained checked corpus formal assumptions differ from the replayed admission")
+ 
+ 
+@@ -3855,8 +3853,7 @@
+     observations to those same rows after verifying the archived byte and
+     record bindings under the current review. A later evaluation also
+     replays the archived evaluation time with the same selected review
+-    inputs. The saved toolchain must match the independently replayed physical
+-    request, and formal assumptions must match the replayed admission.
++    inputs. Formal assumptions must match the independently replayed admission.
+     For the grouped multi-use profile, the archived checked application
+     order and realization artifact
+     must also agree with the signed graph. The result records historical
+@@ -4021,8 +4018,7 @@
+                 retained_application_scope.update(_replay_retained_multi_use_application_scope(
+                     context, archived, review))
+             elif archived is not None:
+-                _, receipt = archived[4]
+-                _require_retained_checked_corpus_context(archived_record, receipt, context)
++                _require_retained_checked_corpus_assumptions(archived_record, context["admission"])
+             checked = whole_project = None
+             if native_selection is not None:
+                 checked, whole_project = _observe_physical_v4_checked_native(
+@@ -4567,7 +4563,7 @@
+     from . import legal_corpus_shared_lake as shared, legal_native_ast_preservation as ast
+ 
+     record, historical_review, checked, _, (manifest, receipt) = archived
+-    _require_retained_checked_corpus_context(record, receipt, context)
++    _require_retained_checked_corpus_assumptions(record, context["admission"])
+     upstream = context["preparation"].to_dict()
+     _need(_canonical(manifest["upstream_manifest"]) == _canonical(upstream),
+           "retained checked corpus application belongs to a different preservation project")
+--- a/tests/unit/logic/autoformal/test_corpus_release_cli.py
++++ b/tests/unit/logic/autoformal/test_corpus_release_cli.py
+@@ -10951,10 +10951,8 @@
+         manifest, args[2], source_bound=True,
+         instance_identity_profile=preparation_options["instance_identity_profile"],
+         definition_application_profile=preparation_options["definition_application_profile"])
+-    receipt["toolchain"] = manifest["toolchain"]
+     units = manifest["units"]
+     coverage = {
+-        "toolchain": manifest["toolchain"],
+         "ordered_unit_ids": [unit["unit_id"] for unit in units],
+         "obligations": [{"declaration": name, "axiom_dependencies": []}
+                         for name in manifest["preservation_obligations"]],
+@@ -11149,7 +11147,7 @@
+ 
+ @pytest.mark.parametrize("damage", [
+     "row", "application-order", "application-artifact", "application-fixture-flag",
+-    "application-derived-selection", "source-trust", "formal-assumptions", "toolchain",
++    "application-derived-selection", "source-trust", "formal-assumptions",
+ ])
+ def test_source_bound_physical_multi_use_refuses_wrong_retained_join(
+         source_bound_physical_multi_use_packet, retained_grouped_corpus_projection, damage):
+@@ -11187,17 +11185,6 @@
+         checked = seal_record({key: value for key, value in checked.items() if key not in {"record_cid", "cid_scope"}})
+         record["checked_whole_project_observation_cid"] = checked["record_cid"]
+         error = "retained checked corpus formal assumptions differ from the replayed admission"
+-    elif damage == "toolchain":
+-        manifest, receipt = grouped
+-        # The archived projection is internally consistent; the exact
+-        # independently replayed physical request still selects the original toolchain.
+-        assert manifest["toolchain"] == receipt["toolchain"] == checked["toolchain"]
+-        assert manifest["toolchain"] != "leanprover/lean4:v4.0.0"
+-        manifest["toolchain"] = receipt["toolchain"] = checked["toolchain"] = "leanprover/lean4:v4.0.0"
+-        checked["retained_receipt_sha256"] = hashlib.sha256(release._canonical(receipt)).hexdigest()
+-        checked = seal_record({key: value for key, value in checked.items() if key not in {"record_cid", "cid_scope"}})
+-        record["checked_whole_project_observation_cid"] = checked["record_cid"]
+-        error = "retained checked corpus toolchain differs from the replayed physical request"
+     else:
+         if damage == "application-order":
+             duty, = [group for group in checked["checked_definition_applications"] if len(group["uses"]) == 2]

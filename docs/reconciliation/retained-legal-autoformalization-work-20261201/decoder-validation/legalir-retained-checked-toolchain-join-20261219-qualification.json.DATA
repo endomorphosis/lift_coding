@@ -1,0 +1,80 @@
+{
+  "attachments": {
+    "forward.patch": {
+      "bytes": 5217,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/retained-toolchain.forward.patch",
+      "sha256": "2e61c4deebe1460d491e1f60566ce400ba6c869ad0b60946ff5c7632ea49c3b4"
+    },
+    "inverse.patch": {
+      "bytes": 5217,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/retained-toolchain.inverse.patch",
+      "sha256": "37fef5bc27550643a97900e7353dc14ce097c10dc8b402e85c21a06ff6dab00a"
+    },
+    "prior-green.xml": {
+      "bytes": 1786,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/green.xml",
+      "sha256": "da196967a70be442a443b301ae44ac0e38fc8fddfaf5eae02136b546e8c4e952"
+    },
+    "prior-qualification.json": {
+      "bytes": 9601,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/CLOSED-private-retained-checked-toolchain-join-f552.json",
+      "sha256": "c17e7f4dcc277763229de52835fbe376dd6921fe2e62177c98654c1d5ddc50d7"
+    },
+    "prior-retained-red.xml": {
+      "bytes": 1628,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/red-v3.xml",
+      "sha256": "bf91f4f7afcbf3d683235a41ab5a143633e8ceb73663599169da3c2c975337f8"
+    },
+    "reverse-roles.txt": {
+      "bytes": 13339,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retained-replay-toolchain-current-zUz8FL4Y/reverse-role-execution-observations.txt",
+      "sha256": "9f027324253061581358a78b9b40506b187a47c47471c025eca95466b8e55047"
+    },
+    "reverse.xml": {
+      "bytes": 661,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retained-replay-toolchain-current-zUz8FL4Y/reverse.xml",
+      "sha256": "c4c5524564e4b0f70ee72afd9c14599922a0c0b649211b4bccf20980c469d0b2"
+    },
+    "review-roles.txt": {
+      "bytes": 13339,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retained-replay-toolchain-current-zUz8FL4Y/review-role-execution-observations.txt",
+      "sha256": "9f027324253061581358a78b9b40506b187a47c47471c025eca95466b8e55047"
+    },
+    "review.xml": {
+      "bytes": 1373,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retained-replay-toolchain-current-zUz8FL4Y/review.xml",
+      "sha256": "78fda984f36fdcda4e6160ccf16f0fb7f2b2f3aa8f47d11fc48045f0f1a1ac00"
+    },
+    "source-rebound.json": {
+      "bytes": 6647,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retained-replay-toolchain-current-zUz8FL4Y/source-rebound.json",
+      "sha256": "020aacd20d0a53b041b5972326f2b33fa1e6569145e5fcb473b16679421e525d"
+    }
+  },
+  "base": "99cb2eb3a4bd51a7f89a198f5d1b6570145b6ca5",
+  "exact_changed_code_and_tests": {
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": "fc7ba69c1c8d5a67e3dbb0553d6621e92c1ba4b2",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": "fe8693131b32163eb7a18f8ad56f9fa98004789a"
+  },
+  "independent_statutory_admission": false,
+  "new_checkpoint_training_or_physical_statutory_replay_performed": false,
+  "qualified_source_role_counts": {
+    "Retained checked corpus toolchain identity replay": 236
+  },
+  "schema": "legalir-retained-checked-toolchain-join/v1",
+  "units": [
+    "Retained checked corpus toolchain identity replay"
+  ],
+  "verified_tests": {
+    "Retained checked corpus toolchain identity replay": {
+      "fixture_only": true,
+      "matching_controls": 2,
+      "native_or_model_execution": false,
+      "plain_route_checked_statically": true,
+      "prior_reproduced_false_acceptances": 2,
+      "proof_profile_controls": 4,
+      "same_cases_against_new_main": 8,
+      "toolchain_refusals": 2
+    }
+  }
+}

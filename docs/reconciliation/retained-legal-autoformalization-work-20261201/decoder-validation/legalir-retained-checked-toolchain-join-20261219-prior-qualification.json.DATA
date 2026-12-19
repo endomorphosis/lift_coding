@@ -1,0 +1,193 @@
+{
+  "schema": "private-LIR-21-retained-checked-toolchain-qualification/v1",
+  "base_commit": "f5523932b33f4353f27161d80786a846874f788d",
+  "task": "LIR-21, Phase 2/8 official release replay",
+  "defect": "Internally agreeing archived realization toolchain was not compared with the independently replayed physical request toolchain before retaining conditional observations.",
+  "change": "Both grouped and ordinary archive joins verify the already validated receipt toolchain against the exact physical replay context before attaching historical checked occurrences. Existing assumptions and other joins remain enforced.",
+  "exact_path_changes": {
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": {
+      "before": {
+        "bytes": 349064,
+        "sha256": "5fcaac7697f9971393c9a65d68db58cde678710c519a7087e6d5393461153aa7",
+        "git_blob": "3e01c558ffd5c00cd2f6ab5cd42e98f6d5de663d",
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py"
+      },
+      "after": {
+        "bytes": 349319,
+        "sha256": "902ed8fe698a6ff4cc7ef03972a93784b63dd1afe7fdf51a774cccc1988b018d",
+        "git_blob": "fc7ba69c1c8d5a67e3dbb0553d6621e92c1ba4b2",
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/candidate/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py"
+      }
+    },
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": {
+      "before": {
+        "bytes": 660900,
+        "sha256": "3410b63bf4944abae4ec309891482d1d976ae908217f25dc53bf22e9631bf2a9",
+        "git_blob": "582a9c55f8db69d0adbbc7be68e19349f3f2e107",
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/tests/unit/logic/autoformal/test_corpus_release_cli.py"
+      },
+      "after": {
+        "bytes": 661883,
+        "sha256": "1b583fd601dab3079fd25005155ac692971081215ff007659cc6c4273c02bf80",
+        "git_blob": "fe8693131b32163eb7a18f8ad56f9fa98004789a",
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/candidate/tests/unit/logic/autoformal/test_corpus_release_cli.py"
+      }
+    }
+  },
+  "patches": {
+    "forward": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/retained-toolchain.forward.patch",
+      "bytes": 5217,
+      "sha256": "2e61c4deebe1460d491e1f60566ce400ba6c869ad0b60946ff5c7632ea49c3b4"
+    },
+    "inverse": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/retained-toolchain.inverse.patch",
+      "bytes": 5217,
+      "sha256": "37fef5bc27550643a97900e7353dc14ce097c10dc8b402e85c21a06ff6dab00a"
+    },
+    "forward_and_inverse_applied_and_byte_compared": true,
+    "forward_whitespace_check": "passed"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "pytest": "9.1.1",
+    "pyarrow": "23.0.1"
+  },
+  "source_identity": {
+    "initial_tracked_python_bodies_already_matching": 2261,
+    "only_difference_before_product_edit": "authored owning test",
+    "two_exact_additional_fixture_body_pins": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/exact-preimages.json",
+      "bytes": 1115,
+      "sha256": "5c1d6d353fb09f1e9194eae9ba3dc6d412ef174e30549b5c3e73235aaa767cd7"
+    },
+    "prior_body_reconciliation": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/source-body-readback.json",
+      "bytes": 390,
+      "sha256": "bb7d16ad36addc3690854e4355921961881c63a2f5fa6f90b9b471b606346ad1"
+    }
+  },
+  "baseline": {
+    "returncode": 1,
+    "raw_junit": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/red-v3.xml",
+      "bytes": 1628,
+      "sha256": "bf91f4f7afcbf3d683235a41ab5a143633e8ceb73663599169da3c2c975337f8"
+    },
+    "cases": {
+      "test_source_bound_physical_multi_use_refuses_wrong_retained_join[review-order-toolchain]": {
+        "outcome": "failure",
+        "seconds": 219.176,
+        "message": "Failed: DID NOT RAISE ValueError"
+      },
+      "test_retained_grouped_corpus_replays_the_same_signed_review_at_a_later_time[review-order-later-current-review]": {
+        "outcome": "pass",
+        "seconds": 37.254
+      },
+      "test_source_bound_physical_multi_use_refuses_wrong_retained_join[reversed-review-order-toolchain]": {
+        "outcome": "failure",
+        "seconds": 212.96,
+        "message": "Failed: DID NOT RAISE ValueError"
+      },
+      "test_retained_grouped_corpus_replays_the_same_signed_review_at_a_later_time[reversed-review-order-later-current-review]": {
+        "outcome": "pass",
+        "seconds": 38.834
+      }
+    },
+    "stdout": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/red-v3.log",
+      "bytes": 2039,
+      "sha256": "5dab5d691f997a16f91c049f782bf5eef9ed962bc1c19acd8dfef34b0bc99fd3"
+    }
+  },
+  "candidate": {
+    "returncode": 0,
+    "raw_junit": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/green.xml",
+      "bytes": 1786,
+      "sha256": "da196967a70be442a443b301ae44ac0e38fc8fddfaf5eae02136b546e8c4e952"
+    },
+    "cases": {
+      "test_source_bound_physical_multi_use_refuses_wrong_retained_join[review-order-toolchain]": {
+        "outcome": "pass",
+        "seconds": 219.887
+      },
+      "test_retained_grouped_corpus_replays_the_same_signed_review_at_a_later_time[review-order-later-current-review]": {
+        "outcome": "pass",
+        "seconds": 38.554
+      },
+      "test_source_bound_physical_multi_use_refuses_wrong_retained_join[reversed-review-order-toolchain]": {
+        "outcome": "pass",
+        "seconds": 204.928
+      },
+      "test_retained_grouped_corpus_replays_the_same_signed_review_at_a_later_time[reversed-review-order-later-current-review]": {
+        "outcome": "pass",
+        "seconds": 35.731
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]": {
+        "outcome": "pass",
+        "seconds": 0.001
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]": {
+        "outcome": "pass",
+        "seconds": 0.0
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]": {
+        "outcome": "pass",
+        "seconds": 0.001
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]": {
+        "outcome": "pass",
+        "seconds": 0.0
+      }
+    },
+    "stdout": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/green.log",
+      "bytes": 938,
+      "sha256": "6bcfb8201a65e65b812c3ce6475916e24f9e2056178e5cfe0f9c99c938a8e0e5"
+    }
+  },
+  "retained_earlier_setup_attempts": [
+    {
+      "returncode": 4,
+      "reason": "abbreviated pytest parameter id did not select an existing node",
+      "stdout": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/red.log",
+        "bytes": 1129,
+        "sha256": "da9b7f8f9255d672876a149bdf8ddc5ccd03e5aac65bb4f7f437a4e285a99bbc"
+      },
+      "junit": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/red.xml",
+        "bytes": 236,
+        "sha256": "3998f6b1a7c1dab483a10dc0c789cf50fabe22675d0a4aab5a195898d663a6fd"
+      }
+    },
+    {
+      "returncode": 1,
+      "reason": "two borrowed fixture modules absent from the private sparse snapshot",
+      "stdout": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/red-v2.log",
+        "bytes": 4671,
+        "sha256": "2c5088d5c62635ce176d2039f023da2e99247ed039a5f234d7add9a94d7e42c2"
+      },
+      "junit": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase28-current-release-f552-9qSbWwS5/red-v2.xml",
+        "bytes": 4051,
+        "sha256": "18655c9edf43be63ac3129e41bb71d368aa68840f461bd40a95feabca6037117"
+      }
+    }
+  ],
+  "independent_static_review": "CLEAR: grouped and plain dispatch, mandatory receipt field already parsed, no new wire fields or credits. Exact delta checked. No peer execution.",
+  "qualification_scope": "Existing grouped post-parser projection is authored while the signed fictional history, current review, graph, typed realization inputs, physical Parquet and source crosswalk replay are real software. The plain branch shares the checked helper and was reviewed statically. No raw archive byte replay or new Native proof was qualified by this test.",
+  "authority": {
+    "canonical_adoption": false,
+    "Git_publication": false,
+    "native_execution": false,
+    "proof_authority": false,
+    "corpus_admitted": false,
+    "release_ready": false,
+    "statutory_meaning_reviewed": false,
+    "model_execution": false
+  },
+  "remaining_real_dependency": "Independently signed Title 10 decisions binding the precise §101 definition and separate §7213 and §7214 uses, followed by actual configured proof and corpus admission evidence."
+}
