@@ -1,0 +1,69 @@
+{
+  "candidate_grammar_sha256": "b4f447e41bcef87fc8bdce8b960bb01986fc08992cdeea92e3bb284f18860cd3",
+  "complete_untouched_reference_wires": [
+    {
+      "id": "reviewed:fixture:rich-mixed-q/unit-1",
+      "terminal_payload_sha256": "50ee6d90be14ceaddcb5c66e6a7226b201eb7139ae998460e77bcc64e572b819",
+      "verified_body_tokens": 2004
+    },
+    {
+      "id": "reviewed:fixture:rich-mixed-q/unit-2",
+      "terminal_payload_sha256": "653b8679f2cb17887e299ffea3eff7c2388580cb9a1394a6df22c46b91daa132",
+      "verified_body_tokens": 2479
+    },
+    {
+      "id": "reviewed:fixture:rich-mixed-q/unit-3",
+      "terminal_payload_sha256": "fddb4798a9fbfc019cd4206fe1dd668b581b70879ae283a3158b22c382b49d4d",
+      "verified_body_tokens": 3136
+    }
+  ],
+  "generated_alternative_outcomes": false,
+  "generation_trace": {
+    "bytes": 8850,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/source_only/source_only-generation.json",
+    "sha256": "a3499a263a90808110c2979a9038337e585b52fa185eeefe6a8044f14dc8aadc"
+  },
+  "model_forward_or_fit_executed": false,
+  "original_comparison": {
+    "bytes": 21561,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-managed-standard-versus-json-envelope-retry-v03.json",
+    "sha256": "7b166341cb15227714e6ba09881e1258afa38ca2aa1889465848d45d360cd34c"
+  },
+  "original_failed_trace_prefixes": [
+    {
+      "first_typed_record_refusal_body_token": 9,
+      "id": "reviewed:fixture:rich-mixed-q/unit-1",
+      "offered_prefix_through_refusal": "{\"argument_roles\":[{\"id",
+      "original_emitted_body_tokens": 106,
+      "original_outcome": "incomplete",
+      "source_body_digest": "6397b861b27b6b88c6999181400638fe6dc282c13bf385bf0b68f7b043b3c437"
+    },
+    {
+      "first_typed_record_refusal_body_token": 9,
+      "id": "reviewed:fixture:rich-mixed-q/unit-2",
+      "offered_prefix_through_refusal": "{\"argument_roles\":[{\"name",
+      "original_emitted_body_tokens": 102,
+      "original_outcome": "incomplete",
+      "source_body_digest": "b778361dfa1dd6dd8d073150758458f4a05afd00103ce697cfbd0ab25444a27d"
+    },
+    {
+      "first_typed_record_refusal_body_token": 9,
+      "id": "reviewed:fixture:rich-mixed-q/unit-3",
+      "offered_prefix_through_refusal": "{\"argument_roles\":[{\"name",
+      "original_emitted_body_tokens": 104,
+      "original_outcome": "incomplete",
+      "source_body_digest": "789a701392d3a5d3f7e1f215fe9d76aa1b32704cdfbc8d7dcc3018207c4a2cf4"
+    }
+  ],
+  "reference_operands": {
+    "bytes": 3890315,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/reviewed-fixture-closed-role-v02/fresh-current-fictional-operands-v04/manifest.json",
+    "sha256": "0f46327db81a5fe6f1e3c75b3f613e893ce641e99457c8d8387758ae06beb371"
+  },
+  "schema": "typed-record-envelope-retained-token-prefix-readback/v1",
+  "tokenizer": {
+    "bytes": 2104556,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/vendor-import/tokenizer.json",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "executed_roles": [
+    "ipfs_datasets_py/__init__.py",
+    "ipfs_datasets_py/logic/__init__.py",
+    "ipfs_datasets_py/logic/autoformal/__init__.py",
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_adjudication_v1.py",
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_responses_v1.py",
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py",
+    "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py",
+    "ipfs_datasets_py/logic/autoformal/legal_paired_manifest_inventory_v1.py",
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py",
+    "ipfs_datasets_py/logic/families/namespaces.py",
+    "ipfs_datasets_py/logic/integration/__init__.py",
+    "ipfs_datasets_py/logic/integration/reasoning/__init__.py",
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_citations.py",
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_obligations.py",
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_source_maps.py",
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_temporal_authority.py",
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_view_contracts.py",
+    "ipfs_datasets_py/logic/legal_ir/__init__.py",
+    "ipfs_datasets_py/logic/legal_ir/canonical_contracts.py",
+    "ipfs_datasets_py/logic/syntax_core/__init__.py",
+    "ipfs_datasets_py/logic/syntax_core/algebra.py",
+    "ipfs_datasets_py/logic/syntax_core/ast.py",
+    "ipfs_datasets_py/logic/syntax_core/contracts.py",
+    "ipfs_datasets_py/logic/syntax_core/signatures.py",
+    "ipfs_datasets_py/optimizers/__init__.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/__init__.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_native_pool.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/checkpoint_content_guard.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_formula_codec.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_cache.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_family_evaluator.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_grammar_decoder.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_metric_lineage.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_uncertainty.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_joint_retrieval.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_adaptive_optimizer.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/snapshot_evaluator.py",
+    "ipfs_datasets_py/processors/__init__.py",
+    "ipfs_datasets_py/processors/core/__init__.py",
+    "ipfs_datasets_py/processors/core/input_detector.py",
+    "ipfs_datasets_py/processors/core/protocol.py",
+    "ipfs_datasets_py/processors/core/registry.py",
+    "ipfs_datasets_py/processors/core/universal_processor.py",
+    "ipfs_datasets_py/processors/input_detection.py",
+    "ipfs_datasets_py/processors/legal_data/__init__.py",
+    "ipfs_datasets_py/processors/legal_data/uscode_identity.py",
+    "ipfs_datasets_py/processors/protocol.py",
+    "ipfs_datasets_py/processors/retrieval.py",
+    "ipfs_datasets_py/processors/universal_processor.py",
+    "ipfs_datasets_py/router_deps.py",
+    "ipfs_datasets_py/utils/__init__.py",
+    "ipfs_datasets_py/utils/cid_utils.py"
+  ],
+  "panels": {
+    "compact": {
+      "artifact_digests": {
+        "after": "27c4a544529dc66c8396c3fec0e2a890209153eabc1e5e0c509f3450b00db4ca",
+        "before": "157d305c8b238eaeff21814afe1e4978d397000d9a12c0b1ae70c4fd0b9ff8ac"
+      },
+      "denominator": 3,
+      "legacy_sha256": "57879bb598dbbf9ca8f5b86986b5cfeaadd6c54c52e0534134a165bee7f297b5",
+      "new_observation": {
+        "arm_counts": {
+          "after": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          },
+          "before": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          }
+        },
+        "cases": [
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-1"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-2"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-3"
+          }
+        ],
+        "denominator": 3,
+        "pairs": [
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 3,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "before",
+            "right": "after"
+          }
+        ],
+        "scope": "saved_terminal_eos_independent_of_payload_outcome"
+      },
+      "raw_terminal_eos": {
+        "after": [
+          false,
+          false,
+          false
+        ],
+        "before": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "envelope": {
+      "artifact_digests": {
+        "baseline": "7873a7938e0d33f2b438e650d3d8658d42ca2280afe610ce1cad5296f62cc0e1",
+        "json_envelope": "c9ce8fdb272e8820b16b5517094958e72be05a5424ec8295df77805d8f77fabb"
+      },
+      "denominator": 3,
+      "legacy_sha256": "1d45073cda0c5b2f49d95dff3bc8634f6025f845beb62716b36736baca33c505",
+      "new_observation": {
+        "arm_counts": {
+          "baseline": {
+            "eos_not_reached": 2,
+            "eos_reached": 1,
+            "trace_unavailable": 0
+          },
+          "json_envelope": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          }
+        },
+        "cases": [
+          {
+            "eos_reached": {
+              "baseline": false,
+              "json_envelope": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-1"
+          },
+          {
+            "eos_reached": {
+              "baseline": true,
+              "json_envelope": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-2"
+          },
+          {
+            "eos_reached": {
+              "baseline": false,
+              "json_envelope": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-3"
+          }
+        ],
+        "denominator": 3,
+        "pairs": [
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 1,
+              "neither": 2,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "baseline",
+            "right": "json_envelope"
+          }
+        ],
+        "scope": "saved_terminal_eos_independent_of_payload_outcome"
+      },
+      "raw_terminal_eos": {
+        "baseline": [
+          false,
+          true,
+          false
+        ],
+        "json_envelope": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "failed": {
+      "artifact_digests": {
+        "after": "27c4a544529dc66c8396c3fec0e2a890209153eabc1e5e0c509f3450b00db4ca",
+        "before": "69929bd915a6e32d5ca80541a9018c972923be76bf9b855b6f46dcc85368375e"
+      },
+      "denominator": 3,
+      "legacy_sha256": "9a36b839038d152faf3081bdf777754c7273dbe10683618861776c798f7299f2",
+      "new_observation": {
+        "arm_counts": {
+          "after": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          },
+          "before": {
+            "eos_not_reached": 0,
+            "eos_reached": 0,
+            "trace_unavailable": 3
+          }
+        },
+        "cases": [
+          {
+            "eos_reached": {
+              "after": false,
+              "before": null
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-1"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": null
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-2"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": null
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-3"
+          }
+        ],
+        "denominator": 3,
+        "pairs": [
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 0,
+              "right_only": 0,
+              "trace_unavailable": 3
+            },
+            "left": "before",
+            "right": "after"
+          }
+        ],
+        "scope": "saved_terminal_eos_independent_of_payload_outcome"
+      },
+      "raw_terminal_eos": {
+        "after": [
+          false,
+          false,
+          false
+        ],
+        "before": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "rich": {
+      "artifact_digests": {
+        "after": "4bdb5e3da2a0030ddbdf6828dbc1466b2a20e7dc709952f3cacd3bb2a123ef4d",
+        "before": "12ff7ecd28dbc8e18f348f0fd7af252e0cddf2b0eebe5454afb65e8dcd7d470e"
+      },
+      "denominator": 3,
+      "legacy_sha256": "a3529adcbb96775d9fadc408329d9d584d48b61072c2467c61da46c90777b0f2",
+      "new_observation": {
+        "arm_counts": {
+          "after": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          },
+          "before": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          }
+        },
+        "cases": [
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-1"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-2"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-3"
+          }
+        ],
+        "denominator": 3,
+        "pairs": [
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 3,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "before",
+            "right": "after"
+          }
+        ],
+        "scope": "saved_terminal_eos_independent_of_payload_outcome"
+      },
+      "raw_terminal_eos": {
+        "after": [
+          false,
+          false,
+          false
+        ],
+        "before": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "source_only": {
+      "artifact_digests": {
+        "after": "c55637d313b55890aac21e24b8955669d84a81b32c86b4c3474661a168085688",
+        "before": "81648aa7b4f8d6c12bb67d1f4ea9a701b2ebd81cbeb57ef661ac71dc53710b14"
+      },
+      "denominator": 3,
+      "legacy_sha256": "ac9f3990b4eceb45be567fa0a13a02999fcee23d855936b82115fdbea8e6dcac",
+      "new_observation": {
+        "arm_counts": {
+          "after": {
+            "eos_not_reached": 2,
+            "eos_reached": 1,
+            "trace_unavailable": 0
+          },
+          "before": {
+            "eos_not_reached": 2,
+            "eos_reached": 1,
+            "trace_unavailable": 0
+          }
+        },
+        "cases": [
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-1"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": true
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-2"
+          },
+          {
+            "eos_reached": {
+              "after": true,
+              "before": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-3"
+          }
+        ],
+        "denominator": 3,
+        "pairs": [
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 1,
+              "neither": 1,
+              "right_only": 1,
+              "trace_unavailable": 0
+            },
+            "left": "before",
+            "right": "after"
+          }
+        ],
+        "scope": "saved_terminal_eos_independent_of_payload_outcome"
+      },
+      "raw_terminal_eos": {
+        "after": [
+          false,
+          false,
+          true
+        ],
+        "before": [
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    "three_contexts::field-layouts": {
+      "artifact_digests": {
+        "after": "4bdb5e3da2a0030ddbdf6828dbc1466b2a20e7dc709952f3cacd3bb2a123ef4d",
+        "before": "c55637d313b55890aac21e24b8955669d84a81b32c86b4c3474661a168085688",
+        "compact": "27c4a544529dc66c8396c3fec0e2a890209153eabc1e5e0c509f3450b00db4ca"
+      },
+      "denominator": 3,
+      "legacy_sha256": "c10ed060a8d43924fa7af79fd58705eaa093f68c4d0dd9c3649711ac25dfa14f",
+      "new_observation": {
+        "arm_counts": {
+          "after": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          },
+          "before": {
+            "eos_not_reached": 2,
+            "eos_reached": 1,
+            "trace_unavailable": 0
+          },
+          "compact": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          }
+        },
+        "cases": [
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false,
+              "compact": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-1"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false,
+              "compact": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-2"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": true,
+              "compact": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-3"
+          }
+        ],
+        "denominator": 3,
+        "pairs": [
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 1,
+              "neither": 2,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "before",
+            "right": "compact"
+          },
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 1,
+              "neither": 2,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "before",
+            "right": "after"
+          },
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 3,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "compact",
+            "right": "after"
+          }
+        ],
+        "scope": "saved_terminal_eos_independent_of_payload_outcome"
+      },
+      "raw_terminal_eos": {
+        "after": [
+          false,
+          false,
+          false
+        ],
+        "before": [
+          false,
+          false,
+          true
+        ],
+        "compact": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "three_contexts::standard": {
+      "artifact_digests": {
+        "after": "12ff7ecd28dbc8e18f348f0fd7af252e0cddf2b0eebe5454afb65e8dcd7d470e",
+        "before": "81648aa7b4f8d6c12bb67d1f4ea9a701b2ebd81cbeb57ef661ac71dc53710b14",
+        "compact": "157d305c8b238eaeff21814afe1e4978d397000d9a12c0b1ae70c4fd0b9ff8ac"
+      },
+      "denominator": 3,
+      "legacy_sha256": "acc6cd256e225eb2b9de618fce74b18c70f457f6c6556ec17d120b776cd0a306",
+      "new_observation": {
+        "arm_counts": {
+          "after": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          },
+          "before": {
+            "eos_not_reached": 2,
+            "eos_reached": 1,
+            "trace_unavailable": 0
+          },
+          "compact": {
+            "eos_not_reached": 3,
+            "eos_reached": 0,
+            "trace_unavailable": 0
+          }
+        },
+        "cases": [
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false,
+              "compact": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-1"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": true,
+              "compact": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-2"
+          },
+          {
+            "eos_reached": {
+              "after": false,
+              "before": false,
+              "compact": false
+            },
+            "id": "reviewed:fixture:rich-mixed-q/unit-3"
+          }
+        ],
+        "denominator": 3,
+        "pairs": [
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 1,
+              "neither": 2,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "before",
+            "right": "compact"
+          },
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 1,
+              "neither": 2,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "before",
+            "right": "after"
+          },
+          {
+            "counts": {
+              "both": 0,
+              "left_only": 0,
+              "neither": 3,
+              "right_only": 0,
+              "trace_unavailable": 0
+            },
+            "left": "compact",
+            "right": "after"
+          }
+        ],
+        "scope": "saved_terminal_eos_independent_of_payload_outcome"
+      },
+      "raw_terminal_eos": {
+        "after": [
+          false,
+          false,
+          false
+        ],
+        "before": [
+          false,
+          true,
+          false
+        ],
+        "compact": [
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  }
+}

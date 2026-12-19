@@ -1,0 +1,287 @@
+{
+  "schema": "local-phase2-source-binding-definition-context-qualification/v1",
+  "base": "16bc6fe8bd5cede639389788aba957caf2934ca3",
+  "proposed_current_owner": "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+  "defect": "Original complete official contexts could list a strict subset of the governing definition occurrences selected in the typed norm.",
+  "change": "Require exact equality for explicit governing definition references on a direct official normative use, preserving the same equality for resolved slots and the existing generic background behavior.",
+  "inputs": "Existing fictional direct official source review, typed response, adjudication, genesis application, revision, structured binding, and independent mixed V3 meaning fixtures.",
+  "cases_new": 3,
+  "retained_cases_in_green": 15,
+  "red": {
+    "rc": 1,
+    "outcomes": {
+      "fail": 1,
+      "pass": 2
+    },
+    "exact_unique_roster": [
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_original_official_governing_context_covers_selected_typed_uses[missing-explicit-governing-definition]",
+        "status": "fail",
+        "message": "Failed: DID NOT RAISE <class 'ValueError'>"
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_original_official_governing_context_covers_selected_typed_uses[complete-explicit-governing-definitions]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_original_official_governing_context_covers_selected_typed_uses[generic-definition-background]",
+        "status": "pass",
+        "message": null
+      }
+    ],
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/red.xml",
+      "bytes": 1282,
+      "sha256": "32e90c4e7e3963d61305d4cfb127ae9efb5ec23126a7ac6f45c04dedbfb28b21",
+      "git_blob": "171e18553ef59a7097f24fe16c18cdda963b9944"
+    },
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/red.log",
+      "bytes": 1486,
+      "sha256": "97b6ecdd347453adb802576105100edc7f856caa6757e14f834a7c0e7f4d7c3d",
+      "git_blob": "57032cbb0545a52bee7a5e9dd17b90027e875913"
+    },
+    "code_execution": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/red-role-execution-observations.txt",
+      "bytes": 7748,
+      "sha256": "88e0d5c38c62c581e4571b972bab19ef9d214e96d619f9909514a3299d92f80a",
+      "git_blob": "ad349a1b7cbebb69d3fde07419ff8e60c795548f"
+    }
+  },
+  "green": {
+    "rc": 0,
+    "outcomes": {
+      "pass": 18
+    },
+    "exact_unique_roster": [
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_signed_governing_definition_context_must_match_selected_definition[governing definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_signed_governing_definition_context_must_match_selected_definition[definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_official_definition_requirement_accepts_the_selected_typed_occurrence[definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_official_definition_requirement_accepts_the_selected_typed_occurrence[with-retained-context]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_direct_official_signed_meaning_reaches_source_bound_graph_and_preservation",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_official_resolved_definition_context_covers_every_selected_use[missing-second-definition-definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_official_resolved_definition_context_covers_every_selected_use[missing-second-definition-governing definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_official_resolved_definition_context_covers_every_selected_use[complete-definition-set-definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_official_resolved_definition_context_covers_every_selected_use[complete-definition-set-governing definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_original_official_governing_context_covers_selected_typed_uses[missing-explicit-governing-definition]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_original_official_governing_context_covers_selected_typed_uses[complete-explicit-governing-definitions]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_original_official_governing_context_covers_selected_typed_uses[generic-definition-background]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3",
+        "name": "test_direct_official_nested_realization_binds_both_definitions",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_corpus_source_bindings",
+        "name": "test_bound_mixed_norm_graph_respects_observed_source_region[statute]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_corpus_source_bindings",
+        "name": "test_bound_mixed_norm_graph_respects_observed_source_region[statutory_notes]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_corpus_source_bindings",
+        "name": "test_bound_mixed_norm_graph_respects_observed_source_region[editorial_notes]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_corpus_source_bindings",
+        "name": "test_bound_mixed_norm_graph_respects_observed_source_region[source_credit]",
+        "status": "pass",
+        "message": null
+      },
+      {
+        "module": "tests.unit.logic.autoformal.test_corpus_source_bindings",
+        "name": "test_bound_mixed_norm_graph_respects_observed_source_region[historical_revision_notes]",
+        "status": "pass",
+        "message": null
+      }
+    ],
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/green.xml",
+      "bytes": 3812,
+      "sha256": "7d1f839a700d8986194909c4e741524cbfa3f90c154a0e1ba5fd29b7c783727e",
+      "git_blob": "eab62a1e772eb80c7e58e2cbf948258ff06a0106"
+    },
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/green.log",
+      "bytes": 876,
+      "sha256": "601295a249c2c8bc6f0a28ae33a0dee635753ebc4f5493d49ca49d9ce9d1e472",
+      "git_blob": "fe4e6cfe6dc0bb4fb7f6ddf9d38d1e6809445314"
+    },
+    "code_execution": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/green-role-execution-observations.txt",
+      "bytes": 8592,
+      "sha256": "526e546b11fb92b1274476a120ea2b9506df376d0e60a706c630ae774936a411",
+      "git_blob": "3f8f9d4be4eb48881a392534c85d6b417e229c95"
+    }
+  },
+  "role_index": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/green-executed-python-source-join.json",
+    "bytes": 80087,
+    "sha256": "21588b05d706bc96c624e71b1d0e760030ce3b6e00f3dec91a966c4caa3230e1",
+    "git_blob": "b8b4c6fd36082ef767640583624bbf318d21505f"
+  },
+  "audited_python_source_count": 155,
+  "overlay": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/actual-local-base-overlay.json",
+    "bytes": 305,
+    "sha256": "538fcab9f941fea84cdbe73d5980566f254b257c3826954e3c0fc43946355d6e",
+    "git_blob": "67492bcd0c4131bef3a7302470db99d3668dc37e"
+  },
+  "edits": {
+    "files": [
+      {
+        "repo_path": "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+        "before": {
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/metadata/corpus_source_bindings.py",
+          "bytes": 114358,
+          "sha256": "b0902c16119a8719691f455212499ae4d9bf8a1499876bcd03acbd404caf60dc",
+          "git_blob": "5eeeb56ffa16dd570bee6104eb8bf599d76e785e"
+        },
+        "after": {
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/source/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+          "bytes": 114671,
+          "sha256": "d1651233d78091ec8018790121974f97edbdac9156cb69eec84613377b998025",
+          "git_blob": "53bd95a2632ae0aa99c0d684b5f3aad8b2bc5ceb"
+        },
+        "definitions_changed": [
+          "_prepare_bound_norm_component"
+        ],
+        "definitions_added": []
+      },
+      {
+        "repo_path": "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+        "before": {
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/metadata/test_legal_reviewed_norm_admission_v3.py",
+          "bytes": 178072,
+          "sha256": "fdccb77aaa3bf4f7bf4ac148f11653f0189cfb37543727c96625d9ff4fac3445",
+          "git_blob": "04ed57531cd2fc8dde340b67e23c36dc3987fb5d"
+        },
+        "after": {
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/source/tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+          "bytes": 180568,
+          "sha256": "1d0a9e6b158663cf987ca464f70484f32b44c14d172352a383663048f18e3e83",
+          "git_blob": "1439162caab2c3f397b8d8fa0f6876d4581fbbb4"
+        },
+        "definitions_changed": [
+          "_official_bound_source_inputs",
+          "_build_official_bound_mixed_case"
+        ],
+        "definitions_added": [
+          "test_original_official_governing_context_covers_selected_typed_uses"
+        ]
+      }
+    ],
+    "forward": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/forward.patch.DATA",
+      "bytes": 7143,
+      "sha256": "ee4c5cb5c379885aeaef657ec0d1be458b47db45435336bd7721884e4c4836a3",
+      "git_blob": "a732421fc43ea23c32b6e6670e5095cadaa1a1d4"
+    },
+    "inverse": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-pilot-application-route-6EYqSCxl/inverse.patch.DATA",
+      "bytes": 7143,
+      "sha256": "0a469cc518644e28d961da8f1c471121c7bcda7605ce27b093f298a7cca4ea65",
+      "git_blob": "45c944961153131ec839e9ddda79a3a7bbed8f3b"
+    },
+    "whitespace_and_roundtrip_verified": true
+  },
+  "scope": {
+    "private_candidate": true,
+    "canonical_source_replaced": false,
+    "git_commit_or_push": false,
+    "actual_statutory_review": false,
+    "statutory_admission": false,
+    "Native_or_model_run": false,
+    "existing_fictional_graph_and_Lean_preparation": true
+  },
+  "setup_limitation": "The first broader scratch checkout hit absent promised blobs. It was stopped and replaced by an independently checked local seed of the existing fixture tree. An early source grep invoked Git promisor materialization before the broad search was stopped. Local qualification used only the verified fixture tree.",
+  "prior_title10_packet_observation": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/official-two-definition-current-realization-6LiFtKPT/CLOSED-current-Title10-direct-source-nested-realization-and-kit-dependencies.json",
+    "bytes": 12125,
+    "sha256": "7e6589abffbed89b4f29f209f99034794d312e9070603aaf488e8d22e3700ec5",
+    "git_blob": "212a20b6333e36c60789c012c2b5c5eb68acfb6e"
+  },
+  "prior_title10_kit": {
+    "bytes": 70381,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-c60-current-return-kit-bAKrHXcQ/title10-return-handoff/title10-reviewer-return-kit.zip",
+    "sha256": "14cb53afd320d016f14053e9a9800ff0c25730e2b3408ffffce266d17951a589"
+  },
+  "next_existing_dependency": [
+    "Obtain independently completed signed official reviewer returns for the exact original occurrences and select current trust and evaluation time.",
+    "Replay adjudication, application/history and structured binding with actual governing-edition and applicability decisions.",
+    "Join complete independently signed meaning selecting the definition and both distinct operative source uses, then replay graph and checked original-bound corpus admission under the existing owners."
+  ],
+  "suggested_existing_handoff_entry": "### Reconcile declared governing definitions with the typed norm\n\nFor a direct official norm, an explicit governing-definition list in its source context must cover every definition selected by the typed uses. This applies to an original complete context and to a newly resolved definition requirement. Generic definition references can remain background context outside that requirement. The signed fictional baseline missed one refusal and passed two controls. All 18 selected local tests passed after the fix, including graph preparation retention. The Title 10 pilot still needs independently returned source reviews, governing applicability decisions and independent meaning review of the exact original uses.\n"
+}

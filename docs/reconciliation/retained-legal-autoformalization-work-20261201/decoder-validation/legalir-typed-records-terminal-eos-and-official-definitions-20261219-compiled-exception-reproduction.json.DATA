@@ -1,0 +1,180 @@
+{
+  "base": {
+    "commit": "16bc6fe8bd5cede639389788aba957caf2934ca3",
+    "tree": "7de5e8bf7e5e4a5913f01024f2fe39f034447744"
+  },
+  "candidate": {
+    "paths": {
+      "ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py": {
+        "after": {
+          "bytes": 47327,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-source-guards-after.py.DATA",
+          "sha256": "542c23e088cab7314805a60ac8f2f723d40bfcc301c8b1d4b377f58cfe13954b"
+        },
+        "base_blob": "6de85b736ff8861754e78454b76b5c5ed8285226",
+        "before": {
+          "bytes": 45628,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-source-guards-before.py.DATA",
+          "sha256": "2e56156b4e946e887d7598065441515e5a19ba26963ffdcc84bae9a6dc0e6ebb"
+        },
+        "candidate_blob": "3c60791e75f6d8099a2bfd18009f8d5497f8d6ad",
+        "mode": "100644"
+      },
+      "tests/unit/logic/legal_ir/test_canonical_compiler.py": {
+        "after": {
+          "bytes": 189461,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-compiler-tests-after.py.DATA",
+          "sha256": "ac5f2b3c83c315e3b947cac38685a77c7417ccd73e1197f775fea95d0fe98dc1"
+        },
+        "base_blob": "4e9bf9c8906085f6abf10bfc109d749c977d60be",
+        "before": {
+          "bytes": 186454,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-compiler-tests-before.py.DATA",
+          "sha256": "3e166f1a2eb51d20bc4a1d8f2fef169298bdc574a58fcda2969122c7df324ffd"
+        },
+        "candidate_blob": "273bb58ab73b33d421543a927102570ea44785c3",
+        "mode": "100644"
+      },
+      "tests/unit/logic/legal_ir/test_canonical_decompiler.py": {
+        "after": {
+          "bytes": 125684,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-decompiler-tests-after.py.DATA",
+          "sha256": "c89eff228afcc3baa1668c22b4090237b786442630ca0cebe648cce7380c0027"
+        },
+        "base_blob": "0ea079f0f45ab787c5c565696b40637a7d749f7e",
+        "before": {
+          "bytes": 123307,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-decompiler-tests-before.py.DATA",
+          "sha256": "ae11a82a2e07a586b85df9a3114494c9f79e317358b2ef49b9386f5105d83bd4"
+        },
+        "candidate_blob": "a14f730659720bb8c3542e544d7d090445508402",
+        "mode": "100644"
+      },
+      "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py": {
+        "after": {
+          "bytes": 45137,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-explicit-tests-after.py.DATA",
+          "sha256": "b1f4d173e25659e97f777a6ff078f6d07e12a7559ebdc02913016c5826d55e38"
+        },
+        "base_blob": "5ac5ee17ab090ff4cc538e17bff9848250ecfe49",
+        "before": {
+          "bytes": 44992,
+          "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-explicit-tests-before.py.DATA",
+          "sha256": "2c597927f38108e4ea3fb32723cb0457385616bf35005a98945c3dd18a79d42f"
+        },
+        "candidate_blob": "bd525784c89a193b5ce7ec46938e0082d5711f8a",
+        "mode": "100644"
+      }
+    },
+    "product_paths": [
+      "ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py"
+    ],
+    "tree": "3ce2b827a682a20f6745714d134ea621578bcf65"
+  },
+  "canonical_source_resource_native_model_publication": false,
+  "defect": "Fronted and wrapped 'save for' exceptions were erased, and attached exceptions could be accepted as ordinary opaque atoms by both source and inverse grammars.",
+  "observations": {
+    "after": {
+      "bytes": 12732,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-after-save-for.jsonl",
+      "sha256": "6a214e435ec7e32b6d6759c62127c55752bbb8abde6dbac6752cbbd5e521cb5c"
+    },
+    "before": {
+      "bytes": 13237,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/before-save-for.jsonl",
+      "sha256": "42c31ee633cc59efd70ff74a5f95c3b35afa8d8df5b5f776f47afdd5e85ee974"
+    },
+    "driver": {
+      "bytes": 4141,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/probe-save-for.py",
+      "sha256": "77c1c15651ce00fff896a02dc6a968cc84202c2971d3f776e114af15e26c58d7"
+    }
+  },
+  "patches": {
+    "forward": {
+      "bytes": 12765,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/save-for-scope.forward.patch.DATA",
+      "sha256": "101a5ca069acc83e6ace4e89043ae97850e9761fc18ea0c32c544001b3f22b8f"
+    },
+    "inverse": {
+      "bytes": 12765,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/save-for-scope.inverse.patch.DATA",
+      "sha256": "f8e5a9577da001a5fc218665d5809dc4d53ebc367662b3fcc9988e2d50b2d019"
+    },
+    "inverse_restored_exact_base_tree": true
+  },
+  "preserved_earlier_attempts": {
+    "focused_shadowed_match_retry": {
+      "bytes": 27400,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/first-green.xml",
+      "sha256": "b0630dd8477aee14f5b6d3d5d805772695a147f6a2f47901e7615d51da502013"
+    },
+    "pre_actor_heuristic_adjustment_retained_roster": {
+      "bytes": 308833,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/retained-green.xml",
+      "sha256": "3dd5b636481ba0bd7c226c0f08d54dc957da9076990a060847c5121c74355557"
+    },
+    "pre_retention_fix_full_roster": {
+      "bytes": 308833,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/final-green.xml",
+      "sha256": "799e5fc9dc4d409dfcb2ce6b8faffa6b06edb32441bd37fbb1b228927464511e"
+    }
+  },
+  "qualification": {
+    "green": {
+      "log": {
+        "bytes": 2684,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-green.log",
+        "sha256": "164512b31615a4b421e0a8861c11856f5695fc5e3f86f55cce72c012118d6fce"
+      },
+      "outcomes": {
+        "pass": 1559
+      },
+      "rc": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-green.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "xml": {
+        "bytes": 308833,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-green.xml",
+        "sha256": "39cd4881764642ab6b1aeb69ae07e057411afdcc0eac4709a8e550f61124eaa4"
+      }
+    },
+    "new_same_roster": 37,
+    "prior": {
+      "bytes": 300601,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-reported-modal-boundary-uiv10cPD/green.xml",
+      "sha256": "8e8877071acace9a7f99c217f370660a4c5a08214bb9284db6c9aa7e2cfdd783"
+    },
+    "red": {
+      "log": {
+        "bytes": 22504,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-red.log",
+        "sha256": "40b683dc47959932604191c057956dc6caf7d79ac27743783ed50adfdad941f0"
+      },
+      "outcomes": {
+        "failure": 22,
+        "pass": 15
+      },
+      "rc": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-red.rc",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "xml": {
+        "bytes": 34924,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-red.xml",
+        "sha256": "d8fb0902fc785371efe6e40b946b0e645775d7d3b6050c4d6965bab35ef659ee"
+      }
+    },
+    "retained_ordered": 1522,
+    "role_joins": {
+      "bytes": 102730,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-bidirectional-scope-O3JKkbMK/sealed-executed-role-joins.json",
+      "sha256": "30991f5f839772a547d2e106a799d6f99b6824fe0185c0f409de4d6fdb4a637f"
+    }
+  },
+  "schema": "legalir-private-save-for-exception-scope-qualification/v1",
+  "scope": "The shared scope guard withholds recognized attached/fronted exceptions in the flat profile and leaves literal saving verbs and quoted titles intact. It does not interpret exceptions, extend the typed grammar, or authorize admission."
+}
