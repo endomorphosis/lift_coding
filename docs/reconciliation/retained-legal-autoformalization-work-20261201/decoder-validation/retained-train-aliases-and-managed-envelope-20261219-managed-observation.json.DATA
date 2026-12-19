@@ -1,0 +1,162 @@
+{
+  "arm_plan": {
+    "bytes": 2697,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/exact-matched-envelope-requests-retry-v03.json",
+    "sha256": "d2579aa5cb3d8c7b7abf3b405fc5a79fd26dacb6ddb4cc1718883088452cfeec"
+  },
+  "complete_matched_comparison": false,
+  "complete_statutory_evaluation_or_model_quality_established": false,
+  "dedicated_envelope_retry": {
+    "bytes": 354,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-envelope-dedicated-v04.log",
+    "sha256": "c1a5eb03780ae3f0c5affc93d90360bbc006f8b5a25c66af6afc093d08799554"
+  },
+  "envelope_capacity_trace": {
+    "bytes": 14382,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/source_only-fresh-capacity-v03.jsonl",
+    "sha256": "baadbed366ec1bf77bb2d55fb5a50f54b9ca29560182d70bd7c8f1b2613b379c"
+  },
+  "envelope_v03_capacity_sample_count": 80,
+  "fictional_heldout_only": true,
+  "independently_validated_standard_arm": {
+    "bytes": 10505,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-standard-arm-envelope-retry-v03.json",
+    "sha256": "377a7e0685d37640cd9d29c2ebe2c6e59a3ca7fd7bfa2620d3a0a07a2133aff8"
+  },
+  "public_artifacts": {
+    "standard": {
+      "evaluation": {
+        "bytes": 64239,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/source_only-evaluation.json",
+        "sha256": "7873a7938e0d33f2b438e650d3d8658d42ca2280afe610ce1cad5296f62cc0e1"
+      },
+      "experiment-closeout": {
+        "bytes": 70887,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/experiment-closeout.json",
+        "sha256": "b779339a989aa1665d524411b167d950bf3b06219d284173ff90e88e9929b7f0"
+      },
+      "generation": {
+        "bytes": 8391,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/source_only-generation.json",
+        "sha256": "e650f6de68b1234e7062cf12ce1132945aee68645dc0fb3a2bd3bc5236486cf3"
+      },
+      "loader": {
+        "bytes": 4398,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/source_only-loader.json",
+        "sha256": "09a5486c4d45b2b7da105c93b1a516cd6bbe4fad35df70bda382a54608361ad8"
+      },
+      "runtime-custody": {
+        "bytes": 29343,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/owner-closeout.json",
+        "sha256": "17fd68e66dae94e2e024017386b9527b377e1fc6775bc550388a40341d0aa8b8"
+      }
+    }
+  },
+  "publication_note": "The standard arm on three signed fictional holdouts emitted 233 tokens and returned two incomplete outputs and one invalid output, with zero exact complete targets. The envelope arm received no lease in the matched window or the later capacity check. The saved baseline can be paired with a future envelope observation on these exact bytes. This run establishes no comparative or statutory quality.",
+  "schema": "actual-managed-envelope-release-scope/v1",
+  "standard_arm_generation_profiles": "builtin-llama-bounded-prefill-kv/v1",
+  "standard_arm_metrics": {
+    "context_guard_checks": 0,
+    "emitted_tokens": 233,
+    "evaluation_process_cpu_seconds": 46.995824128,
+    "evaluation_wall_seconds": 53.531147747067735,
+    "forward_calls": 236,
+    "forward_returns": 236,
+    "full_nine_payload_exact": 0,
+    "outcomes": {
+      "abstained": 0,
+      "complete": 0,
+      "error": 0,
+      "incomplete": 2,
+      "invalid": 1,
+      "unsupported": 0
+    },
+    "owner_wall_seconds": 68.63724066107534,
+    "peak_sampled_rss_bytes": 2540261376,
+    "reports": {
+      "child": {
+        "bytes": 70887,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/experiment-closeout.json",
+        "sha256": "b779339a989aa1665d524411b167d950bf3b06219d284173ff90e88e9929b7f0"
+      },
+      "evaluation": {
+        "bytes": 64239,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/source_only-evaluation.json",
+        "sha256": "7873a7938e0d33f2b438e650d3d8658d42ca2280afe610ce1cad5296f62cc0e1"
+      },
+      "generation": {
+        "bytes": 8391,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/source_only-generation.json",
+        "sha256": "e650f6de68b1234e7062cf12ce1132945aee68645dc0fb3a2bd3bc5236486cf3"
+      },
+      "loader": {
+        "bytes": 4398,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/source_only-loader.json",
+        "sha256": "09a5486c4d45b2b7da105c93b1a516cd6bbe4fad35df70bda382a54608361ad8"
+      },
+      "owner": {
+        "bytes": 29343,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/owner-closeout.json",
+        "sha256": "17fd68e66dae94e2e024017386b9527b377e1fc6775bc550388a40341d0aa8b8"
+      },
+      "request": {
+        "bytes": 74523,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/request.json",
+        "sha256": "ecef02a1b22659ee9213e9516e01f229fbfb77fd8fa8b22c083d0358d0f3aecf"
+      }
+    },
+    "row_attribution": "exact_ordered_receipt_join",
+    "row_forward_geometry": [
+      {
+        "first_prefill_position": 0,
+        "frame_sha256": "f93b4a1bc19cde350211333a63dd0d81e8758584ee7cc9f10294d8e4759769ac",
+        "frame_token_count": 457,
+        "id": "reviewed:fixture:rich-mixed-q/unit-1",
+        "physical_decode_calls": 104,
+        "physical_prefill_calls": 2
+      },
+      {
+        "first_prefill_position": 0,
+        "frame_sha256": "8e03a6e61d869b866049a87f0a1b3536c1b28f62f621be3aabe84bb4072b99f4",
+        "frame_token_count": 468,
+        "id": "reviewed:fixture:rich-mixed-q/unit-2",
+        "physical_decode_calls": 26,
+        "physical_prefill_calls": 2
+      },
+      {
+        "first_prefill_position": 0,
+        "frame_sha256": "36f20011bc9292c682c45331fbe19da21c8a7f8f62c7cb1ef2a3ecda9e789e68",
+        "frame_token_count": 461,
+        "id": "reviewed:fixture:rich-mixed-q/unit-3",
+        "physical_decode_calls": 100,
+        "physical_prefill_calls": 2
+      }
+    ],
+    "rows": [
+      {
+        "emitted_tokens": 105,
+        "id": "reviewed:fixture:rich-mixed-q/unit-1",
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos"
+      },
+      {
+        "emitted_tokens": 27,
+        "id": "reviewed:fixture:rich-mixed-q/unit-2",
+        "outcome": "invalid",
+        "reason": "invalid_complete_norm_json"
+      },
+      {
+        "emitted_tokens": 101,
+        "id": "reviewed:fixture:rich-mixed-q/unit-3",
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos"
+      }
+    ]
+  },
+  "standard_request": {
+    "bytes": 74523,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/request.json",
+    "sha256": "ecef02a1b22659ee9213e9516e01f229fbfb77fd8fa8b22c083d0358d0f3aecf"
+  },
+  "training_performed": false
+}
