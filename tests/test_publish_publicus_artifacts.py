@@ -808,3 +808,106 @@ def test_direct_retry_rechecks_earlier_files(selection, monkeypatch, private, re
         reconcile(selection, hub)
     assert hub.commits == 0
     assert not list(state.glob(f"{digest}-*.json"))
+
+
+@pytest.fixture
+def module_release(selection):
+    # A source and compiled file for each of 576 modules, at one Hub revision.
+    _, source, row, state = selection
+    files = [dict(row, path=f'release/Law{i}.{suffix}')
+             for i in range(576) for suffix in ('lean', 'olean')]
+    raw = json.dumps({'repo_id': 'Publicus/fixture', 'repo_type': 'dataset',
+                      'files': files}).encode()
+    return (raw, source, row, state), [f['path'] for f in files]
+
+
+class ModuleHub(Hub):
+    def __init__(self, paths, *, private=False):
+        super().__init__(private=private)
+        self.pages = []
+        self.revisions[BASE] = {
+            path: SimpleNamespace(path=path, size=len(PAYLOAD), lfs=None,
+                                  blob_id=git_blob(PAYLOAD)) for path in paths
+        }
+
+    def get_paths_info(self, repo, paths, *, repo_type, revision, token):
+        assert 0 < len(paths) <= 256, 'oversized artifact lookup'
+        assert (repo, repo_type) == ('Publicus/fixture', 'dataset')
+        self.pages.append((revision, tuple(paths)))
+        return super().get_paths_info(repo, paths, repo_type=repo_type,
+                                      revision=revision, token=token)
+
+
+@pytest.mark.parametrize('private', [False, True])
+def test_module_release_reads_each_revision_and_retries_without_source(module_release, private):
+    selection, paths = module_release
+    _, source, _, state = selection
+    absent = {paths[0], paths[512], paths[-1]}
+    hub = ModuleHub(set(paths) - absent, private=private)
+    preview = reconcile(selection, hub, apply=False)
+    assert preview['missing'] == [p for p in paths if p in absent]
+    assert preview['verified_files'] == len(paths) - len(absent)
+    assert not state.exists()
+    hub.pages.clear()
+    receipt = reconcile(selection, hub)
+    assert receipt['revision'] == NEXT
+    assert [r['path'] for r in receipt['files']] == paths
+    assert hub.commits == 1
+    assert [p for revision, batch in hub.pages if revision == BASE for p in batch] == paths
+    assert [p for revision, batch in hub.pages if revision == NEXT for p in batch] == paths
+    assert all(token is (None if private else False) for _, token in hub.lookups)
+    source.unlink()
+    assert reconcile(selection, hub) == receipt
+    assert hub.commits == 1
+
+
+@pytest.mark.parametrize('fault', ['conflict', 'foreign-page', 'failed-lookup'])
+def test_module_release_last_page_blocks_entire_write(module_release, fault):
+    selection, paths = module_release
+    _, _, _, state = selection
+
+    class LastPage(ModuleHub):
+        def get_paths_info(self, repo, names, **kwargs):
+            found = super().get_paths_info(repo, names, **kwargs)
+            if paths[-1] in names:
+                if fault == 'conflict':
+                    found[-1].blob_id = '0' * 40
+                elif fault == 'foreign-page':
+                    # A selected path that was absent from a different page.
+                    found.append(SimpleNamespace(path=paths[0], size=len(PAYLOAD),
+                                                 lfs=None, blob_id=git_blob(PAYLOAD)))
+                else:
+                    raise TimeoutError('incomplete lookup')
+            return found
+
+    hub = LastPage(paths[1:])
+    with pytest.raises((ValueError, TimeoutError), match='conflicts|unexpected|incomplete lookup'):
+        reconcile(selection, hub)
+    assert len(hub.pages) > 1
+    assert hub.commits == 0 and not state.exists()
+
+
+def test_module_release_post_commit_omission_keeps_retryable_manifest(module_release):
+    selection, paths = module_release
+    raw, source, _, state = selection
+
+    class Omission(ModuleHub):
+        omit = True
+
+        def get_paths_info(self, repo, names, **kwargs):
+            found = super().get_paths_info(repo, names, **kwargs)
+            if self.omit and kwargs['revision'] == NEXT:
+                return [r for r in found if r.path != paths[-1]]
+            return found
+
+    hub = Omission(paths[1:])
+    digest = hashlib.sha256(raw).hexdigest()
+    with pytest.raises(ValueError, match='did not contain every'):
+        reconcile(selection, hub)
+    assert hub.commits == 1
+    assert not (state / f'{digest}-{NEXT}.json').exists()
+    assert (state / 'manifests' / f'{digest}.json').read_bytes() == raw
+    hub.omit = False
+    source.unlink()
+    assert reconcile(selection, hub)['revision'] == NEXT
+    assert hub.commits == 1

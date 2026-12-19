@@ -211,15 +211,22 @@ def stage_manifest(raw, state):
             "staged_files": len(artifacts)}
 
 
+# One source and compiled file per module can exceed the Hub form limit.
+_PATHS_PER_LOOKUP = 256
+
+
 def _remote_state(api, repo, repo_type, revision, artifacts, *, anonymous):
-    listing = api.get_paths_info(repo, [row.path for row in artifacts], repo_type=repo_type,
-                                 revision=revision, token=False if anonymous else None)
-    selected = {row.path for row in artifacts}
+    """Check every batch at the same commit before selecting any uploads."""
     entries = {}
-    for entry in listing:
-        if entry.path not in selected or entry.path in entries:
-            raise ValueError(f'ambiguous or unexpected remote artifact at {entry.path}')
-        entries[entry.path] = entry
+    for start in range(0, len(artifacts), _PATHS_PER_LOOKUP):
+        paths = [row.path for row in artifacts[start:start + _PATHS_PER_LOOKUP]]
+        selected = set(paths)
+        listing = api.get_paths_info(repo, paths, repo_type=repo_type,
+                                     revision=revision, token=False if anonymous else None)
+        for entry in listing:
+            if entry.path not in selected or entry.path in entries:
+                raise ValueError(f'ambiguous or unexpected remote artifact at {entry.path}')
+            entries[entry.path] = entry
     missing = []
     for row in artifacts:
         if row.path not in entries:

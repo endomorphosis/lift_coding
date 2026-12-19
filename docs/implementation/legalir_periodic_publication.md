@@ -101,6 +101,15 @@ in the queue. If the last file fails, the earlier objects stay available
 for an explicit retry. Another worker can stage the same bytes for a
 different destination without completing the failed request.
 
+Keep matching Lean sources and compiled modules in the same manifest.
+A release with 576 pairs has 1,152 paths. The Hub rejected a single
+lookup of that size. The publisher checks at most 256 paths per request
+at one repository revision. An incomplete request or a conflict in the
+last batch stops delivery before any upload. The publisher still makes
+one commit for the missing files. It verifies every batch at the new
+revision before saving the receipt. If verification stops after the
+commit, retry the same manifest to check the files already delivered.
+
 A direct `--apply` also records its manifest after preparing the upload
 and before sending the commit. If the response is lost, retry with the
 same manifest so the publisher can check what reached the Hub.

@@ -19,7 +19,7 @@ _REPOSITORIES = {
     "Publicus/security-ir-autoencoder": "model",
     "Publicus/ui-ux-ir-autoencoder": "model",
 }
-_PUBLISHER_SHA256 = "edb1be0dd7336974a382a24ef853ed82e54c911bb046cb2a4bcad496b91185b9"
+_PUBLISHER_SHA256 = "8c1f8728090cdb0ebde544a498807808b1464122b63955760984ee047cf40183"
 _COMMAND_TIMEOUT_SECONDS = 1800
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _REVISION = re.compile(r"[0-9a-f]{40}")
