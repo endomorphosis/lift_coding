@@ -1,0 +1,119 @@
+{
+  "before_source_sha256": "bd12dba01a98ed69369c24db2c60f3cf0a293d3e77c0a7ccb37b766b49b2d788",
+  "candidate_source_sha256": "8703bd8823bfe83c2688cb7f4a3bac5dbf3d12978b6a0658932c520c693e3bad",
+  "clock": "process_time_ns",
+  "fictional_fixture_manifest": {
+    "bytes": 3892316,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/reviewed-fixture-closed-role-v02/fresh-current-fictional-operands-v04/manifest.json",
+    "sha256": "6e41eb71d5f4a07ac15a458131c352128d42c828131ee1a4fa0d8913b08b6eea"
+  },
+  "model_or_admission_runtime_executed": false,
+  "results": {
+    "query_admission": {
+      "commitment_preserved_exactly": true,
+      "input_commitment_sha256": "11736150badea0a12708be9385969800309f74b1a5b6278786a37ca725ae8b87",
+      "median_cpu_ms_per_traversal": {
+        "after": 3.3906653333333336,
+        "before": 3.429544
+      },
+      "samples_cpu_ms_per_traversal": {
+        "after": [
+          3.405511111111111,
+          3.405592,
+          3.3871973333333334,
+          3.3857973333333335,
+          3.3941333333333334,
+          3.3727395555555555
+        ],
+        "before": [
+          3.6117626666666665,
+          3.4474773333333335,
+          3.412233777777778,
+          3.4291013333333336,
+          3.406662222222222,
+          3.4299866666666663
+        ]
+      }
+    },
+    "train_0_admission_transport": {
+      "commitment_preserved_exactly": true,
+      "input_commitment_sha256": "9824726798ca9b5c8a94550b730a33f7b6d6116375dd8fad2aa19eb4d54a518a",
+      "median_cpu_ms_per_traversal": {
+        "after": 3.4027204444444443,
+        "before": 3.45606
+      },
+      "samples_cpu_ms_per_traversal": {
+        "after": [
+          3.404344,
+          3.4039493333333333,
+          3.3700124444444444,
+          3.3990266666666664,
+          3.426542222222222,
+          3.4014915555555554
+        ],
+        "before": [
+          3.451281777777778,
+          3.4432906666666665,
+          3.4206746666666663,
+          3.878296888888889,
+          3.460838222222222,
+          3.462615111111111
+        ]
+      }
+    },
+    "train_0_bound_transport": {
+      "commitment_preserved_exactly": true,
+      "input_commitment_sha256": "6d9c64b8ac47b3335e421fd8317d6f0a502c2e615eee3e735f5c5f0874432686",
+      "median_cpu_ms_per_traversal": {
+        "after": 48.83838888888889,
+        "before": 53.43831377777778
+      },
+      "samples_cpu_ms_per_traversal": {
+        "after": [
+          48.84541244444445,
+          48.70904177777778,
+          48.77566844444445,
+          48.87750311111111,
+          48.83136533333334,
+          48.88916444444445
+        ],
+        "before": [
+          53.43028088888889,
+          53.44634666666666,
+          53.314110222222226,
+          53.39985955555555,
+          53.47816177777778,
+          53.553021333333334
+        ]
+      }
+    },
+    "train_1_admission_transport": {
+      "commitment_preserved_exactly": true,
+      "input_commitment_sha256": "50e5de34a555b0d4c1b0eb8c87356f1eb017a889d0551ef2c77a16b874f2c573",
+      "median_cpu_ms_per_traversal": {
+        "after": 3.3936133333333336,
+        "before": 3.4396822222222223
+      },
+      "samples_cpu_ms_per_traversal": {
+        "after": [
+          3.407873777777778,
+          3.373216888888889,
+          3.3787866666666666,
+          3.379352888888889,
+          3.413207111111111,
+          3.415142222222222
+        ],
+        "before": [
+          3.433840888888889,
+          3.440904888888889,
+          3.4384595555555557,
+          3.438025777777778,
+          3.890488,
+          3.453072
+        ]
+      }
+    }
+  },
+  "same_stream_algorithm_and_commitments": true,
+  "schema": "exact-retained-reviewed-input-snapshot-cpu-comparison/v1"
+}

@@ -1,0 +1,134 @@
+{
+  "baseline": {
+    "counts": {
+      "failure": 2,
+      "passed": 1
+    },
+    "log": {
+      "bytes": 3081,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/exact-red.log",
+      "sha256": "d2f153739daf5c69616a658224498d325a8c9eebefa247c560dd0544b1c9b69b"
+    },
+    "report": {
+      "bytes": 3627,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/exact-red.xml",
+      "sha256": "b124fffab3652d1ad6658d4aeb8920292c4712d03b6c72de596d6835ea0ed1cc"
+    },
+    "returncode": 1,
+    "rows": {
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[conflicting_exception]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[null]": "failure",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[omitted]": "failure"
+    }
+  },
+  "candidate": {
+    "counts": {
+      "passed": 25
+    },
+    "log": {
+      "bytes": 812,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/green.log",
+      "sha256": "a138f8d8c82506806e1a763b9f7dab6d1cb0a91646715cf5c23f5b23e324527b"
+    },
+    "report": {
+      "bytes": 5799,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/green.xml",
+      "sha256": "035a944896cbda8fc8ceb08605a18240729effd5eccbe533f61472a0bc84c603"
+    },
+    "returncode": 0,
+    "rows": {
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_compare_the_same_projected_context": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[changed-checkpoint-same checkpoint pair]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[full-after-requires compact source exemplars]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[full-before-requires compact source exemplars]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[implicit-projection-requires full expanded TRAIN context]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[malformed-projection-pin-exact projected context SHA-256]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[resealed-projection-pin-projection differs from reviewed TRAIN records]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[wrong-full-pin-independently selected TRAIN records]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_compact_layouts_refuse_unmatched_context[wrong-projection-pin-independently selected compact context]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[conflicting_exception]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[null]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[omitted]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_compare_the_same_full_context": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[checkpoint-same checkpoint pair]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[context_selection-independently selected TRAIN records]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[deadline-frozen producer inputs]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[expanded_context-rich source wire or context row]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[generation_profile-frozen producer inputs]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[reversed-standard and field-layout observations in order]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[wrong_split-split replay refused]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_saved_llama_rich_layouts_report_row_phases": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_source_layout_comparator_preserves_public_profile_and_artifact_pins[Llama]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_source_layout_comparator_preserves_public_profile_and_artifact_pins[Qwen]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_source_only_retention_keeps_returned_all_error_outputs": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_source_only_retention_refuses_claimed_exception_with_successful_outputs": "passed"
+    }
+  },
+  "canonical_write_or_publication": false,
+  "change": "preserve known ordered per-case callback failures while raw token traces and inference compute remain unknown",
+  "changes": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": {
+      "after": {
+        "bytes": 272427,
+        "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+        "sha256": "60a54cec3cd5a13539cd1ef690f652f1c22dad82a584c2333abf53cbb13cef78"
+      },
+      "after_blob": "c532d3a427eea4f4020af41b9d3cc425011ea45c",
+      "before": {
+        "bytes": 271907,
+        "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/before-owner.py",
+        "sha256": "f184e58c2f022e93ae3fa17be5ac923364a3ca637315dfd7b6d5ce1614fcb781"
+      },
+      "before_blob": "20383678f7cc570b43f689280347bb78df39f7e5"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py": {
+      "after": {
+        "bytes": 559239,
+        "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/source/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py",
+        "sha256": "918fc774cd602e23b85932e64f45b6abcaefaa62d86a8ad2b6b7589a14f56ccb"
+      },
+      "after_blob": "2fd5e07b756d571a102b071c5735d1b29ae38d46",
+      "before": {
+        "bytes": 555428,
+        "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/before-test.py",
+        "sha256": "e3c834e6176bd7e2c6c265a5be0a42e72aed6d0bcbfa9f882051e3f24ce666d4"
+      },
+      "before_blob": "79dc75b9f13fbfd1f450d92d3f9fb287d41d12d9"
+    }
+  },
+  "datasets_base": "846ccfc7407e7a8f84680b57cc1702ab63b2dea8",
+  "model_run": false,
+  "native_lean_run": false,
+  "postcondition": "existing validated failure class is carried into saved generation disposition rows and affected-row counts",
+  "readback_count": 163,
+  "retained_fixture_scores_preflight": {
+    "counts": {
+      "failure": 2,
+      "passed": 1
+    },
+    "log": {
+      "bytes": 4647,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/red.log",
+      "sha256": "c8640e4f9ed456513982e56d2a8730b294fc864b6562541b93447adad63e38fa"
+    },
+    "report": {
+      "bytes": 4419,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/red.xml",
+      "sha256": "ccb5fc61e0aecd9f517c26395d934079a540c29a3fea137ce878317a07649db3"
+    },
+    "returncode": 1,
+    "rows": {
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[conflicting_exception]": "passed",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[null]": "failure",
+      "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts::test_reviewed_llama_layouts_keep_saved_failure_distinct_from_observed_zero_tokens[omitted]": "failure"
+    }
+  },
+  "retained_legacy_model_fixture_execution": false,
+  "role_readback": {
+    "bytes": 64329,
+    "path": "/home/barberb/codex-recovery/2026-12-16/decoder-retained-producer-failure-fhsNUT/green-current-roles.json",
+    "sha256": "20558f22957f9c34ed35a743ca3e843372f572b7d50f0a1b66dcc87d89a01c17"
+  },
+  "schema": "legalir-private-failed-decoder-dispositions-qualification/v1",
+  "scope": "local focused ordinary comparator tests and structural abstention fixture; no model or Lean execution"
+}
