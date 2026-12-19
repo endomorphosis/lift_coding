@@ -324,9 +324,13 @@ def check_publication_tips(job, steps):
                 f"origin/main changed before saving the publication receipt for {origin}")
 
 
-def inspect_step(job, step, checked):
+def inspect_step(job, step, checked, *, awaiting=None):
     origin = github_origin(step["origin"])
     before = remote_main(job, origin)
+    if awaiting is not None and before != step["commit"]:
+        # This origin is known to be off the selected tip, even if a
+        # subsequent link check fails. Its pins do not need recovery.
+        awaiting.pop(origin, None)
     require(before in (step["base"], step["commit"]),
             "origin/main advanced. Reconcile the selected commit on the new base")
     for link in step["links"]:
@@ -338,12 +342,12 @@ def inspect_step(job, step, checked):
     return {"origin": origin, "before": before, "selected": step["commit"], "status": "ready"}
 
 
-def inspect_steps(job, steps):
+def inspect_steps(job, steps, *, awaiting=None):
     """Preview each parent against its planned children without changing any ref."""
     checked = {}
     observed = []
     for step in steps:
-        row = inspect_step(job, step, checked)
+        row = inspect_step(job, step, checked, awaiting=awaiting)
         observed.append(row)
         checked[row["origin"]] = step["commit"]
     return observed
@@ -540,7 +544,7 @@ def drain_git_queue(state, inspect, local_ci_only):
     pending_parent_pins = set()
     for job in pending if inspect else _delivery_order(pending):
         plan, pins = pending[job]
-        attempted = []
+        awaiting = {}
         outcome = {"job": job.name, "steps": []}
         try:
             # A prior handoff may have spent time restoring and publishing.
@@ -557,7 +561,12 @@ def drain_git_queue(state, inspect, local_ci_only):
                 for link in step["links"]:
                     require((github_origin(link["origin"]), link["commit"]) not in unconfirmed,
                             "a previous delivery of the selected child has no completion receipt")
-            preview = inspect_steps(job, steps)
+            # Earlier passes may have landed a step without saving a receipt.
+            # If the retry itself loses its first read, leave those exact
+            # tips available. A successful read rules out unlanded steps.
+            if not inspect:
+                awaiting.update((github_origin(step["origin"]), step) for step in steps)
+            preview = inspect_steps(job, steps, awaiting=awaiting)
             if inspect:
                 outcome["steps"] = preview
             else:
@@ -573,7 +582,7 @@ def drain_git_queue(state, inspect, local_ci_only):
                         require(inspect_steps(job, steps) == preview, "publication heads changed during restore")
                     for step, checkout in zip(steps, checkouts):
                         require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
-                        attempted.append(step)
+                        awaiting[github_origin(step["origin"])] = step
                         outcome["steps"].append(publish_step(job, step, checkout))
                 verify_published(job, plan, outcome)
                 check_publication_tips(job, plan["steps"])
@@ -583,8 +592,8 @@ def drain_git_queue(state, inspect, local_ci_only):
             outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__
             # A push can land even if its readback failed. Leave the head
             # available for recovery from the remote on the next cycle.
-            for step in attempted:
-                unconfirmed.add((github_origin(step["origin"]), step["commit"]))
+            for origin, step in awaiting.items():
+                unconfirmed.add((origin, step["commit"]))
                 # A separate job may already have confirmed this child. Other
                 # parents can pin it, but advancing it would prevent readback.
                 pending_parent_pins.update(

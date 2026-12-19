@@ -1504,9 +1504,9 @@ def test_unrelated_origin_cannot_wake_waiting_job_with_same_commit(tmp_path, mon
     calls = []
     original = publish.inspect_steps
 
-    def inspect(job, steps):
+    def inspect(job, steps, **kwargs):
         calls.append(job.name)
-        return original(job, steps)
+        return original(job, steps, **kwargs)
 
     monkeypatch.setattr(publish, "inspect_steps", inspect)
     results = publish.publish_git(state, False, local_ci_only=True)
@@ -1662,3 +1662,124 @@ def test_parent_confirmation_keeps_child_pin_available_for_recovery(tmp_path, mo
     assert pushes == [pinned, primary["commit"], peer["commit"], later]
     assert remote_tips(tmp_path) == (later, primary["commit"])
     assert publish.publish_git(state, False, local_ci_only=True) == []
+
+
+@pytest.mark.parametrize("missing,unreadable", [("child", "selected"), ("parent", "selected"), ("parent", "linked")])
+def test_failed_retry_keeps_exact_tip_for_pending_receipt(tmp_path, monkeypatch, missing, unreadable):
+    child, child_origin, initial = make_repo(tmp_path, "child")
+    parent, parent_origin, base = make_repo(tmp_path, "parent")
+    pinned = change(child, "selected [skip ci]")
+    later = change(child, "later [skip ci]")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{pinned},external/child")
+    run(parent, "commit", "-m", "pin [skip ci]")
+    selected = run(parent, "rev-parse", "HEAD")
+    link = {"path": "external/child", "origin": child_origin, "commit": pinned}
+    state, (first, pin, successor) = stage_ordered(
+        tmp_path,
+        [git_step(child, child_origin, initial, pinned)],
+        [git_step(parent, parent_origin, base, selected, [link])],
+        [git_step(child, child_origin, pinned, later)],
+    )
+    lost = first if missing == "child" else pin
+    real_write, real_remote = publish.write_report, publish.remote_main
+
+    def interrupted(path, data):
+        if path.parent.name == lost:
+            raise OSError("interrupted receipt")
+        real_write(path, data)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "write_report", interrupted)
+        initial_pass = publish.publish_git(state, False, local_ci_only=True)
+    expected = pinned, base if missing == "child" else selected
+    assert remote_tips(tmp_path) == expected
+    assert any(r["job"] == lost and "blocker" in r for r in initial_pass)
+
+    # A second, independent interruption occurs before any new push.
+    def unavailable(job, origin):
+        if job.name == lost and (unreadable == "selected" or origin == child_origin):
+            raise publish.PublicationError("temporary main read failure")
+        return real_remote(job, origin)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "remote_main", unavailable)
+        retry = publish.publish_git(state, False, local_ci_only=True)
+    assert remote_tips(tmp_path) == expected
+    assert {lost, successor} <= {r["job"] for r in retry if "blocker" in r}
+
+    recovered = publish.publish_git(state, False, local_ci_only=True)
+    assert recovered[0]["job"] == lost and recovered[0]["steps"][0]["status"] == "already_published"
+    assert remote_tips(tmp_path) == (later, selected)
+    assert publish.publish_git(state, False, local_ci_only=True) == []
+
+
+@pytest.mark.parametrize("prior", ["base", "other", "selected"])
+def test_retry_reserves_only_an_unconfirmed_parent_pin(tmp_path, monkeypatch, prior):
+    child, child_origin, initial = make_repo(tmp_path, "child")
+    parent, parent_origin, base = make_repo(tmp_path, "parent")
+    peer, peer_origin, start = make_repo(tmp_path, "peer")
+    independent = change(peer, "independent [skip ci]")
+    pinned = change(child, "pinned [skip ci]")
+    later = change(child, "later [skip ci]")
+    run(child, "push", "origin", f"{pinned}:main")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{pinned},external/child")
+    run(parent, "commit", "-m", "pin [skip ci]")
+    selected = run(parent, "rev-parse", "HEAD")
+    link = {"path": "external/child", "origin": child_origin, "commit": pinned}
+    state, (successor, pin, sibling) = stage_ordered(
+        tmp_path, [git_step(child, child_origin, pinned, later)],
+        [git_step(parent, parent_origin, base, selected, [link])],
+        [git_step(peer, peer_origin, start, independent)],
+    )
+    if prior == "selected":
+        run(parent, "push", "origin", "HEAD:main")
+    elif prior == "other":
+        run(parent, "switch", "--detach", base)
+        change(parent, "competing [skip ci]")
+        run(parent, "push", "origin", "HEAD:main")
+    owner = run(tmp_path / "parent.git", "rev-parse", "main")
+    real_read = publish.remote_main
+
+    def lost_child_read(job, origin):
+        if job.name == pin and origin == child_origin:
+            raise publish.PublicationError("child read interrupted")
+        return real_read(job, origin)
+
+    monkeypatch.setattr(publish, "remote_main", lost_child_read)
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert {r["job"] for r in results if "blocker" in r} == (
+        {pin, successor} if prior == "selected" else {pin}
+    )
+    assert remote_tips(tmp_path) == (pinned if prior == "selected" else later, owner)
+    assert run(tmp_path / "peer.git", "rev-parse", "main") == independent
+    assert (state / "git-ready" / sibling / "published.json").is_file()
+
+
+@pytest.mark.parametrize("missing_index", [0, 1])
+def test_failed_retry_holds_the_other_step_of_a_delivered_plan(tmp_path, monkeypatch, missing_index):
+    steps, later = [], []
+    for name in ("first", "second"):
+        repo, origin, base = make_repo(tmp_path, name)
+        tip = change(repo, f"select {name} [skip ci]")
+        steps.append(git_step(repo, origin, base, tip))
+        later.append(git_step(repo, origin, tip, change(repo, f"advance {name} [skip ci]")))
+    state, (pair, a, b) = stage_ordered(tmp_path, steps, [later[0]], [later[1]])
+    # Simulate the interruption after both transports, before recording the pair.
+    for step in steps:
+        run(Path(step["source"]), "push", "origin", step["commit"] + ":main")
+    real_read = publish.remote_main
+
+    def unavailable(job, origin):
+        if job.name == pair and origin == steps[missing_index]["origin"]:
+            raise publish.PublicationError("one main read unavailable")
+        return real_read(job, origin)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "remote_main", unavailable)
+        blocked = publish.publish_git(state, False, local_ci_only=True)
+    assert {r["job"] for r in blocked if "blocker" in r} == {pair, a, b}
+    assert not list((state / "git-ready").glob("*/published.json"))
+    recovered = publish.publish_git(state, False, local_ci_only=True)
+    assert [r["job"] for r in recovered] == [pair, a, b]
+    assert [s["status"] for s in recovered[0]["steps"]] == ["already_published"] * 2
+    assert [r["steps"][0]["after"] for r in recovered[1:]] == [s["commit"] for s in later]

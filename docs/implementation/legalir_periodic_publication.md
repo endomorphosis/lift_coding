@@ -179,6 +179,14 @@ place for the rest of that pass. Other parents can still pin a child
 that already has its own receipt. After the next pass confirms the
 parent, queued child updates can proceed without repeating the push.
 
+A retry can also lose access to a remote before the first push of that
+pass. The runner protects the selected commits it found on `main` and
+those it could not check, including their exact child pins. Once a read
+shows that an origin is still at the base or has moved elsewhere, that
+step no longer reserves its child pins for receipt recovery. Unrelated
+handoffs can continue. Keep the original handoff in place during an
+outage so the runner can finish the receipt when access returns.
+
 ### When another agent publishes during a handoff
 
 Before sending a parent update, the pre-push hook checks the advertised
