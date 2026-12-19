@@ -25,9 +25,17 @@ Keep that worktree and check it with its owner before cleanup.
 Linked status uses Git porcelain v2 records with headers removed and
 rename detection disabled. Each JSON string holds one complete record,
 even when a filename includes a line break. Untracked directories can
-appear as a single entry. The check covers live linked worktrees inside
-the workspace. Registrations for deeper projects, prunable worktrees and
-outside paths remain in the worktree list without this extra status read.
+appear as a single entry. Inside the workspace, this status check covers
+the workspace and its directly registered submodules. Prunable worktrees
+and other registrations outside this scope remain in the worktree list.
+
+With `include_registered_tmp_worktrees` enabled, the publisher also reads
+status for live worktrees under `/tmp` registered to an inventoried store
+with an owned project origin. It checks the worktree's user and verifies
+the Git registration in both directions, its own index and its listed
+HEAD and branch before recording status. It visits registered worktree
+paths only. Standalone repositories, unregistered files and submodules
+inside these temporary worktrees are outside this status check.
 
 A linked checkout can have its own copy of a submodule. The inventory
 reads gitlinks from each confirmed linked index, including staged links
@@ -327,6 +335,8 @@ alongside the separate GitHub and Hugging Face outcomes.
 
 Put `config.json` beside the installed script or pass `--config`. Set
 `workspace`, `hub_state`, `hub_publisher`, and `hub_publisher_sha256`.
+Set `include_registered_tmp_worktrees` to `true` to include verified
+registered `/tmp` worktree status. The default is `false`.
 Set `git_publication_lock` to the absolute path of the existing shared Git
 publisher lock on hosts that already use one. When its owner is active,
 Git jobs stay staged while the Hugging Face queue can proceed.

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import random
 import subprocess
+from tempfile import TemporaryDirectory
 
 import pytest
 
@@ -1372,6 +1373,107 @@ def test_inventory_linked_worktree_stays_in_the_configured_projects(tmp_path, mo
     row, = [r for r in publish.inventory(root) if r["checkout"] == str(source)]
     assert f"worktree {tree}" in row["worktrees"]
     assert not row.get("linked_status") and "unavailable" not in row
+
+
+@pytest.mark.parametrize("setting", [True, False, "true"])
+def test_scheduled_inventory_reads_only_enabled_registered_tmp_worktrees(tmp_path, monkeypatch, setting):
+    import sys
+
+    root, _, tip = make_repo(tmp_path, "project")
+    state = tmp_path / "state"
+    config = tmp_path / "config.json"
+    publish.write_report(config, {"workspace": str(root), "hub_state": str(tmp_path / "hub"),
+        "hub_publisher": str(tmp_path / "unused-uploader.py"), "hub_publisher_sha256": "0" * 64,
+        "include_registered_tmp_worktrees": setting})
+    monkeypatch.setattr(publish, "_configured_hub_queue", lambda *args: [])
+    monkeypatch.setattr(sys, "argv", ["publish.py", "--config", str(config), "--state", str(state), "run", "--inspect"])
+    with TemporaryDirectory(dir="/tmp", prefix="legalir-periodic-worktree-fixture-") as temp:
+        fixture = Path(temp)
+        live, stale = fixture / "live", fixture / "stale"
+        for tree in (live, stale):
+            run(root, "worktree", "add", "--detach", str(tree), tip)
+        stale.rename(fixture / "retired")
+        unrelated, _, _ = make_repo(fixture, "unrelated")
+        source_child, _, child_tip = make_repo(fixture, "nested-project")
+        child = source_child.rename(live / "nested-draft")
+        run(live, "update-index", "--add", "--cacheinfo", f"160000,{child_tip},nested-draft")
+        (live / "draft").write_text("private checkpoint bytes that must stay local\n")
+        index = Path(run(live, "rev-parse", "--absolute-git-dir")) / "index"
+        original = index.read_bytes()
+        git = publish.git
+
+        def bounded(repo, *args, **kwargs):
+            assert repo not in (unrelated, stale, child)
+            if repo == live:
+                assert setting is True
+            return git(repo, *args, **kwargs)
+
+        monkeypatch.setattr(publish, "git", bounded)
+        old_umask = os.umask(0o077)
+        try:
+            publish.main()
+        finally:
+            os.umask(old_umask)
+        report_file, = (state / "runs").glob("*.json")
+        report = publish.read_json(report_file)["git_inventory"]
+        if setting == "true":
+            assert report == {"blocker": "include_registered_tmp_worktrees must be a boolean"}
+            return
+        snapshot = Path(report["path"])
+        row, = publish.read_json(snapshot)
+        assert row["checkout"] == str(root)
+        assert set(f"worktree {tree}" for tree in (live, stale)) <= set(row["worktrees"])
+        assert any(entry.startswith("prunable ") for entry in row["worktrees"])
+        assert index.read_bytes() == original
+        assert b"private checkpoint bytes that must stay local" not in snapshot.read_bytes()
+        assert report["linked_checkouts"] == report["linked_with_changes"] == int(setting)
+        assert report["linked_unavailable"] == 0
+        if setting:
+            assert set(row["linked_status"]) == {str(live)}
+            gitlink, untracked = row["linked_status"][str(live)]
+            assert gitlink.startswith("1 A") and gitlink.endswith(" nested-draft")
+            assert untracked == "? draft"
+        else:
+            assert "linked_status" not in row
+
+
+@pytest.mark.parametrize("fault", ["redirected-index", "advanced-head", "unknown-origin", "foreign-user"])
+def test_registered_tmp_status_requires_current_owned_worktree(tmp_path, monkeypatch, fault):
+    root, _, tip = make_repo(tmp_path, "project")
+    with TemporaryDirectory(dir="/tmp", prefix="legalir-periodic-worktree-fixture-") as temp:
+        tree, peer = Path(temp) / "agent", Path(temp) / "other"
+        for path in (tree, peer):
+            run(root, "worktree", "add", "--detach", str(path), tip)
+        (peer / "draft").write_text("other checkout's private data")
+        if fault == "redirected-index":
+            (tree / ".git").write_bytes((peer / ".git").read_bytes())
+        if fault == "unknown-origin":
+            run(root, "remote", "remove", "origin")
+        if fault == "foreign-user":
+            other_uid = os.getuid() + 1
+            monkeypatch.setattr(os, "getuid", lambda: other_uid)
+        git = publish.git
+        status_reads = []
+
+        def changed(repo, *args, **kwargs):
+            result = git(repo, *args, **kwargs)
+            if repo == tree and "status" in args:
+                status_reads.append(repo)
+                if fault == "advanced-head":
+                    change(tree, "new-tip")
+            return result
+
+        monkeypatch.setattr(publish, "git", changed)
+        row, = publish.inventory(root, include_registered_tmp_worktrees=True)
+        if fault == "unknown-origin":
+            assert "linked_status" not in row and "unavailable" not in row
+        elif fault == "foreign-user":
+            assert row["linked_status"] == {str(tree): None, str(peer): None}
+            assert row["unavailable"] == ["linked_status"]
+        else:
+            assert row["linked_status"] == {str(tree): None, str(peer): ["? draft"]}
+            assert row["unavailable"] == ["linked_status"]
+        assert status_reads == ([tree] if fault == "advanced-head" else [])
 
 
 @pytest.mark.parametrize("name", ["review build", " copy", "second\ncopy", "child\u2028one", "last\n"])

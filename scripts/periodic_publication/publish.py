@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 HOME = Path(__file__).resolve().parent
 CONFIG = HOME / "config.json"
+TEMPORARY_WORKTREE_ROOT = Path("/tmp")
 OID = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 STAGED_REF = "refs/heads/staged-publication"
@@ -673,26 +674,34 @@ def _mark_submodules_unavailable(row, name=None):
         row.setdefault("unreadable_submodules", []).append(name)
 
 
-def _linked_worktrees(workspace, common, checkout, fields):
-    """Select live checkouts within the workspace from Git's NUL-framed records."""
+def _linked_worktrees(workspace, common, checkout, fields, *, workspace_links, temporary_links):
+    """Select allowed registrations from Git's NUL-framed records."""
     selected = {}
     for record in "\0".join(fields).split("\0\0"):
         first, *details = record.split("\0")
         if not first.startswith("worktree ") or "bare" in details:
             continue
         path = Path(first.removeprefix("worktree "))
-        if (path in (common, checkout) or not path.is_relative_to(workspace)
-                or ".git" in path.relative_to(workspace).parts
+        if path.is_relative_to(workspace):
+            root = workspace if workspace_links else None
+        elif temporary_links and path.is_relative_to(TEMPORARY_WORKTREE_ROOT):
+            root = TEMPORARY_WORKTREE_ROOT
+        else:
+            root = None
+        if (root is None or path in (root, common, checkout)
+                or ".git" in path.relative_to(root).parts
                 or any(line == "prunable" or line.startswith("prunable ") for line in details)):
             continue
         selected[path] = details
     return selected
 
 
-def _linked_checkout_owner(path, common):
+def _linked_checkout_owner(path, common, *, temporary=False):
     """Check both directions of the worktree registration, including the private index."""
     require(path.resolve(strict=True) == path and stat.S_ISREG((path / ".git").lstat().st_mode),
             "linked checkout path changed")
+    require(not temporary or path.lstat().st_uid == os.getuid(),
+            "temporary linked checkout belongs to a different user")
     identity = git(path, "rev-parse", "--path-format=absolute", "--git-common-dir",
                    "--show-toplevel", "--absolute-git-dir", "--is-inside-work-tree")
     prefix = f"{common}\n{path}\n"
@@ -731,13 +740,14 @@ def _removed_gitlinks(path, owner):
         return set()
 
 
-def _linked_checkout_status(path, common, details, row):
+def _linked_checkout_status(path, common, details, row, *, temporary=False):
     """Match the listed repository and HEAD before reporting any local edits."""
-    owner = _linked_checkout_owner(path, common)
-    links = _indexed_gitlinks(path) | _removed_gitlinks(path, row)
+    owner = _linked_checkout_owner(path, common, temporary=temporary)
+    links = [] if temporary else sorted(_indexed_gitlinks(path) | _removed_gitlinks(path, row))
     raw = git(path, "-c", "core.fsmonitor=false", "status", "--porcelain=v2", "--branch", "-z",
               "--no-ahead-behind", "--no-renames", "--ignore-submodules=dirty", "--untracked-files=normal")
-    require(_linked_checkout_owner(path, common) == owner, "linked checkout changed during status")
+    require(_linked_checkout_owner(path, common, temporary=temporary) == owner,
+            "linked checkout changed during status")
     fields = raw.rstrip("\0").split("\0")
     head = next((line[5:] for line in details if line.startswith("HEAD ")), "")
     branch = next((line.removeprefix("branch refs/heads/") for line in details
@@ -745,27 +755,30 @@ def _linked_checkout_status(path, common, details, row):
     oid = "(initial)" if head and not head.strip("0") else head
     require(head and f"# branch.oid {oid}" in fields and f"# branch.head {branch}" in fields,
             "linked checkout revision changed")
-    return [field for field in fields if not field.startswith("# ")], sorted(links)
+    return [field for field in fields if not field.startswith("# ")], links
 
 
-def _inventory_linked_status(workspace, common, row):
+def _inventory_linked_status(workspace, common, row, *, workspace_links, temporary_links):
     """Save checkout observations and return gitlinks from confirmed indexes."""
     checkout = Path(row["checkout"])
-    selected = _linked_worktrees(workspace, common, checkout, row["worktrees"])
+    selected = _linked_worktrees(workspace, common, checkout, row["worktrees"],
+                                 workspace_links=workspace_links, temporary_links=temporary_links)
     if not selected:
         return []
     statuses = row["linked_status"] = {}
     children = {}
     for path, details in selected.items():
         try:
-            statuses[str(path)], children[path] = _linked_checkout_status(path, common, details, row)
+            statuses[str(path)], children[path] = _linked_checkout_status(
+                path, common, details, row, temporary=not path.is_relative_to(workspace))
         except (OSError, RuntimeError, PublicationError):
             statuses[str(path)] = None
 
     # An agent can advance a branch or detach the checkout during status.
     try:
         closing = git(checkout, "worktree", "list", "--porcelain", "-z")
-        current = _linked_worktrees(workspace, common, checkout, closing.rstrip("\0").split("\0"))
+        current = _linked_worktrees(workspace, common, checkout, closing.rstrip("\0").split("\0"),
+                                    workspace_links=workspace_links, temporary_links=temporary_links)
     except (OSError, PublicationError):
         current = {}
     for path, details in selected.items():
@@ -776,8 +789,9 @@ def _inventory_linked_status(workspace, common, row):
     return [path / name for path, names in children.items() if statuses[str(path)] is not None for name in names]
 
 
-def inventory(workspace):
+def inventory(workspace, *, include_registered_tmp_worktrees=False):
     """Keep independent observations even if one checkout has an unreadable index."""
+    require(type(include_registered_tmp_worktrees) is bool, "include_registered_tmp_worktrees must be a boolean")
     try:
         workspace = workspace.resolve(strict=True)
     except (OSError, RuntimeError) as error:
@@ -843,8 +857,10 @@ def inventory(workspace):
             except (OSError, PublicationError):
                 row[field] = None
                 row.setdefault("unavailable", []).append(field)
-        if row["origin"] and row["worktrees"] and (owner is None or owner["checkout"] == str(workspace)):
-            for child in _inventory_linked_status(workspace, common, row):
+        workspace_links = owner is None or owner["checkout"] == str(workspace)
+        if row["origin"] and row["worktrees"] and (workspace_links or include_registered_tmp_worktrees):
+            for child in _inventory_linked_status(workspace, common, row, workspace_links=workspace_links,
+                                                  temporary_links=include_registered_tmp_worktrees):
                 indexed_modules.append((child, row))
         try:
             registrations = _inventory_registrations(path, row["local_status"])
@@ -877,8 +893,8 @@ def inventory(workspace):
     return result
 
 
-def save_inventory(state, workspace):
-    repos = inventory(workspace)
+def save_inventory(state, workspace, *, include_registered_tmp_worktrees=False):
+    repos = inventory(workspace, include_registered_tmp_worktrees=include_registered_tmp_worktrees)
     raw = json_bytes(repos)
     sha256 = hashlib.sha256(raw).hexdigest()
     folder = state / "inventories"
@@ -962,7 +978,9 @@ def main():
                 report[name] = [{"status": "queue_unavailable", "blocker": reason}]
                 failed = True
         try:
-            report["git_inventory"] = save_inventory(state, Path(config["workspace"]))
+            report["git_inventory"] = save_inventory(
+                state, Path(config["workspace"]),
+                include_registered_tmp_worktrees=config.get("include_registered_tmp_worktrees", False))
         except (OSError, KeyError, TypeError, ValueError, PublicationError) as error:
             report["git_inventory"] = {"blocker": str(error) if isinstance(error, PublicationError)
                                        else type(error).__name__}
