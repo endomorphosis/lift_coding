@@ -19,7 +19,7 @@ _REPOSITORIES = {
     "Publicus/security-ir-autoencoder": "model",
     "Publicus/ui-ux-ir-autoencoder": "model",
 }
-_PUBLISHER_SHA256 = "d0143fea0a28de8907c050c7bc5b558951e5c3cfa2b86ab476d7c52dd0305d23"
+_PUBLISHER_SHA256 = "97435944f53fb3972d395fb3cc6b4a177084b375ba880bdb5dc0cb7857df94f1"
 _COMMAND_TIMEOUT_SECONDS = 1800
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _REVISION = re.compile(r"[0-9a-f]{40}")
@@ -134,6 +134,10 @@ def _missing_objects(state, files):
     return missing
 
 
+def _file_version(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
 def _inspect_object(path, row):
     """Check pending bytes offline. The uploader checks again on apply."""
     fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
@@ -152,10 +156,11 @@ def _inspect_object(path, row):
             blob.update(block)
             remaining -= len(block)
         after = os.fstat(fd)
-        if (before.st_mtime_ns != after.st_mtime_ns or before.st_ctime_ns != after.st_ctime_ns
-                or after.st_size != before.st_size or not os.path.samestat(after, path.lstat())
+        if (_file_version(before) != _file_version(after)
+                or _file_version(after) != _file_version(path.lstat())
                 or digest.hexdigest() != row["sha256"] or blob.hexdigest() != row["git_blob_sha1"]):
             raise ValueError("staged file differs from the selected artifact")
+        return _file_version(after)
 
 
 def _run_pending_manifest(path, state, publisher, inspect):
@@ -171,8 +176,14 @@ def _run_pending_manifest(path, state, publisher, inspect):
             return dict(result, status="invalid_receipt")
         missing = _missing_objects(state, expected["files"])
         if not missing:
+            checked = []
             for row in expected["files"]:
-                _inspect_object(state / "objects" / row["sha256"], row)
+                artifact = state / "objects" / row["sha256"]
+                checked.append((artifact, _inspect_object(artifact, row)))
+            # Only changes to the selected objects invalidate the handoff.
+            for artifact, version in checked:
+                if _file_version(artifact.lstat()) != version:
+                    return dict(result, status="invalid_staged_input")
     except (OSError, ValueError):
         return dict(result, status="invalid_staged_input")
     if missing:

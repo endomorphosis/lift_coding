@@ -483,9 +483,10 @@ def test_publication_exposes_manifest_after_checks_and_before_dispatch(selection
     verify = publisher._check_bytes
 
     def observe(path, artifact, destination=None):
-        verify(path, artifact, destination)
+        version = verify(path, artifact, destination)
         if path == state / "objects" / row["sha256"]:
             checked.append(manifest.exists())
+        return version
 
     monkeypatch.setattr(publisher, "_check_bytes", observe)
     if mode == "stage":
@@ -503,3 +504,78 @@ def test_publication_exposes_manifest_after_checks_and_before_dispatch(selection
         assert hub.commits == 1
     assert checked and not any(checked)
     assert manifest.read_bytes() == raw
+
+
+@pytest.mark.parametrize('operation', ['stage', 'inspect', 'scheduled'])
+@pytest.mark.parametrize('change', ['unlink', 'replace', 'rewrite', 'unrelated'])
+def test_complete_pending_handoff_at_final_file(selection, monkeypatch, operation, change):
+    """The first checkpoint must still be available after the last Lean file."""
+    from scripts.periodic_publication import hf_publish
+
+    raw, source, checkpoint, state = selection
+    module = source.with_name("Proof.lean")
+    proof = b"theorem holder : True := by trivial\n"
+    module.write_bytes(proof)
+    lean = dict(source=str(module), path="releases/Proof.lean", bytes=len(proof),
+                sha256=hashlib.sha256(proof).hexdigest(), git_blob_sha1=git_blob(proof))
+    raw = json.dumps(dict(json.loads(raw), files=[checkpoint, lean],
+                          repo_id="Publicus/autoformalization-artifacts")).encode()
+    manifest = state / "manifests" / (hashlib.sha256(raw).hexdigest() + ".json")
+    objects = state / "objects"
+    first = objects / checkpoint["sha256"]
+    last = objects / lean["sha256"]
+    if operation != "stage":
+        publisher.stage_manifest(raw, state)
+        source.unlink()
+        module.unlink()
+
+    calls = []
+    original = publisher._check_bytes if operation == "stage" else hf_publish._inspect_object
+
+    def after_read(path, *args, **kwargs):
+        checked = original(path, *args, **kwargs)
+        if path in (first, last):
+            calls.append(path)
+        if path == last:
+            assert first.read_bytes() == PAYLOAD
+            if change == "unlink":
+                first.unlink()
+            elif change == "replace":
+                replacement = state / "replacement"
+                replacement.write_bytes(b"x" * len(PAYLOAD))
+                replacement.replace(first)
+            elif change == "rewrite":
+                first.chmod(0o600)
+                first.write_bytes(b"x" * len(PAYLOAD))
+            else:
+                (objects / hashlib.sha256(b"other").hexdigest()).write_bytes(b"other")
+        return checked
+
+    if operation == "stage":
+        monkeypatch.setattr(publisher, "_check_bytes", after_read)
+        if change == "unrelated":
+            assert publisher.stage_manifest(raw, state)["staged_files"] == 2
+            assert manifest.read_bytes() == raw
+        else:
+            with pytest.raises((ValueError, FileNotFoundError)):
+                publisher.stage_manifest(raw, state)
+            assert not manifest.exists()
+    else:
+        monkeypatch.setattr(hf_publish, "_inspect_object", after_read)
+        dispatched = []
+
+        def local_only(*args, **kwargs):
+            dispatched.append(args)
+            return SimpleNamespace(returncode=1)
+
+        monkeypatch.setattr(hf_publish.subprocess, "run", local_only)
+        result, = hf_publish.run_pending_hub(
+            state, Path(publisher.__file__), inspect=operation == "inspect")
+        if change == "unrelated":
+            assert result["status"] == ("ready" if operation == "inspect" else "apply_unconfirmed")
+            assert len(dispatched) == int(operation == "scheduled")
+        else:
+            assert result["status"] == "invalid_staged_input"
+            assert not dispatched
+        assert manifest.read_bytes() == raw
+    assert calls == [first, last]

@@ -99,6 +99,10 @@ def _seal(path, write):
         _sync_directory(path.parent)
 
 
+def _file_version(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
 def _check_bytes(path, artifact, destination=None):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, 'rb') as source:
@@ -120,18 +124,17 @@ def _check_bytes(path, artifact, destination=None):
         pathname = path.lstat()
         if (count != artifact.size or sha256.hexdigest() != artifact.sha256
                 or git_blob.hexdigest() != artifact.git_blob_sha1
-                or (before.st_dev, before.st_ino, before.st_mtime_ns, before.st_ctime_ns)
-                != (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_ctime_ns)
-                or (after.st_dev, after.st_ino) != (pathname.st_dev, pathname.st_ino)):
+                or _file_version(before) != _file_version(after)
+                or _file_version(after) != _file_version(pathname)):
             raise ValueError(f'artifact bytes or identity changed for {artifact.path}')
+        return _file_version(after)
 
 
 def _stage(objects, artifact, *, destination=None):
     path = objects / artifact.sha256
     if not os.path.lexists(path):
         _seal(path, lambda output: _check_bytes(artifact.source, artifact, destination=output))
-    _check_bytes(path, artifact, destination=destination)
-    return path
+    return path, _check_bytes(path, artifact, destination=destination)
 
 
 def _upload_snapshots(directory, objects, missing):
@@ -193,10 +196,12 @@ def stage_manifest(raw, state):
     repo, _, artifacts = read_manifest(raw)
     digest = hashlib.sha256(raw).hexdigest()
     _, objects, manifests = _prepare_state(state)
-    for row in artifacts:
-        _stage(objects, row)
-    # Another worker can later stage the same object for a different
-    # destination. An incomplete attempt must never become a ready job.
+    checked = [_stage(objects, row) for row in artifacts]
+    # An earlier file can disappear while a large checkpoint is copied.
+    # Recheck the selected names without reading all the weights twice.
+    for path, version in checked:
+        if _file_version(path.lstat()) != version:
+            raise ValueError(f'staged object changed during handoff: {path.name}')
     saved_manifest = _retain_manifest(raw, manifests, digest)
     return {"repo_id": repo, "manifest_sha256": digest, "manifest": str(saved_manifest),
             "staged_files": len(artifacts)}

@@ -87,6 +87,13 @@ A completed entry points to its receipt and immutable Hub revision.
 Inspection and delivery both check pending object bytes against the two
 recorded digests. Both skip payload reads for completed entries.
 
+After the last payload check, staging, inspection and scheduled delivery
+recheck each selected file's identity, size and timestamps. If a checkpoint
+changes while a later module is being read, staging stops before listing
+the new manifest. A pending entry that changes during inspection reports
+`invalid_staged_input`. Keep the originals and retry after resolving the
+mismatch. Other workers can add unrelated files during the check.
+
 Inspection also checks the destination paths accepted by the uploader.
 Use relative UTF-8 paths with single forward slashes. Avoid hidden
 components, dot segments, control characters and the root files
