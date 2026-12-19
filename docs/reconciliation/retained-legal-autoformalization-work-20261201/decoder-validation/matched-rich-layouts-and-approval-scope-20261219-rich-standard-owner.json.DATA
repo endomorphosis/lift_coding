@@ -1,0 +1,141 @@
+{
+  "arm": "aggregate_rich",
+  "captured": {
+    "aggregate_rich-evaluation.json": {
+      "bytes": 220531,
+      "sha256": "12ff7ecd28dbc8e18f348f0fd7af252e0cddf2b0eebe5454afb65e8dcd7d470e"
+    },
+    "aggregate_rich-generation.json": {
+      "bytes": 10064,
+      "sha256": "e6cffb56c2307186a3c54d363899e2ab1f94494e34853f7bae366e9ba643d8cf"
+    },
+    "aggregate_rich-loader.json": {
+      "bytes": 4428,
+      "sha256": "a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f"
+    },
+    "experiment-closeout.json": {
+      "bytes": 92984,
+      "sha256": "bcab1f3096b9f6c60dc0787eb3981d4db4625bc059555c09fcf6fe178fbee42a"
+    }
+  },
+  "child_sha256": "c0388a367564caafef0a5c89fc3dbaa851152156230959f6ca38ab501482c164",
+  "elapsed_seconds": 111.29128017905168,
+  "error": "",
+  "native_lease_absent_after_own_exit": true,
+  "native_lifecycle": {
+    "cleanup_confirmed": true,
+    "descendant_tracking_complete": true,
+    "group_scan_complete": true,
+    "kernel_containment_attested": false,
+    "leader": {
+      "birth_ticks": 118808158,
+      "parent_pid": 1977886,
+      "pid": 1978026,
+      "process_group_id": 1978026,
+      "session_id": 1978026
+    },
+    "leader_reaped": true,
+    "observation_errors": [],
+    "observed_descendants": [],
+    "ownership_is_sampled": true,
+    "parent": {
+      "birth_ticks": 118807720,
+      "pid": 1977886
+    },
+    "readers": {
+      "joined": 2,
+      "started": 2
+    },
+    "remaining_group_members": [],
+    "remaining_tracked_descendants": [],
+    "schema": "native-owned-tool-lifecycle@1",
+    "stdin_writer": {
+      "joined": 0,
+      "started": 0
+    },
+    "workspace": {
+      "device": 66306,
+      "inode": 8972687,
+      "removed": true
+    }
+  },
+  "output_truncated": false,
+  "prior_ordinary_ledger_used": false,
+  "request": {
+    "bytes": 74553,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/request.json",
+    "sha256": "3c78428987b072b15cee59be6dbaa7c349847114b5e13f4008d8f203610beec2"
+  },
+  "resource_observation": {
+    "admission": {
+      "ambient_operation_present": false,
+      "requested_limits": {
+        "cpu_hard_seconds": 180,
+        "cpu_seconds_configured": 180,
+        "cpu_soft_seconds": 180,
+        "file_bytes": 8388608,
+        "input_bytes": 524288,
+        "output_bytes": 2097152,
+        "output_files": 4,
+        "resident_memory_bytes": 3221225472,
+        "rlimit_as_enabled": false,
+        "rlimit_cpu_enabled": true,
+        "rlimit_fsize_enabled": true,
+        "termination_grace_seconds": 0.25,
+        "virtual_memory_bytes": null,
+        "wall_seconds": 180,
+        "workspace_bytes": 8388608,
+        "workspace_depth": 64,
+        "workspace_entries": 1024
+      },
+      "shared_deadline_monotonic": 1188261.554391577
+    },
+    "cause_known": true,
+    "dispatched": true,
+    "effective_limits": {
+      "cpu_hard_seconds": 180,
+      "cpu_seconds_configured": 180,
+      "cpu_soft_seconds": 180,
+      "file_bytes": 8388608,
+      "input_bytes": 524288,
+      "output_bytes": 2097152,
+      "output_files": 4,
+      "resident_memory_bytes": 3221225472,
+      "rlimit_as_enabled": false,
+      "rlimit_cpu_enabled": true,
+      "rlimit_fsize_enabled": true,
+      "termination_grace_seconds": 0.25,
+      "virtual_memory_bytes": null,
+      "wall_seconds": 179.98370133782737,
+      "workspace_bytes": 8388608,
+      "workspace_depth": 64,
+      "workspace_entries": 1024
+    },
+    "limits_basis": "computed from final invocation; not an independent getrlimit measurement",
+    "observed_trigger": "completed",
+    "rss": {
+      "cap_bytes": 3221225472,
+      "current_bytes": 0,
+      "peak_sampled_bytes": 1775546368
+    },
+    "schema": "native-tool-resource-observation/v1",
+    "signal_number": null,
+    "trigger_stage": "process_exit"
+  },
+  "returncode": 0,
+  "schema": "smollm-matched-native-arm-custody/v1",
+  "source_closed": true,
+  "source_drift": [],
+  "source_lease": {
+    "canonical_root": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/source",
+    "cooperative": true,
+    "lock_path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/source/workspace/control-plane/source-leases/source.lock",
+    "mode": "read",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 3.8016121834516525e-05
+  },
+  "stderr": "",
+  "stdout": "{\"monotonic_seconds\": 1188081.903453528, \"process_cpu_seconds\": 0.315654768, \"stage\": \"frozen_signed_restore_enter\"}\n{\"monotonic_seconds\": 1188088.898322031, \"process_cpu_seconds\": 7.296574608, \"stage\": \"frozen_signed_restore_exit\"}\n{\"monotonic_seconds\": 1188088.907377725, \"process_cpu_seconds\": 7.305574528, \"stage\": \"checkpoint_restore_enter\"}\n{\"monotonic_seconds\": 1188095.330117875, \"process_cpu_seconds\": 13.33678304, \"stage\": \"checkpoint_restore_exit\"}\n{\"arm\": \"aggregate_rich\", \"monotonic_seconds\": 1188095.342965968, \"process_cpu_seconds\": 13.337173376, \"stage\": \"source_producer_factory_enter\"}\n{\"arm\": \"aggregate_rich\", \"monotonic_seconds\": 1188099.835476338, \"process_cpu_seconds\": 17.7261188, \"stage\": \"source_producer_factory_exit\"}\n{\"arm\": \"aggregate_rich\", \"monotonic_seconds\": 1188099.83552061, \"process_cpu_seconds\": 17.7261188, \"stage\": \"evaluation_enter\"}\n{\"model_forward_attempt\":[1,0,0,256,256]}\n{\"model_forward_return\":[1,267282567,266958352]}\n{\"model_forward_attempt\":[2,0,256,256,512]}\n{\"model_forward_return\":[2,445993843,445848384]}\n{\"model_forward_attempt\":[3,0,512,256,768]}\n{\"model_forward_return\":[3,527254135,526878816]}\n{\"model_forward_attempt\":[4,0,768,256,1024]}\n{\"model_forward_return\":[4,639963820,639883904]}\n{\"model_forward_attempt\":[5,0,1024,256,1280]}\n{\"model_forward_return\":[5,721385299,720934128]}\n{\"model_forward_attempt\":[6,0,1280,256,1536]}\n{\"model_forward_return\":[6,848178534,847750512]}\n{\"model_forward_attempt\":[7,0,1536,256,1792]}\n{\"model_forward_return\":[7,966037278,965733696]}\n{\"model_forward_attempt\":[8,0,1792,256,2048]}\n{\"model_forward_return\":[8,1075935603,1075653184]}\n{\"model_forward_attempt\":[9,0,2048,256,2304]}\n{\"model_forward_return\":[9,1191760084,1191602480]}\n{\"model_forward_attempt\":[10,0,2304,256,2560]}\n{\"model_forward_return\":[10,1284597307,1284658496]}\n{\"model_forward_attempt\":[11,0,2560,256,2816]}\n{\"model_forward_return\":[11,1398775018,1398365200]}\n{\"model_forward_attempt\":[12,0,2816,256,3072]}\n{\"model_forward_return\":[12,1474394737,1473621824]}\n{\"model_forward_attempt\":[13,0,3072,256,3328]}\n{\"model_forward_return\":[13,1563575630,1563572304]}\n{\"model_forward_attempt\":[14,0,3328,256,3584]}\n{\"model_forward_return\":[14,1712621918,1711448128]}\n{\"model_forward_attempt\":[15,0,3584,256,3840]}\n{\"model_forward_return\":[15,1415197615,1415557168]}\n{\"model_forward_attempt\":[16,1,0,256,256]}\n{\"model_forward_return\":[16,264838920,264927344]}\n{\"model_forward_attempt\":[17,1,256,256,512]}\n{\"model_forward_return\":[17,320002493,319976512]}\n{\"model_forward_attempt\":[18,1,512,256,768]}\n{\"model_forward_return\":[18,375405543,375877584]}\n{\"model_forward_attempt\":[19,1,768,256,1024]}\n{\"model_forward_return\":[19,433979257,433863424]}\n{\"model_forward_attempt\":[20,1,1024,256,1280]}\n{\"model_forward_return\":[20,486616577,485848928]}\n{\"model_forward_attempt\":[21,1,1280,256,1536]}\n{\"model_forward_return\":[21,538390351,538742816]}\n{\"model_forward_attempt\":[22,1,1536,256,1792]}\n{\"model_forward_return\":[22,588900574,588929168]}\n{\"model_forward_attempt\":[23,1,1792,256,2048]}\n{\"model_forward_return\":[23,644448779,643764432]}\n{\"model_forward_attempt\":[24,1,2048,256,2304]}\n{\"model_forward_return\":[24,692981681,692895056]}\n{\"model_forward_attempt\":[25,1,2304,256,2560]}\n{\"model_forward_return\":[25,749807679,748412128]}\n{\"model_forward_attempt\":[26,1,2560,256,2816]}\n{\"model_forward_return\":[26,773691655,773883184]}\n{\"model_forward_attempt\":[27,1,2816,256,3072]}\n{\"model_forward_return\":[27,1679652258,1679495072]}\n{\"model_forward_attempt\":[28,1,3072,256,3328]}\n{\"model_forward_return\":[28,1853589130,1853433600]}\n{\"model_forward_attempt\":[29,1,3328,256,3584]}\n{\"model_forward_return\":[29,1745531903,1745356144]}\n{\"model_forward_attempt\":[30,1,3584,256,3840]}\n{\"model_forward_return\":[30,1409168147,1408549392]}\n{\"model_forward_attempt\":[31,1,3840,256,4096]}\n{\"model_forward_return\":[31,2125307647,2123305136]}\n{\"model_forward_attempt\":[32,2,0,256,256]}\n{\"model_forward_return\":[32,266663499,265855136]}\n{\"model_forward_attempt\":[33,2,256,256,512]}\n{\"model_forward_return\":[33,325421506,324970128]}\n{\"model_forward_attempt\":[34,2,512,256,768]}\n{\"model_forward_return\":[34,383798530,383302432]}\n{\"model_forward_attempt\":[35,2,768,256,1024]}\n{\"model_forward_return\":[35,435392912,434928128]}\n{\"model_forward_attempt\":[36,2,1024,256,1280]}\n{\"model_forward_return\":[36,487348867,485362128]}\n{\"model_forward_attempt\":[37,2,1280,256,1536]}\n{\"model_forward_return\":[37,545249615,545771440]}\n{\"model_forward_attempt\":[38,2,1536,256,1792]}\n{\"model_forward_return\":[38,586633839,586928928]}\n{\"model_forward_attempt\":[39,2,1792,256,2048]}\n{\"model_forward_return\":[39,639902339,639700752]}\n{\"model_forward_attempt\":[40,2,2048,256,2304]}\n{\"model_forward_return\":[40,689539658,689892016]}\n{\"model_forward_attempt\":[41,2,2304,256,2560]}\n{\"model_forward_return\":[41,742082326,741721664]}\n{\"model_forward_attempt\":[42,2,2560,256,2816]}\n{\"model_forward_return\":[42,773819680,772908432]}\n{\"model_forward_attempt\":[43,2,2816,256,3072]}\n{\"model_forward_return\":[43,1678301237,1677367840]}\n{\"model_forward_attempt\":[44,2,3072,27,3099]}\n{\"model_forward_return\":[44,207880060,207928416]}\n{\"model_forward_attempt\":[45,2,3099,1,3100]}\n{\"model_forward_return\":[45,126453037,126985120]}\n{\"model_forward_attempt\":[46,2,3100,1,3101]}\n{\"model_forward_return\":[46,129585188,129003024]}\n{\"model_forward_attempt\":[47,2,3101,1,3102]}\n{\"model_forward_return\":[47,132957837,132966496]}\n{\"model_forward_attempt\":[48,2,3102,1,3103]}\n{\"model_forward_return\":[48,129208207,129966528]}\n{\"model_forward_attempt\":[49,2,3103,1,3104]}\n{\"model_forward_return\":[49,128084993,127986528]}\n{\"model_forward_attempt\":[50,2,3104,1,3105]}\n{\"model_forward_return\":[50,134324271,134003152]}\n{\"model_forward_attempt\":[51,2,3105,1,3106]}\n{\"model_forward_return\":[51,131193384,130978944]}\n{\"model_forward_attempt\":[52,2,3106,1,3107]}\n{\"model_forward_return\":[52,130967045,130978848]}\n{\"model_forward_attempt\":[53,2,3107,1,3108]}\n{\"model_forward_return\":[53,125225887,124975824]}\n{\"model_forward_attempt\":[54,2,3108,1,3109]}\n{\"model_forward_return\":[54,133090737,133000656]}\n{\"model_forward_attempt\":[55,2,3109,1,3110]}\n{\"model_forward_return\":[55,131025078,130955296]}\n{\"model_forward_attempt\":[56,2,3110,1,3111]}\n{\"model_forward_return\":[56,131412219,131958640]}\n{\"model_forward_attempt\":[57,2,3111,1,3112]}\n{\"model_forward_return\":[57,126534655,126775264]}\n{\"model_forward_attempt\":[58,2,3112,1,3113]}\n{\"model_forward_return\":[58,130855189,130999936]}\n{\"model_forward_attempt\":[59,2,3113,1,3114]}\n{\"model_forward_return\":[59,129675574,129948096]}\n{\"arm\": \"aggregate_rich\", \"forward_count\": 59, \"monotonic_seconds\": 1188190.863643245, \"process_cpu_seconds\": 108.025473296, \"returned_model_forwards\": 59, \"stage\": \"evaluation_exit\"}\n{\"arm_completed\": \"aggregate_rich\", \"emitted_tokens\": 16, \"forward_calls\": 59, \"forward_returns\": 59, \"generation_completed\": true, \"output_artifacts\": {\"evaluation\": {\"bytes\": 220531, \"sha256\": \"12ff7ecd28dbc8e18f348f0fd7af252e0cddf2b0eebe5454afb65e8dcd7d470e\"}, \"generation\": {\"bytes\": 10064, \"sha256\": \"e6cffb56c2307186a3c54d363899e2ab1f94494e34853f7bae366e9ba643d8cf\"}, \"loader\": {\"bytes\": 4428, \"sha256\": \"a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f\"}}}\n",
+  "termination_reason": "completed",
+  "workspace_cleaned": true
+}

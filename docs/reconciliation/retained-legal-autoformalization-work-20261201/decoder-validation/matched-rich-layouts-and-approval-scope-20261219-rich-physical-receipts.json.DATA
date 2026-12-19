@@ -1,0 +1,266 @@
+{
+  "arms": {
+    "field-layouts": {
+      "context": {
+        "context_record_population_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+        "rich_payload_sha256": "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26"
+      },
+      "input_frame_lengths": [
+        4471,
+        4482,
+        3391
+      ],
+      "profile": "llama-chatml-field-layouts/v1",
+      "verified_metrics": {
+        "context_guard_checks": 90,
+        "emitted_tokens": 11,
+        "evaluation_process_cpu_seconds": 93.03090096,
+        "evaluation_wall_seconds": 93.53578763711266,
+        "forward_calls": 55,
+        "forward_returns": 55,
+        "full_nine_payload_exact": 0,
+        "outcomes": {
+          "abstained": 0,
+          "complete": 0,
+          "error": 0,
+          "incomplete": 3,
+          "invalid": 0,
+          "unsupported": 0
+        },
+        "owner_wall_seconds": 111.34437997196801,
+        "peak_sampled_rss_bytes": 1744175104,
+        "reports": {
+          "child": {
+            "bytes": 96405,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/experiment-closeout.json",
+            "sha256": "0c83fdc85ca21648a296cdae161f1b860f8aaa99de4003ffd5ce14b5aea4da98"
+          },
+          "evaluation": {
+            "bytes": 220519,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/aggregate_rich-evaluation.json",
+            "sha256": "4bdb5e3da2a0030ddbdf6828dbc1466b2a20e7dc709952f3cacd3bb2a123ef4d"
+          },
+          "generation": {
+            "bytes": 10051,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/aggregate_rich-generation.json",
+            "sha256": "5fb51d1bb493616d05e56606ba0c1432344a682367ba8682c152c83d8dca4a18"
+          },
+          "loader": {
+            "bytes": 4428,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/aggregate_rich-loader.json",
+            "sha256": "a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f"
+          },
+          "owner": {
+            "bytes": 11853,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/owner-closeout.json",
+            "sha256": "577a3919ae3255187daa09560824212f7f904e62d5095b09433d18c4e0644058"
+          },
+          "request": {
+            "bytes": 74560,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/request.json",
+            "sha256": "823cce972895de13cc324d4b6143a1cc1ad338045ecd6f4cdf0d82ecefa1a53e"
+          }
+        },
+        "row_attribution": "exact_ordered_receipt_join",
+        "row_forward_geometry": [
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "445169c211b5a5865c13b7f5187be09a4545235e94bb57c6745d64bc9d5aac5d",
+            "frame_token_count": 4471,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "physical_decode_calls": 0,
+            "physical_prefill_calls": 15
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "1216a187b7b17cbf4122a1e010237b7ed947b5ea4ae348563556289fe918d863",
+            "frame_token_count": 4482,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "physical_decode_calls": 0,
+            "physical_prefill_calls": 16
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "2d71075378affa1a6861c9b4462ee0f4860e0a12d5edcbd445fe40477cdb828d",
+            "frame_token_count": 3391,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "physical_decode_calls": 10,
+            "physical_prefill_calls": 14
+          }
+        ],
+        "rows": [
+          {
+            "emitted_tokens": 0,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 0,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 11,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          }
+        ]
+      }
+    },
+    "standard": {
+      "context": {
+        "context_record_population_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+        "rich_payload_sha256": "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26"
+      },
+      "input_frame_lengths": [
+        4179,
+        4190,
+        3099
+      ],
+      "profile": "chatml-complete-legal-ir/v1",
+      "verified_metrics": {
+        "context_guard_checks": 99,
+        "emitted_tokens": 16,
+        "evaluation_process_cpu_seconds": 90.299354496,
+        "evaluation_wall_seconds": 91.02777864621021,
+        "forward_calls": 59,
+        "forward_returns": 59,
+        "full_nine_payload_exact": 0,
+        "outcomes": {
+          "abstained": 0,
+          "complete": 0,
+          "error": 0,
+          "incomplete": 3,
+          "invalid": 0,
+          "unsupported": 0
+        },
+        "owner_wall_seconds": 111.29128017905168,
+        "peak_sampled_rss_bytes": 1775546368,
+        "reports": {
+          "child": {
+            "bytes": 92984,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/experiment-closeout.json",
+            "sha256": "bcab1f3096b9f6c60dc0787eb3981d4db4625bc059555c09fcf6fe178fbee42a"
+          },
+          "evaluation": {
+            "bytes": 220531,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/aggregate_rich-evaluation.json",
+            "sha256": "12ff7ecd28dbc8e18f348f0fd7af252e0cddf2b0eebe5454afb65e8dcd7d470e"
+          },
+          "generation": {
+            "bytes": 10064,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/aggregate_rich-generation.json",
+            "sha256": "e6cffb56c2307186a3c54d363899e2ab1f94494e34853f7bae366e9ba643d8cf"
+          },
+          "loader": {
+            "bytes": 4428,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/aggregate_rich-loader.json",
+            "sha256": "a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f"
+          },
+          "owner": {
+            "bytes": 12232,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/owner-closeout.json",
+            "sha256": "f0375de0d708c65597c45d3f5f9915213c1e8418104953a87e8183bdb6e126d1"
+          },
+          "request": {
+            "bytes": 74553,
+            "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/request.json",
+            "sha256": "3c78428987b072b15cee59be6dbaa7c349847114b5e13f4008d8f203610beec2"
+          }
+        },
+        "row_attribution": "exact_ordered_receipt_join",
+        "row_forward_geometry": [
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "ccac9b89072c88ba30a2d2a5f9534b8bb3a515707f1476df31f7b3fea9744600",
+            "frame_token_count": 4179,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "physical_decode_calls": 0,
+            "physical_prefill_calls": 15
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "719a45d1f3e4b5de6dda13ba6eeaface1d99d8fc668ca96de5489210897c28a4",
+            "frame_token_count": 4190,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "physical_decode_calls": 0,
+            "physical_prefill_calls": 16
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "a665740985c94716c0f9f7a785137b8ed9f877932a882be66d1af88538b297fb",
+            "frame_token_count": 3099,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "physical_decode_calls": 15,
+            "physical_prefill_calls": 13
+          }
+        ],
+        "rows": [
+          {
+            "emitted_tokens": 0,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 0,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 16,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          }
+        ]
+      }
+    }
+  },
+  "independent_statutory_quality_evaluated": false,
+  "no_new_training": true,
+  "only_prompt_layout_variable": true,
+  "same_declared_full_context": true,
+  "schema": "managed-llama-two-rich-layouts-native-readback/v1",
+  "selected": {
+    "bytes": 3912,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/paired-rich-selection.json",
+    "sha256": "7818f0bfe0781a450d4e29429634203b57083ed29f59ed716dc94be0944e71e6"
+  },
+  "source_epoch": "f21640fb83eae7d5959b87a3fe8bac208f995be9",
+  "verified_vendor_import": {
+    "checkpoint_source_commit": "f21640fb83eae7d5959b87a3fe8bac208f995be9",
+    "forward_count_before_comparison": 0,
+    "historical_vendor_pair": {
+      "bytes": 3329,
+      "path": "/home/barberb/codex-recovery/2026-12-16/smollm-pair-81ec6fb0-data-yfbf9sjS/pair-v03-reserved/prepared-pair.json",
+      "sha256": "df55e2daa9893adbe1402679ef25dbdbc5aa9447ba44dcef25efbdd2c78c3c4e"
+    },
+    "import_observation": {
+      "bytes": 147848,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/child-observation.json",
+      "sha256": "2e8ce000ddae902ec0946599362e6f9c52352f3dc59ebadeac1225b751ffe457"
+    },
+    "import_owner": {
+      "bytes": 6599,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/owner-closeout.json",
+      "sha256": "bf3ff557f4c39063bdaa6324d05d63868e19195f58632629dfdbbaa36108bfa5"
+    },
+    "optimizer_steps": 0,
+    "pair": {
+      "bytes": 3393,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/prepared-pair.json",
+      "sha256": "077f124bfb8c4949ae2f4fdca2021905daf1fda4f5c2515cbbe5ccb7493794c9"
+    },
+    "shared_vendor_receipt": {
+      "bytes": 3297,
+      "path": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-Smollm-assets-v01/attempt/asset-receipt.json",
+      "sha256": "330fea1cffadfcc0ab0c683695d6216211256dddcac78851b759e5f93734e036"
+    },
+    "source_role_count": 233
+  }
+}

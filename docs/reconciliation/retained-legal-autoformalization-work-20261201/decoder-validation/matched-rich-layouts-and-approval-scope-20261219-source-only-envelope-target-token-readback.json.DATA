@@ -1,0 +1,415 @@
+{
+  "complete_targets": {
+    "fixture:rich-mixed-q/unit-1": {
+      "body_plus_terminal_eos_tokens": 2005,
+      "body_tokens": 2004,
+      "bytes": 5383,
+      "sha256": "50ee6d90be14ceaddcb5c66e6a7226b201eb7139ae998460e77bcc64e572b819",
+      "top_level_fields": [
+        "argument_roles",
+        "assumptions",
+        "cross_references",
+        "definition_uses",
+        "governing_context",
+        "interpretation_id",
+        "profile",
+        "source_binding",
+        "typed_expression"
+      ]
+    },
+    "fixture:rich-mixed-q/unit-2": {
+      "body_plus_terminal_eos_tokens": 2480,
+      "body_tokens": 2479,
+      "bytes": 6917,
+      "sha256": "653b8679f2cb17887e299ffea3eff7c2388580cb9a1394a6df22c46b91daa132",
+      "top_level_fields": [
+        "argument_roles",
+        "assumptions",
+        "cross_references",
+        "definition_uses",
+        "governing_context",
+        "interpretation_id",
+        "profile",
+        "source_binding",
+        "typed_expression"
+      ]
+    },
+    "fixture:rich-mixed-q/unit-3": {
+      "body_plus_terminal_eos_tokens": 3137,
+      "body_tokens": 3136,
+      "bytes": 8925,
+      "sha256": "fddb4798a9fbfc019cd4206fe1dd668b581b70879ae283a3158b22c382b49d4d",
+      "top_level_fields": [
+        "argument_roles",
+        "assumptions",
+        "cross_references",
+        "definition_uses",
+        "governing_context",
+        "interpretation_id",
+        "profile",
+        "source_binding",
+        "typed_expression"
+      ]
+    }
+  },
+  "frozen_operands": {
+    "bytes": 3890315,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/reviewed-fixture-closed-role-v02/fresh-current-fictional-operands-v04/manifest.json",
+    "sha256": "0f46327db81a5fe6f1e3c75b3f613e893ce641e99457c8d8387758ae06beb371"
+  },
+  "generation_policy": {
+    "envelope": {
+      "conditioning_profile": "chatml-complete-legal-ir/v1",
+      "generation_profile": "builtin-llama-json-envelope-kv/v1",
+      "max_generation_seconds": 20.0,
+      "schema": "reviewed-decoder-generation-policy/v1"
+    },
+    "standard": {
+      "conditioning_profile": "chatml-complete-legal-ir/v1",
+      "generation_profile": "builtin-llama-bounded-prefill-kv/v1",
+      "max_generation_seconds": 20.0,
+      "schema": "reviewed-decoder-generation-policy/v1"
+    }
+  },
+  "legal_or_semantic_interpretation": false,
+  "model_imported_or_executed": false,
+  "parent_verified_result": {
+    "bytes": 21561,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/actual-managed-standard-versus-json-envelope-retry-v03.json",
+    "sha256": "7b166341cb15227714e6ba09881e1258afa38ca2aa1889465848d45d360cd34c"
+  },
+  "saved_artifacts": {
+    "envelope": {
+      "generation": {
+        "bytes": 8850,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/source_only/source_only-generation.json",
+        "sha256": "a3499a263a90808110c2979a9038337e585b52fa185eeefe6a8044f14dc8aadc"
+      },
+      "request": {
+        "bytes": 74521,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/source_only/request.json",
+        "sha256": "9fd9ba7e68d2faf4aa7a23a221c84036e66ddcdca95c334fb2f8862afe60d521"
+      },
+      "terminal": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/actual-managed-source-only.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "standard": {
+      "generation": {
+        "bytes": 8391,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/source_only-generation.json",
+        "sha256": "e650f6de68b1234e7062cf12ce1132945aee68645dc0fb3a2bd3bc5236486cf3"
+      },
+      "request": {
+        "bytes": 74523,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/source_only/request.json",
+        "sha256": "ecef02a1b22659ee9213e9516e01f229fbfb77fd8fa8b22c083d0358d0f3aecf"
+      },
+      "terminal": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/standard/actual-managed-source-only.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "schema": "saved-smollm-paired-fictional-offline-tokenizer-readback/v1",
+  "token_limit": 3500,
+  "tokenizer": {
+    "bytes": 2104556,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/vendor-import/tokenizer.json",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "tokenizer_call_contract": "Rust backend encode without special tokens, padding, or truncation; decode without stripping special tokens. Removed only the saved initial BOS and final EOS before matching body bytes.",
+  "tokenizers_version": "0.23.3",
+  "traces": {
+    "envelope": {
+      "fixture:rich-mixed-q/unit-1": {
+        "assistant_placeholder_occurrence_count": 0,
+        "body_bytes": 334,
+        "body_sha256": "6397b861b27b6b88c6999181400638fe6dc282c13bf385bf0b68f7b043b3c437",
+        "body_tokens": 106,
+        "body_tokens_divided_by_full_target_length": 0.05289421157684631,
+        "emitted_tokens_including_terminal_eos_if_present": 106,
+        "exact_target_matching_prefix_bytes": 21,
+        "exact_target_matching_prefix_tokens": 0,
+        "field_progress": {
+          "closed_top_level_object": false,
+          "complete_expected_top_level_values": [],
+          "complete_items_in_partial_array": 5,
+          "complete_top_level_values": [],
+          "completed_items_per_complete_array": {},
+          "completed_top_level_values_equal_to_target": [],
+          "first_key": "argument_roles",
+          "partial_key": "argument_roles",
+          "partial_key_text": "",
+          "unique_complete_items_in_partial_array": 1
+        },
+        "first_target_divergence_ids": [
+          39428,
+          107
+        ],
+        "longest_contiguous_repeated_token_motif": {
+          "motif_ids": [
+            39428,
+            311,
+            25535,
+            23131,
+            42,
+            5130,
+            29,
+            35781,
+            29,
+            97,
+            14460,
+            1245,
+            25535,
+            7428,
+            79,
+            32196,
+            24885
+          ],
+          "motif_text": "{\"id\":\"fixture:rich-mixed-q\",\"name\":\"argument_roles\"},",
+          "motif_token_count": 17,
+          "repeat_count": 5,
+          "start_token_index": 7,
+          "total_tokens": 85
+        },
+        "observed_full_trace_tokens_including_bos_if_present": 107,
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos",
+        "source_text_echo_exact": false,
+        "terminal_eos": false
+      },
+      "fixture:rich-mixed-q/unit-2": {
+        "assistant_placeholder_occurrence_count": 10,
+        "body_bytes": 339,
+        "body_sha256": "b778361dfa1dd6dd8d073150758458f4a05afd00103ce697cfbd0ab25444a27d",
+        "body_tokens": 102,
+        "body_tokens_divided_by_full_target_length": 0.041145623235175476,
+        "emitted_tokens_including_terminal_eos_if_present": 102,
+        "exact_target_matching_prefix_bytes": 21,
+        "exact_target_matching_prefix_tokens": 0,
+        "field_progress": {
+          "closed_top_level_object": false,
+          "complete_expected_top_level_values": [
+            "argument_roles",
+            "assumptions",
+            "cross_references",
+            "definition_uses"
+          ],
+          "complete_top_level_values": [
+            "argument_roles",
+            "assumptions",
+            "cross_references",
+            "definition_uses"
+          ],
+          "completed_items_per_complete_array": {
+            "argument_roles": 2,
+            "assumptions": 1,
+            "cross_references": 1,
+            "definition_uses": 1
+          },
+          "completed_top_level_values_equal_to_target": [],
+          "first_key": "argument_roles",
+          "partial_key": null,
+          "partial_key_text": "\"govern"
+        },
+        "first_target_divergence_ids": [
+          39428,
+          107
+        ],
+        "longest_contiguous_repeated_token_motif": null,
+        "observed_full_trace_tokens_including_bos_if_present": 103,
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos",
+        "source_text_echo_exact": false,
+        "terminal_eos": false
+      },
+      "fixture:rich-mixed-q/unit-3": {
+        "assistant_placeholder_occurrence_count": 10,
+        "body_bytes": 343,
+        "body_sha256": "789a701392d3a5d3f7e1f215fe9d76aa1b32704cdfbc8d7dcc3018207c4a2cf4",
+        "body_tokens": 104,
+        "body_tokens_divided_by_full_target_length": 0.03316326530612245,
+        "emitted_tokens_including_terminal_eos_if_present": 104,
+        "exact_target_matching_prefix_bytes": 21,
+        "exact_target_matching_prefix_tokens": 0,
+        "field_progress": {
+          "closed_top_level_object": false,
+          "complete_expected_top_level_values": [
+            "argument_roles",
+            "assumptions",
+            "cross_references",
+            "definition_uses"
+          ],
+          "complete_top_level_values": [
+            "argument_roles",
+            "assumptions",
+            "cross_references",
+            "definition_uses"
+          ],
+          "completed_items_per_complete_array": {
+            "argument_roles": 2,
+            "assumptions": 1,
+            "cross_references": 1,
+            "definition_uses": 1
+          },
+          "completed_top_level_values_equal_to_target": [],
+          "first_key": "argument_roles",
+          "partial_key": null,
+          "partial_key_text": "\"governing_"
+        },
+        "first_target_divergence_ids": [
+          39428,
+          107
+        ],
+        "longest_contiguous_repeated_token_motif": null,
+        "observed_full_trace_tokens_including_bos_if_present": 105,
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos",
+        "source_text_echo_exact": false,
+        "terminal_eos": false
+      }
+    },
+    "standard": {
+      "fixture:rich-mixed-q/unit-1": {
+        "assistant_placeholder_occurrence_count": 0,
+        "body_bytes": 242,
+        "body_sha256": "d08f16bca0161d4c272c41b4059fda29a57e8f1e1bbcf293d727ebce437dd3f7",
+        "body_tokens": 105,
+        "body_tokens_divided_by_full_target_length": 0.05239520958083832,
+        "emitted_tokens_including_terminal_eos_if_present": 105,
+        "exact_target_matching_prefix_bytes": 1,
+        "exact_target_matching_prefix_tokens": 0,
+        "field_progress": {
+          "closed_top_level_object": false,
+          "complete_expected_top_level_values": [],
+          "complete_nested_keys_in_partial_value": [
+            "governing_edition",
+            "instrument_id",
+            "jurisdiction",
+            "legal_as_of_utc"
+          ],
+          "complete_top_level_values": [],
+          "completed_items_per_complete_array": {},
+          "completed_top_level_values_equal_to_target": [],
+          "first_key": "governing_context",
+          "incomplete_nested_key": "valid_from_utc",
+          "partial_key": "governing_context",
+          "partial_key_text": ""
+        },
+        "first_target_divergence_ids": [
+          39428,
+          107
+        ],
+        "longest_contiguous_repeated_token_motif": null,
+        "observed_full_trace_tokens_including_bos_if_present": 106,
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos",
+        "source_text_echo_exact": false,
+        "terminal_eos": false
+      },
+      "fixture:rich-mixed-q/unit-2": {
+        "assistant_placeholder_occurrence_count": 0,
+        "body_bytes": 120,
+        "body_sha256": "2ee5c3064003aa0c5ae5e7b7f87fe896d6d7bc06d285bd54ad686f5d27bd5c7c",
+        "body_tokens": 26,
+        "body_tokens_divided_by_full_target_length": 0.010488100040338847,
+        "emitted_tokens_including_terminal_eos_if_present": 27,
+        "exact_target_matching_prefix_bytes": 1,
+        "exact_target_matching_prefix_tokens": 0,
+        "field_progress": {
+          "closed_top_level_object": true,
+          "complete_expected_top_level_values": [],
+          "complete_top_level_values": [
+            "source_text"
+          ],
+          "completed_items_per_complete_array": {},
+          "completed_top_level_values_equal_to_target": [],
+          "first_key": "source_text",
+          "partial_key": null,
+          "partial_key_text": ""
+        },
+        "first_target_divergence_ids": [
+          39428,
+          107
+        ],
+        "longest_contiguous_repeated_token_motif": null,
+        "observed_full_trace_tokens_including_bos_if_present": 28,
+        "outcome": "invalid",
+        "reason": "invalid_complete_norm_json",
+        "source_text_echo_exact": true,
+        "terminal_eos": true
+      },
+      "fixture:rich-mixed-q/unit-3": {
+        "assistant_placeholder_occurrence_count": 0,
+        "body_bytes": 238,
+        "body_sha256": "971294c94f05d9ae74d48f0358c981b4687af0cd1dc549c6a77e5bd07a0d5043",
+        "body_tokens": 101,
+        "body_tokens_divided_by_full_target_length": 0.03220663265306122,
+        "emitted_tokens_including_terminal_eos_if_present": 101,
+        "exact_target_matching_prefix_bytes": 1,
+        "exact_target_matching_prefix_tokens": 0,
+        "field_progress": {
+          "closed_top_level_object": false,
+          "complete_expected_top_level_values": [],
+          "complete_nested_keys_in_partial_value": [
+            "governing_edition",
+            "instrument_id",
+            "jurisdiction",
+            "legal_as_of_utc"
+          ],
+          "complete_top_level_values": [],
+          "completed_items_per_complete_array": {},
+          "completed_top_level_values_equal_to_target": [],
+          "first_key": "governing_context",
+          "incomplete_nested_key": "valid_from_utc",
+          "partial_key": "governing_context",
+          "partial_key_text": ""
+        },
+        "first_target_divergence_ids": [
+          39428,
+          107
+        ],
+        "longest_contiguous_repeated_token_motif": null,
+        "observed_full_trace_tokens_including_bos_if_present": 102,
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos",
+        "source_text_echo_exact": false,
+        "terminal_eos": false
+      }
+    }
+  },
+  "within_arm_common_prefix": {
+    "envelope": {
+      "unit-1 and unit-2": {
+        "exact_common_body_byte_prefix": 21,
+        "exact_common_body_token_prefix": 8
+      },
+      "unit-1 and unit-3": {
+        "exact_common_body_byte_prefix": 21,
+        "exact_common_body_token_prefix": 8
+      },
+      "unit-2 and unit-3": {
+        "exact_common_body_byte_prefix": 339,
+        "exact_common_body_token_prefix": 102
+      }
+    },
+    "standard": {
+      "unit-1 and unit-2": {
+        "exact_common_body_byte_prefix": 5,
+        "exact_common_body_token_prefix": 3
+      },
+      "unit-1 and unit-3": {
+        "exact_common_body_byte_prefix": 238,
+        "exact_common_body_token_prefix": 101
+      },
+      "unit-2 and unit-3": {
+        "exact_common_body_byte_prefix": 5,
+        "exact_common_body_token_prefix": 3
+      }
+    }
+  }
+}

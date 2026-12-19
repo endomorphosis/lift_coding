@@ -1,0 +1,338 @@
+{
+  "approval_scope_baseline_failures": 26,
+  "approval_scope_tests": 1455,
+  "base": "9ce5f8e875d57d58ebf598fe28a795935219a201",
+  "candidate_blobs": {
+    "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": "39229674cfc019be533f2e9751d72b8528820605",
+    "ipfs_datasets_py/logic/legal_ir/canonical_explicit_qualifiers.py": "435dfd28c5814781bc19ff97888b0640f6285b8f",
+    "scripts/ops/legal_ir/hammer_leanstral_rollout_gate.py": "59b64edff0799d3057fc40d26b15f70490657248",
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": "7053981de7ba7a0fcc78bb7240d04b7c63f249f1",
+    "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py": "96a37c1570aed98e47713e545c2ec801a28a075d",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py": "d9b7ed19d1d3a8afb014c4ac015574a493e5173c"
+  },
+  "decoder_replay_condition_edges": [
+    "field-layouts_context",
+    "rich_layout",
+    "source_only_layout",
+    "standard_context"
+  ],
+  "exact_execution_roles": {
+    "approval_scope": 137,
+    "decoder_readback": 62,
+    "semantic_family": 95
+  },
+  "four_panel_saved_observations": {
+    "rich::field-layouts": {
+      "emitted_tokens": 11,
+      "evaluation_process_cpu_seconds": 93.03090096,
+      "evaluation_wall_seconds": 93.53578763711266,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 3,
+        "invalid": 0,
+        "unsupported": 0
+      },
+      "profile_input_frame_tokens": [
+        4471,
+        4482,
+        3391
+      ],
+      "rows": [
+        {
+          "emitted_tokens": 0,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 0,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 11,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        }
+      ]
+    },
+    "rich::standard": {
+      "emitted_tokens": 16,
+      "evaluation_process_cpu_seconds": 90.299354496,
+      "evaluation_wall_seconds": 91.02777864621021,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 3,
+        "invalid": 0,
+        "unsupported": 0
+      },
+      "profile_input_frame_tokens": [
+        4179,
+        4190,
+        3099
+      ],
+      "rows": [
+        {
+          "emitted_tokens": 0,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 0,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 16,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        }
+      ]
+    },
+    "source_only::field-layouts": {
+      "emitted_tokens": 224,
+      "evaluation_process_cpu_seconds": 51.31917379200001,
+      "evaluation_wall_seconds": 53.39108718489297,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 2,
+        "invalid": 1,
+        "unsupported": 0
+      },
+      "profile_input_frame_tokens": null,
+      "rows": [
+        {
+          "emitted_tokens": 97,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 99,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 28,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "outcome": "invalid",
+          "reason": "invalid_complete_norm_json"
+        }
+      ]
+    },
+    "source_only::standard": {
+      "emitted_tokens": 256,
+      "evaluation_process_cpu_seconds": 49.000929856,
+      "evaluation_wall_seconds": 51.37294314522296,
+      "full_nine_payload_exact": 0,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 2,
+        "invalid": 1,
+        "unsupported": 0
+      },
+      "profile_input_frame_tokens": null,
+      "rows": [
+        {
+          "emitted_tokens": 115,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        {
+          "emitted_tokens": 27,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "outcome": "invalid",
+          "reason": "invalid_complete_norm_json"
+        },
+        {
+          "emitted_tokens": 114,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        }
+      ]
+    }
+  },
+  "prior_source_only_envelope_token_lengths": {
+    "fixture:rich-mixed-q/unit-1": {
+      "body_plus_terminal_eos_tokens": 2005,
+      "body_tokens": 2004,
+      "bytes": 5383,
+      "sha256": "50ee6d90be14ceaddcb5c66e6a7226b201eb7139ae998460e77bcc64e572b819",
+      "top_level_fields": [
+        "argument_roles",
+        "assumptions",
+        "cross_references",
+        "definition_uses",
+        "governing_context",
+        "interpretation_id",
+        "profile",
+        "source_binding",
+        "typed_expression"
+      ]
+    },
+    "fixture:rich-mixed-q/unit-2": {
+      "body_plus_terminal_eos_tokens": 2480,
+      "body_tokens": 2479,
+      "bytes": 6917,
+      "sha256": "653b8679f2cb17887e299ffea3eff7c2388580cb9a1394a6df22c46b91daa132",
+      "top_level_fields": [
+        "argument_roles",
+        "assumptions",
+        "cross_references",
+        "definition_uses",
+        "governing_context",
+        "interpretation_id",
+        "profile",
+        "source_binding",
+        "typed_expression"
+      ]
+    },
+    "fixture:rich-mixed-q/unit-3": {
+      "body_plus_terminal_eos_tokens": 3137,
+      "body_tokens": 3136,
+      "bytes": 8925,
+      "sha256": "fddb4798a9fbfc019cd4206fe1dd668b581b70879ae283a3158b22c382b49d4d",
+      "top_level_fields": [
+        "argument_roles",
+        "assumptions",
+        "cross_references",
+        "definition_uses",
+        "governing_context",
+        "interpretation_id",
+        "profile",
+        "source_binding",
+        "typed_expression"
+      ]
+    }
+  },
+  "schema": "legalir-matched-four-decoder-panels-and-admission-evidence/v1",
+  "selected_archived_reports": {
+    "approval-scope-green.xml": {
+      "bytes": 287414,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-approval-scope-fidelity-PuKOtw8T/green.xml",
+      "sha256": "796c5f6c012ca10e64cfc2e015fc8698a54659cdf13758ab85565e113c246fab"
+    },
+    "approval-scope-red.xml": {
+      "bytes": 51726,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-approval-scope-fidelity-PuKOtw8T/red.xml",
+      "sha256": "7ed306690b7184c5716d8ba5481543c4f9ff4914eb17caaf205601c763676248"
+    },
+    "baseline-omission-decision.json": {
+      "bytes": 15688,
+      "path": "/home/barberb/codex-recovery/2026-12-16/semantic-accepted-family-roster-HK83fIGi/baseline-omitted-low-family-evidence.decision.json",
+      "sha256": "5df47b8c2b562f5e4d5c6a1f21fd0f2edc4f5788ed560084a91530ab2b19a378"
+    },
+    "corrected-omission-decision.json": {
+      "bytes": 15744,
+      "path": "/home/barberb/codex-recovery/2026-12-16/semantic-accepted-family-roster-HK83fIGi/candidate-omitted-low-family-evidence.decision.json",
+      "sha256": "26eaf42e13f0b8c46f8c2ee75586c7d16d951d465125e5b7deb88faf4eb8c93e"
+    },
+    "current-four-panel-readback.json": {
+      "bytes": 175749,
+      "path": "/home/barberb/codex-recovery/2026-12-16/verified-rich-layout-four-panels-X5p4uuut/current-peer/actual-four-panel-current-saved-comparison.json",
+      "sha256": "78627450a10473abf19b552998461e861fd35a25b3f7ecd8fcd6ea578ebda49f"
+    },
+    "rich-field-layouts-child.json": {
+      "bytes": 96405,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/experiment-closeout.json",
+      "sha256": "0c83fdc85ca21648a296cdae161f1b860f8aaa99de4003ffd5ce14b5aea4da98"
+    },
+    "rich-field-layouts-evaluation.json": {
+      "bytes": 220519,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/aggregate_rich-evaluation.json",
+      "sha256": "4bdb5e3da2a0030ddbdf6828dbc1466b2a20e7dc709952f3cacd3bb2a123ef4d"
+    },
+    "rich-field-layouts-generation.json": {
+      "bytes": 10051,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/aggregate_rich-generation.json",
+      "sha256": "5fb51d1bb493616d05e56606ba0c1432344a682367ba8682c152c83d8dca4a18"
+    },
+    "rich-field-layouts-owner.json": {
+      "bytes": 11853,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/owner-closeout.json",
+      "sha256": "577a3919ae3255187daa09560824212f7f904e62d5095b09433d18c4e0644058"
+    },
+    "rich-field-layouts-request.json": {
+      "bytes": 74560,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/field-layouts/aggregate_rich/request.json",
+      "sha256": "823cce972895de13cc324d4b6143a1cc1ad338045ecd6f4cdf0d82ecefa1a53e"
+    },
+    "rich-physical-receipts.json": {
+      "bytes": 11736,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/actual-matched-rich-observation.json",
+      "sha256": "15b9ec084191c69f55a4ae217c39ccfd94fd21787aa25a296ed531f38588f90e"
+    },
+    "rich-standard-child.json": {
+      "bytes": 92984,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/experiment-closeout.json",
+      "sha256": "bcab1f3096b9f6c60dc0787eb3981d4db4625bc059555c09fcf6fe178fbee42a"
+    },
+    "rich-standard-evaluation.json": {
+      "bytes": 220531,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/aggregate_rich-evaluation.json",
+      "sha256": "12ff7ecd28dbc8e18f348f0fd7af252e0cddf2b0eebe5454afb65e8dcd7d470e"
+    },
+    "rich-standard-generation.json": {
+      "bytes": 10064,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/aggregate_rich-generation.json",
+      "sha256": "e6cffb56c2307186a3c54d363899e2ab1f94494e34853f7bae366e9ba643d8cf"
+    },
+    "rich-standard-owner.json": {
+      "bytes": 12232,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/owner-closeout.json",
+      "sha256": "f0375de0d708c65597c45d3f5f9915213c1e8418104953a87e8183bdb6e126d1"
+    },
+    "rich-standard-request.json": {
+      "bytes": 74553,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/standard/aggregate_rich/request.json",
+      "sha256": "3c78428987b072b15cee59be6dbaa7c349847114b5e13f4008d8f203610beec2"
+    },
+    "semantic-family-green.xml": {
+      "bytes": 49539,
+      "path": "/home/barberb/codex-recovery/2026-12-16/semantic-accepted-family-roster-HK83fIGi/green.xml",
+      "sha256": "110d0eb9ed281b34373a80a74ed21db176a0c370ac3abe7eda9e278386dbef84"
+    },
+    "semantic-family-red.xml": {
+      "bytes": 54556,
+      "path": "/home/barberb/codex-recovery/2026-12-16/semantic-accepted-family-roster-HK83fIGi/red.xml",
+      "sha256": "bc32f22b857e67b413ec2591f9093c317ef34e6975fdcdf9d850bc72e71167ca"
+    },
+    "source-only-envelope-target-token-readback.json": {
+      "bytes": 15626,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-proof-boundary-mVkzSbYn/smollm-saved-tokenizer-readback-LHhfVkEW/actual-smollm-paired-fictional-offline-tokenizer-shape-v01.json",
+      "sha256": "bff88bace01da2d6cf7509ab1612b8f7954a2bfc994845061b1b435458ca03a3"
+    },
+    "source_only-field-layouts-evaluation.json": {
+      "bytes": 64345,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v04/field-layouts/source_only/source_only-evaluation.json",
+      "sha256": "c55637d313b55890aac21e24b8955669d84a81b32c86b4c3474661a168085688"
+    },
+    "source_only-standard-evaluation.json": {
+      "bytes": 64337,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/comparison-v03/standard/source_only/source_only-evaluation.json",
+      "sha256": "81648aa7b4f8d6c12bb67d1f4ea9a701b2ebd81cbeb57ef661ac71dc53710b14"
+    }
+  },
+  "semantic_family_baseline_failures": 5,
+  "semantic_family_tests": 224,
+  "training_or_statutory_admission_performed": false
+}
