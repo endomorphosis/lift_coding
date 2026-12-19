@@ -627,6 +627,82 @@ def _mark_submodules_unavailable(row, name=None):
         row.setdefault("unreadable_submodules", []).append(name)
 
 
+def _linked_worktrees(workspace, common, checkout, fields):
+    """Select live checkouts within the workspace from Git's NUL-framed records."""
+    selected = {}
+    for record in "\0".join(fields).split("\0\0"):
+        first, *details = record.split("\0")
+        if not first.startswith("worktree ") or "bare" in details:
+            continue
+        path = Path(first.removeprefix("worktree "))
+        if (path in (common, checkout) or not path.is_relative_to(workspace)
+                or ".git" in path.relative_to(workspace).parts
+                or any(line == "prunable" or line.startswith("prunable ") for line in details)):
+            continue
+        selected[path] = details
+    return selected
+
+
+def _linked_checkout_owner(path, common):
+    """Check both directions of the worktree registration, including the private index."""
+    require(path.resolve(strict=True) == path and stat.S_ISREG((path / ".git").lstat().st_mode),
+            "linked checkout path changed")
+    identity = git(path, "rev-parse", "--path-format=absolute", "--git-common-dir",
+                   "--show-toplevel", "--absolute-git-dir", "--is-inside-work-tree")
+    prefix = f"{common}\n{path}\n"
+    require(identity.startswith(prefix) and identity.endswith("\ntrue"),
+            "linked checkout belongs to another repository")
+    admin = Path(identity.removeprefix(prefix).removesuffix("\ntrue"))
+    require(admin.parent == common / "worktrees" and admin.resolve(strict=True) == admin,
+            "expected a per-worktree Git directory")
+    with open_record(admin / "gitdir") as stream:
+        marker = os.fsdecode(stream.read().removesuffix(b"\n"))
+    require(Path(os.path.normpath(admin / marker)) == path / ".git",
+            "worktree index belongs to another checkout")
+    return admin
+
+
+def _linked_checkout_status(path, common, details):
+    """Match the listed repository and HEAD before reporting any local edits."""
+    owner = _linked_checkout_owner(path, common)
+    raw = git(path, "-c", "core.fsmonitor=false", "status", "--porcelain=v2", "--branch", "-z",
+              "--no-ahead-behind", "--no-renames", "--ignore-submodules=dirty", "--untracked-files=normal")
+    require(_linked_checkout_owner(path, common) == owner, "linked checkout changed during status")
+    fields = raw.rstrip("\0").split("\0")
+    head = next((line[5:] for line in details if line.startswith("HEAD ")), "")
+    branch = next((line.removeprefix("branch refs/heads/") for line in details
+                   if line.startswith("branch refs/heads/")), "(detached)")
+    oid = "(initial)" if head and not head.strip("0") else head
+    require(head and f"# branch.oid {oid}" in fields and f"# branch.head {branch}" in fields,
+            "linked checkout revision changed")
+    return [field for field in fields if not field.startswith("# ")]
+
+
+def _inventory_linked_status(workspace, common, row):
+    checkout = Path(row["checkout"])
+    selected = _linked_worktrees(workspace, common, checkout, row["worktrees"])
+    if not selected:
+        return
+    statuses = row["linked_status"] = {}
+    for path, details in selected.items():
+        try:
+            statuses[str(path)] = _linked_checkout_status(path, common, details)
+        except (OSError, RuntimeError, PublicationError):
+            statuses[str(path)] = None
+
+    # An agent can advance a branch or detach the checkout during status.
+    try:
+        closing = git(checkout, "worktree", "list", "--porcelain", "-z")
+        current = _linked_worktrees(workspace, common, checkout, closing.rstrip("\0").split("\0"))
+    except (OSError, PublicationError):
+        current = {}
+    for path, details in selected.items():
+        if current.get(path) != details:
+            statuses[str(path)] = None
+    if current != selected or None in statuses.values():
+        row.setdefault("unavailable", []).append("linked_status")
+
+
 def inventory(workspace):
     """Keep independent observations even if one checkout has an unreadable index."""
     try:
@@ -678,6 +754,8 @@ def inventory(workspace):
             except (OSError, PublicationError):
                 row[field] = None
                 row.setdefault("unavailable", []).append(field)
+        if row["origin"] and row["worktrees"] and (owner is None or owner["checkout"] == str(workspace)):
+            _inventory_linked_status(workspace, common, row)
         try:
             registrations = _inventory_registrations(path, row["local_status"])
         except (OSError, PublicationError):
@@ -707,7 +785,11 @@ def save_inventory(state, workspace):
     if not path.exists():
         write_report(path, repos)
     require(digest(path) == sha256, "stored Git inventory differs from the observed snapshot")
+    linked = [entries for repo in repos for entries in repo.get("linked_status", {}).values()]
     return {"path": str(path), "sha256": sha256, "repository_stores": len(repos),
+            "linked_checkouts": len(linked),
+            "linked_with_changes": sum(bool(entries) for entries in linked),
+            "linked_unavailable": linked.count(None),
             "owned_origins": len({repo["origin"] for repo in repos if repo["origin"]}),
             "incomplete_stores": sum("unavailable" in repo for repo in repos),
             "branch_refs": sum(len(repo["branches"] or ()) for repo in repos),

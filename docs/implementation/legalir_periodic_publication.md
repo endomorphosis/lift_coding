@@ -14,6 +14,25 @@ a space and the exact name under `refs/heads/`. Worktree entries preserve
 Git's porcelain fields, including paths that contain line breaks. Use
 the JSON array boundaries and preserve whitespace inside each value.
 
+For the workspace and its directly registered submodules with project
+origins, check `linked_checkouts`, `linked_with_changes` and
+`linked_unavailable` in the run summary. Each corresponding
+`linked_status` entry maps a checkout path to its Git status records.
+An empty list means Git reported no edits. A null value means the
+publisher could not verify the checkout, its index or its revision.
+Keep that worktree and check it with its owner before cleanup.
+
+Linked status uses Git porcelain v2 records with headers removed and
+rename detection disabled. Each JSON string holds one complete record,
+even when a filename includes a line break. Untracked directories can
+appear as a single entry. The check covers live linked worktrees inside
+the workspace. Registrations for deeper projects, prunable worktrees and
+outside paths remain in the worktree list without this extra status read.
+
+The inventory keeps status information locally. It neither stages files
+nor backs up uncommitted content. Preserve unfinished files privately and
+stage a qualified Git bundle before retiring the checkout.
+
 If `incomplete_stores` is positive, inspect the affected rows' `unavailable`
 lists. A failed branch, worktree or status read has a null value. An
 unreadable registration can leave part of the submodule tree unobserved.
