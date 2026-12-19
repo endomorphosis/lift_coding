@@ -341,3 +341,90 @@ def test_sibling_lean_sources_and_compiled_artifacts_share_a_directory(selection
     result = publisher.reconcile(data, state, api=Hub(), add_operation=dict, apply=True)
     assert [file['path'] for file in result['files']] == paths
     assert result['manifest_sha256'] == hashlib.sha256(data).hexdigest()
+
+
+@pytest.mark.parametrize("phase", ["inspect", "parent", "reply"])
+@pytest.mark.parametrize("invalid", [None, "main", "a" * 39, "g" * 40, "0" * 40])
+def test_publication_needs_a_fixed_revision(selection, phase, invalid):
+    """A moving name can return the expected payload while losing its commit."""
+    class UnpinnedHub(Hub):
+        def create_commit(self, *args, **kwargs):
+            actual = super().create_commit(*args, **kwargs)
+            if phase == "reply":
+                self.revisions[invalid] = self.revisions[actual.oid]
+                return SimpleNamespace(oid=invalid)
+            return actual
+
+    hub = UnpinnedHub()
+    if phase != "reply":
+        hub.revisions[invalid] = hub.revisions[BASE]
+        hub.tip = invalid
+    with pytest.raises(ValueError, match="revision"):
+        reconcile(selection, hub, apply=phase != "inspect")
+
+    _, source, _, state = selection
+    if phase == "reply":
+        assert hub.commits == 1 and hub.lookups == [(BASE, False)]
+        assert not list(state.glob("*.json"))
+        source.unlink()
+        assert reconcile(selection, hub)["revision"] == NEXT
+        assert hub.commits == 1
+    else:
+        assert not hub.lookups and hub.commits == 0
+        assert not state.exists()
+
+
+@pytest.mark.parametrize("value", [None, "false", 0, 1])
+def test_publication_needs_explicit_visibility(selection, value):
+    hub = Hub(private=value)
+    with pytest.raises(ValueError, match="visibility"):
+        reconcile(selection, hub)
+    assert not hub.lookups and hub.commits == 0
+    assert not selection[3].exists()
+
+
+@pytest.mark.parametrize("change", [
+    "reformatted", "revision-repeated", "size-repeated", "integer-visibility", "float-bytes", "link",
+])
+def test_publication_retry_checks_retained_receipt(selection, change):
+    hub = Hub()
+    first = reconcile(selection, hub)
+    _, source, _, state = selection
+    record = state / f'{first["manifest_sha256"]}-{NEXT}.json'
+    saved = record.read_text()
+    record.unlink()
+    if change == "link":
+        worker = source.with_name("worker-receipt.json")
+        worker.write_text(saved)
+        record.symlink_to(worker)
+    else:
+        edited = {
+            "reformatted": json.dumps(first, indent=2),
+            "revision-repeated": '{"revision": "stale", ' + saved[1:],
+            "size-repeated": saved.replace('"bytes":', '"bytes": 0, "bytes":'),
+            "integer-visibility": saved.replace('"anonymous_verification": true', '"anonymous_verification": 1'),
+            "float-bytes": saved.replace(f'"bytes": {len(PAYLOAD)}', f'"bytes": {len(PAYLOAD)}.0'),
+        }[change]
+        assert edited != saved
+        record.write_text(edited)
+    before = record.read_bytes()
+    source.unlink()
+    if change == "reformatted":
+        assert reconcile(selection, hub) == first
+    else:
+        with pytest.raises((ValueError, OSError)):
+            reconcile(selection, hub)
+    assert hub.commits == 1 and record.read_bytes() == before
+
+
+def test_publication_stage_requires_its_own_retained_manifest(selection):
+    raw, source, _, state = selection
+    worker = source.with_name("worker-manifest.json")
+    worker.write_bytes(raw)
+    records = state / "manifests"
+    records.mkdir(parents=True)
+    retained = records / f"{hashlib.sha256(raw).hexdigest()}.json"
+    retained.symlink_to(worker)
+    with pytest.raises((ValueError, OSError)):
+        publisher.stage_manifest(raw, state)
+    assert retained.is_symlink() and worker.read_bytes() == raw

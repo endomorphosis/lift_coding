@@ -307,3 +307,18 @@ def test_periodic_destination_preflight_keeps_peer_delivery(state, publisher, ta
         ("ready", "published", "already_published") if valid else ("invalid_staged_input",) * 3)
     calls = (state / "calls").read_text().splitlines()
     assert sorted(calls) == sorted([peer.stem, selected] if valid else [peer.stem])
+
+
+@pytest.mark.parametrize("revision", ["main", "b" * 39, "0" * 40, _REVISION])
+def test_periodic_receipt_requires_a_commit_revision(state, publisher, revision):
+    manifest, data, _ = stage(state)
+    archived = receipt(state, manifest, data)
+    saved = json.loads(archived.read_bytes())
+    archived.unlink()
+    destination = state / f"{manifest.stem}-{revision}.json"
+    destination.write_text(json.dumps(dict(saved, revision=revision)))
+    expected = "already_published" if revision == _REVISION else "invalid_receipt"
+    for inspect in (True, False):
+        result, = hf_publish.run_pending_hub(state, publisher, inspect=inspect)
+        assert result["status"] == expected
+    assert not (state / "calls").exists()

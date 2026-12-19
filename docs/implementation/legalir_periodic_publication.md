@@ -75,6 +75,19 @@ the uploader removes the copies and keeps the durable originals. A retry
 checks the remote revision again before sending anything. Duplicate or
 unexpected file listings cannot confirm a release.
 
+The uploader requires a complete commit ID for the current Hub revision
+and a definite public or private repository status. It uses that commit
+as the expected parent. If the Hub accepts a commit but its response
+lacks a complete revision, the uploader leaves the handoff unconfirmed.
+Keep the manifest and staged bytes. On retry, the uploader checks the
+current revision for each selected file and can finish without sending
+the same content again.
+
+Saved manifests and receipts must be regular files in the durable store.
+A symbolic link to a worker's copy can break when the checkout closes.
+A retry accepts a reformatted receipt only when all fields, values and
+JSON types agree.
+
 Workers should use distinct destination prefixes for new results and
 retain the pinned manifest for retries. If a run reports
 `invalid_staged_input` or `invalid_receipt`, compare the record with

@@ -149,6 +149,21 @@ def _upload_snapshots(directory, objects, missing):
         copies[row.sha256] = identity
 
 
+def _retained_record(path):
+    """Read the durable record itself, including on a retry after a worker exits."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        before = os.fstat(fd)
+        if not stat.S_ISREG(before.st_mode):
+            raise ValueError('expected a regular publication record')
+        raw = stream.read()
+        after = path.lstat()
+        if (len(raw) != before.st_size or not os.path.samestat(before, after)
+                or before.st_mtime_ns != after.st_mtime_ns or before.st_ctime_ns != after.st_ctime_ns):
+            raise ValueError('publication record changed during read')
+        return raw
+
+
 def _retain_manifest(raw, state, digest):
     state = state.resolve()
     if state.is_relative_to('/tmp'):
@@ -163,7 +178,7 @@ def _retain_manifest(raw, state, digest):
     _sync_directory(state)
     saved_manifest = manifests / f'{digest}.json'
     _seal(saved_manifest, lambda output: output.write(raw))
-    if saved_manifest.read_bytes() != raw:
+    if _retained_record(saved_manifest) != raw:
         raise ValueError('saved publication manifest has different bytes')
     return state, objects, saved_manifest
 
@@ -203,11 +218,21 @@ def _remote_state(api, repo, repo_type, revision, artifacts, *, anonymous):
     return missing
 
 
+def _hub_revision(value):
+    """Require the immutable commit ID used in the parent check and receipt."""
+    if type(value) is not str or not re.fullmatch(r'[0-9a-f]{40}', value) or value == '0' * 40:
+        raise ValueError('expected a full Hub commit revision')
+    return value
+
+
 def reconcile(raw, state, *, api, add_operation, apply=False):
     repo, repo_type, artifacts = read_manifest(raw)
     info = api.repo_info(repo, repo_type=repo_type, revision='main')
-    revision = info.sha
-    anonymous = not info.private
+    revision = _hub_revision(getattr(info, 'sha', None))
+    private = getattr(info, 'private', None)
+    if type(private) is not bool:
+        raise ValueError('expected explicit Hub repository visibility')
+    anonymous = not private
     missing = _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous)
     digest = hashlib.sha256(raw).hexdigest()
     if not apply:
@@ -222,7 +247,7 @@ def reconcile(raw, state, *, api, add_operation, apply=False):
                           for row in missing]
             commit = api.create_commit(repo, repo_type=repo_type, revision='main', parent_commit=revision,
                                        operations=operations, commit_message=f'Preserve artifacts {digest[:12]}')
-            revision = commit.oid
+            revision = _hub_revision(getattr(commit, 'oid', None))
         if _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous):
             raise ValueError('publication did not contain every manifest entry')
     receipt = {'repo_id': repo, 'repo_type': repo_type, 'revision': revision, 'manifest_sha256': digest,
@@ -230,8 +255,15 @@ def reconcile(raw, state, *, api, add_operation, apply=False):
                    {'path': row.path, 'bytes': row.size, 'sha256': row.sha256, 'git_blob_sha1': row.git_blob_sha1}
                    for row in artifacts]}
     receipt_path = state / f'{digest}-{revision}.json'
-    _seal(receipt_path, lambda output: output.write((json.dumps(receipt, sort_keys=True) + '\n').encode()))
-    if json.loads(receipt_path.read_bytes()) != receipt:
+    encoded = json.dumps(receipt, sort_keys=True)
+    _seal(receipt_path, lambda output: output.write((encoded + '\n').encode()))
+    # Accept reformatting, but preserve JSON types and reject duplicate members.
+    try:
+        saved = json.loads(_retained_record(receipt_path), object_pairs_hook=_unique_fields)
+        matches = json.dumps(saved, sort_keys=True, allow_nan=False) == encoded
+    except RecursionError as error:
+        raise ValueError('publication record is too deeply nested') from error
+    if not matches:
         raise ValueError(f'publication receipt conflicts at {receipt_path}')
     return receipt
 

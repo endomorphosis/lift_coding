@@ -19,7 +19,7 @@ _REPOSITORIES = {
     "Publicus/security-ir-autoencoder": "model",
     "Publicus/ui-ux-ir-autoencoder": "model",
 }
-_PUBLISHER_SHA256 = "ef7008a25d28143881e0fda282877049505466bfe7011331d2a8d23c31cd5684"
+_PUBLISHER_SHA256 = "f8e54cd3d4ac90ebfab11e856caeb97c9508fbdadf128fef6c970bce9900a1a8"
 _COMMAND_TIMEOUT_SECONDS = 1800
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _REVISION = re.compile(r"[0-9a-f]{40}")
@@ -108,7 +108,7 @@ def _receipt(state, expected):
         revision = path.stem.removeprefix(digest + "-")
         try:
             data = _record(_regular_bytes(path))
-            if (type(data) is dict and _REVISION.fullmatch(revision)
+            if (type(data) is dict and _REVISION.fullmatch(revision) and revision != "0" * 40
                     and data.keys() == expected.keys() | {"revision", "anonymous_verification"}
                     and type(data["anonymous_verification"]) is bool
                     and data["revision"] == revision
