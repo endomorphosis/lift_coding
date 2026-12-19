@@ -858,12 +858,43 @@ def _linked_checkout_status(path, common, details, row, *, temporary=False):
     return [field for field in fields if not field.startswith("# ")], links, (owner, version)
 
 
+_INVENTORY_COMMANDS = {
+    "branches": ("for-each-ref", "--format=%(objectname) %(refname:lstrip=2)", "refs/heads"),
+    "worktrees": ("worktree", "list", "--porcelain", "-z"),
+    "local_status": ("status", "--porcelain", "--ignore-submodules=dirty", "--untracked-files=normal"),
+}
+
+
+def _inventory_records(path, field):
+    try:
+        raw = git(path, *_INVENTORY_COMMANDS[field])
+    except (OSError, PublicationError):
+        return None
+    # Other Unicode line separators can appear inside a ref or a path.
+    if field == "worktrees":
+        return raw.rstrip("\0").split("\0") if raw else []
+    return raw.split("\n") if raw else []
+
+
+def _recheck_inventory_records(row, field):
+    """Keep the opening observation and identify an unstable recovery list."""
+    closing = _inventory_records(Path(row["checkout"]), field)
+    if closing != row[field]:
+        row.setdefault("unavailable", []).append(field)
+        row["closing_" + field] = closing
+    return closing
+
+
 def _inventory_linked_status(workspace, common, row, *, workspace_links, temporary_links):
     """Save checkout observations and return gitlinks from confirmed indexes."""
     checkout = Path(row["checkout"])
-    selected = _linked_worktrees(workspace, common, checkout, row["worktrees"],
-                                 workspace_links=workspace_links, temporary_links=temporary_links)
+    selected = {}
+    if row["origin"]:
+        selected = _linked_worktrees(workspace, common, checkout, row["worktrees"],
+                                     workspace_links=workspace_links, temporary_links=temporary_links)
     if not selected:
+        # The first registration can appear while the main checkout is read.
+        _recheck_inventory_records(row, "worktrees")
         return []
     statuses = row["linked_status"] = {}
     children, indexes = {}, {}
@@ -875,12 +906,9 @@ def _inventory_linked_status(workspace, common, row, *, workspace_links, tempora
             statuses[str(path)] = None
 
     # An agent can advance a branch or detach the checkout during status.
-    try:
-        closing = git(checkout, "worktree", "list", "--porcelain", "-z")
-        current = _linked_worktrees(workspace, common, checkout, closing.rstrip("\0").split("\0"),
-                                    workspace_links=workspace_links, temporary_links=temporary_links)
-    except (OSError, PublicationError):
-        current = {}
+    closing = _recheck_inventory_records(row, "worktrees")
+    current = _linked_worktrees(workspace, common, checkout, closing or [],
+                                workspace_links=workspace_links, temporary_links=temporary_links)
     for path, details in selected.items():
         if current.get(path) != details:
             statuses[str(path)] = None
@@ -952,27 +980,10 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nest
             row["origin"] = None
 
         opening = _checkout_snapshot(path)
-        for field, command in (
-            ("branches", ("for-each-ref", "--format=%(objectname) %(refname:lstrip=2)", "refs/heads")),
-            ("worktrees", ("worktree", "list", "--porcelain", "-z")),
-            ("local_status", ("status", "--porcelain", "--ignore-submodules=dirty", "--untracked-files=normal")),
-        ):
-            try:
-                raw = git(path, *command)
-                # Git frames worktree paths with NUL. The other two commands
-                # use LF, which is the only line break to split here.
-                if field == "worktrees":
-                    row[field] = raw.rstrip("\0").split("\0") if raw else []
-                else:
-                    row[field] = raw.split("\n") if raw else []
-            except (OSError, PublicationError):
-                row[field] = None
+        for field in _INVENTORY_COMMANDS:
+            row[field] = _inventory_records(path, field)
+            if row[field] is None:
                 row.setdefault("unavailable", []).append(field)
-        workspace_links = include_nested_project_worktrees or owner is None or owner["checkout"] == str(workspace)
-        if row["origin"] and row["worktrees"] and (workspace_links or include_registered_tmp_worktrees):
-            for child in _inventory_linked_status(workspace, common, row, workspace_links=workspace_links,
-                                                  temporary_links=include_registered_tmp_worktrees):
-                indexed_modules.append((child, row))
         try:
             registrations = _inventory_registrations(path, row["local_status"])
         except (OSError, PublicationError):
@@ -989,6 +1000,13 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nest
             if unregistered:
                 _mark_submodules_unavailable(row)
         removed = _removed_gitlinks(path, row).difference(registrations)
+        if row["worktrees"] is not None:
+            workspace_links = include_nested_project_worktrees or owner is None or owner["checkout"] == str(workspace)
+            for child in _inventory_linked_status(workspace, common, row, workspace_links=workspace_links,
+                                                  temporary_links=include_registered_tmp_worktrees):
+                indexed_modules.append((child, row))
+        if row["branches"] is not None:
+            _recheck_inventory_records(row, "branches")
         if opening is None or _checkout_snapshot(path) != opening:
             # Preserve independent registrations and refs. Staged paths
             # and local status require a stable HEAD and index.

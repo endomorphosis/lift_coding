@@ -1308,7 +1308,20 @@ def test_inventory_linked_worktree_failure_keeps_other_observations(tmp_path, mo
     if fault in {"moved", "foreign"}:
         assert not observed
     assert report["incomplete_stores"] == 1
-    assert row["unavailable"] == ["linked_status"]
+    if fault in {"new-head", "different-branch"}:
+        expected = row["worktrees"].copy()
+        index = expected.index(f"worktree {tree}")
+        if fault == "different-branch":
+            expected[index + 2] = "branch refs/heads/peer"
+            assert row["closing_branches"] == [f"{tip} main", f"{tip} peer"]
+            assert row["unavailable"] == ["worktrees", "linked_status", "branches"]
+        else:
+            expected[index + 1] = "HEAD " + run(tree, "rev-parse", "HEAD")
+            assert "closing_branches" not in row
+            assert row["unavailable"] == ["worktrees", "linked_status"]
+        assert row["closing_worktrees"] == expected
+    else:
+        assert row["unavailable"] == ["linked_status"]
     assert row["linked_status"] == {str(tree): None, str(peer): ["? draft"]}
     assert report["linked_checkouts"] == 2
     assert report["linked_with_changes"] == report["linked_unavailable"] == 1
@@ -1472,7 +1485,13 @@ def test_registered_tmp_status_requires_current_owned_worktree(tmp_path, monkeyp
             assert row["unavailable"] == ["linked_status"]
         else:
             assert row["linked_status"] == {str(tree): None, str(peer): ["? draft"]}
-            assert row["unavailable"] == ["linked_status"]
+            if fault == "advanced-head":
+                expected = row["worktrees"].copy()
+                expected[expected.index(f"worktree {tree}") + 1] = "HEAD " + run(tree, "rev-parse", "HEAD")
+                assert row["closing_worktrees"] == expected
+                assert row["unavailable"] == ["worktrees", "linked_status"]
+            else:
+                assert row["unavailable"] == ["linked_status"]
         assert status_reads == ([tree] if fault == "advanced-head" else [])
 
 
@@ -3043,3 +3062,124 @@ def test_status_and_deleted_child_refer_to_the_same_primary_revision(tmp_path, m
     else:
         assert before["local_status"] and "unavailable" not in before
         assert rows[str(child)]["branches"] == [f"{child_tip} main"]
+
+
+@pytest.mark.parametrize("nested", [False, True])
+@pytest.mark.parametrize("event", ["stable", "advance", "created", "deleted", "closing-error"])
+def test_inventory_rechecks_other_branches_before_calling_the_store_complete(
+        tmp_path, monkeypatch, nested, event):
+    root, _, _ = make_repo(tmp_path, "source")
+    source = root
+    if nested:
+        run(root, "config", "-f", ".gitmodules", "submodule.child.path", "child")
+        source, _, _ = make_repo(root, "child")
+    base = run(source, "rev-parse", "HEAD")
+    tip = change(source, "next")
+    peer = "peer\u2028review"
+    ref = f"refs/heads/{peer}"
+    if event != "created":
+        run(source, "branch", peer, base)
+    if event in ("stable", "advance"):
+        linked = root / "peer"
+        run(source, "worktree", "add", str(linked), peer)
+    expected = [f"{tip} main"]
+    opening = expected if event == "created" else [*expected, f"{base} {peer}"]
+    observations = []
+    git = publish.git
+
+    def observe(repo, *args, **kwargs):
+        if repo != source or args[0] != "for-each-ref":
+            return git(repo, *args, **kwargs)
+        if event == "closing-error" and observations:
+            raise publish.PublicationError("cannot recheck peer")
+        raw = git(repo, *args, **kwargs)
+        observations.append(raw)
+        if len(observations) == 1:
+            if event == "advance":
+                run(source, "update-ref", ref, tip, base)
+            elif event == "created":
+                run(source, "branch", peer, tip)
+            elif event == "deleted":
+                run(source, "update-ref", "-d", ref, base)
+        return raw
+
+    state = tmp_path / "archive"
+    state.mkdir()
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "git", observe)
+        report = publish.save_inventory(state, root)
+    checked = {r["checkout"]: r for r in publish.read_json(Path(report["path"]))}
+    row = checked[str(source)]
+    assert observations and row["branches"] == opening
+    assert row["local_status"] is not None and row["worktrees"]
+    if nested:
+        assert "unavailable" not in checked[str(root)]
+    if event in ("stable", "advance"):
+        assert f"branch {ref}" in row["worktrees"]
+        assert row["linked_status"][str(linked)] is not None
+    if event == "stable":
+        assert report["incomplete_stores"] == 0 and "unavailable" not in row
+        assert "closing_branches" not in row
+        return
+
+    assert report["incomplete_stores"] == 1
+    assert row["unavailable"] == ["branches"]
+    if event == "closing-error":
+        assert row["closing_branches"] is None
+    else:
+        observed = expected if event == "deleted" else [*expected, f"{tip} {peer}"]
+        assert row["closing_branches"] == observed
+    retry = {r["checkout"]: r for r in publish.inventory(root)}[str(source)]
+    assert "unavailable" not in retry and "closing_branches" not in retry
+    assert retry["branches"] == (opening if event == "closing-error" else observed)
+
+
+@pytest.mark.parametrize("prior", ["none", "linked", "outside"])
+@pytest.mark.parametrize("event", ["stable", "registered", "closing-error"])
+def test_inventory_rechecks_registrations_including_the_first_worktree(
+        tmp_path, monkeypatch, prior, event):
+    root, _, tip = make_repo(tmp_path, "source")
+    if prior != "none":
+        peer = (root if prior == "linked" else tmp_path) / "peer"
+        run(root, "worktree", "add", "--detach", str(peer), tip)
+    linked = root / "second\nagent"
+    reads = []
+    git = publish.git
+
+    def observe(repo, *args, **kwargs):
+        if repo != root or args[:2] != ("worktree", "list"):
+            return git(repo, *args, **kwargs)
+        if event == "closing-error" and reads:
+            raise OSError("cannot read registrations")
+        raw = git(repo, *args, **kwargs)
+        reads.append(raw)
+        if event == "registered" and len(reads) == 1:
+            run(root, "worktree", "add", "--detach", str(linked), tip)
+        return raw
+
+    state = tmp_path / "archive"
+    state.mkdir()
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "git", observe)
+        report = publish.save_inventory(state, root)
+    row, = publish.read_json(Path(report["path"]))
+    assert reads and row["worktrees"] == reads[0].rstrip("\0").split("\0")
+    assert row["branches"] == [f"{tip} main"] and row["local_status"] is not None
+    if event == "stable":
+        assert report["incomplete_stores"] == 0
+        assert "closing_worktrees" not in row
+        return
+
+    assert report["incomplete_stores"] == 1
+    assert "worktrees" in row["unavailable"]
+    if event == "closing-error":
+        assert row["closing_worktrees"] is None
+    else:
+        assert f"worktree {linked}" not in row["worktrees"]
+        assert f"worktree {linked}" in row["closing_worktrees"]
+        assert str(linked) not in row.get("linked_status", {})
+    retry, = publish.inventory(root)
+    assert "unavailable" not in retry
+    if event == "registered":
+        assert retry["worktrees"] == row["closing_worktrees"]
+        assert retry["linked_status"][str(linked)] == []

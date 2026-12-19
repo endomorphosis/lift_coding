@@ -99,8 +99,25 @@ The inventory keeps status information locally. It neither stages files
 nor backs up uncommitted content. Preserve unfinished files privately and
 stage a qualified Git bundle before retiring the checkout.
 
+### When another agent changes a branch or worktree
+
+The scan lists local branches and worktree registrations twice in each
+repository. A peer can advance a branch or add the first linked checkout
+while the primary checkout stays unchanged. When the two readings differ,
+the store counts as incomplete. The scan retains the opening list in
+`branches` or `worktrees` and adds its name to `unavailable`. Compare
+that list with `closing_branches` or `closing_worktrees`. A null closing
+list means Git could not repeat the read. A stable scan omits both extra
+fields.
+
+Use a fresh, stable inventory before choosing what to recover. The counts
+refer to opening lists. A newly listed worktree can have local edits
+that the current scan has never inspected. These comparisons detect
+changes between reads. They cannot establish a simultaneous snapshot
+of all repositories or detect changes that reverted between reads.
+
 If `incomplete_stores` is positive, inspect the affected rows' `unavailable`
-lists. A failed branch, worktree or status read has a null value. An
+lists. A failed initial branch, worktree or status read has a null value. An
 unreadable registration can leave part of the submodule tree unobserved.
 A missing tracked `.gitmodules` file also marks that store incomplete.
 When a registered checkout has a broken Git marker or cannot be read,
