@@ -1,0 +1,156 @@
+{
+  "checked_assets": [
+    {
+      "asset": "U.S. Code citation selected/control family",
+      "cached_manifest_lookup": "Selected digest did not appear in the inspected periodic Hub manifest/receipt cache.",
+      "complete_reviewed_target_compatible": false,
+      "cross_population_disjointness_verified": false,
+      "declared_files": {
+        "references/v1/checkpoints/feedback.json": "9ad7acde0e19923899d9260aa985891f2c2d626f282a514fa57db6187c1fd5eb",
+        "references/v1/checkpoints/w64/matched.json": "a2923d34987b02ebbf62223f9044d12d1bd458496e68de4673cce012d6af33d5",
+        "references/v1/checkpoints/w64/transfer64.json": "928bfe2b73c697c70d2fa79681aac187f49494459b2b38acc4d834fe4cbdea08",
+        "references/v1/pairs/manifest.json": "e03d8a605d653409d8c9c9c0d8c8e3c111676e82b7af8c17e259576f000b3849",
+        "references/v1/proofs/receipt.json": "76154e7820489d9e399f7ff52987aa52ae185fbafb664d8223be2a94fced6d4c"
+      },
+      "exact_hub_revision_and_license_readback": false,
+      "inference_entries": [
+        "load_citation_checkpoint",
+        "predict_citations"
+      ],
+      "inference_owner": "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py",
+      "observed_output_contract": "A citation Lean constructor over printed segments, citation roles/scopes and trailing text.",
+      "observed_training_contract": "Paired-copy citation windows and role/scope labels derived by citation_rule(text), with TRAIN and internal TRAIN development; protected validation, canary and holdout unselected.",
+      "owner": "ipfs_datasets_py/logic/formalization/autoencoder/checkpoint_hub.py",
+      "source_of_pins": "3735fa1fd checkpoint_hub.py citation release constants",
+      "transport_schema": "paired-uslm-download/v8"
+    },
+    {
+      "asset": "9,000-row reference-only export",
+      "complete_reviewed_target_compatible": false,
+      "entries": [
+        "export_citation_passages",
+        "_citation_passage"
+      ],
+      "owner": "ipfs_datasets_py/logic/autoformal/corpus_index.py",
+      "release_status": {
+        "edition_admitted": false,
+        "legal_meaning_verified": false,
+        "training_allowed": false
+      },
+      "row_status": {
+        "binding_resolved": false,
+        "meaning_selected": false,
+        "training_allowed": false
+      }
+    },
+    {
+      "asset": "Managed SmolLM2 Llama complete-target vendor pair",
+      "complete_target_wire_compatible": true,
+      "prepared_pair": {
+        "bytes": 3353,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/vendor-import/prepared-pair.json",
+        "sha256": "d7c27676af4b7b05ea3968f137c9d06b6ff49172830ca880f5e76f5e0edd88ff"
+      },
+      "runtime_profile": "builtin-llama-bfloat16/v1",
+      "supervised_arm_eligible": false,
+      "training_performed": false
+    },
+    {
+      "archive_receipt": {
+        "bytes": 7701,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-complete-training-lineage-wUOvMyF6/qualification.json",
+        "sha256": "b1d9731814c3fb30d94a56d4c4d2a68f71d7a4c25aeabf6c56ace9e56a4643b5"
+      },
+      "asset": "Historical authored compact V2 training fixture",
+      "authored_training_rows": [
+        "fictional-retention",
+        "fictional-inspection"
+      ],
+      "migrated_or_requalified_for_current_reviewed_eval": false,
+      "resumed_checkpoint_sha256": "0ba5bb1d941c83e4695b6ec7e971c042d6e0419f1dc8c24bfb5cc509b0c6bac0",
+      "retained_checkpoint_lookup": {
+        "bytes": 6201,
+        "path": "/home/barberb/codex-recovery/2026-12-16/retained-compact-inspection-oqFoVT/qualification.json",
+        "sha256": "32116142c924d183205b13723546bce5cbd88745fda5d278486fae256cfbe172"
+      },
+      "supervised_arm_eligible": false,
+      "uninterrupted_checkpoint_sha256": "a98a6244222b6379cd4669905b0d14b87e30761fe9cbc795206b16151ba69c7b"
+    }
+  ],
+  "compatible_trained_same_split_pair_verified": false,
+  "datasets_commit": "3735fa1fd408c5936b8275a68da5d25beb3e6bdd",
+  "independent_statutory_review_verified": false,
+  "new_model_training_lean_source_or_network_operations": false,
+  "next_existing_fixture_boundary": {
+    "fixture_test": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py::test_reviewed_inference_v12_replays_live_train_custody_without_exposing_targets",
+    "heldout_fixture": {
+      "bytes": 5967,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/reviewed-fixture-closed-role-v02/signed-fixture-fresh-fictional-closeout-v04.json",
+      "sha256": "e5a4f653cc60018f91efe2c9c0f1248bb43842b3c6caac26c01254970ab63d53"
+    },
+    "heldout_ids": [
+      "reviewed:fixture:rich-mixed-q/unit-1",
+      "reviewed:fixture:rich-mixed-q/unit-2",
+      "reviewed:fixture:rich-mixed-q/unit-3"
+    ],
+    "next_check": "When a complete-target trained pair is nominated, replay source and split commitments and verify exact codec, backend, rights and live caller policy through the existing V5 loader and V12 source-only producer boundary before model loading.",
+    "physical_train_stage": {
+      "bytes": 20137,
+      "path": "/home/barberb/codex-recovery/2026-12-16/v12-live-train-custody-CL3oDoCQ/v12-published-genuine-train-integration-mZ25fC1Y/tmp/physical-train-v50/mixed-registry/b703dd024b76377271765f64da9afbf54414897f5a7a1a41f9a0f57312a",
+      "sha256": "b703dd024b76377271765f64da9afbf54414897f5a7a1a41f9a0f57312a"
+    },
+    "qualification": {
+      "bytes": 4858,
+      "path": "/home/barberb/codex-recovery/2026-12-16/v12-live-train-custody-CL3oDoCQ/v12-published-genuine-train-integration-mZ25fC1Y/actual-v12-genuine-signed-train-custody-test-closeout.json",
+      "sha256": "924f278d8326eac1825d699be2d7d946f1cc6e878f709334ff2cd24a549f6f6b"
+    },
+    "qualified_scope": "Model-free analytic backend with genuine fictional signed physical TRAIN custody and separate fictional signed held-out fixture.",
+    "source_bound_v5_job": {
+      "bytes": 5927,
+      "path": "/home/barberb/codex-recovery/2026-12-16/v12-live-train-custody-CL3oDoCQ/v12-published-genuine-train-integration-mZ25fC1Y/tmp/test_reviewed_inference_v12_re0/physical-v5-job.json",
+      "sha256": "269d60b96498b927987c070617dc410af3426faf4817bcfdcc86365a1ec7a4b0"
+    },
+    "v12_request": {
+      "bytes": 31030,
+      "path": "/home/barberb/codex-recovery/2026-12-16/v12-live-train-custody-CL3oDoCQ/v12-published-genuine-train-integration-mZ25fC1Y/tmp/test_reviewed_inference_v12_re0/request.json",
+      "sha256": "7a7440aef4d9b978fcf89247f9f4f03c81169e0db14be5da44cbdbb5144a30c7"
+    }
+  },
+  "reviewed_contract": {
+    "evaluation_entry": "evaluate_reviewed_source_span_producer_artifact",
+    "evaluation_owner": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+    "heldout_required_checks": [
+      "frozen complete-component held-out receipt and exact held-out roster",
+      "selected signed review covers callback entry and exit",
+      "exact asset and backend identity under live caller execution and asset-policy guards",
+      "source-only input uses empty context; rich context replays disjoint permitted TRAIN"
+    ],
+    "input_owner": "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py",
+    "prepared_source_profile": "reviewed-source-selection-context/v2",
+    "runtime_owner": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+    "supported_local_runtime_profiles": [
+      "builtin-t5-gpt2-float32/v1",
+      "builtin-llama-bfloat16/v1",
+      "builtin-qwen2-bfloat16/v1"
+    ],
+    "target_codec": "complete-reviewed-norm-json/v2",
+    "target_fields": [
+      "profile",
+      "typed_expression",
+      "argument_roles",
+      "assumptions",
+      "governing_context",
+      "interpretation_id",
+      "source_binding",
+      "definition_uses",
+      "cross_references"
+    ]
+  },
+  "schema": "reviewed-complete-legalir-supervised-asset-audit/v1",
+  "scope": "Read-only compatibility audit of the selected citation arms, compatible zero-step Llama pair and historical trained compact fixture.",
+  "supported_comparisons": [
+    "Cite-only selected/control arms use the existing citation inference profile and its declared population; this audit does not add an observed result.",
+    "The Llama vendor pair supports complete-target zero-step diagnostics on the pinned fictional cohort under existing guards.",
+    "Historical compact V2 fixture retains its original model/optimizer ancestry and authored target encodings."
+  ]
+}
