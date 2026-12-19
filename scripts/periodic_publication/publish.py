@@ -251,6 +251,14 @@ def verify_staged_copy(directory, plan):
     return verify_staged_bundles(directory, plan)
 
 
+def read_staged_git_plan(job):
+    require(stat.S_ISDIR(job.lstat().st_mode), "expected staged Git directory")
+    plan = read_json(job / "plan.json")
+    validate_plan(plan)
+    require(hashlib.sha256(json_bytes(plan)).hexdigest() == job.name, "staged Git manifest digest differs")
+    return plan
+
+
 def stage_git(state, path):
     plan = read_json(path)
     validate_plan(plan)
@@ -606,10 +614,7 @@ def drain_git_queue(state, inspect, local_ci_only):
             continue
         outcome = {"job": job.name, "steps": []}
         try:
-            require(stat.S_ISDIR(job.lstat().st_mode), "expected staged Git directory")
-            plan = read_json(job / "plan.json")
-            validate_plan(plan)
-            require(hashlib.sha256(json_bytes(plan)).hexdigest() == job.name, "staged Git manifest digest differs")
+            plan = read_staged_git_plan(job)
             # A remote receipt cannot attest to the current state of the local backup.
             # Report damaged recovery inputs even for a job we will never push again.
             pins = verify_staged_copy(job, plan)
@@ -680,6 +685,41 @@ def drain_git_queue(state, inspect, local_ci_only):
                     (github_origin(link["origin"]), link["commit"]) for link in step["links"]
                 )
         outcomes.append(outcome)
+    return outcomes
+
+
+def inspect_retained_git(state):
+    """Report local custody for shelved selections without contacting their origins."""
+    retained = state / "git-retained"
+    try:
+        try:
+            mode = retained.lstat().st_mode
+        except FileNotFoundError:
+            return []
+        require(stat.S_ISDIR(mode), "expected a retained Git directory")
+        jobs = sorted(retained.iterdir())
+    except (OSError, PublicationError) as error:
+        blocker = str(error) if isinstance(error, PublicationError) else type(error).__name__
+        return [{"status": "inventory_unavailable", "blocker": blocker}]
+
+    outcomes = []
+    for job in jobs:
+        if not DIGEST.fullmatch(job.name):
+            continue
+        row = {"job": job.name}
+        try:
+            plan = read_staged_git_plan(job)
+            row["steps"] = [{"origin": github_origin(step["origin"]), "base": step["base"],
+                             "commit": step["commit"]} for step in plan["steps"]]
+            verify_staged_copy(job, plan)
+            row["publication_receipt"] = "verified_saved" if _has_receipt(job, plan) else "not_present"
+            row["status"] = "local_copy_verified"
+        except OSError as error:
+            row.update(status="unavailable", blocker=type(error).__name__)
+        except (ValueError, TypeError, KeyError, PublicationError) as error:
+            blocker = str(error) if isinstance(error, PublicationError) else type(error).__name__
+            row.update(status="invalid", blocker=blocker)
+        outcomes.append(row)
     return outcomes
 
 
@@ -1059,6 +1099,7 @@ def main():
                 reason = str(error) if isinstance(error, PublicationError) else type(error).__name__
                 report[name] = [{"status": "queue_unavailable", "blocker": reason}]
                 failed = True
+        report["github_retained"] = inspect_retained_git(state)
         try:
             report["git_inventory"] = save_inventory(
                 state, Path(config["workspace"]),

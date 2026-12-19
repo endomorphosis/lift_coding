@@ -1987,6 +1987,7 @@ def test_scheduled_run_preserves_independent_publications(tmp_path, monkeypatch,
     assert len(reports) == 1, issue
     report = publish.read_json(reports[0])
     assert report["inspect"] is inspect
+    assert report["github_retained"] == []
     inventory = report["git_inventory"]
     assert publish.digest(Path(inventory["path"])) == inventory["sha256"]
     assert inventory["branch_refs"] == inventory["worktree_entries"] == 1
@@ -2002,6 +2003,66 @@ def test_scheduled_run_preserves_independent_publications(tmp_path, monkeypatch,
         assert (state / "git-ready" / job / "published.json").is_file() is not inspect
     if not hub_blocked:
         assert report["huggingface"] == []
+
+
+def test_scheduled_reports_retained_handoffs_without_requeuing(tmp_path, monkeypatch):
+    import sys
+
+    source, origin, base = make_repo(tmp_path, "project")
+    subjects = ("ready", "retained", "missing-bundle", "damaged-evidence", "malformed-plan")
+    tips = [change(source, f"{subject} [skip ci]") for subject in subjects]
+    state, jobs = stage_ordered(tmp_path, *([git_step(source, origin, base, tip)] for tip in tips))
+    ready = state / "git-ready"
+    retained = state / "git-retained"
+    retained.mkdir()
+    for job in jobs[1:]:
+        (ready / job).rename(retained / job)
+    (retained / jobs[2] / "0.bundle").unlink()
+    (retained / jobs[3] / "evidence").write_text("changed fixture evidence\n")
+    (retained / jobs[4] / "plan.json").write_text("{")
+    valid_alias = "a" * 64
+    (retained / valid_alias).symlink_to(retained / jobs[1], target_is_directory=True)
+    before = {path.name: publish.digest(path) for path in (retained / jobs[1]).iterdir()}
+
+    config = tmp_path / "config.json"
+    publish.write_report(config, {"workspace": str(source), "local_ci_only": True,
+        "hub_state": str(tmp_path / "unused-hub"), "hub_publisher": str(tmp_path / "unused.py"),
+        "hub_publisher_sha256": "0" * 64})
+    hub_result = [{"status": "already_published"}]
+    monkeypatch.setattr(publish, "_configured_hub_queue", lambda *args: hub_result)
+    monkeypatch.setattr(sys, "argv", ["publish.py", "--state", str(state), "--config", str(config), "run"])
+    old_mask = os.umask(0o077)
+    try:
+        publish.main()
+    finally:
+        os.umask(old_mask)
+
+    run_path, = (state / "runs").glob("*.json")
+    report = publish.read_json(run_path)
+    assert report["huggingface"] == hub_result
+    assert [row["job"] for row in report["github"]] == [jobs[0]]
+    assert run(tmp_path / "project.git", "rev-parse", "main") == tips[0]
+    rows = {row["job"]: row for row in report["github_retained"]}
+    assert set(rows) == {*jobs[1:], valid_alias}
+    assert rows[jobs[1]] == {"job": jobs[1], "status": "local_copy_verified", "publication_receipt": "not_present",
+        "steps": [{"origin": origin, "base": base, "commit": tips[1]}]}
+    assert rows[jobs[2]]["status"] == "unavailable"
+    assert rows[jobs[2]]["steps"] == [{"origin": origin, "base": base, "commit": tips[2]}]
+    assert rows[jobs[3]]["status"] == "invalid"
+    assert "evidence" in rows[jobs[3]]["blocker"]
+    assert rows[jobs[4]]["status"] == rows[valid_alias]["status"] == "invalid"
+    assert "steps" not in rows[jobs[4]] and "steps" not in rows[valid_alias]
+    assert all("publication_receipt" not in rows[job] for job in jobs[2:])
+    assert {path.name: publish.digest(path) for path in (retained / jobs[1]).iterdir()} == before
+    assert sorted(path.name for path in ready.iterdir()) == [jobs[0]]
+
+
+def test_retained_handoff_report_refuses_directory_alias(tmp_path):
+    retained = tmp_path / "external"
+    retained.mkdir()
+    (tmp_path / "git-retained").symlink_to(retained, target_is_directory=True)
+    row, = publish.inspect_retained_git(tmp_path)
+    assert row == {"status": "inventory_unavailable", "blocker": "expected a retained Git directory"}
 
 
 @pytest.mark.parametrize("missing", ["workspace", "hub_state", "hub_publisher", "hub_publisher_sha256"])
