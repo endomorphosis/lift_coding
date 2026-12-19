@@ -58,6 +58,16 @@ Staging copies and verifies the selected bytes before the periodic run. A worker
 a temporary directory before its checkout closes. Preserve the run's original
 qualification and provenance files with the manifest.
 
+Keep the worker's manifest and original files until `--stage` succeeds.
+The command verifies the selected objects before putting a new manifest
+in the queue. If the last file fails, the earlier objects stay available
+for an explicit retry. Another worker can stage the same bytes for a
+different destination without completing the failed request.
+
+A direct `--apply` also records its manifest after preparing the upload
+and before sending the commit. If the response is lost, retry with the
+same manifest so the publisher can check what reached the Hub.
+
 Use a single JSON object with exactly `repo_id`, `repo_type` and a nonempty
 `files` array. Each file needs `source` (an absolute path), `path` (its Hub
 destination), `bytes`, `sha256` and `git_blob_sha1`. Keep extra annotations in
@@ -74,7 +84,8 @@ from the configured publisher directory. Under `huggingface` in the
 resulting report, find your `manifest_sha256`. The `ready` status means
 the local objects match the recorded sizes, SHA-256 and Git blob IDs.
 A completed entry points to its receipt and immutable Hub revision.
-Inspection skips payload reads for those completed entries.
+Inspection and delivery both check pending object bytes against the two
+recorded digests. Both skip payload reads for completed entries.
 
 Inspection also checks the destination paths accepted by the uploader.
 Use relative UTF-8 paths with single forward slashes. Avoid hidden

@@ -164,7 +164,7 @@ def _retained_record(path):
         return raw
 
 
-def _retain_manifest(raw, state, digest):
+def _prepare_state(state):
     state = state.resolve()
     if state.is_relative_to('/tmp'):
         raise ValueError('publication state must survive temporary directory cleanup')
@@ -176,20 +176,28 @@ def _retain_manifest(raw, state, digest):
         if not stat.S_ISDIR(directory.lstat().st_mode):
             raise ValueError(f'publication state requires a real directory at {directory}')
     _sync_directory(state)
+    return state, objects, manifests
+
+
+def _retain_manifest(raw, manifests, digest):
+    """Make a checked handoff visible to the periodic publisher."""
     saved_manifest = manifests / f'{digest}.json'
     _seal(saved_manifest, lambda output: output.write(raw))
     if _retained_record(saved_manifest) != raw:
         raise ValueError('saved publication manifest has different bytes')
-    return state, objects, saved_manifest
+    return saved_manifest
 
 
 def stage_manifest(raw, state):
     """Retain a worker handoff without contacting the Hub."""
     repo, _, artifacts = read_manifest(raw)
     digest = hashlib.sha256(raw).hexdigest()
-    _, objects, saved_manifest = _retain_manifest(raw, state, digest)
+    _, objects, manifests = _prepare_state(state)
     for row in artifacts:
         _stage(objects, row)
+    # Another worker can later stage the same object for a different
+    # destination. An incomplete attempt must never become a ready job.
+    saved_manifest = _retain_manifest(raw, manifests, digest)
     return {"repo_id": repo, "manifest_sha256": digest, "manifest": str(saved_manifest),
             "staged_files": len(artifacts)}
 
@@ -238,18 +246,23 @@ def reconcile(raw, state, *, api, add_operation, apply=False):
     if not apply:
         return {'repo_id': repo, 'revision': revision, 'manifest_sha256': digest,
                 'verified_files': len(artifacts) - len(missing), 'missing': [row.path for row in missing]}
-    state, objects, _ = _retain_manifest(raw, state, digest)
+    state, objects, manifests = _prepare_state(state)
     if missing:
         with TemporaryDirectory(prefix='.upload-', dir=state) as scratch:
             directory = Path(scratch)
             _upload_snapshots(directory, objects, missing)
             operations = [add_operation(path_in_repo=row.path, path_or_fileobj=directory / row.sha256)
                           for row in missing]
+            # Retain the verified selection before the first remote write,
+            # so a lost response can be reconciled from the same manifest.
+            _retain_manifest(raw, manifests, digest)
             commit = api.create_commit(repo, repo_type=repo_type, revision='main', parent_commit=revision,
                                        operations=operations, commit_message=f'Preserve artifacts {digest[:12]}')
             revision = _hub_revision(getattr(commit, 'oid', None))
         if _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous):
             raise ValueError('publication did not contain every manifest entry')
+    else:
+        _retain_manifest(raw, manifests, digest)
     receipt = {'repo_id': repo, 'repo_type': repo_type, 'revision': revision, 'manifest_sha256': digest,
                'anonymous_verification': anonymous, 'files': [
                    {'path': row.path, 'bytes': row.size, 'sha256': row.sha256, 'git_blob_sha1': row.git_blob_sha1}

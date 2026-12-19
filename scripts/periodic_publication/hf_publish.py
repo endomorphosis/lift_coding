@@ -19,7 +19,7 @@ _REPOSITORIES = {
     "Publicus/security-ir-autoencoder": "model",
     "Publicus/ui-ux-ir-autoencoder": "model",
 }
-_PUBLISHER_SHA256 = "f8e54cd3d4ac90ebfab11e856caeb97c9508fbdadf128fef6c970bce9900a1a8"
+_PUBLISHER_SHA256 = "d0143fea0a28de8907c050c7bc5b558951e5c3cfa2b86ab476d7c52dd0305d23"
 _COMMAND_TIMEOUT_SECONDS = 1800
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _REVISION = re.compile(r"[0-9a-f]{40}")
@@ -170,7 +170,7 @@ def _run_pending_manifest(path, state, publisher, inspect):
         if invalid:
             return dict(result, status="invalid_receipt")
         missing = _missing_objects(state, expected["files"])
-        if inspect and not missing:
+        if not missing:
             for row in expected["files"]:
                 _inspect_object(state / "objects" / row["sha256"], row)
     except (OSError, ValueError):
@@ -217,8 +217,8 @@ def _run_pending_manifest(path, state, publisher, inspect):
 def run_pending_hub(state: Path, publisher: Path, *, inspect=False) -> list[dict]:
     """Scan the existing publisher's staged manifests without reopening completed work.
 
-    Inspection is local. Apply delegates digest verification, all Hub calls,
-    and the immutable publication receipt to the maintained publisher.
+    Check pending local bytes in both modes. Apply delegates the upload,
+    remote verification and publication receipt to the maintained publisher.
     """
     if type(inspect) is not bool:
         raise ValueError("inspection selection must be boolean")

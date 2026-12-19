@@ -206,6 +206,9 @@ def test_inspection_detects_damaged_pending_payloads(state, publisher, issue):
     result, = hf_publish.run_pending_hub(state, publisher, inspect=True)
     assert result["status"] == "invalid_staged_input"
     assert not (state / "calls").exists()
+    result, = hf_publish.run_pending_hub(state, publisher)
+    assert result["status"] == "invalid_staged_input"
+    assert not (state / "calls").exists()
 
 
 @pytest.mark.parametrize("size", [0, 1024 * 1024, 1024 * 1024 + 17])

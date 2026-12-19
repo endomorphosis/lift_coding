@@ -428,3 +428,78 @@ def test_publication_stage_requires_its_own_retained_manifest(selection):
     with pytest.raises((ValueError, OSError)):
         publisher.stage_manifest(raw, state)
     assert retained.is_symlink() and worker.read_bytes() == raw
+
+@pytest.mark.parametrize("mode", ["stage", "apply"])
+@pytest.mark.parametrize("problem", ["wrong-bytes", "missing"])
+def test_failed_attempt_cannot_be_completed_by_a_different_worker(selection, mode, problem):
+    from scripts.periodic_publication import hf_publish
+
+    raw, source, first, state = selection
+    repo = "Publicus/autoformalization-artifacts"
+    payload = b"theorem local_result : True := by trivial\n"
+    bad_path = source.with_name("proposed.lean")
+    if problem == "wrong-bytes":
+        bad_path.write_bytes(b"x" * len(payload))
+    other = dict(source=str(bad_path), path="first/Proof.lean", bytes=len(payload),
+                 sha256=hashlib.sha256(payload).hexdigest(), git_blob_sha1=git_blob(payload))
+    first_job = dict(json.loads(raw), repo_id=repo, files=[first, other])
+    failed = json.dumps(first_job).encode()
+    hub = Hub()
+
+    def info(name, *, repo_type, revision):
+        assert (name, repo_type, revision) == (repo, "dataset", "main")
+        return SimpleNamespace(sha=BASE, private=False)
+
+    hub.repo_info = info
+    with pytest.raises((ValueError, FileNotFoundError)):
+        if mode == "stage":
+            publisher.stage_manifest(failed, state)
+        else:
+            publisher.reconcile(failed, state, api=hub, add_operation=dict, apply=True)
+    assert hub.commits == 0
+    assert (state / "objects" / first["sha256"]).read_bytes() == PAYLOAD
+
+    # A different worker owns the same file bytes, but only its own destination.
+    peer = source.with_name("accepted.lean")
+    peer.write_bytes(payload)
+    peer_file = dict(other, path="second/Proof.lean", source=str(peer))
+    second = json.dumps(dict(first_job, files=[peer_file])).encode()
+    accepted = publisher.stage_manifest(second, state)
+
+    def ready():
+        return {r["manifest_sha256"]: r["status"] for r in
+                hf_publish.run_pending_hub(state, Path(publisher.__file__), inspect=True)}
+
+    assert ready() == {accepted["manifest_sha256"]: "ready"}
+    retry = publisher.stage_manifest(failed, state)
+    assert ready() == {accepted["manifest_sha256"]: "ready", retry["manifest_sha256"]: "ready"}
+
+
+@pytest.mark.parametrize("mode", ["stage", "apply"])
+def test_publication_exposes_manifest_after_checks_and_before_dispatch(selection, monkeypatch, mode):
+    raw, _, row, state = selection
+    manifest = state / "manifests" / (hashlib.sha256(raw).hexdigest() + ".json")
+    checked = []
+    verify = publisher._check_bytes
+
+    def observe(path, artifact, destination=None):
+        verify(path, artifact, destination)
+        if path == state / "objects" / row["sha256"]:
+            checked.append(manifest.exists())
+
+    monkeypatch.setattr(publisher, "_check_bytes", observe)
+    if mode == "stage":
+        publisher.stage_manifest(raw, state)
+    else:
+        class ObservedHub(Hub):
+            def create_commit(self, *args, **kwargs):
+                assert manifest.read_bytes() == raw
+                return super().create_commit(*args, **kwargs)
+
+        hub = ObservedHub()
+        hub.fail_after_commit = True
+        with pytest.raises(ConnectionError, match="response lost"):
+            reconcile(selection, hub)
+        assert hub.commits == 1
+    assert checked and not any(checked)
+    assert manifest.read_bytes() == raw
