@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="10" time="1.172" timestamp="2026-12-19T20:39:32.692162+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[matching-guidance]" time="0.566" /><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[matching-feedback]" time="0.002" /><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[matching-batch]" time="0.001" /><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[foreign_parent-guidance]" time="0.001"><failure message="AssertionError: assert [('deontic.ir...w-selection')] == []&#10;  &#10;  Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')&#10;  Use -v to get more diff">tests/unit/logic/integration/test_trusted_feedback_weight_updates.py:3541: in test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view
+    assert selected == (
+E   AssertionError: assert [('deontic.ir...w-selection')] == []
+E     
+E     Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[foreign_parent-feedback]" time="0.001"><failure message="AssertionError: assert [('deontic.ir...w-selection')] == []&#10;  &#10;  Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')&#10;  Use -v to get more diff">tests/unit/logic/integration/test_trusted_feedback_weight_updates.py:3541: in test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view
+    assert selected == (
+E   AssertionError: assert [('deontic.ir...w-selection')] == []
+E     
+E     Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[foreign_parent-batch]" time="0.001"><failure message="AssertionError: assert [('deontic.ir...w-selection')] == []&#10;  &#10;  Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')&#10;  Use -v to get more diff">tests/unit/logic/integration/test_trusted_feedback_weight_updates.py:3541: in test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view
+    assert selected == (
+E   AssertionError: assert [('deontic.ir...w-selection')] == []
+E     
+E     Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[mixed_child-guidance]" time="0.001"><failure message="AssertionError: assert [('deontic.ir...w-selection')] == []&#10;  &#10;  Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')&#10;  Use -v to get more diff">tests/unit/logic/integration/test_trusted_feedback_weight_updates.py:3541: in test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view
+    assert selected == (
+E   AssertionError: assert [('deontic.ir...w-selection')] == []
+E     
+E     Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[mixed_child-feedback]" time="0.001"><failure message="AssertionError: assert [('deontic.ir...w-selection')] == []&#10;  &#10;  Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')&#10;  Use -v to get more diff">tests/unit/logic/integration/test_trusted_feedback_weight_updates.py:3541: in test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view
+    assert selected == (
+E   AssertionError: assert [('deontic.ir...w-selection')] == []
+E     
+E     Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view[mixed_child-batch]" time="0.002"><failure message="AssertionError: assert [('deontic.ir...w-selection')] == []&#10;  &#10;  Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')&#10;  Use -v to get more diff">tests/unit/logic/integration/test_trusted_feedback_weight_updates.py:3541: in test_legacy_feedback_cannot_switch_the_enclosing_legal_ir_view
+    assert selected == (
+E   AssertionError: assert [('deontic.ir...w-selection')] == []
+E     
+E     Left contains one more item: ('deontic.ir', 'us-code-5-551-feedback-train-213b58630906c146', 'legacy-view-selection')
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.integration.test_trusted_feedback_weight_updates" name="test_unrestricted_legacy_feedback_preserves_direct_mixed_view_hints" time="0.001" /></testsuite></testsuites>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="14.890" timestamp="2026-12-19T20:44:13.526255+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval" name="test_reviewed_v4_judgment_template_roundtrips_with_pinned_random_replay" time="13.862"><failure message="ValueError: closed evaluation-only judgment ledger must bind the comparison inputs">tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3221: in test_reviewed_v4_judgment_template_roundtrips_with_pinned_random_replay
+    qualified = score(judgment_ledger=ledger, expected_judgment_ledger_sha256=digest(ledger))
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3209: in score
+    return _score_v4_fixed_comparison(
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:1867: in _score_v4_fixed_comparison
+    return metrics.evaluate_complete_norm_retrieval_rankings(rankings, references, candidates,
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py:4103: in evaluate_complete_norm_retrieval_rankings
+    population = _reviewed_retrieval_judgment_population(judgments, commitments, query_bindings, aliases, formal_hashes)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py:3458: in _reviewed_retrieval_judgment_population
+    raise ValueError("closed evaluation-only judgment ledger must bind the comparison inputs")
+E   ValueError: closed evaluation-only judgment ledger must bind the comparison inputs</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="12.147" timestamp="2026-12-19T20:40:55.209033+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval" name="test_reviewed_v4_prepares_unscored_judgment_template[False]" time="11.105"><failure message="TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'">tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3137: in test_reviewed_v4_prepares_unscored_judgment_template
+    result = score(prepare_judgment_template=True)
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3134: in score
+    return _score_v4_fixed_comparison(rankings, refs, bank, ranking_depth=depth, **pins, **options)
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:1867: in _score_v4_fixed_comparison
+    return metrics.evaluate_complete_norm_retrieval_rankings(rankings, references, candidates,
+E   TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval" name="test_reviewed_v4_prepares_unscored_judgment_template[True]" time="0.027"><failure message="TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'">tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3137: in test_reviewed_v4_prepares_unscored_judgment_template
+    result = score(prepare_judgment_template=True)
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3134: in score
+    return _score_v4_fixed_comparison(rankings, refs, bank, ranking_depth=depth, **pins, **options)
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:1867: in _score_v4_fixed_comparison
+    return metrics.evaluate_complete_norm_retrieval_rankings(rankings, references, candidates,
+E   TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval" name="test_reviewed_v4_judgment_template_requires_replayed_eligibility[True]" time="0.001"><failure message="TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'">tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3191: in test_reviewed_v4_judgment_template_requires_replayed_eligibility
+    _score_v4_fixed_comparison(
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:1867: in _score_v4_fixed_comparison
+    return metrics.evaluate_complete_norm_retrieval_rankings(rankings, references, candidates,
+E   TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval" name="test_reviewed_v4_judgment_template_requires_replayed_eligibility[1]" time="0.001"><failure message="TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'">tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:3191: in test_reviewed_v4_judgment_template_requires_replayed_eligibility
+    _score_v4_fixed_comparison(
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py:1867: in _score_v4_fixed_comparison
+    return metrics.evaluate_complete_norm_retrieval_rankings(rankings, references, candidates,
+E   TypeError: evaluate_complete_norm_retrieval_rankings() got an unexpected keyword argument 'prepare_judgment_template'</failure></testcase></testsuite></testsuites>

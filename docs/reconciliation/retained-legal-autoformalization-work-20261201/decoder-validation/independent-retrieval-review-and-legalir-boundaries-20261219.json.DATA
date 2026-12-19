@@ -1,0 +1,105 @@
+{
+  "actual_envelope_capacity_recheck": {
+    "best_sample_headroom_mib": -32,
+    "eligible_samples": 0,
+    "envelope_arm_started": false,
+    "probe_terminal_returncode": 1,
+    "raw_observations": {
+      "bytes": 14453,
+      "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/comparison-retry-v03/envelope/source_only-fresh-capacity-resume-v05.jsonl",
+      "sha256": "7686aa4e53e916dc5699868797e148b38785647d616a8f8d54b180c38461a228"
+    },
+    "samples": 80
+  },
+  "benchmark_passes": 550,
+  "candidate_blobs": {
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": "a5b971b66196392851c6882544fe69864bf31941",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": "5df80db3bee71769eac0ac0e200d202a9780f3d5",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": "9bb95d71705dcd1541fd18e69d8ec4bca3f2b1ce",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/trusted_feedback_trainer.py": "4812678a761c8b4d81806f508b33db83b8ae0eb8",
+    "tests/unit/logic/integration/test_trusted_feedback_weight_updates.py": "cacf84e30d61892c4c9c99cf31656ee8f7c3082a",
+    "tests/unit/logic/legal_ir/test_canonical_compiler.py": "01cf79440402d4ce2ea7d8271569ae2c667694a5",
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": "5818b989c421844d2f2e2efaa3b1c9cd609f162c",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py": "5529accc2948432bfe3bc9bd29145828c9731bf8",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py": "cd31316bbebcd4fd17f22a025896e20c2a8e58b7"
+  },
+  "captured_test_reports": {
+    "benchmark-promotion": {
+      "bytes": 117318,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-blank-retrieval-judgments-OpYpdJLw/composed-benchmark-v04/green.xml",
+      "sha256": "9d9e63f0fcdfa9d86e9cb1b6f000ae7f5a9a7400e9328cdc9bdc39f527f2c7a3"
+    },
+    "benchmark-promotion-original": {
+      "bytes": 8873,
+      "path": "/home/barberb/codex-recovery/2026-12-16/benchmark-required-cohort-summaries-lYjFV0An/red-v02.xml",
+      "sha256": "473dafb58f87bdab12f1c3aa4d4102bf0f27e1180506db2c94307867ddc64207"
+    },
+    "compiler-decompiler": {
+      "bytes": 227952,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-current-fidelity-probe-TdZdM5QP/green-v02.xml",
+      "sha256": "f2d337f0e89ef49f3a5fdc47cf3141841cce4453e0d490d9271dc18fe2df9a24"
+    },
+    "compiler-decompiler-original": {
+      "bytes": 21357,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-current-fidelity-probe-TdZdM5QP/red-v02.xml",
+      "sha256": "1a6349df671d81bc65aeff3b6c41d982cd70df0c362207d6507c5c20e96d10a9"
+    },
+    "feedback-routing": {
+      "bytes": 12764,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-proof-boundary-mVkzSbYn/feedback-current-342e-CIp1ZGt9/legacy-target-current-342e-retention.xml",
+      "sha256": "062e08a315e50a95d65e6b0452532d7c0692e92ff42d7c4ed1354c810624848d"
+    },
+    "feedback-routing-original": {
+      "bytes": 6045,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-proof-boundary-mVkzSbYn/feedback-v01/legacy-target-current-red.xml",
+      "sha256": "dd17f0f6e849ce02907f310415decfac41f29028781f008b08e96ddfd2dc7ed5"
+    },
+    "retrieval-judgments": {
+      "bytes": 12567,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-blank-retrieval-judgments-OpYpdJLw/final-v04/final-review.xml",
+      "sha256": "23c64156a6b44af62f6c03503bea7bbbe19323f3d23254a4aa53d65d78edc1dd"
+    },
+    "retrieval-random-template-original": {
+      "bytes": 1690,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-blank-retrieval-judgments-OpYpdJLw/final-v03/red-random.xml",
+      "sha256": "ef7cf3aa15c804baaaeaeffd230eb972d994934c51babe88c2531957d649ebc7"
+    },
+    "retrieval-template-original": {
+      "bytes": 4014,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-blank-retrieval-judgments-OpYpdJLw/red-actual.xml",
+      "sha256": "fccdcc3d5e1deb34e0f59bb48390c4bb4a99954897cfd8efc2acac05ffdd4cfd"
+    },
+    "semantic-metrics": {
+      "bytes": 110179,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-blank-retrieval-judgments-OpYpdJLw/final-v04/final-metrics.xml",
+      "sha256": "39ebf034b53f627746ca91cb36fce6f28bffd0a0a00d301be9b09ee60578969e"
+    }
+  },
+  "compiler_decompiler_passes": 1186,
+  "executed_role_counts": {
+    "benchmark": 96,
+    "compiler_and_decompiler": 133,
+    "feedback": 127,
+    "retrieval": 131,
+    "semantic_metrics": 146
+  },
+  "feedback_passes": 68,
+  "independent_review_decisions": 0,
+  "publication_base": "342e8059906e34db16a79c544913926b8bea3b52",
+  "retained_development_observations": {
+    "interrupted_superseded_full_suite": {
+      "bytes": 29457,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-blank-retrieval-judgments-OpYpdJLw/green-v02.xml",
+      "sha256": "8ee1bd2f70d9f664f00d48ff92aa3cae4ceec0913e23ccace4e4d520796d642c"
+    },
+    "superseded_helper_signature_observation": {
+      "bytes": 18761,
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-blank-retrieval-judgments-OpYpdJLw/final-v03/final-review.xml",
+      "sha256": "a9a06ddc34663d069c65c1bcff14fb89361df0c7df3d74ba3da7079ceded0f1a"
+    }
+  },
+  "retrieval_passes": 601,
+  "schema": "legalir-retrieval-review-compiler-feedback-and-benchmark-evidence/v1",
+  "test_role_initial_base": "05b9a863f9a56e6b594ae3f68265d65ec9bca67e",
+  "training_or_weight_update_established": false
+}
