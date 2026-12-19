@@ -63,7 +63,10 @@ def read_json(path):
         return result
 
     with open_record(path) as stream:
-        return json.load(stream, object_pairs_hook=unique)
+        try:
+            return json.load(stream, object_pairs_hook=unique)
+        except RecursionError as error:
+            raise PublicationError("publication record is too deeply nested") from error
 
 
 def digest(path):
@@ -378,6 +381,21 @@ def restore_step(job, index, step, pin, stack, local_ci_only):
     return checkout
 
 
+def _push_guard_header(step, source_ref):
+    return (
+        "#!/bin/sh\n"
+        "IFS=' ' read -r source_ref source_oid remote_ref remote_oid || exit 1\n"
+        f'[ "$source_ref" = "{source_ref}" ] && [ "$source_oid" = "{step["commit"]}" ] && '
+        f'[ "$remote_ref" = "refs/heads/main" ] && [ "$remote_oid" = "{step["base"]}" ] || exit 1\n'
+    )
+
+
+def _push_guard_script(step, source_ref):
+    return (_push_guard_header(step, source_ref)
+            + "if IFS= read -r extra; then exit 1; fi\n"
+            + child_push_guard(step["links"]))
+
+
 def publish_step(job, step, checkout):
     # At delivery time every dependency must already be public.
     live = inspect_step(job, step, {})
@@ -388,15 +406,7 @@ def publish_step(job, step, checkout):
     hooks = checkout / "publication-hooks"
     hooks.mkdir()
     hook = hooks / "pre-push"
-    hook.write_text(
-        "#!/bin/sh\n"
-        "IFS=' ' read -r source_ref source_oid remote_ref remote_oid || exit 1\n"
-        f'[ "$source_ref" = "{STAGED_REF}" ] && [ "$source_oid" = "{step["commit"]}" ] && '
-        f'[ "$remote_ref" = "refs/heads/main" ] && [ "$remote_oid" = "{before}" ] || exit 1\n'
-        "if IFS= read -r extra; then exit 1; fi\n"
-        + child_push_guard(step["links"]),
-        encoding="ascii",
-    )
+    hook.write_text(_push_guard_script(step, STAGED_REF), encoding="ascii")
     hook.chmod(0o700)
     git(checkout, "config", "core.hooksPath", str(hooks))
     if urlsplit(origin).scheme in ("http", "https"):
@@ -436,6 +446,40 @@ def publish_git(state, inspect, coordination_lock=None, local_ci_only=False):
         return drain_git_queue(state, inspect, local_ci_only)
 
 
+def _verify_review_transport(step, row):
+    """Reconcile saved Git porcelain and the historical pre-push check offline."""
+    error = "saved review transport differs from the selected step"
+    ref, output = row["source_ref"], row["push"]
+    require(row["status"] == "published" and type(output) is str and output.strip()
+            and type(ref) is str and ref.isascii() and re.fullmatch(r"refs/heads/[^:\x00-\x20\x7f]+", ref)
+            and type(row["advertised_tip_guard_sha256"]) is str
+            and DIGEST.fullmatch(row["advertised_tip_guard_sha256"]), error)
+    try:
+        start, end = (datetime.fromisoformat(row[k]) for k in ("started", "verified_utc"))
+    except (TypeError, ValueError) as cause:
+        raise PublicationError(error) from cause
+    require(start.tzinfo is not None and end.tzinfo is not None and start <= end, error)
+
+    # Local transports retained a descriptive line. Every GitHub review
+    # handoff records exactly one ordinary fast-forward to main.
+    if not urlsplit(row["origin"]).hostname and output.isprintable():
+        return
+    lines = output.split("\n")
+    require(len(lines) == 3 and lines[0].startswith("To ") and lines[2] == "Done"
+            and github_origin(lines[0][3:]) == row["origin"], error)
+    update = re.fullmatch(r" \t([^:\t]+):refs/heads/main\t([0-9a-f]{4,40})\.\.([0-9a-f]{4,40})", lines[1])
+    require(update and update[1] == ref
+            and step["base"].startswith(update[2]) and not step["commit"].startswith(update[2])
+            and step["commit"].startswith(update[3]) and not step["base"].startswith(update[3]), error)
+
+    # Earlier review hooks checked the advertised pair and rejected extra
+    # updates. Later hooks also checked each child pin during the push.
+    # Reconstruct these as bytes only. Never execute saved receipt text.
+    scripts = (_push_guard_script(step, ref), _push_guard_header(step, ref) + "! IFS= read -r extra\n")
+    require(any(hashlib.sha256(script.encode("ascii")).hexdigest() == row["advertised_tip_guard_sha256"]
+                for script in scripts), error)
+
+
 def verify_published(job, plan, result):
     """A saved readback closes only the exact ordered steps it records."""
     require(type(result) is dict and set(result) == {"job", "steps"} and result["job"] == job.name
@@ -458,7 +502,9 @@ def verify_published(job, plan, result):
                 and row["status"] in ("published", "present_after_push_error", "already_published")
                 and row["before"] == (step["commit"] if row["status"] == "already_published" else step["base"]),
                 "saved Git readback differs from the selected step")
-        if set(row) == transport:
+        if set(row) == detailed:
+            _verify_review_transport(step, row)
+        elif set(row) == transport:
             repository = urlsplit(row["origin"]).path.rsplit("/", 1)[-1].lower()
             require(repository in roles and row["role"] == roles[repository]
                     and row["normal_fast_forward"] is True

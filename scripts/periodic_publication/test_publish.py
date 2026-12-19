@@ -1,4 +1,5 @@
 import fcntl
+import hashlib
 import os
 from pathlib import Path
 import random
@@ -54,7 +55,9 @@ def git_step(source, origin, base, commit, links=None):
 
 @pytest.fixture(autouse=True)
 def local_destinations(monkeypatch):
+    original = publish.github_origin
     monkeypatch.setattr(publish, "github_origin", lambda value: value)
+    return original
 
 
 def test_publishes_child_then_parent_after_both_source_checkouts_disappear(tmp_path):
@@ -240,6 +243,37 @@ def test_staged_modified_file_restores_on_a_blobless_base(tmp_path, monkeypatch)
     assert observed_imports == [selected]
     assert complete["steps"][0]["after"] == selected
     assert run(remote, "rev-parse", "refs/heads/main") == selected
+
+
+@pytest.mark.parametrize("filtered", [False, True], ids=["ordinary", "promisor"])
+@pytest.mark.parametrize("split", [False, True], ids=["linear", "merged"])
+def test_restore_qualified_branch_without_original_worktree(tmp_path, filtered, split):
+    source, origin, _ = make_repo(tmp_path, "project")
+    remote = tmp_path / "project.git"
+    if filtered:
+        run(remote, "config", "uploadpack.allowFilter", "true")
+        run(remote, "config", "uploadpack.allowAnySHA1InWant", "true")
+    if split:
+        run(source, "switch", "-c", "review")
+        reviewed = change(source, "reviewed")
+        run(source, "switch", "main")
+    change(source, "other-work")
+    base = change(source, "other-publication")
+    run(source, "push", "origin", "main")
+    if split:
+        run(source, "merge", "--no-ff", "-m", "join reviewed branch", "review")
+    else:
+        reviewed = change(source, "reviewed")
+    selected = change(source, "handoff [skip ci]")
+    state, job = stage(tmp_path, [git_step(source, origin, base, selected)])
+    source.rename(tmp_path / "removed-source")
+
+    result, = publish.publish_git(state, False, local_ci_only=True)
+    assert "blocker" not in result, result
+    assert run(remote, "rev-parse", "main") == selected
+    run(remote, "merge-base", "--is-ancestor", reviewed, selected)
+    assert (state / "git-ready" / job / "published.json").is_file()
+    assert publish.publish_git(state, False, local_ci_only=True) == []
 
 
 def test_remote_ancestor_advance_at_transport_does_not_publish(tmp_path, monkeypatch):
@@ -633,6 +667,117 @@ def test_retained_multi_origin_receipt_requires_publication_order(tmp_path, monk
     receipt.write_bytes(publish.json_bytes(outcome))
     blocked, = publish.publish_git(state, False)
     assert blocked["blocker"] and not blocked["steps"]
+
+
+@pytest.mark.parametrize("fault", [
+    "confirmed", "old-hook", "short-url", "wrong-url", "wrong-branch", "wrong-ref",
+    "foreign-before", "foreign-after", "rejected", "forced", "extra", "no-finish",
+    "reversed-clock", "bad-time", "missing-hook", "changed-hook", "changed-child",
+    "wrong-status", "nontext", "empty", "wrong-source-and-output",
+    "unstructured", "truncated-range", "invalid-source", "missing-zone",
+])
+def test_saved_review_push_matches_selected_transport(tmp_path, monkeypatch, local_destinations, fault):
+    # Replay the two actual hook formats without issuing a remote request.
+    monkeypatch.setattr(publish, "github_origin", local_destinations)
+    url = "https://github.com/endomorphosis/lift_coding"
+    origin = url + ".git"
+    source_ref = "refs/heads/review/proof-replay"
+    child = "https://github.com/endomorphosis/ipfs_datasets_py.git"
+    before, after, pin = "a" * 40, "b" * 40, "c" * 40
+    step = git_step(tmp_path, origin, before, after,
+                    [{"path": "external/ipfs_datasets", "origin": child, "commit": pin}])
+    hook = (
+        "#!/bin/sh\n"
+        "IFS=' ' read -r source_ref source_oid remote_ref remote_oid || exit 1\n"
+        f'[ "$source_ref" = "{source_ref}" ] && [ "$source_oid" = "{after}" ] && '
+        f'[ "$remote_ref" = "refs/heads/main" ] && [ "$remote_oid" = "{before}" ] || exit 1\n'
+    )
+    if fault == "old-hook":
+        hook += "! IFS= read -r extra\n"
+    else:
+        hook += (
+            "if IFS= read -r extra; then exit 1; fi\n"
+            f"child=$(git ls-remote --exit-code --refs {child} refs/heads/main) || exit 1\n"
+            f"[ \"$child\" = '{pin}\trefs/heads/main' ] || exit 1\n"
+        )
+    push = f"To {origin}\n \t{source_ref}:refs/heads/main\t{before[:9]}..{after[:9]}\nDone"
+    row = dict(origin=origin, before=before, after=after, status="published", source_ref=source_ref,
+               advertised_tip_guard_sha256=hashlib.sha256(hook.encode()).hexdigest(), push=push,
+               started="2026-12-18T08:00:00Z", verified_utc="2026-12-18T08:00:03Z")
+    changes = {
+        "short-url": dict(push=push.replace(origin, url)),
+        "wrong-url": dict(push=push.replace(origin, child)),
+        "wrong-branch": dict(push=push.replace(":refs/heads/main", ":refs/heads/other")),
+        "wrong-ref": dict(push=push.replace(source_ref, "refs/heads/other")),
+        "foreign-before": dict(push=push.replace(before[:9], pin[:9])),
+        "foreign-after": dict(push=push.replace(after[:9], pin[:9])),
+        "rejected": dict(push=push.replace("\n \t", "\n!\t")),
+        "forced": dict(push=push.replace("\n \t", "\n+\t")),
+        "extra": dict(push=push.replace("\nDone", "\n!\trefs/tags/x:refs/tags/x\t[rejected]\nDone")),
+        "no-finish": dict(push=push.removesuffix("\nDone")),
+        "reversed-clock": dict(verified_utc="2026-12-18T07:55:03Z"),
+        "bad-time": dict(started=False),
+        "missing-hook": dict(advertised_tip_guard_sha256=None),
+        "changed-hook": dict(advertised_tip_guard_sha256="e" * 64),
+        "wrong-status": dict(status="present_after_push_error"),
+        "unstructured": dict(push="delivery reported"),
+        "truncated-range": dict(push=push.replace(before[:9], before[:2])),
+        "invalid-source": dict(source_ref=False),
+        "missing-zone": dict(started="2026-12-18T08:00:00"),
+        "nontext": dict(push=[]),
+        "empty": dict(push=""),
+        "wrong-source-and-output": dict(source_ref="refs/heads/other",
+                                        push=push.replace(source_ref, "refs/heads/other")),
+    }
+    if fault == "changed-child":
+        step["links"][0]["commit"] = "d" * 40
+    result = {"job": tmp_path.name, "steps": [{**row, **changes.get(fault, {})}]}
+    if fault in ("confirmed", "old-hook", "short-url"):
+        publish.verify_published(tmp_path, {"steps": [step]}, result)
+    else:
+        with pytest.raises(publish.PublicationError, match="transport"):
+            publish.verify_published(tmp_path, {"steps": [step]}, result)
+
+
+@pytest.mark.parametrize("damaged", ["plan.json", "bundle-pins.json", "published.json"])
+def test_unreadable_git_record_keeps_an_independent_delivery_available(tmp_path, damaged):
+    first, origin, base = make_repo(tmp_path, "first")
+    second, peer, other = make_repo(tmp_path, "peer")
+    selected = change(second, "selected [skip ci]")
+    state, (held, good) = stage_ordered(
+        tmp_path, [git_step(first, origin, base, change(first, "damaged [skip ci]"))],
+        [git_step(second, peer, other, selected)],
+    )
+    record = state / "git-ready" / held / damaged
+    raw = b"[" * 10000 + b"]" * 10000
+    record.write_bytes(raw)
+
+    refused, delivered = publish.publish_git(state, False, local_ci_only=True)
+    assert refused["job"] == held and refused["blocker"] and not refused["steps"]
+    assert record.read_bytes() == raw
+    assert run(tmp_path / "first.git", "rev-parse", "main") == base
+    assert delivered["job"] == good and delivered["steps"][0]["status"] == "published"
+    assert run(tmp_path / "peer.git", "rev-parse", "main") == selected
+
+
+@pytest.mark.parametrize("inspect", [False, True])
+def test_conflicting_saved_push_blocks_without_contacting_origin(tmp_path, monkeypatch, inspect):
+    source, origin, base = make_repo(tmp_path, "project")
+    commit = change(source, "selected [skip ci]")
+    state, job = stage(tmp_path, [git_step(source, origin, base, commit)])
+    result, = publish.publish_git(state, False, local_ci_only=True)
+    step, = result["steps"]
+    ref = "refs/heads/review/check"
+    step.update(source_ref=ref, advertised_tip_guard_sha256="1" * 64,
+                push=f"To {origin}\n!\t{ref}:refs/heads/main\t[rejected]\nDone",
+                started="2026-12-19T12:00:00Z", verified_utc="2026-12-19T12:00:01Z")
+    receipt = state / "git-ready" / job / "published.json"
+    saved = publish.json_bytes(result)
+    receipt.write_bytes(saved)
+    monkeypatch.setattr(publish, "git", lambda *a, **kw: pytest.fail("unexpected retry"))
+    held, = publish.publish_git(state, inspect, local_ci_only=True)
+    assert held["job"] == job and "transport" in held["blocker"] and not held["steps"]
+    assert receipt.read_bytes() == saved
 
 
 def test_publication_lock_replaced_during_acquisition_is_unavailable(tmp_path, monkeypatch):

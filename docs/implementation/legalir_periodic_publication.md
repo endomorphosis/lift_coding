@@ -298,6 +298,19 @@ checks those exact roles against the selected origins and requires
 a successful fast-forward with an integer exit code of zero. A valid
 receipt prevents a second push even when a newer commit has landed.
 
+Some earlier review jobs saved the full Git push output. For these
+jobs the reader checks the destination, the source branch, one successful
+fast-forward to main and the old and new commit prefixes. It also checks
+the recorded times and reconstructs the expected pre-push script digest
+from the plan. Earlier scripts checked the advertised refs. Later ones
+also checked the selected child commits. The reader accepts both formats
+without executing the saved text. It leaves shorter receipts unchanged.
+
+If a saved transcript conflicts with its summary, the job stays blocked.
+Recover the original receipt and compare it with the remote history
+before retrying. Excessively nested JSON in one plan, bundle list or
+receipt also blocks only that job. Unrelated deliveries can proceed.
+
 An interruption before the receipt becomes visible leaves the job ready for
 another check of the remote tip. If that tip already matches, the publisher
 records the match without pushing again. A damaged or inconsistent receipt
