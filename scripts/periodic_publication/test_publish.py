@@ -2643,3 +2643,90 @@ def test_old_review_branches_recheck_main_during_restore(tmp_path, monkeypatch, 
     assert run(remote, "rev-parse", "main") == selected
     for commit in (older, recent, base):
         run(remote, "merge-base", "--is-ancestor", commit, "main")
+
+
+@pytest.mark.parametrize("setting", [True, False, 1, "true"])
+def test_scheduled_nested_worktree_inventory_is_explicit(tmp_path, monkeypatch, setting):
+    import sys
+
+    root, _, _ = make_repo(tmp_path, "workspace")
+    source = root
+    for name in ("component", "dependency"):
+        run(source, "config", "-f", ".gitmodules", f"submodule.{name}.path", name)
+        source, _, tip = make_repo(source, name)
+    linked = root / "research" / "proof work"
+    run(source, "worktree", "add", "--detach", str(linked), tip)
+    (linked / "readme").write_text("work in progress\n")
+    (linked / "session.lean").write_text("private draft body\n")
+    run(linked, "config", "status.showUntrackedFiles", "no")
+    index = Path(run(linked, "rev-parse", "--absolute-git-dir")) / "index"
+    before = index.read_bytes()
+
+    state, config = tmp_path / "state", tmp_path / "config.json"
+    publish.write_report(config, {"workspace": str(root), "hub_state": str(tmp_path / "hub"),
+        "hub_publisher": str(tmp_path / "unused.py"), "hub_publisher_sha256": "0" * 64,
+        "include_nested_project_worktrees": setting})
+    monkeypatch.setattr(publish, "_configured_hub_queue", lambda *args: [])
+    monkeypatch.setattr(sys, "argv", ["publish.py", "--config", str(config), "--state", str(state), "run", "--inspect"])
+    publish.main()
+    run_path, = (state / "runs").glob("*.json")
+    report = publish.read_json(run_path)["git_inventory"]
+    assert index.read_bytes() == before
+    assert not list((state / "git-ready").glob("*/plan.json"))
+    if type(setting) is not bool:
+        assert report == {"blocker": "include_nested_project_worktrees must be a boolean"}
+        return
+    assert report["linked_checkouts"] == report["linked_with_changes"] == int(setting)
+    stored = Path(report["path"])
+    assert b"private draft body" not in stored.read_bytes()
+    row, = [r for r in publish.read_json(stored) if r["checkout"] == str(source)]
+    if setting:
+        changed, added = row["linked_status"][str(linked)]
+        assert changed.startswith("1 .M ") and changed.endswith(" readme")
+        assert added == "? session.lean"
+    else:
+        assert "linked_status" not in row
+
+
+@pytest.mark.parametrize("kind", ["active", "removed", "missing-locked", "moved", "unowned", "outside", "prunable"])
+def test_nested_project_checks_worktree_registration_and_its_index(tmp_path, monkeypatch, kind):
+    root, _, _ = make_repo(tmp_path, "workspace")
+    source = root
+    for name in ("component", "dependency"):
+        run(source, "config", "-f", ".gitmodules", f"submodule.{name}.path", name)
+        source, _, tip = make_repo(source, name)
+    linked = (tmp_path if kind == "outside" else root) / "agent"
+    run(source, "worktree", "add", "--detach", str(linked), tip)
+    module, _, child_tip = make_repo(tmp_path, "module")
+    child = module.rename(linked / "child")
+    run(linked, "update-index", "--add", "--cacheinfo", f"160000,{child_tip},child")
+    if kind == "removed":
+        run(linked, "commit", "-m", "local child")
+        run(linked, "update-index", "--force-remove", "child")
+    if kind == "unowned":
+        run(source, "remote", "remove", "origin")
+    if kind == "missing-locked":
+        run(source, "worktree", "lock", str(linked))
+    if kind in ("missing-locked", "prunable"):
+        linked.rename(tmp_path / "relocated")
+    git = publish.git
+
+    def observed(repo, *args, **kwargs):
+        if kind in ("unowned", "outside", "prunable", "missing-locked"):
+            assert repo not in (linked, child)
+        result = git(repo, *args, **kwargs)
+        if repo == linked and kind == "moved" and "status" in args:
+            run(linked, "commit", "--allow-empty", "-m", "changed during inspection")
+        return result
+
+    monkeypatch.setattr(publish, "git", observed)
+    rows = {r["checkout"]: r for r in publish.inventory(root, include_nested_project_worktrees=True)}
+    row = rows[str(source)]
+    if kind in ("unowned", "outside", "prunable"):
+        assert not row.get("linked_status")
+    elif kind in ("missing-locked", "moved"):
+        assert row["linked_status"][str(linked)] is None
+        assert "linked_status" in row["unavailable"]
+    else:
+        assert row["linked_status"][str(linked)]
+    assert (str(child) in rows) == (kind in ("active", "removed"))

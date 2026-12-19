@@ -822,9 +822,10 @@ def _inventory_linked_status(workspace, common, row, *, workspace_links, tempora
     return [path / name for path, names in children.items() if statuses[str(path)] is not None for name in names]
 
 
-def inventory(workspace, *, include_registered_tmp_worktrees=False):
+def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nested_project_worktrees=False):
     """Keep independent observations even if one checkout has an unreadable index."""
     require(type(include_registered_tmp_worktrees) is bool, "include_registered_tmp_worktrees must be a boolean")
+    require(type(include_nested_project_worktrees) is bool, "include_nested_project_worktrees must be a boolean")
     try:
         workspace = workspace.resolve(strict=True)
     except (OSError, RuntimeError) as error:
@@ -890,7 +891,7 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False):
             except (OSError, PublicationError):
                 row[field] = None
                 row.setdefault("unavailable", []).append(field)
-        workspace_links = owner is None or owner["checkout"] == str(workspace)
+        workspace_links = include_nested_project_worktrees or owner is None or owner["checkout"] == str(workspace)
         if row["origin"] and row["worktrees"] and (workspace_links or include_registered_tmp_worktrees):
             for child in _inventory_linked_status(workspace, common, row, workspace_links=workspace_links,
                                                   temporary_links=include_registered_tmp_worktrees):
@@ -926,8 +927,10 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False):
     return result
 
 
-def save_inventory(state, workspace, *, include_registered_tmp_worktrees=False):
-    repos = inventory(workspace, include_registered_tmp_worktrees=include_registered_tmp_worktrees)
+def save_inventory(state, workspace, *, include_registered_tmp_worktrees=False,
+                   include_nested_project_worktrees=False):
+    repos = inventory(workspace, include_registered_tmp_worktrees=include_registered_tmp_worktrees,
+                      include_nested_project_worktrees=include_nested_project_worktrees)
     raw = json_bytes(repos)
     sha256 = hashlib.sha256(raw).hexdigest()
     folder = state / "inventories"
@@ -1013,7 +1016,8 @@ def main():
         try:
             report["git_inventory"] = save_inventory(
                 state, Path(config["workspace"]),
-                include_registered_tmp_worktrees=config.get("include_registered_tmp_worktrees", False))
+                include_registered_tmp_worktrees=config.get("include_registered_tmp_worktrees", False),
+                include_nested_project_worktrees=config.get("include_nested_project_worktrees", False))
         except (OSError, KeyError, TypeError, ValueError, PublicationError) as error:
             report["git_inventory"] = {"blocker": str(error) if isinstance(error, PublicationError)
                                        else type(error).__name__}

@@ -29,6 +29,15 @@ appear as a single entry. Inside the workspace, this status check covers
 the workspace and its directly registered submodules. Prunable worktrees
 and other registrations outside this scope remain in the worktree list.
 
+For projects with submodules inside submodules, enable
+`include_nested_project_worktrees` to check linked worktrees at every
+level inside the workspace. The publisher follows Git registrations
+for project origins and checks the per-worktree index, branch and HEAD
+before reporting edits. A registered checkout that Git still lists as
+locked can be missing from disk. In that case its status is null. Check
+the saved commit and contact its owner before retiring the registration.
+Prunable registrations remain in the worktree list.
+
 With `include_registered_tmp_worktrees` enabled, the publisher also reads
 status for live worktrees under `/tmp` registered to an inventoried store
 with an owned project origin. It checks the worktree's user and verifies
@@ -351,8 +360,16 @@ alongside the separate GitHub and Hugging Face outcomes.
 
 Put `config.json` beside the installed script or pass `--config`. Set
 `workspace`, `hub_state`, `hub_publisher`, and `hub_publisher_sha256`.
-Set `include_registered_tmp_worktrees` to `true` to include verified
-registered `/tmp` worktree status. The default is `false`.
+Two independent options extend the local inventory. Both default to
+`false` and take a JSON Boolean.
+
+* `include_nested_project_worktrees` covers registered worktrees of
+  deeper submodules inside the workspace.
+* `include_registered_tmp_worktrees` covers verified registrations under
+  `/tmp`.
+
+Neither setting stages edits or grants publication permission.
+
 Set `git_publication_lock` to the absolute path of the existing shared Git
 publisher lock on hosts that already use one. When its owner is active,
 Git jobs stay staged while the Hugging Face queue can proceed.
