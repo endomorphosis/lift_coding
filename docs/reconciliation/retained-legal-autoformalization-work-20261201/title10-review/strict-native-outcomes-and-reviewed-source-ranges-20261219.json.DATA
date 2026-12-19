@@ -1,0 +1,36 @@
+{
+  "actual_cases": {
+    "reviewed_source_ranges": {
+      "bytes": 8040,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-heldout-section-ranges-pURIcI/range-fixed.xml",
+      "sha256": "7a1e5ed60a513c67d3b7a65fd6b0b3bf5d15b76386cc5272c3be572acb5c5cdb"
+    },
+    "strict_proof": {
+      "bytes": 46674,
+      "path": "/home/barberb/codex-recovery/2026-12-16/strict-native-receipt-outcome-XoP9VZ/rebind-040361/receipt-rebound-qualified.xml",
+      "sha256": "e30f7103da3bedba796d574743902c55a67e137b62e70192d0df5d21e10d995f"
+    }
+  },
+  "current_ordinary_passes": 278,
+  "new_independent_statutory_review": false,
+  "new_native_execution": false,
+  "publication_base": "040361b0223b988f9fda0df4189876cc5525342b",
+  "qualified_base": "040361b0223b988f9fda0df4189876cc5525342b",
+  "reviewed_range_qualification": {
+    "bytes": 5942,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-heldout-section-ranges-pURIcI/QUALIFIED-private-reviewed-section-range-overlap-packet-v01.json",
+    "sha256": "9387af75a900f325a27f7b34d5015a500c559f8c6a85f8cd7569e80bedbe9c9b"
+  },
+  "roles": [
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_carrying_artifacts.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py",
+    "tests/unit/logic/integration/test_legal_ir_proof_carrying_artifacts.py",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py"
+  ],
+  "schema": "current-strict-proof-and-reviewed-source-disjoint-qualification/v1",
+  "strict_receipt_qualification": {
+    "bytes": 1705,
+    "path": "/home/barberb/codex-recovery/2026-12-16/strict-native-receipt-outcome-XoP9VZ/rebind-040361/CLOSED-private-receipt-outcome-rebind-040361.json",
+    "sha256": "26d7fd3d0a77a8a68551ee9cd8bcb8c135a3cb9635c6f098f12dbfbc39b2a7f1"
+  }
+}
