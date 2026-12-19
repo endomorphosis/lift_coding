@@ -38,6 +38,14 @@ A shared store keeps the primary row and the linked checkout status.
 Uninitialized links, symlinks and unrelated directories are skipped.
 Reading a gitlink never stages a commit for delivery.
 
+The primary checkout and each initialized submodule also get an index
+check. If a staged gitlink has no matching path in the working
+`.gitmodules`, look for `submodules` in the owner's `unavailable` list.
+A sparse checkout or a move in progress can cause this. The inventory
+still records the child's local branches and status when it can read
+the store. If the index fails, check the children found through the
+registration file. Resolve the mismatch before selecting a publication.
+
 The inventory keeps status information locally. It neither stages files
 nor backs up uncommitted content. Preserve unfinished files privately and
 stage a qualified Git bundle before retiring the checkout.

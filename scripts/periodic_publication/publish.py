@@ -662,13 +662,16 @@ def _linked_checkout_owner(path, common):
     return admin
 
 
+def _indexed_gitlinks(path):
+    """Read staged gitlinks even when the checkout omits .gitmodules."""
+    entries = git(path, "-c", "core.fsmonitor=false", "ls-files", "--stage", "-z")
+    return {entry.split("\t", 1)[1] for entry in entries.split("\0") if entry.startswith("160000 ")}
+
+
 def _linked_checkout_status(path, common, details):
     """Match the listed repository and HEAD before reporting any local edits."""
     owner = _linked_checkout_owner(path, common)
-    # A linked checkout can have its own submodule stores. Read its
-    # gitlinks from the index even when .gitmodules is sparse or unstaged.
-    entries = git(path, "-c", "core.fsmonitor=false", "ls-files", "--stage", "-z")
-    links = {entry.split("\t", 1)[1] for entry in entries.split("\0") if entry.startswith("160000 ")}
+    links = _indexed_gitlinks(path)
     raw = git(path, "-c", "core.fsmonitor=false", "status", "--porcelain=v2", "--branch", "-z",
               "--no-ahead-behind", "--no-renames", "--ignore-submodules=dirty", "--untracked-files=normal")
     require(_linked_checkout_owner(path, common) == owner, "linked checkout changed during status")
@@ -719,12 +722,12 @@ def inventory(workspace):
     result, pending, seen = [], [(workspace, None, None)], set()
     # Visit the primary registrations first. A linked submodule can
     # share a Git directory with a primary checkout found later.
-    linked_modules = []
-    while pending or linked_modules:
+    indexed_modules = []
+    while pending or indexed_modules:
         if pending:
             path, owner, registration = pending.pop()
         else:
-            path, owner = linked_modules.pop()
+            path, owner = indexed_modules.pop()
             registration = str(path.relative_to(workspace))
             try:
                 if path.resolve(strict=True) != path:
@@ -779,12 +782,22 @@ def inventory(workspace):
                 row.setdefault("unavailable", []).append(field)
         if row["origin"] and row["worktrees"] and (owner is None or owner["checkout"] == str(workspace)):
             for child in _inventory_linked_status(workspace, common, row):
-                linked_modules.append((child, row))
+                indexed_modules.append((child, row))
         try:
             registrations = _inventory_registrations(path, row["local_status"])
         except (OSError, PublicationError):
             _mark_submodules_unavailable(row)
             registrations = ()
+        # Registration and index can change independently. Retain readable
+        # stores from either source and flag the incomplete registration.
+        try:
+            unregistered = _indexed_gitlinks(path).difference(registrations)
+        except (OSError, PublicationError):
+            _mark_submodules_unavailable(row)
+        else:
+            if unregistered:
+                _mark_submodules_unavailable(row)
+                indexed_modules.extend((path / name, row) for name in sorted(unregistered))
         for name in registrations:
             try:
                 child = (path / name).resolve(strict=True)

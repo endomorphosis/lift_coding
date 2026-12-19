@@ -747,6 +747,104 @@ def test_inventory_linked_worktree_reports_only_this_checkouts_edits(tmp_path, k
         assert created == "? file\nwith spaces"
 
 
+@pytest.mark.parametrize("nested", [False, True])
+@pytest.mark.parametrize("registration", ["complete", "sparse", "staged-only", "moved", "unreadable"])
+def test_inventory_keeps_initialized_primary_gitlinks(tmp_path, registration, nested):
+    root, _, _ = make_repo(tmp_path, "project")
+    owner = root
+    if nested:
+        owner, _, _ = make_repo(root, "nested")
+        run(root, "config", "-f", ".gitmodules", "submodule.nested.path", "nested")
+    _, remote, _ = make_repo(tmp_path, "proofs")
+    path = "deps/lean results"
+    run(owner, "-c", "protocol.file.allow=always", "submodule", "add", "--name", "proofs", remote, path)
+    child = owner / path
+    run(child, "switch", "-c", "written-by-agent")
+    tip = change(child, "retained-proof")
+    (child / "draft").write_text("private trial proof\n")
+    run(child, "add", "draft")
+    modules = owner / ".gitmodules"
+    if registration == "staged-only":
+        run(owner, "update-index", "--force-remove", ".gitmodules")
+        modules.unlink()
+    else:
+        run(owner, "commit", "-m", "register child")
+        if registration == "sparse":
+            run(owner, "update-index", "--skip-worktree", ".gitmodules")
+            modules.unlink()
+        elif registration == "moved":
+            run(owner, "config", "-f", ".gitmodules", "submodule.proofs.path", "old-directory")
+        elif registration == "unreadable":
+            modules.write_text("[broken\n")
+    indices = [Path(run(p, "rev-parse", "--absolute-git-dir")) / "index" for p in (root, owner, child)]
+    before = [file.read_bytes() for file in indices]
+    state = tmp_path / "state"
+    state.mkdir()
+    report = publish.save_inventory(state, root)
+    rows = {r["checkout"]: r for r in publish.read_json(Path(report["path"]))}
+    assert [file.read_bytes() for file in indices] == before
+    assert b"private trial proof" not in Path(report["path"]).read_bytes()
+    assert str(child) in rows
+    assert f"{tip} written-by-agent" in rows[str(child)]["branches"]
+    assert rows[str(child)]["local_status"] == ["A  draft"]
+    assert report["repository_stores"] == 2 + nested
+    assert report["incomplete_stores"] == int(registration != "complete")
+    if registration != "complete":
+        assert "submodules" in rows[str(owner)]["unavailable"]
+
+
+def test_inventory_index_read_failure_preserves_registered_children(tmp_path, monkeypatch):
+    root, _, _ = make_repo(tmp_path, "project")
+    child, _, _ = make_repo(root, "proofs")
+    run(root, "config", "-f", ".gitmodules", "submodule.proofs.path", "proofs")
+    real_git = publish.git
+
+    def fail_index(path, *args, **kwargs):
+        if path == root and "ls-files" in args and "--stage" in args:
+            raise publish.PublicationError("index unavailable")
+        return real_git(path, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", fail_index)
+    owner, nested = publish.inventory(root)
+    assert owner["unavailable"] == ["submodules"]
+    assert nested["checkout"] == str(child)
+    assert "unavailable" not in nested
+
+
+@pytest.mark.parametrize("state", ["independent", "empty", "redirected", "broken"])
+def test_inventory_bounds_primary_index_discovery(tmp_path, monkeypatch, state):
+    root, _, _ = make_repo(tmp_path, "project")
+    other, _, tip = make_repo(tmp_path, "external")
+    unrelated, _, _ = make_repo(root, "unrelated")
+    child = root / "local\narchive"
+    run(root, "update-index", "--add", "--cacheinfo", "160000", tip, child.name)
+    if state == "independent":
+        run(root, "clone", str(other), child.name)
+        run(child, "branch", "recovered")
+    elif state == "redirected":
+        child.symlink_to(other, target_is_directory=True)
+    else:
+        child.mkdir()
+        if state == "broken":
+            (child / ".git").write_text("gitdir: ../missing\n")
+    real_git = publish.git
+
+    def in_scope(path, *args, **kwargs):
+        assert path.resolve() not in (other, unrelated)
+        return real_git(path, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", in_scope)
+    rows = publish.inventory(root)
+    assert rows[0]["unavailable"] == ["submodules"]
+    if state == "independent":
+        assert [row["checkout"] for row in rows] == [str(root), str(child)]
+        assert f"{tip} recovered" in rows[1]["branches"]
+    else:
+        assert len(rows) == 1
+    if state == "broken":
+        assert rows[0]["unreadable_submodules"] == [child.name]
+
+
 def linked_submodule(tmp_path, *, nested=False):
     root, _, tip = make_repo(tmp_path, "project")
     source = root
@@ -1177,7 +1275,8 @@ def test_inventory_preserves_refs_with_unreadable_index(tmp_path):
     index = source / ".git/index"
     index.write_bytes(b"incomplete fixture index")
     row, = publish.inventory(source)
-    assert row["unavailable"] == ["local_status"]
+    # Neither status nor the staged submodule list can be read.
+    assert row["unavailable"] == ["local_status", "submodules"]
     assert row["local_status"] is None and row["branches"] == [f"{tip} main"]
     assert f"HEAD {tip}" in row["worktrees"]
     assert run(source, "rev-parse", "HEAD") == before
