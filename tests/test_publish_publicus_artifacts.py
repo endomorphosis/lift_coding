@@ -291,3 +291,53 @@ def test_remote_listing_requires_integer_bytes(selection):
     with pytest.raises(ValueError, match='remote artifact'):
         publisher.reconcile(json.dumps(raw).encode(), state, api=hub, add_operation=dict, apply=True)
     assert not hub.commits and not list(state.glob('*.json'))
+
+
+@pytest.mark.parametrize('mode', ['stage', 'inspect', 'apply'])
+@pytest.mark.parametrize('defect', [
+    'repeated_repo', 'repeated_source', 'repeated_sha', 'undeclared_manifest_field',
+    'undeclared_artifact_field', 'file_as_parent', 'non_utf8_destination',
+])
+def test_invalid_handoff_stops_before_retention_or_hub_query(selection, mode, defect):
+    raw, _, row, state = selection
+    manifest = json.loads(raw)
+    if defect == 'file_as_parent':
+        # A byte sort alone puts Law.lean between the colliding destinations.
+        manifest['files'] = [dict(row, path=name) for name in ('Law/Claim.lean', 'Law.lean', 'Law')]
+    elif defect == 'non_utf8_destination':
+        manifest['files'][0]['path'] = 'Law/\ud800.lean'
+    elif defect == 'undeclared_manifest_field':
+        manifest['revision'] = 'other'
+    elif defect == 'undeclared_artifact_field':
+        manifest['files'][0]['destination'] = 'unverified.lean'
+    raw = json.dumps(manifest).encode()
+    if defect == 'repeated_repo':
+        raw = raw.replace(b'"repo_id":', b'"repo_id":"Publicus/other","repo_id":')
+    elif defect == 'repeated_source':
+        raw = raw.replace(b'"source":', b'"source":"/other","source":')
+    elif defect == 'repeated_sha':
+        raw = raw.replace(b'"sha256":', b'"sha256":"other","sha256":')
+
+    def unexpected_query(*args, **kwargs):
+        pytest.fail("invalid selection reached the Hub")
+
+    with pytest.raises(ValueError):
+        if mode == 'stage':
+            publisher.stage_manifest(raw, state)
+        else:
+            publisher.reconcile(raw, state, api=SimpleNamespace(repo_info=unexpected_query),
+                                add_operation=dict, apply=mode == 'apply')
+    assert not state.exists()
+
+
+def test_sibling_lean_sources_and_compiled_artifacts_share_a_directory(selection):
+    raw, _, row, state = selection
+    paths = ['Law.lean', 'Law/Claim.lean', 'Law/Claim.olean', 'Law/§101/Proof.lean']
+    manifest = dict(json.loads(raw), files=[dict(row, path=path) for path in paths])
+    data = json.dumps(manifest).encode()
+    staged = publisher.stage_manifest(data, state)
+    assert Path(staged['manifest']).read_bytes() == data
+    assert staged['staged_files'] == len(paths)
+    result = publisher.reconcile(data, state, api=Hub(), add_operation=dict, apply=True)
+    assert [file['path'] for file in result['files']] == paths
+    assert result['manifest_sha256'] == hashlib.sha256(data).hexdigest()

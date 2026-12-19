@@ -39,6 +39,13 @@ Staging copies and verifies the selected bytes before the periodic run. A worker
 a temporary directory before its checkout closes. Preserve the run's original
 qualification and provenance files with the manifest.
 
+Use a single JSON object with exactly `repo_id`, `repo_type` and a nonempty
+`files` array. Each file needs `source` (an absolute path), `path` (its Hub
+destination), `bytes`, `sha256` and `git_blob_sha1`. Keep extra annotations in
+a separate provenance file. Staging and direct publication reject repeated
+fields and conflicting destination paths before retaining a manifest or
+contacting the Hub.
+
 The periodic runner uses the existing repo type and Publicus destination from
 the manifest. It retries pending staged artifacts, verifies the published
 file identities, and skips manifests with a matching immutable receipt.
