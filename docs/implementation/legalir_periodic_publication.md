@@ -68,6 +68,22 @@ A direct `--apply` also records its manifest after preparing the upload
 and before sending the commit. If the response is lost, retry with the
 same manifest so the publisher can check what reached the Hub.
 
+When a direct upload finds some or all of the files already on the Hub,
+the uploader records those paths and the repository revision before it
+sends any remaining files or writes its receipt. If the first attempt
+stops, the timer can resume it even when the earlier files have no
+local copies.
+Offline inspection reports `remote_recheck_required` for this case.
+
+The observation is a list to check again. The next delivery checks
+repository visibility and compares the earlier paths with the manifest
+on the current Hub revision. It reads any remaining uploads from the
+staged objects alone. If the first commit landed, the retry verifies it
+and saves a receipt without sending a second commit. If an earlier path
+was removed or changed, the retry stops. Inspect the existing handoff
+before reselecting any files. An ordinary incomplete handoff still waits
+for its missing objects.
+
 Use a single JSON object with exactly `repo_id`, `repo_type` and a nonempty
 `files` array. Each file needs `source` (an absolute path), `path` (its Hub
 destination), `bytes`, `sha256` and `git_blob_sha1`. Keep extra annotations in

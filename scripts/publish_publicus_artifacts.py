@@ -137,7 +137,7 @@ def _stage(objects, artifact, *, destination=None):
     return path, _check_bytes(path, artifact, destination=destination)
 
 
-def _upload_snapshots(directory, objects, missing):
+def _upload_snapshots(directory, objects, missing, *, staged_only=False):
     """Keep the bytes checked here stable for the Hub client's deferred reads."""
     copies = {}
     for row in missing:
@@ -147,7 +147,11 @@ def _upload_snapshots(directory, objects, missing):
                 raise ValueError(f'inconsistent staged artifact identity for {row.path}')
             continue
         with (directory / row.sha256).open('xb') as stream:
-            _stage(objects, row, destination=stream)
+            if staged_only:
+                # A retry must never reopen the original worker's source path.
+                _check_bytes(objects / row.sha256, row, destination=stream)
+            else:
+                _stage(objects, row, destination=stream)
             os.fchmod(stream.fileno(), 0o400)
         copies[row.sha256] = identity
 
@@ -238,7 +242,41 @@ def _hub_revision(value):
     return value
 
 
-def reconcile(raw, state, *, api, add_operation, apply=False):
+def _retain_observation(state, digest, revision, private, present):
+    """Record which paths need a fresh Hub check if this attempt is interrupted."""
+    path = state / f'{digest}.{revision}.observed'
+    record = dict(manifest_sha256=digest, revision=revision, private=private, paths=sorted(present))
+    raw = json.dumps(record, sort_keys=True).encode() + b'\n'
+    _seal(path, lambda output: output.write(raw))
+    if _retained_record(path) != raw:
+        raise ValueError('conflicting prior Hub observation')
+
+
+def _check_observations(state, digest, private, present, recheck):
+    """Keep all earlier Hub paths, including paths another worker has since staged."""
+    identity = hashlib.sha256()
+    seen = False
+    for path in sorted(state.glob(f'{digest}.*.observed')):
+        raw = _retained_record(path)
+        record = json.loads(raw, object_pairs_hook=_unique_fields)
+        if type(record) is not dict or record.keys() != {'manifest_sha256', 'revision', 'private', 'paths'}:
+            raise ValueError('invalid Hub observation')
+        revision = _hub_revision(record['revision'])
+        names = record['paths']
+        if (record['manifest_sha256'] != digest or path.name != f'{digest}.{revision}.observed'
+                or type(names) is not list or not names or not all(type(name) is str for name in names)
+                or names != sorted(set(names))):
+            raise ValueError('unmatched Hub observation')
+        if record['private'] is not private or not set(names) <= present:
+            raise ValueError('previously observed Hub files or visibility changed')
+        identity.update(hashlib.sha256(raw).digest())
+        seen = True
+    if recheck is not None and (not seen or recheck != identity.hexdigest()):
+        raise ValueError('Hub observation changed during handoff')
+    return seen
+
+
+def reconcile(raw, state, *, api, add_operation, apply=False, recheck=None):
     repo, repo_type, artifacts = read_manifest(raw)
     info = api.repo_info(repo, repo_type=repo_type, revision='main')
     revision = _hub_revision(getattr(info, 'sha', None))
@@ -251,15 +289,20 @@ def reconcile(raw, state, *, api, add_operation, apply=False):
     if not apply:
         return {'repo_id': repo, 'revision': revision, 'manifest_sha256': digest,
                 'verified_files': len(artifacts) - len(missing), 'missing': [row.path for row in missing]}
+    absent = {row.path for row in missing}
+    present = {row.path for row in artifacts} - absent
     state, objects, manifests = _prepare_state(state)
+    retry = _check_observations(state, digest, private, present, recheck)
     if missing:
         with TemporaryDirectory(prefix='.upload-', dir=state) as scratch:
             directory = Path(scratch)
-            _upload_snapshots(directory, objects, missing)
+            _upload_snapshots(directory, objects, missing, staged_only=retry)
             operations = [add_operation(path_in_repo=row.path, path_or_fileobj=directory / row.sha256)
                           for row in missing]
             # Retain the verified selection before the first remote write,
             # so a lost response can be reconciled from the same manifest.
+            if present:
+                _retain_observation(state, digest, revision, private, present)
             _retain_manifest(raw, manifests, digest)
             commit = api.create_commit(repo, repo_type=repo_type, revision='main', parent_commit=revision,
                                        operations=operations, commit_message=f'Preserve artifacts {digest[:12]}')
@@ -267,6 +310,8 @@ def reconcile(raw, state, *, api, add_operation, apply=False):
         if _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous):
             raise ValueError('publication did not contain every manifest entry')
     else:
+        # Losing the receipt after a completely remote match also needs a retry.
+        _retain_observation(state, digest, revision, private, present)
         _retain_manifest(raw, manifests, digest)
     receipt = {'repo_id': repo, 'repo_type': repo_type, 'revision': revision, 'manifest_sha256': digest,
                'anonymous_verification': anonymous, 'files': [
@@ -293,6 +338,8 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--stage', action='store_true', help='retain a local handoff without contacting the Hub')
     mode.add_argument('--apply', action='store_true', help='upload missing files and save verification receipt')
+    mode.add_argument('--recheck', metavar='SHA256',
+                      help='retry the staged batch with this exact set of prior Hub observations')
     args = parser.parse_args()
     raw = args.manifest.read_bytes()
     if args.stage:
@@ -301,7 +348,8 @@ def main():
         from huggingface_hub import CommitOperationAdd, HfApi
 
         result = reconcile(raw, args.state, api=HfApi(endpoint='https://huggingface.co'),
-                           add_operation=CommitOperationAdd, apply=args.apply)
+                           add_operation=CommitOperationAdd, apply=args.apply or args.recheck is not None,
+                           recheck=args.recheck)
     print(json.dumps(result, sort_keys=True))
 
 

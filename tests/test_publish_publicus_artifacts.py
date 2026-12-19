@@ -579,3 +579,232 @@ def test_complete_pending_handoff_at_final_file(selection, monkeypatch, operatio
             assert not dispatched
         assert manifest.read_bytes() == raw
     assert calls == [first, last]
+
+@pytest.mark.parametrize("storage", ["git", "lfs"])
+@pytest.mark.parametrize("interruption", ["before_commit", "lost_response"])
+@pytest.mark.parametrize("change", [
+    "unchanged", "peer_advanced", "remote_removed", "remote_replaced",
+    "missing_local", "changed_local", "other_worker_staged", "visibility_changed",
+    "foreign_observation", "duplicate_path", "foreign_path", "wrong_revision",
+    "lost_observation", "new_observation", "staged_object_disappears",
+])
+def test_periodic_retry_with_preexisting_remote_file(
+    selection, monkeypatch, storage, interruption, change
+):
+    """A previous module is on the Hub and only the new artifact was staged."""
+    import runpy
+    import sys
+
+    from scripts.periodic_publication import hf_publish
+
+    _, source, new, state = selection
+    old = source.with_name("Earlier.lean")
+    body = b"theorem earlier : True := by trivial\n"
+    old.write_bytes(body)
+    prior = dict(source=str(old), path="prior/Earlier.lean", bytes=len(body),
+                 sha256=hashlib.sha256(body).hexdigest(), git_blob_sha1=git_blob(body))
+    repo = "Publicus/autoformalization-artifacts"
+    raw = json.dumps(dict(repo_id=repo, repo_type="dataset", files=[prior, new])).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    hub = Hub()
+
+    def info(name, *, repo_type, revision):
+        assert (name, repo_type, revision) == (repo, "dataset", "main")
+        return SimpleNamespace(sha=hub.tip, private=hub.private)
+
+    hub.repo_info = info
+    row = SimpleNamespace(path=prior["path"], size=len(body), blob_id=git_blob(body), lfs=None)
+    if storage == "lfs":
+        row.lfs = SimpleNamespace(sha256=prior["sha256"])
+    hub.revisions[BASE][row.path] = row
+    send = hub.create_commit
+    attempted = []
+
+    def dispatch(*args, **kwargs):
+        paths = [op["path_in_repo"] for op in kwargs["operations"]]
+        attempted.append(paths)
+        assert paths == [new["path"]]
+        if interruption == "before_commit" and len(attempted) == 1:
+            raise ConnectionError("request lost")
+        return send(*args, **kwargs)
+
+    hub.create_commit = dispatch
+    hub.fail_after_commit = interruption == "lost_response"
+    with pytest.raises(ConnectionError, match="lost"):
+        publisher.reconcile(raw, state, api=hub, add_operation=dict, apply=True)
+    assert hub.commits == int(hub.fail_after_commit)
+    assert (state / "manifests" / f"{digest}.json").read_bytes() == raw
+    assert not (state / "objects" / prior["sha256"]).exists()
+    cached = state / "objects" / new["sha256"]
+    assert cached.read_bytes() == PAYLOAD
+    hub.fail_after_commit = False
+    if change != "staged_object_disappears":
+        source.unlink()
+    if change != "remote_removed":
+        old.unlink()
+    if change in {"peer_advanced", "remote_removed", "remote_replaced", "other_worker_staged"}:
+        hub.revisions["3" * 40] = dict(hub.revisions[hub.tip])
+        hub.tip = "3" * 40
+        if change in {"remote_removed", "other_worker_staged"}:
+            del hub.revisions[hub.tip][row.path]
+        if change == "remote_replaced":
+            hub.revisions[hub.tip][row.path] = SimpleNamespace(
+                path=row.path, size=len(body), blob_id=git_blob(b"x" * len(body)), lfs=None
+            )
+    if change == "other_worker_staged":
+        (state / "objects" / prior["sha256"]).write_bytes(body)
+    if change == "visibility_changed":
+        hub.private = True
+    damaged = {"foreign_observation", "duplicate_path", "foreign_path", "wrong_revision"}
+    if change in damaged:
+        note = state / f"{digest}.{BASE}.observed"
+        record = json.loads(note.read_bytes())
+        if change == "foreign_observation":
+            record["manifest_sha256"] = "7" * 64
+        elif change == "duplicate_path":
+            record["paths"].append(record["paths"][0])
+        elif change == "foreign_path":
+            record["paths"] = ["another/selection.lean"]
+        elif change == "wrong_revision":
+            record["revision"] = "4" * 40
+        note.unlink()
+        note.write_text(json.dumps(record))
+    if change == "missing_local":
+        cached.unlink()
+    if change == "changed_local":
+        cached.unlink()
+        cached.write_bytes(b"x" * len(PAYLOAD))
+
+    calls = []
+
+    def run_checked_cli(argv, **kwargs):
+        calls.append(tuple(argv))
+        if change in {"lost_observation", "new_observation"}:
+            note = state / f"{digest}.{BASE}.observed"
+            if change == "lost_observation":
+                note.unlink()
+            else:
+                record = dict(json.loads(note.read_bytes()), revision="8" * 40)
+                (state / f"{digest}.{record['revision']}.observed").write_text(json.dumps(record))
+        if change == "staged_object_disappears":
+            cached.unlink()
+        assert Path(argv[1]).read_bytes() == Path(publisher.__file__).read_bytes()
+        assert Path(argv[2]).read_bytes() == raw
+        with monkeypatch.context() as patch:
+            patch.setattr(sys, "argv", argv[1:])
+            patch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(
+                CommitOperationAdd=dict, HfApi=lambda **kw: hub,
+            ))
+            try:
+                runpy.run_path(argv[1], run_name="__main__")
+            except (OSError, ValueError):
+                return SimpleNamespace(returncode=1)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(hf_publish.subprocess, "run", run_checked_cli)
+    cli = Path(publisher.__file__)
+    lookups = list(hub.lookups)
+    preview, = hf_publish.run_pending_hub(state, cli, inspect=True)
+    assert not calls and hub.lookups == lookups
+    result, = hf_publish.run_pending_hub(state, cli)
+    if change in damaged | {"missing_local", "changed_local"}:
+        expected = "waiting_for_objects" if change == "missing_local" else "invalid_staged_input"
+        assert result["status"] == preview["status"] == expected
+        assert not calls
+    elif (change in {"remote_removed", "remote_replaced", "visibility_changed",
+                    "other_worker_staged", "lost_observation", "new_observation"}
+          or change == "staged_object_disappears" and interruption == "before_commit"):
+        assert result["status"] == "apply_unconfirmed"
+        assert len(calls) == 1 and hub.lookups[-1] == (hub.tip, None if hub.private else False)
+        assert (state / "objects" / prior["sha256"]).exists() == (change == "other_worker_staged")
+    else:
+        assert result["status"] == "published"
+        assert preview["status"] == "remote_recheck_required"
+        assert hub.commits == len(calls) == 1
+        assert len(attempted) == 1 + int(interruption == "before_commit")
+        receipt = json.loads(Path(result["receipt"]).read_bytes())
+        assert receipt["revision"] == hub.tip
+        assert receipt["manifest_sha256"] == digest
+        assert [r["path"] for r in receipt["files"]] == [row.path, new["path"]]
+        assert hf_publish.run_pending_hub(state, cli)[0]["status"] == "already_published"
+        assert len(calls) == 1
+        return
+    assert not list(state.glob(f"{digest}-*.json"))
+    assert len(attempted) == 1
+
+@pytest.mark.parametrize("private", [True, False])
+@pytest.mark.parametrize("recovery", [
+    "unchanged", "withdrawn", "visibility", "before_receipt", "two_attempts",
+])
+def test_direct_retry_rechecks_earlier_files(selection, monkeypatch, private, recovery):
+    """A queued retry cannot reintroduce files after another worker withdrew them."""
+    from scripts.periodic_publication import hf_publish
+
+    _, source, first, state = selection
+    repo = "Publicus/autoformalization-artifacts"
+    rows = [first]
+    if recovery != "before_receipt":
+        rows.append(dict(first, path="second/checkpoint.bin"))
+    if recovery == "two_attempts":
+        rows.append(dict(first, path="third/checkpoint.bin"))
+    raw = json.dumps(dict(repo_id=repo, repo_type="dataset", files=rows)).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    hub = Hub(private=private)
+    hub.repo_info = lambda *args, **kwargs: SimpleNamespace(sha=hub.tip, private=hub.private)
+
+    def present(path):
+        return SimpleNamespace(path=path, size=len(PAYLOAD), blob_id=git_blob(PAYLOAD), lfs=None)
+
+    hub.revisions[BASE][first["path"]] = present(first["path"])
+    selection = raw, source, first, state
+    if recovery == "before_receipt":
+        save = publisher._seal
+
+        def interrupted(path, write):
+            if path == state / f"{digest}-{BASE}.json":
+                raise OSError("receipt interrupted")
+            save(path, write)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(publisher, "_seal", interrupted)
+            with pytest.raises(OSError, match="receipt interrupted"):
+                reconcile(selection, hub)
+        assert (state / "manifests" / f"{digest}.json").read_bytes() == raw
+        source.unlink()
+        preview, = hf_publish.run_pending_hub(state, Path(publisher.__file__), inspect=True)
+        assert preview["status"] == "remote_recheck_required"
+        assert reconcile(selection, hub)["revision"] == BASE
+        assert hub.commits == 0
+        return
+
+    def offline(*args, **kwargs):
+        raise ConnectionError("not delivered")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(hub, "create_commit", offline)
+        with pytest.raises(ConnectionError, match="not delivered"):
+            reconcile(selection, hub)
+        source.unlink()
+        if recovery == "two_attempts":
+            hub.tip = "3" * 40
+            hub.revisions[hub.tip] = dict(hub.revisions[BASE])
+            added = rows[1]["path"]
+            hub.revisions[hub.tip][added] = present(added)
+            with pytest.raises(ConnectionError, match="not delivered"):
+                reconcile(selection, hub)
+
+    previous = hub.tip
+    hub.tip = "4" * 40
+    hub.revisions[hub.tip] = dict(hub.revisions[previous])
+    if recovery == "unchanged":
+        assert reconcile(selection, hub)["revision"] == NEXT
+        assert hub.commits == 1
+        return
+    if recovery == "visibility":
+        hub.private = not private
+    else:
+        del hub.revisions[hub.tip][rows[int(recovery == "two_attempts")]["path"]]
+    with pytest.raises(ValueError, match="previously observed"):
+        reconcile(selection, hub)
+    assert hub.commits == 0
+    assert not list(state.glob(f"{digest}-*.json"))

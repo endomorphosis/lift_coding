@@ -19,7 +19,7 @@ _REPOSITORIES = {
     "Publicus/security-ir-autoencoder": "model",
     "Publicus/ui-ux-ir-autoencoder": "model",
 }
-_PUBLISHER_SHA256 = "97435944f53fb3972d395fb3cc6b4a177084b375ba880bdb5dc0cb7857df94f1"
+_PUBLISHER_SHA256 = "edb1be0dd7336974a382a24ef853ed82e54c911bb046cb2a4bcad496b91185b9"
 _COMMAND_TIMEOUT_SECONDS = 1800
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _REVISION = re.compile(r"[0-9a-f]{40}")
@@ -122,16 +122,41 @@ def _receipt(state, expected):
 
 
 def _missing_objects(state, files):
-    missing = 0
+    missing = set()
     for row in files:
         try:
             witness = (state / "objects" / row["sha256"]).lstat()
         except FileNotFoundError:
-            missing += 1
+            missing.add(row["path"])
             continue
         if not stat.S_ISREG(witness.st_mode) or witness.st_size != row["bytes"]:
             raise ValueError("staged object is not a regular file of the expected size")
     return missing
+
+
+def _remote_observation(state, expected, missing):
+    """A prior listing selects a recheck. Only a fresh listing can confirm delivery."""
+    digest = expected["manifest_sha256"]
+    selected = {row["path"] for row in expected["files"]}
+    observed = set()
+    identity = hashlib.sha256()
+    for path in sorted(state.glob(f"{digest}.*.observed")):
+        raw = _regular_bytes(path)
+        data = _record(raw)
+        if type(data) is not dict or data.keys() != {"manifest_sha256", "revision", "private", "paths"}:
+            raise ValueError("invalid Hub observation")
+        revision, names = data["revision"], data["paths"]
+        if (data["manifest_sha256"] != digest or type(data["private"]) is not bool
+                or type(revision) is not str or not _REVISION.fullmatch(revision)
+                or revision == "0" * 40 or path.name != f"{digest}.{revision}.observed"
+                or type(names) is not list or not names or not all(type(s) is str for s in names)
+                or names != sorted(set(names)) or not set(names) <= selected):
+            raise ValueError("unmatched Hub observation")
+        observed.update(names)
+        identity.update(hashlib.sha256(raw).digest())
+    if observed and missing <= observed:
+        return identity.hexdigest()
+    return None
 
 
 def _file_version(info):
@@ -175,21 +200,23 @@ def _run_pending_manifest(path, state, publisher, inspect):
         if invalid:
             return dict(result, status="invalid_receipt")
         missing = _missing_objects(state, expected["files"])
-        if not missing:
-            checked = []
-            for row in expected["files"]:
-                artifact = state / "objects" / row["sha256"]
-                checked.append((artifact, _inspect_object(artifact, row)))
-            # Only changes to the selected objects invalidate the handoff.
-            for artifact, version in checked:
-                if _file_version(artifact.lstat()) != version:
-                    return dict(result, status="invalid_staged_input")
+        observation = _remote_observation(state, expected, missing)
+        if missing and observation is None:
+            return dict(result, status="waiting_for_objects", missing_objects=len(missing))
+        checked = []
+        for row in expected["files"]:
+            if row["path"] in missing:
+                continue
+            artifact = state / "objects" / row["sha256"]
+            checked.append((artifact, _inspect_object(artifact, row)))
+        # Only changes to the selected objects invalidate the handoff.
+        for artifact, version in checked:
+            if _file_version(artifact.lstat()) != version:
+                return dict(result, status="invalid_staged_input")
     except (OSError, ValueError):
         return dict(result, status="invalid_staged_input")
-    if missing:
-        return dict(result, status="waiting_for_objects", missing_objects=missing)
     if inspect:
-        return dict(result, status="ready")
+        return dict(result, status="remote_recheck_required" if observation else "ready")
 
     try:
         code = _regular_bytes(publisher)
@@ -200,12 +227,13 @@ def _run_pending_manifest(path, state, publisher, inspect):
         with TemporaryDirectory(prefix=".hub-attempt-", dir=state) as directory:
             command = Path(directory) / "publish_publicus_artifacts.py"
             manifest = Path(directory) / path.name
+            mode = ["--recheck", observation] if observation else ["--apply"]
             for snapshot, payload in ((command, code), (manifest, manifest_bytes)):
                 with snapshot.open("xb") as stream:
                     stream.write(payload)
                 snapshot.chmod(0o400)
             completed = subprocess.run(
-                [sys.executable, str(command), str(manifest), "--state", str(state), "--apply"],
+                [sys.executable, str(command), str(manifest), "--state", str(state), *mode],
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
