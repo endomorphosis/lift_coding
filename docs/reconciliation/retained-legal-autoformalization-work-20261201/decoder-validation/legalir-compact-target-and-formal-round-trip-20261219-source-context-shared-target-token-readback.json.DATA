@@ -1,0 +1,67 @@
+{
+  "base": "f5523932b33f4353f27161d80786a846874f788d",
+  "body_only_tokens": true,
+  "fictional_fixture": true,
+  "fixture": {
+    "bytes": 3876869,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/reviewed-fixture/fresh-current-fictional-operands-v04/manifest.json",
+    "sha256": "8747e588816b319bc8e49b798ad1f6b9955ac3aecd9b8afe768ef0ee68e5f3dd"
+  },
+  "fixture_closeout_sha256": "923f52c1a111090ca35b37e791c93e05769e19228f094365f6bff997a784bd6d",
+  "model_loaded_or_run": false,
+  "rows": [
+    {
+      "fixture_id": "reviewed:fixture:rich-mixed-q/unit-1",
+      "full_json": {
+        "bytes": 5383,
+        "sha256": "50ee6d90be14ceaddcb5c66e6a7226b201eb7139ae998460e77bcc64e572b819",
+        "tokens": 2004
+      },
+      "reconstructed_canonical_bytes_exact": true,
+      "source_context_shared": {
+        "bytes": 2488,
+        "sha256": "6ed09e25a0d95f04658aedd606235cf9ce526dd2b3b370ecde880d09521883ec",
+        "tokens": 1089
+      },
+      "source_sha256": "231c03060e6304161bde7014e6edd239286e1ee267407d5ba2b3ff7bbfdf5afc"
+    },
+    {
+      "fixture_id": "reviewed:fixture:rich-mixed-q/unit-2",
+      "full_json": {
+        "bytes": 6917,
+        "sha256": "653b8679f2cb17887e299ffea3eff7c2388580cb9a1394a6df22c46b91daa132",
+        "tokens": 2479
+      },
+      "reconstructed_canonical_bytes_exact": true,
+      "source_context_shared": {
+        "bytes": 2842,
+        "sha256": "5760201df6ea27b27f0c6579f5b358d3880a20748e19c13c627aca33e70d857f",
+        "tokens": 1266
+      },
+      "source_sha256": "e8708c23ab4998e1550f7d197e2a1102881edb8ba739694db612b9aa48e533a2"
+    },
+    {
+      "fixture_id": "reviewed:fixture:rich-mixed-q/unit-3",
+      "full_json": {
+        "bytes": 8925,
+        "sha256": "fddb4798a9fbfc019cd4206fe1dd668b581b70879ae283a3158b22c382b49d4d",
+        "tokens": 3136
+      },
+      "reconstructed_canonical_bytes_exact": true,
+      "source_context_shared": {
+        "bytes": 3385,
+        "sha256": "74517ed3a460452ef1b5e44dc723a75ebeb17e1f35989586c30ac51de2b94c99",
+        "tokens": 1512
+      },
+      "source_sha256": "893d4f74e9a6aa6c8fab50327bb150e64bc1916e8e458cc495108fa85ebe44c7"
+    }
+  ],
+  "schema": "legalir-reviewed-source-context-shared-wire-readback/v1",
+  "target_codec": "complete-reviewed-norm-source-context-shared-json/v1",
+  "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "total": {
+    "full_json": 7619,
+    "source_context_shared": 3867
+  },
+  "training_cycle_inputs_sha256": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628"
+}

@@ -1,0 +1,182 @@
+{
+  "base": "f5523932b33f4353f27161d80786a846874f788d",
+  "backlog": "LIR-23",
+  "change": "Preserve exact reported formal IR when comparing legacy round-trip observations. Keep historical decompiled-prose normalization and existing metric/denominator contracts.",
+  "measurement": "On a two-packet fixture, a changed formal identifier scored as complete but incorrect. The other packet remained accepted. Measured-pair and original-packet denominators both remained 2; fixed-cohort validity was 1/2.",
+  "scope": "Offline Python fixture qualification using pinned public Git objects and the existing owning and external benchmark pytest tests. The report measures caller-reported surface agreement. No source authenticity, independent recompilation, native Lean, model, held-out generalization or legal admission qualification.",
+  "compatibility": "No grammar is declared at this boundary, so formatting-only changes to reported formal IR also reduce exact surface credit. Historical reports and profile identifiers were not modified.",
+  "production_owner_and_tests": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "preimage": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/preimages/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py",
+        "bytes": 223869,
+        "sha256": "382f6b094776048f9d32629796ea04c9b5bf91d555b4563b3416d7e0045614fb",
+        "git_blob": "e95db2db03aeb08b5faa9037817d4e32fa63d154",
+        "mode": "100644"
+      },
+      "postimage": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/fixture/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py",
+        "bytes": 224002,
+        "sha256": "08e0b700359fd9357cd2566573e6e563dc2652fad46c913ca14b00f8a0812e66"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+      "preimage": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/preimages/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py",
+        "bytes": 199294,
+        "sha256": "0b5ae053dd10e089f14d7111cc328ed60a1965393c696c6188f18a859d300fac",
+        "git_blob": "12cfa3cef2bb29a4024f500255023f71ba4fa9a5",
+        "mode": "100644"
+      },
+      "postimage": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/fixture/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py",
+        "bytes": 200601,
+        "sha256": "65d710e2db3af151b487055643e63131be1d54b9c554b3c6d82f32b3e7cc9054"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+      "preimage": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/preimages/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py",
+        "bytes": 103202,
+        "sha256": "f818ee7639f59f151f1c8e523fd9de6b5f9e2bd8a9fb9735fd92f67ca0180020",
+        "git_blob": "f22a2b977594b662b5d6a357fbd7288d9b5eccd3",
+        "mode": "100644"
+      },
+      "postimage": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/fixture/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py",
+        "bytes": 104243,
+        "sha256": "21cf024c5820391e1d552b22df0a30093b327a75f7b592245ec7ffe4f3f7656f"
+      }
+    }
+  },
+  "pinned_input_file_count": 204,
+  "pinned_inputs": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/local-published-inputs.json",
+    "bytes": 50338,
+    "sha256": "b75f436b6b392b128ae713f3e9709024f686eb50f877a7b0506cd65dfdcf0b22"
+  },
+  "materializer": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/materialize.py",
+    "bytes": 3166,
+    "sha256": "33aefaa07cc49a2b30d0e88d66b01be7587da40758dce169891e2a366279d810"
+  },
+  "setup_attempt_logs": [
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-backends-results.log",
+      "bytes": 2255,
+      "sha256": "9c7689dd04941ac8bcd06038e69c01a6fd8518dd47ed6cbc3205d78c47258b13"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-backends.log",
+      "bytes": 2175,
+      "sha256": "f75bb68080f7b0e2e3d7a0c4cf6fcc1dacbdb62de0be98f36bef3cff4625df6e"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-common.log",
+      "bytes": 2258,
+      "sha256": "0997f57eeba86de021e1613119119dffba13c7b42b092f42abed6c4b4dbf9562"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-external-provers.log",
+      "bytes": 2128,
+      "sha256": "7e25c791ff00031cb1d37bcffa472eb070b6b42e8008f656419fe109590b929d"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-families.log",
+      "bytes": 2272,
+      "sha256": "2f015cab41c46c022abf08ed348198545e6638caabe3d4ba21423619a5f561c4"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-hammer-corpus.log",
+      "bytes": 1870,
+      "sha256": "d78d1b2a4e201dc37f7497688b53213f7d5a247656e14b77532b9bf6acd256d7"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-kernel-import.log",
+      "bytes": 2159,
+      "sha256": "124bb00596f57d0dc6f350cc16f0e96a70920d73ab6101a8cdffcbf59e640698"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-proof-resource-safety.log",
+      "bytes": 2699,
+      "sha256": "a9fb3aa0f9f09342a83bda72bef8ae7d9761669ad68dffcc64b0ef99100313b5"
+    },
+    {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/setup-missing-runtime-telemetry.log",
+      "bytes": 2673,
+      "sha256": "a4e3bcc40f8ab9c212d0dd200940f16fb55a664c21230ebd1ecaa66734c57795"
+    }
+  ],
+  "exact_runner": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/run-cohort.sh",
+    "bytes": 787,
+    "sha256": "f4cc4b44ee18a08b226453746810f8a1bf45eac2b522f415d096d737cd7541d0"
+  },
+  "forward": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/forward.patch",
+    "bytes": 4197,
+    "sha256": "3b79e988ea0304db4d738bcfc2b86e02d68e1d376a11514538277cc3ed2a7943"
+  },
+  "inverse": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/inverse.patch",
+    "bytes": 4197,
+    "sha256": "3f0319ae580cafb53befaeda45d44d328259742a743b42d18826ff7ce8929d13"
+  },
+  "forward_and_inverse_applied_zero_fuzz_and_joined_bytes": true,
+  "before": {
+    "junit": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/cohort-before.xml",
+      "bytes": 82282,
+      "sha256": "152b6206e3b823b9ecaaa61d76873483a28e061bf96f800920bb1e0e5fcf5d1a"
+    },
+    "log": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/cohort-before.log",
+      "bytes": 6145,
+      "sha256": "1b3d3f66e48854c46e6ffb6ae1984a2238e8654fcec47568e2fec8572bd96d68"
+    },
+    "returncode": 1,
+    "counts": {
+      "pass": 367,
+      "failure": 3
+    },
+    "nonpassing": [
+      {
+        "classname": "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics",
+        "name": "test_reported_round_trip_preserves_the_formal_surface[different-identifier]",
+        "status": "failure"
+      },
+      {
+        "classname": "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics",
+        "name": "test_reported_round_trip_preserves_the_formal_surface[different-literal]",
+        "status": "failure"
+      },
+      {
+        "classname": "tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark",
+        "name": "test_external_round_trip_facet_counts_changed_formal_identifier_in_measured_cohort",
+        "status": "failure"
+      }
+    ]
+  },
+  "after": {
+    "junit": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/cohort-after.xml",
+      "bytes": 77021,
+      "sha256": "a142b0802cfef9328dc393635c04f62c8c89e299f43b1fd6c34faf1e7bbc9ced"
+    },
+    "log": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/cohort-after.log",
+      "bytes": 664,
+      "sha256": "0285f14c680ffb3bbb7b1a35d5162631c9f5686f34e05e473534145c798fa9cd"
+    },
+    "returncode": 0,
+    "counts": {
+      "pass": 370
+    },
+    "nonpassing": []
+  },
+  "same_ordered_junit_roster": true,
+  "selected_cases": 370,
+  "remaining_cases_deselected": 504,
+  "untouched_checkout_and_refs": true,
+  "canonical_adoption_or_publication": false
+}

@@ -1,0 +1,95 @@
+{
+  "attachments": {
+    "combined-preparation-green.xml": {
+      "bytes": 22308,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-complete-norm-target-profile-QKbSKD/rebound-c0f79be155/combined-preparation-and-retention.xml",
+      "sha256": "ee6435aae90ae039fe492d2bbe7fc3b73ce75b1252189b38cec4c4ccc73c4fda"
+    },
+    "compact-target-retained-red.xml": {
+      "bytes": 1149,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-complete-norm-target-profile-QKbSKD/reviewed-shared-target-red.xml",
+      "sha256": "9d2366791f462ac11b78bb3564dd45e0267bc5ad4bf4b1147537168175e12f12"
+    },
+    "current-test-source-rebound.json": {
+      "bytes": 520,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-complete-norm-target-profile-QKbSKD/rebound-c0f79be155/source-rebound.json",
+      "sha256": "f8e65aff48c8a98ac3589f90d21af48651cfe431cac2aa56593174cce8cf8a30"
+    },
+    "phase8-forward.patch": {
+      "bytes": 4197,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/forward.patch",
+      "sha256": "3b79e988ea0304db4d738bcfc2b86e02d68e1d376a11514538277cc3ed2a7943"
+    },
+    "phase8-green.xml": {
+      "bytes": 77021,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/cohort-after.xml",
+      "sha256": "a142b0802cfef9328dc393635c04f62c8c89e299f43b1fd6c34faf1e7bbc9ced"
+    },
+    "phase8-inverse.patch": {
+      "bytes": 4197,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/inverse.patch",
+      "sha256": "3f0319ae580cafb53befaeda45d44d328259742a743b42d18826ff7ce8929d13"
+    },
+    "phase8-qualification.json": {
+      "bytes": 9875,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/actual-phase8-reported-formal-round-trip-qualification.json",
+      "sha256": "c9d14470421687498e76d6d70e68639ffb2f0ee2691c4f3ead79b54e5ea54fef"
+    },
+    "phase8-retained-red.xml": {
+      "bytes": 82282,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-round-trip-formal-surface-D8JuPgdc/cohort-before.xml",
+      "sha256": "152b6206e3b823b9ecaaa61d76873483a28e061bf96f800920bb1e0e5fcf5d1a"
+    },
+    "prior-combined-preparation-green.xml": {
+      "bytes": 22308,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-complete-norm-target-profile-QKbSKD/combined-preparation-and-retention.xml",
+      "sha256": "4db134ca3c6258ba6799f88446f935ac7d45f560443014c286b1f13481c15dd4"
+    },
+    "source-context-shared-target-token-readback.json": {
+      "bytes": 2603,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-complete-norm-target-profile-QKbSKD/actual-verified-source-context-shared-targets.json",
+      "sha256": "fd61c13b398ce2e087fbe3063afd83c2b10fd93e7f9faa118bcd7f21fee99538"
+    }
+  },
+  "base": "c0f79be15596c2b2111ae10d6329ae9089e947e8",
+  "exact_changed_code_and_tests": {
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": "8b631834071fb2148aff93bdaf205f58dc7cb03d",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": "06423d7d3d712f84b1384a83f24972b1fe2b2565",
+    "tests/unit/logic/test_autoformal_campaign_training_inputs.py": "9d2833af38b8c91caf4adb38419a02e6280c6490",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": "2ae977976fce1f7b979b6c3b2501006a12d04ecf",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": "533745c93e8a3c2b4090c491694b237d03838337"
+  },
+  "independent_statutory_admission": false,
+  "new_checkpoint_training_or_physical_statutory_replay_performed": false,
+  "qualified_source_role_counts": {
+    "Exact reported formal IR in Phase 8 round-trip comparisons": 204,
+    "Lossless source-context sharing in complete reviewed decoder target preparation": 210
+  },
+  "schema": "legalir-compact-target-and-formal-round-trip/v1",
+  "units": [
+    "Lossless source-context sharing in complete reviewed decoder target preparation",
+    "Exact reported formal IR in Phase 8 round-trip comparisons"
+  ],
+  "verified_tests": {
+    "Exact reported formal IR in Phase 8 round-trip comparisons": {
+      "externally_accepted_packets": 1,
+      "externally_measured_packets": 2,
+      "independent_legal_or_formal_validation": false,
+      "now_passed": 370,
+      "prior_failures": 3,
+      "same_unique_tests": 370
+    },
+    "Lossless source-context sharing in complete reviewed decoder target preparation": {
+      "combined_unique_passed": 119,
+      "exact_reconstructed_payloads": 3,
+      "fictional_fixture": true,
+      "model_or_native_execution": false,
+      "prior_same_unique_passed": 119,
+      "red_failures_on_prior_code": 1,
+      "target_body_tokens": {
+        "full_json": 7619,
+        "source_context_shared": 3867
+      }
+    }
+  }
+}
