@@ -1,0 +1,174 @@
+{
+  "base_source": "9b9833d84ec8af45a9e7f89194adac7180efe711",
+  "current_local_qualification": {
+    "combined-compiler-proof": {
+      "executed_roles": {
+        "bytes": 13050,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-proof-temporal-prefix-release-gwlFJY/current-base/combined-compiler-proof-role-execution-observations.txt",
+        "sha256": "d3fc1da89578c7019e6d9bf9e91e6623e5ffe5e0e95e585118f5d7d018478950"
+      },
+      "junit": {
+        "bytes": 355986,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-proof-temporal-prefix-release-gwlFJY/current-base/combined-compiler-proof.xml",
+        "sha256": "82d9d45f2accb516777f10b09cbc8f02200323b06c251ce2987d98d7c5e7c201"
+      },
+      "tests": 1483
+    },
+    "combined-prefix": {
+      "executed_roles": {
+        "bytes": 3576,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-proof-temporal-prefix-release-gwlFJY/current-base/combined-prefix-role-execution-observations.txt",
+        "sha256": "6a60d0ebf868af3daa09b96cc8602f8d392863ff8c82d4f27e04f195f8c08264"
+      },
+      "junit": {
+        "bytes": 11433,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-proof-temporal-prefix-release-gwlFJY/current-base/combined-prefix.xml",
+        "sha256": "72fc6095ed3ca361aeb7ce0901d2a7f6c640e93907a62ebdd1ec6fa87e1030ff"
+      },
+      "tests": 52
+    }
+  },
+  "distinct_local_cases": 1535,
+  "exact_tested_source": {
+    "bytes": 815813,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-proof-temporal-prefix-release-gwlFJY/current-base/combined-exact-source-frame.json",
+    "sha256": "96b4b1309088cfed74e1d07d1d1864ae0531748806b5c5f6d3b82ea6da53b3f0"
+  },
+  "executed_roles_rechecked": 282,
+  "legal_or_scientific_qualification": false,
+  "measurements": {
+    "arms": {
+      "control": {
+        "emitted_tokens": 93,
+        "evaluation_process_cpu_seconds": 89.931546448,
+        "full_nine_payload_exact": 0
+      },
+      "optimized": {
+        "emitted_tokens": 98,
+        "evaluation_process_cpu_seconds": 91.32189568,
+        "full_nine_payload_exact": 0
+      }
+    },
+    "check_prefix_epoch_inclusive_cpu": {
+      "control_calls": 55,
+      "control_cpu_ms_per_return": 217.04803490909092,
+      "optimized_calls": 65,
+      "optimized_cpu_ms_per_return": 125.49707175384616,
+      "relative_lower_cpu_ms_per_return_percent": 42.180047008299454
+    },
+    "label": "three exact tokenized fictional input frames, fixed twenty-second per-row stop",
+    "model_parameters_preserved": 134515008,
+    "no_training": true,
+    "one_cpu_benchmark": {
+      "bytes": 2165,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-prefix-finite-reference-cn3Tmx/isolated-finite-reference-benchmark.json",
+      "sha256": "972b0bdbd8183fb66d49c9a86e1b13f06378f6a3f694a6d1129318702653e64f"
+    },
+    "restore_manifest": {
+      "bytes": 7416,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-prefix-finite-reference-cn3Tmx/publicus-matched-zero-step/release-manifest.json",
+      "sha256": "c109eb04d688f872ed0203da9016a7c598988a649037fa5ace4f6cd7cbb71e0c"
+    },
+    "restore_manifest_publication_claim": false,
+    "verified_managed_comparison": {
+      "bytes": 33956,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-prefix-finite-reference-cn3Tmx/independently-verified-finite-reference-before-after.json",
+      "sha256": "38a65c5b352584bd95e133ad4cce8f404f20ccb2b92de239bca7f3946abcb2a6"
+    }
+  },
+  "original_regressions_and_stale_fixture_evidence": {
+    "deadline_selection": {
+      "bytes": 21270,
+      "path": "/home/barberb/codex-recovery/2026-12-16/temporal-alternative-preservation-2x77wY/QUALIFIED-private-canonical-deadline-selector-preservation.json",
+      "sha256": "3de44409219ce391c7997e420839bf91cfb91a56869ba8df1a2ead1327b2fa97"
+    },
+    "prefix_before_junit": {
+      "bytes": 1505,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-prefix-finite-reference-cn3Tmx/prefix-baseline.xml",
+      "sha256": "f7d9aa93f9a77005a260bcb30e0d959183f1d99313dcdce87eeae00fc336f714"
+    },
+    "prefix_finiteness_stale_fixture_original_junit": {
+      "bytes": 19140,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-prefix-finite-reference-cn3Tmx/known-finiteness-fixture-baseline.xml",
+      "sha256": "43fd13cce7398f12a8f9daf72d49f33b9653896e9336310df560e7f1633a7aab"
+    },
+    "proof": {
+      "bytes": 4777,
+      "path": "/home/barberb/codex-recovery/2026-12-16/proof-receipt-domain-correctness-1MUPsT/QUALIFIED-private-proof-source-span-traceability.json",
+      "sha256": "3e9cf53076ab696e57db752c5798712340ebaebd7a53e6d33da5e4460029d1eb"
+    }
+  },
+  "preserved_peer_base": "498f87ffa6717a0e4d5ed102d37c47b18f79d127",
+  "prior_tested_source": {
+    "bytes": 814991,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-proof-temporal-prefix-release-gwlFJY/combined-exact-source-frame.json",
+    "sha256": "922baafd671e9878b00b163344b3d0e0351309cfa817bde4a5c5e8d6e94c065a"
+  },
+  "publication_base": "10b43f375b94e25e8ea68226bbe0c17aada2e5fc",
+  "schema": "current-proof-deadline-and-finite-prefix-qualification/v1",
+  "tested_paths": {
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_carrying_artifacts.py": {
+      "base_git_blob": "ad5211760005b4b0e45c1a58166b863457530258",
+      "modified": true,
+      "path": "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_carrying_artifacts.py",
+      "sha256": "851a1e67b180c4d443abf3e42c49d2b837bb621549501e48cc9569b8e7c1e716",
+      "tested_git_blob": "b41d8958fb4b8daaabe0639a01c4e70b0089af32"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": {
+      "base_git_blob": "5031c97cc28f84a8afae9d2ba51b2721cbfe7671",
+      "modified": true,
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py",
+      "sha256": "08c83d99fe440ea8061289e34bb4f98434fd6f9f00519d1f46ef85e5cd8c99a1",
+      "tested_git_blob": "6d80a8b43042e316f834bb880a5baee0fd994b15"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py": {
+      "base_git_blob": "885355acf65eb37b1603521135b252b40b54b9d6",
+      "modified": true,
+      "path": "ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py",
+      "sha256": "0d8c381dc360c4d175641d9102d630894921952be81dca246e2145ef07f5f171",
+      "tested_git_blob": "da77092861662a59625f5c4fb86497ad8ff493f7"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "base_git_blob": "aa2736216207326a1ebd28ed36951f683d5166c1",
+      "modified": true,
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "sha256": "361ac9d2168eb55fff91c7153707a28c76dff6fd1189f64239a87ac8b978705e",
+      "tested_git_blob": "f851c905859bcfc1c83f28ff007d313b8685e6e3"
+    },
+    "tests/unit/logic/integration/test_legal_ir_proof_carrying_artifacts.py": {
+      "base_git_blob": "a622715582821b74548443fbab77edb28d520fef",
+      "modified": true,
+      "path": "tests/unit/logic/integration/test_legal_ir_proof_carrying_artifacts.py",
+      "sha256": "435425432967fd3d6d8f3535b2bd653bdac803f6d6373a627a8c3bec7066ff39",
+      "tested_git_blob": "82704def483b679f862bc12b02a13a871273914e"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_compiler.py": {
+      "base_git_blob": "9d3e164a7d98b3825ab88dbb5774476cc900ca0b",
+      "modified": true,
+      "path": "tests/unit/logic/legal_ir/test_canonical_compiler.py",
+      "sha256": "8309ec2055b5f042dc69ebbe3c27061e9c14014ab3901d8eb2d6ee648f4dfa32",
+      "tested_git_blob": "19e43f492e16689bb5b1bf4a169b19970ac4f336"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": {
+      "base_git_blob": "dcab9353a6acbb838f9a71daa37c62bc4d3e9182",
+      "modified": true,
+      "path": "tests/unit/logic/legal_ir/test_canonical_decompiler.py",
+      "sha256": "e619b29386ecca554ae2cb4a6f3656089de4118bae1272e8603d9145113a3f0f",
+      "tested_git_blob": "1f2ef0f937af142182ccf223d233bc9e39553f06"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py": {
+      "base_git_blob": "72e0107c8a109220ed4d9c9d177e2588474a5c32",
+      "modified": true,
+      "path": "tests/unit/logic/legal_ir/test_canonical_explicit_qualifiers.py",
+      "sha256": "b7843eb8ef8392d4305fd12edad099633bc91b9ce3141a8fc736efe50902a78f",
+      "tested_git_blob": "8e1c1e5f6f662a9f408d3c001365ba606c4cde6d"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": {
+      "base_git_blob": "31382c6c5871a53a584ab8556f05e7bcf8ef2949",
+      "modified": true,
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py",
+      "sha256": "a12cfd126be1c1678b721c23c4799d5bb4e9199484e4a61433a94ad1f1fa7f6e",
+      "tested_git_blob": "6773a1ce5f1963455e4381781e1938c7d5ddf224"
+    }
+  }
+}
