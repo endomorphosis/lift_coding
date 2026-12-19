@@ -1,0 +1,138 @@
+{
+  "independent_evidence": {
+    "bytes": 33906,
+    "path": "/home/barberb/codex-recovery/2026-12-16/smollm-d6a327-current-publication-native-YWWE9r/independently-verified-published-compact-before-after.json",
+    "sha256": "3515c76b15d52f11336c4303bb9ed04e074e2d9825a65b3a484e929477f51442"
+  },
+  "same_projected_examples_and_full_input_frames_count": 3,
+  "schema": "published-reviewed-snapshot-compact-compare-summary/v1",
+  "scope": "one pair at fixed per-row wall stop; output counts can differ, inclusive scopes overlap",
+  "selected_per_call_comparisons": {
+    "_check_rich_source_replay": {
+      "control_calls": 774,
+      "control_cpu_ms_per_return": 36.763144826873386,
+      "optimized_calls": 886,
+      "optimized_cpu_ms_per_return": 27.513234528216703,
+      "relative_lower_cpu_ms_per_return_percent": 25.16082435878858
+    },
+    "_review_input_snapshot": {
+      "control_calls": 2063,
+      "control_cpu_ms_per_return": 21.117977717886575,
+      "optimized_calls": 2287,
+      "optimized_cpu_ms_per_return": 16.138590705728028,
+      "relative_lower_cpu_ms_per_return_percent": 23.578900776758985
+    },
+    "check_prefix_epoch": {
+      "control_calls": 51,
+      "control_cpu_ms_per_return": 217.8687077647059,
+      "optimized_calls": 55,
+      "optimized_cpu_ms_per_return": 214.49961425454546,
+      "relative_lower_cpu_ms_per_return_percent": 1.546387062523452
+    },
+    "context_inputs": {
+      "control_calls": 375,
+      "control_cpu_ms_per_return": 86.26750028800001,
+      "optimized_calls": 431,
+      "optimized_cpu_ms_per_return": 63.962781587006965,
+      "relative_lower_cpu_ms_per_return_percent": 25.85529733274963
+    },
+    "evaluate": {
+      "control_calls": 1,
+      "control_cpu_ms_per_return": 90392.577888,
+      "optimized_calls": 1,
+      "optimized_cpu_ms_per_return": 89195.900784,
+      "relative_lower_cpu_ms_per_return_percent": 1.323866551834303
+    },
+    "generate_batch": {
+      "control_calls": 1,
+      "control_cpu_ms_per_return": 62089.679888,
+      "optimized_calls": 1,
+      "optimized_cpu_ms_per_return": 61677.9956,
+      "relative_lower_cpu_ms_per_return_percent": 0.663047850693723
+    },
+    "reviewed_admission_inputs_sha256": {
+      "control_calls": 1615,
+      "control_cpu_ms_per_return": 22.29694434674923,
+      "optimized_calls": 1839,
+      "optimized_cpu_ms_per_return": 16.286407386623164,
+      "relative_lower_cpu_ms_per_return_percent": 26.956774285541808
+    }
+  },
+  "treatments": {
+    "control": {
+      "checkpoint_source_bound_and_model_unchanged": {
+        "checkpoint_source_commit": "5382bff7f04c3b9c28aae19d0479941ecea76c57",
+        "forward_count_before_comparison": 0,
+        "historical_vendor_pair": {
+          "bytes": 3329,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-pair-81ec6fb0-data-yfbf9sjS/pair-v03-reserved/prepared-pair.json",
+          "sha256": "df55e2daa9893adbe1402679ef25dbdbc5aa9447ba44dcef25efbdd2c78c3c4e"
+        },
+        "import_observation": {
+          "bytes": 147848,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-5382-matched-publication-control-tSuOb9/vendor-import/child-observation.json",
+          "sha256": "5ace8e7b2b81f08d156fce13ce31882ac42ddee4d0f6c373f0cc2533a16edef4"
+        },
+        "import_owner": {
+          "bytes": 6615,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-5382-matched-publication-control-tSuOb9/vendor-import/owner-closeout.json",
+          "sha256": "ed9a7bf8ff9975a67e5c0e534b04556e42e2711d1f013ae4b39198347a6f2848"
+        },
+        "optimizer_steps": 0,
+        "pair": {
+          "bytes": 3393,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-5382-matched-publication-control-tSuOb9/vendor-import/prepared-pair.json",
+          "sha256": "9d767e71fa871eed7092bb017f844ab2ac4e842f81b7dc587c2eaf1427ae7023"
+        },
+        "shared_vendor_receipt": {
+          "bytes": 3297,
+          "path": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-Smollm-assets-v01/attempt/asset-receipt.json",
+          "sha256": "330fea1cffadfcc0ab0c683695d6216211256dddcac78851b759e5f93734e036"
+        },
+        "source_role_count": 233
+      },
+      "emitted_tokens": 79,
+      "evaluation_cpu_seconds": 90.39257788799999,
+      "exact_typed_outputs": 0,
+      "source_commit": "5382bff7f04c3b9c28aae19d0479941ecea76c57"
+    },
+    "optimized": {
+      "checkpoint_source_bound_and_model_unchanged": {
+        "checkpoint_source_commit": "d6a3271517bd094e3c5556646b672c37e3b837ec",
+        "forward_count_before_comparison": 0,
+        "historical_vendor_pair": {
+          "bytes": 3329,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-pair-81ec6fb0-data-yfbf9sjS/pair-v03-reserved/prepared-pair.json",
+          "sha256": "df55e2daa9893adbe1402679ef25dbdbc5aa9447ba44dcef25efbdd2c78c3c4e"
+        },
+        "import_observation": {
+          "bytes": 147848,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-d6a327-current-publication-native-YWWE9r/vendor-import/child-observation.json",
+          "sha256": "47e13cb7517a9b8f1c46430f3808274e14421585dc3cb99e0ab06eaf5ea5035c"
+        },
+        "import_owner": {
+          "bytes": 6619,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-d6a327-current-publication-native-YWWE9r/vendor-import/owner-closeout.json",
+          "sha256": "ff3aacc2b47d20c6af0553c215fb7c25b2c9f670814e1a604dd594c4a104e0ec"
+        },
+        "optimizer_steps": 0,
+        "pair": {
+          "bytes": 3401,
+          "path": "/home/barberb/codex-recovery/2026-12-16/smollm-d6a327-current-publication-native-YWWE9r/vendor-import/prepared-pair.json",
+          "sha256": "b41ca432f536bfffe9dfcdffdeaf464755e03e30ed9a8ce4461bcf0f432c5462"
+        },
+        "shared_vendor_receipt": {
+          "bytes": 3297,
+          "path": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-Smollm-assets-v01/attempt/asset-receipt.json",
+          "sha256": "330fea1cffadfcc0ab0c683695d6216211256dddcac78851b759e5f93734e036"
+        },
+        "source_role_count": 233
+      },
+      "emitted_tokens": 93,
+      "evaluation_cpu_seconds": 89.196901008,
+      "exact_typed_outputs": 0,
+      "source_commit": "d6a3271517bd094e3c5556646b672c37e3b837ec"
+    }
+  },
+  "typed_language_and_legal_review_verified_by_diagnostic": false
+}
