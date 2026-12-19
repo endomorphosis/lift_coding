@@ -59,7 +59,15 @@ same destination in one release. For example, use `Law/Main.lean` and
 holds the whole manifest. Other manifests continue independently.
 
 The uploader gets private copies of the checked manifest and publisher
-script for each attempt. It reads large objects from the shared store.
+script for each attempt. Before contacting the upload API, it checks all
+missing objects and copies their verified bytes into a private directory
+for that attempt. This keeps a concurrent replacement in the shared
+store from changing an upload in progress. Reserve temporary space for
+one copy of each distinct missing payload. On success or a handled error,
+the uploader removes the copies and keeps the durable originals. A retry
+checks the remote revision again before sending anything. Duplicate or
+unexpected file listings cannot confirm a release.
+
 Workers should use distinct destination prefixes for new results and
 retain the pinned manifest for retries. If a run reports
 `invalid_staged_input` or `invalid_receipt`, compare the record with

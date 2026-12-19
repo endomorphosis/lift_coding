@@ -10,7 +10,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 
 @dataclass(frozen=True)
@@ -101,12 +101,27 @@ def _check_bytes(path, artifact, destination=None):
             raise ValueError(f'artifact bytes or identity changed for {artifact.path}')
 
 
-def _stage(objects, artifact):
+def _stage(objects, artifact, *, destination=None):
     path = objects / artifact.sha256
     if not os.path.lexists(path):
         _seal(path, lambda output: _check_bytes(artifact.source, artifact, destination=output))
-    _check_bytes(path, artifact)
+    _check_bytes(path, artifact, destination=destination)
     return path
+
+
+def _upload_snapshots(directory, objects, missing):
+    """Keep the bytes checked here stable for the Hub client's deferred reads."""
+    copies = {}
+    for row in missing:
+        identity = (row.size, row.git_blob_sha1)
+        if row.sha256 in copies:
+            if copies[row.sha256] != identity:
+                raise ValueError(f'inconsistent staged artifact identity for {row.path}')
+            continue
+        with (directory / row.sha256).open('xb') as stream:
+            _stage(objects, row, destination=stream)
+            os.fchmod(stream.fileno(), 0o400)
+        copies[row.sha256] = identity
 
 
 def _retain_manifest(raw, state, digest):
@@ -142,7 +157,12 @@ def stage_manifest(raw, state):
 def _remote_state(api, repo, repo_type, revision, artifacts, *, anonymous):
     listing = api.get_paths_info(repo, [row.path for row in artifacts], repo_type=repo_type,
                                  revision=revision, token=False if anonymous else None)
-    entries = {entry.path: entry for entry in listing}
+    selected = {row.path for row in artifacts}
+    entries = {}
+    for entry in listing:
+        if entry.path not in selected or entry.path in entries:
+            raise ValueError(f'ambiguous or unexpected remote artifact at {entry.path}')
+        entries[entry.path] = entry
     missing = []
     for row in artifacts:
         if row.path not in entries:
@@ -152,7 +172,8 @@ def _remote_state(api, repo, repo_type, revision, artifacts, *, anonymous):
         lfs = getattr(entry, 'lfs', None)
         identity_ok = (lfs.sha256 == row.sha256 if lfs is not None
                        else getattr(entry, 'blob_id', None) == row.git_blob_sha1)
-        if getattr(entry, 'size', None) != row.size or not identity_ok:
+        size = getattr(entry, 'size', None)
+        if type(size) is not int or size != row.size or not identity_ok:
             raise ValueError(f'remote artifact conflicts at {row.path}')
     return missing
 
@@ -169,11 +190,14 @@ def reconcile(raw, state, *, api, add_operation, apply=False):
                 'verified_files': len(artifacts) - len(missing), 'missing': [row.path for row in missing]}
     state, objects, _ = _retain_manifest(raw, state, digest)
     if missing:
-        operations = [add_operation(path_in_repo=row.path, path_or_fileobj=_stage(objects, row))
-                      for row in missing]
-        commit = api.create_commit(repo, repo_type=repo_type, revision='main', parent_commit=revision,
-                                   operations=operations, commit_message=f'Preserve artifacts {digest[:12]}')
-        revision = commit.oid
+        with TemporaryDirectory(prefix='.upload-', dir=state) as scratch:
+            directory = Path(scratch)
+            _upload_snapshots(directory, objects, missing)
+            operations = [add_operation(path_in_repo=row.path, path_or_fileobj=directory / row.sha256)
+                          for row in missing]
+            commit = api.create_commit(repo, repo_type=repo_type, revision='main', parent_commit=revision,
+                                       operations=operations, commit_message=f'Preserve artifacts {digest[:12]}')
+            revision = commit.oid
         if _remote_state(api, repo, repo_type, revision, artifacts, anonymous=anonymous):
             raise ValueError('publication did not contain every manifest entry')
     receipt = {'repo_id': repo, 'repo_type': repo_type, 'revision': revision, 'manifest_sha256': digest,

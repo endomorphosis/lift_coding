@@ -19,7 +19,7 @@ _REPOSITORIES = {
     "Publicus/security-ir-autoencoder": "model",
     "Publicus/ui-ux-ir-autoencoder": "model",
 }
-_PUBLISHER_SHA256 = "484f538bace532f3b6c609d57a1765995a7440b0a7b575873066909f50b49243"
+_PUBLISHER_SHA256 = "107d3c67019403dfe1b62bd0f742358563f9d607dfadb1d4afd169a0a1339b35"
 _COMMAND_TIMEOUT_SECONDS = 1800
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _REVISION = re.compile(r"[0-9a-f]{40}")
@@ -185,7 +185,7 @@ def _run_pending_manifest(path, state, publisher, inspect):
         if hashlib.sha256(code).hexdigest() != _PUBLISHER_SHA256:
             return dict(result, status="publisher_identity_mismatch")
         # A worker can replace its handoff or upgrade the CLI before exec.
-        # Run only the bytes we checked. Large objects stay in the durable store.
+        # Run the checked publisher. It snapshots pending objects before dispatch.
         with TemporaryDirectory(prefix=".hub-attempt-", dir=state) as directory:
             command = Path(directory) / "publish_publicus_artifacts.py"
             manifest = Path(directory) / path.name

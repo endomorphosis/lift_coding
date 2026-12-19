@@ -135,3 +135,159 @@ def test_stage_refuses_redirected_state_directories(selection, child):
     with pytest.raises(ValueError, match='requires a real directory'):
         publisher.stage_manifest(raw, state)
     assert list(elsewhere.iterdir()) == []
+
+
+@pytest.mark.parametrize('stage', ['operation', 'commit'])
+@pytest.mark.parametrize('change', ['replace', 'rewrite', 'remove'])
+def test_upload_uses_only_the_bytes_checked_before_dispatch(selection, stage, change):
+    raw, source, row, state = selection
+    publisher.stage_manifest(raw, state)
+    source.unlink()
+    cached = state / 'objects' / row['sha256']
+    seen = []
+
+    def replace():
+        if change == 'remove':
+            cached.unlink()
+        elif change == 'replace':
+            new = state / 'replacement'
+            new.write_bytes(b'x' * len(PAYLOAD))
+            new.replace(cached)
+        else:
+            cached.chmod(0o600)
+            cached.write_bytes(b'y' * len(PAYLOAD))
+
+    class DelayedRead(Hub):
+        def create_commit(self, repo, *, operations, **kwargs):
+            if stage == 'commit':
+                replace()
+            for operation in operations:
+                f = Path(operation['path_or_fileobj'])
+                seen.append(f)
+            return super().create_commit(repo, operations=operations, **kwargs)
+
+    def add(**kwargs):
+        if stage == 'operation':
+            replace()
+        return kwargs
+
+    hub = DelayedRead()
+    try:
+        result = publisher.reconcile(raw, state, api=hub, add_operation=add, apply=True)
+    finally:
+        if NEXT in hub.revisions:
+            assert hub.revisions[NEXT][row['path']].blob_id == git_blob(PAYLOAD)
+    assert result['revision'] == NEXT
+    assert len(seen) == 1 and not seen[0].exists()
+    assert not list(state.glob('.upload-*'))
+
+
+def test_shared_content_stays_identical_across_two_destinations(selection):
+    raw, _, row, state = selection
+    manifest = json.loads(raw)
+    manifest['files'].append(dict(row, path='releases/copy.bin'))
+    raw = json.dumps(manifest).encode()
+    cached = state / 'objects' / row['sha256']
+    names = []
+
+    def add(**kwargs):
+        names.append(Path(kwargs['path_or_fileobj']))
+        if len(names) == 1:
+            cached.unlink()
+        return kwargs
+
+    hub = Hub()
+    receipt = publisher.reconcile(raw, state, api=hub, add_operation=add, apply=True)
+    assert len(receipt['files']) == len(names) == 2
+    assert names[0] == names[1] and not names[0].exists()
+    assert {i.blob_id for i in hub.revisions[NEXT].values()} == {git_blob(PAYLOAD)}
+
+
+@pytest.mark.parametrize('phase', ['initial', 'after_commit'])
+@pytest.mark.parametrize('conflict', ['duplicate', 'first_wrong', 'last_wrong', 'unsolicited'])
+def test_conflicting_remote_listing_cannot_seal_a_receipt(selection, phase, conflict):
+    _, _, row, state = selection
+    valid = SimpleNamespace(path=row['path'], size=len(PAYLOAD), lfs=None, blob_id=git_blob(PAYLOAD))
+    other = SimpleNamespace(path='extra.bin' if conflict == 'unsolicited' else row['path'],
+                            size=len(PAYLOAD), lfs=None, blob_id='3' * 40)
+
+    class ConflictingListing(Hub):
+        def get_paths_info(self, repo, paths, *, repo_type, revision, token):
+            if phase == 'after_commit' and revision == BASE:
+                return []
+            if conflict == 'duplicate':
+                return [valid, valid]
+            return [valid, other] if conflict == 'last_wrong' else [other, valid]
+
+    hub = ConflictingListing()
+    with pytest.raises(ValueError, match='remote artifact'):
+        reconcile(selection, hub)
+    assert hub.commits == (1 if phase == 'after_commit' else 0)
+    assert not list(state.glob('*.json'))
+
+
+def test_upload_snapshot_disappears_on_lost_response(selection):
+    _, _, row, state = selection
+    paths = []
+
+    class ResponseLost(Hub):
+        def create_commit(self, repo, *, operations, **kwargs):
+            paths.extend(Path(op['path_or_fileobj']) for op in operations)
+            return super().create_commit(repo, operations=operations, **kwargs)
+
+    hub = ResponseLost()
+    hub.fail_after_commit = True
+    with pytest.raises(ConnectionError):
+        reconcile(selection, hub)
+    assert paths and not any(p.exists() for p in paths)
+    assert (state / 'objects' / row['sha256']).read_bytes() == PAYLOAD
+    assert not list(state.glob('.upload-*'))
+    assert reconcile(selection, hub)['revision'] == NEXT and hub.commits == 1
+
+
+@pytest.mark.parametrize('change', ['bytes', 'git_blob_sha1'])
+def test_content_reuse_requires_both_identities_and_size(selection, change):
+    raw, _, row, state = selection
+    second = dict(row, path='releases/second.bin')
+    second[change] = len(PAYLOAD) + 1 if change == 'bytes' else '0' * 40
+    manifest = json.loads(raw)
+    manifest['files'].append(second)
+    hub = Hub()
+    with pytest.raises(ValueError):
+        publisher.reconcile(json.dumps(manifest).encode(), state, api=hub,
+                            add_operation=dict, apply=True)
+    assert not hub.commits
+    assert not list(state.glob('.upload-*'))
+
+
+def test_invalid_second_artifact_never_dispatches_the_first(selection):
+    raw, _, row, state = selection
+    second = dict(row, path='releases/second.bin', sha256='1' * 64)
+    manifest = json.loads(raw)
+    manifest['files'].append(second)
+    hub = Hub()
+    started = []
+
+    def capture(**kwargs):
+        started.append(kwargs)
+        return kwargs
+
+    with pytest.raises(ValueError, match='artifact bytes or identity changed'):
+        publisher.reconcile(json.dumps(manifest).encode(), state, api=hub,
+                            add_operation=capture, apply=True)
+    assert started == [] and hub.commits == 0
+    assert not list(state.glob('.upload-*'))
+
+
+def test_remote_listing_requires_integer_bytes(selection):
+    _, source, row, state = selection
+    source.write_bytes(b'a')
+    row.update(bytes=1, sha256=hashlib.sha256(b'a').hexdigest(), git_blob_sha1=git_blob(b'a'))
+    hub = Hub()
+    hub.revisions[BASE][row['path']] = SimpleNamespace(path=row['path'], size=True,
+                                                        lfs=None, blob_id=git_blob(b'a'))
+    raw = json.loads(selection[0])
+    raw['files'] = [row]
+    with pytest.raises(ValueError, match='remote artifact'):
+        publisher.reconcile(json.dumps(raw).encode(), state, api=hub, add_operation=dict, apply=True)
+    assert not hub.commits and not list(state.glob('*.json'))
