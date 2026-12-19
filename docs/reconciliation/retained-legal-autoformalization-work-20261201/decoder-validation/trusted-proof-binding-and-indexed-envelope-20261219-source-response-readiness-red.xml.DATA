@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="16" skipped="0" tests="16" time="4.205" timestamp="2026-12-19T20:59:42.522142+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-pending-awaiting_returns-False-0]" time="0.577"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-partial-awaiting_complete_authenticated_answers-True-0]" time="0.104"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-one-role-awaiting_complete_authenticated_answers-True-0]" time="0.106"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-unresolved-awaiting_complete_authenticated_answers-True-0]" time="0.139"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-invalid-signature-unauthenticated_returns-True-1]" time="0.116"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 1&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 1
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-complete-complete_authenticated_answers-True-0]" time="0.532"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-complete-selected-trust-complete_authenticated_answers-True-0]" time="0.123"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-stale-observations-complete_authenticated_answers-False-0]" time="0.135"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-pending-awaiting_returns-False-0]" time="0.566"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-partial-awaiting_complete_authenticated_answers-True-0]" time="0.104"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-one-role-awaiting_complete_authenticated_answers-True-0]" time="0.107"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-unresolved-awaiting_complete_authenticated_answers-True-0]" time="0.132"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-invalid-signature-unauthenticated_returns-True-1]" time="0.119"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 1&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 1
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-complete-complete_authenticated_answers-True-0]" time="0.562"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-complete-selected-trust-complete_authenticated_answers-True-0]" time="0.137"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-stale-observations-complete_authenticated_answers-False-0]" time="0.135"><failure message="AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files&#10;         [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256&#10;         --source-inputs SOURCE_INPUTS --source-inputs-sha256&#10;         SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256&#10;         SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256&#10;         --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest&#10;         RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256&#10;         --at-time-utc AT_TIME_UTC --output OUTPUT&#10;         [--output-format {assessment,adjudication-source-inputs}]&#10;  check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness&#10;  &#10;assert 2 == 0&#10; +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2492: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert inspected.returncode == returncode, inspected.stderr
+E   AssertionError: usage: check_legal_review_admission.py assess-official-source-response-files
+E            [-h] --preparation PREPARATION --preparation-sha256 PREPARATION_SHA256
+E            --source-inputs SOURCE_INPUTS --source-inputs-sha256
+E            SOURCE_INPUTS_SHA256 --selection SELECTION --selection-sha256
+E            SELECTION_SHA256 --registry REGISTRY --registry-sha256 REGISTRY_SHA256
+E            --policy POLICY --policy-sha256 POLICY_SHA256 --returns-manifest
+E            RETURNS_MANIFEST --returns-manifest-sha256 RETURNS_MANIFEST_SHA256
+E            --at-time-utc AT_TIME_UTC --output OUTPUT
+E            [--output-format {assessment,adjudication-source-inputs}]
+E     check_legal_review_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness
+E     
+E   assert 2 == 0
+E    +  where 2 = CompletedProcess(args=['/home/barberb/lift_coding/.venv/bin/python', '/home/barberb/codex-recovery/2026-12-16/phase2-c...iew_admission.py assess-official-source-response-files: error: unrecognized arguments: --include-response-readiness\n').returncode</failure></testcase></testsuite></testsuites>

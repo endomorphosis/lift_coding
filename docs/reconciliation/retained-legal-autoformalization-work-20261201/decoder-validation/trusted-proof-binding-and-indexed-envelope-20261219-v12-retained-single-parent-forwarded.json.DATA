@@ -1,0 +1,48 @@
+{
+  "decoder_checkpoint_sha256": "28fc82fb271ae1768912b0f89d05a6c03d278f42052239dcf893ee64146303a5",
+  "max_output_tokens": 3,
+  "max_reference_tokens_including_bos_eos": 2018,
+  "model_execution_performed": false,
+  "original_parent_elapsed_seconds": 110.82357720797881,
+  "parent_artifact": {
+    "bytes": 22696,
+    "path": "/home/barberb/codex-recovery/2026-12-16/v12-verified-preservation-companions-KbXaMl7n/live-physical-tmp/test_reviewed_inference_v12_or0/private-owned-root/original-attempt/outputs/parent-cycle.json",
+    "sha256": "7e7249f40eb01753197a09aada43bb2f1b637b28f9c0e35507ffab5bd4de5ac1"
+  },
+  "reference_count": 3,
+  "reference_fits_output_budget_count": 0,
+  "request_artifact": {
+    "bytes": 32208,
+    "path": "/home/barberb/codex-recovery/2026-12-16/v12-verified-preservation-companions-KbXaMl7n/live-physical-tmp/test_reviewed_inference_v12_or0/fixture-v12-query-and-job/b96ebf87f04be479385e5988762d54289fa91059983c00e287aa6a623c7b2d28.artifact",
+    "sha256": "b96ebf87f04be479385e5988762d54289fa91059983c00e287aa6a623c7b2d28"
+  },
+  "rows": [
+    {
+      "fits_output_budget": false,
+      "id": "reviewed:fixture:lir02-archive-holdout/unit-1",
+      "reference_tokens_including_bos_eos": 1421
+    },
+    {
+      "fits_output_budget": false,
+      "id": "reviewed:fixture:lir02-archive-holdout/unit-2",
+      "reference_tokens_including_bos_eos": 1647
+    },
+    {
+      "fits_output_budget": false,
+      "id": "reviewed:fixture:lir02-archive-holdout/unit-3",
+      "reference_tokens_including_bos_eos": 2018
+    }
+  ],
+  "rows_artifact": {
+    "bytes": 23509,
+    "path": "/home/barberb/codex-recovery/2026-12-16/v12-verified-preservation-companions-KbXaMl7n/live-physical-tmp/test_reviewed_inference_v12_or0/fixture-v12-query-and-job/96f51d7f2e8d2e33af4f3ccf7abca5c1d197fa2c8b2f0863845390566eab8e62.artifact",
+    "sha256": "96f51d7f2e8d2e33af4f3ccf7abca5c1d197fa2c8b2f0863845390566eab8e62"
+  },
+  "schema": "reviewed-v12-reference-output-capacity/v1",
+  "tokenizer_artifact": {
+    "bytes": 775474,
+    "path": "/home/barberb/codex-recovery/2026-12-16/v12-verified-preservation-companions-KbXaMl7n/live-physical-tmp/test_reviewed_inference_v12_or0/private-owned-root/pristine-v5-assets/encoder_decoder/tokenizer.json",
+    "sha256": "006ab62171f9d7a4e78b034838d9b82b746f7af28d4eb6c3caa426573bb945d2"
+  },
+  "training_executed": false
+}

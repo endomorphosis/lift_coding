@@ -1,0 +1,104 @@
+{
+  "authored_logits": true,
+  "candidate_states": [
+    44,
+    182
+  ],
+  "index_process_seconds": 0.002253216000000058,
+  "mode": "compare",
+  "operands": {
+    "bytes": 3890315,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/reviewed-fixture-closed-role-v02/fresh-current-fictional-operands-v04/manifest.json",
+    "sha256": "0f46327db81a5fe6f1e3c75b3f613e893ce641e99457c8d8387758ae06beb371"
+  },
+  "public_base": "35609e6cc88a7bd5a66f99aed6b955d28048dc74",
+  "schema": "reviewed-envelope-selector-offline-benchmark/v1",
+  "tokenizer": {
+    "bytes": 2104556,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/native/vendor-import/tokenizer.json",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "torch": "2.9.1+cpu",
+  "trials": [
+    {
+      "indexed": {
+        "literal_or_end": {
+          "process_seconds": 0.010280159999999983,
+          "samples": 42,
+          "wall_seconds": 0.010280873160809278
+        },
+        "variable_json": {
+          "process_seconds": 0.14995391999999996,
+          "samples": 42,
+          "wall_seconds": 0.14995718584395945
+        }
+      },
+      "reference": {
+        "literal_or_end": {
+          "process_seconds": 0.23692712000000005,
+          "samples": 42,
+          "wall_seconds": 0.23694441001862288
+        },
+        "variable_json": {
+          "process_seconds": 0.148218144,
+          "samples": 42,
+          "wall_seconds": 0.14822172303684056
+        }
+      }
+    },
+    {
+      "indexed": {
+        "literal_or_end": {
+          "process_seconds": 0.010143903999999981,
+          "samples": 42,
+          "wall_seconds": 0.010144518921151757
+        },
+        "variable_json": {
+          "process_seconds": 0.14903923200000002,
+          "samples": 42,
+          "wall_seconds": 0.149042485980317
+        }
+      },
+      "reference": {
+        "literal_or_end": {
+          "process_seconds": 0.2251130560000001,
+          "samples": 42,
+          "wall_seconds": 0.22511750110425055
+        },
+        "variable_json": {
+          "process_seconds": 0.14661924799999992,
+          "samples": 42,
+          "wall_seconds": 0.1466222449671477
+        }
+      }
+    },
+    {
+      "indexed": {
+        "literal_or_end": {
+          "process_seconds": 0.010265488000000378,
+          "samples": 42,
+          "wall_seconds": 0.010266185039654374
+        },
+        "variable_json": {
+          "process_seconds": 0.1497328640000002,
+          "samples": 42,
+          "wall_seconds": 0.1497359829954803
+        }
+      },
+      "reference": {
+        "literal_or_end": {
+          "process_seconds": 0.2342686399999998,
+          "samples": 42,
+          "wall_seconds": 0.2342879760544747
+        },
+        "variable_json": {
+          "process_seconds": 0.14686399999999988,
+          "samples": 42,
+          "wall_seconds": 0.14686695206910372
+        }
+      }
+    }
+  ],
+  "vocab_size": 49152,
+  "weights_read_or_invoked": false
+}
