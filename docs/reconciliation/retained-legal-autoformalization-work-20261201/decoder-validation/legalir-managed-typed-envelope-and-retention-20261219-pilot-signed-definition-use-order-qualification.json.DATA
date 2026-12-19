@@ -1,0 +1,158 @@
+{
+  "base_commit": "bc4dc0f43482e59bd2bb0bdfe900b49f66e893cf",
+  "change": "Project direct definition-use edges by their signed ordinals; preserve stable relative order for nonordinal nested edges, source paragraph order, and exact input graph edge identities in the projection.",
+  "compatibility": {
+    "closed_ordinal_domain": "The assembly callback sees the exact regenerated graph. Direct use ordinals are enumerate integers, nested use ordinals are explicitly null. The closed edge schema requires the ordinal field and checks all nonnull values as literal bounded integers before regeneration can reach assembly.",
+    "current_replay": "validate_reviewed_provision_v1 verifies the offered SHA then verifies complete current regenerated SHA and canonical bytes. Historical reports with a different per-unit order require current replay and reissuance.",
+    "historical_preservation": "Existing archived graph, source and report bytes and CIDs retain their original identity. There is no historical ordering option in the current provision validator."
+  },
+  "defect": "The official-provision assembly used graph CID order with multiple reviewed definition uses under one norm, producing ordinals [1, 0] in place of the signed [0, 1].",
+  "exact_byte_scope": {
+    "bytes": 1040,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/private-worktree-current-byte-scope.json",
+    "sha256": "45534dc322faac8c7e06de05315f1a605597852dcb498eb6a1202544ab40e3aa"
+  },
+  "exact_patch_roundtrip": {
+    "bytes": 66,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/patch-roundtrip.txt",
+    "sha256": "645fb23b37b0e3998a994caf2a1ddaa643f95690ad94e4752a25dfe0389914e8"
+  },
+  "files": [
+    {
+      "after": {
+        "bytes": 89262,
+        "git_blob_sha1": "e50e58ab3002b14c8f856df67482f3a3bd70e991",
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/immutable-after/corpus_norm_definition_adapter.py.DATA",
+        "sha256": "9f7497aca3bc80dc0a02f86dc8942c84c4b676781e647d3deac263e52007ee26"
+      },
+      "appended_top_level_nodes": [],
+      "before": {
+        "bytes": 89037,
+        "git_blob_sha1": "30208575b0ed9f91ad8a6825aba879396dc352ef",
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/immutable-before/corpus_norm_definition_adapter.py.DATA",
+        "sha256": "fdc6f7cd2d76993ff346f25162fa3275ea387f0ca2c98112bdcf4c84c9b1e295"
+      },
+      "canonical_path": "ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py",
+      "changed_existing_top_level_nodes": [
+        "_assemble_provision"
+      ]
+    },
+    {
+      "after": {
+        "bytes": 106256,
+        "git_blob_sha1": "9693558f745e7f42f5e56fc5c8ec778a2f174920",
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/immutable-after/test_corpus_norm_definition_adapter.py.DATA",
+        "sha256": "098bebf5412478a1df56b40fde93e91b4a6aa163a89575a0cca91ded6f152576"
+      },
+      "appended_top_level_nodes": [
+        "test_reviewed_provision_preserves_each_dutys_signed_definition_use_order"
+      ],
+      "before": {
+        "bytes": 102600,
+        "git_blob_sha1": "f0e15269895f0e0dc8aed318bb407b6731716588",
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/immutable-before/test_corpus_norm_definition_adapter.py.DATA",
+        "sha256": "20502ffa136beef151981bb5d9d47efd62969b4877eaac00002025c188a90d9c"
+      },
+      "canonical_path": "tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py",
+      "changed_existing_top_level_nodes": []
+    }
+  ],
+  "forward": {
+    "bytes": 4953,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/forward.patch.DATA",
+    "sha256": "b58a381d5e8281f4de3e86fd96e183a11706d7941e026d7f08b925cc81484e2a"
+  },
+  "initial_launcher_setup_failure": {
+    "bytes": 1698,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/red-setup-disabled-cache.stdout",
+    "sha256": "2c88bf1e857e5696c69d4bafed184780eb485ed2762e9594edbcd043f5da2908"
+  },
+  "inverse": {
+    "bytes": 4953,
+    "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/inverse.patch.DATA",
+    "sha256": "072496ad005c6dd6baef8fad444110f0decc8cdda8104b7fa72bccc58106292a"
+  },
+  "scope": {
+    "no_Git_commit_ref_change_or_publication_by_this_lane": true,
+    "no_SDK_or_Native_model_or_corpus_release": true,
+    "no_canonical_adoption": true,
+    "no_new_real_legal_review": true,
+    "partial_bare_initial_git_behavior": "Initial ls-tree sizing implicitly invoked promisor fetch and auto-gc warnings. The owned process group was terminated. All subsequent read operations disabled lazy fetch, optional locks and automatic GC.",
+    "python": "3.12.3",
+    "qualifying_command": "python -m pytest -o addopts= -q tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py with two disjoint -k selectors; local isolated staging, normal repository conftests.",
+    "source": "Genuine local source/review/typed IR/graph/provision software pipeline with signed fictional fixtures."
+  },
+  "status": "qualified-private-two-file-proposal",
+  "test_execution": {
+    "green": {
+      "returncode": 0,
+      "status_file": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/green.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "stdout": {
+        "bytes": 125,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/green.stdout",
+        "sha256": "650f8a6caa5766c7de5b77f21197e498a6f8556add05c23e1ccc69559a0eb269"
+      },
+      "tests": {
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_preserves_each_dutys_signed_definition_use_order[reversed-review-order]": "passed",
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_preserves_each_dutys_signed_definition_use_order[review-order]": "passed"
+      },
+      "xml": {
+        "bytes": 648,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/green.xml",
+        "sha256": "a72f5bcbd7607e8e333ee9aeaf9cae8b384c0e34fcf020466187d9699ce7158d"
+      }
+    },
+    "red": {
+      "returncode": 1,
+      "status_file": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/red.rc",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "stdout": {
+        "bytes": 4736,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/red.stdout",
+        "sha256": "f086fac848289b17cccaf882e2fd374dd4065e5f1e2ef523a511b329980d9f52"
+      },
+      "tests": {
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_preserves_each_dutys_signed_definition_use_order[reversed-review-order]": "failure",
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_preserves_each_dutys_signed_definition_use_order[review-order]": "passed"
+      },
+      "xml": {
+        "bytes": 5208,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/red.xml",
+        "sha256": "a756ec06db416d71b28728bfa3af70d19271f5cbf6aa82817a596737b2ed77f8"
+      }
+    },
+    "retention": {
+      "returncode": 0,
+      "status_file": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/retention.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "stdout": {
+        "bytes": 126,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/retention.stdout",
+        "sha256": "0569b82fbaa576a26dfc50b1acc4bb0627e24c4a975baff722a19229d631a9ad"
+      },
+      "tests": {
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_keeps_context_and_civil_date_on_the_original_use[complete]": "passed",
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_keeps_context_and_civil_date_on_the_original_use[nested]": "passed",
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_keeps_context_and_civil_date_on_the_original_use[unmapped-lead]": "passed",
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_preserves_declaration_and_official_source_order[complete]": "passed",
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_preserves_declaration_and_official_source_order[nested]": "passed",
+        "tests.unit.logic.autoformal.test_corpus_norm_definition_adapter::test_reviewed_provision_preserves_declaration_and_official_source_order[unmapped-lead]": "passed"
+      },
+      "xml": {
+        "bytes": 1403,
+        "path": "/home/barberb/codex-recovery/2026-12-16/legalir-pilot-release-private-e07PrOx2/evidence/retention.xml",
+        "sha256": "6ed5131ca2a6df62c71a0508853230be6dc9e4dbe100c257819a37a6aeb68faa"
+      }
+    }
+  }
+}

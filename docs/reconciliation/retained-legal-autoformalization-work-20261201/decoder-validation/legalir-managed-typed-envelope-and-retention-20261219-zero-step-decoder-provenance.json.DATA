@@ -1,0 +1,48 @@
+{
+  "checkpoint_roles": {
+    "license_artifact": {
+      "bytes": 6772,
+      "file": "license-model-card.md",
+      "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4"
+    },
+    "model_checkpoint": {
+      "bytes": 269137183,
+      "file": "model.pt",
+      "sha256": "7b83578c5f784b0c20c4b651847acbfcdf5a1a0ba1f6cfe2e050334ea89a825f"
+    },
+    "model_config_artifact": {
+      "bytes": 985,
+      "file": "config.json",
+      "sha256": "06b46eb7b7240e418fe6fb69f4547c85cd842c5bb5b44a22c800456d6abacd56"
+    },
+    "optimizer_checkpoint": {
+      "bytes": 7721,
+      "file": "optimizer.pt",
+      "sha256": "fedde919f4f10bf24b2c0e7084a455b1526c8da82c150a825e806eb666560826"
+    },
+    "recipe_artifact": {
+      "bytes": 455,
+      "file": "recipe.json",
+      "sha256": "f05ec8af43d36a844f83515dcd84b774be2b6a019143ac38b346c120da956ee0"
+    },
+    "tokenizer_artifact": {
+      "bytes": 2104556,
+      "file": "tokenizer.json",
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    }
+  },
+  "closed_managed_import_receipt_sha256": "856096fe641eaf177e2eb0977b1218c0484bf3b9aa953a25643c8ef84164bf6d",
+  "exact_parameter_observation_sha256": "5aa251dfd51e1cf76dcf962d27b5d48b580500550cab4ba7894181d733e855ad",
+  "legal_review_or_model_quality_verified": false,
+  "model_forwards_during_import": 0,
+  "parameter_count": 134515008,
+  "positions": 8192,
+  "runtime_profile": "builtin-llama-bfloat16/v1",
+  "same_source_checkout_required_for_replay": true,
+  "schema": "legalir-frozen-decoder-comparison-checkpoint/v1",
+  "source_commit": "9f94558fef18921b7a2371f04ed6b26d9b615c6c",
+  "training_or_optimizer_steps": 0,
+  "vendor_model": "HuggingFaceTB/SmolLM2-135M",
+  "vendor_model_license": "apache-2.0",
+  "verified_bit_equal_vendor_parameters": true
+}

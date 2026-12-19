@@ -1,0 +1,66 @@
+{
+  "baseline": {
+    "bytes": 8522,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/actual-verified-current-envelope-baseline.json",
+    "sha256": "355a557d5d2381565f6f414c5b6a65777964c088a9c75289deff956c41574adf"
+  },
+  "candidate_attempt_samples": {
+    "bytes": 35115,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/actual-capacity-wait.jsonl",
+    "sha256": "366dbbfd30444e0e15a01321ebd7a97ec28dfdad402920d6074fc1c57a6d1f85"
+  },
+  "candidate_not_launched": true,
+  "candidate_recheck_samples": {
+    "bytes": 13686,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/actual-capacity-recheck.jsonl",
+    "sha256": "da39889d68a53eaade660f590b5abdbdefbb4fc94902c97dfe4fa667f980c9cc"
+  },
+  "final_capacity": {
+    "available_mib": 36155,
+    "checks": {
+      "backoff_closed": true,
+      "child_capacity": true,
+      "cpu_capacity": true,
+      "memory_capacity": false,
+      "pressure": true,
+      "request_absent": true
+    },
+    "children": [
+      6,
+      16
+    ],
+    "cpu": [
+      3,
+      16
+    ],
+    "eligible": false,
+    "memory_mib": 3072,
+    "operation": "typed-records",
+    "pressure": [
+      0.1,
+      0.0,
+      1.14
+    ],
+    "pressure_limits": [
+      2.0,
+      50.0,
+      10.0
+    ],
+    "required_mib": 38314,
+    "sampled_at": 1797721436.5992754,
+    "scheduler_inspection_only": true
+  },
+  "gate_observations": 110,
+  "matched_comparison_complete": false,
+  "source_commit": "9f94558fef18921b7a2371f04ed6b26d9b615c6c",
+  "zero_step_checkpoint_publication": {
+    "bytes": 2056,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/actual-zero-step-hub-publication.json",
+    "sha256": "6ed34992b5ea39a6510230970f43f498fa6b243e6a651469abf6b2dc3264a8c9"
+  },
+  "zero_step_checkpoint_stage": {
+    "bytes": 336,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/publicus-zero-step-staged.json",
+    "sha256": "35648773e43416fc0e8c2d26ef1c49b4a21efeb14d0dc328a3447b3726bc8fd5"
+  }
+}

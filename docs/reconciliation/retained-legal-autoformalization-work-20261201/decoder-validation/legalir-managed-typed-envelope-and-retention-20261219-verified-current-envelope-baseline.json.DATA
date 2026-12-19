@@ -1,0 +1,209 @@
+{
+  "fixture_scope_only": true,
+  "matched_new_profile_comparison": false,
+  "profile": "builtin-llama-json-envelope-kv/v1",
+  "prompt_frames": [
+    {
+      "frame_sha256": "f93b4a1bc19cde350211333a63dd0d81e8758584ee7cc9f10294d8e4759769ac",
+      "frame_token_count": 457,
+      "id": "reviewed:fixture:rich-mixed-q/unit-1",
+      "unit_id": "fixture:rich-mixed-q/unit-1"
+    },
+    {
+      "frame_sha256": "8e03a6e61d869b866049a87f0a1b3536c1b28f62f621be3aabe84bb4072b99f4",
+      "frame_token_count": 468,
+      "id": "reviewed:fixture:rich-mixed-q/unit-2",
+      "unit_id": "fixture:rich-mixed-q/unit-2"
+    },
+    {
+      "frame_sha256": "36f20011bc9292c682c45331fbe19da21c8a7f8f62c7cb1ef2a3ecda9e789e68",
+      "frame_token_count": 461,
+      "id": "reviewed:fixture:rich-mixed-q/unit-3",
+      "unit_id": "fixture:rich-mixed-q/unit-3"
+    }
+  ],
+  "same_prompt_as_previously_verified_baseline": true,
+  "schema": "actual-current-managed-envelope-single-arm/v1",
+  "selection": {
+    "bytes": 2582,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/exact-matched-profile-requests.json",
+    "sha256": "1c69ad9462ef698c3b7621a60016d8e256cdeaf2b876f5ae96cb4e772d1a5009"
+  },
+  "source_commit": "9f94558fef18921b7a2371f04ed6b26d9b615c6c",
+  "terminal_and_mask_observations": [
+    {
+      "body_bytes": 335,
+      "body_sha256": "fdd31203c760e671144bbdd86e2be77aaf7e5493d0c5271fbbdbabdc677e4b0e",
+      "body_tokens_without_eos": 107,
+      "envelope_complete": false,
+      "first_complete_json_key": "argument_roles",
+      "first_envelope_refusal": null,
+      "first_json_key_is_in_envelope": true,
+      "id": "reviewed:fixture:rich-mixed-q/unit-1",
+      "immediate_eos_abstention": false,
+      "outcome": "incomplete",
+      "reason": "generation_time_limit_without_eos",
+      "source_text_query_prefix": false,
+      "terminal_eos": false
+    },
+    {
+      "body_bytes": 355,
+      "body_sha256": "6cab5c3303100ec6cf677364e24b4db8222af7a717c0b2099a3d6e21b536ea38",
+      "body_tokens_without_eos": 108,
+      "envelope_complete": false,
+      "first_complete_json_key": "argument_roles",
+      "first_envelope_refusal": null,
+      "first_json_key_is_in_envelope": true,
+      "id": "reviewed:fixture:rich-mixed-q/unit-2",
+      "immediate_eos_abstention": false,
+      "outcome": "incomplete",
+      "reason": "generation_time_limit_without_eos",
+      "source_text_query_prefix": false,
+      "terminal_eos": false
+    },
+    {
+      "body_bytes": 355,
+      "body_sha256": "6cab5c3303100ec6cf677364e24b4db8222af7a717c0b2099a3d6e21b536ea38",
+      "body_tokens_without_eos": 108,
+      "envelope_complete": false,
+      "first_complete_json_key": "argument_roles",
+      "first_envelope_refusal": null,
+      "first_json_key_is_in_envelope": true,
+      "id": "reviewed:fixture:rich-mixed-q/unit-3",
+      "immediate_eos_abstention": false,
+      "outcome": "incomplete",
+      "reason": "generation_time_limit_without_eos",
+      "source_text_query_prefix": false,
+      "terminal_eos": false
+    }
+  ],
+  "vendor": {
+    "checkpoint_source_commit": "9f94558fef18921b7a2371f04ed6b26d9b615c6c",
+    "forward_count_before_comparison": 0,
+    "historical_vendor_pair": {
+      "bytes": 3329,
+      "path": "/home/barberb/codex-recovery/2026-12-16/smollm-pair-81ec6fb0-data-yfbf9sjS/pair-v03-reserved/prepared-pair.json",
+      "sha256": "df55e2daa9893adbe1402679ef25dbdbc5aa9447ba44dcef25efbdd2c78c3c4e"
+    },
+    "import_observation": {
+      "bytes": 147848,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/vendor-import/child-observation.json",
+      "sha256": "5aa251dfd51e1cf76dcf962d27b5d48b580500550cab4ba7894181d733e855ad"
+    },
+    "import_owner": {
+      "bytes": 6576,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/vendor-import/owner-closeout.json",
+      "sha256": "856096fe641eaf177e2eb0977b1218c0484bf3b9aa953a25643c8ef84164bf6d"
+    },
+    "optimizer_steps": 0,
+    "pair": {
+      "bytes": 3305,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/vendor-import/prepared-pair.json",
+      "sha256": "ed836d3369180f019d84c70513403efa1f14e5ee6414fdc8430395e902d83a15"
+    },
+    "shared_vendor_receipt": {
+      "bytes": 3297,
+      "path": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-Smollm-assets-v01/attempt/asset-receipt.json",
+      "sha256": "330fea1cffadfcc0ab0c683695d6216211256dddcac78851b759e5f93734e036"
+    },
+    "source_role_count": 233
+  },
+  "verified_metrics": {
+    "context_guard_checks": 0,
+    "emitted_tokens": 323,
+    "evaluation_process_cpu_seconds": 63.991110991999996,
+    "evaluation_wall_seconds": 66.69700851803645,
+    "forward_calls": 326,
+    "forward_returns": 326,
+    "full_nine_payload_exact": 0,
+    "outcomes": {
+      "abstained": 0,
+      "complete": 0,
+      "error": 0,
+      "incomplete": 3,
+      "invalid": 0,
+      "unsupported": 0
+    },
+    "owner_wall_seconds": 82.1367677228991,
+    "peak_sampled_rss_bytes": 2302418944,
+    "reports": {
+      "child": {
+        "bytes": 80572,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/experiment-closeout.json",
+        "sha256": "ebf3c70dbc4bb37713d88a3250d61c896212da29564acecb5edeea3377392614"
+      },
+      "evaluation": {
+        "bytes": 65210,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/source_only-evaluation.json",
+        "sha256": "30ac48109ce57e55f6cfd9d38b67e332869b03b7fe70fe1ac19fba9304503bfc"
+      },
+      "generation": {
+        "bytes": 9354,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/source_only-generation.json",
+        "sha256": "2089a4479ea9f75f690f9b26f4572c18a7b84b5b862ef26fe0b537a8f616587f"
+      },
+      "loader": {
+        "bytes": 4362,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/source_only-loader.json",
+        "sha256": "8ec6be257e99a334b873955fcdec20879e4e5002863cd04c446f138b821b287a"
+      },
+      "owner": {
+        "bytes": 38225,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/owner-closeout.json",
+        "sha256": "151f52e96a5e9bf9401890845735a7a63eec2b29d5335fcb290af1a40872e53f"
+      },
+      "request": {
+        "bytes": 74465,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/request.json",
+        "sha256": "1063c8c9bad4992c1df1a580676202c089f1e7fe4ab6d21b556503bf96373de8"
+      }
+    },
+    "row_attribution": "exact_ordered_receipt_join",
+    "row_forward_geometry": [
+      {
+        "first_prefill_position": 0,
+        "frame_sha256": "f93b4a1bc19cde350211333a63dd0d81e8758584ee7cc9f10294d8e4759769ac",
+        "frame_token_count": 457,
+        "id": "reviewed:fixture:rich-mixed-q/unit-1",
+        "physical_decode_calls": 106,
+        "physical_prefill_calls": 2
+      },
+      {
+        "first_prefill_position": 0,
+        "frame_sha256": "8e03a6e61d869b866049a87f0a1b3536c1b28f62f621be3aabe84bb4072b99f4",
+        "frame_token_count": 468,
+        "id": "reviewed:fixture:rich-mixed-q/unit-2",
+        "physical_decode_calls": 107,
+        "physical_prefill_calls": 2
+      },
+      {
+        "first_prefill_position": 0,
+        "frame_sha256": "36f20011bc9292c682c45331fbe19da21c8a7f8f62c7cb1ef2a3ecda9e789e68",
+        "frame_token_count": 461,
+        "id": "reviewed:fixture:rich-mixed-q/unit-3",
+        "physical_decode_calls": 107,
+        "physical_prefill_calls": 2
+      }
+    ],
+    "rows": [
+      {
+        "emitted_tokens": 107,
+        "id": "reviewed:fixture:rich-mixed-q/unit-1",
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos"
+      },
+      {
+        "emitted_tokens": 108,
+        "id": "reviewed:fixture:rich-mixed-q/unit-2",
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos"
+      },
+      {
+        "emitted_tokens": 108,
+        "id": "reviewed:fixture:rich-mixed-q/unit-3",
+        "outcome": "incomplete",
+        "reason": "generation_time_limit_without_eos"
+      }
+    ]
+  }
+}

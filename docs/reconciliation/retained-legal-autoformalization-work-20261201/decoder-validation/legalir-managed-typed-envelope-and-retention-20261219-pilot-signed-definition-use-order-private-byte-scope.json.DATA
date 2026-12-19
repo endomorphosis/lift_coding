@@ -1,0 +1,30 @@
+{
+  "base_commit": "bc4dc0f43482e59bd2bb0bdfe900b49f66e893cf",
+  "exact_private_patch_paths": [
+    "ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py",
+    "tests/unit/logic/autoformal/test_corpus_norm_definition_adapter.py"
+  ],
+  "matched_materialized_python_and_config_paths": 1590,
+  "tracked_tree_subset": [
+    "ipfs_datasets_py",
+    "scripts/ops/legal_ir",
+    "tests/unit/logic/autoformal",
+    "tests/conftest.py",
+    "tests/unit/conftest.py",
+    "pytest.ini",
+    "pyproject.toml"
+  ],
+  "unmaterialized_listed_python_and_config_paths": 11819,
+  "unpatched_mismatches_outside_selected_test_route": [
+    {
+      "actual": "9884b054b9f4c4ac20ff222c1a00a49904acc869",
+      "expected": "abc9e7c7981c3acfc14e0d49d7b2d4f2b4e577d3",
+      "path": "tests/unit/logic/autoformal/test_uscode_roundtrip.py"
+    },
+    {
+      "actual": "6fe81292567aa0ed005a587e0513b0bde9b2b7aa",
+      "expected": "912612c7cf611660c8e2c61098b9bc1abeb50488",
+      "path": "tests/unit/logic/autoformal/test_uscode_uslm.py"
+    }
+  ]
+}

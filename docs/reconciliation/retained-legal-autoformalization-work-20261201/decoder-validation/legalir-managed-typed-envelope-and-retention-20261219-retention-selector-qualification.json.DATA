@@ -1,0 +1,125 @@
+{
+  "actual": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /home/barberb/lift_coding/.venv/bin/python -B -m pytest --noconftest -p no:cacheprovider -q --junitxml=<arm.xml> tests/unit/logic/test_legal_scope_retention_selection.py",
+    "full_reproduction_of_selected_inconsistent_fit": {
+      "bytes": 375,
+      "path": "before-selected-duplicate.json",
+      "sha256": "4cd911b809be1d5de1cd6fecc7e517107d157b6ff79694eebed725469c683d65"
+    },
+    "green": {
+      "errors": 0,
+      "failure_ids": [],
+      "log": {
+        "bytes": 293,
+        "path": "green.log",
+        "sha256": "23dadcb186a0f1c8f7b5449b92a2b3481ded388062ae19152399553f292be645"
+      },
+      "returncode": 0,
+      "returncode_file": {
+        "bytes": 2,
+        "path": "green.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "skips": 0,
+      "successes": 106,
+      "unique_cases": 106,
+      "xml": {
+        "bytes": 18870,
+        "path": "green.xml",
+        "sha256": "6cc2dcfb40af71756ad934c42db14d600e9d38d1e2e739f10f22a028dc4ba90d"
+      }
+    },
+    "identical_ordered_roster": true,
+    "new_negative": 4,
+    "new_positive": 1,
+    "red": {
+      "errors": 0,
+      "failure_ids": [
+        "tests.unit.logic.test_legal_scope_retention_selection::test_exact_checkpoint_cannot_claim_two_completed_update_counts[False-0]",
+        "tests.unit.logic.test_legal_scope_retention_selection::test_exact_checkpoint_cannot_claim_two_completed_update_counts[False-120]",
+        "tests.unit.logic.test_legal_scope_retention_selection::test_exact_checkpoint_cannot_claim_two_completed_update_counts[True-0]",
+        "tests.unit.logic.test_legal_scope_retention_selection::test_exact_checkpoint_cannot_claim_two_completed_update_counts[True-120]"
+      ],
+      "log": {
+        "bytes": 5815,
+        "path": "red.log",
+        "sha256": "7dccc8af001431af20a6539bba8dfa1aa4dc6a54fab4149776c1c8ac80679916"
+      },
+      "returncode": 1,
+      "returncode_file": {
+        "bytes": 2,
+        "path": "red.rc",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "skips": 0,
+      "successes": 102,
+      "unique_cases": 106,
+      "xml": {
+        "bytes": 23904,
+        "path": "red.xml",
+        "sha256": "90b47b2c8a2d76eb3b0bfcd0d4b2343b24cc622b9f15df5789a4d07f65da1a4f"
+      }
+    },
+    "retained": 101
+  },
+  "archive": {
+    "canonical_adoption": false,
+    "limits": "No actual checkpoint replay, historical model result change, new measurement of model quality, legal authority or scientific promotion.",
+    "material": "Private retained bytes and executable owning tests under this directory; forward and inverse use exact pinned inputs.",
+    "model_or_optimizer": false,
+    "native": false,
+    "publication": false,
+    "source_or_runtime_lease": false
+  },
+  "base_bare_store": "/home/barberb/codex-recovery/2026-12-16/legalir-structured-envelope-xM70LV/publication/datasets.git",
+  "change": "Require each exact checkpoint digest to appear at one completed-update count within the same selection. Preserve separate checkpoint identities even when their observations are identical.",
+  "datasets_base": "bc4dc0f43482e59bd2bb0bdfe900b49f66e893cf",
+  "fallback_object_store": "/home/barberb/lift_coding/external/ipfs_datasets",
+  "found": "An exact checkpoint digest could be offered at different completed-update counts. A later contradicting panel could mark the identical checkpoint as a fitted gain.",
+  "normal_entry_point": "legal_scope_retention_selection.select(candidates, baseline, config)",
+  "schema": "private-retention-checkpoint-identity-qualification/v1",
+  "scope": "Pure existing Phase 7 casewise checkpoint retention selector; authored measured observations and fictional checkpoint identities only.",
+  "source": {
+    "after": {
+      "ipfs_datasets_py/logic/formalization/autoencoder/legal_scope_retention_selection.py": {
+        "bytes": 14492,
+        "git_blob": "a2254071ceb2df4275e0d480c34d0fb552f7456e",
+        "path": "source/ipfs_datasets_py/logic/formalization/autoencoder/legal_scope_retention_selection.py",
+        "sha256": "1f61bbce883395411b4868930df34d36bbaf2234b00775ad6938fbd49cc267e8"
+      },
+      "tests/unit/logic/test_legal_scope_retention_selection.py": {
+        "bytes": 15186,
+        "git_blob": "4892328eacd1c76464977aaa4f2998de37fc955d",
+        "path": "source/tests/unit/logic/test_legal_scope_retention_selection.py",
+        "sha256": "86fc19182a12ee946b84cdf7fe3943e5f10ae8f611d4b713c4d4d06def10209e"
+      }
+    },
+    "before": {
+      "ipfs_datasets_py/logic/formalization/autoencoder/legal_scope_retention_selection.py": {
+        "bytes": 14328,
+        "git_blob": "81668a5d0094b60aad9d4df090b6c6d48565ba6f",
+        "path": "before/ipfs_datasets_py/logic/formalization/autoencoder/legal_scope_retention_selection.py",
+        "sha256": "9af005eba03d129bd56920b5274c4189962092dc9bf2d7da6f0e0004b0a7f0a5"
+      },
+      "tests/unit/logic/test_legal_scope_retention_selection.py": {
+        "bytes": 13697,
+        "git_blob": "83578100c4fb691a2ca59cec89a74b1f4ece5a9d",
+        "path": "before/tests/unit/logic/test_legal_scope_retention_selection.py",
+        "sha256": "32a4c8477075dd6119e6384da43b36ae22cedf309bd53e51d93d983b3020e8cf"
+      }
+    },
+    "forward_inverse_dry_run": true,
+    "forward_patch": {
+      "bytes": 3507,
+      "path": "forward.patch",
+      "sha256": "acefd740081a5d3ea547f05ffe9bc4954af6628197665cdf0003d8f8dd186048"
+    },
+    "inverse_patch": {
+      "bytes": 3507,
+      "path": "inverse.patch",
+      "sha256": "781f6332ad27605596da6b19184e2eb4e2a7800eff9ee16606c5fb9d03edd21d"
+    },
+    "only_owner_select_ast_changed": true,
+    "test_appended_only": true
+  }
+}
