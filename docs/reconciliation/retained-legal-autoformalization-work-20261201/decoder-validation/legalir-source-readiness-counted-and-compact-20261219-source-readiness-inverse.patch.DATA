@@ -1,0 +1,52 @@
+--- a/scripts/ops/legal_ir/check_legal_review_admission.py
++++ b/scripts/ops/legal_ir/check_legal_review_admission.py
+@@ -522,23 +522,16 @@
+     else:
+         status = "complete_authenticated_answers"
+ 
+-    assessments = [group["raw_source_assessment_record"]["assessment"] for group in report["records"]]
+-    dependencies_current = bool(assessments) and all(
+-        "required_dependency_closure_not_current" not in assessment["blockers"]
+-        for assessment in assessments
+-    )
+-    # Every group in this assessment uses the same selected source registry.
+-    trust_mode = assessments[0]["trust_mode"] if assessments else None
++    records = report["records"]
++    dependencies_current = bool(records) and all(
++        "required_dependency_closure_not_current"
++        not in group["raw_source_assessment_record"]["assessment"]["blockers"]
++        for group in records
++    )
+     return {
+         "status": status,
+         "source_dependencies_current_under_selected_observations": dependencies_current,
+         "source_adjudication_pending": bool(counts["pending_adjudication_slots"]),
+-        "source_review_trust_mode": trust_mode,
+-        "complete_source_adjudication_inputs_ready": (
+-            status == "complete_authenticated_answers"
+-            and dependencies_current
+-            and trust_mode == "external_pinned_trust"
+-        ),
+     }
+ 
+ 
+@@ -562,7 +555,7 @@
+                         default="assessment", help="write the report or its exact private adjudication replay inputs")
+     parser.add_argument(
+         "--include-response-readiness", action="store_true",
+-        help="include typed answer coverage, source trust, dependency observations and adjudication input readiness",
++        help="include typed answer coverage, source dependency observations and pending adjudication in stdout",
+     )
+     args = parser.parse_args(argv)
+ 
+--- a/tests/unit/logic/autoformal/test_corpus_source_review_responses.py
++++ b/tests/unit/logic/autoformal/test_corpus_source_review_responses.py
+@@ -2495,8 +2495,6 @@
+         "status": status,
+         "source_dependencies_current_under_selected_observations": dependencies_current,
+         "source_adjudication_pending": True,
+-        "source_review_trust_mode": trust_mode,
+-        "complete_source_adjudication_inputs_ready": case == "complete-selected-trust",
+     }
+     raw = output.read_bytes()
+     if legacy_summary is not None:

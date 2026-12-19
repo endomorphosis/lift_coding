@@ -1,0 +1,141 @@
+{
+  "arm": "compact_source_exemplars",
+  "captured": {
+    "compact_source_exemplars-evaluation.json": {
+      "bytes": 221413,
+      "sha256": "157d305c8b238eaeff21814afe1e4978d397000d9a12c0b1ae70c4fd0b9ff8ac"
+    },
+    "compact_source_exemplars-generation.json": {
+      "bytes": 10945,
+      "sha256": "cc4ae4e8febfbe016aa516fd2c6424b5a820697a9f752a4c7b8e4a103071afcf"
+    },
+    "compact_source_exemplars-loader.json": {
+      "bytes": 4428,
+      "sha256": "a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f"
+    },
+    "experiment-closeout.json": {
+      "bytes": 66158,
+      "sha256": "23fd9577c4fe059a39dd7467491da7480c6408c523e69c2a258e1ba626248440"
+    }
+  },
+  "child_sha256": "30f4fb4a691a65f9de9835e5a401ef29879b535ff42d6a36f0450a0a58326cdf",
+  "elapsed_seconds": 109.50789146497846,
+  "error": "",
+  "native_lease_absent_after_own_exit": true,
+  "native_lifecycle": {
+    "cleanup_confirmed": true,
+    "descendant_tracking_complete": true,
+    "group_scan_complete": true,
+    "kernel_containment_attested": false,
+    "leader": {
+      "birth_ticks": 119419401,
+      "parent_pid": 2478932,
+      "pid": 2478966,
+      "process_group_id": 2478966,
+      "session_id": 2478966
+    },
+    "leader_reaped": true,
+    "observation_errors": [],
+    "observed_descendants": [],
+    "ownership_is_sampled": true,
+    "parent": {
+      "birth_ticks": 119419365,
+      "pid": 2478932
+    },
+    "readers": {
+      "joined": 2,
+      "started": 2
+    },
+    "remaining_group_members": [],
+    "remaining_tracked_descendants": [],
+    "schema": "native-owned-tool-lifecycle@1",
+    "stdin_writer": {
+      "joined": 0,
+      "started": 0
+    },
+    "workspace": {
+      "device": 66306,
+      "inode": 19196505,
+      "removed": true
+    }
+  },
+  "output_truncated": false,
+  "prior_ordinary_ledger_used": false,
+  "request": {
+    "bytes": 74698,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard-deadline-recovery/standard/compact_source_exemplars/request.json",
+    "sha256": "cecd30c6ca01a95aee5fb0e3f9ae52c98c07f7bb14170b2ba02fa086ab2846b4"
+  },
+  "resource_observation": {
+    "admission": {
+      "ambient_operation_present": false,
+      "requested_limits": {
+        "cpu_hard_seconds": 180,
+        "cpu_seconds_configured": 180,
+        "cpu_soft_seconds": 180,
+        "file_bytes": 8388608,
+        "input_bytes": 524288,
+        "output_bytes": 2097152,
+        "output_files": 4,
+        "resident_memory_bytes": 3221225472,
+        "rlimit_as_enabled": false,
+        "rlimit_cpu_enabled": true,
+        "rlimit_fsize_enabled": true,
+        "termination_grace_seconds": 0.25,
+        "virtual_memory_bytes": null,
+        "wall_seconds": 180,
+        "workspace_bytes": 8388608,
+        "workspace_depth": 64,
+        "workspace_entries": 1024
+      },
+      "shared_deadline_monotonic": 1194373.986582894
+    },
+    "cause_known": true,
+    "dispatched": true,
+    "effective_limits": {
+      "cpu_hard_seconds": 180,
+      "cpu_seconds_configured": 180,
+      "cpu_soft_seconds": 180,
+      "file_bytes": 8388608,
+      "input_bytes": 524288,
+      "output_bytes": 2097152,
+      "output_files": 4,
+      "resident_memory_bytes": 3221225472,
+      "rlimit_as_enabled": false,
+      "rlimit_cpu_enabled": true,
+      "rlimit_fsize_enabled": true,
+      "termination_grace_seconds": 0.25,
+      "virtual_memory_bytes": null,
+      "wall_seconds": 179.98457451513968,
+      "workspace_bytes": 8388608,
+      "workspace_depth": 64,
+      "workspace_entries": 1024
+    },
+    "limits_basis": "computed from final invocation; not an independent getrlimit measurement",
+    "observed_trigger": "completed",
+    "rss": {
+      "cap_bytes": 3221225472,
+      "current_bytes": 0,
+      "peak_sampled_bytes": 2031980544
+    },
+    "schema": "native-tool-resource-observation/v1",
+    "signal_number": null,
+    "trigger_stage": "process_exit"
+  },
+  "returncode": 0,
+  "schema": "smollm-matched-native-arm-custody/v1",
+  "source_closed": true,
+  "source_drift": [],
+  "source_lease": {
+    "canonical_root": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/source",
+    "cooperative": true,
+    "lock_path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/source/workspace/control-plane/source-leases/source.lock",
+    "mode": "read",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 3.716908395290375e-05
+  },
+  "stderr": "",
+  "stdout": "{\"monotonic_seconds\": 1194194.326227275, \"process_cpu_seconds\": 0.30800648, \"stage\": \"frozen_signed_restore_enter\"}\n{\"monotonic_seconds\": 1194199.786549799, \"process_cpu_seconds\": 5.766629104, \"stage\": \"frozen_signed_restore_exit\"}\n{\"monotonic_seconds\": 1194199.791598106, \"process_cpu_seconds\": 5.771629808, \"stage\": \"checkpoint_restore_enter\"}\n{\"monotonic_seconds\": 1194206.22120627, \"process_cpu_seconds\": 12.147470208, \"stage\": \"checkpoint_restore_exit\"}\n{\"arm\": \"compact_source_exemplars\", \"monotonic_seconds\": 1194206.225141363, \"process_cpu_seconds\": 12.147948384, \"stage\": \"source_producer_factory_enter\"}\n{\"arm\": \"compact_source_exemplars\", \"monotonic_seconds\": 1194210.210550303, \"process_cpu_seconds\": 16.076555648, \"stage\": \"source_producer_factory_exit\"}\n{\"arm\": \"compact_source_exemplars\", \"monotonic_seconds\": 1194210.210594479, \"process_cpu_seconds\": 16.076555648, \"stage\": \"evaluation_enter\"}\n{\"model_forward_attempt\":[1,0,0,256,256]}\n{\"model_forward_return\":[1,278948873,278897600]}\n{\"model_forward_attempt\":[2,0,256,256,512]}\n{\"model_forward_return\":[2,475608345,475788624]}\n{\"model_forward_attempt\":[3,0,512,256,768]}\n{\"model_forward_return\":[3,566660584,566843424]}\n{\"model_forward_attempt\":[4,0,768,256,1024]}\n{\"model_forward_return\":[4,667107749,667982048]}\n{\"model_forward_attempt\":[5,0,1024,232,1256]}\n{\"model_forward_return\":[5,693658743,693982400]}\n{\"model_forward_attempt\":[6,0,1256,1,1257]}\n{\"model_forward_return\":[6,99185708,98999376]}\n{\"model_forward_attempt\":[7,0,1257,1,1258]}\n{\"model_forward_return\":[7,100939587,100987536]}\n{\"model_forward_attempt\":[8,0,1258,1,1259]}\n{\"model_forward_return\":[8,100259482,100979824]}\n{\"model_forward_attempt\":[9,0,1259,1,1260]}\n{\"model_forward_return\":[9,99331693,98989248]}\n{\"model_forward_attempt\":[10,0,1260,1,1261]}\n{\"model_forward_return\":[10,99376190,98989760]}\n{\"model_forward_attempt\":[11,0,1261,1,1262]}\n{\"model_forward_return\":[11,100150921,100998800]}\n{\"model_forward_attempt\":[12,0,1262,1,1263]}\n{\"model_forward_return\":[12,100858801,100900688]}\n{\"model_forward_attempt\":[13,0,1263,1,1264]}\n{\"model_forward_return\":[13,99038858,99984224]}\n{\"model_forward_attempt\":[14,0,1264,1,1265]}\n{\"model_forward_return\":[14,100447916,100968544]}\n{\"model_forward_attempt\":[15,0,1265,1,1266]}\n{\"model_forward_return\":[15,101322840,100998176]}\n{\"model_forward_attempt\":[16,0,1266,1,1267]}\n{\"model_forward_return\":[16,100773185,100945600]}\n{\"model_forward_attempt\":[17,0,1267,1,1268]}\n{\"model_forward_return\":[17,95621004,96000272]}\n{\"model_forward_attempt\":[18,0,1268,1,1269]}\n{\"model_forward_return\":[18,100358651,99983632]}\n{\"model_forward_attempt\":[19,0,1269,1,1270]}\n{\"model_forward_return\":[19,101510426,100750480]}\n{\"model_forward_attempt\":[20,0,1270,1,1271]}\n{\"model_forward_return\":[20,100088375,100998544]}\n{\"model_forward_attempt\":[21,0,1271,1,1272]}\n{\"model_forward_return\":[21,97020863,96774544]}\n{\"model_forward_attempt\":[22,0,1272,1,1273]}\n{\"model_forward_return\":[22,99498336,98999248]}\n{\"model_forward_attempt\":[23,0,1273,1,1274]}\n{\"model_forward_return\":[23,102013586,101998288]}\n{\"model_forward_attempt\":[24,0,1274,1,1275]}\n{\"model_forward_return\":[24,100790882,101000032]}\n{\"model_forward_attempt\":[25,0,1275,1,1276]}\n{\"model_forward_return\":[25,98720885,99000560]}\n{\"model_forward_attempt\":[26,0,1276,1,1277]}\n{\"model_forward_return\":[26,99942390,99982032]}\n{\"model_forward_attempt\":[27,0,1277,1,1278]}\n{\"model_forward_return\":[27,99791956,99970960]}\n{\"model_forward_attempt\":[28,0,1278,1,1279]}\n{\"model_forward_return\":[28,100677744,100978688]}\n{\"model_forward_attempt\":[29,0,1279,1,1280]}\n{\"model_forward_return\":[29,98368673,97985360]}\n{\"model_forward_attempt\":[30,0,1280,1,1281]}\n{\"model_forward_return\":[30,100873858,100983072]}\n{\"model_forward_attempt\":[31,0,1281,1,1282]}\n{\"model_forward_return\":[31,102353495,101951056]}\n{\"model_forward_attempt\":[32,0,1282,1,1283]}\n{\"model_forward_return\":[32,101828576,101986976]}\n{\"model_forward_attempt\":[33,0,1283,1,1284]}\n{\"model_forward_return\":[33,98070077,98000432]}\n{\"model_forward_attempt\":[34,0,1284,1,1285]}\n{\"model_forward_return\":[34,102244676,102894368]}\n{\"model_forward_attempt\":[35,0,1285,1,1286]}\n{\"model_forward_return\":[35,101295672,100989056]}\n{\"model_forward_attempt\":[36,0,1286,1,1287]}\n{\"model_forward_return\":[36,100088040,99997312]}\n{\"model_forward_attempt\":[37,0,1287,1,1288]}\n{\"model_forward_return\":[37,98960617,98799696]}\n{\"model_forward_attempt\":[38,0,1288,1,1289]}\n{\"model_forward_return\":[38,101610396,101636224]}\n{\"model_forward_attempt\":[39,1,1143,124,1267]}\n{\"model_forward_return\":[39,298124844,297734800]}\n{\"model_forward_attempt\":[40,1,1267,1,1268]}\n{\"model_forward_return\":[40,100074985,99807504]}\n{\"model_forward_attempt\":[41,1,1268,1,1269]}\n{\"model_forward_return\":[41,100512414,99972032]}\n{\"model_forward_attempt\":[42,1,1269,1,1270]}\n{\"model_forward_return\":[42,101980898,102002048]}\n{\"model_forward_attempt\":[43,1,1270,1,1271]}\n{\"model_forward_return\":[43,100165321,100998528]}\n{\"model_forward_attempt\":[44,1,1271,1,1272]}\n{\"model_forward_return\":[44,98122702,97941072]}\n{\"model_forward_attempt\":[45,1,1272,1,1273]}\n{\"model_forward_return\":[45,100559359,99933616]}\n{\"model_forward_attempt\":[46,1,1273,1,1274]}\n{\"model_forward_return\":[46,96458856,96726160]}\n{\"model_forward_attempt\":[47,1,1274,1,1275]}\n{\"model_forward_return\":[47,101760239,101942624]}\n{\"model_forward_attempt\":[48,1,1275,1,1276]}\n{\"model_forward_return\":[48,98027069,97979424]}\n{\"model_forward_attempt\":[49,1,1276,1,1277]}\n{\"model_forward_return\":[49,102090580,101953168]}\n{\"model_forward_attempt\":[50,1,1277,1,1278]}\n{\"model_forward_return\":[50,100207754,99984336]}\n{\"model_forward_attempt\":[51,1,1278,1,1279]}\n{\"model_forward_return\":[51,103233507,102969408]}\n{\"model_forward_attempt\":[52,1,1279,1,1280]}\n{\"model_forward_return\":[52,98571316,97867808]}\n{\"model_forward_attempt\":[53,1,1280,1,1281]}\n{\"model_forward_return\":[53,101055926,100988912]}\n{\"model_forward_attempt\":[54,1,1281,1,1282]}\n{\"model_forward_return\":[54,100545903,99990128]}\n{\"model_forward_attempt\":[55,1,1282,1,1283]}\n{\"model_forward_return\":[55,101526092,100985216]}\n{\"model_forward_attempt\":[56,1,1283,1,1284]}\n{\"model_forward_return\":[56,97141105,96982160]}\n{\"model_forward_attempt\":[57,1,1284,1,1285]}\n{\"model_forward_return\":[57,102262534,102005424]}\n{\"model_forward_attempt\":[58,1,1285,1,1286]}\n{\"model_forward_return\":[58,101937154,101855584]}\n{\"model_forward_attempt\":[59,1,1286,1,1287]}\n{\"model_forward_return\":[59,101306873,101963456]}\n{\"model_forward_attempt\":[60,1,1287,1,1288]}\n{\"model_forward_return\":[60,98450483,98985136]}\n{\"model_forward_attempt\":[61,1,1288,1,1289]}\n{\"model_forward_return\":[61,97268867,97000144]}\n{\"model_forward_attempt\":[62,1,1289,1,1290]}\n{\"model_forward_return\":[62,101056918,100985040]}\n{\"model_forward_attempt\":[63,1,1290,1,1291]}\n{\"model_forward_return\":[63,98681926,98980624]}\n{\"model_forward_attempt\":[64,1,1291,1,1292]}\n{\"model_forward_return\":[64,98336482,97782592]}\n{\"model_forward_attempt\":[65,1,1292,1,1293]}\n{\"model_forward_return\":[65,101373963,101002208]}\n{\"model_forward_attempt\":[66,1,1293,1,1294]}\n{\"model_forward_return\":[66,100628305,100988912]}\n{\"model_forward_attempt\":[67,2,0,256,256]}\n{\"model_forward_return\":[67,276993317,276945424]}\n{\"model_forward_attempt\":[68,2,256,256,512]}\n{\"model_forward_return\":[68,336698163,335557136]}\n{\"model_forward_attempt\":[69,2,512,256,768]}\n{\"model_forward_return\":[69,389808985,388760272]}\n{\"model_forward_attempt\":[70,2,768,197,965]}\n{\"model_forward_return\":[70,360447312,359953072]}\n{\"model_forward_attempt\":[71,2,965,1,966]}\n{\"model_forward_return\":[71,97004240,96980256]}\n{\"model_forward_attempt\":[72,2,966,1,967]}\n{\"model_forward_return\":[72,94705826,93943088]}\n{\"model_forward_attempt\":[73,2,967,1,968]}\n{\"model_forward_return\":[73,92183840,91750400]}\n{\"model_forward_attempt\":[74,2,968,1,969]}\n{\"model_forward_return\":[74,91099153,91002416]}\n{\"model_forward_attempt\":[75,2,969,1,970]}\n{\"model_forward_return\":[75,95502172,95999072]}\n{\"model_forward_attempt\":[76,2,970,1,971]}\n{\"model_forward_return\":[76,94873460,94968544]}\n{\"model_forward_attempt\":[77,2,971,1,972]}\n{\"model_forward_return\":[77,91819371,91802304]}\n{\"model_forward_attempt\":[78,2,972,1,973]}\n{\"model_forward_return\":[78,93628644,93983440]}\n{\"model_forward_attempt\":[79,2,973,1,974]}\n{\"model_forward_return\":[79,95151623,95005984]}\n{\"model_forward_attempt\":[80,2,974,1,975]}\n{\"model_forward_return\":[80,96155685,95984032]}\n{\"model_forward_attempt\":[81,2,975,1,976]}\n{\"model_forward_return\":[81,91049057,90960608]}\n{\"model_forward_attempt\":[82,2,976,1,977]}\n{\"model_forward_return\":[82,95546237,95978688]}\n{\"model_forward_attempt\":[83,2,977,1,978]}\n{\"model_forward_return\":[83,94653154,94998768]}\n{\"model_forward_attempt\":[84,2,978,1,979]}\n{\"model_forward_return\":[84,94374398,94999264]}\n{\"model_forward_attempt\":[85,2,979,1,980]}\n{\"model_forward_return\":[85,91699498,92001328]}\n{\"model_forward_attempt\":[86,2,980,1,981]}\n{\"model_forward_return\":[86,94212187,94987552]}\n{\"model_forward_attempt\":[87,2,981,1,982]}\n{\"model_forward_return\":[87,94645409,94973248]}\n{\"model_forward_attempt\":[88,2,982,1,983]}\n{\"model_forward_return\":[88,93926231,94000848]}\n{\"model_forward_attempt\":[89,2,983,1,984]}\n{\"model_forward_return\":[89,91542311,90988064]}\n{\"model_forward_attempt\":[90,2,984,1,985]}\n{\"model_forward_return\":[90,92426515,91974432]}\n{\"model_forward_attempt\":[91,2,985,1,986]}\n{\"model_forward_return\":[91,96636204,96980800]}\n{\"model_forward_attempt\":[92,2,986,1,987]}\n{\"model_forward_return\":[92,96880671,96989024]}\n{\"model_forward_attempt\":[93,2,987,1,988]}\n{\"model_forward_return\":[93,93788566,93977904]}\n{\"model_forward_attempt\":[94,2,988,1,989]}\n{\"model_forward_return\":[94,95593630,95834944]}\n{\"model_forward_attempt\":[95,2,989,1,990]}\n{\"model_forward_return\":[95,94566768,94002800]}\n{\"model_forward_attempt\":[96,2,990,1,991]}\n{\"model_forward_return\":[96,89301994,88998752]}\n{\"model_forward_attempt\":[97,2,991,1,992]}\n{\"model_forward_return\":[97,92688903,92998272]}\n{\"model_forward_attempt\":[98,2,992,1,993]}\n{\"model_forward_return\":[98,94023129,93984480]}\n{\"model_forward_attempt\":[99,2,993,1,994]}\n{\"model_forward_return\":[99,94990006,94988480]}\n{\"model_forward_attempt\":[100,2,994,1,995]}\n{\"model_forward_return\":[100,95718239,95979632]}\n{\"model_forward_attempt\":[101,2,995,1,996]}\n{\"model_forward_return\":[101,92086303,91998752]}\n{\"model_forward_attempt\":[102,2,996,1,997]}\n{\"model_forward_return\":[102,93625635,93964288]}\n{\"model_forward_attempt\":[103,2,997,1,998]}\n{\"model_forward_return\":[103,94220460,93955824]}\n{\"model_forward_attempt\":[104,2,998,1,999]}\n{\"model_forward_return\":[104,94882004,94651120]}\n{\"model_forward_attempt\":[105,2,999,1,1000]}\n{\"model_forward_return\":[105,93086332,92998592]}\n{\"model_forward_attempt\":[106,2,1000,1,1001]}\n{\"model_forward_return\":[106,92791304,91968064]}\n{\"model_forward_attempt\":[107,2,1001,1,1002]}\n{\"model_forward_return\":[107,96073461,95998560]}\n{\"model_forward_attempt\":[108,2,1002,1,1003]}\n{\"model_forward_return\":[108,94418783,94984048]}\n{\"arm\": \"compact_source_exemplars\", \"forward_count\": 108, \"monotonic_seconds\": 1194301.487758667, \"process_cpu_seconds\": 105.784681088, \"returned_model_forwards\": 108, \"stage\": \"evaluation_exit\"}\n{\"arm_completed\": \"compact_source_exemplars\", \"emitted_tokens\": 101, \"forward_calls\": 108, \"forward_returns\": 108, \"generation_completed\": true, \"output_artifacts\": {\"evaluation\": {\"bytes\": 221413, \"sha256\": \"157d305c8b238eaeff21814afe1e4978d397000d9a12c0b1ae70c4fd0b9ff8ac\"}, \"generation\": {\"bytes\": 10945, \"sha256\": \"cc4ae4e8febfbe016aa516fd2c6424b5a820697a9f752a4c7b8e4a103071afcf\"}, \"loader\": {\"bytes\": 4428, \"sha256\": \"a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f\"}}}\n",
+  "termination_reason": "completed",
+  "workspace_cleaned": true
+}

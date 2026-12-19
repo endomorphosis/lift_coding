@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="6.492" timestamp="2026-12-19T21:44:37.582665+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-partial-awaiting_complete_authenticated_answers-True-0]" time="0.566"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-one-role-awaiting_complete_authenticated_answers-True-0]" time="0.372"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-unresolved-awaiting_complete_authenticated_answers-True-0]" time="0.394"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-complete-complete_authenticated_answers-True-0]" time="0.883"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-complete-selected-trust-complete_authenticated_answers-True-0]" time="0.415"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': True,&#10;   'source_review_trust_mode': 'external_pinned_trust'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': True,
+E      'source_review_trust_mode': 'external_pinned_trust'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[absolute-stale-observations-complete_authenticated_answers-False-0]" time="0.441"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'external_pinned_trust'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'external_pinned_trust'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-partial-awaiting_complete_authenticated_answers-True-0]" time="0.503"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-one-role-awaiting_complete_authenticated_answers-True-0]" time="0.403"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-unresolved-awaiting_complete_authenticated_answers-True-0]" time="0.417"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-complete-complete_authenticated_answers-True-0]" time="0.842"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'synthetic_fixture'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...fixture', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'synthetic_fixture'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-complete-selected-trust-complete_authenticated_answers-True-0]" time="0.409"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': True,&#10;   'source_review_trust_mode': 'external_pinned_trust'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': True,
+E      'source_review_trust_mode': 'external_pinned_trust'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_source_review_responses" name="test_official_file_assessment_opt_in_reports_source_response_readiness[package-relative-stale-observations-complete_authenticated_answers-False-0]" time="0.426"><failure message="AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Right contains 2 more items:&#10;  {'complete_source_adjudication_inputs_ready': False,&#10;   'source_review_trust_mode': 'external_pinned_trust'}&#10;  Use -v to get more diff">tests/unit/logic/autoformal/test_corpus_source_review_responses.py:2494: in test_official_file_assessment_opt_in_reports_source_response_readiness
+    assert summary.pop("source_response_readiness") == {
+E   AssertionError: assert {'source_adju...ated_answers'} == {'complete_so...d_trust', ...}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Right contains 2 more items:
+E     {'complete_source_adjudication_inputs_ready': False,
+E      'source_review_trust_mode': 'external_pinned_trust'}
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

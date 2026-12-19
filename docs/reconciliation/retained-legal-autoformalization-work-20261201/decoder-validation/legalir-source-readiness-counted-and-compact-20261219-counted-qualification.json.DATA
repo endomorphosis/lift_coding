@@ -1,0 +1,187 @@
+{
+  "base": {
+    "head": "13cccc80d064bfba3a8bd0433403ec32e5fa0597",
+    "subsequent_base_delta_outside_executed_and_changed_roles": true,
+    "tested_prior_head": "f6224c8033480b658ffdeea8908c59a7fac3ab6d",
+    "tree": "2b8ae60c6ba8078cee7b4976bee06cda289715c8"
+  },
+  "baseline": {
+    "failure": 10,
+    "log": {
+      "bytes": 10354,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/red.log",
+      "sha256": "9c72cc1df94130e46470bff9412267f2425a3b02dca237393baa5c27dce653b4"
+    },
+    "pass": 10,
+    "rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/red.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "xml": {
+      "bytes": 16740,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/red.xml",
+      "sha256": "dcf8839a56d547e1ffe6444685acb27a04c046cf78b316a544b3cc42ba74cb68"
+    }
+  },
+  "candidate": {
+    "error": 0,
+    "failure": 0,
+    "log": {
+      "bytes": 2606,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/green.log",
+      "sha256": "bcbbcba9c42be44c1187a1c14c4bb079e42227e079aba40fd6cb0975e05bc992"
+    },
+    "pass": 1495,
+    "rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/green.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "same_new_cases": true,
+    "skip": 0,
+    "xml": {
+      "bytes": 295031,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/green.xml",
+      "sha256": "c30c3000dc0e5985044183dcce6bb9d4310a806e4535d11c5e0b1a390510db8d"
+    }
+  },
+  "candidate_tree": "06e4bbd1d90513daa3eaaf92317a6d591a6da208",
+  "closed_defect": "The inverse renderer certified opaque counts and attaching phrases that the forward flat grammar already refused with fully matching vocabulary.",
+  "direct_observation": {
+    "after": {
+      "bytes": 8650,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/after.jsonl",
+      "sha256": "59205d4d4576fc72b4c8ff1eaebdedea8f562874f856549b0dcb134eff11a45e"
+    },
+    "before": {
+      "bytes": 8580,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/before.jsonl",
+      "sha256": "ff63f7748d8c65b5a323bff50b1c2d792a0582261f26ead97a2ffa8f5deefee5"
+    },
+    "driver": {
+      "bytes": 2879,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/probe.py",
+      "sha256": "b89ce8083669db9efab06dc6c331b3c011709207452592f3c0fdc4114b850237"
+    }
+  },
+  "execution_role_proof": {
+    "bytes": 62834,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/exact-counted-object-boundary-executed-role-joins.json",
+    "sha256": "0bd0d4a1aeb43f4424bcf8681522095e24c5e3c3320b44bf6b8c8ee8ec1b197c"
+  },
+  "execution_roles": 137,
+  "external_source_managed_model_lean_or_publication": false,
+  "inverse_restores_exact_base_tree": true,
+  "patches": {
+    "forward": {
+      "bytes": 9131,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/counted-object-reverse-boundary.forward.patch.DATA",
+      "sha256": "2545c3c0186fbe84b6f62d3f6e020da5fa228d00c668a8c5d2bdccf43a7058f0"
+    },
+    "inverse": {
+      "bytes": 9131,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/counted-object-reverse-boundary.inverse.patch.DATA",
+      "sha256": "1ea0200766b81cd6d000a92a021c3b924b4f0e14f25b0438b325ee3a61e1f887"
+    }
+  },
+  "prior_ordered_roster": {
+    "pass": 1475,
+    "xml": {
+      "bytes": 291179,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/green.xml",
+      "sha256": "2552441c568a6d2d5eb4f72312cea5caadf8ebb47709078637196ae657d12464"
+    }
+  },
+  "pytest_config": {
+    "bytes": 1536,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/source/pytest.ini",
+    "sha256": "01737eaafcd2b7e7e1a8db2368a93d4a28053ba44e611a10b1c87d2155dc65ff"
+  },
+  "retained_first_candidate": {
+    "decimal-regression-green.log": {
+      "bytes": 4768,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/decimal-regression-green.log",
+      "sha256": "4b20a6ca028acd3530c3f5ad7385e3f20a926c5aa18e32baf946fd5c514de205"
+    },
+    "decimal-regression-green.rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/decimal-regression-green.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "decimal-regression-green.xml": {
+      "bytes": 297595,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/decimal-regression-green.xml",
+      "sha256": "f92f6351e84b8e6023adb635ea6c59745a85b54b79f9822f49ed1339a9bc9c5b"
+    }
+  },
+  "roles": {
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": {
+      "after": {
+        "bytes": 85894,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/compiler-after.py.DATA",
+        "sha256": "b6ad6a7567ab6abf00e7f3a11c6a459e1eee41fc3bae8b2a1c962090d1f1333e"
+      },
+      "base_blob": "9fdbcd9cf2b33590e00e5e14382044b4930e3a74",
+      "before": {
+        "bytes": 85506,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/compiler-before.py.DATA",
+        "sha256": "f28538b9fc05c743b08826774913268bd551c02e9627b90bddb873e0ef89a87e"
+      },
+      "candidate_blob": "24a78f6d273ea2bfdf12e8765bf9f30aefcc6b36",
+      "mode": "100644"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": {
+      "after": {
+        "bytes": 34672,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/decompiler-after.py.DATA",
+        "sha256": "430dd52983b45d4780b67a2890643e4463fee1c1ba4ae3d787f62c4bfd990b61"
+      },
+      "base_blob": "39229674cfc019be533f2e9751d72b8528820605",
+      "before": {
+        "bytes": 34019,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/decompiler-before.py.DATA",
+        "sha256": "7991389f9cd63046719fe965dc3c15840d187f8b3878b632521a5925068bf840"
+      },
+      "candidate_blob": "6876b2ebe28082d31168b857d7e667f63edf377d",
+      "mode": "100644"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_compiler.py": {
+      "after": {
+        "bytes": 185281,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/compiler-tests-after.py.DATA",
+        "sha256": "3822ee11d65e3f40829d5e46c5889e2133c9b8c0fe737edf815eb18715d6265c"
+      },
+      "base_blob": "d7f882ffc91e5e1a331cec22e07bb48824931688",
+      "before": {
+        "bytes": 184856,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/compiler-tests-before.py.DATA",
+        "sha256": "2bf3531c45ca32059ab05d3bd96d160598d4e18c78f24e23b87aa3648957c201"
+      },
+      "candidate_blob": "bb4e7bd819cf7f5fef0361cca1865d3534bc38e0",
+      "mode": "100644"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": {
+      "after": {
+        "bytes": 120073,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/decompiler-tests-after.py.DATA",
+        "sha256": "f948ac90529344a67afccb3aaa0691d1c75b14dbc587ee82308108a733111522"
+      },
+      "base_blob": "c217368c4adc6ac571396c7d0b4323179526f68d",
+      "before": {
+        "bytes": 117316,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/decompiler-tests-before.py.DATA",
+        "sha256": "0c26216747e4f80289601869bbeafa75f7eeeb38163eb148e6838fceb5871686"
+      },
+      "candidate_blob": "a00a1c7d0da5ace330c00f9de7449f307274464e",
+      "mode": "100644"
+    }
+  },
+  "runner": {
+    "bytes": 1061,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-excluded-actor-inverse-In0FoRo9/run-suite.py",
+    "sha256": "60b4f3d36cee21ea724b02ff7846bf7caaf42688e3331d688733f3c68036201a"
+  },
+  "schema": "phase36-counted-object-reverse-boundary-qualification/v1",
+  "scope": "Use the existing complete direct counted-object grammar in both inverse profiles, preserving exact already supported count literals, isolated decimals in reverse, temporal and quotation boundaries."
+}

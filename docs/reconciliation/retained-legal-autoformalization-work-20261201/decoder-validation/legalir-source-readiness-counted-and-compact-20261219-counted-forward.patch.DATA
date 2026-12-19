@@ -1,0 +1,157 @@
+diff --git a/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py b/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py
+index 9fdbcd9cf2b33590e00e5e14382044b4930e3a74..24a78f6d273ea2bfdf12e8765bf9f30aefcc6b36 100644
+--- a/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py
++++ b/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py
+@@ -171,6 +171,7 @@
+ _CARDINAL_OBJECT_START_RE: Final = re.compile(
+     rf"\A(?:the )?(?:[0-9]+\b|{_CARDINAL_WORD}(?= |$)|no(?= |$)|(?:both|several|multiple)\b)"
+ )
++_DECIMAL_OBJECT_START_RE: Final = re.compile(r"\A(?:the )?[0-9]+\.[0-9]+\b")
+ _CARDINAL_CUE_RE: Final = re.compile(
+     rf"\b(?:{_CARDINAL_COMPARATOR}|(?:between|up to|only) (?={_CARDINAL_VALUE}\b))\b"
+ )
+@@ -794,9 +795,12 @@
+     return tuple(issues)
+ 
+ 
+-def _has_cardinality(predicate: str, object_surface: str) -> bool:
++def _has_cardinality(predicate: str, object_surface: str, *, allow_literal_decimal: bool = False) -> bool:
+     """Recognize a bounded count cue without interpreting it."""
+-    if _CARDINAL_OBJECT_START_RE.match(_readable_atom_key(object_surface)):
++    object_key = _readable_atom_key(object_surface)
++    if _CARDINAL_OBJECT_START_RE.match(object_key) and not (
++        allow_literal_decimal and _DECIMAL_OBJECT_START_RE.match(object_key)
++    ):
+         return True
+     predicate = _readable_atom_key(predicate)
+     cues = tuple(_CARDINAL_CUE_RE.finditer(predicate))
+@@ -806,6 +810,12 @@
+ 
+     quoted = _quoted_mask(predicate)
+     return any(not any(quoted[match.start():match.end()]) for match in cues)
++
++
++def _is_direct_counted_object(surface: str) -> bool:
++    """The flat grammar supports one direct count on the selected object."""
++    counted = _DIRECT_COUNTED_OBJECT_RE.fullmatch(_readable_atom_key(surface))
++    return counted is not None and not _has_cardinality(counted["entity"], counted["entity"])
+ 
+ 
+ def _literal_counted_atom(surface: str, candidates: Sequence[str]) -> str:
+@@ -1191,9 +1201,7 @@
+             ))
+             continue
+         if _has_cardinality(source_action, source_object):
+-            counted = _DIRECT_COUNTED_OBJECT_RE.fullmatch(_readable_atom_key(source_object))
+-            if (counted is not None
+-                    and not _has_cardinality(counted["entity"], counted["entity"])
++            if (_is_direct_counted_object(source_object)
+                     and _readable_atom_key(source_verb) == _readable_atom_key(_clean_text(action_verb))):
+                 action = _literal_counted_atom(source_verb, action_atoms)
+                 object_atom = _literal_counted_atom(source_object, object_atoms)
+diff --git a/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py b/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py
+index 39229674cfc019be533f2e9751d72b8528820605..6876b2ebe28082d31168b857d7e667f63edf377d 100644
+--- a/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py
++++ b/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py
+@@ -330,7 +330,22 @@
+         )
+     # Use the inverse compiler's check with the action available from this rule.
+     # Its explicit sequence markers also catch a second verb outside that vocabulary.
+-    from .canonical_compiler import _unrepresented_action_coordination
++    from .canonical_compiler import (
++        _has_cardinality,
++        _is_direct_counted_object,
++        _unrepresented_action_coordination,
++    )
++
++    verb, _, direct_object = predicate.partition(" ")
++    # Keep literal decimal rendering without treating a continuous amount
++    # as a counted set. An independent cardinal cue still needs the grammar.
++    if _has_cardinality(predicate, direct_object, allow_literal_decimal=True) and (
++        verb != action or not _is_direct_counted_object(direct_object)
++    ):
++        raise _UnsupportedQualifierSurface(
++            "rule", "unrepresented_cardinality",
++            message="The flat rule can render a count only on the complete direct object of its verb.",
++        )
+ 
+     if _unrepresented_action_coordination(predicate, (action,)):
+         raise _UnsupportedQualifierSurface(
+diff --git a/tests/unit/logic/legal_ir/test_canonical_compiler.py b/tests/unit/logic/legal_ir/test_canonical_compiler.py
+index d7f882ffc91e5e1a331cec22e07bb48824931688..bb4e7bd819cf7f5fef0361cca1865d3534bc38e0 100644
+--- a/tests/unit/logic/legal_ir/test_canonical_compiler.py
++++ b/tests/unit/logic/legal_ir/test_canonical_compiler.py
+@@ -816,11 +816,18 @@
+ 
+     reference = CanonicalRoundTripIR((CanonicalRule("O", "clerk", "file", original),))
+     rendered = SourceWithheldCanonicalDecompiler().decompile(DecompilerRequest(reference, "counted-reference"))
+-    assert rendered.status is OperationStatus.SUCCESS and rendered.text is not None
++    text = f"Clerk must file {original.replace('_', ' ')}."
++    if original == offered:
++        # Even the exact atom is unsupported in these cases. Exercise the
++        # forward compiler with authored prose after the inverse abstains.
++        assert rendered.status is OperationStatus.ABSTAINED and rendered.text is None
++        assert rendered.error.details == {"facet": "rule", "delimiter": "unrepresented_cardinality"}
++    else:
++        assert rendered.status is OperationStatus.SUCCESS and rendered.text == text
+     vocabulary = _vocabulary(actors=("clerk",), actions=("file",), objects=(offered,))
+     compiler = TypedDeonticCanonicalCompiler()
+     for allow_partial in (False, True):
+-        result = compiler.compile(_request(rendered.text, vocabulary=vocabulary,
++        result = compiler.compile(_request(text, vocabulary=vocabulary,
+                                            allow_explicit_partial=allow_partial))
+         assert result.status is OperationStatus.ABSTAINED
+         assert result.canonical_ir is None
+diff --git a/tests/unit/logic/legal_ir/test_canonical_decompiler.py b/tests/unit/logic/legal_ir/test_canonical_decompiler.py
+index c217368c4adc6ac571396c7d0b4323179526f68d..a00a1c7d0da5ace330c00f9de7449f307274464e 100644
+--- a/tests/unit/logic/legal_ir/test_canonical_decompiler.py
++++ b/tests/unit/logic/legal_ir/test_canonical_decompiler.py
+@@ -2138,3 +2138,48 @@
+             expected.extend(("if", conditions[0]))
+         assert result.status is OperationStatus.SUCCESS and receipt is not None
+         assert result.text == " ".join(expected).replace("_", " ") + "."
++
++
++@pytest.mark.parametrize("calendar_profile", [False, True], ids=("frozen", "named-calendar"))
++@pytest.mark.parametrize(("action", "object_atom", "accepted"), [
++    pytest.param("detail", "up_to_three_officers", False, id="open-ceiling"),
++    pytest.param("detail", "only_three_officers", False, id="exclusive-count"),
++    pytest.param("detail", "between_two_and_four_officers", False, id="range"),
++    pytest.param("file", "a_packet_containing_at_least_two_reports", False, id="nested-count"),
++    pytest.param("detail_up_to", "three_officers", False, id="crosses-action-object"),
++    pytest.param("detail", "at_most_three_officers", True, id="single-upper-bound"),
++    pytest.param("detail", "exactly_three_officers", True, id="single-exact-count"),
++    pytest.param("detail", "no_officers", True, id="zero-count"),
++    pytest.param("file", "a_guide_titled_\"Up_To_Three_Officers\"", True, id="quoted-count"),
++    pytest.param("file", "a_guide_for_officers", True, id="ordinary-noun"),
++])
++def test_counted_predicate_uses_the_same_flat_boundary_in_both_directions(
++        calendar_profile, action, object_atom, accepted):
++    from ipfs_datasets_py.logic.legal_ir.canonical_compiler import TypedDeonticCanonicalCompiler
++
++    rule = CanonicalRule("P", "the_agency", action, object_atom)
++    ir = CanonicalRoundTripIR((rule,))
++    request = _calendar_request(ir) if calendar_profile else _request(rule)
++    text = f"The agency may {action.replace('_', ' ')} {object_atom.replace('_', ' ')}."
++    vocabulary = CanonicalAtomVocabulary(
++        actors=("the_agency",), actions=(action,), objects=(object_atom,),
++    )
++
++    forward = TypedDeonticCanonicalCompiler().compile(
++        CompilerRequest(text, "counted-boundary", atom_vocabulary=vocabulary)
++    )
++    inverse, receipt = SourceWithheldCanonicalDecompiler(profile=request.profile).decompile_with_receipt(request)
++    if accepted:
++        assert forward.status is inverse.status is OperationStatus.SUCCESS
++        assert forward.canonical_ir == ir
++        assert inverse.text == text and receipt is not None
++    else:
++        assert forward.status is OperationStatus.ABSTAINED
++        assert forward.canonical_ir is None
++        assert "typed_deontic.unrepresented_cardinality" in [issue.code for issue in forward.unsupported_semantics]
++        if inverse.status is OperationStatus.SUCCESS:
++            assert inverse.text == text and receipt is not None
++        assert inverse.status is OperationStatus.ABSTAINED
++        assert inverse.error.code is CanonicalErrorCode.UNSUPPORTED_SEMANTICS
++        assert inverse.error.details == {"facet": "rule", "delimiter": "unrepresented_cardinality"}
++        assert inverse.text is inverse.text_cid is None and inverse.component_trace == () and receipt is None

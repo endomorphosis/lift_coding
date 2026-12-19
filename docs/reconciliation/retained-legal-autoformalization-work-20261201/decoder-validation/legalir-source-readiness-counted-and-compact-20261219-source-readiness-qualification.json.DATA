@@ -1,0 +1,168 @@
+{
+  "actual_current_role_drift": {},
+  "candidate": {
+    "counts_by_owning_module": {
+      "tests.unit.logic.autoformal.test_corpus_source_adjudication": 225,
+      "tests.unit.logic.autoformal.test_corpus_source_review_responses": 307
+    },
+    "default_summary_output_bytes_and_exit_status_preserved": true,
+    "errors": 0,
+    "exact_tested_roles": {
+      "bytes": 42059,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/actual-parent-and-selected-cli-role-joins.json",
+      "sha256": "a58ffa51b170f38d47851863b2e18ea3364cc4ec7300157d84bee2c2bacb9052"
+    },
+    "expected_source_context_control_count": 16,
+    "failures": 0,
+    "log": {
+      "bytes": 1423,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/green.log",
+      "sha256": "82263d5fbbf52c14744a71a8d9fdd9943532ca1a8050f36016fa67bb2011fab6"
+    },
+    "old_opt_in_fields_preserved": true,
+    "passes": 532,
+    "raw_junit": {
+      "bytes": 109508,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/green.xml",
+      "sha256": "0a782c1780ebeac7641a93e5b14dd14fd17896f2d687a727048660275399f3f4"
+    },
+    "role_count": 81,
+    "role_trace": {
+      "bytes": 4326,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/green-role-execution-observations.txt",
+      "sha256": "82c0ed75848c944e72ea723f4300befa4ad5153978780674822fc1e9b1ac0fe1"
+    },
+    "skips": 0,
+    "terminal": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/green.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "native_model_runtime_publication_or_live_source_write": false,
+  "negative": {
+    "failures": 12,
+    "log": {
+      "bytes": 11714,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/red.log",
+      "sha256": "9ba89f38b501b0924a4aa6a1f17393a781d8d3915e63ce9022e8b490d4f02faa"
+    },
+    "observed_identical_old_projection": {
+      "bytes": 3439,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/actual-red-indistinguishable-readiness-projections.json",
+      "sha256": "91795fdd6284ac6c6bd38bc282862941a93f3a91f9dcafc30ba9affa4b3c9493"
+    },
+    "raw_junit": {
+      "bytes": 13984,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/red.xml",
+      "sha256": "9e802b1ef11551be78d9af8494af236dfbc5998f292e74a9288dc8d02a193e87"
+    },
+    "role_trace": {
+      "bytes": 3505,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/red-role-execution-observations.txt",
+      "sha256": "1ae0245fa0ffdfce5301abd16b31af2ef2fdeabb67e8b6f51d09d3d7ef696776"
+    },
+    "terminal": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/red.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  },
+  "operator_scope": "Complete authenticated source answers, current observed dependencies and independently selected external pinned source trust are inputs to preparing source adjudication. The flag cannot grant authority, select edition, apply decisions or confirm statutory meaning. Competing answer variants still belong to the independent adjudicator.",
+  "origin_main_at_closeout": "16774539569be9ba7a197683bd84d96af2305bf9",
+  "patches": {
+    "forward": {
+      "bytes": 2433,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/forward.patch.DATA",
+      "sha256": "38b12a7dc9817f8b3c4bdffa258e3baa6b5458b5cbadbe5d86f8dcaa11f7b8a4"
+    },
+    "inverse": {
+      "bytes": 2433,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/inverse.patch.DATA",
+      "sha256": "08d36ef763f6d2dc944e237e1f074b8871ab2d63f12f75dac21ff7a4b4109311"
+    }
+  },
+  "qualification_base": "f6224c8033480b658ffdeea8908c59a7fac3ab6d",
+  "return_intake": {
+    "acceptance_route": [
+      {
+        "command": "record-official-source-response",
+        "output": "unsigned typed response only",
+        "selection": "exact preparation, original source inputs, independently pinned selection, exact issued packet and matching completed returned template"
+      },
+      {
+        "command": "prepare-official-source-review-claim",
+        "output": "unsigned claim for the existing reviewer-controlled separate signing procedure",
+        "selection": "exact recorded response and independent reviewer/authority selection"
+      },
+      {
+        "command": "assess-official-source-response-files --include-response-readiness --output-format adjudication-source-inputs",
+        "output": "raw typed and replay evidence plus informational readiness",
+        "selection": "same preparation/source population and selected trust registry, policy, custody manifest with returned signed claims and evidence, independently selected UTC evaluation time"
+      },
+      {
+        "command": "assess-official-source-adjudications",
+        "output": "adjudication assessment; any actual application and later meaning admission require their own current independent evidence",
+        "selection": "exact retained replay envelope plus separate adjudication registry, policy, groups, response root and selected clock"
+      }
+    ],
+    "blank_answers": 54,
+    "blank_templates": 6,
+    "configured_external_destination_or_current_signed_custody_manifest_present_in_designated_kit": false,
+    "custodian_closeout": {
+      "bytes": 8290,
+      "path": "/home/barberb/codex-recovery/2026-12-16/title10-c60-current-return-kit-bAKrHXcQ/title10-return-handoff/actual-title10-blank-return-kit-closeout.json",
+      "sha256": "8e6b6c65b4e3f9eb3d71d191fa237fe1b833a6d1d37b06ee94b62766024cdce0"
+    },
+    "existing_designated_kit_root": "/home/barberb/codex-recovery/2026-12-16/title10-c60-current-return-kit-bAKrHXcQ/title10-return-handoff",
+    "external_delivery": false,
+    "issued_kit": {
+      "bytes": 70381,
+      "path": "/home/barberb/codex-recovery/2026-12-16/title10-c60-current-return-kit-bAKrHXcQ/title10-return-handoff/title10-reviewer-return-kit.zip",
+      "sha256": "14cb53afd320d016f14053e9a9800ff0c25730e2b3408ffffce266d17951a589"
+    },
+    "local_kit_signed_return_count": 0,
+    "no_search_or_claim_outside_designated_local_handoff": true
+  },
+  "schema": "p2-complete-source-adjudication-intake-readiness/v1",
+  "selected_code_test_changes": {
+    "scripts/ops/legal_ir/check_legal_review_admission.py": {
+      "after": {
+        "bytes": 43322,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/cli-after.py.DATA",
+        "sha256": "bdff42ce5d05c0f17c6968bd5820da5dbb47de3d0daeeaaa80e9f6aa37d429d0"
+      },
+      "base_blob": "24b04ce7b6abc49516158095bbc69bbd261a7d5b",
+      "before": {
+        "bytes": 42874,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/cli-before.py.DATA",
+        "sha256": "5fe409020b32759c8584231966d0a2bcb96b5876b67f35e382d48d0013de3907"
+      },
+      "candidate_blob": "4f6d85f1bcdf25d5a8c13ddb0eda5fb6d3df0ae5",
+      "changed_top_level_functions": [
+        "_source_response_readiness",
+        "_assess_official_source_response_files"
+      ],
+      "mode": "100644"
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_review_responses.py": {
+      "after": {
+        "bytes": 106558,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/test-after.py.DATA",
+        "sha256": "8b0e5446175e7da6f5e26951def4ed6043e092deacebe25207b9ae56d28312c2"
+      },
+      "base_blob": "f82842a187dac3e6f428ee43f17ecce7b3e6b9ba",
+      "before": {
+        "bytes": 106422,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-source-adjudication-readiness-L6qfIavG/test-before.py.DATA",
+        "sha256": "7022798ac17385d507d0fa4029c5723f14a3080f593eef89d344087f38294453"
+      },
+      "candidate_blob": "6245fd368207ad06983081f5a663ca617489accd",
+      "changed_top_level_functions": [
+        "test_official_file_assessment_opt_in_reports_source_response_readiness"
+      ],
+      "mode": "100644"
+    }
+  },
+  "statutory_meaning_approval_admission_or_implementation_performed": false
+}

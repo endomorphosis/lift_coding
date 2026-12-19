@@ -1,0 +1,110 @@
+{
+  "approved_compact_context": {
+    "context_projection": "reviewed-source-exemplars/v1",
+    "context_record_population_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+    "projected_context_records_sha256": "4773780cc00c6da3bb0ed307df796480d4b7129c2ef14fba12f1d0a1168fcced",
+    "rich_payload_sha256": "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26"
+  },
+  "arms": {
+    "field-layouts": {
+      "controls": {
+        "comparison.py": {
+          "bytes": 28960,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/comparison.py",
+          "sha256": "30f4fb4a691a65f9de9835e5a401ef29879b535ff42d6a36f0450a0a58326cdf"
+        },
+        "matched_inputs.py": {
+          "bytes": 12649,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/matched_inputs.py",
+          "sha256": "7863b73d15539006efe25390c3dba2e2ce2734cce9225afc8e9fd65eeb13b72b"
+        },
+        "parent.py": {
+          "bytes": 24837,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/parent.py",
+          "sha256": "47e2d54ca5e9b3ec09a1f0d4625b26d36668c0e97138a0ccfa7df6c08a4b5724"
+        }
+      },
+      "profile": "llama-chatml-field-layouts/v1"
+    },
+    "standard": {
+      "controls": {
+        "comparison.py": {
+          "bytes": 28960,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/comparison.py",
+          "sha256": "30f4fb4a691a65f9de9835e5a401ef29879b535ff42d6a36f0450a0a58326cdf"
+        },
+        "matched_inputs.py": {
+          "bytes": 12649,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/matched_inputs.py",
+          "sha256": "7863b73d15539006efe25390c3dba2e2ce2734cce9225afc8e9fd65eeb13b72b"
+        },
+        "parent.py": {
+          "bytes": 24837,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/parent.py",
+          "sha256": "47e2d54ca5e9b3ec09a1f0d4625b26d36668c0e97138a0ccfa7df6c08a4b5724"
+        }
+      },
+      "profile": "chatml-complete-legal-ir/v1"
+    }
+  },
+  "both_arm_code_bytes_identical": true,
+  "compact_arguments": [
+    "reviewed-source-exemplars/v1",
+    "4773780cc00c6da3bb0ed307df796480d4b7129c2ef14fba12f1d0a1168fcced",
+    "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+    "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26"
+  ],
+  "existing_parent_child_inverse_exact": true,
+  "existing_resource_envelope": {
+    "child_process_slots": 4,
+    "cpu_slots": 1,
+    "memory_mb": 3072,
+    "native_timeout_seconds": 180,
+    "owner_deadline_seconds": 200
+  },
+  "fictional_fixture": true,
+  "generation_policy": {
+    "generation_profile": "builtin-llama-bounded-prefill-kv/v1",
+    "max_generation_seconds": 20,
+    "max_output_tokens": 3500,
+    "max_source_tokens": 4096,
+    "model_positions": 8192
+  },
+  "observer": {
+    "bytes": 3484,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/observe-existing-capacity.py",
+    "sha256": "e85a566318ee5fa9a5d58cfa03d6d2750a60f0fcc7ba6951ea6946f8a0bdaacf"
+  },
+  "pair": {
+    "bytes": 3393,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/prepared-pair.json",
+    "sha256": "077f124bfb8c4949ae2f4fdca2021905daf1fda4f5c2515cbbe5ccb7493794c9"
+  },
+  "retained_rich_selection": {
+    "bytes": 3912,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-rich-layout-lera3IRB/paired-rich-selection.json",
+    "sha256": "7818f0bfe0781a450d4e29429634203b57083ed29f59ed716dc94be0944e71e6"
+  },
+  "retained_source_only_manifest": {
+    "bytes": 46322,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/actual-managed-standard-versus-public-layouts.json",
+    "sha256": "24b713ac7019d63525d6803c795bbada737de5c5acbb532e4fe38b37f447e912"
+  },
+  "reviewed_fixture": {
+    "bytes": 5969,
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/reviewed-fixture-closed-role-v02/signed-fixture-fresh-fictional-closeout-v04.json",
+    "sha256": "e3f822efaab643279b7f4e3fd83e3a74fef83e8a3e02a3bd521c683aa6ca6c2d"
+  },
+  "scheduler": {
+    "policy_sha256": "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661",
+    "state_path": "/tmp/ipfs-datasets-resource-scheduler-1000.json"
+  },
+  "schema": "llama-verified-compact-layout-matched-inputs/v1",
+  "source_epoch": "f21640fb83eae7d5959b87a3fe8bac208f995be9",
+  "source_root": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/source",
+  "tokenizer_readback": {
+    "bytes": 6851,
+    "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/actual-matched-compact-layout-tokenizer-readback.json",
+    "sha256": "29f097fd758d6ca90a771792a65ef766f1e90bbe68a61502ad7d1fe8b2ee41dc"
+  }
+}

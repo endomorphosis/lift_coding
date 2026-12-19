@@ -1,0 +1,71 @@
+{
+  "controls_byte_exact_to_failed_run": true,
+  "envelope_unchanged": {
+    "child_process_slots": 4,
+    "cpu_slots": 1,
+    "memory_mb": 3072,
+    "native_timeout_seconds": 180,
+    "owner_deadline_seconds": 200
+  },
+  "observer": {
+    "bytes": 3484,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard-deadline-recovery/observe-existing-capacity.py",
+    "sha256": "e85a566318ee5fa9a5d58cfa03d6d2750a60f0fcc7ba6951ea6946f8a0bdaacf"
+  },
+  "original_selection": {
+    "bytes": 5320,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/paired-compact-selection.json",
+    "sha256": "312372e152f6f9d9b441bb7c621a1334fdd56d7b3e2f316cee3ab0e766b68f5e"
+  },
+  "output_directory": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard-deadline-recovery/standard/compact_source_exemplars",
+  "preserved_field_success": {
+    "generation": {
+      "bytes": 10871,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/compact_source_exemplars-generation.json",
+      "sha256": "0d6b2b1443873928f76cbf9da275d839ad4a5e770cd0742e479f66597623a30b"
+    },
+    "owner": {
+      "bytes": 16230,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/owner-closeout.json",
+      "sha256": "e0ccd5786fe32b948efd8b2ca908cc5a3fdedf81de47a8ce872726792737ff60"
+    },
+    "physical_audit": {
+      "bytes": 6958,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/actual-field-layouts-compact-arm-readback.json",
+      "sha256": "10d4703de259f2057d16545bbd98c6ed0b49a142e457e96b9aa6155f1ab1483c"
+    }
+  },
+  "previous_terminal_guard_error": {
+    "all_native_and_source_lifecycles_closed": true,
+    "generation": {
+      "bytes": 9605,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/compact_source_exemplars-generation.json",
+      "sha256": "06dd641a21fbe6ef02d1428890bb44ae2ce2a8720527e629f7c1cb57dbc080b2"
+    },
+    "outputs_eligible": false,
+    "owner": {
+      "bytes": 9019,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/owner-closeout.json",
+      "sha256": "186e91a31a7c40c745c36274f94e713ca757a08a059f813d94472f9ffba7d6b6"
+    },
+    "reported_error": "ResourceAdmissionDeadlineError"
+  },
+  "schema": "matched-compact-standard-single-recovery/v1",
+  "standard_controls": {
+    "comparison.py": {
+      "bytes": 28960,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard-deadline-recovery/standard/comparison.py",
+      "sha256": "30f4fb4a691a65f9de9835e5a401ef29879b535ff42d6a36f0450a0a58326cdf"
+    },
+    "matched_inputs.py": {
+      "bytes": 12649,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard-deadline-recovery/standard/matched_inputs.py",
+      "sha256": "7863b73d15539006efe25390c3dba2e2ce2734cce9225afc8e9fd65eeb13b72b"
+    },
+    "parent.py": {
+      "bytes": 24837,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard-deadline-recovery/standard/parent.py",
+      "sha256": "47e2d54ca5e9b3ec09a1f0d4625b26d36668c0e97138a0ccfa7df6c08a4b5724"
+    }
+  }
+}

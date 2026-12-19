@@ -1,0 +1,1913 @@
+{
+  "compact_layout_comparison": null,
+  "controlled_fictional_fixture_only": true,
+  "current_evaluator_commit": "f6224c8033480b658ffdeea8908c59a7fac3ab6d",
+  "exact_evaluator_roles": {
+    "ipfs_datasets_py/__init__.py": {
+      "bytes": 56829,
+      "git_blob": "7d8b29b674206355ec12a84f69920a819338e43c",
+      "sha256": "f258f8eada774251feacd8e2ee2048efe56c89a8ee88efd50e4271ea41d43dc9"
+    },
+    "ipfs_datasets_py/logic/__init__.py": {
+      "bytes": 4434,
+      "git_blob": "950f95b6c859021bbd76326adcf602bdd4d19482",
+      "sha256": "f25a9702ddc282092dbae1bc1731afdcc35576c10745487dccedaa531ccc9e79"
+    },
+    "ipfs_datasets_py/logic/autoformal/__init__.py": {
+      "bytes": 68146,
+      "git_blob": "40281ace81f313d211bf488308ccb692f6f9b20f",
+      "sha256": "80b53f4d689028427af9802e50c7300306b53a766dda4dc03893d8932878cbd6"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_adjudication_v1.py": {
+      "bytes": 112884,
+      "git_blob": "b21f318df8b1e11042fd283a0b52bd19f883dd2e",
+      "sha256": "ab3b930d08d738181b6245c9b0cdfcb006cd062fa109d933d11d65d6c449c0d6"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_responses_v1.py": {
+      "bytes": 99880,
+      "git_blob": "8adf57e83c65f09aba2552ffbe5552ea5979eb5b",
+      "sha256": "2129cc160ca920482afc41c6de63d4644975a66424289e90bd497c9e45bf6da6"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": {
+      "bytes": 65679,
+      "git_blob": "79de9f4f03aed4e0a43beeb3b43aa9f6c3730993",
+      "sha256": "bd12dba01a98ed69369c24db2c60f3cf0a293d3e77c0a7ccb37b766b49b2d788"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py": {
+      "bytes": 44591,
+      "git_blob": "3894c4f0bff1f21d4bb0e42ba3b13a0b78350fb7",
+      "sha256": "27a72349aba0745edd83214e26ec597c2cfdbbdb7eed6ff7d2895289f633c4a4"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_paired_manifest_inventory_v1.py": {
+      "bytes": 17742,
+      "git_blob": "01f3d75db8a355057aba398ba73fcc18ea56282b",
+      "sha256": "f5778bbb6f2fef41a45057ce45ca2f409f0f27647c39e538b21909dd38a1990b"
+    },
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": {
+      "bytes": 248344,
+      "git_blob": "fcbd9137c1c4ea81a5c57fc41a89957367d497ad",
+      "sha256": "23dbd59761827e4f228cda5f7d85f613f691d3a6624913491c46f2412c5512b3"
+    },
+    "ipfs_datasets_py/logic/families/namespaces.py": {
+      "bytes": 34262,
+      "git_blob": "2ff6102d93759b4bfd30e2d0054353db733e6e2b",
+      "sha256": "ba097e653158a812d66ead978d6405d61adaa293521305333579b19bd69a432d"
+    },
+    "ipfs_datasets_py/logic/integration/__init__.py": {
+      "bytes": 14312,
+      "git_blob": "2b1d3116c4db56d0c4c17dc2c7b364c574afd8f9",
+      "sha256": "11c1b240f9c1fb53653322c57f9150847ac62c43491da61b5dede542b4cc9b41"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/__init__.py": {
+      "bytes": 48019,
+      "git_blob": "0d9ec25dea3f61c647ffa68eefc1676d1a5b5f1c",
+      "sha256": "40610ac00bd3b1d123a4bf5aa7dfd08d2164aa859130c1f72b625471accfce2e"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_citations.py": {
+      "bytes": 77369,
+      "git_blob": "22af53683d96ab115b56b4f9b876ee967434f64f",
+      "sha256": "5cba3369b0ed0e293710c1cd87ed0cc215094345656a1920c2d66b313c254418"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_obligations.py": {
+      "bytes": 30046,
+      "git_blob": "b7f027e8d2082ee15177693553f5788f9d7fb0fe",
+      "sha256": "659da3ae6c62a8e68e910281b7fa9befa3afcd8abcd350753c932e194035fe4c"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_source_maps.py": {
+      "bytes": 55554,
+      "git_blob": "c9ec48ecd81911816ee7f99d06a330e8cc09acf0",
+      "sha256": "8e53ae433d6d4e0eaf51bf862d958460e0a91861755d159faadf3b5bd85e8877"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_temporal_authority.py": {
+      "bytes": 80724,
+      "git_blob": "d9581a2230f4e21b96d7aa8356d4f4fff03ca513",
+      "sha256": "a4e14b94f03df2df56625840c75ec0dddf760f43d541f8ee8d2efa85e054ebe5"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_view_contracts.py": {
+      "bytes": 60130,
+      "git_blob": "7e94aa00486dd5bedd06f89d4b5be3999dbbf8e8",
+      "sha256": "086997b67133df2437435b417324b11ede49b503ca92f5af6c67146c765fd875"
+    },
+    "ipfs_datasets_py/logic/legal_ir/__init__.py": {
+      "bytes": 2708,
+      "git_blob": "049082bd3528682a395698fea6ae778421ddf156",
+      "sha256": "53ce51e56a292ea3210010fa17b352e9d40eb5b59cf15c5e732147000b40fee1"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_contracts.py": {
+      "bytes": 112371,
+      "git_blob": "58f0069f0569a57cccecabfde8e1e188974bd43e",
+      "sha256": "7815dcbc4411d25ed3663e8a84c2e3955017a0951f435aa97308e10d05ccf69d"
+    },
+    "ipfs_datasets_py/logic/syntax_core/__init__.py": {
+      "bytes": 8285,
+      "git_blob": "9d0f887ec3d4d8b559d7cd546b39f4c6c6de3ee7",
+      "sha256": "20dd418d90360cdb42c64ba8b87bedcdb640228b460ef6c6ae60312365130e81"
+    },
+    "ipfs_datasets_py/logic/syntax_core/algebra.py": {
+      "bytes": 48214,
+      "git_blob": "3e75958d1874c54ad40e6a99e3344db246f04a71",
+      "sha256": "f5900782583d01dfc48d66f846637560dd7449e4191f2661f8d77ff0066f0d40"
+    },
+    "ipfs_datasets_py/logic/syntax_core/ast.py": {
+      "bytes": 57357,
+      "git_blob": "a504866da2b07bd2bd1b572f645a195710ebbfef",
+      "sha256": "ebb07747287f03f88e0dbaef689e4f2610e7f012637e2ef2c266a471b23a0cd9"
+    },
+    "ipfs_datasets_py/logic/syntax_core/contracts.py": {
+      "bytes": 75291,
+      "git_blob": "09d79a0e6ae23d8e71f31fbba9bbebfdb84f4546",
+      "sha256": "ce6d49e05ca2b09a84a3125ed6ad4c4aae4adf2c5943d3a4fd4eeeb057b444a8"
+    },
+    "ipfs_datasets_py/logic/syntax_core/signatures.py": {
+      "bytes": 30488,
+      "git_blob": "ce8eb3447fdb9ed57c348e0cb16fe60528d440b6",
+      "sha256": "49dd4fb0096661a05a15f056eb57248349e2b4e0b02e83239f36db36788c75bf"
+    },
+    "ipfs_datasets_py/optimizers/__init__.py": {
+      "bytes": 957,
+      "git_blob": "7ba70fc5215c797c6b3be4f27ca0c74c6d705491",
+      "sha256": "a12bab3724da07be67b447719ace42fc1f480cb5635581f320a99a372f02f450"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/__init__.py": {
+      "bytes": 69336,
+      "git_blob": "ba048421b90e32e87300c10b13e199da350b6207",
+      "sha256": "9d693fa576f00dc36899faad75ef3044c437e2bfec5c62306f7031236725bb0e"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_native_pool.py": {
+      "bytes": 7896,
+      "git_blob": "6eb9b3a5f5a5f56c3f2466aa7ae06b3ef24189ee",
+      "sha256": "04f29da03f937dfee7ecfcb621980240c014754abe55f71a2c1ef8338ba715bb"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "bytes": 662947,
+      "git_blob": "7c21982759d6f6761bf5fea97d59b070443a7315",
+      "sha256": "db0eccffe629d5170775d59e7265d8339ad3a6385a643fbc6e79adce02a9e6ac"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/checkpoint_content_guard.py": {
+      "bytes": 6387,
+      "git_blob": "517875f0df7ee58c62f14fc3b2e91f53cc98e14c",
+      "sha256": "5461672516b4a60938b036d558192e8db328fdd00d20cda76b7448dea09c706c"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_formula_codec.py": {
+      "bytes": 14622,
+      "git_blob": "0e96d544c72999d1fe9bc4c03e2585addb4a331c",
+      "sha256": "f90769a3d99131da5ba48bb84c6f830f521c92d98122bdaaa8dd88fc65042290"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": {
+      "bytes": 78392,
+      "git_blob": "b6828348000d7f8d8e29c2468f85221ed5ad1cf6",
+      "sha256": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": {
+      "bytes": 271907,
+      "git_blob": "20383678f7cc570b43f689280347bb78df39f7e5",
+      "sha256": "f184e58c2f022e93ae3fa17be5ac923364a3ca637315dfd7b6d5ce1614fcb781"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_cache.py": {
+      "bytes": 38406,
+      "git_blob": "19015908c97046002d1d95483660ac3a61b802f9",
+      "sha256": "da3986b5424fd91a26e42574db9bfaa9d844b92227ad9a907db57e2407cd7c13"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_family_evaluator.py": {
+      "bytes": 42137,
+      "git_blob": "53d7123051e1a1b9737edeb8928dfe57a579286c",
+      "sha256": "3b6cd3a6fade78fed275a478f010329e5d030a250b914c4b46ab0f0d77b9d5ab"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_grammar_decoder.py": {
+      "bytes": 155664,
+      "git_blob": "3729e3fbf14d4fb26a357f7a0bfbe3f0a493c4e5",
+      "sha256": "13ca173cbb1ed89a6f8e3fe536020a59cea8cd53a668ccb3d2222a5d4d966b70"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_metric_lineage.py": {
+      "bytes": 20259,
+      "git_blob": "29f2ff8ba693812e4fea7a798f0da21ead56c1cf",
+      "sha256": "fd476d9372ae92cd37b9e8f7f8e7415a5f383227fc6d533ab611ee7c4ed6274d"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "bytes": 223869,
+      "git_blob": "e95db2db03aeb08b5faa9037817d4e32fa63d154",
+      "sha256": "382f6b094776048f9d32629796ea04c9b5bf91d555b4563b3416d7e0045614fb"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_uncertainty.py": {
+      "bytes": 49901,
+      "git_blob": "c1ad22eeb62ac3765ef29fdbdc0735efb7ca9bd7",
+      "sha256": "0a6fe97f0a29bad5a2a0857cfcc77f600774ecdb2eb7fad6b81994a847175c64"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_joint_retrieval.py": {
+      "bytes": 83432,
+      "git_blob": "a0a01c2818d02b10b2eec60764dda4a4331008af",
+      "sha256": "0ebe02e814eebb052a09eda06d1014bc88e1ca427e189c2acf9143c4b1c35b71"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py": {
+      "bytes": 62328,
+      "git_blob": "0a8e0b3859b3e0647e20fe10d663d30f5a1879ba",
+      "sha256": "d918f8b8e96afa66167e95401c50dab35af54e4900155fd35ba34e7e31222246"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": {
+      "bytes": 114487,
+      "git_blob": "98a7e4d406fcb03ffc30b4efe37f95f03b9b1fc4",
+      "sha256": "532fed9773be64581c4668e23dc6eb58d67834e806bd8387b12e96a7b1d1c7a6"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_adaptive_optimizer.py": {
+      "bytes": 21228,
+      "git_blob": "9192b908d3afed67bf8fcec679b05613a1034e61",
+      "sha256": "dcd3a885820e7985ebec458a80325fe00d4d50656cf5827a828dd9cb45eb2524"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/snapshot_evaluator.py": {
+      "bytes": 40251,
+      "git_blob": "86bc510ca0b001c1181828a7b9a590c0701b7b62",
+      "sha256": "da401b3a22810c47e29fb69c246ca0110baffbe72b947f18a0dea7a0889ab0b7"
+    },
+    "ipfs_datasets_py/processors/__init__.py": {
+      "bytes": 13495,
+      "git_blob": "6b668b4a4c597eface1cdfb4cf1dcd2b77300dc2",
+      "sha256": "ad900d235b175e021f0fb679ede5ce5f810dbdca29bc488a2f10bc06b0a17047"
+    },
+    "ipfs_datasets_py/processors/core/__init__.py": {
+      "bytes": 1660,
+      "git_blob": "a6f08bf6181cb4edf199c85e0465e873fc4b67d8",
+      "sha256": "35a86c358c1b2acdf5390a864df857978cd82eedde7ca096c293d417939aa6d5"
+    },
+    "ipfs_datasets_py/processors/core/input_detector.py": {
+      "bytes": 14806,
+      "git_blob": "2ce1949fde937f8b78c306de54e48e000bbb9960",
+      "sha256": "80a5cecad4308023febcda895d6cd3ac984fb7167f942281db5425547e090746"
+    },
+    "ipfs_datasets_py/processors/core/protocol.py": {
+      "bytes": 13576,
+      "git_blob": "844acfa4a8f7f89c94faa537a105b5eefc215011",
+      "sha256": "ad0198f49eb31a5d764cbf828c74080070ade6ed16d202ac6dd735bc423cc7c8"
+    },
+    "ipfs_datasets_py/processors/core/registry.py": {
+      "bytes": 22036,
+      "git_blob": "c0af062071c8b3b4de327a83e627f34aeb7d7e13",
+      "sha256": "cc89d69c1886b762867d3dc991a2129d5fadfb0663bff7dda933c4591be59be0"
+    },
+    "ipfs_datasets_py/processors/core/universal_processor.py": {
+      "bytes": 18503,
+      "git_blob": "90997ed3f55d692ee2ad4a23cb00b461d7685a32",
+      "sha256": "450e0926c6596b11e24d0ae5181bdfa1bd45f575f26de30eab0acf83027914b8"
+    },
+    "ipfs_datasets_py/processors/infrastructure/__init__.py": {
+      "bytes": 934,
+      "git_blob": "cf2a9d8dc2092dd131914b4e9b74a12c09aeb2af",
+      "sha256": "e73c6dbd4706b81daad0648b6d16b3184ea5db8c57c6fc1ee5362cff604f7b70"
+    },
+    "ipfs_datasets_py/processors/infrastructure/caching.py": {
+      "bytes": 10731,
+      "git_blob": "e8fc027cc9ee54f801fd9c24ddfd383d81791eff",
+      "sha256": "49b8586a3c4921bf72d7d46e34d94af1a039deedaa3be95e94e1ac20984c5ae7"
+    },
+    "ipfs_datasets_py/processors/infrastructure/error_handling.py": {
+      "bytes": 12161,
+      "git_blob": "21c571f31243cd1b0020e4a7b507a0974adcc8ec",
+      "sha256": "3b223f9943f16f6312ae4712999818c21c3cadcfa88085936236e8ac56b340dd"
+    },
+    "ipfs_datasets_py/processors/infrastructure/monitoring.py": {
+      "bytes": 19076,
+      "git_blob": "785b7031b3318e443558f748ca2dedd2a1fcb434",
+      "sha256": "ec3502a6c677cc46d2d5942f3ef5c5345d32a7e23febe1203d6d71a1b16bd1a7"
+    },
+    "ipfs_datasets_py/processors/input_detection.py": {
+      "bytes": 15062,
+      "git_blob": "f63833961107ed34032017e2d93751f7b91a219b",
+      "sha256": "08cd2e1ec4033eb82b40380e93f80e85e08593981296ed7b0a5eed9d3caac727"
+    },
+    "ipfs_datasets_py/processors/legal_data/__init__.py": {
+      "bytes": 42578,
+      "git_blob": "65113c9f78378e3812ff4e23d4fe2d6155345783",
+      "sha256": "c591d799ad6e2468fd3d211bc3028b135dc45f48f21c4f0f01f10fe9069f251f"
+    },
+    "ipfs_datasets_py/processors/legal_data/uscode_identity.py": {
+      "bytes": 48148,
+      "git_blob": "71f100d36e964fa8040af46dd145ad7ac4d823b2",
+      "sha256": "eb342362ead2d043a3728aa999170078448599bbad611e3ea046cb736ac1bd1c"
+    },
+    "ipfs_datasets_py/processors/protocol.py": {
+      "bytes": 16179,
+      "git_blob": "64c68a30556a1d10afcb488085819dd002d5145f",
+      "sha256": "18293ad803f137d5aea1498528eac5f43dcb67481739f1f46027053257b3bdde"
+    },
+    "ipfs_datasets_py/processors/retrieval.py": {
+      "bytes": 21686,
+      "git_blob": "778b9591894ac45c6e4268b2a649e4ccfb79d817",
+      "sha256": "3111cd77eb800c5534b42e765c971577f7b8ea4bc720ec938222b273cc90ac82"
+    },
+    "ipfs_datasets_py/processors/universal_processor.py": {
+      "bytes": 25111,
+      "git_blob": "e993686c973a8ed6fa2593af30d0551b9baffc83",
+      "sha256": "5da3068aa1733eeea1b948da98323b9ed6834eb8efeceb66d26c80a03e3cb3f5"
+    },
+    "ipfs_datasets_py/router_deps.py": {
+      "bytes": 5845,
+      "git_blob": "906a415bac365db7ba03b2be71f1086edb0fd926",
+      "sha256": "56f66dfff183d9d0ee7977a314c49adbaa181e6fe0087c8f1c581a7d2973bf4c"
+    },
+    "ipfs_datasets_py/utils/__init__.py": {
+      "bytes": 175,
+      "git_blob": "dd98bbea10f2938d6f040b8aa5c4377bbb14beb9",
+      "sha256": "78f4cd7f8e14b4fff482c0c91ada5c49f8b9edf707bffd9cd58840b5503e66c2"
+    },
+    "ipfs_datasets_py/utils/cid_utils.py": {
+      "bytes": 6818,
+      "git_blob": "435da51f7b32e39aa0e54b86050ac4f7fd7e1a9c",
+      "sha256": "65107d5699b6db346896f68168d5906fd134bbe70f77ee13ad33dc46ef20a60e"
+    }
+  },
+  "new_training_checkpoint": false,
+  "observations": {
+    "field-layouts": {
+      "capacity_frame_tokens": [
+        1548,
+        1559,
+        1257
+      ],
+      "emitted_tokens": 89,
+      "evaluation_process_cpu_seconds": 89.879804672,
+      "evaluation_wall_seconds": 92.99656292703003,
+      "full_nine_payload_exact": 0,
+      "generation_completed": true,
+      "model_forward_attempts": 99,
+      "model_forward_returns": 99,
+      "observed_prefill_witness_tokens": [
+        1548,
+        1559,
+        1257
+      ],
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 3,
+        "invalid": 0,
+        "unsupported": 0
+      },
+      "producer_exception_type": null,
+      "receipts": {
+        "child": {
+          "bytes": 69103,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/experiment-closeout.json",
+          "sha256": "8efde5f2919f220ad3641659c3dcb33ec954825d0ca291d198dc6dcb359a7b76"
+        },
+        "evaluation": {
+          "bytes": 221339,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/compact_source_exemplars-evaluation.json",
+          "sha256": "27c4a544529dc66c8396c3fec0e2a890209153eabc1e5e0c509f3450b00db4ca"
+        },
+        "generation": {
+          "bytes": 10871,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/compact_source_exemplars-generation.json",
+          "sha256": "0d6b2b1443873928f76cbf9da275d839ad4a5e770cd0742e479f66597623a30b"
+        },
+        "loader": {
+          "bytes": 4428,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/compact_source_exemplars-loader.json",
+          "sha256": "a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f"
+        },
+        "owner": {
+          "bytes": 16230,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/owner-closeout.json",
+          "sha256": "e0ccd5786fe32b948efd8b2ca908cc5a3fdedf81de47a8ce872726792737ff60"
+        },
+        "request": {
+          "bytes": 74705,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/compact_source_exemplars/request.json",
+          "sha256": "e48c55d4fa5a39effab8f0076d4f0c5af87767cbed7f8bf112f5b5558c39ef1b"
+        }
+      },
+      "selection_profile": "llama-chatml-field-layouts/v1",
+      "terminal": {
+        "bytes": 2,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/field-layouts/actual-managed-compact.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "standard": {
+      "capacity_frame_tokens": [
+        1256,
+        1267,
+        965
+      ],
+      "emitted_tokens": null,
+      "evaluation_process_cpu_seconds": 45.14916952,
+      "evaluation_wall_seconds": 46.61252756603062,
+      "full_nine_payload_exact": null,
+      "generation_completed": false,
+      "model_forward_attempts": 27,
+      "model_forward_returns": 27,
+      "observed_prefill_witness_tokens": null,
+      "outcomes": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 3,
+        "incomplete": 0,
+        "invalid": 0,
+        "unsupported": 0
+      },
+      "producer_exception_type": "ResourceAdmissionDeadlineError",
+      "receipts": {
+        "child": {
+          "bytes": 41298,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/experiment-closeout.json",
+          "sha256": "591fabd344cfc688d43bb97675ca66a78e76435d199418e76b28abbdb7ce6096"
+        },
+        "evaluation": {
+          "bytes": 220057,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/compact_source_exemplars-evaluation.json",
+          "sha256": "69929bd915a6e32d5ca80541a9018c972923be76bf9b855b6f46dcc85368375e"
+        },
+        "generation": {
+          "bytes": 9605,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/compact_source_exemplars-generation.json",
+          "sha256": "06dd641a21fbe6ef02d1428890bb44ae2ce2a8720527e629f7c1cb57dbc080b2"
+        },
+        "loader": {
+          "bytes": 4428,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/compact_source_exemplars-loader.json",
+          "sha256": "a099c58ba88d0fcae5f89ed0b491fb6caefdd49bdbc942f0a8096728efed5a7f"
+        },
+        "owner": {
+          "bytes": 9019,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/owner-closeout.json",
+          "sha256": "186e91a31a7c40c745c36274f94e713ca757a08a059f813d94472f9ffba7d6b6"
+        },
+        "request": {
+          "bytes": 74698,
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/compact_source_exemplars/request.json",
+          "sha256": "21515bfb27f40f9ddc89ffd3221d06416b2907c2ea61ef8d2d6e52c84991f393"
+        }
+      },
+      "selection_profile": "chatml-complete-legal-ir/v1",
+      "terminal": {
+        "bytes": 2,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/standard/actual-managed-compact.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "physical_owner_plan": {
+    "bytes": 5320,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/llama-matched-compact-layout-t76j3dwd/paired-compact-selection.json",
+    "sha256": "312372e152f6f9d9b441bb7c621a1334fdd56d7b3e2f316cee3ab0e766b68f5e"
+  },
+  "physical_source_epoch": "f21640fb83eae7d5959b87a3fe8bac208f995be9",
+  "readback_executed_model": false,
+  "schema": "independent-compact-layout-runtime-and-context-observation/v1",
+  "verified_context_triples": {
+    "field-layouts": {
+      "after_artifact_sha256": "4bdb5e3da2a0030ddbdf6828dbc1466b2a20e7dc709952f3cacd3bb2a123ef4d",
+      "after_complete_norm_scores": {
+        "cases": [
+          {
+            "candidate_payload_shape_supported": false,
+            "case_id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "outcome": "incomplete",
+            "scores": {
+              "assumptions_exact": 0,
+              "cross_reference_custody_exact": 0,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 0,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 0,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 0,
+              "ordered_argument_roles_exact": 0,
+              "profile_exact": 0,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 0
+            }
+          },
+          {
+            "candidate_payload_shape_supported": false,
+            "case_id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "outcome": "incomplete",
+            "scores": {
+              "assumptions_exact": 0,
+              "cross_reference_custody_exact": 0,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 0,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 0,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 0,
+              "ordered_argument_roles_exact": 0,
+              "profile_exact": 0,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 0
+            }
+          },
+          {
+            "candidate_payload_shape_supported": false,
+            "case_id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "outcome": "incomplete",
+            "scores": {
+              "assumptions_exact": 0,
+              "cross_reference_custody_exact": 0,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 0,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 0,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 0,
+              "ordered_argument_roles_exact": 0,
+              "profile_exact": 0,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 0
+            }
+          }
+        ],
+        "denominator": 3,
+        "example_count": 3,
+        "generator_invoked_by_scorer": false,
+        "governing_definition_meaning_verified": false,
+        "legal_admission_or_proof_authority": false,
+        "malformed_complete_candidate_count": 0,
+        "metric_denominators": {
+          "assumptions_exact": 3,
+          "cross_reference_custody_exact": 3,
+          "definition_use_custody_exact": 3,
+          "definition_use_local_facets_exact": 3,
+          "full_nine_payload_exact": 3,
+          "governing_context_exact": 3,
+          "interpretation_identity_exact": 3,
+          "local_structural_payload_exact": 3,
+          "ordered_argument_roles_exact": 3,
+          "profile_exact": 3,
+          "source_binding_exact": 3,
+          "typed_expression_exact": 3
+        },
+        "metric_numerators": {
+          "assumptions_exact": 0,
+          "cross_reference_custody_exact": 0,
+          "definition_use_custody_exact": 0,
+          "definition_use_local_facets_exact": 0,
+          "full_nine_payload_exact": 0,
+          "governing_context_exact": 0,
+          "interpretation_identity_exact": 0,
+          "local_structural_payload_exact": 0,
+          "ordered_argument_roles_exact": 0,
+          "profile_exact": 0,
+          "source_binding_exact": 0,
+          "typed_expression_exact": 0
+        },
+        "outcome_counts": {
+          "abstained": 0,
+          "complete": 0,
+          "error": 0,
+          "incomplete": 3,
+          "invalid": 0,
+          "unsupported": 0
+        },
+        "producer_authenticity_verified": false,
+        "rates": {
+          "assumptions_exact": 0.0,
+          "cross_reference_custody_exact": 0.0,
+          "definition_use_custody_exact": 0.0,
+          "definition_use_local_facets_exact": 0.0,
+          "full_nine_payload_exact": 0.0,
+          "governing_context_exact": 0.0,
+          "interpretation_identity_exact": 0.0,
+          "local_structural_payload_exact": 0.0,
+          "ordered_argument_roles_exact": 0.0,
+          "profile_exact": 0.0,
+          "source_binding_exact": 0.0,
+          "typed_expression_exact": 0.0
+        },
+        "reference_and_prediction_payload_sha256": "12c9d52abd7ca37240182da33b4c18a76e192d89851ff28e5b4631f1d26579b1",
+        "reference_authenticity_verified": false,
+        "schema": "complete-nine-norm-payload-metrics/v1",
+        "scope": "exact_structural_and_local_facet_payload_comparison_only",
+        "semantic_equivalence_proved": false,
+        "source_fidelity_proved": false,
+        "syntax_or_logic_family_validity_verified": false
+      },
+      "after_decoder": {
+        "id": "torch-complete-reviewed-decoder/v2:d53568bdb7ad27584346b9ae90d10659bdbe01d6519067ee4f460e3837e48a8c",
+        "sha256": "b697e21d31314878848c4a5008ff0b67e6c1bb93cd4d5b8848977c9896cf9c55"
+      },
+      "after_exact": 0,
+      "after_outcome_counts": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 3,
+        "invalid": 0,
+        "unsupported": 0
+      },
+      "after_source_generation": {
+        "checkpoint_pair": {
+          "model_checkpoint": {
+            "bytes": 269137183,
+            "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/model.pt",
+            "sha256": "b697e21d31314878848c4a5008ff0b67e6c1bb93cd4d5b8848977c9896cf9c55"
+          },
+          "optimizer_checkpoint": {
+            "bytes": 7721,
+            "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/optimizer.pt",
+            "sha256": "8e343f22fb327860e360a04c3cd010ab6a4eda71ada2f99df9ee8d11322b57b8"
+          }
+        },
+        "fixed_commitment": {
+          "admission_inputs_sha256": "11736150badea0a12708be9385969800309f74b1a5b6278786a37ca725ae8b87",
+          "admission_profile": "complete-reviewed-mixed-sort-norm-admission/v3",
+          "assets": [
+            {
+              "bytes": 455,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/recipe.json",
+              "sha256": "f05ec8af43d36a844f83515dcd84b774be2b6a019143ac38b346c120da956ee0"
+            },
+            {
+              "bytes": 985,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/config.json",
+              "sha256": "06b46eb7b7240e418fe6fb69f4547c85cd842c5bb5b44a22c800456d6abacd56"
+            },
+            {
+              "bytes": 2104556,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/tokenizer.json",
+              "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+            },
+            {
+              "bytes": 6772,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/license-model-card.md",
+              "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4"
+            }
+          ],
+          "backend_identity": {
+            "backend_id": "torch-complete-reviewed-decoder/v2:d53568bdb7ad27584346b9ae90d10659bdbe01d6519067ee4f460e3837e48a8c",
+            "checkpoint_format": "torch-weights-only-complete-reviewed-state-pair/v2",
+            "implementation_sha256": "48ba138bfb0c1cb21d2f4890d2c51228c542d90030cbedd42f7c3e5b8a05d45f",
+            "pretrained": true,
+            "source_conditioned": true,
+            "target_codec": "complete-reviewed-norm-json/v2"
+          },
+          "context_inputs_sha256": "432c1a156715cae7e41b05d3313b153eb2f22f65aff948e4640ae082206b2d8b",
+          "context_profile": "explicit-reviewed-multi-component-TRAIN-context/v4",
+          "context_records_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+          "context_source_sha256": {
+            "canonical_contracts.py": "7815dcbc4411d25ed3663e8a84c2e3955017a0951f435aa97308e10d05ccf69d",
+            "legal_formula_codec.py": "f90769a3d99131da5ba48bb84c6f830f521c92d98122bdaaa8dd88fc65042290",
+            "legal_ir_evaluation_artifacts.py": "48f3c073d2056ee2da228f5bdaec216d19be81ac4a3fe138e8b459c6fd801710",
+            "legal_ir_grammar_decoder.py": "0b1eae24b00157ae74a2700f23ca95c7f9957dc755078caaf179e64070fdeffd",
+            "legal_joint_retrieval.py": "0ebe02e814eebb052a09eda06d1014bc88e1ca427e189c2acf9143c4b1c35b71",
+            "legal_structured_retrieval.py": "31035e8faaf6977ec2a06ae091b132c35db42e1b6bd2ec2d31b7668cf5e6b8f1"
+          },
+          "context_transport": "shared_json_v4",
+          "exposure_sha256": "e437b9e2326ae146fe06082fd766491ddcd570721b63946f19b8b8e403874e83",
+          "generation_policy": {
+            "conditioning_profile": "llama-chatml-field-layouts/v1",
+            "generation_profile": "builtin-llama-bounded-prefill-kv/v1",
+            "max_generation_seconds": 20.0,
+            "schema": "reviewed-decoder-generation-policy/v1"
+          },
+          "max_context_bytes": 16384,
+          "max_context_tokens": 4096,
+          "max_expanded_context_bytes": 262144,
+          "max_output_tokens": 3500,
+          "max_source_tokens": 4096,
+          "operation": "heldout_evaluation",
+          "restore_requested": false,
+          "rich_payload_sha256": "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26",
+          "schema": "reviewed-decoder-source-producer-policy/v3",
+          "shared_context_schema": "reviewed-lossless-shared-context/v4",
+          "source_contexts_sha256": "ad14fdfa449889dfa9402774a37aa639caa7e9eaa49c322db243e6e5a3d8ebab",
+          "source_sha256": {
+            "admission": "7027653c053b9e32a86ac9182b6bc3034393c55c69a67b3b9722b89df00d69ad",
+            "consumer": "d918f8b8e96afa66167e95401c50dab35af54e4900155fd35ba34e7e31222246",
+            "inputs": "23dbd59761827e4f228cda5f7d85f613f691d3a6624913491c46f2412c5512b3",
+            "splits": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069",
+            "worker": "48ba138bfb0c1cb21d2f4890d2c51228c542d90030cbedd42f7c3e5b8a05d45f"
+          },
+          "supplied_context_supported": "complete_replayed_TRAIN_rich_examples",
+          "training_requested": false
+        },
+        "input_commitment_sha256": "9c49e4032739a1270a2fefcc977946f65a81c1ca202c78140348795e98257d3a",
+        "input_receipt": {
+          "backend_execution_authorized": false,
+          "context_budget_is_inside_source_budget": true,
+          "context_mode": "rich_full_ast",
+          "context_profile": "reviewed-decoder-training-context/v1",
+          "context_records_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+          "context_transport": "shared_json_v4",
+          "context_use_permission_verified": false,
+          "corpus_admitted": false,
+          "current_admission_replayed": false,
+          "max_context_bytes": 16384,
+          "max_context_tokens": 4096,
+          "max_expanded_context_bytes": 262144,
+          "max_source_tokens": 4096,
+          "prepared_records_sha256": "04cf696fb3379ffcdcd941898a84cfb9e61176c00ca8c594f937d54cfea2ceb5",
+          "profile": "rich-TRAIN-reviewed-decoder-generation-inputs/v1",
+          "proof_authority": false,
+          "record_count": 3,
+          "row_commitments": [
+            {
+              "context_sha256": "8f532e3e6cbf7b2b6f939110b4888782a4cb2158041f661049639ef52b1a9428",
+              "context_tokens_including_bos_eos": 3717,
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "source_token_ids_sha256": "17bb126311e52dc11edf315717db881afcdcebb24febb8401b8495e91117f586",
+              "source_wire_sha256": "666ea078b3ea0202cc117ef7455ac6f778bde818802d19b5fc1aa7555e25ae85",
+              "unit_id": "fixture:rich-mixed-q/unit-1"
+            },
+            {
+              "context_sha256": "8f532e3e6cbf7b2b6f939110b4888782a4cb2158041f661049639ef52b1a9428",
+              "context_tokens_including_bos_eos": 3717,
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "source_token_ids_sha256": "b3a094ddc2a14e4226283663491d5e2cdec005c9e08f91acef7ca1d0830cab14",
+              "source_wire_sha256": "5727548d3bf5648eaec521adbf45ffa90e67bafef6463705fff0c6fcbd699865",
+              "unit_id": "fixture:rich-mixed-q/unit-2"
+            },
+            {
+              "context_sha256": "2fae2f0fb4b9a7c0b640768149959f1a128ff4163c68f51315cd9c022105d52d",
+              "context_tokens_including_bos_eos": 2633,
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "source_token_ids_sha256": "1a7da2ccf6677e0e494f9c8458d389ca3c60b925f09a0182f7c599695671acc0",
+              "source_wire_sha256": "bd6deda3f048d25fd25b83781f62baf6a5b770be4779aa09875c9114764b15af",
+              "unit_id": "fixture:rich-mixed-q/unit-3"
+            }
+          ],
+          "schema": "reviewed-decoder-context-generation-input-receipt/v1",
+          "semantic_selection_supported": false,
+          "source_arguments_sha256": "100d4a53ffd429eaf13393902658791393f3ab0da1db635a15446b20185dfc8e",
+          "source_contexts_sha256": "ad14fdfa449889dfa9402774a37aa639caa7e9eaa49c322db243e6e5a3d8ebab",
+          "source_facts_authenticated": false,
+          "source_profile": "reviewed-source-with-shared-training-context/v4",
+          "target_access_performed": false,
+          "tokenizer_contract": {
+            "bos_token_id": 1,
+            "eos_token_id": 2,
+            "pipeline_bytes": 1869974,
+            "pipeline_kind": "huggingface_fast",
+            "pipeline_sha256": "9128ae09b4c8256fbf170514dc0c4e44aa35d86069ee5d4d63378ff82002e2ba",
+            "schema": "reviewed-decoder-tokenizer-contract/v2",
+            "vocab_size": 49152
+          },
+          "training_stage_access_performed": false
+        }
+      },
+      "baseline_exact": 0,
+      "before_artifact_sha256": "c55637d313b55890aac21e24b8955669d84a81b32c86b4c3474661a168085688",
+      "before_complete_norm_scores": {
+        "cases": [
+          {
+            "candidate_payload_shape_supported": false,
+            "case_id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "outcome": "incomplete",
+            "scores": {
+              "assumptions_exact": 0,
+              "cross_reference_custody_exact": 0,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 0,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 0,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 0,
+              "ordered_argument_roles_exact": 0,
+              "profile_exact": 0,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 0
+            }
+          },
+          {
+            "candidate_payload_shape_supported": false,
+            "case_id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "outcome": "incomplete",
+            "scores": {
+              "assumptions_exact": 0,
+              "cross_reference_custody_exact": 0,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 0,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 0,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 0,
+              "ordered_argument_roles_exact": 0,
+              "profile_exact": 0,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 0
+            }
+          },
+          {
+            "candidate_payload_shape_supported": false,
+            "case_id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "outcome": "invalid",
+            "scores": {
+              "assumptions_exact": 0,
+              "cross_reference_custody_exact": 0,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 0,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 0,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 0,
+              "ordered_argument_roles_exact": 0,
+              "profile_exact": 0,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 0
+            }
+          }
+        ],
+        "denominator": 3,
+        "example_count": 3,
+        "generator_invoked_by_scorer": false,
+        "governing_definition_meaning_verified": false,
+        "legal_admission_or_proof_authority": false,
+        "malformed_complete_candidate_count": 0,
+        "metric_denominators": {
+          "assumptions_exact": 3,
+          "cross_reference_custody_exact": 3,
+          "definition_use_custody_exact": 3,
+          "definition_use_local_facets_exact": 3,
+          "full_nine_payload_exact": 3,
+          "governing_context_exact": 3,
+          "interpretation_identity_exact": 3,
+          "local_structural_payload_exact": 3,
+          "ordered_argument_roles_exact": 3,
+          "profile_exact": 3,
+          "source_binding_exact": 3,
+          "typed_expression_exact": 3
+        },
+        "metric_numerators": {
+          "assumptions_exact": 0,
+          "cross_reference_custody_exact": 0,
+          "definition_use_custody_exact": 0,
+          "definition_use_local_facets_exact": 0,
+          "full_nine_payload_exact": 0,
+          "governing_context_exact": 0,
+          "interpretation_identity_exact": 0,
+          "local_structural_payload_exact": 0,
+          "ordered_argument_roles_exact": 0,
+          "profile_exact": 0,
+          "source_binding_exact": 0,
+          "typed_expression_exact": 0
+        },
+        "outcome_counts": {
+          "abstained": 0,
+          "complete": 0,
+          "error": 0,
+          "incomplete": 2,
+          "invalid": 1,
+          "unsupported": 0
+        },
+        "producer_authenticity_verified": false,
+        "rates": {
+          "assumptions_exact": 0.0,
+          "cross_reference_custody_exact": 0.0,
+          "definition_use_custody_exact": 0.0,
+          "definition_use_local_facets_exact": 0.0,
+          "full_nine_payload_exact": 0.0,
+          "governing_context_exact": 0.0,
+          "interpretation_identity_exact": 0.0,
+          "local_structural_payload_exact": 0.0,
+          "ordered_argument_roles_exact": 0.0,
+          "profile_exact": 0.0,
+          "source_binding_exact": 0.0,
+          "typed_expression_exact": 0.0
+        },
+        "reference_and_prediction_payload_sha256": "11666541cd1fa47b17c45e61d2c61dc4b454ec40bf7491748d5a76be937cbd96",
+        "reference_authenticity_verified": false,
+        "schema": "complete-nine-norm-payload-metrics/v1",
+        "scope": "exact_structural_and_local_facet_payload_comparison_only",
+        "semantic_equivalence_proved": false,
+        "source_fidelity_proved": false,
+        "syntax_or_logic_family_validity_verified": false
+      },
+      "before_decoder": {
+        "id": "torch-complete-reviewed-decoder/v2:d53568bdb7ad27584346b9ae90d10659bdbe01d6519067ee4f460e3837e48a8c",
+        "sha256": "b697e21d31314878848c4a5008ff0b67e6c1bb93cd4d5b8848977c9896cf9c55"
+      },
+      "before_outcome_counts": {
+        "abstained": 0,
+        "complete": 0,
+        "error": 0,
+        "incomplete": 2,
+        "invalid": 1,
+        "unsupported": 0
+      },
+      "before_source_generation": {
+        "checkpoint_pair": {
+          "model_checkpoint": {
+            "bytes": 269137183,
+            "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/model.pt",
+            "sha256": "b697e21d31314878848c4a5008ff0b67e6c1bb93cd4d5b8848977c9896cf9c55"
+          },
+          "optimizer_checkpoint": {
+            "bytes": 7721,
+            "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/optimizer.pt",
+            "sha256": "8e343f22fb327860e360a04c3cd010ab6a4eda71ada2f99df9ee8d11322b57b8"
+          }
+        },
+        "fixed_commitment": {
+          "admission_inputs_sha256": "11736150badea0a12708be9385969800309f74b1a5b6278786a37ca725ae8b87",
+          "admission_profile": "complete-reviewed-mixed-sort-norm-admission/v3",
+          "assets": [
+            {
+              "bytes": 455,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/recipe.json",
+              "sha256": "f05ec8af43d36a844f83515dcd84b774be2b6a019143ac38b346c120da956ee0"
+            },
+            {
+              "bytes": 985,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/config.json",
+              "sha256": "06b46eb7b7240e418fe6fb69f4547c85cd842c5bb5b44a22c800456d6abacd56"
+            },
+            {
+              "bytes": 2104556,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/tokenizer.json",
+              "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+            },
+            {
+              "bytes": 6772,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/license-model-card.md",
+              "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4"
+            }
+          ],
+          "backend_identity": {
+            "backend_id": "torch-complete-reviewed-decoder/v2:d53568bdb7ad27584346b9ae90d10659bdbe01d6519067ee4f460e3837e48a8c",
+            "checkpoint_format": "torch-weights-only-complete-reviewed-state-pair/v2",
+            "implementation_sha256": "48ba138bfb0c1cb21d2f4890d2c51228c542d90030cbedd42f7c3e5b8a05d45f",
+            "pretrained": true,
+            "source_conditioned": true,
+            "target_codec": "complete-reviewed-norm-json/v2"
+          },
+          "exposure_sha256": "e437b9e2326ae146fe06082fd766491ddcd570721b63946f19b8b8e403874e83",
+          "generation_policy": {
+            "conditioning_profile": "llama-chatml-field-layouts/v1",
+            "generation_profile": "builtin-llama-bounded-prefill-kv/v1",
+            "max_generation_seconds": 20.0,
+            "schema": "reviewed-decoder-generation-policy/v1"
+          },
+          "max_output_tokens": 3500,
+          "max_source_tokens": 4096,
+          "operation": "heldout_evaluation",
+          "restore_requested": false,
+          "schema": "reviewed-decoder-source-producer-policy/v3",
+          "source_contexts_sha256": "ad14fdfa449889dfa9402774a37aa639caa7e9eaa49c322db243e6e5a3d8ebab",
+          "source_sha256": {
+            "admission": "7027653c053b9e32a86ac9182b6bc3034393c55c69a67b3b9722b89df00d69ad",
+            "consumer": "d918f8b8e96afa66167e95401c50dab35af54e4900155fd35ba34e7e31222246",
+            "inputs": "23dbd59761827e4f228cda5f7d85f613f691d3a6624913491c46f2412c5512b3",
+            "splits": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069",
+            "worker": "48ba138bfb0c1cb21d2f4890d2c51228c542d90030cbedd42f7c3e5b8a05d45f"
+          },
+          "supplied_context_supported": "empty_permitted_and_retrieved_only",
+          "training_requested": false
+        },
+        "input_commitment_sha256": "c929f37f915de4d691eb25b2da7a90124b77588c6c02bec58c520d0997914c06",
+        "input_receipt": {
+          "backend_execution_authorized": false,
+          "corpus_admitted": false,
+          "current_admission_replayed": false,
+          "max_source_tokens": 4096,
+          "prepared_records_sha256": "dc8eabfbda0d0657edcf6a3af1648f4743db01675f076d85ce8c6e046216f0ed",
+          "profile": "source-only-reviewed-decoder-generation-inputs/v1",
+          "proof_authority": false,
+          "record_count": 3,
+          "row_commitments": [
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "source_text_sha256": "2f9e25c788a7e2121390451e8a23bedac1c91da3def0c1a1de1fcfc79c8cfcb4",
+              "source_token_ids_sha256": "d08832791f5e059c979b053ed42cbc6c09d26ed81b4fcb27c6f798be04f3630c",
+              "source_wire_sha256": "231c03060e6304161bde7014e6edd239286e1ee267407d5ba2b3ff7bbfdf5afc",
+              "unit_id": "fixture:rich-mixed-q/unit-1"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "source_text_sha256": "5da509118b7208a54f7f1e39f991cac1b55106933cc56801c7d2a637f9d9d02e",
+              "source_token_ids_sha256": "e7fa7a99c3b8148858aa250cfa33a87e15903996ed37beab61d4b4d7b65c6eab",
+              "source_wire_sha256": "e8708c23ab4998e1550f7d197e2a1102881edb8ba739694db612b9aa48e533a2",
+              "unit_id": "fixture:rich-mixed-q/unit-2"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "source_text_sha256": "d79c800adf16a2547320bef11e30c8fa3ba637ef330ab3dfbcbfb08b1c951955",
+              "source_token_ids_sha256": "c866858ab890cd28c0697295234e24e7956781c176faefae46cf474a972bec29",
+              "source_wire_sha256": "893d4f74e9a6aa6c8fab50327bb150e64bc1916e8e458cc495108fa85ebe44c7",
+              "unit_id": "fixture:rich-mixed-q/unit-3"
+            }
+          ],
+          "schema": "reviewed-decoder-generation-input-receipt/v1",
+          "selection_context_sha256": "b6bde30ec0cbda4710e24093af0e96622c701afc00dc8b4e0a2868b2c4f0a72c",
+          "semantic_selection_supported": false,
+          "source_arguments_sha256": "77489d498db07557008b1c5ece955df28ef75e0b7f3ebed75f83213a04f006f0",
+          "source_contexts_sha256": "ad14fdfa449889dfa9402774a37aa639caa7e9eaa49c322db243e6e5a3d8ebab",
+          "source_facts_authenticated": false,
+          "source_profile": "reviewed-source-selection-context/v2",
+          "supplied_examples": "empty_only",
+          "target_access_performed": false,
+          "tokenizer_contract": {
+            "bos_token_id": 1,
+            "eos_token_id": 2,
+            "pipeline_bytes": 1869974,
+            "pipeline_kind": "huggingface_fast",
+            "pipeline_sha256": "9128ae09b4c8256fbf170514dc0c4e44aa35d86069ee5d4d63378ff82002e2ba",
+            "schema": "reviewed-decoder-tokenizer-contract/v2",
+            "vocab_size": 49152
+          },
+          "training_stage_access_performed": false
+        }
+      },
+      "cases": [
+        {
+          "after_outcome": "incomplete",
+          "before_outcome": "incomplete",
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "status": "still_incorrect"
+        },
+        {
+          "after_outcome": "incomplete",
+          "before_outcome": "incomplete",
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "status": "still_incorrect"
+        },
+        {
+          "after_outcome": "incomplete",
+          "before_outcome": "invalid",
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "status": "still_incorrect"
+        }
+      ],
+      "compact_context": {
+        "artifact_sha256": "27c4a544529dc66c8396c3fec0e2a890209153eabc1e5e0c509f3450b00db4ca",
+        "compact_to_full": {
+          "cases": [
+            {
+              "after_outcome": "incomplete",
+              "before_outcome": "incomplete",
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "status": "still_incorrect"
+            },
+            {
+              "after_outcome": "incomplete",
+              "before_outcome": "incomplete",
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "status": "still_incorrect"
+            },
+            {
+              "after_outcome": "incomplete",
+              "before_outcome": "incomplete",
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "status": "still_incorrect"
+            }
+          ],
+          "counts": {
+            "gained": 0,
+            "lost": 0,
+            "retained": 0,
+            "still_incorrect": 3
+          },
+          "paired_exactness_transitions": {
+            "denominator": 3,
+            "metric_counts": {
+              "assumptions_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "cross_reference_custody_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "definition_use_custody_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "definition_use_local_facets_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "full_nine_payload_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "governing_context_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "interpretation_identity_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "local_structural_payload_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "ordered_argument_roles_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "profile_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "source_binding_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "typed_expression_and_source_binding_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "typed_expression_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              }
+            },
+            "scope": "paired_literal_matches_to_the_same_reference"
+          }
+        },
+        "complete_norm_scores": {
+          "cases": [
+            {
+              "candidate_payload_shape_supported": false,
+              "case_id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "outcome": "incomplete",
+              "scores": {
+                "assumptions_exact": 0,
+                "cross_reference_custody_exact": 0,
+                "definition_use_custody_exact": 0,
+                "definition_use_local_facets_exact": 0,
+                "full_nine_payload_exact": 0,
+                "governing_context_exact": 0,
+                "interpretation_identity_exact": 0,
+                "local_structural_payload_exact": 0,
+                "ordered_argument_roles_exact": 0,
+                "profile_exact": 0,
+                "source_binding_exact": 0,
+                "typed_expression_exact": 0
+              }
+            },
+            {
+              "candidate_payload_shape_supported": false,
+              "case_id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "outcome": "incomplete",
+              "scores": {
+                "assumptions_exact": 0,
+                "cross_reference_custody_exact": 0,
+                "definition_use_custody_exact": 0,
+                "definition_use_local_facets_exact": 0,
+                "full_nine_payload_exact": 0,
+                "governing_context_exact": 0,
+                "interpretation_identity_exact": 0,
+                "local_structural_payload_exact": 0,
+                "ordered_argument_roles_exact": 0,
+                "profile_exact": 0,
+                "source_binding_exact": 0,
+                "typed_expression_exact": 0
+              }
+            },
+            {
+              "candidate_payload_shape_supported": false,
+              "case_id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "outcome": "incomplete",
+              "scores": {
+                "assumptions_exact": 0,
+                "cross_reference_custody_exact": 0,
+                "definition_use_custody_exact": 0,
+                "definition_use_local_facets_exact": 0,
+                "full_nine_payload_exact": 0,
+                "governing_context_exact": 0,
+                "interpretation_identity_exact": 0,
+                "local_structural_payload_exact": 0,
+                "ordered_argument_roles_exact": 0,
+                "profile_exact": 0,
+                "source_binding_exact": 0,
+                "typed_expression_exact": 0
+              }
+            }
+          ],
+          "denominator": 3,
+          "example_count": 3,
+          "generator_invoked_by_scorer": false,
+          "governing_definition_meaning_verified": false,
+          "legal_admission_or_proof_authority": false,
+          "malformed_complete_candidate_count": 0,
+          "metric_denominators": {
+            "assumptions_exact": 3,
+            "cross_reference_custody_exact": 3,
+            "definition_use_custody_exact": 3,
+            "definition_use_local_facets_exact": 3,
+            "full_nine_payload_exact": 3,
+            "governing_context_exact": 3,
+            "interpretation_identity_exact": 3,
+            "local_structural_payload_exact": 3,
+            "ordered_argument_roles_exact": 3,
+            "profile_exact": 3,
+            "source_binding_exact": 3,
+            "typed_expression_exact": 3
+          },
+          "metric_numerators": {
+            "assumptions_exact": 0,
+            "cross_reference_custody_exact": 0,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 0,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 0,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 0,
+            "ordered_argument_roles_exact": 0,
+            "profile_exact": 0,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 0
+          },
+          "outcome_counts": {
+            "abstained": 0,
+            "complete": 0,
+            "error": 0,
+            "incomplete": 3,
+            "invalid": 0,
+            "unsupported": 0
+          },
+          "producer_authenticity_verified": false,
+          "rates": {
+            "assumptions_exact": 0.0,
+            "cross_reference_custody_exact": 0.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 0.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 0.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 0.0,
+            "ordered_argument_roles_exact": 0.0,
+            "profile_exact": 0.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 0.0
+          },
+          "reference_and_prediction_payload_sha256": "12c9d52abd7ca37240182da33b4c18a76e192d89851ff28e5b4631f1d26579b1",
+          "reference_authenticity_verified": false,
+          "schema": "complete-nine-norm-payload-metrics/v1",
+          "scope": "exact_structural_and_local_facet_payload_comparison_only",
+          "semantic_equivalence_proved": false,
+          "source_fidelity_proved": false,
+          "syntax_or_logic_family_validity_verified": false
+        },
+        "complete_payload_coverage": {
+          "abstention_rate": 0.0,
+          "denominator": 3,
+          "full_nine_payload_exact_rate_among_supported_complete_payloads": null,
+          "supported_complete_payload_count": 0,
+          "supported_complete_payload_rate": 0.0,
+          "unsupported_rate": 0.0
+        },
+        "context": {
+          "context_projection": "reviewed-source-exemplars/v1",
+          "dependency_group_sha256": "ee5fabd80ed71447d3b978e53d46617c5a57ca7a8d0953092205adb7f6e5f6bb",
+          "encoder": {
+            "id": "none:source-conditioned-text",
+            "sha256": "44aac6d2133fae5419a8d189491b0151cecb92ccb155d58f1b6f9fd7168e95f9"
+          },
+          "inference_context_profile": "reviewed-mixed-sort-rich-TRAIN-context-heldout/v1",
+          "projected_context_records_sha256": "4773780cc00c6da3bb0ed307df796480d4b7129c2ef14fba12f1d0a1168fcced",
+          "split_manifest_sha256": "a43658e2c1be0f9a86c9b3086da4be0ea1bf65ceac07c53ff5ef3df078e4c8b4"
+        },
+        "generation_token_observation": {
+          "emitted_token_count": 89,
+          "emitted_token_counts_by_outcome": {
+            "incomplete": 89
+          },
+          "trace_row_count": 3
+        },
+        "runtime_observations": {
+          "accepted_semantic_count": null,
+          "callback_and_comparison_seconds": 74.56267476291396,
+          "comparison_seconds": 0.0005672869738191366,
+          "compute_and_cost": {
+            "cost_per_correctly_accepted_formalization": null,
+            "inference_tokens": null,
+            "model_cpu_compute": null,
+            "model_gpu_compute": null,
+            "status": "callback_and_comparison_wall_clock_only",
+            "total_monetary_cost": null,
+            "training_compute": null
+          },
+          "producer_callback_seconds": 74.56210747594014
+        },
+        "source_generation": {
+          "checkpoint_pair": {
+            "model_checkpoint": {
+              "bytes": 269137183,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/model.pt",
+              "sha256": "b697e21d31314878848c4a5008ff0b67e6c1bb93cd4d5b8848977c9896cf9c55"
+            },
+            "optimizer_checkpoint": {
+              "bytes": 7721,
+              "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/optimizer.pt",
+              "sha256": "8e343f22fb327860e360a04c3cd010ab6a4eda71ada2f99df9ee8d11322b57b8"
+            }
+          },
+          "fixed_commitment": {
+            "admission_inputs_sha256": "11736150badea0a12708be9385969800309f74b1a5b6278786a37ca725ae8b87",
+            "admission_profile": "complete-reviewed-mixed-sort-norm-admission/v3",
+            "assets": [
+              {
+                "bytes": 455,
+                "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/recipe.json",
+                "sha256": "f05ec8af43d36a844f83515dcd84b774be2b6a019143ac38b346c120da956ee0"
+              },
+              {
+                "bytes": 985,
+                "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/config.json",
+                "sha256": "06b46eb7b7240e418fe6fb69f4547c85cd842c5bb5b44a22c800456d6abacd56"
+              },
+              {
+                "bytes": 2104556,
+                "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/tokenizer.json",
+                "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+              },
+              {
+                "bytes": 6772,
+                "path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/license-model-card.md",
+                "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4"
+              }
+            ],
+            "backend_identity": {
+              "backend_id": "torch-complete-reviewed-decoder/v2:d53568bdb7ad27584346b9ae90d10659bdbe01d6519067ee4f460e3837e48a8c",
+              "checkpoint_format": "torch-weights-only-complete-reviewed-state-pair/v2",
+              "implementation_sha256": "48ba138bfb0c1cb21d2f4890d2c51228c542d90030cbedd42f7c3e5b8a05d45f",
+              "pretrained": true,
+              "source_conditioned": true,
+              "target_codec": "complete-reviewed-norm-json/v2"
+            },
+            "context_inputs_sha256": "432c1a156715cae7e41b05d3313b153eb2f22f65aff948e4640ae082206b2d8b",
+            "context_profile": "explicit-reviewed-multi-component-TRAIN-context/v4",
+            "context_projection": "reviewed-source-exemplars/v1",
+            "context_records_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+            "context_source_sha256": {
+              "canonical_contracts.py": "7815dcbc4411d25ed3663e8a84c2e3955017a0951f435aa97308e10d05ccf69d",
+              "legal_formula_codec.py": "f90769a3d99131da5ba48bb84c6f830f521c92d98122bdaaa8dd88fc65042290",
+              "legal_ir_evaluation_artifacts.py": "48f3c073d2056ee2da228f5bdaec216d19be81ac4a3fe138e8b459c6fd801710",
+              "legal_ir_grammar_decoder.py": "0b1eae24b00157ae74a2700f23ca95c7f9957dc755078caaf179e64070fdeffd",
+              "legal_joint_retrieval.py": "0ebe02e814eebb052a09eda06d1014bc88e1ca427e189c2acf9143c4b1c35b71",
+              "legal_structured_retrieval.py": "31035e8faaf6977ec2a06ae091b132c35db42e1b6bd2ec2d31b7668cf5e6b8f1"
+            },
+            "context_transport": "shared_json_v4",
+            "exposure_sha256": "e437b9e2326ae146fe06082fd766491ddcd570721b63946f19b8b8e403874e83",
+            "generation_policy": {
+              "conditioning_profile": "llama-chatml-field-layouts/v1",
+              "generation_profile": "builtin-llama-bounded-prefill-kv/v1",
+              "max_generation_seconds": 20.0,
+              "schema": "reviewed-decoder-generation-policy/v1"
+            },
+            "max_context_bytes": 16384,
+            "max_context_tokens": 4096,
+            "max_expanded_context_bytes": 262144,
+            "max_output_tokens": 3500,
+            "max_source_tokens": 4096,
+            "operation": "heldout_evaluation",
+            "projected_context_records_sha256": "4773780cc00c6da3bb0ed307df796480d4b7129c2ef14fba12f1d0a1168fcced",
+            "restore_requested": false,
+            "rich_payload_sha256": "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26",
+            "schema": "reviewed-decoder-source-producer-policy/v3",
+            "shared_context_schema": "reviewed-lossless-shared-context/v4",
+            "source_contexts_sha256": "ad14fdfa449889dfa9402774a37aa639caa7e9eaa49c322db243e6e5a3d8ebab",
+            "source_sha256": {
+              "admission": "7027653c053b9e32a86ac9182b6bc3034393c55c69a67b3b9722b89df00d69ad",
+              "consumer": "d918f8b8e96afa66167e95401c50dab35af54e4900155fd35ba34e7e31222246",
+              "inputs": "23dbd59761827e4f228cda5f7d85f613f691d3a6624913491c46f2412c5512b3",
+              "splits": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069",
+              "worker": "48ba138bfb0c1cb21d2f4890d2c51228c542d90030cbedd42f7c3e5b8a05d45f"
+            },
+            "supplied_context_supported": "source_exemplars_from_complete_replayed_TRAIN",
+            "training_requested": false
+          },
+          "input_commitment_sha256": "7f3c05e7c25d5d4932092d60cd4c566b5f936d6bad13c5b282d64c3571094c84",
+          "input_receipt": {
+            "backend_execution_authorized": false,
+            "context_budget_is_inside_source_budget": true,
+            "context_mode": "compact_profile",
+            "context_profile": "reviewed-decoder-training-context/v1",
+            "context_projection": "reviewed-source-exemplars/v1",
+            "context_records_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+            "context_transport": "shared_json_v4",
+            "context_use_permission_verified": false,
+            "corpus_admitted": false,
+            "current_admission_replayed": false,
+            "max_context_bytes": 16384,
+            "max_context_tokens": 4096,
+            "max_expanded_context_bytes": 262144,
+            "max_source_tokens": 4096,
+            "prepared_records_sha256": "8a0e028a9a960982b167082810734a9faff160cf9e7a82c967a39d3476dda033",
+            "profile": "rich-TRAIN-reviewed-decoder-generation-inputs/v1",
+            "projected_context_records_sha256": "4773780cc00c6da3bb0ed307df796480d4b7129c2ef14fba12f1d0a1168fcced",
+            "proof_authority": false,
+            "record_count": 3,
+            "row_commitments": [
+              {
+                "context_sha256": "392ff5454ab1521d5ace8ba6f6da1113fd429d8fe0d6c954a33de71375ce950b",
+                "context_tokens_including_bos_eos": 794,
+                "id": "reviewed:fixture:rich-mixed-q/unit-1",
+                "source_token_ids_sha256": "93e975660052d367cf04694886dd738c9ff3c54733877de5f1d1e5f2591372de",
+                "source_wire_sha256": "fb7457a111d85b31ef81cd41bfe0a0c81100a7e5193d265854efebb05d624d62",
+                "unit_id": "fixture:rich-mixed-q/unit-1"
+              },
+              {
+                "context_sha256": "392ff5454ab1521d5ace8ba6f6da1113fd429d8fe0d6c954a33de71375ce950b",
+                "context_tokens_including_bos_eos": 794,
+                "id": "reviewed:fixture:rich-mixed-q/unit-2",
+                "source_token_ids_sha256": "07e77a617c88f40b9300c19ff648295497c9c8637a04bb6d06a6cf147a8b7a7e",
+                "source_wire_sha256": "efa2d7d256ba26f9b1254573fa13c29634f11c742ed5752cb6930bee700bd3f4",
+                "unit_id": "fixture:rich-mixed-q/unit-2"
+              },
+              {
+                "context_sha256": "36fcb93ec3ed76324302d93a93a213bf5a67a0cc14a94dceea18d0ea55a81fd5",
+                "context_tokens_including_bos_eos": 499,
+                "id": "reviewed:fixture:rich-mixed-q/unit-3",
+                "source_token_ids_sha256": "4175040276d5ee1d3faf815e2049ac744c9531fc2a146db11434c2f3f4c393cb",
+                "source_wire_sha256": "edf659302981e13e77c656e7bffe827c7efd0cc314c3df4495cd53e3357ac1c5",
+                "unit_id": "fixture:rich-mixed-q/unit-3"
+              }
+            ],
+            "schema": "reviewed-decoder-context-generation-input-receipt/v1",
+            "semantic_selection_supported": false,
+            "source_arguments_sha256": "100d4a53ffd429eaf13393902658791393f3ab0da1db635a15446b20185dfc8e",
+            "source_contexts_sha256": "ad14fdfa449889dfa9402774a37aa639caa7e9eaa49c322db243e6e5a3d8ebab",
+            "source_facts_authenticated": false,
+            "source_profile": "reviewed-source-with-shared-training-context/v4",
+            "target_access_performed": false,
+            "tokenizer_contract": {
+              "bos_token_id": 1,
+              "eos_token_id": 2,
+              "pipeline_bytes": 1869974,
+              "pipeline_kind": "huggingface_fast",
+              "pipeline_sha256": "9128ae09b4c8256fbf170514dc0c4e44aa35d86069ee5d4d63378ff82002e2ba",
+              "schema": "reviewed-decoder-tokenizer-contract/v2",
+              "vocab_size": 49152
+            },
+            "training_stage_access_performed": false
+          }
+        },
+        "source_only_to_compact": {
+          "cases": [
+            {
+              "after_outcome": "incomplete",
+              "before_outcome": "incomplete",
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "status": "still_incorrect"
+            },
+            {
+              "after_outcome": "incomplete",
+              "before_outcome": "incomplete",
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "status": "still_incorrect"
+            },
+            {
+              "after_outcome": "incomplete",
+              "before_outcome": "invalid",
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "status": "still_incorrect"
+            }
+          ],
+          "counts": {
+            "gained": 0,
+            "lost": 0,
+            "retained": 0,
+            "still_incorrect": 3
+          },
+          "paired_exactness_transitions": {
+            "denominator": 3,
+            "metric_counts": {
+              "assumptions_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "cross_reference_custody_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "definition_use_custody_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "definition_use_local_facets_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "full_nine_payload_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "governing_context_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "interpretation_identity_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "local_structural_payload_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "ordered_argument_roles_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "profile_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "source_binding_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "typed_expression_and_source_binding_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              },
+              "typed_expression_exact": {
+                "matched_after_only": 0,
+                "matched_before_only": 0,
+                "matched_both": 0,
+                "matched_neither": 3
+              }
+            },
+            "scope": "paired_literal_matches_to_the_same_reference"
+          }
+        }
+      },
+      "complete_payload_coverage": {
+        "after": {
+          "abstention_rate": 0.0,
+          "denominator": 3,
+          "full_nine_payload_exact_rate_among_supported_complete_payloads": null,
+          "supported_complete_payload_count": 0,
+          "supported_complete_payload_rate": 0.0,
+          "unsupported_rate": 0.0
+        },
+        "before": {
+          "abstention_rate": 0.0,
+          "denominator": 3,
+          "full_nine_payload_exact_rate_among_supported_complete_payloads": null,
+          "supported_complete_payload_count": 0,
+          "supported_complete_payload_rate": 0.0,
+          "unsupported_rate": 0.0
+        }
+      },
+      "context_comparison": {
+        "after": {
+          "dependency_group_sha256": "ee5fabd80ed71447d3b978e53d46617c5a57ca7a8d0953092205adb7f6e5f6bb",
+          "encoder": {
+            "id": "none:source-conditioned-text",
+            "sha256": "44aac6d2133fae5419a8d189491b0151cecb92ccb155d58f1b6f9fd7168e95f9"
+          },
+          "inference_context_profile": "reviewed-mixed-sort-rich-TRAIN-context-heldout/v1",
+          "split_manifest_sha256": "a43658e2c1be0f9a86c9b3086da4be0ea1bf65ceac07c53ff5ef3df078e4c8b4"
+        },
+        "before": {
+          "dependency_group_sha256": "9cdfdc505af8edc6e74e9d40f6fd75e7dc407be36f28731c3cdda559ab5b58dd",
+          "encoder": {
+            "id": "none:source-conditioned-text",
+            "sha256": "44aac6d2133fae5419a8d189491b0151cecb92ccb155d58f1b6f9fd7168e95f9"
+          },
+          "inference_context_profile": "declared_source_only_empty_retrieval_context",
+          "split_manifest_sha256": "87f4c931b2a41f85a8c992aea167f614ee50a7913d77a69f04acd0051c3cd149"
+        }
+      },
+      "counts": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "still_incorrect": 3
+      },
+      "current_admission_replayed": false,
+      "current_training_admission_replayed": false,
+      "denominator": 3,
+      "dependency_group_sha256": "9cdfdc505af8edc6e74e9d40f6fd75e7dc407be36f28731c3cdda559ab5b58dd",
+      "generation_disposition_observations": {
+        "after": {
+          "reason_counts": {
+            "generation_time_limit_without_eos": 3
+          },
+          "rows": [
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            }
+          ],
+          "trace_row_count": 3
+        },
+        "before": {
+          "reason_counts": {
+            "generation_time_limit_without_eos": 2,
+            "invalid_complete_norm_json": 1
+          },
+          "rows": [
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "outcome": "invalid",
+              "reason": "invalid_complete_norm_json"
+            }
+          ],
+          "trace_row_count": 3
+        },
+        "compact": {
+          "reason_counts": {
+            "generation_time_limit_without_eos": 3
+          },
+          "rows": [
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "outcome": "incomplete",
+              "reason": "generation_time_limit_without_eos"
+            }
+          ],
+          "trace_row_count": 3
+        },
+        "denominator": 3,
+        "scope": "saved_generation_outcomes_and_terminal_reasons"
+      },
+      "generation_token_observations": {
+        "after": {
+          "emitted_token_count": 11,
+          "emitted_token_counts_by_outcome": {
+            "incomplete": 11
+          },
+          "trace_row_count": 3
+        },
+        "before": {
+          "emitted_token_count": 224,
+          "emitted_token_counts_by_outcome": {
+            "incomplete": 196,
+            "invalid": 28
+          },
+          "trace_row_count": 3
+        },
+        "denominator": 3,
+        "scope": "saved_emitted_token_ids_excluding_opening_bos"
+      },
+      "heldout_generalization_established": false,
+      "loaded_checkpoint_identity_verified": false,
+      "paired_exactness_transitions": {
+        "denominator": 3,
+        "metric_counts": {
+          "assumptions_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "cross_reference_custody_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "definition_use_custody_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "definition_use_local_facets_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "full_nine_payload_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "governing_context_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "interpretation_identity_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "local_structural_payload_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "ordered_argument_roles_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "profile_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "source_binding_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "typed_expression_and_source_binding_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          },
+          "typed_expression_exact": {
+            "matched_after_only": 0,
+            "matched_before_only": 0,
+            "matched_both": 0,
+            "matched_neither": 3
+          }
+        },
+        "scope": "paired_literal_matches_to_the_same_reference"
+      },
+      "producer_route": "normal_source_and_reviewed_train_context",
+      "proof_authority": false,
+      "reference_population_sha256": "ebd02b5385610b633ae825b8bbf5c6c427c099c0a5edb0dcd970b4dc50012743",
+      "reviewed_context_records_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+      "rich_training_context": {
+        "context_payload_sha256": "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26",
+        "endpoint_context_profile": "reviewed-mixed-sort-rich-TRAIN-context-heldout/v1",
+        "heldout_dependency_group_sha256": "ee5fabd80ed71447d3b978e53d46617c5a57ca7a8d0953092205adb7f6e5f6bb",
+        "profile": "explicit-reviewed-multi-component-TRAIN-context/v4",
+        "retrieved_example_ids": [
+          "reviewed:fixture:mixed-act-v1/unit-1",
+          "reviewed:fixture:mixed-act-v1/unit-3",
+          "reviewed:fixture:rich-mixed-r/unit-1",
+          "reviewed:fixture:rich-mixed-r/unit-2"
+        ],
+        "training_admission_inputs_sha256": "3ce2a92368dbb0820c9b7fb3c7841f2922cab5384c394c81de6bad58a1bf9df3",
+        "training_dependency_manifest_sha256": "efb6783c76e66faff0567cd10209d396a045a566894c866425fab09f81c04851"
+      },
+      "runtime_observations": {
+        "after": {
+          "accepted_semantic_count": null,
+          "callback_and_comparison_seconds": 75.31155719631352,
+          "comparison_seconds": 0.0007329871878027916,
+          "compute_and_cost": {
+            "cost_per_correctly_accepted_formalization": null,
+            "inference_tokens": null,
+            "model_cpu_compute": null,
+            "model_gpu_compute": null,
+            "status": "callback_and_comparison_wall_clock_only",
+            "total_monetary_cost": null,
+            "training_compute": null
+          },
+          "producer_callback_seconds": 75.31082420912571
+        },
+        "before": {
+          "accepted_semantic_count": null,
+          "callback_and_comparison_seconds": 51.075221861945465,
+          "comparison_seconds": 0.0005547909531742334,
+          "compute_and_cost": {
+            "cost_per_correctly_accepted_formalization": null,
+            "inference_tokens": null,
+            "model_cpu_compute": null,
+            "model_gpu_compute": null,
+            "status": "callback_and_comparison_wall_clock_only",
+            "total_monetary_cost": null,
+            "training_compute": null
+          },
+          "producer_callback_seconds": 51.07466707099229
+        }
+      },
+      "schema": "reviewed-llama-context-comparison/v2",
+      "scope": "matched_source_only_source_exemplars_and_full_TRAIN_context_on_one_frozen_heldout_component",
+      "split_manifest_sha256": "87f4c931b2a41f85a8c992aea167f614ee50a7913d77a69f04acd0051c3cd149",
+      "supplied_context_token_observations": {
+        "after": {
+          "rows": [
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "tokens_including_bos_eos": 3717
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "tokens_including_bos_eos": 3717
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "tokens_including_bos_eos": 2633
+            }
+          ],
+          "total_tokens": 10067
+        },
+        "before": {
+          "rows": [
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "tokens_including_bos_eos": 0
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "tokens_including_bos_eos": 0
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "tokens_including_bos_eos": 0
+            }
+          ],
+          "total_tokens": 0
+        },
+        "compact": {
+          "rows": [
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-1",
+              "tokens_including_bos_eos": 794
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-2",
+              "tokens_including_bos_eos": 794
+            },
+            {
+              "id": "reviewed:fixture:rich-mixed-q/unit-3",
+              "tokens_including_bos_eos": 499
+            }
+          ],
+          "total_tokens": 2087
+        },
+        "scope": "saved_standalone_context_tokens_including_bos_eos"
+      },
+      "training_review_signatures_reverified": false
+    }
+  }
+}
