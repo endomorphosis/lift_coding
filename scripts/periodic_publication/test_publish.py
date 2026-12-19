@@ -747,6 +747,157 @@ def test_inventory_linked_worktree_reports_only_this_checkouts_edits(tmp_path, k
         assert created == "? file\nwith spaces"
 
 
+def linked_submodule(tmp_path, *, nested=False):
+    root, _, tip = make_repo(tmp_path, "project")
+    source = root
+    if nested:
+        source, _, tip = make_repo(root, "child")
+        run(root, "config", "-f", ".gitmodules", "submodule.child.path", "child")
+    _, remote, _ = make_repo(tmp_path, "proofs")
+    tree = root / "agent\ncheckout"
+    run(source, "worktree", "add", "-b", "review", str(tree), tip)
+    run(tree, "-c", "protocol.file.allow=always", "submodule", "add",
+        "--name", "proofs", remote, "deps/lean cache")
+    return root, source, tree, tree / "deps/lean cache"
+
+
+@pytest.mark.parametrize("nested", [False, True])
+@pytest.mark.parametrize("state", ["staged", "committed", "sparse-registration"])
+def test_inventory_includes_submodule_initialized_only_in_linked_checkout(tmp_path, nested, state):
+    root, source, tree, child = linked_submodule(tmp_path, nested=nested)
+    run(child, "switch", "-c", "proofs")
+    tip = change(child, "local-proof")
+    run(tree, "add", "deps/lean cache")
+    if state != "staged":
+        run(tree, "commit", "-m", "pin the local proof in this worktree")
+    if state == "sparse-registration":
+        run(tree, "update-index", "--skip-worktree", ".gitmodules")
+        (tree / ".gitmodules").unlink()
+    (child / "draft").write_text("agent proof content stays local\n")
+    (child / "readme").write_text("unstaged")
+    run(child, "add", "draft")
+    assert not (source / "deps").exists()
+    indices = [Path(run(p, "rev-parse", "--absolute-git-dir")) / "index" for p in (source, tree, child)]
+    original = [p.read_bytes() for p in indices]
+    (tmp_path / "receipts").mkdir()
+    report = publish.save_inventory(tmp_path / "receipts", root)
+    rows = {r["checkout"]: r for r in publish.read_json(Path(report["path"]))}
+    assert [p.read_bytes() for p in indices] == original
+    assert b"agent proof content stays local" not in Path(report["path"]).read_bytes()
+    assert str(tree) in rows[str(source)]["linked_status"]
+    assert report["incomplete_stores"] == 0
+    assert str(child) in rows
+    assert f"{tip} proofs" in rows[str(child)]["branches"]
+    assert set(rows[str(child)]["local_status"]) == {"A  draft", " M readme"}
+    assert report["repository_stores"] == 2 + nested
+
+
+@pytest.mark.parametrize("kind", ["not-initialized", "outside", "unrelated"])
+def test_inventory_only_visits_initialized_linked_submodules_in_scope(tmp_path, monkeypatch, kind):
+    root, _, tree, child = linked_submodule(tmp_path)
+    other, _, _ = make_repo(tmp_path, "unrelated")
+    if kind == "not-initialized":
+        run(tree, "submodule", "deinit", "-f", "--", "deps/lean cache")
+    elif kind == "outside":
+        child.rename(tmp_path / "old")
+        child.symlink_to(other, target_is_directory=True)
+    else:
+        other, _, _ = make_repo(tree, "unrelated")
+    git = publish.git
+
+    def bounded(repo, *args, **kwargs):
+        assert repo != other
+        return git(repo, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", bounded)
+    rows = publish.inventory(root)
+    assert {r["checkout"] for r in rows} == ({str(root), str(child)} if kind == "unrelated" else {str(root)})
+    assert "unavailable" not in rows[0]
+
+
+def test_inventory_distinguishes_separate_submodule_stores_at_the_same_gitlink(tmp_path):
+    root, _, tree, child = linked_submodule(tmp_path)
+    run(tree, "commit", "-m", "share a starting point")
+    run(root, "merge", "--ff-only", "review")
+    run(root, "-c", "protocol.file.allow=always", "submodule", "update", "--init")
+    primary = root / "deps/lean cache"
+    assert run(primary, "rev-parse", "HEAD") == run(child, "rev-parse", "HEAD")
+    run(child, "branch", "independent-branch")
+    (primary / "primary-edit").write_text("primary")
+    (child / "linked-edit").write_text("linked")
+    rows = {r["checkout"]: r for r in publish.inventory(root)}
+    assert set(rows) == {str(root), str(primary), str(child)}
+    assert rows[str(primary)]["local_status"] == ["?? primary-edit"]
+    assert rows[str(child)]["local_status"] == ["?? linked-edit"]
+    assert any(b.endswith(" independent-branch") for b in rows[str(child)]["branches"])
+    assert not any(b.endswith(" independent-branch") for b in rows[str(primary)]["branches"])
+
+
+@pytest.mark.parametrize("change", ["index-read", "head-changed", "pruned"])
+def test_inventory_does_not_descend_from_an_unconfirmed_linked_checkout(tmp_path, monkeypatch, change):
+    root, _, tree, child = linked_submodule(tmp_path)
+    run(tree, "commit", "-m", "attach dependency")
+    git = publish.git
+    visited = []
+
+    def inspect(repo, *args, **kwargs):
+        if repo == child:
+            visited.append(repo)
+        if repo == tree and change == "index-read" and "ls-files" in args:
+            raise publish.PublicationError("linked index unavailable")
+        output = git(repo, *args, **kwargs)
+        if repo == tree and "status" in args:
+            if change == "head-changed":
+                run(tree, "switch", "-c", "other")
+            elif change == "pruned":
+                tree.rename(tmp_path / "removed")
+        return output
+
+    monkeypatch.setattr(publish, "git", inspect)
+    rows = publish.inventory(root)
+    assert not visited and len(rows) == 1
+    assert rows[0]["linked_status"][str(tree)] is None
+    assert "linked_status" in rows[0]["unavailable"]
+
+
+def test_inventory_keeps_primary_submodule_when_linked_checkout_shares_its_store(tmp_path):
+    root, _, tip = make_repo(tmp_path, "project")
+    primary, _, child_tip = make_repo(root, "child")
+    run(root, "config", "-f", ".gitmodules", "submodule.child.path", "child")
+    tree = root / "agent"
+    run(root, "worktree", "add", "--detach", str(tree), tip)
+    linked_child = tree / "child"
+    run(primary, "worktree", "add", "--detach", str(linked_child), child_tip)
+    run(tree, "update-index", "--add", "--cacheinfo", f"160000,{child_tip},child")
+    (primary / "draft-one").write_text("primary")
+    (linked_child / "draft-two").write_text("linked")
+
+    rows = {r["checkout"]: r for r in publish.inventory(root)}
+    assert set(rows) == {str(root), str(primary)}
+    assert rows[str(primary)]["local_status"] == ["?? draft-one"]
+    assert rows[str(primary)]["linked_status"] == {str(linked_child): ["? draft-two"]}
+    assert "unavailable" not in rows[str(primary)]
+
+
+def test_inventory_unreadable_linked_child_keeps_its_sibling(tmp_path, monkeypatch):
+    root, _, tree, child = linked_submodule(tmp_path)
+    peer, _, tip = make_repo(tree, "other")
+    run(tree, "update-index", "--add", "--cacheinfo", f"160000,{tip},other")
+    git = publish.git
+
+    def unreadable(repo, *args, **kwargs):
+        if repo == child:
+            raise publish.PublicationError("cannot read child")
+        return git(repo, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", unreadable)
+    rows = {r["checkout"]: r for r in publish.inventory(root)}
+    assert set(rows) == {str(root), str(peer)}
+    assert rows[str(root)]["unavailable"] == ["submodules"]
+    assert rows[str(root)]["unreadable_submodules"] == [str(child.relative_to(root))]
+    assert "unavailable" not in rows[str(peer)]
+
+
 @pytest.mark.parametrize("fault", ["broken-index", "foreign", "moved", "new-head", "different-branch"])
 def test_inventory_linked_worktree_failure_keeps_other_observations(tmp_path, monkeypatch, fault):
     root, _, tip = make_repo(tmp_path, "project")

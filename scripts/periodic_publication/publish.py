@@ -665,6 +665,10 @@ def _linked_checkout_owner(path, common):
 def _linked_checkout_status(path, common, details):
     """Match the listed repository and HEAD before reporting any local edits."""
     owner = _linked_checkout_owner(path, common)
+    # A linked checkout can have its own submodule stores. Read its
+    # gitlinks from the index even when .gitmodules is sparse or unstaged.
+    entries = git(path, "-c", "core.fsmonitor=false", "ls-files", "--stage", "-z")
+    links = {entry.split("\t", 1)[1] for entry in entries.split("\0") if entry.startswith("160000 ")}
     raw = git(path, "-c", "core.fsmonitor=false", "status", "--porcelain=v2", "--branch", "-z",
               "--no-ahead-behind", "--no-renames", "--ignore-submodules=dirty", "--untracked-files=normal")
     require(_linked_checkout_owner(path, common) == owner, "linked checkout changed during status")
@@ -675,18 +679,20 @@ def _linked_checkout_status(path, common, details):
     oid = "(initial)" if head and not head.strip("0") else head
     require(head and f"# branch.oid {oid}" in fields and f"# branch.head {branch}" in fields,
             "linked checkout revision changed")
-    return [field for field in fields if not field.startswith("# ")]
+    return [field for field in fields if not field.startswith("# ")], sorted(links)
 
 
 def _inventory_linked_status(workspace, common, row):
+    """Save checkout observations and return gitlinks from confirmed indexes."""
     checkout = Path(row["checkout"])
     selected = _linked_worktrees(workspace, common, checkout, row["worktrees"])
     if not selected:
-        return
+        return []
     statuses = row["linked_status"] = {}
+    children = {}
     for path, details in selected.items():
         try:
-            statuses[str(path)] = _linked_checkout_status(path, common, details)
+            statuses[str(path)], children[path] = _linked_checkout_status(path, common, details)
         except (OSError, RuntimeError, PublicationError):
             statuses[str(path)] = None
 
@@ -701,6 +707,7 @@ def _inventory_linked_status(workspace, common, row):
             statuses[str(path)] = None
     if current != selected or None in statuses.values():
         row.setdefault("unavailable", []).append("linked_status")
+    return [path / name for path, names in children.items() if statuses[str(path)] is not None for name in names]
 
 
 def inventory(workspace):
@@ -710,8 +717,24 @@ def inventory(workspace):
     except (OSError, RuntimeError) as error:
         raise PublicationError("cannot resolve the configured workspace") from error
     result, pending, seen = [], [(workspace, None, None)], set()
-    while pending:
-        path, owner, registration = pending.pop()
+    # Visit the primary registrations first. A linked submodule can
+    # share a Git directory with a primary checkout found later.
+    linked_modules = []
+    while pending or linked_modules:
+        if pending:
+            path, owner, registration = pending.pop()
+        else:
+            path, owner = linked_modules.pop()
+            registration = str(path.relative_to(workspace))
+            try:
+                if path.resolve(strict=True) != path:
+                    continue
+                (path / ".git").lstat()
+            except FileNotFoundError:
+                continue  # An uninitialized gitlink has no worktree here.
+            except (OSError, RuntimeError):
+                _mark_submodules_unavailable(owner, registration)
+                continue
         try:
             # A child without a Git marker can resolve to the enclosing
             # repository. An unreadable marker indicates a partial scan.
@@ -755,7 +778,8 @@ def inventory(workspace):
                 row[field] = None
                 row.setdefault("unavailable", []).append(field)
         if row["origin"] and row["worktrees"] and (owner is None or owner["checkout"] == str(workspace)):
-            _inventory_linked_status(workspace, common, row)
+            for child in _inventory_linked_status(workspace, common, row):
+                linked_modules.append((child, row))
         try:
             registrations = _inventory_registrations(path, row["local_status"])
         except (OSError, PublicationError):

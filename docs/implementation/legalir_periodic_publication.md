@@ -29,6 +29,15 @@ appear as a single entry. The check covers live linked worktrees inside
 the workspace. Registrations for deeper projects, prunable worktrees and
 outside paths remain in the worktree list without this extra status read.
 
+A linked checkout can have its own copy of a submodule. The inventory
+reads gitlinks from each confirmed linked index, including staged links
+and links in a sparse checkout. An initialized child inside the workspace
+gets its own row when it has an independent Git store. Check its branches
+and local status even if its pinned commit matches the primary checkout.
+A shared store keeps the primary row and the linked checkout status.
+Uninitialized links, symlinks and unrelated directories are skipped.
+Reading a gitlink never stages a commit for delivery.
+
 The inventory keeps status information locally. It neither stages files
 nor backs up uncommitted content. Preserve unfinished files privately and
 stage a qualified Git bundle before retiring the checkout.
