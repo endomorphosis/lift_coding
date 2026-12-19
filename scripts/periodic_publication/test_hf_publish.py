@@ -257,3 +257,53 @@ def test_verified_receipt_skips_payload_scan_and_publisher(state, monkeypatch):
         result, = hf_publish.run_pending_hub(state, state / "unused", inspect=inspect)
         assert result["status"] == "already_published"
         assert result["receipt"] == str(archived)
+
+
+@pytest.mark.parametrize("targets, valid", [
+    (("/module.lean",), False),
+    (("run/./data",), False),
+    (("run//proof.json",), False),
+    (("run/../proof.json",), False),
+    (("run/record/",), False),
+    (("run/.cache",), False),
+    ((".hidden/module.lean",), False),
+    (("run\\proof",), False),
+    (("run/\nmodel",), False),
+    (("ReAdMe.Md",), False),
+    (("CONFIG.json",), False),
+    (("run/\ud800",), False),
+    (("out", "out.lean", "out/Main.lean"), False),
+    (("out/Law/Claim.lean", "out"), False),
+    (("proof/module", "proof/module/A/B"), False),
+    (("one/Law.lean", "later/.config"), False),
+    (("run/README.md", "run/config.json", "run/Claim.lean", "run/権利.olean"), True),
+    (("runs/1", "runs/10/A", "runs/1a/A"), True),
+], ids=[
+    "absolute", "dot", "separator", "parent", "trailing", "hidden-file",
+    "hidden-folder", "backslash", "control", "readme", "config", "surrogate",
+    "file-as-folder", "folder-as-file", "nested-prefix", "last-path-invalid",
+    "nested-metadata-and-unicode", "similar-names",
+])
+def test_periodic_destination_preflight_keeps_peer_delivery(state, publisher, targets, valid):
+    peer, data, _ = stage(state)
+    data["files"] = [dict(data["files"][0], path=path) for path in targets]
+    raw = json.dumps(data, sort_keys=True).encode()
+    selected = hashlib.sha256(raw).hexdigest()
+    manifest = peer.with_name(selected + ".json")
+    manifest.write_bytes(raw)
+
+    def results(inspect):
+        rows = hf_publish.run_pending_hub(state, publisher, inspect=inspect)
+        return {row["manifest_sha256"]: row["status"] for row in rows}
+
+    preview = results(True)
+    assert not (state / "calls").exists()
+    first = results(False)
+    second = results(False)
+    assert manifest.read_bytes() == raw
+    assert (preview[peer.stem], first[peer.stem], second[peer.stem]) == (
+        "ready", "published", "already_published")
+    assert (preview[selected], first[selected], second[selected]) == (
+        ("ready", "published", "already_published") if valid else ("invalid_staged_input",) * 3)
+    calls = (state / "calls").read_text().splitlines()
+    assert sorted(calls) == sorted([peer.stem, selected] if valid else [peer.stem])

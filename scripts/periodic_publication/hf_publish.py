@@ -3,7 +3,7 @@
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
@@ -53,6 +53,29 @@ def _record(raw):
         raise ValueError("publication record is too deeply nested") from error
 
 
+def _check_destinations(files):
+    # Match the pinned uploader's read_manifest before declaring a handoff
+    # ready. Inspection also works when the uploader is unavailable.
+    destinations = []
+    for row in files:
+        target = row["path"]
+        path = PurePosixPath(target)
+        target.encode("utf-8")
+        if (path.is_absolute() or not path.parts or path.as_posix() != target
+                or any(part.startswith(".") for part in path.parts) or "\\" in target
+                or any(ord(char) < 32 for char in target)
+                or target.lower() in ("readme.md", "config.json")):
+            raise ValueError("invalid staged artifact destination")
+        destinations.append(path.parts)
+
+    # Sorting components puts a file directly before its first descendant,
+    # even with siblings like Law.lean between Law and Law/Claim.lean.
+    destinations.sort()
+    for first, second in zip(destinations, destinations[1:]):
+        if first == second[:len(first)]:
+            raise ValueError("duplicate or overlapping staged artifact destinations")
+
+
 def _manifest(path, raw):
     if hashlib.sha256(raw).hexdigest() != path.stem:
         raise ValueError("manifest digest differs from filename")
@@ -74,8 +97,7 @@ def _manifest(path, raw):
                 or type(row["git_blob_sha1"]) is not str or not _REVISION.fullmatch(row["git_blob_sha1"])):
             raise ValueError("invalid staged artifact descriptor")
         files.append({key: row[key] for key in _FILE_KEYS})
-    if len({row["path"] for row in files}) != len(files):
-        raise ValueError("duplicate staged artifact destination")
+    _check_destinations(files)
     return {"repo_id": repo, "repo_type": kind, "manifest_sha256": path.stem, "files": files}
 
 

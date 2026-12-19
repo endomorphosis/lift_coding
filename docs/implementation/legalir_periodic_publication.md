@@ -50,6 +50,14 @@ the local objects match the recorded sizes, SHA-256 and Git blob IDs.
 A completed entry points to its receipt and immutable Hub revision.
 Inspection skips payload reads for those completed entries.
 
+Inspection also checks the destination paths accepted by the uploader.
+Use relative UTF-8 paths with single forward slashes. Avoid hidden
+components, dot segments, control characters and the root files
+`README.md` and `config.json`. A file and a directory cannot share the
+same destination in one release. For example, use `Law/Main.lean` and
+`Law/Main.olean` together and keep `Law` as their directory. A bad path
+holds the whole manifest. Other manifests continue independently.
+
 The uploader gets private copies of the checked manifest and publisher
 script for each attempt. It reads large objects from the shared store.
 Workers should use distinct destination prefixes for new results and
