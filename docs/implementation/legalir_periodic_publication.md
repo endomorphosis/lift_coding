@@ -152,6 +152,27 @@ advertised during the push. A changed remote head or child pin
 is reported with the staged bundle intact so the agent can reconcile a new
 plan.
 
+### When related handoffs arrive out of order
+
+The runner takes one snapshot of the staged jobs at the start of each Git
+pass. It checks the recorded plans and recovery files, then orders pending
+deliveries by repository and exact commit. Suppose two agents stage updates
+from A to B and from B to C. The runner delivers B first even if the second
+agent finished staging earlier. If a separate parent handoff pins B, the
+runner delivers that parent before moving the child to C. Jobs outside the
+snapshot wait for the next scheduled pass.
+
+Among ready jobs the runner keeps arrival order. If some pins form a cycle,
+it processes independent work first and tries the remaining plans in arrival
+order. Each handoff still needs its original evidence and bundle digests,
+current remote heads and exact child pins. Inspection reports the actual
+heads before any delivery. Conflicts stay staged for reconciliation.
+
+If a push might have landed but the runner could not complete its receipt,
+the runner holds any later job that uses that exact head as a base or child
+pin. The next pass can recognize a successful push by its remote commit,
+save its receipt and then continue the chain. Keep the staged files intact.
+
 ### When another agent publishes during a handoff
 
 Before sending a parent update, the pre-push hook checks the advertised

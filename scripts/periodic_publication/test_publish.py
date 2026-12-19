@@ -1350,3 +1350,256 @@ def test_smart_http_push_does_not_fetch_the_replaced_blob(tmp_path, local_smart_
     assert run(remote, "rev-parse", "main") == tip
     assert (state / "git-ready" / job / "published.json").is_file()
     assert observed == [False]
+
+
+def stage_ordered(tmp_path, *plans):
+    """Control arrival order independently of the test filesystem's timestamp resolution."""
+    state, first = stage(tmp_path, plans[0])
+    jobs = [first]
+    plan = publish.read_json(tmp_path / "plan.json")
+    for index, steps in enumerate(plans[1:], 1):
+        manifest = tmp_path / f"plan-{index}.json"
+        publish.write_report(manifest, {**plan, "steps": steps})
+        jobs.append(publish.stage_git(state, manifest))
+    for index, job in enumerate(jobs, 1):
+        os.utime(state / "git-ready" / job, (index, index))
+    return state, jobs
+
+
+@pytest.mark.parametrize("arrival", [(2, 1, 0), (1, 0, 2), (0, 1, 2)])
+def test_drains_selected_chain_in_one_run(tmp_path, arrival):
+    source, origin, initial = make_repo(tmp_path, "project")
+    tips = [initial] + [change(source, f"change-{i} [skip ci]") for i in range(3)]
+    state, jobs = stage_ordered(tmp_path, *(
+        [git_step(source, origin, tips[i], tips[i + 1])] for i in arrival
+    ))
+    source.rename(tmp_path / "removed")
+    # The preview describes the real heads. No staged job is a remote receipt.
+    check = publish.publish_git(state, True, local_ci_only=True)
+    assert sum("blocker" in result for result in check) == 2
+    assert run(tmp_path / "project.git", "rev-parse", "main") == initial
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert run(tmp_path / "project.git", "rev-parse", "main") == tips[-1]
+    assert [r["job"] for r in results] == [jobs[arrival.index(i)] for i in range(3)]
+    for index, result in enumerate(results):
+        assert result["steps"] == [{"origin": origin, "before": tips[index],
+                                    "after": tips[index + 1], "status": "published"}]
+        assert publish.read_json(state / "git-ready" / result["job"] / "published.json") == result
+    assert publish.publish_git(state, False, local_ci_only=True) == []
+
+
+@pytest.mark.parametrize("arrival", [(0, 1, 2), (2, 0, 1), (0, 2, 1), (2, 1, 0), (1, 0, 2), (1, 2, 0)])
+def test_waiting_gitlink_publishes_between_child_changes(tmp_path, arrival):
+    child, child_origin, child_base = make_repo(tmp_path, "child")
+    parent, parent_origin, parent_base = make_repo(tmp_path, "parent")
+    pinned = change(child, "requested [skip ci]")
+    later = change(child, "next [skip ci]")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{pinned},external/child")
+    run(parent, "commit", "-m", "pin requested child [skip ci]")
+    selected = run(parent, "rev-parse", "HEAD")
+    plans = ([
+        git_step(parent, parent_origin, parent_base, selected,
+                 [{"path": "external/child", "origin": child_origin, "commit": pinned}])],
+        [git_step(child, child_origin, child_base, pinned)],
+        [git_step(child, child_origin, pinned, later)],
+    )
+    state, jobs = stage_ordered(tmp_path, *(plans[i] for i in arrival))
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert remote_tips(tmp_path) == (later, selected)
+    assert [result["job"] for result in results] == [jobs[arrival.index(i)] for i in (1, 0, 2)]
+    assert all(result["steps"][0]["status"] == "published" for result in results)
+    assert run(tmp_path / "parent.git", "ls-tree", "main", "external/child").split()[2] == pinned
+
+
+@pytest.mark.parametrize("held", ["unmarked", "broken", "competing"])
+def test_unresolved_predecessor_never_authorizes_a_successor(tmp_path, held):
+    source, origin, initial = make_repo(tmp_path, "project")
+    needed = change(source, "unmarked" if held == "unmarked" else "prerequisite [skip ci]")
+    selected = change(source, "successor [skip ci]")
+    other, other_origin, other_base = make_repo(tmp_path, "sibling")
+    unrelated = change(other, "independent [skip ci]")
+    state, jobs = stage_ordered(tmp_path,
+        [git_step(source, origin, needed, selected)],
+        [git_step(source, origin, initial, needed)],
+        [git_step(other, other_origin, other_base, unrelated)],
+    )
+    expected = initial
+    if held == "broken":
+        (state / "git-ready" / jobs[1] / "0.bundle").unlink()
+    if held == "competing":
+        run(source, "switch", "--detach", initial)
+        expected = change(source, "peer [skip ci]")
+        run(source, "push", "origin", "HEAD:main")
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert {r["job"] for r in results if "blocker" in r} == set(jobs[:2])
+    assert run(tmp_path / "project.git", "rev-parse", "main") == expected
+    assert run(tmp_path / "sibling.git", "rev-parse", "main") == unrelated
+    assert not (state / "git-ready" / jobs[0] / "published.json").exists()
+
+
+
+@pytest.mark.parametrize("event", ["damaged", "no-receipt", "lost-race", "late-check"])
+def test_deferred_job_needs_fresh_files_and_confirmed_head(tmp_path, monkeypatch, event):
+    source, origin, base = make_repo(tmp_path, "project")
+    needed = change(source, "prior [skip ci]")
+    next_tip = change(source, "selected [skip ci]")
+    sibling, sibling_origin, start = make_repo(tmp_path, "sibling")
+    independent = change(sibling, "other [skip ci]")
+    state, (waiting, prior, other) = stage_ordered(
+        tmp_path, [git_step(source, origin, needed, next_tip)],
+        [git_step(source, origin, base, needed)],
+        [git_step(sibling, sibling_origin, start, independent)],
+    )
+    run(source, "switch", "--detach", needed)
+    peer = change(source, "peer [skip ci]")
+    original = publish.write_report
+    calls = []
+
+    def save(path, data):
+        if path.parent.name == prior:
+            if event == "no-receipt":
+                raise OSError("unavailable receipt")
+            if event == "lost-race":
+                run(source, "push", "origin", "HEAD:main")
+            if event == "damaged":
+                (state / "git-ready" / waiting / "evidence").write_text("replaced")
+        original(path, data)
+
+    deliver = publish.publish_step
+
+    def observe(job, step, checkout):
+        calls.append(job.name)
+        if job.name == waiting and event == "late-check":
+            run(source, "push", "origin", "HEAD:main")
+        return deliver(job, step, checkout)
+
+    monkeypatch.setattr(publish, "write_report", save)
+    monkeypatch.setattr(publish, "publish_step", observe)
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert len(results) == len({row["job"] for row in results}) == 3
+    assert {row["job"] for row in results if "blocker" in row} == (
+        {waiting, prior} if event == "no-receipt" else {waiting}
+    )
+    assert calls == ([prior, waiting, other] if event == "late-check" else [prior, other])
+    assert run(tmp_path / "project.git", "rev-parse", "main") == (
+        peer if event in ("lost-race", "late-check") else needed
+    )
+    assert not (state / "git-ready" / waiting / "published.json").exists()
+    assert run(tmp_path / "sibling.git", "rev-parse", "main") == independent
+
+
+def test_unrelated_origin_cannot_wake_waiting_job_with_same_commit(tmp_path, monkeypatch):
+    source, origin, initial = make_repo(tmp_path, "project")
+    tip = change(source, "prerequisite [skip ci]")
+    next_tip = change(source, "next [skip ci]")
+    alternate = tmp_path / "other"
+    bare = tmp_path / "mirror.git"
+    run(tmp_path, "clone", "--bare", origin, str(bare))
+    run(tmp_path, "clone", str(source), str(alternate))
+    run(alternate, "remote", "set-url", "origin", bare.as_uri())
+    state, (waiting, unrelated) = stage_ordered(
+        tmp_path, [git_step(source, origin, tip, next_tip)],
+        [git_step(alternate, bare.as_uri(), initial, tip)],
+    )
+    calls = []
+    original = publish.inspect_steps
+
+    def inspect(job, steps):
+        calls.append(job.name)
+        return original(job, steps)
+
+    monkeypatch.setattr(publish, "inspect_steps", inspect)
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert calls == [waiting, unrelated]
+    assert [r["job"] for r in results if "blocker" in r] == [waiting]
+    assert run(tmp_path / "project.git", "rev-parse", "main") == initial
+    assert run(bare, "rev-parse", "main") == tip
+
+
+
+@pytest.mark.parametrize("interruption", ["readback", "receipt"])
+def test_incomplete_delivery_recovers_before_consumers_and_successors(tmp_path, monkeypatch, interruption):
+    child, child_origin, initial = make_repo(tmp_path, "child")
+    parent, parent_origin, parent_base = make_repo(tmp_path, "parent")
+    target = change(child, "requested [skip ci]")
+    later = change(child, "next [skip ci]")
+    run(parent, "update-index", "--add", "--cacheinfo", f"160000,{target},external/child")
+    run(parent, "commit", "-m", "pin child [skip ci]")
+    selected = run(parent, "rev-parse", "HEAD")
+    state, (first, pin, successor) = stage_ordered(
+        tmp_path,
+        [git_step(child, child_origin, initial, target)],
+        [git_step(parent, parent_origin, parent_base, selected,
+                  [{"path": "external/child", "origin": child_origin, "commit": target}])],
+        [git_step(child, child_origin, target, later)],
+    )
+    remote = publish.remote_main
+    save = publish.write_report
+    observed = []
+    pushed = []
+    git = publish.git
+
+    def observe(repo, *args, **kwargs):
+        if args[0] == "push":
+            pushed.append(run(repo, "rev-parse", publish.STAGED_REF))
+        return git(repo, *args, **kwargs)
+
+    def read(repo, origin):
+        value = remote(repo, origin)
+        if interruption == "readback" and value == target and not observed:
+            observed.append(value)
+            raise publish.PublicationError("readback interrupted")
+        return value
+
+    def write(path, data):
+        if interruption == "receipt" and path.parent.name == first and not observed:
+            observed.append(target)
+            raise OSError("receipt interrupted")
+        save(path, data)
+
+    monkeypatch.setattr(publish, "git", observe)
+    monkeypatch.setattr(publish, "remote_main", read)
+    monkeypatch.setattr(publish, "write_report", write)
+    blocked = publish.publish_git(state, False, local_ci_only=True)
+    assert observed == [target]
+    assert pushed == [target]
+    assert remote_tips(tmp_path) == (target, parent_base)
+    assert len(blocked) == 3 and all("blocker" in row for row in blocked)
+    assert not list((state / "git-ready").glob("*/published.json"))
+
+    recovered = publish.publish_git(state, False, local_ci_only=True)
+    assert [r["job"] for r in recovered] == [first, pin, successor]
+    assert [r["steps"][0]["status"] for r in recovered] == ["already_published", "published", "published"]
+    assert pushed == [target, selected, later]
+    assert remote_tips(tmp_path) == (later, selected)
+    assert publish.publish_git(state, False, local_ci_only=True) == []
+
+
+def test_cyclic_pins_leave_independent_chain_in_order(tmp_path):
+    a, url_a, a0 = make_repo(tmp_path, "one")
+    b, url_b, b0 = make_repo(tmp_path, "two")
+    c, url_c, c0 = make_repo(tmp_path, "third")
+    c1 = change(c, "middle [skip ci]")
+    c2 = change(c, "finish [skip ci]")
+
+    def pin(source, origin, base, other, commit):
+        run(source, "update-index", "--add", "--cacheinfo", f"160000,{commit},external/sibling")
+        run(source, "commit", "-m", "pin sibling [skip ci]")
+        return git_step(source, origin, base, run(source, "rev-parse", "HEAD"),
+                        [{"path": "external/sibling", "origin": other, "commit": commit}])
+
+    first = pin(a, url_a, a0, url_b, b0)
+    second = pin(b, url_b, b0, url_a, a0)
+    state, jobs = stage_ordered(tmp_path, [first], [second],
+                                [git_step(c, url_c, c1, c2)], [git_step(c, url_c, c0, c1)])
+    results = publish.publish_git(state, False, local_ci_only=True)
+    assert run(tmp_path / "third.git", "rev-parse", "main") == c2
+    assert run(tmp_path / "one.git", "rev-parse", "main") == first["commit"]
+    assert run(tmp_path / "two.git", "rev-parse", "main") == b0
+    assert [row["job"] for row in results if "blocker" in row] == [jobs[1]]
+    for row in results:
+        path = state / "git-ready" / row["job"] / "published.json"
+        if "blocker" in row:
+            assert not path.exists()
+        else:
+            assert publish.read_json(path) == row

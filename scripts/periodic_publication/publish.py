@@ -4,10 +4,13 @@
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 from contextlib import ExitStack, nullcontext
 from datetime import UTC, datetime
 import fcntl
+from graphlib import CycleError, TopologicalSorter
 import hashlib
+import heapq
 import json
 import os
 from pathlib import Path
@@ -460,8 +463,59 @@ def verify_published(job, plan, result):
                     "saved Git transport differs from the selected step")
 
 
+def _has_receipt(job, plan):
+    try:
+        saved = read_json(job / "published.json")
+    except FileNotFoundError:
+        return False
+    verify_published(job, plan, saved)
+    return True
+
+
+def _delivery_order(pending):
+    """Order exact staged dependencies. The live preflight still decides readiness."""
+    providers = defaultdict(set)
+    consumers = defaultdict(set)
+    for job, (plan, _) in pending.items():
+        for step in plan["steps"]:
+            providers[github_origin(step["origin"]), step["commit"]].add(job)
+            for link in step["links"]:
+                consumers[github_origin(link["origin"]), link["commit"]].add(job)
+
+    # Preserve arrival order among peers. A pin needs its exact child first,
+    # and must itself land before the next step advances that child again.
+    graph = TopologicalSorter()
+    for job in pending:
+        graph.add(job)
+    for job, (plan, _) in pending.items():
+        for step in plan["steps"]:
+            base = github_origin(step["origin"]), step["base"]
+            graph.add(job, *providers[base], *consumers[base])
+            for link in step["links"]:
+                key = github_origin(link["origin"]), link["commit"]
+                graph.add(job, *(providers[key] - {job}))
+
+    try:
+        graph.prepare()
+    except CycleError:
+        # No ordering satisfies every pin. Drain the independent chains and
+        # leave the remaining plans to their normal live checks in arrival order.
+        pass
+    remaining = {job: rank for rank, job in enumerate(pending)}
+    available = []
+    while graph.is_active():
+        for job in graph.get_ready():
+            heapq.heappush(available, (remaining[job], job))
+        _, job = heapq.heappop(available)
+        del remaining[job]
+        yield job
+        graph.done(job)
+    yield from remaining
+
+
 def drain_git_queue(state, inspect, local_ci_only):
     outcomes = []
+    pending = {}
     jobs = (state / "git-ready").glob("[0-9a-f]*")
     for job in sorted(jobs, key=lambda path: (path.lstat().st_mtime_ns, path.name)):
         if not DIGEST.fullmatch(job.name):
@@ -475,15 +529,30 @@ def drain_git_queue(state, inspect, local_ci_only):
             # A remote receipt cannot attest to the current state of the local backup.
             # Report damaged recovery inputs even for a job we will never push again.
             pins = verify_staged_copy(job, plan)
-            receipt = job / "published.json"
-            try:
-                saved = read_json(receipt)
-            except FileNotFoundError:
-                pass
-            else:
-                verify_published(job, plan, saved)
+            if _has_receipt(job, plan):
+                continue
+            pending[job] = (plan, pins)
+        except (OSError, ValueError, TypeError, KeyError, PublicationError) as error:
+            outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__
+            outcomes.append(outcome)
+
+    unconfirmed = set()
+    for job in pending if inspect else _delivery_order(pending):
+        plan, pins = pending[job]
+        attempted = set()
+        outcome = {"job": job.name, "steps": []}
+        try:
+            # A prior handoff may have spent time restoring and publishing.
+            require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
+            if _has_receipt(job, plan):
                 continue
             steps = plan["steps"]
+            for step in steps:
+                require((github_origin(step["origin"]), step["base"]) not in unconfirmed,
+                        "a previous delivery of the selected base has no completion receipt")
+                for link in step["links"]:
+                    require((github_origin(link["origin"]), link["commit"]) not in unconfirmed,
+                            "a previous delivery of the selected child has no completion receipt")
             preview = inspect_steps(job, steps)
             if inspect:
                 outcome["steps"] = preview
@@ -500,13 +569,17 @@ def drain_git_queue(state, inspect, local_ci_only):
                         require(inspect_steps(job, steps) == preview, "publication heads changed during restore")
                     for step, checkout in zip(steps, checkouts):
                         require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
+                        attempted.add((github_origin(step["origin"]), step["commit"]))
                         outcome["steps"].append(publish_step(job, step, checkout))
                 verify_published(job, plan, outcome)
                 check_publication_tips(job, plan["steps"])
                 require(verify_staged_copy(job, plan) == pins, "staged Git bundle pins changed")
-                write_report(receipt, outcome)
+                write_report(job / "published.json", outcome)
         except (OSError, ValueError, TypeError, KeyError, PublicationError) as error:
             outcome["blocker"] = str(error) if isinstance(error, PublicationError) else type(error).__name__
+            # A push can land even if its readback failed. Leave the head
+            # available for recovery from the remote on the next cycle.
+            unconfirmed.update(attempted)
         outcomes.append(outcome)
     return outcomes
 
