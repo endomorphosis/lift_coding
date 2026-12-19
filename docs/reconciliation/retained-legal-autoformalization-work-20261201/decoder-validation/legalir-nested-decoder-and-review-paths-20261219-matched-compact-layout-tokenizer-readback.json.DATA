@@ -1,0 +1,153 @@
+{
+  "compact_context": {
+    "context_projection": "reviewed-source-exemplars/v1",
+    "context_record_population_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+    "projected_context_records_sha256": "4773780cc00c6da3bb0ed307df796480d4b7129c2ef14fba12f1d0a1168fcced",
+    "rich_payload_sha256": "0c0479d46f2fe9e1220d690a3f4446fb1a49b82c52b0555583f7e49fb1865f26"
+  },
+  "fixture_only": true,
+  "model_executed": false,
+  "model_weights_opened": false,
+  "prepared_input_receipt": {
+    "backend_execution_authorized": false,
+    "context_budget_is_inside_source_budget": true,
+    "context_mode": "compact_profile",
+    "context_profile": "reviewed-decoder-training-context/v1",
+    "context_projection": "reviewed-source-exemplars/v1",
+    "context_records_sha256": "bc2b5b90bef6a37bfa32a094665f2e80ebd8d3daf088a7de77f1bb3087ec1ce6",
+    "context_transport": "shared_json_v4",
+    "context_use_permission_verified": false,
+    "corpus_admitted": false,
+    "current_admission_replayed": false,
+    "max_context_bytes": 16384,
+    "max_context_tokens": 4096,
+    "max_expanded_context_bytes": 262144,
+    "max_source_tokens": 4096,
+    "prepared_records_sha256": "8a0e028a9a960982b167082810734a9faff160cf9e7a82c967a39d3476dda033",
+    "profile": "rich-TRAIN-reviewed-decoder-generation-inputs/v1",
+    "projected_context_records_sha256": "4773780cc00c6da3bb0ed307df796480d4b7129c2ef14fba12f1d0a1168fcced",
+    "proof_authority": false,
+    "record_count": 3,
+    "row_commitments": [
+      {
+        "context_sha256": "392ff5454ab1521d5ace8ba6f6da1113fd429d8fe0d6c954a33de71375ce950b",
+        "context_tokens_including_bos_eos": 794,
+        "id": "reviewed:fixture:rich-mixed-q/unit-1",
+        "source_token_ids_sha256": "93e975660052d367cf04694886dd738c9ff3c54733877de5f1d1e5f2591372de",
+        "source_wire_sha256": "fb7457a111d85b31ef81cd41bfe0a0c81100a7e5193d265854efebb05d624d62",
+        "unit_id": "fixture:rich-mixed-q/unit-1"
+      },
+      {
+        "context_sha256": "392ff5454ab1521d5ace8ba6f6da1113fd429d8fe0d6c954a33de71375ce950b",
+        "context_tokens_including_bos_eos": 794,
+        "id": "reviewed:fixture:rich-mixed-q/unit-2",
+        "source_token_ids_sha256": "07e77a617c88f40b9300c19ff648295497c9c8637a04bb6d06a6cf147a8b7a7e",
+        "source_wire_sha256": "efa2d7d256ba26f9b1254573fa13c29634f11c742ed5752cb6930bee700bd3f4",
+        "unit_id": "fixture:rich-mixed-q/unit-2"
+      },
+      {
+        "context_sha256": "36fcb93ec3ed76324302d93a93a213bf5a67a0cc14a94dceea18d0ea55a81fd5",
+        "context_tokens_including_bos_eos": 499,
+        "id": "reviewed:fixture:rich-mixed-q/unit-3",
+        "source_token_ids_sha256": "4175040276d5ee1d3faf815e2049ac744c9531fc2a146db11434c2f3f4c393cb",
+        "source_wire_sha256": "edf659302981e13e77c656e7bffe827c7efd0cc314c3df4495cd53e3357ac1c5",
+        "unit_id": "fixture:rich-mixed-q/unit-3"
+      }
+    ],
+    "schema": "reviewed-decoder-context-generation-input-receipt/v1",
+    "semantic_selection_supported": false,
+    "source_arguments_sha256": "100d4a53ffd429eaf13393902658791393f3ab0da1db635a15446b20185dfc8e",
+    "source_contexts_sha256": "ad14fdfa449889dfa9402774a37aa639caa7e9eaa49c322db243e6e5a3d8ebab",
+    "source_facts_authenticated": false,
+    "source_profile": "reviewed-source-with-shared-training-context/v4",
+    "target_access_performed": false,
+    "tokenizer_contract": {
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "pipeline_bytes": 1869974,
+      "pipeline_kind": "huggingface_fast",
+      "pipeline_sha256": "9128ae09b4c8256fbf170514dc0c4e44aa35d86069ee5d4d63378ff82002e2ba",
+      "schema": "reviewed-decoder-tokenizer-contract/v2",
+      "vocab_size": 49152
+    },
+    "training_stage_access_performed": false
+  },
+  "rows": [
+    {
+      "id": "reviewed:fixture:rich-mixed-q/unit-1",
+      "profiles": [
+        {
+          "fits_full_3500_token_output": true,
+          "positions": 1256,
+          "profile": "chatml-complete-legal-ir/v1",
+          "sha256": "22c48e9f25e4b5d2e79f353afed123d0b17789aff3f4e9ab599f220ae01a824e"
+        },
+        {
+          "fits_full_3500_token_output": true,
+          "positions": 1548,
+          "profile": "llama-chatml-field-layouts/v1",
+          "sha256": "7e5c788f4f417d3669d56ae79a0d8b4fe2b437cce1f6dfdbdce36a23a09e1aca"
+        }
+      ],
+      "source_wire_sha256": "fb7457a111d85b31ef81cd41bfe0a0c81100a7e5193d265854efebb05d624d62"
+    },
+    {
+      "id": "reviewed:fixture:rich-mixed-q/unit-2",
+      "profiles": [
+        {
+          "fits_full_3500_token_output": true,
+          "positions": 1267,
+          "profile": "chatml-complete-legal-ir/v1",
+          "sha256": "c9e8f2411afe477d547fc2f5fa2c9774fb176edea38d05d91ad721b236ddeb01"
+        },
+        {
+          "fits_full_3500_token_output": true,
+          "positions": 1559,
+          "profile": "llama-chatml-field-layouts/v1",
+          "sha256": "29a0a9860cd99d384a1e60cbd0287148faf752eba108d09b62bd133b5c35c88d"
+        }
+      ],
+      "source_wire_sha256": "efa2d7d256ba26f9b1254573fa13c29634f11c742ed5752cb6930bee700bd3f4"
+    },
+    {
+      "id": "reviewed:fixture:rich-mixed-q/unit-3",
+      "profiles": [
+        {
+          "fits_full_3500_token_output": true,
+          "positions": 965,
+          "profile": "chatml-complete-legal-ir/v1",
+          "sha256": "39c5fce8c284820ae3a2f294bad6091d8b0b1d6eb0a410e7fb33ecfb881f50b0"
+        },
+        {
+          "fits_full_3500_token_output": true,
+          "positions": 1257,
+          "profile": "llama-chatml-field-layouts/v1",
+          "sha256": "2dc828a154735cd33c29128733c31931cce4f4bec3ea296d3602a81a06dcdf37"
+        }
+      ],
+      "source_wire_sha256": "edf659302981e13e77c656e7bffe827c7efd0cc314c3df4495cd53e3357ac1c5"
+    }
+  ],
+  "schema": "authored-compact-llama-layout-frame-readback/v1",
+  "selection_sha256": "7818f0bfe0781a450d4e29429634203b57083ed29f59ed716dc94be0944e71e6",
+  "source_closed": true,
+  "source_epoch": "f21640fb83eae7d5959b87a3fe8bac208f995be9",
+  "source_lease": {
+    "canonical_root": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/source",
+    "cooperative": true,
+    "lock_path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/source/workspace/control-plane/source-leases/source.lock",
+    "mode": "read",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 4.10890206694603e-05
+  },
+  "split_sha256": "a43658e2c1be0f9a86c9b3086da4be0ea1bf65ceac07c53ff5ef3df078e4c8b4",
+  "tokenizer_contract": {
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "pipeline_bytes": 1869974,
+    "pipeline_kind": "huggingface_fast",
+    "pipeline_sha256": "9128ae09b4c8256fbf170514dc0c4e44aa35d86069ee5d4d63378ff82002e2ba",
+    "schema": "reviewed-decoder-tokenizer-contract/v2",
+    "vocab_size": 49152
+  }
+}

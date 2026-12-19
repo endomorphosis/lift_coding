@@ -1,0 +1,155 @@
+{
+  "attachments": {
+    "layouts-combined-green.xml": {
+      "bytes": 4735,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/combined-layouts-final.xml",
+      "sha256": "acc44985ef2d89d16c0df3e94134b0944d4f3bc49e012817f8755af0a40bda3e"
+    },
+    "layouts-private-qualification.json": {
+      "bytes": 14719,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-compact-layout-replay-mIjB0W/QUALIFIED-private-llama-compact-layout-comparison.json",
+      "sha256": "67bc6625d80e73f095f778202b721f67c291366b3fc4aa2df960e697e39a57d2"
+    },
+    "layouts-qualified-baseline.xml": {
+      "bytes": 8266,
+      "path": "/home/barberb/codex-recovery/2026-12-16/llama-compact-layout-replay-mIjB0W/exact-red.xml",
+      "sha256": "f32354789168f613df453f4274d145b9c5310de00446362a2cd843c475a3ebf6"
+    },
+    "layouts-scratch-setup-errors.xml": {
+      "bytes": 20771,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/combined-layouts.xml",
+      "sha256": "55544ea32bbad56d07f54c6f68b1f4d0594beb0381d47e4b480b72720ed50117"
+    },
+    "matched-compact-layout-tokenizer-readback.json": {
+      "bytes": 6851,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/actual-matched-compact-layout-tokenizer-readback.json",
+      "sha256": "29f097fd758d6ca90a771792a65ef766f1e90bbe68a61502ad7d1fe8b2ee41dc"
+    },
+    "nested-selector-red.xml": {
+      "bytes": 5047,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/first-red.xml",
+      "sha256": "324b41af163052ce377781c0154dc34b1021716e77db74333a8e24f9b23339f1"
+    },
+    "numbered-clause-baseline.xml": {
+      "bytes": 19247,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/red.xml",
+      "sha256": "7fe60fc9e385ff0f40ba23fc939f94ff83d72e0a53933f30943eb7c4cde08509"
+    },
+    "numbered-clause-forward.patch": {
+      "bytes": 6697,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/numbered-predicate-coordination.forward.patch.DATA",
+      "sha256": "1346296ff68588e07497b6cde10f7020b7d62a590570d41ec3b5a5f18639b848"
+    },
+    "numbered-clause-green.xml": {
+      "bytes": 291179,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/green.xml",
+      "sha256": "2552441c568a6d2d5eb4f72312cea5caadf8ebb47709078637196ae657d12464"
+    },
+    "numbered-clause-inverse.patch": {
+      "bytes": 6697,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/numbered-predicate-coordination.inverse.patch.DATA",
+      "sha256": "a2925903b7c8331ece7962e3e9d362e2b2599e74d8341ea7cc76e5d1896e1242"
+    },
+    "numbered-clause-qualification.json": {
+      "bytes": 8237,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/QUALIFIED-private-numbered-predicate-coordination.json",
+      "sha256": "a2f40c93039c6eeebe86e5e02aa680b9e50da6fedbfaf4847bac5dbf2f13bce0"
+    },
+    "rotary-binding-green.xml": {
+      "bytes": 3458,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/rotary-binding/rotary-binding-green.xml",
+      "sha256": "f7386445aa80837d4778188a322f5c3afc67c03d7ef2871f9dee88eec2fde40f"
+    },
+    "rotary-binding-red.xml": {
+      "bytes": 8840,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/rotary-binding/rotary-binding-red.xml",
+      "sha256": "ef4c1798afbf413272dee8379a9a810e296740b292507cbb49bc3b8bceef03b7"
+    },
+    "synthetic-logit-selector.json": {
+      "bytes": 2072,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/actual-nested-selector-fixed-logit-differential.json",
+      "sha256": "f67f4a6376ca026a0d22595e06f81afc30e59c2c6990dac826a483863fd9dc13"
+    },
+    "title10-forward.patch": {
+      "bytes": 5791,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/forward.patch.DATA",
+      "sha256": "179bf2020f0a001acd3bdadb98167b918b3c25ed0c5bd6537c610f0606177a04"
+    },
+    "title10-inverse.patch": {
+      "bytes": 5791,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/inverse.patch.DATA",
+      "sha256": "6784900d1339daa9655aa5ffdd173c7230c3ef75cefb0f4f6e3d7f617479a640"
+    },
+    "title10-kit-dependency-readback.json": {
+      "bytes": 12125,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-two-definition-current-realization-6LiFtKPT/CLOSED-current-Title10-direct-source-nested-realization-and-kit-dependencies.json",
+      "sha256": "7e6589abffbed89b4f29f209f99034794d312e9070603aaf488e8d22e3700ec5"
+    },
+    "title10-owning-green.xml": {
+      "bytes": 107366,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/owning.xml",
+      "sha256": "eb39e625f5b5ff2d82f44dc9c04f7c2e1e90eefa54b26a0e2ce5eee461da9f44"
+    },
+    "title10-owning-qualification.json": {
+      "bytes": 3882,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/QUALIFIED-private-Title10-direct-nested-realization-one-existing-test.json",
+      "sha256": "08b6fdf028e2321148a17b8d02f5cdaedfd05fa27c09db4418c8f58147edd348"
+    },
+    "worker-combined-green.xml": {
+      "bytes": 53724,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/combined-decoder-worker.xml",
+      "sha256": "a5d51a0f5bece5116ccd0367b2189cabded408f1611dca97c7e94ad7229a2da7"
+    },
+    "worker-wide-baseline.xml": {
+      "bytes": 63097,
+      "path": "/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/wide-baseline/selector-baseline-retention.xml",
+      "sha256": "8d7d79020eb3a172c8ce2a11a63d3c2357472d93096d6153c1cdd4cae2c72980"
+    }
+  },
+  "base": "425472908b6d16548d037a12a019d6b5c3bcffff",
+  "exact_changed_code_and_tests": {
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": "9fdbcd9cf2b33590e00e5e14382044b4930e3a74",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": "7c21982759d6f6761bf5fea97d59b070443a7315",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": "20383678f7cc570b43f689280347bb78df39f7e5",
+    "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py": "04ed57531cd2fc8dde340b67e23c36dc3987fb5d",
+    "tests/unit/logic/legal_ir/test_canonical_compiler.py": "d7f882ffc91e5e1a331cec22e07bb48824931688",
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": "c217368c4adc6ac571396c7d0b4323179526f68d",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": "388b4d513159b0ecf73f385b668efa6758612bb6",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py": "79dc75b9f13fbfd1f450d92d3f9fb287d41d12d9"
+  },
+  "independent_statutory_admission": false,
+  "new_checkpoint_training_or_physical_statutory_replay_performed": false,
+  "qualified_source_role_counts": {
+    "explicit compact context comparison under fixed layout controls": 163,
+    "fictional reviewed Title 10 nested definition realization": 255,
+    "nested envelope selection and rotary state restoration": 188,
+    "numbered coordinated predicate preservation": 138
+  },
+  "schema": "legalir-nested-decoder-and-review-paths/v1",
+  "units": [
+    "nested envelope selection and rotary state restoration",
+    "explicit compact context comparison under fixed layout controls",
+    "numbered coordinated predicate preservation",
+    "fictional reviewed Title 10 nested definition realization"
+  ],
+  "verified_tests": {
+    "explicit compact context comparison under fixed layout controls": {
+      "combined": 20,
+      "original_control_failures": 8
+    },
+    "fictional reviewed Title 10 nested definition realization": {
+      "new": 1,
+      "passed": 490
+    },
+    "nested envelope selection and rotary state restoration": {
+      "prior_failures": 10,
+      "same_wide_cohort": 247,
+      "synthetic_token_choices": 206
+    },
+    "numbered coordinated predicate preservation": {
+      "fixed_new_refusals": 12,
+      "passed": 1475,
+      "retained": 1455
+    }
+  }
+}

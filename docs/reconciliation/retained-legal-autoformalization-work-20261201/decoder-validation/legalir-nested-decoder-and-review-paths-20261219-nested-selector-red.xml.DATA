@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="9" time="3.729" timestamp="2026-12-19T21:29:42.517365+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_indexed_fallback_preserves_whole_piece_selection[start]" time="0.533" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_indexed_fallback_preserves_whole_piece_selection[middle]" time="0.000" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_indexed_fallback_preserves_whole_piece_selection[end]" time="0.000" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_indexed_fallback_preserves_whole_piece_selection[value]" time="0.000"><failure message="assert False&#10; +  where False = all(&lt;generator object test_reviewed_llama_envelope_indexed_fallback_preserves_whole_piece_selection.&lt;locals&gt;.&lt;genexpr&gt; at 0xf060b093dc40&gt;)">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:15426: in test_reviewed_llama_envelope_indexed_fallback_preserves_whole_piece_selection
+    assert all(width &lt; len(pieces) for width in widths)
+E   assert False
+E    +  where False = all(&lt;generator object test_reviewed_llama_envelope_indexed_fallback_preserves_whole_piece_selection.&lt;locals&gt;.&lt;genexpr&gt; at 0xf060b093dc40&gt;)</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties[{&quot;argument_roles&quot;:[{-&quot;roles&quot;x-&quot;roles&quot;:[]" time="0.001"><failure message="assert [8] == [3]&#10;  &#10;  At index 0 diff: 8 != 3&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:15467: in test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties
+    assert widths == [3]
+E   assert [8] == [3]
+E     
+E     At index 0 diff: 8 != 3
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties[{&quot;argument_roles&quot;:[{&quot;roles&quot;:[]-}x-}]]" time="0.001"><failure message="assert [8] == [3]&#10;  &#10;  At index 0 diff: 8 != 3&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:15467: in test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties
+    assert widths == [3]
+E   assert [8] == [3]
+E     
+E     At index 0 diff: 8 != 3
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties[{&quot;argument_roles&quot;:[0-.0x-.01]]" time="0.001"><failure message="assert [8] == [3]&#10;  &#10;  At index 0 diff: 8 != 3&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:15467: in test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties
+    assert widths == [3]
+E   assert [8] == [3]
+E     
+E     At index 0 diff: 8 != 3
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties[{&quot;argument_roles&quot;:[&quot;\-uxxxx-u0041&quot;]]" time="0.001"><failure message="assert [8] == [3]&#10;  &#10;  At index 0 diff: 8 != 3&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:15467: in test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties
+    assert widths == [3]
+E   assert [8] == [3]
+E     
+E     At index 0 diff: 8 != 3
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties[{&quot;argument_roles&quot;:[&quot;\u-0000x&quot;!-0041&quot;]]" time="0.001"><failure message="assert [8] == [3]&#10;  &#10;  At index 0 diff: 8 != 3&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:15467: in test_reviewed_llama_envelope_nested_fallback_preserves_complete_piece_and_ties
+    assert widths == [3]
+E   assert [8] == [3]
+E     
+E     At index 0 diff: 8 != 3
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

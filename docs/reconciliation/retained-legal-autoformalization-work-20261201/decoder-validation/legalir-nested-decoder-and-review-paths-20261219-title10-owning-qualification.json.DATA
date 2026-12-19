@@ -1,0 +1,84 @@
+{
+  "actual_statutory_admission": false,
+  "base": "1d8b70697768b56703196a63927c778b861d6e28",
+  "base_tree": "cb0d4b34c7fac5c0e3a17fef149900992569cb37",
+  "executed_role_differences_at_publication_tip": {},
+  "full_owning_file": {
+    "errors": 0,
+    "exact_role_and_pytest_config_joins": {
+      "bytes": 124961,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/actual-owning-file-role-joins.json",
+      "sha256": "86686a8ae2e204d45c251521bc2430bfb8d35b4e949d1c2e9a8e0950c3a1d9a7"
+    },
+    "executed_python_roles_in_main_process": 254,
+    "failures": 0,
+    "log": {
+      "bytes": 1259,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/owning.log",
+      "sha256": "cecb27ee7dd1696f04eb8ad2e3284aa72a645a4a687b513254cbe448e9faa390"
+    },
+    "new": 1,
+    "passes": 490,
+    "retained": 489,
+    "runner": {
+      "bytes": 1061,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/run-suite.py",
+      "sha256": "60b4f3d36cee21ea724b02ff7846bf7caaf42688e3331d688733f3c68036201a"
+    },
+    "skipped": 0,
+    "terminal": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/owning.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "xml": {
+      "bytes": 107366,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/owning.xml",
+      "sha256": "eb39e625f5b5ff2d82f44dc9c04f7c2e1e90eefa54b26a0e2ce5eee461da9f44"
+    }
+  },
+  "native_or_model_run": false,
+  "origin_main_at_closure": "425472908b6d16548d037a12a019d6b5c3bcffff",
+  "patches": {
+    "forward": {
+      "bytes": 5791,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/forward.patch.DATA",
+      "sha256": "179bf2020f0a001acd3bdadb98167b918b3c25ed0c5bd6537c610f0606177a04"
+    },
+    "inverse": {
+      "bytes": 5791,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/inverse.patch.DATA",
+      "sha256": "6784900d1339daa9655aa5ffdd173c7230c3ef75cefb0f4f6e3d7f617479a640"
+    },
+    "isolated_forward_and_inverse_apply_join": true
+  },
+  "proof_scope": "Direct fictional official source plus existing review, graph, preparation and replay; no actual Lean compilation.",
+  "publication": false,
+  "retained_private_positive_assertions_and_original_attempt": {
+    "bytes": 12125,
+    "path": "/home/barberb/codex-recovery/2026-12-16/official-two-definition-current-realization-6LiFtKPT/CLOSED-current-Title10-direct-source-nested-realization-and-kit-dependencies.json",
+    "sha256": "7e6589abffbed89b4f29f209f99034794d312e9070603aaf488e8d22e3700ec5"
+  },
+  "role": {
+    "after": {
+      "bytes": 178072,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/after.py.DATA",
+      "sha256": "fdccb77aaa3bf4f7bf4ac148f11653f0189cfb37543727c96625d9ff4fac3445"
+    },
+    "append_only": true,
+    "before": {
+      "bytes": 172677,
+      "path": "/home/barberb/codex-recovery/2026-12-16/official-nested-realization-owning-hUa0EeRw/before.py.DATA",
+      "sha256": "5e4682c7ec92657a6ef4a4441652ec434a969fa999164053b25ebc63b0c31d2d"
+    },
+    "before_git_blob": "c9cec03af67c3085d6af67238423d538c15eea7a",
+    "candidate_git_blob": "04ed57531cd2fc8dde340b67e23c36dc3987fb5d",
+    "full_prior_byte_prefix": 172677,
+    "new_test_outcome": "passed",
+    "path": "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+    "test_name": "test_direct_official_nested_realization_binds_both_definitions",
+    "unchanged_prior_ast": 138
+  },
+  "schema": "title10-direct-nested-realization-test-only-normal-qualification/v1",
+  "source_code_change": false
+}

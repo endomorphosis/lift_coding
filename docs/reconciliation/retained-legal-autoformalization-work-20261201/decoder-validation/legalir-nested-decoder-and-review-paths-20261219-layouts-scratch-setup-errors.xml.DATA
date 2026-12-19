@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="18" failures="0" skipped="0" tests="20" time="4.824" timestamp="2026-12-19T21:37:20.492999+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_saved_llama_rich_layouts_report_row_phases" time="2.111"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_compare_the_same_full_context" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_compare_the_same_projected_context" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[implicit-projection-requires full expanded TRAIN context]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[full-before-requires compact source exemplars]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[full-after-requires compact source exemplars]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[wrong-projection-pin-independently selected compact context]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[malformed-projection-pin-exact projected context SHA-256]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[wrong-full-pin-independently selected TRAIN records]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[resealed-projection-pin-projection differs from reviewed TRAIN records]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_compact_layouts_refuse_unmatched_context[changed-checkpoint-same checkpoint pair]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[checkpoint-same checkpoint pair]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[wrong_split-split replay refused]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[context_selection-independently selected TRAIN records]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[expanded_context-rich source wire or context row]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[deadline-frozen producer inputs]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[generation_profile-frozen producer inputs]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_llama_rich_layouts_refuse_resealed_mismatch[reversed-standard and field-layout observations in order]" time="0.000"><error message="failed on setup with &quot;FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'&quot;">tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:7208: in current_rich_retention_tokenizer
+    raw = path.read_bytes()
+/usr/lib/python3.12/pathlib.py:1021: in read_bytes
+    with self.open(mode='rb') as f:
+/usr/lib/python3.12/pathlib.py:1015: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/barberb/codex-recovery/2026-12-16/decoder-prefill-invariant-bMjQcm3D/integration/source/tests/fixtures/legal_ir/reviewed_context_tokenizer/frozen_native_mapping_v1.json'</error></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_layout_comparator_preserves_public_profile_and_artifact_pins[Llama]" time="0.000" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_layout_comparator_preserves_public_profile_and_artifact_pins[Qwen]" time="0.000" /></testsuite></testsuites>

@@ -1,0 +1,178 @@
+{
+  "base": {
+    "head": "1d8b70697768b56703196a63927c778b861d6e28",
+    "subsequent_base_docs_only": true,
+    "tested_prior_head": "1f50a1a3801afebcc9ca4a65057b68ad0cde1a93",
+    "tree": "cb0d4b34c7fac5c0e3a17fef149900992569cb37"
+  },
+  "baseline": {
+    "failure": 12,
+    "log": {
+      "bytes": 12280,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/red.log",
+      "sha256": "0294d804a24704ea6779c316faffdb0e09395dcf01a07e8ec8296a6c5461803f"
+    },
+    "pass": 8,
+    "rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/red.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "xml": {
+      "bytes": 19247,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/red.xml",
+      "sha256": "7fe60fc9e385ff0f40ba23fc939f94ff83d72e0a53933f30943eb7c4cde08509"
+    }
+  },
+  "candidate": {
+    "error": 0,
+    "failure": 0,
+    "log": {
+      "bytes": 2603,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/green.log",
+      "sha256": "71c8d2b02af172885ebd84dad9e2da2eb3ee1d2adc1431b8f9204625cb8f8054"
+    },
+    "pass": 1475,
+    "rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/green.rc",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "same_new_cases": true,
+    "skip": 0,
+    "xml": {
+      "bytes": 291179,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/green.xml",
+      "sha256": "2552441c568a6d2d5eb4f72312cea5caadf8ebb47709078637196ae657d12464"
+    }
+  },
+  "candidate_tree": "c72785646872d295bec5c0fa5cc208920848b65e",
+  "closed_defect": "A numbering label after a conjunction left a second predicate inside a flat object.",
+  "direct_observation": {
+    "after": {
+      "bytes": 8159,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/candidate-numbered.jsonl",
+      "sha256": "40cb8907b86ca3efc588a550484d21fe31ee091b23cb6b247d4019eafccd9bf0"
+    },
+    "before": {
+      "bytes": 7881,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/baseline-numbered.jsonl",
+      "sha256": "d8e621453c968a5c6aaf0ef2e5ea89374c531b92251b592e54132da3dd05bd29"
+    },
+    "driver": {
+      "bytes": 2327,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/probe-numbered.py",
+      "sha256": "945cbd1b6101d64fae5370047cb9af45cf9a82b31c3c440f4277a1b55ba7a950"
+    }
+  },
+  "execution_role_proof": {
+    "bytes": 62697,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/exact-numbered-coordination-executed-role-joins.json",
+    "sha256": "58bb7ec84a35224f04158358fe5c586c7a22650e06821e33be02f91e6af9be84"
+  },
+  "execution_roles": 137,
+  "external_source_managed_model_lean_or_publication": false,
+  "inverse_restores_exact_base_tree": true,
+  "patches": {
+    "forward": {
+      "bytes": 6697,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/numbered-predicate-coordination.forward.patch.DATA",
+      "sha256": "1346296ff68588e07497b6cde10f7020b7d62a590570d41ec3b5a5f18639b848"
+    },
+    "inverse": {
+      "bytes": 6697,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/numbered-predicate-coordination.inverse.patch.DATA",
+      "sha256": "a2925903b7c8331ece7962e3e9d362e2b2599e74d8341ea7cc76e5d1896e1242"
+    }
+  },
+  "prior_ordered_roster": {
+    "pass": 1455,
+    "xml": {
+      "bytes": 287414,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-approval-scope-fidelity-PuKOtw8T/green.xml",
+      "sha256": "796c5f6c012ca10e64cfc2e015fc8698a54659cdf13758ab85565e113c246fab"
+    }
+  },
+  "pytest_config": {
+    "bytes": 1536,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/source/pytest.ini",
+    "sha256": "01737eaafcd2b7e7e1a8db2368a93d4a28053ba44e611a10b1c87d2155dc65ff"
+  },
+  "remaining_boundary": "The existing source-withheld renderer has only the declared verb and explicit sequence cues. The forward projector can also use other caller-supplied verbs.",
+  "retained_prior_attempts": {
+    "initial-orchestration-red.log": {
+      "bytes": 3054,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/initial-orchestration-red.log",
+      "sha256": "63f4d37a2bc926a12e64ae9b4b2b33d5a1bb3922bff7a2a4ca8302a7905c658b"
+    },
+    "initial-orchestration-red.rc": {
+      "bytes": 2,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/initial-orchestration-red.rc",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "initial-red.log": {
+      "bytes": 11976,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/initial-red.log",
+      "sha256": "7eb09e0efd4da25b3d6afacff887f1ce7144dabcad844167d6da2a887c9e1ece"
+    },
+    "initial-red.xml": {
+      "bytes": 18342,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/initial-red.xml",
+      "sha256": "8c8b921b382ed111f425cca6086920066ca5a4fff8ce7ef89edf490e41768215"
+    }
+  },
+  "roles": {
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": {
+      "after": {
+        "bytes": 85506,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/compiler-after.py.DATA",
+        "sha256": "f28538b9fc05c743b08826774913268bd551c02e9627b90bddb873e0ef89a87e"
+      },
+      "base_blob": "a5b971b66196392851c6882544fe69864bf31941",
+      "before": {
+        "bytes": 84815,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/compiler-before.py.DATA",
+        "sha256": "d387a3aaee0b10f3a0c69589f5efd4eb47cd5bef0e35467eadc1facc0297cfb4"
+      },
+      "candidate_blob": "9fdbcd9cf2b33590e00e5e14382044b4930e3a74",
+      "mode": "100644"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_compiler.py": {
+      "after": {
+        "bytes": 184856,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/compiler-tests-after.py.DATA",
+        "sha256": "2bf3531c45ca32059ab05d3bd96d160598d4e18c78f24e23b87aa3648957c201"
+      },
+      "base_blob": "01cf79440402d4ce2ea7d8271569ae2c667694a5",
+      "before": {
+        "bytes": 184588,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/compiler-tests-before.py.DATA",
+        "sha256": "de3a757e270928c0910295397ef9971baa1f26825f9d7d606b9a3d88edbced49"
+      },
+      "candidate_blob": "d7f882ffc91e5e1a331cec22e07bb48824931688",
+      "mode": "100644"
+    },
+    "tests/unit/logic/legal_ir/test_canonical_decompiler.py": {
+      "after": {
+        "bytes": 117316,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/decompiler-tests-after.py.DATA",
+        "sha256": "0c26216747e4f80289601869bbeafa75f7eeeb38163eb148e6838fceb5871686"
+      },
+      "base_blob": "7053981de7ba7a0fcc78bb7240d04b7c63f249f1",
+      "before": {
+        "bytes": 115858,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/decompiler-tests-before.py.DATA",
+        "sha256": "a99e03eb2bf0405068118b0cd867a2c312b8bb283e9fbe3b328e7d1e276f51d3"
+      },
+      "candidate_blob": "c217368c4adc6ac571396c7d0b4323179526f68d",
+      "mode": "100644"
+    }
+  },
+  "runner": {
+    "bytes": 1061,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase36-upper-bound-roundtrip-415EcnRN/run-suite.py",
+    "sha256": "60b4f3d36cee21ea724b02ff7846bf7caaf42688e3331d688733f3c68036201a"
+  },
+  "schema": "phase36-numbered-predicate-coordination-qualification/v1",
+  "scope": "Reuse the established selected-verb or sequence evidence through decimal, letter, and Roman list markers. Keep numbered noun lists, references, opaque parentheses and quoted titles."
+}

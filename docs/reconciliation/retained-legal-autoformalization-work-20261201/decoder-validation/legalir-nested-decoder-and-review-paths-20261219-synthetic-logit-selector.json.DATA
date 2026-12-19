@@ -1,0 +1,63 @@
+{
+  "authored_envelope_sha256": "47175ef46e24bb5063e5b1fb52568f338dc25b249848d22912728fa55a44827a",
+  "candidate_sha256": "9e74276a6263dce20c8da2dc16f1510f64a29ac01bb72dee76ea7ff82d827b07",
+  "clock": "process_time_ns",
+  "logits_from_synthetic_vectors": true,
+  "model_loaded_or_executed": false,
+  "panels": {
+    "literal_string_or_terminal": {
+      "fixed_score_vectors": 68,
+      "median_cpu_microseconds_per_selection": {
+        "after": 354.128,
+        "before": 356.1774117647059
+      },
+      "samples_microseconds_per_selection": {
+        "after": [
+          358.54776470588234,
+          353.99882352941177,
+          354.128,
+          352.25482352941174,
+          357.2355294117647
+        ],
+        "before": [
+          357.1223529411765,
+          356.3625882352941,
+          356.1774117647059,
+          354.6510588235294,
+          352.9475294117647
+        ]
+      },
+      "selected_tokens_and_full_cursors_match": true
+    },
+    "nested_nonliteral": {
+      "fixed_score_vectors": 138,
+      "median_cpu_microseconds_per_selection": {
+        "after": 317.695884057971,
+        "before": 3462.1802898550723
+      },
+      "samples_microseconds_per_selection": {
+        "after": [
+          320.75014492753627,
+          314.12591304347825,
+          317.7899130434783,
+          312.50747826086956,
+          317.695884057971
+        ],
+        "before": [
+          3554.582956521739,
+          3494.8937971014493,
+          3455.158956521739,
+          3462.1802898550723,
+          3449.623304347826
+        ]
+      },
+      "selected_tokens_and_full_cursors_match": true
+    }
+  },
+  "reference_sha256": "55cb07ca30d083eead051deb63adb06c74e1d6a4f171562d3542a3ffd1c55f6a",
+  "schema": "legalir-saved-tokenizer-synthetic-nested-logit-differential/v1",
+  "tokenizer_path": "/home/barberb/codex-recovery/2026-12-16/llama-field-layouts-matched-managed-ZhoAZD/vendor-import-v02/tokenizer.json",
+  "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "torch_version": "2.9.1+cpu",
+  "vocabulary": 49152
+}
