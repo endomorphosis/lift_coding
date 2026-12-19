@@ -54,10 +54,17 @@ checkout status to null and omits child paths from that observation.
 Other checkouts remain visible. Let the next stable scan collect the
 staged links or rerun the read-only inspection after staging finishes.
 
-The first checkout of each store also gets an index check. When its
-index changes during a scan, look for an unavailable local status and
-submodules. Branches, worktree registrations and readable children
-listed in the working copy of `.gitmodules` remain in the inventory.
+The first checkout of each store also gets a HEAD and index check.
+A peer can advance a branch while leaving staged bytes unchanged.
+If the commit changes, the checkout switches branches or the revision
+cannot be read, the inventory retains the readable refs and marks local
+status and submodules unavailable. A detached checkout is checked by
+commit and an unborn branch by name. Repeat the inspection once the
+checkout is stable before using those refs to recover local edits.
+
+A change to the primary index also invalidates these two fields. The
+scan keeps worktree registrations and readable children listed in the
+working copy of `.gitmodules`.
 
 A linked checkout can have its own copy of a submodule. The inventory
 reads gitlinks from each confirmed linked index, including staged links

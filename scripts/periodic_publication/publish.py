@@ -783,11 +783,18 @@ def _index_version(admin):
     return entry.st_dev, entry.st_ino, entry.st_size, entry.st_mtime_ns, entry.st_ctime_ns
 
 
-def _checkout_index(path):
+def _checkout_snapshot(path):
     # The first checkout of a store may itself use a per-worktree index.
     try:
         admin = Path(git(path, "rev-parse", "--absolute-git-dir"))
-        return admin, _index_version(admin)
+        index = _index_version(admin)
+        # Updating a ref can change the base for status and staged removals
+        # without touching the index. Read the commit and current branch.
+        head = git(path, "rev-parse", "--revs-only", "HEAD", "--symbolic-full-name", "HEAD")
+        if not head:
+            # A new branch can have a name but no first commit.
+            head = git(path, "symbolic-ref", "HEAD")
+        return admin, index, head
     except (OSError, PublicationError):
         return None
 
@@ -904,7 +911,7 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nest
         except (OSError, PublicationError):
             row["origin"] = None
 
-        index = _checkout_index(path)
+        opening = _checkout_snapshot(path)
         for field, command in (
             ("branches", ("for-each-ref", "--format=%(objectname) %(refname:lstrip=2)", "refs/heads")),
             ("worktrees", ("worktree", "list", "--porcelain", "-z")),
@@ -942,9 +949,9 @@ def inventory(workspace, *, include_registered_tmp_worktrees=False, include_nest
             if unregistered:
                 _mark_submodules_unavailable(row)
         removed = _removed_gitlinks(path, row).difference(registrations)
-        if index is None or _checkout_index(path) != index:
-            # Preserve the independent registrations and refs, but don't
-            # follow staged paths observed across two different indexes.
+        if opening is None or _checkout_snapshot(path) != opening:
+            # Preserve independent registrations and refs. Staged paths
+            # and local status require a stable HEAD and index.
             if row["local_status"] is not None:
                 row["local_status"] = None
                 row.setdefault("unavailable", []).append("local_status")

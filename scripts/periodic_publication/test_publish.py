@@ -2828,3 +2828,157 @@ def test_inventory_marks_changed_primary_index_for_recheck(tmp_path, monkeypatch
         assert str(extra) not in rows
         fresh = {r["checkout"]: r for r in publish.inventory(root)}
         assert str(extra) in fresh and fresh[str(source)]["local_status"]
+
+@pytest.mark.parametrize("nested", [False, True])
+@pytest.mark.parametrize("when", ["stable", "after-branches", "before-status", "after-status", "after-links"])
+def test_primary_checkout_does_not_pair_old_head_with_new_edits(tmp_path, monkeypatch, nested, when):
+    root, _, base = make_repo(tmp_path, "project")
+    source = root
+    if nested:
+        run(root, "config", "-f", ".gitmodules", "submodule.child.path", "child")
+        source, _, base = make_repo(root, "child")
+    # The staged bytes already match the next commit. Advancing the branch
+    # changes the meaning of status without replacing this checkout's index.
+    tip = change(source, "next")
+    run(source, "update-ref", "refs/heads/main", base, tip)
+    assert "A  next" in run(source, "status", "--porcelain")
+    admin = Path(run(source, "rev-parse", "--absolute-git-dir"))
+    original = publish._index_version(admin)
+    git = publish.git
+    advanced = []
+
+    def observe(repo, *args, **kwargs):
+        result = git(repo, *args, **kwargs)
+        if repo == source and not advanced and (
+                (when == "after-branches" and args[0] == "for-each-ref")
+                or (when == "before-status" and args[:2] == ("worktree", "list"))
+                or (when == "after-status" and args[0] == "status")
+                or (when == "after-links" and "--stage" in args)):
+            run(source, "update-ref", "refs/heads/main", tip, base)
+            advanced.append(tip)
+        return result
+
+    state = tmp_path / "archive"
+    state.mkdir()
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "git", observe)
+        report = publish.save_inventory(state, root)
+    rows = {r["checkout"]: r for r in publish.read_json(Path(report["path"]))}
+    assert publish._index_version(admin) == original
+    item = rows[str(source)]
+    assert item["branches"] == [f"{base} main"]
+    if nested:
+        assert "unavailable" not in rows[str(root)]
+    if when == "stable":
+        assert not advanced and report["incomplete_stores"] == 0
+        assert item["local_status"] == ["A  next"]
+        return
+
+    assert advanced == [tip]
+    assert report["incomplete_stores"] == 1
+    assert item["local_status"] is None
+    assert {"local_status", "submodules"} <= set(item["unavailable"])
+    assert f"HEAD {tip if when == 'after-branches' else base}" in item["worktrees"]
+    again = {r["checkout"]: r for r in publish.inventory(root)}[str(source)]
+    assert again["local_status"] == [] and "unavailable" not in again
+    assert again["branches"] == [f"{tip} main"] and f"HEAD {tip}" in again["worktrees"]
+
+
+@pytest.mark.parametrize("switch", ["same-commit", "detach", "move-detached", "unborn", "stable-unborn"])
+def test_primary_inventory_checks_symbolic_and_detached_head(tmp_path, monkeypatch, switch):
+    source, _, base = make_repo(tmp_path, "project")
+    tip = change(source, "second")
+    if switch == "move-detached":
+        run(source, "switch", "--detach", tip)
+    if switch in ("unborn", "stable-unborn"):
+        run(source, "symbolic-ref", "HEAD", "refs/heads/new")
+    if switch == "same-commit":
+        run(source, "branch", "sibling", tip)
+    admin = Path(run(source, "rev-parse", "--absolute-git-dir"))
+    original = publish._index_version(admin)
+    git = publish.git
+    reads = []
+
+    def observe(repo, *args, **kwargs):
+        result = git(repo, *args, **kwargs)
+        if repo == source and args[0] == "status" and not reads:
+            reads.append(repo)
+            if switch in ("same-commit", "unborn"):
+                run(source, "symbolic-ref", "HEAD", "refs/heads/sibling")
+            if switch in ("detach", "move-detached"):
+                run(source, "update-ref", "--no-deref", "HEAD",
+                    base if switch == "move-detached" else tip, tip)
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(publish, "git", observe)
+        row, = publish.inventory(source)
+    assert reads == [source] and publish._index_version(admin) == original
+    assert row["branches"] and row["worktrees"]
+    if switch == "stable-unborn":
+        assert row["local_status"] and "unavailable" not in row
+    else:
+        assert row["local_status"] is None and "local_status" in row["unavailable"]
+    fresh, = publish.inventory(source)
+    assert "unavailable" not in fresh and fresh["local_status"] is not None
+
+
+@pytest.mark.parametrize("when", ["opening", "closing", "stable"])
+def test_primary_head_recheck_preserves_independent_child(tmp_path, monkeypatch, when):
+    root, _, tip = make_repo(tmp_path, "project")
+    child, _, _ = make_repo(root, "known")
+    run(root, "config", "-f", ".gitmodules", "submodule.known.path", "known")
+    other, _, new = make_repo(root, "staged")
+    run(root, "update-index", "--add", "--cacheinfo", "160000", new, "staged")
+    git = publish.git
+    reads = []
+
+    def read(repo, *args, **kwargs):
+        if repo == root and args[0] == "rev-parse" and "--revs-only" in args:
+            reads.append("closing" if reads else "opening")
+            if when == reads[-1]:
+                raise publish.PublicationError("temporary revision failure")
+        return git(repo, *args, **kwargs)
+
+    monkeypatch.setattr(publish, "git", read)
+    rows = {row["checkout"]: row for row in publish.inventory(root)}
+    assert reads and str(child) in rows
+    assert rows[str(root)]["branches"] == [f"{tip} main"]
+    if when == "stable":
+        assert str(other) in rows and rows[str(root)]["local_status"]
+    else:
+        assert when in reads
+        assert rows[str(root)]["local_status"] is None
+        assert str(other) not in rows
+        assert {"local_status", "submodules"} <= set(rows[str(root)]["unavailable"])
+
+
+@pytest.mark.parametrize("advance", [False, True])
+def test_status_and_deleted_child_refer_to_the_same_primary_revision(tmp_path, monkeypatch, advance):
+    project, _, _ = make_repo(tmp_path, "project")
+    child, _, child_tip = make_repo(project, "lean")
+    run(project, "update-index", "--add", "--cacheinfo", "160000", child_tip, "lean")
+    run(project, "commit", "-m", "track module")
+    first = run(project, "rev-parse", "HEAD")
+    run(project, "rm", "--cached", "--", "lean")
+    run(project, "commit", "-m", "finish removal")
+    second = run(project, "rev-parse", "HEAD")
+    run(project, "update-ref", "refs/heads/main", first, second)
+    git = publish.git
+
+    def finish_removal(repo, *args, **kwargs):
+        answer = git(repo, *args, **kwargs)
+        if advance and repo == project and args[0] == "status":
+            run(project, "update-ref", "refs/heads/main", second, first)
+        return answer
+
+    monkeypatch.setattr(publish, "git", finish_removal)
+    rows = {r["checkout"]: r for r in publish.inventory(project)}
+    assert run(project, "rev-parse", "HEAD") == (second if advance else first)
+    before = rows[str(project)]
+    assert before["branches"] == [f"{first} main"]
+    if advance:
+        assert before["local_status"] is None and "submodules" in before["unavailable"]
+    else:
+        assert before["local_status"] and "unavailable" not in before
+        assert rows[str(child)]["branches"] == [f"{child_tip} main"]
