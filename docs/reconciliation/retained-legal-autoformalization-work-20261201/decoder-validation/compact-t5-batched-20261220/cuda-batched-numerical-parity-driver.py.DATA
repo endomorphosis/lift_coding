@@ -1,0 +1,343 @@
+"""Compare fitted compact T5 CUDA logits at identical synthetic prefixes."""
+
+import argparse
+from collections import OrderedDict
+import gc
+from hashlib import sha256
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import traceback
+
+
+ROOT = Path(__file__).resolve().parent / "reviewed-batched-cuda-K64Lolp5"
+SOURCE = ROOT / "source"
+FIT_DIRECTORY = ROOT / "qualified-fit-portable-v2"
+FIT = FIT_DIRECTORY / "actual-v5-cuda-worker.json"
+ROLE = "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py"
+WORKER_SHA = "36cd86b05c79b0918871f95a10e182e76d4fe4a89fadc93a04388da07891c42a"
+FIT_BASE = "7c763cb75b10be8f320eac3680420f05d00fbff1"
+VENV = Path("/home/barberb/codex-recovery/2026-12-16/compact-reviewed-cuda-rebased-t1OvrM/compact-qualification-runtime-8WsDV7/venv")
+DEVICE_UUID = "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4"
+SCHEDULER = "/tmp/ipfs-datasets-resource-scheduler-1000.json"
+POLICY_SHA = "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661"
+BUDGET = 1024**3
+SAFETY = 2 * BUDGET
+SOURCE_LENGTHS = (265, 268, 301)
+TOTAL_TOKENS = (16, 9, 32)
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def pin(path, raw):
+    return {"path": str(path), "bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+
+
+def load_fitted_inputs(expected_fit_sha, report):
+    fit_raw = FIT.read_bytes()
+    require(sha256(fit_raw).hexdigest() == expected_fit_sha, "closed fit receipt digest differs")
+    fit = json.loads(fit_raw)
+    require(fit["status"] == "passed" and fit["lease_released"] is True
+            and fit["live_gpu_allocated_after_cleanup"] == 0 and fit["device_uuid"] == DEVICE_UUID
+            and fit["tested_worker_base"] == FIT_BASE and fit["fictional_fixture"] is True,
+            "fresh compact one-step fit did not close under the selected identity")
+    worker_path = SOURCE / ROLE
+    worker_pin = pin(worker_path, worker_path.read_bytes())
+    require(worker_pin["sha256"] == WORKER_SHA and fit["sources"][ROLE] == worker_pin,
+            "fit worker differs from frozen batched worker")
+    checked = {"fit": pin(FIT, fit_raw), "worker": worker_pin}
+
+    def read(name, reference):
+        path = Path(reference["path"])
+        require(path.resolve(strict=True).is_relative_to(FIT_DIRECTORY / "fixture"),
+                "fit input leaves the exact fixture")
+        raw = path.read_bytes()
+        checked[name] = pin(path, raw)
+        require(checked[name] == reference, f"fit {name} pin differs")
+        return raw
+
+    observed = fit["actual_one_step"]
+    job = json.loads(read("job", observed["job"]))
+    candidate = json.loads(read("candidate", observed["candidate"]))
+    read("fit_output_receipt", observed["receipt"])
+    require(candidate["progress"]["optimizer_steps"] == 1
+            and candidate["model_state"] == observed["model_checkpoint"]
+            and candidate["optimizer_state"] == observed["optimizer_checkpoint"]
+            and candidate["backend_identity"] == job["backend_identity"],
+            "fitted candidate and exact one-step checkpoint receipt disagree")
+    recipe_ref, config_ref = job["backend_artifacts"]
+    recipe = json.loads(read("recipe", recipe_ref))
+    config = json.loads(read("config", config_ref))
+    require(recipe["model_type"] == config["model_type"] == "t5"
+            and recipe["architecture"] == "encoder_decoder" and recipe["pretrained"] is False
+            and recipe["max_sequence_tokens"] == 4096 and config["d_model"] == 8
+            and config["vocab_size"] == 53529 and config["num_decoder_layers"] == 1,
+            "wrong compact model recipe")
+    checkpoint = read("model_checkpoint", observed["model_checkpoint"])
+    report["exact_inputs"] = checked
+    return config, candidate["backend_identity"]["backend_id"], checkpoint
+
+
+def load_model(torch, transformers, config_data, backend_id, checkpoint):
+    config = transformers.T5Config.from_dict(config_data)
+    config._attn_implementation = "eager"
+    state = torch.load(io.BytesIO(checkpoint), map_location="cpu", weights_only=True)
+    require(set(state) == {"schema", "configuration_sha256", "state", "state_metadata"}
+            and state["schema"] == "torch-reviewed-model-state/v2"
+            and backend_id.endswith(":" + state["configuration_sha256"]),
+            "bad checkpoint configuration identity")
+    model = transformers.T5ForConditionalGeneration(config).eval()
+    model.tie_weights()
+    weights = OrderedDict(state["state"])
+    weights._metadata = OrderedDict(state["state_metadata"])
+    require(all(torch.is_tensor(value) and value.device.type == "cpu" and value.dtype == torch.float32
+                for value in weights.values()), "unexpected saved tensor layout")
+    model.load_state_dict(weights, strict=True)
+    require(all(torch.equal(model.state_dict()[name], tensor) for name, tensor in weights.items()),
+            "strict CPU restoration differs from fitted tensors")
+    return model
+
+
+def measure(torch, worker, model, current, report):
+    from transformers.cache_utils import DynamicCache, DynamicLayer, EncoderDecoderCache
+    from transformers.modeling_outputs import BaseModelOutput
+
+    config = model.config
+    bos, eos, vocab = config.decoder_start_token_id, config.eos_token_id, config.vocab_size
+    require((bos, eos, config.pad_token_id) == (257, 0, 259), "unexpected compact special tokens")
+    device = next(model.parameters()).device
+    version_pins = {name: value._version for name, value in model.named_parameters()}
+
+    def seeded_ids(length, seed):
+        generator = torch.Generator(device="cpu").manual_seed(seed)
+        return torch.randint(260, vocab, (length,), generator=generator).tolist()
+
+    rows = [{"id": f"row-{i}", "unit_id": f"unit-{i}", "source_token_ids": seeded_ids(length, 2101 + i)}
+            for i, length in enumerate(SOURCE_LENGTHS)]
+    scripts = [[bos, *seeded_ids(total - 2, 8101 + i), eos] for i, total in enumerate(TOTAL_TOKENS)]
+    source_pins = [sha256(json.dumps(row["source_token_ids"], separators=(",", ":")).encode()).hexdigest()
+                   for row in rows]
+    configuration = {"model_config": config.to_dict(), "tokenizer": {
+        "vocab_size": vocab, "bos_token_id": bos, "eos_token_id": eos}}
+
+    def check_cache(output, cache, self_cache, cross_cache, source_width, position, rows=1):
+        require(output.past_key_values is cache and cache.self_attention_cache is self_cache
+                and cache.cross_attention_cache is cross_cache
+                and cache.is_updated == dict.fromkeys(range(config.num_decoder_layers), True),
+                "forward replaced the owned cache")
+        for state, width in ((self_cache, position), (cross_cache, source_width)):
+            require(state.offloading is False and len(state.layers) == config.num_decoder_layers,
+                    "cache layer roster differs")
+            for layer in state.layers:
+                require(type(layer) is DynamicLayer and layer.is_initialized is True
+                        and all(value.device == device and value.dtype == torch.float32
+                                and tuple(value.shape) == (rows, config.num_heads, width, config.d_kv)
+                                for value in (layer.keys, layer.values)), "cache tensor shape differs")
+
+    def peak():
+        torch.cuda.synchronize()
+        return {"allocated": torch.cuda.max_memory_allocated(), "reserved": torch.cuda.max_memory_reserved()}
+
+    singleton = {}
+    torch.cuda.reset_peak_memory_stats()
+    for index, (row, script) in enumerate(zip(rows, scripts, strict=True)):
+        source = torch.tensor([row["source_token_ids"]], dtype=torch.long, device=device)
+        mask = torch.ones_like(source)
+        encoder = None
+        self_cache, cross_cache = DynamicCache(), DynamicCache()
+        cache = EncoderDecoderCache(self_cache, cross_cache)
+        for position, token in enumerate(script[:-1], 1):
+            current()
+            arguments = {"input_ids": source} if encoder is None else {"encoder_outputs": encoder}
+            output = model(**arguments, attention_mask=mask, past_key_values=cache, use_cache=True,
+                           decoder_input_ids=torch.tensor([[token]], device=device))
+            current()
+            check_cache(output, cache, self_cache, cross_cache, source.shape[1], position)
+            if encoder is None:
+                encoder = BaseModelOutput(last_hidden_state=output.encoder_last_hidden_state)
+            require(output.encoder_last_hidden_state is encoder.last_hidden_state, "singleton encoder changed")
+            logits = output.logits[0, -1].detach().cpu()
+            require(tuple(logits.shape) == (vocab,) and bool(torch.isfinite(logits).all()), "singleton logits differ")
+            singleton[index, position] = logits
+        del output, arguments, encoder, source, mask, cache, self_cache, cross_cache
+    report["singleton_peak_bytes"] = peak()
+    torch.cuda.empty_cache()
+
+    order, comparisons, closed = [], [], []
+    padded_width = max(SOURCE_LENGTHS)
+
+    def compare_then_force(_, __, kwargs, output):
+        position = len(order) + 1
+        active = [index for index, script in enumerate(scripts) if position < len(script)]
+        require(kwargs["decoder_input_ids"].tolist() == [[scripts[index][position - 1]] for index in active]
+                and kwargs["attention_mask"].tolist() == [
+                    [1] * SOURCE_LENGTHS[index] + [0] * (padded_width - SOURCE_LENGTHS[index]) for index in active],
+                "batched prefixes, padding, or lane order differ")
+        if position == 1:
+            require(kwargs["input_ids"].tolist() == [
+                rows[index]["source_token_ids"] + [config.pad_token_id] * (padded_width - SOURCE_LENGTHS[index])
+                for index in active], "batch did not consume exact padded source IDs")
+        observed = output.logits[:, -1].detach().cpu()
+        require(tuple(observed.shape) == (len(active), vocab) and bool(torch.isfinite(observed).all()),
+                "batched raw logits differ in shape or finiteness")
+        order.append(active)
+        for lane, index in enumerate(active):
+            expected, actual = singleton.pop((index, position)), observed[lane]
+            top = expected.topk(2).values
+            comparisons.append({"row": index, "prefix_tokens": position,
+                                "singleton_argmax": int(expected.argmax()), "batch_argmax": int(actual.argmax()),
+                                "singleton_top_two_margin": float(top[0] - top[1]),
+                                "max_abs_logit_delta": float((expected - actual).abs().max()),
+                                "bitwise_equal_logits": torch.equal(expected.view(torch.int32), actual.view(torch.int32))})
+        # Raw logits are already captured. Force the shared next input so even
+        # a raw argmax mismatch cannot change later comparison prefixes.
+        output.logits.zero_()
+        for lane, index in enumerate(active):
+            output.logits[lane, 0, scripts[index][position]] = 1
+
+    def observe_eos(row, source_pin, sequence):
+        index = next(index for index, offered in enumerate(rows) if offered is row)
+        require(source_pin == source_pins[index] and sequence == scripts[index], "EOS mapped to wrong row")
+        closed.append(index)
+        return "synthetic_eos", "abstained", None, None
+
+    torch.cuda.reset_peak_memory_stats()
+    hook = model.register_forward_hook(compare_then_force, with_kwargs=True)
+    try:
+        results = worker._generate_compact_t5_active_rows(
+            model, rows, source_pins, configuration=configuration, max_output_tokens=max(TOTAL_TOKENS),
+            current=current, complete_output=observe_eos, check_cache=check_cache)
+    finally:
+        hook.remove()
+    report["batch_peak_bytes"] = peak()
+    report.update(active_lane_order=order, eos_close_order=closed, comparisons=comparisons,
+                  matched_argmax=sum(case["singleton_argmax"] == case["batch_argmax"] for case in comparisons),
+                  max_abs_logit_delta=max(case["max_abs_logit_delta"] for case in comparisons))
+    require(not singleton and len(comparisons) == sum(total - 1 for total in TOTAL_TOKENS)
+            and closed == [1, 0, 2] and [result["id"] for result in results] == [row["id"] for row in rows]
+            and [result["generated_token_ids"] for result in results] == scripts,
+            "active-row replay failed exact prefix or ordered EOS closure")
+    require(version_pins == {name: value._version for name, value in model.named_parameters()}, "model tensor changed")
+    require(report["matched_argmax"] == len(comparisons), "CUDA singleton and batch raw argmax differ")
+
+
+def run(torch, transformers, worker, lease, budget, admit_cuda_device, inputs, report):
+    require(not lease.cancelled and not lease.released, "evaluation lease is closed")
+    observed_uuid = str(torch.cuda.get_device_properties(0).uuid).lower().removeprefix("gpu-")
+    require(observed_uuid == DEVICE_UUID.removeprefix("GPU-"), "wrong physical CUDA device")
+    report["allocator_before"] = admit_cuda_device(0, budget_bytes=BUDGET, safety_bytes=SAFETY, torch_module=torch)
+    fraction = report["allocator_before"]["allocator_fraction"]
+    token = budget.open_token
+    guard_calls = 0
+
+    def current():
+        nonlocal guard_calls
+        require(not lease.cancelled and not lease.released and budget.open_token is token and token is not None
+                and budget.budget_bytes == BUDGET and budget.safety_bytes == SAFETY,
+                "existing lease or device budget changed")
+        budget.check()
+        require(torch.cuda.get_per_process_memory_fraction(0) == fraction, "CUDA allocator fraction changed")
+        guard_calls += 1
+
+    current()
+    model = load_model(torch, transformers, *inputs).to(device="cuda:0", dtype=torch.float32)
+    try:
+        current()
+        with torch.no_grad():
+            measure(torch, worker, model, current, report)
+        current()
+    finally:
+        del model
+        report["live_guard_calls"] = guard_calls
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fit-sha256", required=True, help="Independent digest of the closed fresh exact fit receipt")
+    parser.add_argument("--output", required=True, type=Path, help="New separate parity receipt path")
+    args = parser.parse_args()
+    require(Path(sys.prefix) == VENV and Path(sys.executable).parent.parent == VENV, "wrong selected interpreter")
+    require(os.environ.get("CUDA_VISIBLE_DEVICES") == DEVICE_UUID
+            and os.environ.get("CUBLAS_WORKSPACE_CONFIG") == ":4096:8"
+            and os.environ.get("HF_HUB_OFFLINE") == os.environ.get("TRANSFORMERS_OFFLINE") == "1",
+            "fixed device, deterministic CUDA workspace and offline mode are required")
+    require(not args.output.exists() and args.output.parent.is_dir(), "use a new receipt in an existing directory")
+    sys.path.insert(0, str(SOURCE))
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_training_worker as worker
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer.existing_resource_scheduler import open_existing_scheduler
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legacy_span_campaign_resources import CudaDeviceBudget, admit_cuda_device
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler import ResourceLane
+    import torch
+    import transformers
+
+    report = {"schema": "compact-t5-cuda-batched-fixed-prefix-parity/v1", "status": "failed",
+              "scope": "synthetic token IDs with a retained fictional-fixture fit", "training_performed": False,
+              "source_access": False, "legal_admission": False, "production_replay_performed": False,
+              "source_lengths": SOURCE_LENGTHS, "token_budgets_include_bos_eos": TOTAL_TOKENS,
+              "device_uuid": DEVICE_UUID, "torch": str(torch.__version__), "transformers": transformers.__version__,
+              "existing_scheduler_policy_sha256": POLICY_SHA}
+    lease = None
+    budget = None
+    try:
+        require(Path(worker.__file__) == SOURCE / ROLE, "wrong imported worker")
+        inputs = load_fitted_inputs(args.fit_sha256, report)
+        require(not torch.cuda.is_initialized(), "pre-admission CUDA context already initialized")
+        torch.set_num_threads(1)
+        torch.set_num_interop_threads(1)
+        torch.use_deterministic_algorithms(True)
+        owner = open_existing_scheduler(SCHEDULER, POLICY_SHA)
+        lease = owner.acquire(ResourceLane.SNAPSHOT_EVALUATION, cpu_slots=1, memory_mb=4096,
+                              gpu_memory_mb=1024, unified_memory_mb=5120, requires_gpu=True, timeout=25,
+                              request_id="compact-v12-fitted-batched-fixed-prefix-parity")
+        report["lease"] = lease.to_dict()
+        budget = CudaDeviceBudget(FIT_DIRECTORY, device=0, budget_bytes=BUDGET, safety_bytes=SAFETY)
+        with budget:
+            try:
+                run(torch, transformers, worker, lease, budget, admit_cuda_device, inputs, report)
+            except BaseException as error:
+                traceback.clear_frames(error.__traceback__)
+                raise
+            finally:
+                gc.collect()
+                torch.cuda.synchronize()
+                if hasattr(torch._C, "_cuda_clearCublasWorkspaces"):
+                    torch._C._cuda_clearCublasWorkspaces()
+                torch.cuda.empty_cache()
+                torch.cuda.synchronize()
+                report["live_gpu_allocated_after_cleanup"] = torch.cuda.memory_allocated()
+        require(report["live_gpu_allocated_after_cleanup"] == 0, "live CUDA allocation remains")
+        for reference in report["exact_inputs"].values():
+            path = Path(reference["path"])
+            require(pin(path, path.read_bytes()) == reference, "exact fit or worker bytes changed during parity check")
+        report["status"] = "passed"
+    except BaseException as error:
+        report["error"] = {"type": type(error).__name__, "message": str(error)}
+        if isinstance(getattr(error, "observation", None), dict):
+            report["terminal_cuda_observation"] = error.observation
+        raise
+    finally:
+        report["device_budget_closed"] = budget is None or budget.open_token is None
+        try:
+            if lease is not None:
+                lease.release()
+                report["lease_released"] = lease.released
+                require(lease.released, "evaluation lease failed to release")
+        except BaseException as error:
+            report["status"] = "failed"
+            report["lease_cleanup_error"] = {"type": type(error).__name__, "message": str(error)}
+            raise
+        finally:
+            with args.output.open("x", encoding="utf-8") as stream:
+                json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
+                stream.write("\n")
+            print(args.output, flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,90 @@
+{
+  "base": "9e1aae298562165544a6ea8166b79d83cf2e1f8a",
+  "green": {
+    "cases": 60,
+    "executed_roles": {
+      "bytes": 2952,
+      "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/green-role-execution-observations.txt",
+      "sha256": "81c10c3b56646cdebfd052fa989ba3993a1ff1c930494e819338446df7e484f8"
+    },
+    "log": {
+      "bytes": 808,
+      "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/green.log",
+      "sha256": "d4f7fe42697f0f8e861cec5cd29de3a2318a8a849550c7b65ab96bd960dd6a8b"
+    },
+    "outcomes": {
+      "error": 0,
+      "failure": 0,
+      "skipped": 0
+    },
+    "process_exit": 0,
+    "report": {
+      "bytes": 45395,
+      "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/green.xml",
+      "sha256": "a703565f6d6df41362ba3c164bcf6635ad55aff708e5f3efbab863f99f2ba3f4"
+    }
+  },
+  "isolated_socket_fixture_only": true,
+  "patch": {
+    "bytes": 3543,
+    "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/callback-closing-deadline.patch",
+    "sha256": "0f3d397234697fb19fe0e973847ca20e874b956a383c2aa1bda48d415dff135c"
+  },
+  "paths": [
+    {
+      "after": {
+        "bytes": 42918,
+        "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py",
+        "sha256": "d6d479daed2fb1d04706fce074be58f96c316bd306536216a7895d8169f00083"
+      },
+      "before": {
+        "bytes": 42741,
+        "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/base/autoencoder_campaign_process.py",
+        "sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135"
+      },
+      "relative": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py"
+    },
+    {
+      "after": {
+        "bytes": 98814,
+        "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/source/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py",
+        "sha256": "67b0ce89fa4e78c7ae838edc5c2585044ddf0981842594a47708708ab740ae63"
+      },
+      "before": {
+        "bytes": 97959,
+        "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/base/test_autoencoder_campaign_process.py",
+        "sha256": "6cc94abe8719f3547d8f102a6fd1a346e5592098defb89aa6bc5ecd4920bf8ef"
+      },
+      "relative": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py"
+    }
+  ],
+  "private_head": "79cf521afc1455912357c40934bbdcde40371bc5",
+  "private_store": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/private.git",
+  "published": false,
+  "red": {
+    "cases": 1,
+    "executed_roles": {
+      "bytes": 1477,
+      "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/red-role-execution-observations.txt",
+      "sha256": "3802bfe9ed39962d3269b82beab3c3bf679ea3ce2fac58acdbd420f68301dfde"
+    },
+    "log": {
+      "bytes": 2110,
+      "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/red.log",
+      "sha256": "4df3173fcd3acad4dd8f5e9452e80e29bd776ab109696375aac9b5537a706d00"
+    },
+    "outcomes": {
+      "error": 0,
+      "failure": 1,
+      "skipped": 0
+    },
+    "process_exit": 1,
+    "report": {
+      "bytes": 1639,
+      "path": "/home/barberb/codex-recovery/2026-12-16/cuda-callback-closing-deadline-7SqJjezR/red.xml",
+      "sha256": "29d6149a4375b2a498e0f03ad8f2cb7d4d4b0f71d44a8e5a33e7772106201a58"
+    }
+  },
+  "source_gpu_qualified": false,
+  "tree": "35440d664f01187b29cb9927c9c54fc49465e83a"
+}

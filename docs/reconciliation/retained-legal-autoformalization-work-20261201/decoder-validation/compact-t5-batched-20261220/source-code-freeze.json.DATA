@@ -1,0 +1,43 @@
+{
+  "commit": "7c763cb75b10be8f320eac3680420f05d00fbff1",
+  "parent": "3cbf8944108ce6ed8d1a2390129deab00add3185",
+  "peer_paths_preserved": [
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md",
+    "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md",
+    "ipfs_datasets_py/logic/autoformal/uscode_proof_feedback.py",
+    "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py",
+    "tests/unit/logic/autoformal/test_uscode_proof_feedback.py",
+    "tests/unit/logic/autoformal/test_uscode_roundtrip.py"
+  ],
+  "physical_launch_selected": false,
+  "posts": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py": {
+      "bytes": 42918,
+      "git_blob": "39f25f4d9cabfb66155a15d91bad66299eb13411",
+      "sha256": "d6d479daed2fb1d04706fce074be58f96c316bd306536216a7895d8169f00083"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "bytes": 720238,
+      "git_blob": "324553cfd8d463d4e89a7109b4cd8197aaf4444e",
+      "sha256": "36cd86b05c79b0918871f95a10e182e76d4fe4a89fadc93a04388da07891c42a"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py": {
+      "bytes": 98814,
+      "git_blob": "5b6948cb651ffeb3532a52565fa6131fde420228",
+      "sha256": "67b0ce89fa4e78c7ae838edc5c2585044ddf0981842594a47708708ab740ae63"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py": {
+      "bytes": 591404,
+      "git_blob": "498a34aea94a106562a7229b6f6a1b554e35ff83",
+      "sha256": "c51950035e6abe1ce37ea2324ed02615cb6ea610a3ed176234cba0f17b693589"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": {
+      "bytes": 1357057,
+      "git_blob": "77c1150cce0f2f9920cae05be620691ce7ae8ebd",
+      "sha256": "7e203dfe7f751860cab44dc4588e99ccd41d56d2fde019d68031721b4ed49013"
+    }
+  },
+  "published": false,
+  "tree": "5ec93e00eee345c0d1a0dc4a4634711d9e23490e"
+}

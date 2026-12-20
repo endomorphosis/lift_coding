@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.373" timestamp="2026-12-20T06:06:03.985480+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_parent_callback_classifies_deadline_crossed_during_closing_source_check" time="0.005"><failure message="ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_campaign_process.CampaignProcessError: original reviewed callback parent custody changed after local checks">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py:813: in test_reviewed_parent_callback_classifies_deadline_crossed_during_closing_source_check
+    channel.server.poll()
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py:754: in poll
+    self._original_current()
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py:650: in _original_current
+    self._guard_parent()
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py:638: in _guard_parent
+    _require(self._creator == (os.getpid(), threading.get_ident()) and time.monotonic() &lt; self._deadline
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py:52: in _require
+    raise CampaignProcessError(message)
+E   ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_campaign_process.CampaignProcessError: original reviewed callback parent custody changed after local checks</failure></testcase></testsuite></testsuites>
