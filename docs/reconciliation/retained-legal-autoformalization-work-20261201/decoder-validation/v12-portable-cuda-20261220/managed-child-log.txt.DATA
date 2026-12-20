@@ -1,0 +1,22 @@
+reviewed evaluation worker failed: CudaHeadroomPressure: insufficient observed CUDA memory headroom
+Traceback (most recent call last):
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py", line 645, in <module>
+    reviewed_exit = _reviewed_evaluation_main(sys.argv[2:])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py", line 634, in _reviewed_evaluation_main
+    _execute_reviewed_evaluation_request(reference, parent_client=client, cuda_budget=budget,
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py", line 2696, in _execute_reviewed_evaluation_request
+    return _execute_bound_evaluation_request(reference, request_raw, request,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py", line 3036, in _execute_bound_evaluation_request
+    artifact = producer.evaluate(compiler_commit=request["compiler_commit"],
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py", line 6227, in evaluate
+    current(replay=True, full_files=True)
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py", line 5944, in current
+    runtime.execution_guard()
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py", line 6743, in cuda_execution_guard
+    _cuda_device_budget.check()
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legacy_span_campaign_resources.py", line 204, in check
+    raise error
+ipfs_datasets_py.optimizers.logic_theorem_optimizer.legacy_span_campaign_resources.CudaHeadroomPressure: insufficient observed CUDA memory headroom

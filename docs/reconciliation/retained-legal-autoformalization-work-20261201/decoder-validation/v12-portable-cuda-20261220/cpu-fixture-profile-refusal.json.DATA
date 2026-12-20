@@ -1,0 +1,32 @@
+{
+  "authoritative_statutory_admission": false,
+  "cpu_preparation_before_gpu": true,
+  "cpu_preparation_lease": {
+    "acquired_at": 1797736083.0466053,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 0,
+    "lane": "snapshot_evaluation",
+    "lease_id": "c65bbb9d1ccd420a87a0f3901cb95de3",
+    "memory_mb": 4096,
+    "owner_pid": 3279451,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": false,
+    "unified_memory_mb": 0,
+    "wait_seconds": 1.4081597328186035e-06
+  },
+  "cpu_preparation_lease_released": true,
+  "device_uuid": "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4",
+  "error": {
+    "message": "",
+    "type": "AssertionError"
+  },
+  "fictional_fixture": true,
+  "managed_v12_subprocess": false,
+  "schema": "compact-v5-cuda-exact-profile-fixture/v1",
+  "status": "failed",
+  "tested_worker_base": "3ca3a20f4a2957bc9daf6c322863ed77ddcfac15",
+  "torch": "2.13.0+cu130"
+}

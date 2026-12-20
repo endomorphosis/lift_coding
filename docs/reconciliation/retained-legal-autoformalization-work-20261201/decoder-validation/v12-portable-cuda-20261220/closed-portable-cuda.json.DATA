@@ -1,0 +1,84 @@
+{
+  "capacity": {
+    "bytes": 1260,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/full-typed-target-token-capacity.json",
+    "sha256": "027361a93ea87170ae5101bf5b9b5fe5716fcec7c3a49f5593155961e12da123"
+  },
+  "cuda_lease_released": true,
+  "cuda_own_sample_peak_process_memory_mib": 1204,
+  "fit": {
+    "bytes": 14548,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/qualified-fit-portable-v2/actual-v5-cuda-worker.json",
+    "sha256": "7d5b792fd335671e8ab77a50399b55de0af1e35a3e060874baccd2e4ce0edefd"
+  },
+  "fit_device": "NVIDIA GB10",
+  "fit_live_gpu_bytes_after_cleanup": 0,
+  "fit_peak_allocator_bytes": 956154880,
+  "fit_update_seconds": 209.42585577792488,
+  "fixture_only": true,
+  "headroom_refusal_phase": "final guarded replay in producer evaluation",
+  "heldout_reference_token_counts": [
+    917,
+    1070,
+    1319
+  ],
+  "hub": {
+    "bytes": 1778,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/qualified-fit-portable-v2/actual-hub-anonymous-byte-readback.json",
+    "sha256": "03da8244e393593519adb37dfc3aaace6d39240202a797363a6f2847d24cc01f"
+  },
+  "hub_revision": "243758db2782f7dd1ae0733c5999c8373f7903d7",
+  "hub_verified_artifact_count": 7,
+  "managed": {
+    "bytes": 5396,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/actual-cuda-5BKEQSDz/actual-managed-v12-cuda.json",
+    "sha256": "cea720d19e88d211d698f3ef14f8543c9ff82190d0176dece29ee41b48fdb58d"
+  },
+  "managed_generation": null,
+  "managed_status": "failed",
+  "managed_terminal_error": {
+    "message": "reviewed child callback endpoint closed",
+    "type": "EOFError"
+  },
+  "managed_terminal_returncode": 1,
+  "reference_targets_used_for_generation": false,
+  "role_callbacks": null,
+  "runtime_cuda": "13.0",
+  "schema": "v12-portable-fixture-cuda-hardware-closeout/v1",
+  "scored_rows_committed": 0,
+  "selected_max_decoded_tokens": 1536,
+  "statutory_review_or_model_quality_qualified": false,
+  "terminal_child_cause": "CudaHeadroomPressure",
+  "terminal_child_cleanup": {
+    "bytes": 435,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/actual-cuda-5BKEQSDz/attempt/reviewed-failure.json",
+    "sha256": "ae92d2812586b0e20cf9a14df3d15c1ff16dda2ff4ea530872c57c3742221e05"
+  },
+  "terminal_child_log": {
+    "bytes": 2945,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/actual-cuda-5BKEQSDz/attempt/reviewed-worker.log",
+    "sha256": "d9ab3142f944435ca1a9a901ad1755f6308b0d7740c5db76b11facfdee3876d5"
+  },
+  "terminal_child_scope": {
+    "completed": false,
+    "failure_kind": "error",
+    "original_child_identity": {
+      "birth": "121369265",
+      "pid": 3288152
+    },
+    "original_child_returncode": -15,
+    "original_child_run_released": true,
+    "original_child_waited": true,
+    "original_owner_reservation_id": "5b5a35b840fb426b991a74bf396f773d",
+    "request_sha256": "4c58f274013f90ee032ca62ff0bcafeffba190de0e6d7315382b2549db8b9746",
+    "resource_release_performed": false,
+    "schema": "reviewed-source-evaluation-failure/v1"
+  },
+  "transport": {
+    "bytes": 1473,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/actual-cuda-5BKEQSDz/transport-capacity-observation.json",
+    "sha256": "10d02207fcf200f0d987abadb4aa044b95852e2cdbc74808ee1eb45ad902d14a"
+  },
+  "transport_packed_bytes": 1340396,
+  "transport_raw_bytes": 12209229
+}
