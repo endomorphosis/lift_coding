@@ -1,0 +1,2164 @@
+{
+  "base": "bdbb02018ac47853767e6d0a57c72e15299cd20c",
+  "observed_execution_roles": {
+    "__init__.py": {
+      "base_git_blob": "f193dac78f8856b9144978fe4ba0f07ffc6fe19c",
+      "bytes": 478,
+      "git_blob": "f193dac78f8856b9144978fe4ba0f07ffc6fe19c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/__init__.py",
+      "sha256": "bd518ec0f37a0a5c4c0b35e7cf36504716a1fe4dbe4f0a803629a965a9fdeeb1"
+    },
+    "ipfs_datasets_py/__init__.py": {
+      "base_git_blob": "7d8b29b674206355ec12a84f69920a819338e43c",
+      "bytes": 56829,
+      "git_blob": "7d8b29b674206355ec12a84f69920a819338e43c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/__init__.py",
+      "sha256": "f258f8eada774251feacd8e2ee2048efe56c89a8ee88efd50e4271ea41d43dc9"
+    },
+    "ipfs_datasets_py/_router_alias.py": {
+      "base_git_blob": "e1928ca99caee4099d513422d9efba57448d5f17",
+      "bytes": 1775,
+      "git_blob": "e1928ca99caee4099d513422d9efba57448d5f17",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/_router_alias.py",
+      "sha256": "908ecfb1abdb38edbe8da2b3efd89eec88594d97acfd7cb54518ff7ea2b23e20"
+    },
+    "ipfs_datasets_py/duckdb_control/contracts.py": {
+      "base_git_blob": "aa8b7b9636bbae9cd239b94288481ab508afca63",
+      "bytes": 19957,
+      "git_blob": "aa8b7b9636bbae9cd239b94288481ab508afca63",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/duckdb_control/contracts.py",
+      "sha256": "7ef4df9216ecaef4a415afffbb353b9b091120a4faaf702d3c243d43ceb6c199"
+    },
+    "ipfs_datasets_py/ipfs_backend_router.py": {
+      "base_git_blob": "99e0217a261e86fdc38298ea181960bedafbd9b5",
+      "bytes": 35292,
+      "git_blob": "99e0217a261e86fdc38298ea181960bedafbd9b5",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/ipfs_backend_router.py",
+      "sha256": "d57898ceb7a5be0d8776f81ecb08cf96144afa03f55090d5f33b41baed3e8b0d"
+    },
+    "ipfs_datasets_py/knowledge_graphs/__init__.py": {
+      "base_git_blob": "27f7bd6a146b4318cc81fe3a566bcebaee6a2c95",
+      "bytes": 5599,
+      "git_blob": "27f7bd6a146b4318cc81fe3a566bcebaee6a2c95",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/__init__.py",
+      "sha256": "2feb7846ba7553b2fd70fe0c45f1197648a7579e4aba006b42abeb40b3821962"
+    },
+    "ipfs_datasets_py/knowledge_graphs/catalog/__init__.py": {
+      "base_git_blob": "e36d574bc237592055e579a64c2b4d6d6c4ac48e",
+      "bytes": 1425,
+      "git_blob": "e36d574bc237592055e579a64c2b4d6d6c4ac48e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/catalog/__init__.py",
+      "sha256": "f9bb5f9909fab746dbb6eaaa2b1f972e58f3326045e053d80b7e020f92fe7d9f"
+    },
+    "ipfs_datasets_py/knowledge_graphs/catalog/errors.py": {
+      "base_git_blob": "aff7717850d82e0ec5ce7175d2bb815e459370d4",
+      "bytes": 2346,
+      "git_blob": "aff7717850d82e0ec5ce7175d2bb815e459370d4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/catalog/errors.py",
+      "sha256": "e9feda97e0707adfd86813196999d35566e3a8df3ea9d173b05279ee70ffdfb8"
+    },
+    "ipfs_datasets_py/knowledge_graphs/catalog/identity.py": {
+      "base_git_blob": "bb21edb383d8f6a0a5c42b0d3791480a80d122a0",
+      "bytes": 7979,
+      "git_blob": "bb21edb383d8f6a0a5c42b0d3791480a80d122a0",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/catalog/identity.py",
+      "sha256": "f69eafb552119dafddcc480f0585908109384dd1cb5af466c96aa519469b5fdd"
+    },
+    "ipfs_datasets_py/knowledge_graphs/catalog/models.py": {
+      "base_git_blob": "5880aa10e4e47537d8c2cb90eb80aa14397696d7",
+      "bytes": 5334,
+      "git_blob": "5880aa10e4e47537d8c2cb90eb80aa14397696d7",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/catalog/models.py",
+      "sha256": "611288f526498f09cb34f94ca654c1ace465363b0327dba719bf007e6c0c08bb"
+    },
+    "ipfs_datasets_py/knowledge_graphs/catalog/store.py": {
+      "base_git_blob": "d28650634a3e82af164b0eecb729f38fc4125284",
+      "bytes": 221208,
+      "git_blob": "d28650634a3e82af164b0eecb729f38fc4125284",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/catalog/store.py",
+      "sha256": "fb651020b22b498285b67718c8d2b5f118e93a4ac200689ee724f170e1326ee3"
+    },
+    "ipfs_datasets_py/knowledge_graphs/client.py": {
+      "base_git_blob": "c514db2d7c7c85f32cb20f3ea993c6d382bd1164",
+      "bytes": 45777,
+      "git_blob": "c514db2d7c7c85f32cb20f3ea993c6d382bd1164",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/client.py",
+      "sha256": "b3d48396bab377366a5d1561bb5aca84eebbd324e1824dcb1022d6cbb95a8af0"
+    },
+    "ipfs_datasets_py/knowledge_graphs/exceptions.py": {
+      "base_git_blob": "7857d4a9baa19ea5390ac6c26631f2dc6f96863c",
+      "bytes": 8450,
+      "git_blob": "7857d4a9baa19ea5390ac6c26631f2dc6f96863c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/exceptions.py",
+      "sha256": "16554fb9f9c59a91f049522ecfcb903014f147df796085bf62d7b77fb9843c41"
+    },
+    "ipfs_datasets_py/knowledge_graphs/migration/__init__.py": {
+      "base_git_blob": "35477fa3eef88a48fe9c44881db6680a06a79455",
+      "bytes": 1892,
+      "git_blob": "35477fa3eef88a48fe9c44881db6680a06a79455",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/migration/__init__.py",
+      "sha256": "f5c4fffafeeefffedef36d354cd7e29a1e4b3abbc846930bb419f5b2e5ad1b44"
+    },
+    "ipfs_datasets_py/knowledge_graphs/migration/formats.py": {
+      "base_git_blob": "a2dd3d1658e8c08bb54a1b1b973703c2af07294a",
+      "bytes": 37281,
+      "git_blob": "a2dd3d1658e8c08bb54a1b1b973703c2af07294a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/migration/formats.py",
+      "sha256": "fa34c6fbea7ea046d6e1aa5d8e17bd29a0be16edfa368ee4b472a58ad69b6d71"
+    },
+    "ipfs_datasets_py/knowledge_graphs/migration/integrity_verifier.py": {
+      "base_git_blob": "3411a821dd3233b44b65c1208a9e274875ec50b4",
+      "bytes": 7519,
+      "git_blob": "3411a821dd3233b44b65c1208a9e274875ec50b4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/migration/integrity_verifier.py",
+      "sha256": "d190f9645ab3fcdb6e3a90cdb83e16a48af868cc8af0b200df1b787bdac3d346"
+    },
+    "ipfs_datasets_py/knowledge_graphs/migration/ipfs_importer.py": {
+      "base_git_blob": "19a6b68eee3d30df2046accbd4072bf636e23f58",
+      "bytes": 15381,
+      "git_blob": "19a6b68eee3d30df2046accbd4072bf636e23f58",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/migration/ipfs_importer.py",
+      "sha256": "31ed72edaddc86ef508e1c3383336888f78408d49eeab70c3ebf0f899809dd4a"
+    },
+    "ipfs_datasets_py/knowledge_graphs/migration/neo4j_exporter.py": {
+      "base_git_blob": "6cec4be41802e2aa8c21fee43bece61b21f3266f",
+      "bytes": 14421,
+      "git_blob": "6cec4be41802e2aa8c21fee43bece61b21f3266f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/migration/neo4j_exporter.py",
+      "sha256": "ab684814ec07462f2f0be6f34c18831d3b011818f3072008f93d36d126192ae7"
+    },
+    "ipfs_datasets_py/knowledge_graphs/migration/schema_checker.py": {
+      "base_git_blob": "c4ad2efb8fc284f767d8c01655b0a3d2367bcbb0",
+      "bytes": 6098,
+      "git_blob": "c4ad2efb8fc284f767d8c01655b0a3d2367bcbb0",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/migration/schema_checker.py",
+      "sha256": "3cfad6af560f87a7bf5fb03c19511662c5f0a0a5b3ec8abd62f666bcb2333943"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/__init__.py": {
+      "base_git_blob": "302d02b05edb0d7ce31264ad8f5f6d889336a25f",
+      "bytes": 2094,
+      "git_blob": "302d02b05edb0d7ce31264ad8f5f6d889336a25f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/__init__.py",
+      "sha256": "7e7684a342d5713079ffc5134776a2f27ea88d5e72d8885ef2477db4f6bd854d"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/bookmarks.py": {
+      "base_git_blob": "3d00134a5f6b4f9b12fa2379bf5095a0b788ac4a",
+      "bytes": 6989,
+      "git_blob": "3d00134a5f6b4f9b12fa2379bf5095a0b788ac4a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/bookmarks.py",
+      "sha256": "99fdc2e20a7d4918d86340ff2141306a8af1da4ffce1dff5ad1bda959977b6c6"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/connection_pool.py": {
+      "base_git_blob": "a3ac457aa94b609d4ba443646a73240b5fe10a19",
+      "bytes": 10001,
+      "git_blob": "a3ac457aa94b609d4ba443646a73240b5fe10a19",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/connection_pool.py",
+      "sha256": "65e3a1735323b5f1906438f3392e3cebed0fe92b9e55383983c067e354789dd6"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/driver.py": {
+      "base_git_blob": "4c4021f3e3ce98f9e902f7813c852ee38f822fad",
+      "bytes": 12302,
+      "git_blob": "4c4021f3e3ce98f9e902f7813c852ee38f822fad",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/driver.py",
+      "sha256": "96788898142e2df5078e82e7a79ce65a7b5be665362d16550365690d75f070a5"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/legal_ir_projection.py": {
+      "base_git_blob": "bfc8d68a3f66afe2219d684f414057cfd6e5cf47",
+      "bytes": 52604,
+      "git_blob": "bfc8d68a3f66afe2219d684f414057cfd6e5cf47",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/legal_ir_projection.py",
+      "sha256": "46aef69ebaf89bc50ff3f2cd5858326a1d258d8a4c9a6edfc80e24126a4da4f8"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/result.py": {
+      "base_git_blob": "0f53acbbaf3d847da87232cdb171034ea4dea0fd",
+      "bytes": 8155,
+      "git_blob": "0f53acbbaf3d847da87232cdb171034ea4dea0fd",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/result.py",
+      "sha256": "0aaa5e0090d0f69b9aa449159f6d6396860250e9060d555c958ef1feec08a100"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/session.py": {
+      "base_git_blob": "dd9638fb3ac144e442f3d5e5b6763b9b38d206cc",
+      "bytes": 12862,
+      "git_blob": "dd9638fb3ac144e442f3d5e5b6763b9b38d206cc",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/session.py",
+      "sha256": "acf2895c267e875c766ea3d608a857d4e95ee3aaedc18ca15f585e9edad671e6"
+    },
+    "ipfs_datasets_py/knowledge_graphs/neo4j_compat/types.py": {
+      "base_git_blob": "b936729b70584abb0cc0dfb51eb8c126ed04777f",
+      "bytes": 8206,
+      "git_blob": "b936729b70584abb0cc0dfb51eb8c126ed04777f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/neo4j_compat/types.py",
+      "sha256": "a6f684c97638f6171c6be66e58bf9ae5ba93942402258a295df9441821016390"
+    },
+    "ipfs_datasets_py/knowledge_graphs/service.py": {
+      "base_git_blob": "3b21ebfa3ea9961fc293e44d9d5488c5571b42e4",
+      "bytes": 95743,
+      "git_blob": "3b21ebfa3ea9961fc293e44d9d5488c5571b42e4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/service.py",
+      "sha256": "9faa35ea98f945e07005380787e492de61f3fe52540bc53b92befbdae3b01786"
+    },
+    "ipfs_datasets_py/knowledge_graphs/storage/__init__.py": {
+      "base_git_blob": "e6b0bb8f6f9c972377d40035539e1d16d24b2197",
+      "bytes": 2895,
+      "git_blob": "e6b0bb8f6f9c972377d40035539e1d16d24b2197",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/storage/__init__.py",
+      "sha256": "9e879fff3d1e410702e70bfc9e18806a34663bf83bf1172f2a2d199a4e827494"
+    },
+    "ipfs_datasets_py/knowledge_graphs/storage/ipld_backend.py": {
+      "base_git_blob": "b22d73f6b81c1f59202ccac7e92fe993d502e070",
+      "bytes": 16623,
+      "git_blob": "b22d73f6b81c1f59202ccac7e92fe993d502e070",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/storage/ipld_backend.py",
+      "sha256": "ff7216e504eb14dff879cfe38aaf2c375e50cd3d75dae298aa65298d69e7d7c7"
+    },
+    "ipfs_datasets_py/knowledge_graphs/storage/types.py": {
+      "base_git_blob": "86dbcea324ed3363b25c1cd1858037e29fb72fd8",
+      "bytes": 9224,
+      "git_blob": "86dbcea324ed3363b25c1cd1858037e29fb72fd8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/knowledge_graphs/storage/types.py",
+      "sha256": "80c27753e75a1d4c1996546f3c92b3ffba483a1cc169138d63b032a1191966a9"
+    },
+    "ipfs_datasets_py/llm_router.py": {
+      "base_git_blob": "54823f8f3954846eff51ed3a3c211b43104d0433",
+      "bytes": 446,
+      "git_blob": "54823f8f3954846eff51ed3a3c211b43104d0433",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/llm_router.py",
+      "sha256": "6391921f2e80eafd77b3cdbb94115e2cb97fb09a88aa2493c177c23b8cbe6103"
+    },
+    "ipfs_datasets_py/logic/__init__.py": {
+      "base_git_blob": "950f95b6c859021bbd76326adcf602bdd4d19482",
+      "bytes": 4434,
+      "git_blob": "950f95b6c859021bbd76326adcf602bdd4d19482",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/__init__.py",
+      "sha256": "f25a9702ddc282092dbae1bc1731afdcc35576c10745487dccedaa531ccc9e79"
+    },
+    "ipfs_datasets_py/logic/autoformal/__init__.py": {
+      "base_git_blob": "40281ace81f313d211bf488308ccb692f6f9b20f",
+      "bytes": 68146,
+      "git_blob": "40281ace81f313d211bf488308ccb692f6f9b20f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/autoformal/__init__.py",
+      "sha256": "80b53f4d689028427af9802e50c7300306b53a766dda4dc03893d8932878cbd6"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_contracts.py": {
+      "base_git_blob": "67edc944316fc2192023404492513d512ef405d2",
+      "bytes": 28595,
+      "git_blob": "67edc944316fc2192023404492513d512ef405d2",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/autoformal/corpus_contracts.py",
+      "sha256": "93744561d2c9b0afc64e9e754e2899ce6fb092da5ed1476672c964db9d92a205"
+    },
+    "ipfs_datasets_py/logic/autoformal/meta_ontology.py": {
+      "base_git_blob": "56e97fbdc62c13894dd06957790094f9bfd4ff94",
+      "bytes": 23207,
+      "git_blob": "56e97fbdc62c13894dd06957790094f9bfd4ff94",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/autoformal/meta_ontology.py",
+      "sha256": "3cf638ef46eb97a3fbd65d3a27b2f2e217195575ab5cfeb79b7ff1ea920b12a3"
+    },
+    "ipfs_datasets_py/logic/backends/cache_protocol.py": {
+      "base_git_blob": "d191b5a5f3e38c2f226e2e6cc4b1b5c17326e2a8",
+      "bytes": 47300,
+      "git_blob": "d191b5a5f3e38c2f226e2e6cc4b1b5c17326e2a8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/cache_protocol.py",
+      "sha256": "98361f77b5bc56bcdf37a92d5e8e75965fac8ad6a335c8358db4b24efb7fe883"
+    },
+    "ipfs_datasets_py/logic/backends/installers/isabelle_execution.py": {
+      "base_git_blob": "89c92732d46ecf232e3a99ec23d7b077a5dedde0",
+      "bytes": 16242,
+      "git_blob": "89c92732d46ecf232e3a99ec23d7b077a5dedde0",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/installers/isabelle_execution.py",
+      "sha256": "d736659516f38dd05ba90ba018a7a2da2476cc9f917b3fab1df421967d729b43"
+    },
+    "ipfs_datasets_py/logic/backends/installers/isabelle_preparation.py": {
+      "base_git_blob": "cb1a33f034010f276af6538486f99bc568521c25",
+      "bytes": 14177,
+      "git_blob": "cb1a33f034010f276af6538486f99bc568521c25",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/installers/isabelle_preparation.py",
+      "sha256": "ce07230a8b77e328acb1c79676d0e82886b5c29384c1e0910a7f415d0d2a52c4"
+    },
+    "ipfs_datasets_py/logic/backends/installers/isabelle_profile.py": {
+      "base_git_blob": "9d7b4f777adf49e39c089d3df8ae9d61c12c62d1",
+      "bytes": 8165,
+      "git_blob": "9d7b4f777adf49e39c089d3df8ae9d61c12c62d1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/installers/isabelle_profile.py",
+      "sha256": "4bc9d652cb7cd9ac27a41727c26f893d312d3853e8d995399c4197064d5ffecc"
+    },
+    "ipfs_datasets_py/logic/backends/kernel/isabelle.py": {
+      "base_git_blob": "c148cd4a9760ca6f34ec6a4bc8ca889ffe7275c7",
+      "bytes": 53029,
+      "git_blob": "c148cd4a9760ca6f34ec6a4bc8ca889ffe7275c7",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/kernel/isabelle.py",
+      "sha256": "d7157123db3ac1e997e0edc957303fc56ba36d50fcb26dc564123f3c0f6d62bf"
+    },
+    "ipfs_datasets_py/logic/backends/kernel/lean.py": {
+      "base_git_blob": "64a1202b66eefc06f35e50c3699b8e8459d0d72c",
+      "bytes": 138538,
+      "git_blob": "64a1202b66eefc06f35e50c3699b8e8459d0d72c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/kernel/lean.py",
+      "sha256": "07ddaae3be657399e21356052fc5d50172498d3dd8550c9b6b3e521e57e2a5e4"
+    },
+    "ipfs_datasets_py/logic/backends/kernel/wasm.py": {
+      "base_git_blob": "452f7d2fa0d285ae213abdc4a7b9ea83875b8c1b",
+      "bytes": 24933,
+      "git_blob": "452f7d2fa0d285ae213abdc4a7b9ea83875b8c1b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/kernel/wasm.py",
+      "sha256": "49cfdbc0108b43d45ab9f567b4153f384985563b075f369b32e37f855252d6cc"
+    },
+    "ipfs_datasets_py/logic/backends/process.py": {
+      "base_git_blob": "e8d25cda774613aebda02ecdd92b0866072d6691",
+      "bytes": 112616,
+      "git_blob": "e8d25cda774613aebda02ecdd92b0866072d6691",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/process.py",
+      "sha256": "d00cb88127417a8a598b4c526d2146f0975d116e0230448372a7c094151d1554"
+    },
+    "ipfs_datasets_py/logic/backends/resource_admission.py": {
+      "base_git_blob": "fcac5793806b822203c46f326ac130651bf2581e",
+      "bytes": 23739,
+      "git_blob": "fcac5793806b822203c46f326ac130651bf2581e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/resource_admission.py",
+      "sha256": "1db2fd446197b40e7fbafe2717fa43af5000171f49725c97555448135820fd5b"
+    },
+    "ipfs_datasets_py/logic/backends/results.py": {
+      "base_git_blob": "7ffdc5b4019faa80749df5fb0bb7d1f06379573f",
+      "bytes": 27160,
+      "git_blob": "7ffdc5b4019faa80749df5fb0bb7d1f06379573f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/backends/results.py",
+      "sha256": "afda793472d3a6ba13f20bee13a992bfce68177388bdf338548157a5aa201458"
+    },
+    "ipfs_datasets_py/logic/bridge/__init__.py": {
+      "base_git_blob": "bd26901d2cfb2abd429d556ced536c8e0870f338",
+      "bytes": 5409,
+      "git_blob": "bd26901d2cfb2abd429d556ced536c8e0870f338",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/__init__.py",
+      "sha256": "9f2e770a994fe25ad591040b8717c821adbb4370e3c12bf8b3af3da65cd65ce4"
+    },
+    "ipfs_datasets_py/logic/bridge/canonical.py": {
+      "base_git_blob": "fedc02152c624f626570fe4f1f07f4b04a637f63",
+      "bytes": 17858,
+      "git_blob": "fedc02152c624f626570fe4f1f07f4b04a637f63",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/canonical.py",
+      "sha256": "1c8b3244ce3f172abc7da01c64688667c796540b4f079e77f96dd061f88c7194"
+    },
+    "ipfs_datasets_py/logic/bridge/conformance.py": {
+      "base_git_blob": "215787c7761de4ec5fa156147799e194e3bf0fd2",
+      "bytes": 14571,
+      "git_blob": "215787c7761de4ec5fa156147799e194e3bf0fd2",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/conformance.py",
+      "sha256": "62bff57c8ed8119105eae33b4ee9fb95d2a1c524d727cd7a0adc63955fa14007"
+    },
+    "ipfs_datasets_py/logic/bridge/constructs.py": {
+      "base_git_blob": "a2518ce062017dbe989a73455a03a0d13f8a611a",
+      "bytes": 5766,
+      "git_blob": "a2518ce062017dbe989a73455a03a0d13f8a611a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/constructs.py",
+      "sha256": "6b6861261cc093f3223f7bc7694c3a47f80d1c3eaba85c3c5eabc7b565d751d7"
+    },
+    "ipfs_datasets_py/logic/bridge/decompiler.py": {
+      "base_git_blob": "b5b1586d057e9d4a636f8c567524aa75e2a4d705",
+      "bytes": 29877,
+      "git_blob": "b5b1586d057e9d4a636f8c567524aa75e2a4d705",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/decompiler.py",
+      "sha256": "464a667b5315c7b06234ab68439bcecacf4e18527b220505a9258f6bc4b8f8d7"
+    },
+    "ipfs_datasets_py/logic/bridge/migrations.py": {
+      "base_git_blob": "7052e07faac08324a07117985f145eed7ff9b546",
+      "bytes": 10408,
+      "git_blob": "7052e07faac08324a07117985f145eed7ff9b546",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/migrations.py",
+      "sha256": "3319a2081c62793c12e477e2a7c00c45d4617f0df5e4a423625fbfc8ee088583"
+    },
+    "ipfs_datasets_py/logic/bridge/multiview.py": {
+      "base_git_blob": "9ba84998ebc78991182456bd0e619423c338bb09",
+      "bytes": 188632,
+      "git_blob": "9ba84998ebc78991182456bd0e619423c338bb09",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/multiview.py",
+      "sha256": "089adb25bc018e9bddf41af3be05ca7036f13ec2e9bb792fd8b78845e82fe2aa"
+    },
+    "ipfs_datasets_py/logic/bridge/recompilation.py": {
+      "base_git_blob": "021003bb6ec18ee24cf0f8ac3f1ae387e58077ee",
+      "bytes": 21826,
+      "git_blob": "021003bb6ec18ee24cf0f8ac3f1ae387e58077ee",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/recompilation.py",
+      "sha256": "d760a611f01b207914e9035fb6032b02ed897532a8596d658fc18cba6cf537ef"
+    },
+    "ipfs_datasets_py/logic/bridge/registry.py": {
+      "base_git_blob": "cde57e166b64f5a4060eff36339cee4a72df5223",
+      "bytes": 14516,
+      "git_blob": "cde57e166b64f5a4060eff36339cee4a72df5223",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/registry.py",
+      "sha256": "267d5065864c6778601fc8ebb23a5b4c57ef74856fc1b1b974b96bf283e47569"
+    },
+    "ipfs_datasets_py/logic/bridge/schema.py": {
+      "base_git_blob": "f1563a356e705871edaa332bc7ce8444c6b6d7ce",
+      "bytes": 1342,
+      "git_blob": "f1563a356e705871edaa332bc7ce8444c6b6d7ce",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/schema.py",
+      "sha256": "ad8fa56383ecde7749f5585e8bd12c6e43d4a721c287f5671fe54d97059dc18b"
+    },
+    "ipfs_datasets_py/logic/bridge/translation.py": {
+      "base_git_blob": "1f7276080bff6a34a12593226a3cce5372f4e41f",
+      "bytes": 35718,
+      "git_blob": "1f7276080bff6a34a12593226a3cce5372f4e41f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/translation.py",
+      "sha256": "ec67a031c1f80a3b5a3188c1daa0712fa45475bf6d33efc93fb815f54dc34fcc"
+    },
+    "ipfs_datasets_py/logic/bridge/types.py": {
+      "base_git_blob": "5daabb88d5b5f592063e9b30e007f869b9e3f65b",
+      "bytes": 15825,
+      "git_blob": "5daabb88d5b5f592063e9b30e007f869b9e3f65b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/bridge/types.py",
+      "sha256": "713160f546ee4e0c28a77b23b6f3c6264d8e5cdd7bb12535b5e28a271464591c"
+    },
+    "ipfs_datasets_py/logic/common/__init__.py": {
+      "base_git_blob": "c06c400f28c7a07e5c0ce719a7e3d3227a3bef0f",
+      "bytes": 2438,
+      "git_blob": "c06c400f28c7a07e5c0ce719a7e3d3227a3bef0f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/__init__.py",
+      "sha256": "e574c74067e7059cc506b32c780bc0444de89c63b55dade3df00ae9fd563431e"
+    },
+    "ipfs_datasets_py/logic/common/bounded_cache.py": {
+      "base_git_blob": "9d37b6c2c22299cc433b565e2ff5148808f9790e",
+      "bytes": 6656,
+      "git_blob": "9d37b6c2c22299cc433b565e2ff5148808f9790e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/bounded_cache.py",
+      "sha256": "29a450b5fc08c5577964774035717dc5d7be85c159cfd502fba5252c4ec9c9fa"
+    },
+    "ipfs_datasets_py/logic/common/converters.py": {
+      "base_git_blob": "f2ed787161b6303057d125c3149cb1df5f4b8c9b",
+      "bytes": 13962,
+      "git_blob": "f2ed787161b6303057d125c3149cb1df5f4b8c9b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/converters.py",
+      "sha256": "f530c453775f2c1a4a2f8a26aa647df1f725be109078df258288eab33a427fde"
+    },
+    "ipfs_datasets_py/logic/common/errors.py": {
+      "base_git_blob": "c84a797f91f8a512178527e66ddc7bdfe06b4948",
+      "bytes": 2268,
+      "git_blob": "c84a797f91f8a512178527e66ddc7bdfe06b4948",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/errors.py",
+      "sha256": "10d21acd8d0fd6049297a1b36d10db1fcc09146095f1dabfe5a686b887f4b8cf"
+    },
+    "ipfs_datasets_py/logic/common/feature_detection.py": {
+      "base_git_blob": "227753dce0379026054a44604ac65361f7108031",
+      "bytes": 4875,
+      "git_blob": "227753dce0379026054a44604ac65361f7108031",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/feature_detection.py",
+      "sha256": "a285d84f9b13ee3c2c54023e07ccf9da94ce93e6736362c1881421db9e509d76"
+    },
+    "ipfs_datasets_py/logic/common/proof_cache.py": {
+      "base_git_blob": "9015a3324086843253893cabcc5787b788580134",
+      "bytes": 170245,
+      "git_blob": "9015a3324086843253893cabcc5787b788580134",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/proof_cache.py",
+      "sha256": "778370808ed5d915de50df940182aca4413a8643b277c533b0c8bc6983238d09"
+    },
+    "ipfs_datasets_py/logic/common/utility_monitor.py": {
+      "base_git_blob": "bbb296dcc09ca863536e40a7503a061fdc4f6c50",
+      "bytes": 6398,
+      "git_blob": "bbb296dcc09ca863536e40a7503a061fdc4f6c50",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/utility_monitor.py",
+      "sha256": "ef23631a622dfd555cefcdf69793e78a7c64a115c7451aea4dfff5389b014985"
+    },
+    "ipfs_datasets_py/logic/common/validators.py": {
+      "base_git_blob": "121b08d093b79f6dc2298b5fa799e7b15b2e682a",
+      "bytes": 8374,
+      "git_blob": "121b08d093b79f6dc2298b5fa799e7b15b2e682a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/common/validators.py",
+      "sha256": "e58dbba7d3f346545e2ff572928ed9c7bb9adc71b20e8cc8dc816a7fc060e0c7"
+    },
+    "ipfs_datasets_py/logic/external_provers/__init__.py": {
+      "base_git_blob": "c976c7f1c97df45e7c23817a50b55faaa8b208d6",
+      "bytes": 6564,
+      "git_blob": "c976c7f1c97df45e7c23817a50b55faaa8b208d6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/__init__.py",
+      "sha256": "3b35170a3a81dcc45a762fafdd9db6cc6a223cd96e4361338c47c78f0703298e"
+    },
+    "ipfs_datasets_py/logic/external_provers/deterministic_router.py": {
+      "base_git_blob": "18fa1fc2f990c3b4a5520fa93dde3471da2e3e39",
+      "bytes": 6626,
+      "git_blob": "18fa1fc2f990c3b4a5520fa93dde3471da2e3e39",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/deterministic_router.py",
+      "sha256": "e2e46a43722048394f5ce9dc901dd6da2f2fc9c0bbc0008b53e41c964a28cbda"
+    },
+    "ipfs_datasets_py/logic/external_provers/formula_analyzer.py": {
+      "base_git_blob": "b27b6c8740d7d152b0b0c68f8c6f9e976def1d26",
+      "bytes": 26768,
+      "git_blob": "b27b6c8740d7d152b0b0c68f8c6f9e976def1d26",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/formula_analyzer.py",
+      "sha256": "e3eef67bba868310c6622892c3dd091ee442241049ddc1b7f477879e0e65ba00"
+    },
+    "ipfs_datasets_py/logic/external_provers/interactive/__init__.py": {
+      "base_git_blob": "67619a7a4b6d8942d692eb82f3317473849dbaec",
+      "bytes": 249,
+      "git_blob": "67619a7a4b6d8942d692eb82f3317473849dbaec",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/interactive/__init__.py",
+      "sha256": "0c68e8ff21db27cf87d49ef41ce981c563486d499826f4876c1266e05769f4cc"
+    },
+    "ipfs_datasets_py/logic/external_provers/interactive/coq_prover_bridge.py": {
+      "base_git_blob": "e09690f8288f146d401e2a6062975013bc2ade98",
+      "bytes": 14094,
+      "git_blob": "e09690f8288f146d401e2a6062975013bc2ade98",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/interactive/coq_prover_bridge.py",
+      "sha256": "aec2c8fbcc906fface28c11719fa9474916afffb0e0ed747081d4d2247fba586"
+    },
+    "ipfs_datasets_py/logic/external_provers/interactive/lean_prover_bridge.py": {
+      "base_git_blob": "99160f781f7605e098201ee9a54964fba4e3018a",
+      "bytes": 14210,
+      "git_blob": "99160f781f7605e098201ee9a54964fba4e3018a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/interactive/lean_prover_bridge.py",
+      "sha256": "a395de8c036764429dfe6dc12745624c9ec3c22a28534c0ed8ccf1060e5d5a40"
+    },
+    "ipfs_datasets_py/logic/external_provers/isabelle_runtime.py": {
+      "base_git_blob": "6cc5eb37dfb302c03d1c9a9e9da4ab1c3e694d8a",
+      "bytes": 1801,
+      "git_blob": "6cc5eb37dfb302c03d1c9a9e9da4ab1c3e694d8a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/isabelle_runtime.py",
+      "sha256": "2aba421e5793e56df615987054ebb9b99f5136c44631eda859853213c91e16a7"
+    },
+    "ipfs_datasets_py/logic/external_provers/lazy_installer.py": {
+      "base_git_blob": "5809d2e9519c8e41831f552a70329fc3de246454",
+      "bytes": 71761,
+      "git_blob": "5809d2e9519c8e41831f552a70329fc3de246454",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/lazy_installer.py",
+      "sha256": "2d6ae631cabdb5b206df815ebdb519e397171760de9f6dc52585048dfddd7837"
+    },
+    "ipfs_datasets_py/logic/external_provers/prover_router.py": {
+      "base_git_blob": "9ab8eb54f17cc24b097c9468f52ef302cb351d2f",
+      "bytes": 48048,
+      "git_blob": "9ab8eb54f17cc24b097c9468f52ef302cb351d2f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/prover_router.py",
+      "sha256": "cc4048edefd664f3d8c1392fe3400c9059caf353f04b96d42d4f5b21edca9b9d"
+    },
+    "ipfs_datasets_py/logic/external_provers/smt/__init__.py": {
+      "base_git_blob": "ba582a52ea7edd43fdc583cb1451a02758549552",
+      "bytes": 274,
+      "git_blob": "ba582a52ea7edd43fdc583cb1451a02758549552",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/smt/__init__.py",
+      "sha256": "1fda00d8cf473e2376a60d3ac60c2b5966e72d510b8c0097cee762cf90ae790e"
+    },
+    "ipfs_datasets_py/logic/external_provers/smt/cvc5_prover_bridge.py": {
+      "base_git_blob": "1152d7b11eb0c3948cace5835ccb4ae3be639846",
+      "bytes": 19263,
+      "git_blob": "1152d7b11eb0c3948cace5835ccb4ae3be639846",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/smt/cvc5_prover_bridge.py",
+      "sha256": "754230f095393fb63bf4df79d5a9d9868f06c30a05e616c6538c31eca4dcc964"
+    },
+    "ipfs_datasets_py/logic/external_provers/smt/z3_prover_bridge.py": {
+      "base_git_blob": "57eb331575b22b00d67965aa65f6b9c1abc57585",
+      "bytes": 19836,
+      "git_blob": "57eb331575b22b00d67965aa65f6b9c1abc57585",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/external_provers/smt/z3_prover_bridge.py",
+      "sha256": "36be1c8349ef7c821ae4af3141625175db4e1fb51f7dbc50d889f59d70f22afa"
+    },
+    "ipfs_datasets_py/logic/families/models.py": {
+      "base_git_blob": "053af9eaf293ba268c2dc8155844f2e3dc5355ce",
+      "bytes": 36277,
+      "git_blob": "053af9eaf293ba268c2dc8155844f2e3dc5355ce",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/families/models.py",
+      "sha256": "1a92305ef498812e3757147179907d4ddf4a4518371034fc2363922d5d5fed3f"
+    },
+    "ipfs_datasets_py/logic/flogic/__init__.py": {
+      "base_git_blob": "9333bc6c97c2c3641c4568cf5ea8ab241ec5044c",
+      "bytes": 4631,
+      "git_blob": "9333bc6c97c2c3641c4568cf5ea8ab241ec5044c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/flogic/__init__.py",
+      "sha256": "7e1fbc019acccd9c859bfbf37885b0096fd73238925b43445d57b658284f7ee2"
+    },
+    "ipfs_datasets_py/logic/flogic/flogic_types.py": {
+      "base_git_blob": "4ef0b729cc66b7311715bc6fe4118477b377e92b",
+      "bytes": 4449,
+      "git_blob": "4ef0b729cc66b7311715bc6fe4118477b377e92b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/flogic/flogic_types.py",
+      "sha256": "0a5029b76db7bb9b32f80f455e1c3c304c551ed66badb0aaef65f9d3bbf13bb4"
+    },
+    "ipfs_datasets_py/logic/flogic_optimizer.py": {
+      "base_git_blob": "1d06a239d6849d2fa5fac15066df8bfb27ed6e51",
+      "bytes": 32093,
+      "git_blob": "1d06a239d6849d2fa5fac15066df8bfb27ed6e51",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/flogic_optimizer.py",
+      "sha256": "4c8976c96fed438df12e530a5cf7d4b92327d94ee8c3b89c401521cfcf995d51"
+    },
+    "ipfs_datasets_py/logic/formalization/__init__.py": {
+      "base_git_blob": "59375db940cfdcfb95cff7548630628821ac4bae",
+      "bytes": 2073,
+      "git_blob": "59375db940cfdcfb95cff7548630628821ac4bae",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/formalization/__init__.py",
+      "sha256": "91c60c1dfbf9038b8271ae6b1495dbbaf0be8d6ce438524c33f4f7a586f17266"
+    },
+    "ipfs_datasets_py/logic/formalization/checkpoints.py": {
+      "base_git_blob": "543266c754c34796cbf4b76a51c5b470f41a63c1",
+      "bytes": 54378,
+      "git_blob": "543266c754c34796cbf4b76a51c5b470f41a63c1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/formalization/checkpoints.py",
+      "sha256": "96aa08e22eb99bebc0b0f84019227f0a504ca67aa2252fbf3253850343e95f46"
+    },
+    "ipfs_datasets_py/logic/formalization/samples.py": {
+      "base_git_blob": "1de7e2d32651cb0193789604cbef0b0f31bf4e49",
+      "bytes": 13082,
+      "git_blob": "1de7e2d32651cb0193789604cbef0b0f31bf4e49",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/formalization/samples.py",
+      "sha256": "90b5efa905eb9d3fb980cb628d32a180d37fa9097fb252b3aad006a3eb628695"
+    },
+    "ipfs_datasets_py/logic/hammers/__init__.py": {
+      "base_git_blob": "698f5755806fa4c2347f28e8e5146bac67528533",
+      "bytes": 17135,
+      "git_blob": "698f5755806fa4c2347f28e8e5146bac67528533",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/__init__.py",
+      "sha256": "915318c85c85ab62c3ed1307f23598a4d837ae9abe4b714fe3d25e3f7080d9c0"
+    },
+    "ipfs_datasets_py/logic/hammers/corpus.py": {
+      "base_git_blob": "b7e465729006a1223aa21496e4f29ebee9c0f444",
+      "bytes": 36242,
+      "git_blob": "b7e465729006a1223aa21496e4f29ebee9c0f444",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/corpus.py",
+      "sha256": "cb0abbba45e927e4f2cb96698ad9511165ec27da7a91615312060a677f0a6457"
+    },
+    "ipfs_datasets_py/logic/hammers/fallbacks.py": {
+      "base_git_blob": "e1dec69aaf2c54536830c086675ea6460f7a5c2d",
+      "bytes": 63615,
+      "git_blob": "e1dec69aaf2c54536830c086675ea6460f7a5c2d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/fallbacks.py",
+      "sha256": "8a777b664f670ecca86eb39d004e46cdf2bf8e6058febd9d375aaa33067d16ca"
+    },
+    "ipfs_datasets_py/logic/hammers/frontends/__init__.py": {
+      "base_git_blob": "ef99160ffe2d064a9449e34b0f92cb349e6faf9c",
+      "bytes": 2942,
+      "git_blob": "ef99160ffe2d064a9449e34b0f92cb349e6faf9c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/frontends/__init__.py",
+      "sha256": "728f609f5893cd55b2e98dd1b86323c5540d95015ceb2bec4381e94c68147a75"
+    },
+    "ipfs_datasets_py/logic/hammers/frontends/base.py": {
+      "base_git_blob": "985697bfdf58c82bed08602a81f9355d0b113dec",
+      "bytes": 24125,
+      "git_blob": "985697bfdf58c82bed08602a81f9355d0b113dec",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/frontends/base.py",
+      "sha256": "de66a0a2348455c63a52a9029ef1da3aab33ff726a62ef02032fa5d244ff5c07"
+    },
+    "ipfs_datasets_py/logic/hammers/frontends/coq.py": {
+      "base_git_blob": "70e40fd75ccb54d104d6f3dd92b11891efb12d17",
+      "bytes": 11010,
+      "git_blob": "70e40fd75ccb54d104d6f3dd92b11891efb12d17",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/frontends/coq.py",
+      "sha256": "3c5d0f7d40890d138e6552aa751b2dd5a2ed47d06d1123c12358daaf0b38610c"
+    },
+    "ipfs_datasets_py/logic/hammers/frontends/isabelle.py": {
+      "base_git_blob": "34ffa716d065daf0379c00c271294185c6e08bef",
+      "bytes": 13700,
+      "git_blob": "34ffa716d065daf0379c00c271294185c6e08bef",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/frontends/isabelle.py",
+      "sha256": "a40236582fe181f690ba841aeffea7b664a100d143017e487e7b13142770580a"
+    },
+    "ipfs_datasets_py/logic/hammers/frontends/lean.py": {
+      "base_git_blob": "589ff99254f5a8207e099bfabea27887d0462bc6",
+      "bytes": 12403,
+      "git_blob": "589ff99254f5a8207e099bfabea27887d0462bc6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/frontends/lean.py",
+      "sha256": "bf9b85389a8616424db741fd49d2951a2565a2d47ddfb39a3d856851162b6325"
+    },
+    "ipfs_datasets_py/logic/hammers/learned_selector.py": {
+      "base_git_blob": "ace2b77fd7773b44211f1ae3f7c17389a7415c9f",
+      "bytes": 54361,
+      "git_blob": "ace2b77fd7773b44211f1ae3f7c17389a7415c9f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/learned_selector.py",
+      "sha256": "a2f47a93b81452e8c17cbbb38bae972197fd9b0ac9ea7a908149eb23d09fe1d6"
+    },
+    "ipfs_datasets_py/logic/hammers/models.py": {
+      "base_git_blob": "6317e7f0f2a1708a572c435d100d6ba0a3c532e1",
+      "bytes": 55431,
+      "git_blob": "6317e7f0f2a1708a572c435d100d6ba0a3c532e1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/models.py",
+      "sha256": "fa73245e1091f3c6d8a13eee0e6d11876d76c2db944228188f6e21474e79736c"
+    },
+    "ipfs_datasets_py/logic/hammers/policy.py": {
+      "base_git_blob": "b01a6977f3c80696d1df99ceaee50dbbf7634754",
+      "bytes": 21665,
+      "git_blob": "b01a6977f3c80696d1df99ceaee50dbbf7634754",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/policy.py",
+      "sha256": "bbebb2b8c93f4f22b0726b51f062cf13ed29576f0854cb18cf54d96c453589a1"
+    },
+    "ipfs_datasets_py/logic/hammers/portfolio.py": {
+      "base_git_blob": "c967a8bfc6e913c6a371079eee2feb1aad15dd13",
+      "bytes": 45263,
+      "git_blob": "c967a8bfc6e913c6a371079eee2feb1aad15dd13",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/portfolio.py",
+      "sha256": "4305d6f9f36c80960f8122907e86b6571ed036b05be211bc54b2e212d765b979"
+    },
+    "ipfs_datasets_py/logic/hammers/premise_selection.py": {
+      "base_git_blob": "74aa7d7f4e2ba7902a8fe89f77e8bebeb2c6d19c",
+      "bytes": 41069,
+      "git_blob": "74aa7d7f4e2ba7902a8fe89f77e8bebeb2c6d19c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/premise_selection.py",
+      "sha256": "ab84a3d42d376aa097313dda48ee37029a36855c4f181213db3fb94626ed0ab3"
+    },
+    "ipfs_datasets_py/logic/hammers/process_lifecycle.py": {
+      "base_git_blob": "e007c4c68ed0c30823ca863ad03b5b321f61fa46",
+      "bytes": 38705,
+      "git_blob": "e007c4c68ed0c30823ca863ad03b5b321f61fa46",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/process_lifecycle.py",
+      "sha256": "1a3ceda014515e8fd82d8a821dad26313fdd8761c948c05174d32bed18e90234"
+    },
+    "ipfs_datasets_py/logic/hammers/proof_cache.py": {
+      "base_git_blob": "b9e12928c6ca2a18050f8a49e44b5ecc9766564f",
+      "bytes": 33626,
+      "git_blob": "b9e12928c6ca2a18050f8a49e44b5ecc9766564f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/proof_cache.py",
+      "sha256": "66060c69605cb463c0d08b85337f75452f8c33feb40162095ab0cf07d90a2166"
+    },
+    "ipfs_datasets_py/logic/hammers/provenance.py": {
+      "base_git_blob": "28eca60c4beefd7b2d84e7dc6545cb79867e16c8",
+      "bytes": 51394,
+      "git_blob": "28eca60c4beefd7b2d84e7dc6545cb79867e16c8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/provenance.py",
+      "sha256": "1ff7640f131dadf803dfae4b49582afe1b41ab826ffcd5c21aa9139e67563dd2"
+    },
+    "ipfs_datasets_py/logic/hammers/receipts.py": {
+      "base_git_blob": "d0561073051acb13fae77f2aa11082b8f6698d24",
+      "bytes": 41508,
+      "git_blob": "d0561073051acb13fae77f2aa11082b8f6698d24",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/receipts.py",
+      "sha256": "3ab3dbca22230ff477fe4de42c3fa414776d2615b22373bd86d370bbb05de3d8"
+    },
+    "ipfs_datasets_py/logic/hammers/reconstruction.py": {
+      "base_git_blob": "9786061b2464d4074ea6f3a7637e94b07fe5eaf0",
+      "bytes": 29038,
+      "git_blob": "9786061b2464d4074ea6f3a7637e94b07fe5eaf0",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/reconstruction.py",
+      "sha256": "69e83bd38abda4c717e90c83042475acf4d4320c9246c082c8c7a8346dd066ae"
+    },
+    "ipfs_datasets_py/logic/hammers/reconstructors/__init__.py": {
+      "base_git_blob": "1465678f75b54b9033e0ba80deae77b86bb78434",
+      "bytes": 2924,
+      "git_blob": "1465678f75b54b9033e0ba80deae77b86bb78434",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/reconstructors/__init__.py",
+      "sha256": "92caaa9bcbdadaaf04b7685297c1fd01a1b8aa4d98e9369a2e8a3c977301ff61"
+    },
+    "ipfs_datasets_py/logic/hammers/reconstructors/coq.py": {
+      "base_git_blob": "64c2928ed7cddbd7289e6620b132a1b5ca858587",
+      "bytes": 11991,
+      "git_blob": "64c2928ed7cddbd7289e6620b132a1b5ca858587",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/reconstructors/coq.py",
+      "sha256": "168912cad9cee9397f7d784129e8fae1f00be620e7597a0a67dbd078ff8e7685"
+    },
+    "ipfs_datasets_py/logic/hammers/reconstructors/isabelle.py": {
+      "base_git_blob": "034ad4a857ab8ec43a8733d22fe20578ee278164",
+      "bytes": 14887,
+      "git_blob": "034ad4a857ab8ec43a8733d22fe20578ee278164",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/reconstructors/isabelle.py",
+      "sha256": "a1c82f25ba6acfcdf45bbaba22565cd6c0209941a358cb1cb12be9c6778ae495"
+    },
+    "ipfs_datasets_py/logic/hammers/reconstructors/lean.py": {
+      "base_git_blob": "f4ed35681584dbd471da39a1b42f069d36f16ca6",
+      "bytes": 12336,
+      "git_blob": "f4ed35681584dbd471da39a1b42f069d36f16ca6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/reconstructors/lean.py",
+      "sha256": "f12479d03345f394801edeabeb0d0b94b45a7d0a26f96bd66dd73497a2aaf256"
+    },
+    "ipfs_datasets_py/logic/hammers/smtlib.py": {
+      "base_git_blob": "a96477c1300fcdbca965ebafc1efa6c79e8f3e51",
+      "bytes": 15873,
+      "git_blob": "a96477c1300fcdbca965ebafc1efa6c79e8f3e51",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/smtlib.py",
+      "sha256": "c51e5cd1c91dbb8a37b9811009028b28b4bac0a16b8edcf563c0ac663a2c460f"
+    },
+    "ipfs_datasets_py/logic/hammers/tptp.py": {
+      "base_git_blob": "feaa45b2608aa3b54cb9a712b02fb21dac632ee6",
+      "bytes": 20233,
+      "git_blob": "feaa45b2608aa3b54cb9a712b02fb21dac632ee6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/tptp.py",
+      "sha256": "eca360a242c680e6fc65dd2a3e8fe7d773f3f986530758b6d2d20aa3e3648a83"
+    },
+    "ipfs_datasets_py/logic/hammers/translation.py": {
+      "base_git_blob": "5656fc71afb5c08e7816891d0782057d44db9d4f",
+      "bytes": 49139,
+      "git_blob": "5656fc71afb5c08e7816891d0782057d44db9d4f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/hammers/translation.py",
+      "sha256": "681e71953840b1ed0cb2880f40b7fbe360c6f523ceb542d5271d7e7d5f698996"
+    },
+    "ipfs_datasets_py/logic/integration/__init__.py": {
+      "base_git_blob": "2b1d3116c4db56d0c4c17dc2c7b364c574afd8f9",
+      "bytes": 14312,
+      "git_blob": "2b1d3116c4db56d0c4c17dc2c7b364c574afd8f9",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/__init__.py",
+      "sha256": "11c1b240f9c1fb53653322c57f9150847ac62c43491da61b5dede542b4cc9b41"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/__init__.py": {
+      "base_git_blob": "0d9ec25dea3f61c647ffa68eefc1676d1a5b5f1c",
+      "bytes": 48019,
+      "git_blob": "0d9ec25dea3f61c647ffa68eefc1676d1a5b5f1c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/__init__.py",
+      "sha256": "40610ac00bd3b1d123a4bf5aa7dfd08d2164aa859130c1f72b625471accfce2e"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/hammer.py": {
+      "base_git_blob": "5ccada2606808c528d5033c87eba4976efa8be37",
+      "bytes": 45715,
+      "git_blob": "5ccada2606808c528d5033c87eba4976efa8be37",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/hammer.py",
+      "sha256": "6e5d11ad08d01dc3bb32edcb8edbac225130197b3144435c1bbb1a8fa4779114"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/hammer_backends.py": {
+      "base_git_blob": "ee19628ae026ac94db33b695601543c173fc1ad3",
+      "bytes": 18638,
+      "git_blob": "ee19628ae026ac94db33b695601543c173fc1ad3",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/hammer_backends.py",
+      "sha256": "eb0e1d7c86fc09b62707fe6f4f701c58bb24af8200f5a415c94f5f6eec22ee23"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/hammer_guidance.py": {
+      "base_git_blob": "f6250a18c78b70213208c6f77bab3787426c3a74",
+      "bytes": 13063,
+      "git_blob": "f6250a18c78b70213208c6f77bab3787426c3a74",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/hammer_guidance.py",
+      "sha256": "c8f0e0ffd460fa06d2c5dfd269537a8d3dcc4b050de044ea89fa33cac437e8d7"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_citations.py": {
+      "base_git_blob": "22af53683d96ab115b56b4f9b876ee967434f64f",
+      "bytes": 77369,
+      "git_blob": "22af53683d96ab115b56b4f9b876ee967434f64f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_citations.py",
+      "sha256": "5cba3369b0ed0e293710c1cd87ed0cc215094345656a1920c2d66b313c254418"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_contract_telemetry.py": {
+      "base_git_blob": "ee2a30bb490f535b359a88fcebc786553305ecc6",
+      "bytes": 46320,
+      "git_blob": "ee2a30bb490f535b359a88fcebc786553305ecc6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_contract_telemetry.py",
+      "sha256": "f7d4200c27298cec4755caf8d8b9f1f9383d84d83bda8e7d2d474949ec952eb4"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_hammer.py": {
+      "base_git_blob": "9b4c46a1f501a061fee633ec0c6dd23923dce20a",
+      "bytes": 22422,
+      "git_blob": "9b4c46a1f501a061fee633ec0c6dd23923dce20a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_hammer.py",
+      "sha256": "4f167a4701c07e4e2ed8587e8f613c8e14cca99e91f4eab869dc7909fbd31878"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_hammer_coverage.py": {
+      "base_git_blob": "278baf9f7728827bf884c2aa094c370dd7e291cd",
+      "bytes": 51655,
+      "git_blob": "278baf9f7728827bf884c2aa094c370dd7e291cd",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_hammer_coverage.py",
+      "sha256": "f3bd0a3d5d42ca7674c9363a55ed1e65b1f353eb45e5d170e9dc763f229b8d99"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_hammer_translation.py": {
+      "base_git_blob": "c16c1c3f393c4bebf32a54c82f2d2796a0f3abd1",
+      "bytes": 30916,
+      "git_blob": "c16c1c3f393c4bebf32a54c82f2d2796a0f3abd1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_hammer_translation.py",
+      "sha256": "b1058c253091447f69e708c4ef3dd879a0357849fb0e742efecfa7a3d14af83f"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_learned_guidance.py": {
+      "base_git_blob": "2559d935bdd5428ca68f21c4db7b05e9c5cf19a8",
+      "bytes": 57798,
+      "git_blob": "2559d935bdd5428ca68f21c4db7b05e9c5cf19a8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_learned_guidance.py",
+      "sha256": "879e55ce95140b7d77caef18daa8ba7c2d7e9e5745a149e82ea6d1cfe73ed15d"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_obligations.py": {
+      "base_git_blob": "b7f027e8d2082ee15177693553f5788f9d7fb0fe",
+      "bytes": 30046,
+      "git_blob": "b7f027e8d2082ee15177693553f5788f9d7fb0fe",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_obligations.py",
+      "sha256": "659da3ae6c62a8e68e910281b7fa9befa3afcd8abcd350753c932e194035fe4c"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_premise_security.py": {
+      "base_git_blob": "463b73a05d61dd61058c17381d4dae1db8d53fa4",
+      "bytes": 29576,
+      "git_blob": "463b73a05d61dd61058c17381d4dae1db8d53fa4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_premise_security.py",
+      "sha256": "6d5650b7b0e112a16171a43637d80886eff643255b41516ba0ce52d5dc54df06"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_premise_selection.py": {
+      "base_git_blob": "f39997a6b571b632c879b9f18351b2a06c48a866",
+      "bytes": 26200,
+      "git_blob": "f39997a6b571b632c879b9f18351b2a06c48a866",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_premise_selection.py",
+      "sha256": "4eff0eb9f556953314a14191bbc3fbb3b7a4da3d9e0695713f3c101277605cfe"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_premises.py": {
+      "base_git_blob": "54ca0ad08d73571fc4e4bc245ef824dfa26b2310",
+      "bytes": 26632,
+      "git_blob": "54ca0ad08d73571fc4e4bc245ef824dfa26b2310",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_premises.py",
+      "sha256": "a63691985673b41b25cfabf020c28c416b2fdc76dc1312d43e00be27147ab2b2"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_router.py": {
+      "base_git_blob": "8486001dc093461f97b2e188e337a37c0fa1c666",
+      "bytes": 62518,
+      "git_blob": "8486001dc093461f97b2e188e337a37c0fa1c666",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_router.py",
+      "sha256": "e4b13fa9b6ee4cfff197c22c80b8f658c7096d50ef79e7b2b3363846c7205591"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_source_maps.py": {
+      "base_git_blob": "c9ec48ecd81911816ee7f99d06a330e8cc09acf0",
+      "bytes": 55554,
+      "git_blob": "c9ec48ecd81911816ee7f99d06a330e8cc09acf0",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_source_maps.py",
+      "sha256": "8e53ae433d6d4e0eaf51bf862d958460e0a91861755d159faadf3b5bd85e8877"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_subgoals.py": {
+      "base_git_blob": "e800b620432d351189d1b3ce64176d0ac2aabd60",
+      "bytes": 21601,
+      "git_blob": "e800b620432d351189d1b3ce64176d0ac2aabd60",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_subgoals.py",
+      "sha256": "01ff0a587a22d6b27ec73d47862b9a098eadd55b707b9e2619ea0fb3f8195813"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_temporal_authority.py": {
+      "base_git_blob": "d9581a2230f4e21b96d7aa8356d4f4fff03ca513",
+      "bytes": 80724,
+      "git_blob": "d9581a2230f4e21b96d7aa8356d4f4fff03ca513",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_temporal_authority.py",
+      "sha256": "a4e14b94f03df2df56625840c75ec0dddf760f43d541f8ee8d2efa85e054ebe5"
+    },
+    "ipfs_datasets_py/logic/integration/reasoning/legal_ir_view_contracts.py": {
+      "base_git_blob": "7e94aa00486dd5bedd06f89d4b5be3999dbbf8e8",
+      "bytes": 60130,
+      "git_blob": "7e94aa00486dd5bedd06f89d4b5be3999dbbf8e8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/integration/reasoning/legal_ir_view_contracts.py",
+      "sha256": "086997b67133df2437435b417324b11ede49b503ca92f5af6c67146c765fd875"
+    },
+    "ipfs_datasets_py/logic/ir_core/__init__.py": {
+      "base_git_blob": "71c13cae5d6ffc38d9b1ec4bee8ee90b255b3d0a",
+      "bytes": 6942,
+      "git_blob": "71c13cae5d6ffc38d9b1ec4bee8ee90b255b3d0a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/ir_core/__init__.py",
+      "sha256": "4c0070482e009dd7cb9875e91124d48683da37d53f691cccb306ec50f23c946c"
+    },
+    "ipfs_datasets_py/logic/ir_core/canonical.py": {
+      "base_git_blob": "fc571f9e738411d29ac560904010f09eff45c114",
+      "bytes": 14556,
+      "git_blob": "fc571f9e738411d29ac560904010f09eff45c114",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/ir_core/canonical.py",
+      "sha256": "66131c919a7d720e1d7d41dfd6272f27f91ba17bd67e11f5d372011fd216bf7f"
+    },
+    "ipfs_datasets_py/logic/ir_core/claims.py": {
+      "base_git_blob": "65e3bef500676a3e3dad51b536ea4afa2fe658f5",
+      "bytes": 16193,
+      "git_blob": "65e3bef500676a3e3dad51b536ea4afa2fe658f5",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/ir_core/claims.py",
+      "sha256": "8596a23410f17cd7dd93c18759cefb41845e57c78ad7208ba17750d3446976da"
+    },
+    "ipfs_datasets_py/logic/ir_core/identity.py": {
+      "base_git_blob": "69d77e91f4ec671c6355b0f035017b1fed2b38d0",
+      "bytes": 8911,
+      "git_blob": "69d77e91f4ec671c6355b0f035017b1fed2b38d0",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/ir_core/identity.py",
+      "sha256": "606bffc1f938c59f44651eeb65cb9c0738e16e465aabba0ad82ef05e3b5b3b0e"
+    },
+    "ipfs_datasets_py/logic/ir_core/protocols.py": {
+      "base_git_blob": "a4196473f36b84dda31a7d326a5a10d7e5281a7a",
+      "bytes": 59946,
+      "git_blob": "a4196473f36b84dda31a7d326a5a10d7e5281a7a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/ir_core/protocols.py",
+      "sha256": "573c6d1f133af157ec5ad0b613a008689f84a815dbb097142f97f65aa052dbe7"
+    },
+    "ipfs_datasets_py/logic/ir_core/provenance.py": {
+      "base_git_blob": "9f2e8425894c8287ae0046153ac081734cb77d8d",
+      "bytes": 31891,
+      "git_blob": "9f2e8425894c8287ae0046153ac081734cb77d8d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/ir_core/provenance.py",
+      "sha256": "16eaf7c258550e5625bc19e6e7468c94133aedd1e85e64075f057ab4e52c3efe"
+    },
+    "ipfs_datasets_py/logic/legal_ir/__init__.py": {
+      "base_git_blob": "049082bd3528682a395698fea6ae778421ddf156",
+      "bytes": 2708,
+      "git_blob": "049082bd3528682a395698fea6ae778421ddf156",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/legal_ir/__init__.py",
+      "sha256": "53ce51e56a292ea3210010fa17b352e9d40eb5b59cf15c5e732147000b40fee1"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_compiler.py": {
+      "base_git_blob": "1822d069d3bd86c9e3aab063528846151035266f",
+      "bytes": 86417,
+      "git_blob": "1822d069d3bd86c9e3aab063528846151035266f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/legal_ir/canonical_compiler.py",
+      "sha256": "b0e76d9ce32ea89283119db0b9f8f013e027f55991af6c835eb2aa86669cf80b"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_contracts.py": {
+      "base_git_blob": "58f0069f0569a57cccecabfde8e1e188974bd43e",
+      "bytes": 112371,
+      "git_blob": "58f0069f0569a57cccecabfde8e1e188974bd43e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/legal_ir/canonical_contracts.py",
+      "sha256": "7815dcbc4411d25ed3663e8a84c2e3955017a0951f435aa97308e10d05ccf69d"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py": {
+      "base_git_blob": "7084d025710e2a56546db03e4729289f9d4b76da",
+      "bytes": 35056,
+      "git_blob": "7084d025710e2a56546db03e4729289f9d4b76da",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/legal_ir/canonical_decompiler.py",
+      "sha256": "8b7e88625f808af83aa58af0f25222fe35f76b3585a9d5e04ad75646b150b66f"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_roundtrip.py": {
+      "base_git_blob": "c733b7fa9bdfb2a75eceaf74adbaa588c0b60196",
+      "bytes": 36527,
+      "git_blob": "c733b7fa9bdfb2a75eceaf74adbaa588c0b60196",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/legal_ir/canonical_roundtrip.py",
+      "sha256": "4d0e0c963dabc31b9bb4895b5dae736120edbd21deda643f55907bbeec44cdd5"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py": {
+      "base_git_blob": "3c60791e75f6d8099a2bfd18009f8d5497f8d6ad",
+      "bytes": 47327,
+      "git_blob": "3c60791e75f6d8099a2bfd18009f8d5497f8d6ad",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/legal_ir/canonical_source_guards.py",
+      "sha256": "542c23e088cab7314805a60ac8f2f723d40bfcc301c8b1d4b377f58cfe13954b"
+    },
+    "ipfs_datasets_py/logic/modal/__init__.py": {
+      "base_git_blob": "8b11e32e76c751829fac4fe3c1aeed21cdf907f4",
+      "bytes": 39307,
+      "git_blob": "8b11e32e76c751829fac4fe3c1aeed21cdf907f4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/__init__.py",
+      "sha256": "182318acdd315f7a9803465ffeb644db962b1f738257cad80c778b6904f7e199"
+    },
+    "ipfs_datasets_py/logic/modal/autoencoder_loop.py": {
+      "base_git_blob": "9774449ef96f258eefa18adb3c0f371ffc6fbb08",
+      "bytes": 43087,
+      "git_blob": "9774449ef96f258eefa18adb3c0f371ffc6fbb08",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/autoencoder_loop.py",
+      "sha256": "688373e55f2a3dacd1333954ccdf059321a765417886fb4e707178fe5ebfcc90"
+    },
+    "ipfs_datasets_py/logic/modal/codec.py": {
+      "base_git_blob": "1a94a3870a19841887e871d0adea5a9e0c45894d",
+      "bytes": 497795,
+      "git_blob": "1a94a3870a19841887e871d0adea5a9e0c45894d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/codec.py",
+      "sha256": "1738b82a52cdfe9938ca232cf1a1eb3d848512abdcde8444c2cbb2ccc53b085f"
+    },
+    "ipfs_datasets_py/logic/modal/decompiler.py": {
+      "base_git_blob": "eb17ed6bba50b5352c66e30c7875006ea0294a36",
+      "bytes": 893253,
+      "git_blob": "eb17ed6bba50b5352c66e30c7875006ea0294a36",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/decompiler.py",
+      "sha256": "ea134cdde44246124555c4c0da12583414cb12e7f0af7c25b18e28ea411ccab0"
+    },
+    "ipfs_datasets_py/logic/modal/introspection_analysis.py": {
+      "base_git_blob": "5c795c01c2ee352c17d585548122a0de359c53f4",
+      "bytes": 63908,
+      "git_blob": "5c795c01c2ee352c17d585548122a0de359c53f4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/introspection_analysis.py",
+      "sha256": "fd67da1c32fcfb7a3c755fd14e817ae9191d80f8cbfd5c97b24901c231cf916b"
+    },
+    "ipfs_datasets_py/logic/modal/introspection_export.py": {
+      "base_git_blob": "661287447ec74e836c5797d6322507f592a78df6",
+      "bytes": 56781,
+      "git_blob": "661287447ec74e836c5797d6322507f592a78df6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/introspection_export.py",
+      "sha256": "06f7a5f8b5df5a14de26920eaae9beae72444ca04bda456a81e5f9488b9f684c"
+    },
+    "ipfs_datasets_py/logic/modal/introspection_metrics.py": {
+      "base_git_blob": "d1c48a56cf9724b2440ed743b6feefd2424b7567",
+      "bytes": 39046,
+      "git_blob": "d1c48a56cf9724b2440ed743b6feefd2424b7567",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/introspection_metrics.py",
+      "sha256": "1af3d1ae4bfcdc91e44503650acac805916b898914b831d7188810b8a3f498d7"
+    },
+    "ipfs_datasets_py/logic/modal/ir_symbol_catalog.py": {
+      "base_git_blob": "476c43b29685bc1e0c1a72f5216fbb8f537f6461",
+      "bytes": 9174,
+      "git_blob": "476c43b29685bc1e0c1a72f5216fbb8f537f6461",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/ir_symbol_catalog.py",
+      "sha256": "eb0176bf5d9d479ac3786d2facc888d9cacdf44eb5333315d42faae1de736101"
+    },
+    "ipfs_datasets_py/logic/modal/kg_bridge.py": {
+      "base_git_blob": "fb790e7d9068dafe1a31bbfe0e23746062c4094f",
+      "bytes": 59559,
+      "git_blob": "fb790e7d9068dafe1a31bbfe0e23746062c4094f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/kg_bridge.py",
+      "sha256": "163e130cf18ae636f2f2b56dfb5c4d18622afa6a7733a6394d43940ce68d14fc"
+    },
+    "ipfs_datasets_py/logic/modal/lean_runtime.py": {
+      "base_git_blob": "6c98370c491430e6812e97c8ff473fc483b2da6f",
+      "bytes": 3656,
+      "git_blob": "6c98370c491430e6812e97c8ff473fc483b2da6f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/lean_runtime.py",
+      "sha256": "4c660537439a6780eda9ef08f0c2e3f79f6a100843c295116c050f3e7d0b1d6e"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral.py": {
+      "base_git_blob": "f9f72b7a979b496220650b83afbee289c038a9eb",
+      "bytes": 152046,
+      "git_blob": "f9f72b7a979b496220650b83afbee289c038a9eb",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral.py",
+      "sha256": "4d834b1d2bf4a461a18498fee4b001925672624300f5476f1a0cca64f9f398de"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_artifact_cache.py": {
+      "base_git_blob": "602aa19611174dcbda526fca442a50929f0666bb",
+      "bytes": 9948,
+      "git_blob": "602aa19611174dcbda526fca442a50929f0666bb",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral_artifact_cache.py",
+      "sha256": "d97ef413591011e0c392f8b79422ff11df2043311694c02a67bfad87f7675053"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_audit.py": {
+      "base_git_blob": "6aa79f4c1e9970e46cc86940224f218f444c7d0d",
+      "bytes": 253033,
+      "git_blob": "6aa79f4c1e9970e46cc86940224f218f444c7d0d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral_audit.py",
+      "sha256": "992f0c2f27d7ccf6b202f192326c4798dc0d291cca12152bde22055ebbc4fea5"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_audit_policy.py": {
+      "base_git_blob": "89624993334929bf4f368168df3d15b7cf05f377",
+      "bytes": 27697,
+      "git_blob": "89624993334929bf4f368168df3d15b7cf05f377",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral_audit_policy.py",
+      "sha256": "d1db367e127ebe4bf3e4b861870fc94f145d2836dfc6f2626871522c42f56b20"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_audit_worker.py": {
+      "base_git_blob": "7b0834d21889b65ca470924cfca457128386c169",
+      "bytes": 92786,
+      "git_blob": "7b0834d21889b65ca470924cfca457128386c169",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral_audit_worker.py",
+      "sha256": "f54d5b52266c0aeaef6b9cd30648b30f4d306a215dc3415811d822498bea8c9b"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_reporting.py": {
+      "base_git_blob": "99b95ee1e341c5d24595f3e3fafbced0578931f8",
+      "bytes": 96412,
+      "git_blob": "99b95ee1e341c5d24595f3e3fafbced0578931f8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral_reporting.py",
+      "sha256": "726dbeb33b3d99901c8dcd1361e09581140690f782d4b84ca042ac4c645421b3"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_theorems.py": {
+      "base_git_blob": "8ce476422c33ef914c620b7818d7bc3059811ea1",
+      "bytes": 40703,
+      "git_blob": "8ce476422c33ef914c620b7818d7bc3059811ea1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral_theorems.py",
+      "sha256": "50ec25cb2235da1a359aac81a95d61bf5920f0686d3494fc9cb36cc7742cc8f1"
+    },
+    "ipfs_datasets_py/logic/modal/leanstral_verifier.py": {
+      "base_git_blob": "dbcfb711a83b5f2302ed43adfb67dca9480dbc36",
+      "bytes": 85478,
+      "git_blob": "dbcfb711a83b5f2302ed43adfb67dca9480dbc36",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/leanstral_verifier.py",
+      "sha256": "b3dbf2b62ebeae0143e84e499fbd6e0edaa3aa68c701002863250832dd24d54d"
+    },
+    "ipfs_datasets_py/logic/modal/synthesis.py": {
+      "base_git_blob": "6c6fa04d479cf2af4c3f3c711ccb0334775bb07c",
+      "bytes": 54065,
+      "git_blob": "6c6fa04d479cf2af4c3f3c711ccb0334775bb07c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/modal/synthesis.py",
+      "sha256": "788c10f76e84e725295c872bb3aeb3667c25c231d8be98ecc32c4a160671b81a"
+    },
+    "ipfs_datasets_py/logic/submodule_registry.py": {
+      "base_git_blob": "00b8b92c4cbc25aa5ff5654d0063993c30a2476e",
+      "bytes": 45344,
+      "git_blob": "00b8b92c4cbc25aa5ff5654d0063993c30a2476e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/logic/submodule_registry.py",
+      "sha256": "baa9f3cad102b23e0fef8f92ce8277de5d6ff161ec4f9d2f8fecce3cf54f51df"
+    },
+    "ipfs_datasets_py/optimizers/__init__.py": {
+      "base_git_blob": "7ba70fc5215c797c6b3be4f27ca0c74c6d705491",
+      "bytes": 957,
+      "git_blob": "7ba70fc5215c797c6b3be4f27ca0c74c6d705491",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/__init__.py",
+      "sha256": "a12bab3724da07be67b447719ace42fc1f480cb5635581f320a99a372f02f450"
+    },
+    "ipfs_datasets_py/optimizers/agentic/__init__.py": {
+      "base_git_blob": "66f6c9a624f5d2a71c4b4c16d6208ff65d42ccc8",
+      "bytes": 4971,
+      "git_blob": "66f6c9a624f5d2a71c4b4c16d6208ff65d42ccc8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/__init__.py",
+      "sha256": "f7d394e985a75e1a2ab9d9233b8344fc4690699bb5a25931f247f08b41edfca8"
+    },
+    "ipfs_datasets_py/optimizers/agentic/base.py": {
+      "base_git_blob": "8c896a6db2cc8e18a1a26ebc17fa2d00bac18c2d",
+      "bytes": 18109,
+      "git_blob": "8c896a6db2cc8e18a1a26ebc17fa2d00bac18c2d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/base.py",
+      "sha256": "93b8b8800758488f571211b8512ac617031e93520535d1460e2608c7daa589a2"
+    },
+    "ipfs_datasets_py/optimizers/agentic/coordinator.py": {
+      "base_git_blob": "809bf37497effcf143a3148d7f3bdff72718b11c",
+      "bytes": 19364,
+      "git_blob": "809bf37497effcf143a3148d7f3bdff72718b11c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/coordinator.py",
+      "sha256": "8dbee8e04cc250b865f93156b51136c48aab92a037ac7dd1e5db7a2a989dc690"
+    },
+    "ipfs_datasets_py/optimizers/agentic/exceptions.py": {
+      "base_git_blob": "07d7519eaaf25f9d99907ed53c8bd7700deb9d2f",
+      "bytes": 540,
+      "git_blob": "07d7519eaaf25f9d99907ed53c8bd7700deb9d2f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/exceptions.py",
+      "sha256": "603d07361898983c44b1bb99355fcbea5be80fb57a8de3dea1947849db33a2e0"
+    },
+    "ipfs_datasets_py/optimizers/agentic/llm_integration.py": {
+      "base_git_blob": "561e90a1a3548988d284d5bca5fdb07df96fd89c",
+      "bytes": 23499,
+      "git_blob": "561e90a1a3548988d284d5bca5fdb07df96fd89c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/llm_integration.py",
+      "sha256": "a17870516ccaa795dd589ca2cd7e8123d01d6e83b6898492d9bed73c1b9c6150"
+    },
+    "ipfs_datasets_py/optimizers/agentic/methods/__init__.py": {
+      "base_git_blob": "f471d5b7cbd93e7dc6f65919b0c0033d5e432663",
+      "bytes": 775,
+      "git_blob": "f471d5b7cbd93e7dc6f65919b0c0033d5e432663",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/methods/__init__.py",
+      "sha256": "7262b880bafdf60c52cfe851b8f54dbb91f53ead37efd8da9dfe41b854b82ea8"
+    },
+    "ipfs_datasets_py/optimizers/agentic/methods/actor_critic.py": {
+      "base_git_blob": "5c431eb174e6f7db4f75b121527a02d05152267b",
+      "bytes": 35358,
+      "git_blob": "5c431eb174e6f7db4f75b121527a02d05152267b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/methods/actor_critic.py",
+      "sha256": "07c0330a8a72c0ccd36f7ca4b7720bc6fd718def3066b5b8a672b4ad4c4bdeda"
+    },
+    "ipfs_datasets_py/optimizers/agentic/methods/adversarial.py": {
+      "base_git_blob": "b2d7468da20662971c9629a384cf6874e75d37ae",
+      "bytes": 38637,
+      "git_blob": "b2d7468da20662971c9629a384cf6874e75d37ae",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/methods/adversarial.py",
+      "sha256": "8c40b4e6c650af7b182e87cee3fbd30cdf55cc337820d6b878ad6119f34f0628"
+    },
+    "ipfs_datasets_py/optimizers/agentic/methods/chaos.py": {
+      "base_git_blob": "a58185590dc72bab573a5f431fa2feea461f1079",
+      "bytes": 35811,
+      "git_blob": "a58185590dc72bab573a5f431fa2feea461f1079",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/methods/chaos.py",
+      "sha256": "3d4c28a0694299d818d20747965f05e93252f403a68f8383d75a3fe680980021"
+    },
+    "ipfs_datasets_py/optimizers/agentic/methods/test_driven.py": {
+      "base_git_blob": "968e695e81eedc645b92e7b789f206f0ff330071",
+      "bytes": 198527,
+      "git_blob": "968e695e81eedc645b92e7b789f206f0ff330071",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/methods/test_driven.py",
+      "sha256": "986c6a6abe01bb4083979794bde926f044e4070293cacae644192465deccdba4"
+    },
+    "ipfs_datasets_py/optimizers/agentic/patch_control.py": {
+      "base_git_blob": "c641558dd28a5fa4c5069473e6e49106c2e0494d",
+      "bytes": 28274,
+      "git_blob": "c641558dd28a5fa4c5069473e6e49106c2e0494d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/patch_control.py",
+      "sha256": "f45d164d32c310ea501ef933958642ea81bf889df126ee4fada4920fb92b90e7"
+    },
+    "ipfs_datasets_py/optimizers/agentic/production_hardening.py": {
+      "base_git_blob": "307506d32a865bcb4a64f848ac46cc0c5138f6be",
+      "bytes": 13558,
+      "git_blob": "307506d32a865bcb4a64f848ac46cc0c5138f6be",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/production_hardening.py",
+      "sha256": "054f15517d68735425f8322df9901e47a2ade2eb05e9df707f8d2e292c18725f"
+    },
+    "ipfs_datasets_py/optimizers/agentic/refinement_control_loop.py": {
+      "base_git_blob": "ffd49e58e79215f2049dc91a9c5468092a9ab473",
+      "bytes": 18289,
+      "git_blob": "ffd49e58e79215f2049dc91a9c5468092a9ab473",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/refinement_control_loop.py",
+      "sha256": "43fe7e6ba004101e19faad00c24fbe5aec5b7c05c4438732aa659f1a3361220d"
+    },
+    "ipfs_datasets_py/optimizers/agentic/validation.py": {
+      "base_git_blob": "d84a3beec2514e756f0484113ebfb58256654a6a",
+      "bytes": 53799,
+      "git_blob": "d84a3beec2514e756f0484113ebfb58256654a6a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/agentic/validation.py",
+      "sha256": "93bc15d29a4dc0b8e55be164cf294414cb10ca16dd724d28a9d3bb87cc22e4d8"
+    },
+    "ipfs_datasets_py/optimizers/common/__init__.py": {
+      "base_git_blob": "a23b1c66e04813e116e215e098839ac5f6f5a5d5",
+      "bytes": 6836,
+      "git_blob": "a23b1c66e04813e116e215e098839ac5f6f5a5d5",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/__init__.py",
+      "sha256": "afd4fab05d1a9670b5d5e288d16f3d123a02b9c7819a705dd24b335d257f5598"
+    },
+    "ipfs_datasets_py/optimizers/common/backend_resilience.py": {
+      "base_git_blob": "0c6e2844d5d7bccb460a5348103d4749abeaab9b",
+      "bytes": 4782,
+      "git_blob": "0c6e2844d5d7bccb460a5348103d4749abeaab9b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/backend_resilience.py",
+      "sha256": "4e451b862c5151ae41ce5543dcf45d9bdb9ec4e9faf91f2018b762f0b98d766e"
+    },
+    "ipfs_datasets_py/optimizers/common/backend_selection.py": {
+      "base_git_blob": "6a9450630e5cb4d9ef37efe3b73b3d595202fb8f",
+      "bytes": 5336,
+      "git_blob": "6a9450630e5cb4d9ef37efe3b73b3d595202fb8f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/backend_selection.py",
+      "sha256": "f74907fd92cf9c5e28c73cee89679b723d03db3cea20cf2dca7e8cb0b8d9679e"
+    },
+    "ipfs_datasets_py/optimizers/common/base_critic.py": {
+      "base_git_blob": "15c367d14724b5c1c5c6f5b967df433bae91e54d",
+      "bytes": 6552,
+      "git_blob": "15c367d14724b5c1c5c6f5b967df433bae91e54d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/base_critic.py",
+      "sha256": "e43b36470bce7e2367df1303ea8c2e057a96342c1dac12d256aa838d9ab6f222"
+    },
+    "ipfs_datasets_py/optimizers/common/base_harness.py": {
+      "base_git_blob": "b957b270201bd17f610fa3010cc7f187e49402b8",
+      "bytes": 6446,
+      "git_blob": "b957b270201bd17f610fa3010cc7f187e49402b8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/base_harness.py",
+      "sha256": "019501543da1a114d9206e8ef9ed67a5537b824111d70d2dfaa3f6114f9e7fd1"
+    },
+    "ipfs_datasets_py/optimizers/common/base_optimizer.py": {
+      "base_git_blob": "c7d4209842b0f5c7111b1329d0fd67f1f70b6cf7",
+      "bytes": 25586,
+      "git_blob": "c7d4209842b0f5c7111b1329d0fd67f1f70b6cf7",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/base_optimizer.py",
+      "sha256": "128460df6ef01e4545404a6571d7e2543cb8ca6fe79ca1997f3df32792cf9053"
+    },
+    "ipfs_datasets_py/optimizers/common/base_session.py": {
+      "base_git_blob": "20f0ae2660aafdc5316e1c954a1a94eb17303c76",
+      "bytes": 11304,
+      "git_blob": "20f0ae2660aafdc5316e1c954a1a94eb17303c76",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/base_session.py",
+      "sha256": "93c332c7b2a42bcabfd84e8b29c12bf8b124c767d44f65812379fc4302d6edfc"
+    },
+    "ipfs_datasets_py/optimizers/common/circuit_breaker.py": {
+      "base_git_blob": "63c57661e7549cb7002879714e7dc67f4ba90500",
+      "bytes": 10265,
+      "git_blob": "63c57661e7549cb7002879714e7dc67f4ba90500",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/circuit_breaker.py",
+      "sha256": "f650efcda3b300d482adae05397a6d1f542b7606430135330b5c6ed10628134a"
+    },
+    "ipfs_datasets_py/optimizers/common/config_adapter.py": {
+      "base_git_blob": "41e11da5a5ef6bab18e4f232533bf7a866b18263",
+      "bytes": 2724,
+      "git_blob": "41e11da5a5ef6bab18e4f232533bf7a866b18263",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/config_adapter.py",
+      "sha256": "b0db1af029d3a351f7889b772252030e0536ca2f2af6407c827ca5c895944319"
+    },
+    "ipfs_datasets_py/optimizers/common/exceptions.py": {
+      "base_git_blob": "2d85faaf6fde0daabcdbe2de19458b49af87eb3b",
+      "bytes": 11997,
+      "git_blob": "2d85faaf6fde0daabcdbe2de19458b49af87eb3b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/exceptions.py",
+      "sha256": "16e7170e620a89c5f04f6f5c15215d2811c3b57cc3eace14304ad2798ba08095"
+    },
+    "ipfs_datasets_py/optimizers/common/extraction_contexts.py": {
+      "base_git_blob": "35781c76353b3c90f6eb2c1c6f1e0ad374fc296f",
+      "bytes": 13547,
+      "git_blob": "35781c76353b3c90f6eb2c1c6f1e0ad374fc296f",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/extraction_contexts.py",
+      "sha256": "483295f31a6f3c084f20eb1656b1e8620292cb9d3695f369ca0ae0c4ebef5580"
+    },
+    "ipfs_datasets_py/optimizers/common/lifecycle_hooks.py": {
+      "base_git_blob": "b9fb3748bd02470c00ecf015392f0c2750354e92",
+      "bytes": 1357,
+      "git_blob": "b9fb3748bd02470c00ecf015392f0c2750354e92",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/lifecycle_hooks.py",
+      "sha256": "5fe0ca9d7b82cd199d0fbabb8e408c7ee936f75d6d1d13b17c8ae892854f4e4f"
+    },
+    "ipfs_datasets_py/optimizers/common/llm_defaults.py": {
+      "base_git_blob": "2f51c36f376cdd378e0627098d6d4eb60a143e08",
+      "bytes": 176,
+      "git_blob": "2f51c36f376cdd378e0627098d6d4eb60a143e08",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/llm_defaults.py",
+      "sha256": "e8f7cc6fa8da31abbf81886c8f1d621b9bba081cb04e038e3d9d55714355dc56"
+    },
+    "ipfs_datasets_py/optimizers/common/log_redaction.py": {
+      "base_git_blob": "ba1f69e7371e3db6fd8e101e8da4187bed2ed659",
+      "bytes": 6513,
+      "git_blob": "ba1f69e7371e3db6fd8e101e8da4187bed2ed659",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/log_redaction.py",
+      "sha256": "604df24c61576c496b246a4b31abe12f359cff6a38fae97d7c24672dee3f3c10"
+    },
+    "ipfs_datasets_py/optimizers/common/metrics_prometheus.py": {
+      "base_git_blob": "a02f10b577bf1cc45ad278b371eaa266a8846322",
+      "bytes": 13868,
+      "git_blob": "a02f10b577bf1cc45ad278b371eaa266a8846322",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/metrics_prometheus.py",
+      "sha256": "fd21bdfe38a292e13b7d2810591f40cc6f3b0f671774b629c14f8cac3ae177e5"
+    },
+    "ipfs_datasets_py/optimizers/common/optimizer_config.py": {
+      "base_git_blob": "35cb76dd4c469ce05c98fe9ebab5a23abd176765",
+      "bytes": 13096,
+      "git_blob": "35cb76dd4c469ce05c98fe9ebab5a23abd176765",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/optimizer_config.py",
+      "sha256": "c0edfb2c9735813210247ce0cb93a19cfd5f254f80a98cea69ce7785de0c3882"
+    },
+    "ipfs_datasets_py/optimizers/common/optimizer_result.py": {
+      "base_git_blob": "109484ba4f91f6f2052676aac169789b74decada",
+      "bytes": 513,
+      "git_blob": "109484ba4f91f6f2052676aac169789b74decada",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/optimizer_result.py",
+      "sha256": "c1f71e52b6e31c338c474727d3b27880814e74f96d933a042e2710f9a2dd8ecc"
+    },
+    "ipfs_datasets_py/optimizers/common/path_validator.py": {
+      "base_git_blob": "d62b8442bb098a19ebf510dbfebd86c896bc8f19",
+      "bytes": 13509,
+      "git_blob": "d62b8442bb098a19ebf510dbfebd86c896bc8f19",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/path_validator.py",
+      "sha256": "d3c5eecffb9b91bae4bee4084d5ddb3c22f4bbf4a9dc1bf038a832e89e80ce28"
+    },
+    "ipfs_datasets_py/optimizers/common/performance.py": {
+      "base_git_blob": "d3abbfbc17ebf13f4c117c9fac985aa2a38fd8fd",
+      "bytes": 20493,
+      "git_blob": "d3abbfbc17ebf13f4c117c9fac985aa2a38fd8fd",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/performance.py",
+      "sha256": "0ea10578a35acc51b526571d51343bc9941b1c2f8ac0f37b8034e4cbea149843"
+    },
+    "ipfs_datasets_py/optimizers/common/performance_monitor.py": {
+      "base_git_blob": "57b9fab55891f94a0dbbb72c0b738d4814bc22b2",
+      "bytes": 23801,
+      "git_blob": "57b9fab55891f94a0dbbb72c0b738d4814bc22b2",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/performance_monitor.py",
+      "sha256": "a429f335f389bfeeaa2f4c7c5fd558486420681ae23be4b17db258bca84619fe"
+    },
+    "ipfs_datasets_py/optimizers/common/seed_control.py": {
+      "base_git_blob": "d2f8f8300323553c6b3e07797f0494352907a640",
+      "bytes": 861,
+      "git_blob": "d2f8f8300323553c6b3e07797f0494352907a640",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/seed_control.py",
+      "sha256": "44f7c2774032a950c3c244c27a79dfa6fb82c526d80ea560f0a269b968f89b0e"
+    },
+    "ipfs_datasets_py/optimizers/common/unified_config.py": {
+      "base_git_blob": "e3c270eca62b31967334d7350e5b0f6f3cde098e",
+      "bytes": 24541,
+      "git_blob": "e3c270eca62b31967334d7350e5b0f6f3cde098e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/common/unified_config.py",
+      "sha256": "4416e6bedc1b488862a70e1c98cb9626bc8c00fbbb78edc9aee1f3b223b718bd"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/__init__.py": {
+      "base_git_blob": "ba048421b90e32e87300c10b13e199da350b6207",
+      "bytes": 69336,
+      "git_blob": "ba048421b90e32e87300c10b13e199da350b6207",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/__init__.py",
+      "sha256": "9d693fa576f00dc36899faad75ef3044c437e2bfec5c62306f7031236725bb0e"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/async_artifact_writer.py": {
+      "base_git_blob": "eb657c5fe4465994f88c6fb2d57c94f83a92a271",
+      "bytes": 50529,
+      "git_blob": "eb657c5fe4465994f88c6fb2d57c94f83a92a271",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/async_artifact_writer.py",
+      "sha256": "8bc5fe38ed1b4c8279b89b6cbdafcfa4bc1083ee4e974682d280c7451555df4e"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_corpus_inputs.py": {
+      "base_git_blob": "5c6830da72c6145a56367bdbd9b7cdb2569617aa",
+      "bytes": 37119,
+      "git_blob": "5c6830da72c6145a56367bdbd9b7cdb2569617aa",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_corpus_inputs.py",
+      "sha256": "8cb58b97ca6d7db1684cdb843e972fd517a9909c135ad2b668e27797e95ff487"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_invocation_contracts.py": {
+      "base_git_blob": "2f3ac4e8b4e489aefce2660734f0a259950a45e8",
+      "bytes": 15580,
+      "git_blob": "2f3ac4e8b4e489aefce2660734f0a259950a45e8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_invocation_contracts.py",
+      "sha256": "d3b6a47885837748305272907fac5148913c738dd0a10c44001ba37833e8a34b"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_observation.py": {
+      "base_git_blob": "692ea7db6d941aedef7ac87d331a14bbc89f3c85",
+      "bytes": 7058,
+      "git_blob": "692ea7db6d941aedef7ac87d331a14bbc89f3c85",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_observation.py",
+      "sha256": "aa1d4c2af08cf3d01b79746f331c7d38786837efc892565656af6502bf995db7"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_report_session.py": {
+      "base_git_blob": "b028e6aec435bdb1975a8744ce257ad63f1d61b8",
+      "bytes": 12671,
+      "git_blob": "b028e6aec435bdb1975a8744ce257ad63f1d61b8",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_report_session.py",
+      "sha256": "216345f36bc817b63c4d53aabf39955dda0119c8cefc11b339f636055084a3fd"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_target_session.py": {
+      "base_git_blob": "7cd56101c4bb0a61a151acdc3b3af568d1f21c03",
+      "bytes": 14252,
+      "git_blob": "7cd56101c4bb0a61a151acdc3b3af568d1f21c03",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_target_session.py",
+      "sha256": "ca67a2698a559454106ecbefd5aa0d4ee48aa14c9d3af47ee408b47b869b7e86"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_weight_session.py": {
+      "base_git_blob": "e4de2a03979136dd4114dc132ccf7d64d8ed9c66",
+      "bytes": 11220,
+      "git_blob": "e4de2a03979136dd4114dc132ccf7d64d8ed9c66",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_weight_session.py",
+      "sha256": "780676b77d1feeaa0ac5b0a720165c6dde7b082b82493d89a7f822ee20bd495d"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_native_pool.py": {
+      "base_git_blob": "6eb9b3a5f5a5f56c3f2466aa7ae06b3ef24189ee",
+      "bytes": 7896,
+      "git_blob": "6eb9b3a5f5a5f56c3f2466aa7ae06b3ef24189ee",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_native_pool.py",
+      "sha256": "04f29da03f937dfee7ecfcb621980240c014754abe55f71a2c1ef8338ba715bb"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_target_preparation.py": {
+      "base_git_blob": "f226f8651af87a68ad87b3f8f7a16ad90c1ac450",
+      "bytes": 23177,
+      "git_blob": "f226f8651af87a68ad87b3f8f7a16ad90c1ac450",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_target_preparation.py",
+      "sha256": "2d63251dd3a1135acf6ad6612eb0e60b62409569f564273b5a175bdf9109ae19"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_coordinator.py": {
+      "base_git_blob": "22f52de8c990e4b9d0670073e28278b3d41a69ce",
+      "bytes": 78534,
+      "git_blob": "22f52de8c990e4b9d0670073e28278b3d41a69ce",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_coordinator.py",
+      "sha256": "8a08373adbc84a3382ded6a05e1ce67a42ba6969bcc31a99cbdf10d49bc45528"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "base_git_blob": "6aa737e43a57e92ef2f0b5c6d394c50b9514327e",
+      "bytes": 704102,
+      "git_blob": "6aa737e43a57e92ef2f0b5c6d394c50b9514327e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "sha256": "2e0bfe7698824107c6e43cde98f938370a277d9c827fb96a2ff3c3c8b764b6c4"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/codex_scope_scheduler.py": {
+      "base_git_blob": "6cabc8298bdb2f1c91b8ced6909eb4e17f9fafd6",
+      "bytes": 79144,
+      "git_blob": "6cabc8298bdb2f1c91b8ced6909eb4e17f9fafd6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/codex_scope_scheduler.py",
+      "sha256": "68d81f6fc598f4b0752fe4b88c63aa4178d1a54f3767d536e22d46c0e70b6e0b"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/frame_bm25_selector.py": {
+      "base_git_blob": "4862d1bb6dd03c5f5af30e5acddabfd0e2525470",
+      "bytes": 79618,
+      "git_blob": "4862d1bb6dd03c5f5af30e5acddabfd0e2525470",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/frame_bm25_selector.py",
+      "sha256": "c4cb8ca6eed78d468b6a64b32b557077166c1dfaec403c09df86cf6b7e396899"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": {
+      "base_git_blob": "b6828348000d7f8d8e29c2468f85221ed5ad1cf6",
+      "bytes": 78392,
+      "git_blob": "b6828348000d7f8d8e29c2468f85221ed5ad1cf6",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py",
+      "sha256": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": {
+      "base_git_blob": "732c6dc029784991e10f76058f7404ac95fcdbbe",
+      "bytes": 294839,
+      "git_blob": "732c6dc029784991e10f76058f7404ac95fcdbbe",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+      "sha256": "1f73fcb0a0c840a91607be6d83946d4f7e284e75bc5b8ea0d6340129ee959af9"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_cache.py": {
+      "base_git_blob": "19015908c97046002d1d95483660ac3a61b802f9",
+      "bytes": 38406,
+      "git_blob": "19015908c97046002d1d95483660ac3a61b802f9",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_cache.py",
+      "sha256": "da3986b5424fd91a26e42574db9bfaa9d844b92227ad9a907db57e2407cd7c13"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_family_evaluator.py": {
+      "base_git_blob": "53d7123051e1a1b9737edeb8928dfe57a579286c",
+      "bytes": 42137,
+      "git_blob": "53d7123051e1a1b9737edeb8928dfe57a579286c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_family_evaluator.py",
+      "sha256": "3b6cd3a6fade78fed275a478f010329e5d030a250b914c4b46ab0f0d77b9d5ab"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_grammar_decoder.py": {
+      "base_git_blob": "c404ce8535bb96776d7e2c4bc3ee37e726079acc",
+      "bytes": 158800,
+      "git_blob": "c404ce8535bb96776d7e2c4bc3ee37e726079acc",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_grammar_decoder.py",
+      "sha256": "b4f447e41bcef87fc8bdce8b960bb01986fc08992cdeea92e3bb284f18860cd3"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_hparam_execution.py": {
+      "base_git_blob": "2f359429a32d621db2fdfc892a5140904d859ce7",
+      "bytes": 73163,
+      "git_blob": "089e504a3a8119020ada6c49b97a6fe59a0fb7b1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_hparam_execution.py",
+      "sha256": "8f9baa8f52574f4615c6cc607e8518b1944d9c47db77e919b284ea8eaf8dc5a3"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_hparam_scheduler.py": {
+      "base_git_blob": "cbbc46a7073a29c25cc144928dd587a5193b20da",
+      "bytes": 79507,
+      "git_blob": "cbbc46a7073a29c25cc144928dd587a5193b20da",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_hparam_scheduler.py",
+      "sha256": "69f940e4764d609ff2d44fbab1614eca58b3b0300273976f0788f3448a3020cf"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_metric_lineage.py": {
+      "base_git_blob": "29f2ff8ba693812e4fea7a798f0da21ead56c1cf",
+      "bytes": 20259,
+      "git_blob": "29f2ff8ba693812e4fea7a798f0da21ead56c1cf",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_metric_lineage.py",
+      "sha256": "fd476d9372ae92cd37b9e8f7f8e7415a5f383227fc6d533ab611ee7c4ed6274d"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_report_bundle.py": {
+      "base_git_blob": "e5f13bc80f270fb1948a566754a6072130451a94",
+      "bytes": 45344,
+      "git_blob": "e5f13bc80f270fb1948a566754a6072130451a94",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_report_bundle.py",
+      "sha256": "16ae5547afff84d6fc98447b73d33e66c30affff603bf733651fd7c995979b18"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "base_git_blob": "7eb360c4c3a7925963df1e8eeb8ac581696043c3",
+      "bytes": 224723,
+      "git_blob": "7eb360c4c3a7925963df1e8eeb8ac581696043c3",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py",
+      "sha256": "5daf91c1aba66575714b6a7881a874532205e6565e70cf998cbdb892545e6e7d"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_target_bundle.py": {
+      "base_git_blob": "0a5151327cf6eac077f52f266d5a93f767e4c7cb",
+      "bytes": 27683,
+      "git_blob": "0a5151327cf6eac077f52f266d5a93f767e4c7cb",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_target_bundle.py",
+      "sha256": "4553e2feef78f3088750f5442433e05444fa6a04cd4788e2c25a32352f4c4fdb"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_target_snapshot.py": {
+      "base_git_blob": "81b3000206324bf1dac19a3fcdfbe12dec63cbff",
+      "bytes": 19728,
+      "git_blob": "81b3000206324bf1dac19a3fcdfbe12dec63cbff",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_target_snapshot.py",
+      "sha256": "7d0a014c4856826aafbe972534456af72e5b69c737662f8ce93a3e8e1d647c9b"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_uncertainty.py": {
+      "base_git_blob": "c1ad22eeb62ac3765ef29fdbdc0735efb7ca9bd7",
+      "bytes": 49901,
+      "git_blob": "c1ad22eeb62ac3765ef29fdbdc0735efb7ca9bd7",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_uncertainty.py",
+      "sha256": "0a6fe97f0a29bad5a2a0857cfcc77f600774ecdb2eb7fad6b81994a847175c64"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_modal_parser.py": {
+      "base_git_blob": "af00f209e18c3b40e0c9bd1892c9456451ac3638",
+      "bytes": 160181,
+      "git_blob": "af00f209e18c3b40e0c9bd1892c9456451ac3638",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_modal_parser.py",
+      "sha256": "5415bf565171b17db1d4a03c715e974645a59018addb852cf67fc3c71d462406"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_samples.py": {
+      "base_git_blob": "58b4374b825a3228ed46b6a5f1bc5807c03a30fc",
+      "bytes": 6258,
+      "git_blob": "58b4374b825a3228ed46b6a5f1bc5807c03a30fc",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_samples.py",
+      "sha256": "e46d794d38971343d8f3aed68fb224e5b44292cf9f4b8c973dedc20db5651b87"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/logic_extractor.py": {
+      "base_git_blob": "db442473607e88942d18ca8804ddb0df5ac6159e",
+      "bytes": 33726,
+      "git_blob": "db442473607e88942d18ca8804ddb0df5ac6159e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/logic_extractor.py",
+      "sha256": "4b77d1e0dced3a1ba83ad19fd41855b2ce96a9c4527efd1b8befd7f9828beaf2"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder.py": {
+      "base_git_blob": "ddd246abbc22a3cf75caf27825464adf9da7b7c4",
+      "bytes": 1436322,
+      "git_blob": "ddd246abbc22a3cf75caf27825464adf9da7b7c4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder.py",
+      "sha256": "a20fc723d0eb5b67d87e1c38f96bd7224c84dc48c1df11798519fa12b09154f1"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_adaptive_optimizer.py": {
+      "base_git_blob": "9192b908d3afed67bf8fcec679b05613a1034e61",
+      "bytes": 21228,
+      "git_blob": "9192b908d3afed67bf8fcec679b05613a1034e61",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_adaptive_optimizer.py",
+      "sha256": "dcd3a885820e7985ebec458a80325fe00d4d50656cf5827a828dd9cb45eb2524"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_arrow_weights.py": {
+      "base_git_blob": "a44eee5855fa60a7e4ccff6e51989c844b71e659",
+      "bytes": 32722,
+      "git_blob": "a44eee5855fa60a7e4ccff6e51989c844b71e659",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_arrow_weights.py",
+      "sha256": "3f126b4ab9903f95b74522fff08d4b43df44ba4efa41f20fb15f24354e181948"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_checkpoint.py": {
+      "base_git_blob": "755cc95d5cee744c99ecee04418b080a1216538d",
+      "bytes": 94665,
+      "git_blob": "755cc95d5cee744c99ecee04418b080a1216538d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_checkpoint.py",
+      "sha256": "a9d7efa3f357acc87e39eb3445b0b7c815a82ba076cd791543016b6bb31fab02"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_state_transaction.py": {
+      "base_git_blob": "d5a63abe451c04af4c1c79e8a8b6692602cb10d1",
+      "bytes": 17844,
+      "git_blob": "d5a63abe451c04af4c1c79e8a8b6692602cb10d1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_state_transaction.py",
+      "sha256": "a712819ad3d387f28b31647083bf441de90a3d1bde08299ea20bc935f8561cae"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_state_version.py": {
+      "base_git_blob": "a76ffc8439c5ab5eca9b98e70f7c778d66e25e98",
+      "bytes": 22278,
+      "git_blob": "a76ffc8439c5ab5eca9b98e70f7c778d66e25e98",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_state_version.py",
+      "sha256": "136756e14822dcec8158fb2718417972096842de74c4e841f08df28f1c7a028e"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_view_diagnostic.py": {
+      "base_git_blob": "c03881a6c0b9d7e3d6a7f204c1811693d0898997",
+      "bytes": 8430,
+      "git_blob": "c03881a6c0b9d7e3d6a7f204c1811693d0898997",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_autoencoder_view_diagnostic.py",
+      "sha256": "1937169c7d49409b89b00c2b2c9d1d9e955ab3f37f15122931b79be9bb0c36ba"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_ir.py": {
+      "base_git_blob": "62e7701bae4b2b5fb5c4196cea2580933c458c93",
+      "bytes": 7283,
+      "git_blob": "62e7701bae4b2b5fb5c4196cea2580933c458c93",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_ir.py",
+      "sha256": "697b8e183fb966f01a0b81e4241154c38d2785277739518cbdfcc8db37695743"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_prover_router.py": {
+      "base_git_blob": "7b47493906c6e66f3253de0b742ed4f3a9020630",
+      "bytes": 6445,
+      "git_blob": "7b47493906c6e66f3253de0b742ed4f3a9020630",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_prover_router.py",
+      "sha256": "46fe3a0a83b8e0e86c9bbb9dbfab15a2a4a8401fbe661bd58b512a93ffd47388"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_registry.py": {
+      "base_git_blob": "573d23777a29a2e29e125ea16a6ae8417d407e75",
+      "bytes": 519367,
+      "git_blob": "573d23777a29a2e29e125ea16a6ae8417d407e75",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_registry.py",
+      "sha256": "e8a79d5612f50d3a842b72e618fc1903094dc4dd225688d9cb2d67bb4b0cb00a"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_reporting.py": {
+      "base_git_blob": "0a2f932236357060099f4427f38071ff792bb0ef",
+      "bytes": 25241,
+      "git_blob": "0a2f932236357060099f4427f38071ff792bb0ef",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_reporting.py",
+      "sha256": "dad528feb4bc277962ac526deaac7de74c7752513b9c330f4d3a6dd724b2d21f"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_todo_daemon.py": {
+      "base_git_blob": "6d23481b78362751e6a7e65022ab18620288a88e",
+      "bytes": 269726,
+      "git_blob": "6d23481b78362751e6a7e65022ab18620288a88e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/modal_todo_daemon.py",
+      "sha256": "c7ebd9e2974ddcc2e734a6465077219757d6e903d89ba55249e78296bdc53c8d"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/parallelism_autotuner.py": {
+      "base_git_blob": "282ca3807b05e0a8772a55fa6f42b595b36dd983",
+      "bytes": 80193,
+      "git_blob": "282ca3807b05e0a8772a55fa6f42b595b36dd983",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/parallelism_autotuner.py",
+      "sha256": "772dcd628dbfd3a58f6ccf609b02d687fd7669c56b63fe4a5aa054c588954a48"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/projection_profiler.py": {
+      "base_git_blob": "6a152d4d394a36b185475db59329a47b7c37f25e",
+      "bytes": 10801,
+      "git_blob": "6a152d4d394a36b185475db59329a47b7c37f25e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/projection_profiler.py",
+      "sha256": "c5c5179cce6df49f694523b999f61cc8a842fa71424af956893400d574e3b4e8"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_resource_safety.py": {
+      "base_git_blob": "ab690a0e50ac4fd66037d3281eb4a859af4806ff",
+      "bytes": 15543,
+      "git_blob": "ab690a0e50ac4fd66037d3281eb4a859af4806ff",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_resource_safety.py",
+      "sha256": "3655923785cb99409171caaba8c523354f03dbe8d82b6deb45a7b46db8394633"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/prover_integration.py": {
+      "base_git_blob": "d1d1423263486c06cbbf0787630d132c723609a0",
+      "bytes": 26522,
+      "git_blob": "d1d1423263486c06cbbf0787630d132c723609a0",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/prover_integration.py",
+      "sha256": "5c338d236cde845371d0efec9ddc43d2d858142f46e068b818e28dc8da37db8b"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py": {
+      "base_git_blob": "54dc1effc87deb3fba782f1b9df4db460ffb4f1a",
+      "bytes": 151350,
+      "git_blob": "54dc1effc87deb3fba782f1b9df4db460ffb4f1a",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py",
+      "sha256": "7a0dac2d13b4be7775e278054e1a57808f5629d3c58952164b91514e6e2ae2d3"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/runtime_telemetry.py": {
+      "base_git_blob": "f9f476b8af6dafab5606c349cfb30546c0ba7a29",
+      "bytes": 53075,
+      "git_blob": "f9f476b8af6dafab5606c349cfb30546c0ba7a29",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/runtime_telemetry.py",
+      "sha256": "542f705867b93fcb138a117e1f5c97a144ad6635dc92c37bc5034eee5065ef63"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/snapshot_evaluator.py": {
+      "base_git_blob": "86bc510ca0b001c1181828a7b9a590c0701b7b62",
+      "bytes": 40251,
+      "git_blob": "86bc510ca0b001c1181828a7b9a590c0701b7b62",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/snapshot_evaluator.py",
+      "sha256": "da401b3a22810c47e29fb69c246ca0110baffbe72b947f18a0dea7a0889ab0b7"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/spacy_modal_codec.py": {
+      "base_git_blob": "3e6cddfad55ba38a6304c74062468d32881e21fe",
+      "bytes": 306359,
+      "git_blob": "3e6cddfad55ba38a6304c74062468d32881e21fe",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/spacy_modal_codec.py",
+      "sha256": "49446ed1e1289ac5cf8cc07e65f67968adc12666ebb66cf951107c9d8c591617"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/uscode_dataset.py": {
+      "base_git_blob": "f4b81a2bc990351f44db993d5716b08bea90de88",
+      "bytes": 20749,
+      "git_blob": "f4b81a2bc990351f44db993d5716b08bea90de88",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/uscode_dataset.py",
+      "sha256": "a2a816c3390e1ae141322f414fe7cca74dc5161d0880256f418266c9de369d47"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/uscode_modal_daemon_runner.py": {
+      "base_git_blob": "d8b00f50c00fcd52502a695384ec5f705a2af0e2",
+      "bytes": 1001225,
+      "git_blob": "bfcf7d9fdad4bbb9ac49b1223f084436c049d725",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/uscode_modal_daemon_runner.py",
+      "sha256": "112dc68a7e5842c2e9cd840876ddddca82e9205db3a8cdb7cfcb7baad0b45d2e"
+    },
+    "ipfs_datasets_py/router_deps.py": {
+      "base_git_blob": "906a415bac365db7ba03b2be71f1086edb0fd926",
+      "bytes": 5845,
+      "git_blob": "906a415bac365db7ba03b2be71f1086edb0fd926",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/router_deps.py",
+      "sha256": "56f66dfff183d9d0ee7977a314c49adbaa181e6fe0087c8f1c581a7d2973bf4c"
+    },
+    "ipfs_datasets_py/utils/__init__.py": {
+      "base_git_blob": "dd98bbea10f2938d6f040b8aa5c4377bbb14beb9",
+      "bytes": 175,
+      "git_blob": "dd98bbea10f2938d6f040b8aa5c4377bbb14beb9",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/__init__.py",
+      "sha256": "78f4cd7f8e14b4fff482c0c91ada5c49f8b9edf707bffd9cd58840b5503e66c2"
+    },
+    "ipfs_datasets_py/utils/anyio_compat.py": {
+      "base_git_blob": "6a2e788dce4da26db775ee31fecdaab08c1e0aa1",
+      "bytes": 12149,
+      "git_blob": "6a2e788dce4da26db775ee31fecdaab08c1e0aa1",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/anyio_compat.py",
+      "sha256": "75fe36e8ffb3f8cec2240aa3fd91385493555fba6d573dff1d3c1d6270b58530"
+    },
+    "ipfs_datasets_py/utils/cache/__init__.py": {
+      "base_git_blob": "c0bb9ec90c68a1a0b906f4d1786550fac5584418",
+      "bytes": 1591,
+      "git_blob": "c0bb9ec90c68a1a0b906f4d1786550fac5584418",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/cache/__init__.py",
+      "sha256": "b3645c05e931192434f64bb35ed79026e5c6175a774a3e92e6b5369309955087"
+    },
+    "ipfs_datasets_py/utils/cache/base.py": {
+      "base_git_blob": "49005259b8670fc430c55aea5475a0eaf304117d",
+      "bytes": 6318,
+      "git_blob": "49005259b8670fc430c55aea5475a0eaf304117d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/cache/base.py",
+      "sha256": "b7873d1ddd4e7f2631aaf47185b1cc30631f1b8e61ac506a136e9f9a4befa05f"
+    },
+    "ipfs_datasets_py/utils/cache/config_loader.py": {
+      "base_git_blob": "793165e16ddabebfbd281d1282c21a1e1f919c4e",
+      "bytes": 7661,
+      "git_blob": "793165e16ddabebfbd281d1282c21a1e1f919c4e",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/cache/config_loader.py",
+      "sha256": "095edc0954500cdee01653dd4286d6a6089406d0e79e68c7430085bd08182e86"
+    },
+    "ipfs_datasets_py/utils/cache/github_cache.py": {
+      "base_git_blob": "343aa29a1adc96afbe5145163ec9ee8949da21bd",
+      "bytes": 7643,
+      "git_blob": "343aa29a1adc96afbe5145163ec9ee8949da21bd",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/cache/github_cache.py",
+      "sha256": "2ea9ca70fe04c32000a6f560bbcf93eb14863b57eee75031915e46f0e54025e2"
+    },
+    "ipfs_datasets_py/utils/cache/local.py": {
+      "base_git_blob": "b69231402fa82af1e23e923c13cb4777cfa183ce",
+      "bytes": 7148,
+      "git_blob": "b69231402fa82af1e23e923c13cb4777cfa183ce",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/cache/local.py",
+      "sha256": "61233021f2647cf26d2da98daed5230bb8269a5014d4ec88e167ac6271698fc1"
+    },
+    "ipfs_datasets_py/utils/cache/p2p.py": {
+      "base_git_blob": "44a43a5522f0db99a56e29b0c04fb80dc3216a33",
+      "bytes": 5696,
+      "git_blob": "44a43a5522f0db99a56e29b0c04fb80dc3216a33",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/cache/p2p.py",
+      "sha256": "99d172775d1438157d8b682c40f007c26435ae51ddd1c8963ad35787ff7921f2"
+    },
+    "ipfs_datasets_py/utils/cid_utils.py": {
+      "base_git_blob": "435da51f7b32e39aa0e54b86050ac4f7fd7e1a9c",
+      "bytes": 6818,
+      "git_blob": "435da51f7b32e39aa0e54b86050ac4f7fd7e1a9c",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/ipfs_datasets_py/utils/cid_utils.py",
+      "sha256": "65107d5699b6db346896f68168d5906fd134bbe70f77ee13ad33dc46ef20a60e"
+    },
+    "tests/__init__.py": {
+      "base_git_blob": "ae78246ec23f342d440481a9b77b868c14d26463",
+      "bytes": 20,
+      "git_blob": "ae78246ec23f342d440481a9b77b868c14d26463",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/__init__.py",
+      "sha256": "89588b0c2be9d872060e78aa68ccf95f94ca27ea6bcb79a43509d66c296c73ce"
+    },
+    "tests/conftest.py": {
+      "base_git_blob": "feac04dd85490c131e0bf8b132f0b221d7446de4",
+      "bytes": 20716,
+      "git_blob": "feac04dd85490c131e0bf8b132f0b221d7446de4",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/conftest.py",
+      "sha256": "0a255dc653799cb980d7edbb1d7b2e3c8f0d81b091d4986aa712e1e8e12b7f10"
+    },
+    "tests/unit/__init__.py": {
+      "base_git_blob": "ea3f8b923c2804f646990530711c8d6fe09d129b",
+      "bytes": 26,
+      "git_blob": "ea3f8b923c2804f646990530711c8d6fe09d129b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/unit/__init__.py",
+      "sha256": "9d566025eaa21543b52722147774afc45981154f677dcc38078a2632e5b52947"
+    },
+    "tests/unit/conftest.py": {
+      "base_git_blob": "998f93deb362b71ccf555e1ff43fd56117137978",
+      "bytes": 1204,
+      "git_blob": "998f93deb362b71ccf555e1ff43fd56117137978",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/unit/conftest.py",
+      "sha256": "2abb4618add06f636ab71406c19ccd828084a48ecf75448397ddb6cd2bca53a2"
+    },
+    "tests/unit/optimizers/__init__.py": {
+      "base_git_blob": "15d197077884b957db59b30b05de012377d88027",
+      "bytes": 33,
+      "git_blob": "15d197077884b957db59b30b05de012377d88027",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/unit/optimizers/__init__.py",
+      "sha256": "a2915ce482d690b118753f039d6d394743a89b07fe4392781656952e584531c1"
+    },
+    "tests/unit/optimizers/conftest.py": {
+      "base_git_blob": "6685eb59bbea1d8cc15321e2568e92c0659a1e3d",
+      "bytes": 39426,
+      "git_blob": "6685eb59bbea1d8cc15321e2568e92c0659a1e3d",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/unit/optimizers/conftest.py",
+      "sha256": "44b5cc7d0f551c60e19d2ecaf824b07b01f1b40c8acb904fbabb4205e8abd97f"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/conftest.py": {
+      "base_git_blob": "81cf45c01ee456a6747611412590bd3fabdd7707",
+      "bytes": 5647,
+      "git_blob": "81cf45c01ee456a6747611412590bd3fabdd7707",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/unit/optimizers/logic_theorem_optimizer/conftest.py",
+      "sha256": "28c6a027bf1dab9365f1b70f9b90428a136cb5e6436994176f5b6a9ddc6efc11"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_hparam_execution.py": {
+      "base_git_blob": "38eef8bf4cc35226006e582f68f86e19e0fb09eb",
+      "bytes": 22392,
+      "git_blob": "c17cc47cfb0df80536d386c8c56fe0cd3d962a4b",
+      "mode": "100644",
+      "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/source/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_hparam_execution.py",
+      "sha256": "54378124c274a1b009582e5ff30655b254f21f202abffebf15859255dff8d8e8"
+    }
+  },
+  "observed_role_log": {
+    "bytes": 15172,
+    "path": "/home/barberb/codex-recovery/2026-12-16/hparam-explicit-cuda-child-8ca30fc2-tLpasom4/hparam-cuda-bdbb-ordinary-role-execution-observations.txt",
+    "sha256": "154f86866d8f8405c160d044cb6af27c576f8ee1bde1e75fb5a4dd69a47f96a2"
+  },
+  "test_control_post_used_on_red": false,
+  "test_execution_commit": "f4e3b0b1379c5e6b273377ec9f87dd111302bdc9"
+}
