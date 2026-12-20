@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.582" timestamp="2026-12-20T03:02:02.985604+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_replay_requires_every_prediction_commitment[one-commitment]" time="0.010"><failure message="AssertionError: assert 'semantic_facet_coverage' in ('measured_validity', 'generation_dispositions')&#10; +  where ('measured_validity', 'generation_dispositions') = &lt;function external_benchmark_measurement_mismatches at 0xf13f96073a60&gt;([{'accepted': True, 'block_reasons': [], 'detail': {'acceptable_ambiguity': {'acceptable_family_alternatives': {'tempo...ogic'], 'missing_required': [], 'predicted': ['deontic', 'cec', 'frame_logic'], ...}, ...}, 'minimum_score': 1.0, ...}], {'accepted': True, 'benchmark_digest': 'sha256:dc6f2dc0172f9d24890b58b87ce2b172ae4de4820120341b8668b1ce67373231', 'ext...complete': 0, 'reference_ir_absent': 0, 'candidate_ir_absent_or_invalid': 0, ...}, 'measured_pair_count': 2, ...}, ...})">removed = 1
+
+    @pytest.mark.parametrize("removed", [1, 2], ids=["one-commitment", "all-commitments"])
+    def test_external_facet_summary_replay_requires_every_prediction_commitment(removed):
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+            external_benchmark_measurement_mismatches,
+        )
+    
+        packets = _packets()
+        report = evaluate_external_legal_expert_benchmark(packets, [_prediction(p) for p in packets]).to_dict()
+        results = report["external_validity"]["packet_results"]
+        assert report["accepted"] is True
+        assert report["semantic_facet_coverage"]["facets"]["obligation_equivalence"]["exact_match_packet_count"] == 2
+        for row in results[:removed]:
+            del row["prediction_digest"]
+    
+&gt;       assert "semantic_facet_coverage" in external_benchmark_measurement_mismatches(results, report)
+E       AssertionError: assert 'semantic_facet_coverage' in ('measured_validity', 'generation_dispositions')
+E        +  where ('measured_validity', 'generation_dispositions') = &lt;function external_benchmark_measurement_mismatches at 0xf13f96073a60&gt;([{'accepted': True, 'block_reasons': [], 'detail': {'acceptable_ambiguity': {'acceptable_family_alternatives': {'tempo...ogic'], 'missing_required': [], 'predicted': ['deontic', 'cec', 'frame_logic'], ...}, ...}, 'minimum_score': 1.0, ...}], {'accepted': True, 'benchmark_digest': 'sha256:dc6f2dc0172f9d24890b58b87ce2b172ae4de4820120341b8668b1ce67373231', 'ext...complete': 0, 'reference_ir_absent': 0, 'candidate_ir_absent_or_invalid': 0, ...}, 'measured_pair_count': 2, ...}, ...})
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2306: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_replay_requires_every_prediction_commitment[all-commitments]" time="0.009"><failure message="AssertionError: assert 'semantic_facet_coverage' in ()&#10; +  where () = &lt;function external_benchmark_measurement_mismatches at 0xf13f96073a60&gt;([{'accepted': True, 'block_reasons': [], 'detail': {'acceptable_ambiguity': {'acceptable_family_alternatives': {'tempo...ogic'], 'missing_required': [], 'predicted': ['deontic', 'cec', 'frame_logic'], ...}, ...}, 'minimum_score': 1.0, ...}], {'accepted': True, 'benchmark_digest': 'sha256:dc6f2dc0172f9d24890b58b87ce2b172ae4de4820120341b8668b1ce67373231', 'ext...complete': 0, 'reference_ir_absent': 0, 'candidate_ir_absent_or_invalid': 0, ...}, 'measured_pair_count': 2, ...}, ...})">removed = 2
+
+    @pytest.mark.parametrize("removed", [1, 2], ids=["one-commitment", "all-commitments"])
+    def test_external_facet_summary_replay_requires_every_prediction_commitment(removed):
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+            external_benchmark_measurement_mismatches,
+        )
+    
+        packets = _packets()
+        report = evaluate_external_legal_expert_benchmark(packets, [_prediction(p) for p in packets]).to_dict()
+        results = report["external_validity"]["packet_results"]
+        assert report["accepted"] is True
+        assert report["semantic_facet_coverage"]["facets"]["obligation_equivalence"]["exact_match_packet_count"] == 2
+        for row in results[:removed]:
+            del row["prediction_digest"]
+    
+&gt;       assert "semantic_facet_coverage" in external_benchmark_measurement_mismatches(results, report)
+E       AssertionError: assert 'semantic_facet_coverage' in ()
+E        +  where () = &lt;function external_benchmark_measurement_mismatches at 0xf13f96073a60&gt;([{'accepted': True, 'block_reasons': [], 'detail': {'acceptable_ambiguity': {'acceptable_family_alternatives': {'tempo...ogic'], 'missing_required': [], 'predicted': ['deontic', 'cec', 'frame_logic'], ...}, ...}, 'minimum_score': 1.0, ...}], {'accepted': True, 'benchmark_digest': 'sha256:dc6f2dc0172f9d24890b58b87ce2b172ae4de4820120341b8668b1ce67373231', 'ext...complete': 0, 'reference_ir_absent': 0, 'candidate_ir_absent_or_invalid': 0, ...}, 'measured_pair_count': 2, ...}, ...})
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2306: AssertionError</failure></testcase></testsuite></testsuites>

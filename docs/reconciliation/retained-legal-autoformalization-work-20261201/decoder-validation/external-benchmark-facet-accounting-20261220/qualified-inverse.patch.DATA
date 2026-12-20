@@ -1,0 +1,235 @@
+--- a/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py
++++ b/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py
+@@ -633,8 +633,6 @@
+                 "packet_results": packet_rows,
+             },
+             "measured_validity": _measured_validity(packet_rows, self.missing_prediction_packet_ids),
+-            **({"semantic_facet_coverage": _semantic_facet_coverage(packet_rows)}
+-               if all("prediction_digest" in row for row in packet_rows) else {}),
+             "generation_dispositions": _generation_dispositions(packet_rows, self.missing_prediction_packet_ids),
+             "source_anchor_coverage": _source_anchor_coverage(packet_rows),
+             "hard_guardrail": EXTERNAL_BENCHMARK_HARD_GUARDRAIL,
+@@ -1627,44 +1625,6 @@
+     }
+ 
+ 
+-def _semantic_facet_coverage(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+-    """Count each measured facet independently over the selected packet cohort."""
+-    measured = dict.fromkeys(SEMANTIC_EQUIVALENCE_METRICS, 0)
+-    exact = dict.fromkeys(SEMANTIC_EQUIVALENCE_METRICS, 0)
+-    for row in rows:
+-        if row.get("prediction_digest") is None or "prediction_not_complete" in row["block_reasons"]:
+-            continue
+-        semantic = _mapping(_mapping(row.get("detail")).get("semantic_equivalence"))
+-        missing = semantic.get("missing_metrics")
+-        if (semantic.get("evidence_sources") != ["computed_ir_pair"] or type(missing) is not list
+-                or any(name not in SEMANTIC_EQUIVALENCE_METRICS for name in missing)
+-                or semantic.get("complete") is not (missing == [])):
+-            continue
+-        scores = _mapping(semantic.get("scores"))
+-        for name in SEMANTIC_EQUIVALENCE_METRICS:
+-            score = scores.get(name)
+-            if name not in missing and type(score) in (int, float) and 0 <= score <= 1:
+-                measured[name] += 1
+-                exact[name] += int(score == 1)
+-
+-    total = len(rows)
+-    return {
+-        "schema_version": "legal-ir-external-benchmark-semantic-facet-coverage/v1",
+-        "scope": "computed_reported_ir_pair_scores",
+-        "packet_count": total,
+-        "facets": {
+-            name: {
+-                "measured_packet_count": count,
+-                "exact_match_packet_count": exact[name],
+-                "unavailable_packet_count": total - count,
+-                "measured_exact_match_rate": round(exact[name] / count, 12) if count else None,
+-                "cohort_exact_match_rate": round(exact[name] / total, 12) if total else None,
+-            }
+-            for name, count in measured.items()
+-        },
+-    }
+-
+-
+ def _same_measurement_summary(observed: Any, expected: Any) -> bool:
+     if isinstance(expected, dict):
+         return (
+@@ -1689,10 +1649,10 @@
+ ) -> tuple[str, ...]:
+     """Require and replay cohort summaries for prediction-bound result rows."""
+     mismatches = []
+-    complete_commitments = all("prediction_digest" in row for row in rows)
+     # Historical rows do not distinguish an omitted prediction from an
+     # explicitly supplied empty prediction. Keep their existing read path.
+     if any("prediction_digest" in row for row in rows):
++        complete_commitments = all("prediction_digest" in row for row in rows)
+         missing = frozenset(row["packet_id"] for row in rows if row.get("prediction_digest") is None)
+         for name, summarize in (
+             ("measured_validity", _measured_validity),
+@@ -1706,18 +1666,6 @@
+                 except (KeyError, TypeError, ValueError, RecursionError, OverflowError):
+                     pass
+             mismatches.append(name)
+-    # Historical reports may omit this aggregate. A supplied aggregate
+-    # requires prediction commitments for every result row.
+-    if "semantic_facet_coverage" in report:
+-        try:
+-            matches = complete_commitments and _same_measurement_summary(
+-                _snapshot_prediction(report["semantic_facet_coverage"], persisted=True),
+-                _semantic_facet_coverage(rows),
+-            )
+-        except (KeyError, TypeError, ValueError, RecursionError, OverflowError):
+-            matches = False
+-        if not matches:
+-            mismatches.append("semantic_facet_coverage")
+     if any("source_anchor_counts" in row for row in rows):
+         try:
+             observed = _snapshot_prediction(report.get("source_anchor_coverage"), persisted=True)
+--- a/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py
++++ b/tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py
+@@ -2202,126 +2202,3 @@
+     assert measured["measured_pair_count"] == measured["packet_count"] == 2
+     assert measured["consistent_accepted_measured_packet_count"] == 1
+     assert measured["fixed_cohort_validity_score"] == 0.5
+-
+-
+-
+-def test_external_facet_summary_keeps_partial_measurements_in_original_cohort():
+-    from dataclasses import replace
+-
+-    selected, control = _packets()
+-    reference = {**selected.reference_ir, "graph": {"nodes": [], "edges": []}}
+-    selected = replace(selected, reference_ir=reference)
+-    missing_graph = {key: value for key, value in reference.items() if key != "graph"}
+-    different = replace(selected, packet_id="fixture:external-wrong-round-trip")
+-    candidate = different.to_dict()["reference_ir"]
+-    candidate["round_trip"]["recompiled_ir"] = "O(agency, Publish_notice)"
+-    omitted = replace(control, packet_id="fixture:external-omitted-prediction")
+-    report = evaluate_external_legal_expert_benchmark(
+-        [selected, different, control, omitted],
+-        [
+-            {**_prediction(selected), "candidate_ir": missing_graph},
+-            {**_prediction(different), "candidate_ir": candidate},
+-            _prediction(control),
+-        ],
+-    ).to_dict()
+-
+-    assert report["measured_validity"]["measured_pair_count"] == 2
+-    assert report["generation_dispositions"]["counts"]["missing"] == 1
+-    summary = report["semantic_facet_coverage"]
+-    assert summary["packet_count"] == 4
+-    assert summary["facets"]["graph_isomorphism"] == {
+-        "measured_packet_count": 2,
+-        "exact_match_packet_count": 2,
+-        "unavailable_packet_count": 2,
+-        "measured_exact_match_rate": 1.0,
+-        "cohort_exact_match_rate": 0.5,
+-    }
+-    assert summary["facets"]["decompiler_round_trip_preservation"] == {
+-        "measured_packet_count": 3,
+-        "exact_match_packet_count": 2,
+-        "unavailable_packet_count": 1,
+-        "measured_exact_match_rate": pytest.approx(2 / 3),
+-        "cohort_exact_match_rate": 0.5,
+-    }
+-
+-
+-def test_external_facet_summary_excludes_unmeasured_similarity_diagnostics():
+-    from dataclasses import replace
+-
+-    packet = _packets()[0]
+-    reference = packet.to_dict()["reference_ir"]
+-    reference["rules"][0]["arguments"] = ["agency", "notice"]
+-    packet = replace(packet, reference_ir=reference)
+-    report = evaluate_external_legal_expert_benchmark([packet], [_prediction(packet)])
+-    semantic = report.packet_results[0].detail["semantic_equivalence"]
+-    assert semantic["scores"]["structural_equivalence"] == 1.0
+-    assert "structural_equivalence" in semantic["missing_metrics"]
+-
+-    facets = report.to_dict()["semantic_facet_coverage"]["facets"]
+-    assert facets["structural_equivalence"] == {
+-        "measured_packet_count": 0,
+-        "exact_match_packet_count": 0,
+-        "unavailable_packet_count": 1,
+-        "measured_exact_match_rate": None,
+-        "cohort_exact_match_rate": 0.0,
+-    }
+-    assert facets["decompiler_round_trip_preservation"]["exact_match_packet_count"] == 1
+-
+-
+-@pytest.mark.parametrize("damage", ["inflated-count", "boolean-count", "omitted-result-row"])
+-def test_external_facet_summary_replay_refuses_changed_accounting(damage):
+-    from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+-        external_benchmark_measurement_mismatches,
+-    )
+-
+-    packets = _packets()
+-    report = evaluate_external_legal_expert_benchmark(packets, [_prediction(p) for p in packets]).to_dict()
+-    results = report["external_validity"]["packet_results"]
+-    assert external_benchmark_measurement_mismatches(results, report) == ()
+-
+-    summary = report["semantic_facet_coverage"]
+-    assert summary["packet_count"] == 2
+-    if damage == "omitted-result-row":
+-        results = results[1:]
+-    else:
+-        facet = summary["facets"]["graph_isomorphism"]
+-        facet["measured_packet_count"] = 3 if damage == "inflated-count" else True
+-    assert "semantic_facet_coverage" in external_benchmark_measurement_mismatches(results, report)
+-
+-
+-@pytest.mark.parametrize("removed", [1, 2], ids=["one-commitment", "all-commitments"])
+-def test_external_facet_summary_replay_requires_every_prediction_commitment(removed):
+-    from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+-        external_benchmark_measurement_mismatches,
+-    )
+-
+-    packets = _packets()
+-    report = evaluate_external_legal_expert_benchmark(packets, [_prediction(p) for p in packets]).to_dict()
+-    results = report["external_validity"]["packet_results"]
+-    assert report["accepted"] is True
+-    assert report["semantic_facet_coverage"]["facets"]["obligation_equivalence"]["exact_match_packet_count"] == 2
+-    for row in results[:removed]:
+-        del row["prediction_digest"]
+-
+-    assert "semantic_facet_coverage" in external_benchmark_measurement_mismatches(results, report)
+-
+-
+-def test_external_facet_summary_preserves_legacy_replay_and_marks_empty_rates_unavailable():
+-    from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+-        external_benchmark_measurement_mismatches,
+-    )
+-
+-    packet = _packets()[0]
+-    saved = evaluate_external_legal_expert_benchmark([packet], [_prediction(packet)]).to_dict()
+-    del saved["semantic_facet_coverage"]
+-    assert external_benchmark_measurement_mismatches(saved["external_validity"]["packet_results"], saved) == ()
+-
+-    empty = evaluate_external_legal_expert_benchmark([], []).to_dict()["semantic_facet_coverage"]
+-    assert empty["packet_count"] == 0
+-    assert all(facet == {
+-        "measured_packet_count": 0,
+-        "exact_match_packet_count": 0,
+-        "unavailable_packet_count": 0,
+-        "measured_exact_match_rate": None,
+-        "cohort_exact_match_rate": None,
+-    } for facet in empty["facets"].values())
+--- a/tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py
++++ b/tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py
+@@ -351,8 +351,6 @@
+             del row["source_anchor_counts"]
+         if wire == "historical":
+             del row["prediction_digest"]
+-    if wire == "historical":
+-        report.pop("semantic_facet_coverage")
+     evidence["expected_external_benchmark"] = {
+         **_compiler_population_expected(), "packet_results_digest": _result_pin(report),
+     }
+@@ -1261,7 +1259,6 @@
+             row.pop("prediction_digest")
+             row.pop("source_anchor_counts")
+         report.pop("source_anchor_coverage")
+-        report.pop("semantic_facet_coverage")
+         selection["packet_results_digest"] = _result_pin(report)
+     for name in omissions:
+         report.pop(name)
