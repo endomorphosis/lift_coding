@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="4.904" timestamp="2026-12-20T05:06:06.942350+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_v12_incremental_t5_request_binds_only_compact_cuda_t5[t5]" time="0.094"><failure message="ValueError: closed reviewed source evaluation DATA request required">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9397: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    assert inference._read_reviewed_evaluation_request(artifact)[2] == fixture.request
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py:2505: in _read_reviewed_evaluation_request
+    raise ValueError("closed reviewed source evaluation DATA request required")
+E   ValueError: closed reviewed source evaluation DATA request required</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_v12_incremental_t5_request_binds_only_compact_cuda_t5[gpt2]" time="0.006"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'incremental T5|compact T5'&#10; Input: 'closed reviewed source evaluation DATA request required'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9400: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    inference._read_reviewed_evaluation_request(artifact)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py:2505: in _read_reviewed_evaluation_request
+    raise ValueError("closed reviewed source evaluation DATA request required")
+E   ValueError: closed reviewed source evaluation DATA request required
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9399: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    with pytest.raises(ValueError, match="incremental T5|compact T5"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'incremental T5|compact T5'
+E    Input: 'closed reviewed source evaluation DATA request required'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_v12_incremental_t5_request_binds_only_compact_cuda_t5[cpu]" time="0.006"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'incremental T5|compact T5'&#10; Input: 'closed reviewed source evaluation DATA request required'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9400: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    inference._read_reviewed_evaluation_request(artifact)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py:2505: in _read_reviewed_evaluation_request
+    raise ValueError("closed reviewed source evaluation DATA request required")
+E   ValueError: closed reviewed source evaluation DATA request required
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9399: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    with pytest.raises(ValueError, match="incremental T5|compact T5"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'incremental T5|compact T5'
+E    Input: 'closed reviewed source evaluation DATA request required'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_v12_incremental_t5_request_binds_only_compact_cuda_t5[bad_conditioning]" time="0.006"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'incremental T5|compact T5'&#10; Input: 'closed reviewed source evaluation DATA request required'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9400: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    inference._read_reviewed_evaluation_request(artifact)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py:2505: in _read_reviewed_evaluation_request
+    raise ValueError("closed reviewed source evaluation DATA request required")
+E   ValueError: closed reviewed source evaluation DATA request required
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9399: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    with pytest.raises(ValueError, match="incremental T5|compact T5"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'incremental T5|compact T5'
+E    Input: 'closed reviewed source evaluation DATA request required'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_v12_incremental_t5_request_binds_only_compact_cuda_t5[extra]" time="0.006"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'incremental T5|compact T5'&#10; Input: 'closed reviewed source evaluation DATA request required'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9400: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    inference._read_reviewed_evaluation_request(artifact)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py:2505: in _read_reviewed_evaluation_request
+    raise ValueError("closed reviewed source evaluation DATA request required")
+E   ValueError: closed reviewed source evaluation DATA request required
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9399: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    with pytest.raises(ValueError, match="incremental T5|compact T5"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'incremental T5|compact T5'
+E    Input: 'closed reviewed source evaluation DATA request required'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_v12_incremental_t5_request_binds_only_compact_cuda_t5[row_time]" time="0.006"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'incremental T5|compact T5'&#10; Input: 'closed reviewed source evaluation DATA request required'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9400: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    inference._read_reviewed_evaluation_request(artifact)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py:2505: in _read_reviewed_evaluation_request
+    raise ValueError("closed reviewed source evaluation DATA request required")
+E   ValueError: closed reviewed source evaluation DATA request required
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:9399: in test_v12_incremental_t5_request_binds_only_compact_cuda_t5
+    with pytest.raises(ValueError, match="incremental T5|compact T5"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'incremental T5|compact T5'
+E    Input: 'closed reviewed source evaluation DATA request required'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,243 @@
+"""Measure a retained compact T5 fixture on one CPU thread with synthetic IDs."""
+
+from collections import OrderedDict
+from hashlib import sha256
+import io
+from itertools import permutations
+import json
+import os
+from pathlib import Path
+from statistics import median
+import sys
+import time
+
+assert os.environ["CUDA_VISIBLE_DEVICES"] == ""
+assert os.environ["HF_HUB_OFFLINE"] == os.environ["TRANSFORMERS_OFFLINE"] == "1"
+import torch
+import transformers
+from transformers import T5Config, T5ForConditionalGeneration
+import transformers.models.t5.modeling_t5 as t5_source
+
+
+def fail_cuda(*args, **kwargs):
+    raise AssertionError("the CPU comparison cannot initialize CUDA")
+
+
+assert not torch.cuda.is_initialized()
+torch.cuda._lazy_init = fail_cuda
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
+torch.use_deterministic_algorithms(True)
+torch.manual_seed(11)
+
+
+def pin(path, data):
+    return {"path": str(path), "bytes": len(data), "sha256": sha256(data).hexdigest()}
+
+
+def read(ref):
+    path = Path(ref["path"])
+    raw = path.read_bytes()
+    assert pin(path, raw) == ref
+    return raw
+
+
+fit_path, destination = map(Path, sys.argv[1:])
+raw_fit = fit_path.read_bytes()
+fit = json.loads(raw_fit)
+assert fit["status"] == "passed" and fit["lease_released"] is True
+observed = fit["actual_one_step"]
+job = json.loads(read(observed["job"]))
+candidate = json.loads(read(observed["candidate"]))
+assert candidate["progress"]["optimizer_steps"] == 1
+assert candidate["model_state"] == observed["model_checkpoint"]
+assert candidate["optimizer_state"] == observed["optimizer_checkpoint"]
+assert candidate["backend_identity"] == job["backend_identity"]
+recipe_ref, config_ref = job["backend_artifacts"]
+recipe, config_data = (json.loads(read(ref)) for ref in (recipe_ref, config_ref))
+assert recipe["model_type"] == config_data["model_type"] == "t5"
+assert recipe["architecture"] == "encoder_decoder" and recipe["pretrained"] is False
+assert recipe["max_sequence_tokens"] == 4096
+
+config = T5Config.from_dict(config_data)
+config._attn_implementation = "eager"
+state = torch.load(io.BytesIO(read(observed["model_checkpoint"])), map_location="cpu", weights_only=True)
+assert set(state) == {"schema", "configuration_sha256", "state", "state_metadata"}
+assert state["schema"] == "torch-reviewed-model-state/v2"
+assert candidate["backend_identity"]["backend_id"].endswith(":" + state["configuration_sha256"])
+model = T5ForConditionalGeneration(config).eval()
+model.tie_weights()
+model_state = OrderedDict(state["state"])
+model_state._metadata = OrderedDict(state["state_metadata"])
+assert all(tensor.device.type == "cpu" and tensor.dtype == torch.float32 for tensor in model_state.values())
+model.load_state_dict(model_state, strict=True)
+assert all(torch.equal(model.state_dict()[name], tensor) for name, tensor in model_state.items())
+
+
+def token_row(length, seed):
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    return torch.randint(260, config.vocab_size, (1, length), generator=generator)
+
+
+def encoder_output(source, mask):
+    return model.encoder(input_ids=source, attention_mask=mask, return_dict=True)
+
+
+def outputs(mode, source, offered_prefix, *, greedy=False):
+    mask = torch.ones_like(source)
+    encoded = None if mode == "full" else encoder_output(source, mask)
+    cache = None
+    prefix = offered_prefix[:, :1].clone()
+    for index in range(offered_prefix.shape[1]):
+        if not greedy:
+            prefix = offered_prefix[:, :index + 1]
+        if mode == "full":
+            out = model(input_ids=source, attention_mask=mask, decoder_input_ids=prefix)
+        elif mode == "encoder_once":
+            out = model(encoder_outputs=encoded, attention_mask=mask, decoder_input_ids=prefix)
+        else:
+            assert mode == "incremental"
+            out = model(encoder_outputs=encoded, attention_mask=mask, decoder_input_ids=prefix[:, -1:],
+                        past_key_values=cache, use_cache=True)
+            assert out.past_key_values is not None and (cache is None or out.past_key_values is cache)
+            cache = out.past_key_values
+            assert cache.get_seq_length() == index + 1
+        assert bool(torch.isfinite(out.logits).all())
+        last = out.logits[0, -1].clone()
+        token = int(last.argmax())
+        yield last, token
+        if greedy:
+            if token in (config.decoder_start_token_id, config.eos_token_id):
+                return
+            prefix = torch.cat((prefix, torch.tensor([[token]])), dim=1)
+
+
+def prefix(length, seed):
+    return torch.cat((torch.tensor([[config.decoder_start_token_id]]), token_row(length - 1, seed)), dim=1)
+
+
+def compare(baseline, candidate):
+    steps = exact = token_matches = 0
+    largest = 0.0
+    mismatches = []
+    for steps, ((expected, token), (observed, actual)) in enumerate(zip(baseline, candidate, strict=True), 1):
+        delta = float((observed - expected).abs().max())
+        largest = max(largest, delta)
+        exact += int(torch.equal(expected.view(torch.int32), observed.view(torch.int32)))
+        if token == actual:
+            token_matches += 1
+        elif len(mismatches) < 8:
+            mismatches.append({"position": steps, "baseline_token": token, "candidate_token": actual})
+    return {"prefixes": steps, "bitwise_equal_logits": exact, "equal_next_tokens": token_matches,
+            "max_absolute_logit_difference": largest, "first_token_mismatches": mismatches}
+
+
+def fixed(source, offered):
+    return {mode: compare(outputs("full", source, offered), outputs(mode, source, offered))
+            for mode in ("encoder_once", "incremental")}
+
+
+def consume(mode, source, offered):
+    for _ in outputs(mode, source, offered):
+        pass
+
+
+def sample_time(mode, source, offered):
+    start = time.perf_counter()
+    cpu = time.process_time()
+    consume(mode, source, offered)
+    return {"wall_seconds": time.perf_counter() - start, "process_cpu_seconds": time.process_time() - cpu}
+
+
+def stale_control(left, right, a, b):
+    left_mask, right_mask = torch.ones_like(left), torch.ones_like(right)
+    first = model(encoder_outputs=encoder_output(left, left_mask), attention_mask=left_mask,
+                  decoder_input_ids=a[:, :-1], use_cache=True)
+    expected = model(input_ids=right, attention_mask=right_mask, decoder_input_ids=b).logits[0, -1]
+    second = model(encoder_outputs=encoder_output(right, right_mask), attention_mask=right_mask,
+                   decoder_input_ids=b[:, -1:], past_key_values=first.past_key_values, use_cache=True)
+    stale = second.logits[0, -1]
+    delta = float((stale - expected).abs().max())
+    assert delta > 1e-4
+    return {"deliberate_cross_row_reuse_changed_logits": True, "max_absolute_logit_difference": delta,
+            "next_token_changed": int(expected.argmax()) != int(stale.argmax())}
+
+
+def one_marker(source, offered):
+    mask = torch.ones_like(source)
+    baseline = model(input_ids=source, attention_mask=mask, decoder_input_ids=offered).logits[0, -1].clone()
+    encoded = encoder_output(source, mask)
+    encoder = model(encoder_outputs=encoded, attention_mask=mask, decoder_input_ids=offered).logits[0, -1].clone()
+    prefill = model(encoder_outputs=encoded, attention_mask=mask, decoder_input_ids=offered[:, :-1], use_cache=True)
+    cache = prefill.past_key_values
+    del prefill
+    cached = model(encoder_outputs=encoded, attention_mask=mask, decoder_input_ids=offered[:, -1:],
+                   past_key_values=cache, use_cache=True).logits[0, -1].clone()
+    assert all(bool(torch.isfinite(result).all()) for result in (baseline, encoder, cached))
+    return {mode: compare([(baseline, int(baseline.argmax()))], [(test, int(test.argmax()))])
+            for mode, test in (("encoder_once", encoder), ("incremental", cached))}
+
+
+with torch.inference_mode():
+    source_a = token_row(265, 2101)
+    source_b = token_row(265, 2102)
+    source_c = token_row(301, 2103)
+    prefix_a = prefix(96, 3201)
+    prefix_b = prefix(96, 3202)
+    modes = ("full", "encoder_once", "incremental")
+    for mode in modes:
+        consume(mode, source_a, prefix_a[:, :10])
+    fixed_rows = {"source_265_seed_2101": fixed(source_a, prefix_a),
+                  "source_301_seed_2103": fixed(source_c, prefix_b)}
+    greedy = {mode: compare(outputs("full", source_a, prefix_a[:, :64], greedy=True),
+                            outputs(mode, source_a, prefix_a[:, :64], greedy=True)) for mode in modes[1:]}
+    independent_before = list(outputs("incremental", source_b, prefix_b[:, :32]))
+    consume("incremental", source_a, prefix_a[:, :32])
+    fresh_row = compare(independent_before, outputs("incremental", source_b, prefix_b[:, :32]))
+    assert fresh_row["bitwise_equal_logits"] == fresh_row["prefixes"] == 32
+    mutation = source_a.clone()
+    mutation[0, 18] = source_b[0, 18]
+    assert mutation[0, 18] != source_a[0, 18]
+    mutation_sensitivity = compare(outputs("full", source_a, prefix_a[:, :24]),
+                                   outputs("full", mutation, prefix_a[:, :24]))
+    assert mutation_sensitivity["max_absolute_logit_difference"] > 1e-4
+    stale = stale_control(source_a, source_b, prefix_a[:, :16], prefix_b[:, :16])
+    timings = [{mode: sample_time(mode, source_a, prefix_a) for mode in order}
+               for order in permutations(modes)]
+    marker_prefix = prefix(1535, 4201)
+    high = {str(count): one_marker(source_a, marker_prefix[:, :count]) for count in (384, 768, 1535)}
+
+assert not torch.cuda.is_initialized()
+assert all(torch.equal(model.state_dict()[name], tensor) for name, tensor in model_state.items())
+for ref in (observed["job"], observed["candidate"], observed["model_checkpoint"], recipe_ref, config_ref):
+    read(ref)
+assert fit_path.read_bytes() == raw_fit
+summary = {
+    "schema": "compact-t5-cpu-prefix-parity-measurement/v1",
+    "scope": "Saved compact FP32 fixture weights only, synthetic IDs, no production guard or model-quality inference",
+    "fit": pin(fit_path, raw_fit),
+    "checkpoint_manifest": observed["candidate"],
+    "checkpoint_weights": observed["model_checkpoint"],
+    "recipe": recipe_ref, "model_config": config_ref, "torch": str(torch.__version__),
+    "transformers": transformers.__version__,
+    "installed_t5_implementation": pin(Path(t5_source.__file__), Path(t5_source.__file__).read_bytes()),
+    "threads": [torch.get_num_threads(), torch.get_num_interop_threads()],
+    "fixtures": {"meaning_inputs_read": False, "optimizer_state_loaded": False, "cuda_initialized": False,
+                 "shape": {"d_model": config.d_model, "vocab_size": config.vocab_size}, "generation_provenance": False,
+                 "id_sampler": "one manually seeded generator per tensor, uniform [260, vocabulary size)",
+                 "timing_first_prefix": "BOS 257", "timing_prefixes": 96, "timing_source_tokens": 265},
+    "fixed_prefix_parity": fixed_rows,
+    "greedy_parity": greedy,
+    "row_independence": {"fresh_after_another_row": fresh_row, "wrong_row_reuse": stale,
+                         "mutated_source_detected": mutation_sensitivity},
+    "large_prefix_markers": high,
+    "timing_counterbalanced_permutations": [list(order) for order in permutations(modes)],
+    "timings": timings,
+    "median_wall_seconds": {mode: median(row[mode]["wall_seconds"] for row in timings) for mode in modes},
+    "median_process_cpu_seconds": {mode: median(row[mode]["process_cpu_seconds"] for row in timings) for mode in modes},
+}
+with destination.open("x") as stream:
+    json.dump(summary, stream, sort_keys=True, indent=2, allow_nan=False)
+    stream.write("\n")
+print(json.dumps({key: summary[key] for key in ("fixed_prefix_parity", "greedy_parity", "row_independence",
+                                               "large_prefix_markers", "median_wall_seconds")}, sort_keys=True))

@@ -1,0 +1,309 @@
+{
+  "checkpoint_manifest": {
+    "bytes": 26998,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/qualified-fit-portable-v2/fixture/unused-worker-output/reviewed-decoder-checkpoint.json",
+    "sha256": "01c5f97e119dce9b4f00309d5d224ef6db3c487fcba496f19f2a64a8c30e1ee8"
+  },
+  "checkpoint_weights": {
+    "bytes": 1731093,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/qualified-fit-portable-v2/fixture/unused-worker-output/model.checkpoint",
+    "sha256": "5658ef82fcf826316ad7644b487271006a6b4ef42ed2e3156eae12ab8f2194a1"
+  },
+  "fit": {
+    "bytes": 14069,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/qualified-fit-portable-v2/actual-v5-cuda-worker.json",
+    "sha256": "43f4007a37e6eafa1b63adc5cf2aceaf9c3340590137c82ddb720aa98ff4ed9c"
+  },
+  "fixed_prefix_parity": {
+    "source_265_seed_2101": {
+      "encoder_once": {
+        "bitwise_equal_logits": 96,
+        "equal_next_tokens": 96,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 0.0,
+        "prefixes": 96
+      },
+      "incremental": {
+        "bitwise_equal_logits": 1,
+        "equal_next_tokens": 96,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 1.9073486328125e-06,
+        "prefixes": 96
+      }
+    },
+    "source_301_seed_2103": {
+      "encoder_once": {
+        "bitwise_equal_logits": 96,
+        "equal_next_tokens": 96,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 0.0,
+        "prefixes": 96
+      },
+      "incremental": {
+        "bitwise_equal_logits": 1,
+        "equal_next_tokens": 96,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 4.649162292480469e-06,
+        "prefixes": 96
+      }
+    }
+  },
+  "fixtures": {
+    "cuda_initialized": false,
+    "generation_provenance": false,
+    "id_sampler": "one manually seeded generator per tensor, uniform [260, vocabulary size)",
+    "meaning_inputs_read": false,
+    "optimizer_state_loaded": false,
+    "shape": {
+      "d_model": 8,
+      "vocab_size": 53529
+    },
+    "timing_first_prefix": "BOS 257",
+    "timing_prefixes": 96,
+    "timing_source_tokens": 265
+  },
+  "greedy_parity": {
+    "encoder_once": {
+      "bitwise_equal_logits": 64,
+      "equal_next_tokens": 64,
+      "first_token_mismatches": [],
+      "max_absolute_logit_difference": 0.0,
+      "prefixes": 64
+    },
+    "incremental": {
+      "bitwise_equal_logits": 3,
+      "equal_next_tokens": 64,
+      "first_token_mismatches": [],
+      "max_absolute_logit_difference": 1.430511474609375e-06,
+      "prefixes": 64
+    }
+  },
+  "installed_t5_implementation": {
+    "bytes": 65826,
+    "path": "/home/barberb/codex-recovery/2026-12-16/compact-reviewed-cuda-rebased-t1OvrM/compact-qualification-runtime-8WsDV7/venv/lib/python3.12/site-packages/transformers/models/t5/modeling_t5.py",
+    "sha256": "ec9616ce361a75c7996930989a8ea7a2834d082964031a7996150055011308ce"
+  },
+  "large_prefix_markers": {
+    "1535": {
+      "encoder_once": {
+        "bitwise_equal_logits": 1,
+        "equal_next_tokens": 1,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 0.0,
+        "prefixes": 1
+      },
+      "incremental": {
+        "bitwise_equal_logits": 0,
+        "equal_next_tokens": 1,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 7.152557373046875e-07,
+        "prefixes": 1
+      }
+    },
+    "384": {
+      "encoder_once": {
+        "bitwise_equal_logits": 1,
+        "equal_next_tokens": 1,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 0.0,
+        "prefixes": 1
+      },
+      "incremental": {
+        "bitwise_equal_logits": 0,
+        "equal_next_tokens": 1,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 1.1920928955078125e-06,
+        "prefixes": 1
+      }
+    },
+    "768": {
+      "encoder_once": {
+        "bitwise_equal_logits": 1,
+        "equal_next_tokens": 1,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 0.0,
+        "prefixes": 1
+      },
+      "incremental": {
+        "bitwise_equal_logits": 0,
+        "equal_next_tokens": 1,
+        "first_token_mismatches": [],
+        "max_absolute_logit_difference": 1.1920928955078125e-06,
+        "prefixes": 1
+      }
+    }
+  },
+  "median_process_cpu_seconds": {
+    "encoder_once": 0.6078270320000012,
+    "full": 0.7343157120000008,
+    "incremental": 0.09657677599999914
+  },
+  "median_wall_seconds": {
+    "encoder_once": 0.6078675765311345,
+    "full": 0.7344347854377702,
+    "incremental": 0.09657491801772267
+  },
+  "model_config": {
+    "bytes": 848,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/qualified-fit-portable-v2/fixture/encoder_decoder/config.json",
+    "sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547"
+  },
+  "recipe": {
+    "bytes": 497,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/qualified-fit-portable-v2/fixture/encoder_decoder/recipe.json",
+    "sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a"
+  },
+  "row_independence": {
+    "fresh_after_another_row": {
+      "bitwise_equal_logits": 32,
+      "equal_next_tokens": 32,
+      "first_token_mismatches": [],
+      "max_absolute_logit_difference": 0.0,
+      "prefixes": 32
+    },
+    "mutated_source_detected": {
+      "bitwise_equal_logits": 0,
+      "equal_next_tokens": 23,
+      "first_token_mismatches": [
+        {
+          "baseline_token": 3442,
+          "candidate_token": 9028,
+          "position": 2
+        }
+      ],
+      "max_absolute_logit_difference": 0.08184814453125,
+      "prefixes": 24
+    },
+    "wrong_row_reuse": {
+      "deliberate_cross_row_reuse_changed_logits": true,
+      "max_absolute_logit_difference": 0.660314679145813,
+      "next_token_changed": true
+    }
+  },
+  "schema": "compact-t5-cpu-prefix-parity-measurement/v1",
+  "scope": "Saved compact FP32 fixture weights only, synthetic IDs, no production guard or model-quality inference",
+  "threads": [
+    1,
+    1
+  ],
+  "timing_counterbalanced_permutations": [
+    [
+      "full",
+      "encoder_once",
+      "incremental"
+    ],
+    [
+      "full",
+      "incremental",
+      "encoder_once"
+    ],
+    [
+      "encoder_once",
+      "full",
+      "incremental"
+    ],
+    [
+      "encoder_once",
+      "incremental",
+      "full"
+    ],
+    [
+      "incremental",
+      "full",
+      "encoder_once"
+    ],
+    [
+      "incremental",
+      "encoder_once",
+      "full"
+    ]
+  ],
+  "timings": [
+    {
+      "encoder_once": {
+        "process_cpu_seconds": 0.6099663360000012,
+        "wall_seconds": 0.6100142628420144
+      },
+      "full": {
+        "process_cpu_seconds": 0.7456383199999994,
+        "wall_seconds": 0.7457137780729681
+      },
+      "incremental": {
+        "process_cpu_seconds": 0.10187052800000096,
+        "wall_seconds": 0.10186821781098843
+      }
+    },
+    {
+      "encoder_once": {
+        "process_cpu_seconds": 0.6042278400000001,
+        "wall_seconds": 0.6042622770182788
+      },
+      "full": {
+        "process_cpu_seconds": 0.7340509920000002,
+        "wall_seconds": 0.73416713392362
+      },
+      "incremental": {
+        "process_cpu_seconds": 0.09725652799999907,
+        "wall_seconds": 0.09725474403239787
+      }
+    },
+    {
+      "encoder_once": {
+        "process_cpu_seconds": 0.6090498240000013,
+        "wall_seconds": 0.6091005061753094
+      },
+      "full": {
+        "process_cpu_seconds": 0.731310272,
+        "wall_seconds": 0.7314019268378615
+      },
+      "incremental": {
+        "process_cpu_seconds": 0.09378215999999995,
+        "wall_seconds": 0.0938172871246934
+      }
+    },
+    {
+      "encoder_once": {
+        "process_cpu_seconds": 0.6066042400000011,
+        "wall_seconds": 0.6066346468869597
+      },
+      "full": {
+        "process_cpu_seconds": 0.7345804320000013,
+        "wall_seconds": 0.7347024369519204
+      },
+      "incremental": {
+        "process_cpu_seconds": 0.09828404800000001,
+        "wall_seconds": 0.09829291794449091
+      }
+    },
+    {
+      "encoder_once": {
+        "process_cpu_seconds": 0.601316016000002,
+        "wall_seconds": 0.6015609591268003
+      },
+      "full": {
+        "process_cpu_seconds": 0.7382645920000002,
+        "wall_seconds": 0.7383319118525833
+      },
+      "incremental": {
+        "process_cpu_seconds": 0.09534723199999995,
+        "wall_seconds": 0.09536061994731426
+      }
+    },
+    {
+      "encoder_once": {
+        "process_cpu_seconds": 0.6099244159999984,
+        "wall_seconds": 0.610407356871292
+      },
+      "full": {
+        "process_cpu_seconds": 0.7339097599999995,
+        "wall_seconds": 0.7339877390768379
+      },
+      "incremental": {
+        "process_cpu_seconds": 0.09589702399999922,
+        "wall_seconds": 0.09589509200304747
+      }
+    }
+  ],
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0"
+}

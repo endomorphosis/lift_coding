@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="7.456" timestamp="2026-12-20T05:06:19.348713+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_compact_t5_incremental_matches_full_prefix_and_owns_fresh_row_state" time="3.699"><failure message="ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker.TrainingJobValidationError: closed explicit generation profile required">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:16438: in test_compact_t5_incremental_matches_full_prefix_and_owns_fresh_row_state
+    actual = backend.generate_batch(records, generation_profile="builtin-compact-t5-incremental/v1", **options)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py:4618: in generate_batch
+    raise TrainingJobValidationError("closed explicit generation profile required")
+E   ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker.TrainingJobValidationError: closed explicit generation profile required</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_compact_t5_incremental_rejects_a_replaced_cache_and_keeps_checkpoint" time="0.229"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'row-local cache'&#10; Input: 'closed explicit generation profile required'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:16465: in test_compact_t5_incremental_rejects_a_replaced_cache_and_keeps_checkpoint
+    backend.generate_batch(records, max_output_tokens=12, execution_guard=lambda: None,
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py:4618: in generate_batch
+    raise TrainingJobValidationError("closed explicit generation profile required")
+E   ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker.TrainingJobValidationError: closed explicit generation profile required
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:16464: in test_compact_t5_incremental_rejects_a_replaced_cache_and_keeps_checkpoint
+    with pytest.raises(worker.TrainingJobValidationError, match="row-local cache"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'row-local cache'
+E    Input: 'closed explicit generation profile required'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_compact_t5_incremental_rejects_gpt2_before_forward" time="0.162"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'exact float32 eager encoder-decoder'&#10; Input: 'closed explicit generation profile required'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:16478: in test_compact_t5_incremental_rejects_gpt2_before_forward
+    backend.generate_batch(records, max_output_tokens=12, execution_guard=lambda: None,
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py:4618: in generate_batch
+    raise TrainingJobValidationError("closed explicit generation profile required")
+E   ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker.TrainingJobValidationError: closed explicit generation profile required
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:16477: in test_compact_t5_incremental_rejects_gpt2_before_forward
+    with pytest.raises(worker.TrainingJobValidationError, match="exact float32 eager encoder-decoder"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'exact float32 eager encoder-decoder'
+E    Input: 'closed explicit generation profile required'</failure></testcase></testsuite></testsuites>
