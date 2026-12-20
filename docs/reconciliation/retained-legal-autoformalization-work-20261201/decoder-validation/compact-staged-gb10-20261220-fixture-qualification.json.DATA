@@ -1,0 +1,110 @@
+{
+  "acquire_and_release_verified": true,
+  "actual_physical_device": "NVIDIA GB10",
+  "archive": {
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-earlier-guard-refusal.json.DATA": {
+      "bytes": 3072,
+      "sha256": "ede3dc5256aa3957896ae94d78465d21c938cb2b666a8f2e6a79c6200ba3078b"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-fitted-hub-readback.json.DATA": {
+      "bytes": 1732,
+      "sha256": "1b6a1d177abde4a6426c44b8cfc19d970de85084f17aaf634ee3f295af8cee3b"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-fixture-preparation-qualification.json.DATA": {
+      "bytes": 2064,
+      "sha256": "93a95a6e4b28daf530a1080908e7d0090354db7e1da8dcec309ff53dc71089f0"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-gpu-first-admission-refusal.json.DATA": {
+      "bytes": 3215,
+      "sha256": "f5e73db6ac7cbcee2353fa8fd73ca7c6e947f8c406f0a6a4fab40235951467a4"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-gpu-heldout-terminal.json.DATA": {
+      "bytes": 7237,
+      "sha256": "fe42711ceb8dfe71e067551829a234970782ac48650e0c6ab5c70128482b0ce3"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-gpu-second-admission-refusal.json.DATA": {
+      "bytes": 5471,
+      "sha256": "abc8ef6673d6f411e32bbcc04e58976007e1848ee1d9be8581a7b2824525a0f4"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-hardware-fit.json.DATA": {
+      "bytes": 13628,
+      "sha256": "c9cef2056290bd10aed379eb8f58875512c6acbbcc782a7ecf6893da1cddb520"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-managed-cuda-driver.py.DATA": {
+      "bytes": 13105,
+      "sha256": "01f38acb350fc7fc7401cf758ca271ed044b89896bfe4dbb7f3e7f7859e511ff"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-managed-cuda-launch.sh.DATA": {
+      "bytes": 1254,
+      "sha256": "3b3f2d8bf388780a449db75370e6c348218f2d6909f41316fe75ae4712194e0b"
+    },
+    "docs/reconciliation/retained-legal-autoformalization-work-20261201/decoder-validation/compact-staged-gb10-20261220-staged-fit-driver.py.DATA": {
+      "bytes": 11650,
+      "sha256": "8e0f0f445a2888cf3522144fe32b40d8abe6f69ad4bd97ca7e6ad21885b62e20"
+    }
+  },
+  "cpu_input_preparation_before_gpu": true,
+  "cuda_training_optimizer_steps": 1,
+  "exact_tested_roles": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": "9b6601cadddf9975586c1a1bebb3c76162ef2138c9c30afd51c1abc088035c06",
+    "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": "d096b38285e28817a418515ee7ae93f25a88156f7d60d6bc76a292eae19ecbad",
+    "ipfs_datasets_py/logic/autoformal/legal_reviewed_norm_admission_v3.py": "4bf11c90b4075a5cd24e3c7632751498344806ffcb8cec9c2dad14363374c920",
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py": "bb79c0f313445f2d110e68979f099badbc458676543c5c770856ae4077964b68",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py": "d0ce00c5a54ad73828a862a13b27d708fd18321e796f3788ca87bbcdf9da3b55",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_invocation_worker.py": "ccf8c9b0390a8f0179a63f95260682d9fcbcd1b0b0e174a40d0260f28677e3bb",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_resources.py": "4c08864b82ac8d0d9d55db1fbabe5da9db494562b5b4ba07222d469e2fe06720",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": "33e9f4dc2de5307796d2b43b11154dacfedc59595a4905b774026112fda0d30d",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": "c1ab8f736ac00fa2cd66e440eb9df8fff4c3d8c1b6f5b7da8660c59654a44eea",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/existing_resource_scheduler.py": "b2b8022a1d1a10676fd809862ff1db069387c0619cadcb6731e37345e0a20114",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": "3757d00c66b72056d66a620e53c8ce61dfbe0ddaa57b3226b5a072bbeed06f61",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py": "d918f8b8e96afa66167e95401c50dab35af54e4900155fd35ba34e7e31222246",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": "f3bf63cc4523c2791adfb85edd61d66febaf922d7c5a861c9e8266354c1f140c",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py": "7a0dac2d13b4be7775e278054e1a57808f5629d3c58952164b91514e6e2ae2d3",
+    "scripts/ops/legal_ir/run_incremental_autoencoders.py": "3f991e0d3788a784faa06d8db01fd4611366d37d2d27f07c7c8fe06408c267bb",
+    "tests/unit/logic/test_autoformal_campaign_training_inputs.py": "f639ec5a9a014cbee9f3dd86b3bba16793787829e48d763e8abe7b9ac0e826c0"
+  },
+  "fit_peak_gpu_allocated_bytes": 956154880,
+  "fitted_pair_public_hub": {
+    "commit": "72a28584630dc10881fc3c800fd46fb9f97bc18e",
+    "repository": "Publicus/legal-ir-autoencoder",
+    "verified_files": 7
+  },
+  "fixture_only": true,
+  "heldout": {
+    "actual_cuda": {
+      "architecture": "compact-T5",
+      "completed_rows": 3,
+      "device": "cuda:0",
+      "dtype": "float32",
+      "generated_tokens_including_bos": [
+        3,
+        3,
+        3
+      ],
+      "row_outcomes": [
+        "incomplete",
+        "incomplete",
+        "incomplete"
+      ]
+    },
+    "all_spawned_children_closed": true,
+    "error": null,
+    "status": "passed"
+  },
+  "legal_or_model_quality_qualified": false,
+  "owner_runtime_policy_preserved": true,
+  "proof_cache_profile_changed": false,
+  "released_gpu_allocated_bytes": 0,
+  "runtime": "builtin-t5-gpt2-float32-cuda/v1",
+  "scorer_roles_advanced_after_tested_base": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": {
+      "current_blob": "67ddf558b198033abf85fb97708b67ac3b8e947f",
+      "tested_blob": "fc67d1cd28bde655f66570aa746a2752cb6dbaa3"
+    }
+  },
+  "source_main": "bda12fb852e4598093756aab2b2066f4e4d6776f",
+  "tested_published_base": "fc996557b3512b6da6087409b5e4eddc04a1ee23",
+  "workspace_main_before": "2e905d6f1047931e785921c4b618c9de855f53d6"
+}

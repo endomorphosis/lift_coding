@@ -1,0 +1,50 @@
+{
+  "authoritative_statutory_admission": false,
+  "cpu_preparation_before_gpu": true,
+  "cpu_preparation_lease": {
+    "acquired_at": 1797732998.8259878,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 0,
+    "lane": "snapshot_evaluation",
+    "lease_id": "35f472e752fe4401832c6c5049263011",
+    "memory_mb": 4096,
+    "owner_pid": 3181286,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": false,
+    "unified_memory_mb": 0,
+    "wait_seconds": 1.2479722499847412e-06
+  },
+  "cpu_preparation_lease_released": true,
+  "device_uuid": "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4",
+  "error": {
+    "message": "",
+    "type": "AssertionError"
+  },
+  "fictional_fixture": true,
+  "managed_v12_subprocess": false,
+  "schema": "compact-v5-cuda-exact-profile-fixture/v1",
+  "sources": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": {
+      "bytes": 116194,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/source/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+      "sha256": "9b6601cadddf9975586c1a1bebb3c76162ef2138c9c30afd51c1abc088035c06"
+    },
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": {
+      "bytes": 254778,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/source/ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py",
+      "sha256": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "bytes": 702327,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "sha256": "c1ab8f736ac00fa2cd66e440eb9df8fff4c3d8c1b6f5b7da8660c59654a44eea"
+    }
+  },
+  "status": "failed",
+  "tested_worker_base": "fc996557b3512b6da6087409b5e4eddc04a1ee23",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0"
+}

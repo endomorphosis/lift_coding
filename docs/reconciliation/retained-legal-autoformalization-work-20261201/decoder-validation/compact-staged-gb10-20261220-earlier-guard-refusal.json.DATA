@@ -1,0 +1,77 @@
+{
+  "allocator_before": {
+    "admission": true,
+    "allocated_bytes": 0,
+    "allocator_fraction": 0.008217590861942662,
+    "allocator_fraction_set": true,
+    "budget_bytes": 1073741824,
+    "cuda_version": "13.0",
+    "device": 0,
+    "device_name": "NVIDIA GB10",
+    "free_bytes": 6450491392,
+    "headroom_ok": true,
+    "host_global_gpu_reservation": false,
+    "observed_at": 1797732839.5944302,
+    "other_cuda_allocators_limited": false,
+    "required_free_bytes": 3221225472,
+    "reserved_bytes": 0,
+    "safety_bytes": 2147483648,
+    "scope": "resident_worker_pytorch_allocator_and_observed_device_memory",
+    "torch_version": "2.13.0+cu130",
+    "total_bytes": 130663821312
+  },
+  "authoritative_statutory_admission": false,
+  "cuda_origin_pair_rejected_by_cpu_loader": true,
+  "cuda_runtime": "13.0",
+  "device_uuid": "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4",
+  "error": {
+    "message": "insufficient observed CUDA memory headroom",
+    "type": "CudaHeadroomPressure"
+  },
+  "fictional_fixture": true,
+  "lease": {
+    "acquired_at": 1797732838.0533545,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 1024,
+    "lane": "snapshot_evaluation",
+    "lease_id": "35dde6bff0264aa9b3d0672f761b8bc9",
+    "memory_mb": 4096,
+    "owner_pid": 3171824,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": true,
+    "unified_memory_mb": 5120,
+    "wait_seconds": 1.0398216545581818e-06
+  },
+  "lease_released": true,
+  "live_gpu_allocated_after_cleanup": 1725952,
+  "managed_v12_subprocess": false,
+  "peak_gpu_allocated_bytes": 8591360,
+  "peak_gpu_reserved_bytes": 23068672,
+  "physical_device": "NVIDIA GB10",
+  "schema": "compact-v5-cuda-exact-profile-fixture/v1",
+  "source_bindings_overlay": "phase2-operative-heading-precedence",
+  "sources": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": {
+      "bytes": 116194,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-operative-heading-precedence-GY6ron/source/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+      "sha256": "9b6601cadddf9975586c1a1bebb3c76162ef2138c9c30afd51c1abc088035c06"
+    },
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": {
+      "bytes": 254778,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-operative-heading-precedence-GY6ron/source/ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py",
+      "sha256": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "bytes": 702327,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-operative-heading-precedence-GY6ron/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "sha256": "c1ab8f736ac00fa2cd66e440eb9df8fff4c3d8c1b6f5b7da8660c59654a44eea"
+    }
+  },
+  "status": "failed",
+  "tested_worker_base": "b012aabf2d228ef17f6054e06240008b980f4a9e",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0"
+}

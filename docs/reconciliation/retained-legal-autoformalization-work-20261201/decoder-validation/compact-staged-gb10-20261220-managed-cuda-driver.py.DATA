@@ -1,0 +1,204 @@
+"""Qualify the existing managed V12 owner on a single signed fictional cohort."""
+from dataclasses import asdict
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import sys
+import time
+from types import SimpleNamespace
+
+SOURCE = Path(__file__).resolve().parents[1] / 'source'
+AUTHORIZED_GPU = 'GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4'
+SCHEDULER = '/tmp/ipfs-datasets-resource-scheduler-1000.json'
+SCHEDULER_POLICY = 'f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661'
+MIB = 1024**2
+sys.path.insert(0, str(SOURCE))
+
+
+def pin(path):
+    data = Path(path).read_bytes()
+    return dict(path=str(path), bytes=len(data), sha256=sha256(data).hexdigest())
+
+
+def read_pinned(descriptor):
+    path = Path(descriptor['path'])
+    data = path.read_bytes()
+    assert len(data) == descriptor['bytes'] and sha256(data).hexdigest() == descriptor['sha256'], path
+    return data
+
+
+def write_new(path, data):
+    with path.open('xb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return pin(path)
+
+
+def main():
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_inference as inference
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_training_worker as worker
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import legal_span_consumer_binding as consumer
+    from ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_daemon_resources import (
+        DaemonResourceReservation, ReviewedCudaJobBinding,
+    )
+    from tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference import _load_source_bound_v12_frozen_fixture
+
+    assert len(sys.argv) in (6, 7)
+    join_path, join_sha, fit_path, fit_sha, work = sys.argv[1:6]
+    prepare_only = sys.argv[6:]==['--prepare-only']
+    assert len(sys.argv) == 6 or prepare_only
+    work = Path(work).resolve(strict=True)
+    attempt = work / 'attempt'
+    attempt.mkdir(mode=0o700)
+    output = attempt / 'output'
+    join = pin(Path(join_path))
+    fit = pin(Path(fit_path))
+    assert join['sha256'] == join_sha and fit['sha256'] == fit_sha
+    actual = json.loads(read_pinned(fit))
+    assert actual['status']=='passed' and actual['lease_released'] and actual['device_uuid']==AUTHORIZED_GPU
+    truth = actual['actual_one_step']
+    for name in ('job', 'receipt', 'model_checkpoint', 'optimizer_checkpoint', 'candidate'):
+        read_pinned(truth[name])
+    trained_job = json.loads(read_pinned(truth['job']))
+    training_receipt = json.loads(read_pinned(truth['receipt']))
+    assert training_receipt['worker_progress']['optimizer_steps'] == 1 and training_receipt['backend_train_batch_calls'] == 1
+    assert training_receipt['complete_training_binding']['fixture_only'] is True
+    assert training_receipt['complete_training_binding']['training_mask'] == 0
+    assert worker._reviewed_decoder_source_pins(admission_profile=trained_job['admission_profile'],
+                                               source_bound=True) == trained_job['expected_source_sha256']
+    data = _load_source_bound_v12_frozen_fixture(join)
+    assert data.physical is None and data.train['stage_artifact'] == trained_job['stage_artifact']
+    assert data.train['admission_inputs_sha256'] == trained_job['expected_admission_inputs_sha256']
+    assert data.train['bound_component_inputs_sha256'] == trained_job['expected_bound_component_inputs_sha256']
+
+    original_spec = worker.ReviewedSourceBoundMixedDecoderTrainingJobSpec.from_dict(trained_job)
+    # Use the exact trained pair and its unchanged lineage. Stage and input commitments stay selected above.
+    decode_wire = dict(trained_job, base_model_checkpoint=truth['model_checkpoint'],
+        base_optimizer_checkpoint=truth['optimizer_checkpoint'], parent_checkpoint_artifact=truth['candidate'],
+        job_id='fixture:compact-v12-actual-cuda-heldout', run_id='fixture:compact-v12-actual-cuda-heldout-run',
+        output_directory=str(work / 'unselected-training-output'))
+    spec = worker.ReviewedSourceBoundMixedDecoderTrainingJobSpec.from_dict(decode_wire)
+    assert spec.stage_artifact == original_spec.stage_artifact
+    assert spec.max_source_tokens == 4096 and spec.allow_fictional_fixture is True
+    submitted_job = write_new(work/'checkpoint-restore-job.json', worker._json_bytes(spec.to_dict()))
+    model = truth['model_checkpoint']
+    assets = {'model_checkpoint':model,'optimizer_checkpoint':truth['optimizer_checkpoint'],
+              'tokenizer_artifact':asdict(spec.tokenizer_artifact),'license_artifact':asdict(spec.license_artifact)}
+    recipe, config = tuple(map(asdict, spec.backend_artifacts))
+    assert recipe['path'].endswith('/recipe.json') and config['path'].endswith('/config.json')
+    assets.update(recipe_artifact=recipe, model_config_artifact=config)
+    for ref in assets.values():
+        read_pinned(ref)
+    identity = dict(spec.backend_identity)
+    query, train = data.query, data.train
+    request = dict(schema=inference.REVIEWED_SOURCE_BOUND_EVALUATION_REQUEST_SCHEMA,
+        request_id='fixture:compact-v12-actual-cuda-heldout-source-only', operation='heldout_evaluation',
+        heldout_evaluation_purpose=consumer.REVIEWED_HELDOUT_PURPOSE, allow_fictional_fixture=True,
+        assets=assets, backend_identity=identity, source_sha256=dict(spec.expected_source_sha256),
+        admission_profile=spec.admission_profile, runtime_profile=worker.REVIEWED_COMPACT_CUDA_RUNTIME_PROFILE,
+        admission_inputs_sha256=query['admission_inputs_sha256'], admission_transport_artifact=query['admission_transport_artifact'],
+        source_contexts_artifact=query['source_contexts_artifact'], rows_artifact=query['rows_artifact'],
+        split_manifest_artifact=query['split_manifest_artifact'], exposure_artifact=query['exposure_artifact'],
+        compiler_commit='fixture:v12-no-toolchain',
+        checkpoint_declarations={'encoder':{'id':'fixture:compact-v12-no-encoder','sha256':'1'*64},
+                                 'decoder':{'id':identity['backend_id'],'sha256':model['sha256']}},
+        max_source_tokens=4096, max_output_tokens=3, max_model_bytes=64*MIB,
+        attempt_directory=str(attempt), output_directory=str(output),
+        source_bound_replay={'query_bound_component_inputs_sha256':query['bound_component_inputs_sha256'],
+            'query_bound_component_transport_artifact':query['bound_component_transport_artifact'],
+            'checkpoint_admission_inputs_sha256':spec.expected_admission_inputs_sha256,
+            'checkpoint_admission_transport_artifact':data.stage['admission_transport_artifact'],
+            'checkpoint_bound_component_inputs_sha256':spec.expected_bound_component_inputs_sha256,
+            'checkpoint_bound_component_transport_artifact':data.stage['bound_component_transport_artifact'],
+            'checkpoint_job_artifact':submitted_job, 'checkpoint_stage_artifacts':train['stage_census']})
+    lifecycle = inference._reviewed_evaluation_lifecycle_source_sha256(
+        **inference._reviewed_evaluation_lifecycle_options(request))
+    request['lifecycle_source_sha256'] = lifecycle
+    selection = write_new(work/'reviewed-evaluation-request.json', worker._json_bytes(request))
+    assert inference._read_reviewed_evaluation_request(selection)[2] == request
+    observed_live = inference._source_bound_evaluation_commitment(request, data.live)
+    assert observed_live
+    write_new(work/'validated-data.json', worker._json_bytes(dict(selection=selection, train_join=join,
+        fit_qualification=fit, source_role_count=len(lifecycle), no_gpu_selected=prepare_only)))
+    if prepare_only:
+        return 0
+
+    def source_guard():
+        assert all(pin(path)['sha256'] == digest for path,digest in lifecycle.items())
+        assert worker._reviewed_decoder_source_pins(admission_profile=spec.admission_profile,
+                                                   source_bound=True) == trained_job['expected_source_sha256']
+
+    def asset_policy(policy):
+        assert policy['training_requested'] is False and policy.get('downloads_requested',False) is False
+        assert policy.get('resource_grant_requested',False) is False
+        assert policy['runtime_profile']==worker.REVIEWED_COMPACT_CUDA_RUNTIME_PROFILE
+        assert policy['device']=='cuda:0' and policy['dtype']=='float32'
+
+    child_profile=ReviewedCudaJobBinding(request_sha256=selection['sha256'], cuda_device_uuid=AUTHORIZED_GPU,
+                                        gpu_memory_mb=1024, unified_memory_mb=5120)
+    owner=DaemonResourceReservation(work/'disk-ledger.json', roots=(attempt,), storage_bytes=96*MIB,
+        storage_limit_bytes=192*MIB, memory_mb=4096, cpu_slots=1, child_process_slots=1, timeout_seconds=25,
+        scheduler_state_path=SCHEDULER, expected_scheduler_policy_sha256=SCHEDULER_POLICY,
+        ledger_lock_timeout_seconds=40, reviewed_cuda_job=child_profile)
+    receipt=dict(schema='actual-compact-v12-cuda-managed-qualification/v1', status='failed',
+        request=selection, checkpoint_fit=fit, frozen_source_join=join, selected_device_uuid=AUTHORIZED_GPU,
+        lease=None, original_runtime_paths=list(sys.path), model_quality_qualified=False, real_statutory_admission=False)
+    try:
+        with owner:
+            receipt['lease']=owner.to_dict()['resource_lease']
+            evaluated=inference.run_reviewed_source_inference_cycle(dict(execution_mode='inference',
+                state_directory=str(attempt), reviewed_evaluation_request=selection),
+                SimpleNamespace(_sha=lambda path:pin(path)['sha256']), owner=owner, source_guard=source_guard,
+                asset_policy_guard=asset_policy, current_admission_provider=lambda:data.live,
+                deadline_monotonic=time.monotonic()+600)
+            assert evaluated['completed'] and evaluated['parent_FINISH_acknowledged'] and evaluated['original_child_waited']
+            assert evaluated['parent_output_artifacts_rechecked_after_wait'] and evaluated['training_executed'] is False
+            assert not evaluated['weight_publications'] and evaluated['model_quality_qualified'] is False
+            assert evaluated['legal_meaning_verified'] is False and evaluated['corpus_admitted'] is False
+            artifact=evaluated['child_cycle_artifact']; cycle=json.loads(read_pinned(artifact))
+            inference._check_reviewed_evaluation_outputs(cycle,request)
+            loader = json.loads(read_pinned(cycle['output_artifacts']['loader']))
+            generation = json.loads(read_pinned(cycle['output_artifacts']['generation']))
+            last_call = generation['last_call']
+            assert loader['device'] == 'cuda:0' and loader['dtype'] == 'float32'
+            assert loader['checkpoint_restored'] and loader['matched_pair'] and loader['optimizer_steps'] == 1
+            assert last_call['completed'] is True and last_call.get('exception_type') is None
+            expected_rows = json.loads(read_pinned(query['rows_artifact']))
+            rows = last_call['raw_generation_outputs']
+            assert len(rows) == len(expected_rows) == 3
+            assert [(row['id'], row['unit_id']) for row in rows] == [
+                (row['id'], row['unit_id']) for row in expected_rows]
+            assert all(2 <= len(row['generated_token_ids']) <= request['max_output_tokens'] for row in rows)
+            receipt['actual_cuda_generation'] = {
+                'device': loader['device'], 'dtype': loader['dtype'], 'completed_rows': len(rows),
+                'row_outcomes': [row['outcome'] for row in rows],
+                'generated_tokens_including_bos': [len(row['generated_token_ids']) for row in rows],
+                'architecture': 'compact-T5',
+            }
+            receipt.update(status='passed',parent_cycle=pin(Path(evaluated['parent_receipt'])), child_cycle=artifact,
+                saved_replay_ok=True, fit_steps=training_receipt['worker_progress']['optimizer_steps'],
+                original_child_identity=evaluated['original_child_identity'], output_artifacts=cycle['output_artifacts'],
+                role_callbacks=evaluated['parent_callbacks'])
+            owner.release(artifacts_durable=True)
+    except BaseException as error:
+        receipt['error']=dict(type=type(error).__name__,message=str(error))
+        for field in ('timeout_decision', 'admission_observation', 'proof_refusal_observation', 'observation'):
+            observation = getattr(error, field, None)
+            if isinstance(observation, dict):
+                receipt[field] = observation
+        log=attempt/'reviewed-worker.log'
+        if log.exists():receipt['child_log']=pin(log)
+        raise
+    finally:
+        receipt['owner_final']=owner.to_dict()
+        receipt['owner_lease_released']=(receipt['owner_final'].get('resource_lease') or {}).get('released') is True
+        write_new(work/'actual-managed-v12-cuda.json', worker._json_bytes(receipt))
+        print(work/'actual-managed-v12-cuda.json',flush=True)
+    assert receipt['owner_lease_released']
+    return 0
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

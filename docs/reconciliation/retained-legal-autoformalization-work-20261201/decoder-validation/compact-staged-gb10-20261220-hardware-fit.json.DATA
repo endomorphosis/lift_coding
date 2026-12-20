@@ -1,0 +1,292 @@
+{
+  "actual_one_step": {
+    "candidate": {
+      "bytes": 29116,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/unused-worker-output/reviewed-decoder-checkpoint.json",
+      "sha256": "73fff10c8dc2d3afec9b2ee1c45fef1b3daad7d74fc54fff36cb45b3710d3dbb"
+    },
+    "elapsed": 194.17406388395466,
+    "job": {
+      "bytes": 5573,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/selected-cuda-fit-job.json",
+      "sha256": "057c4340800fd76d8ff6b04fd5ff2c8459bbd35b6e4bc2112958fd89f631003d"
+    },
+    "model_checkpoint": {
+      "bytes": 1731093,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/unused-worker-output/model.checkpoint",
+      "sha256": "98786fbc10b47d0bbf2ba1f6f3b8a8b65f0f28a5d429e5a8a33665c759da139e"
+    },
+    "optimizer_checkpoint": {
+      "bytes": 3464883,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/unused-worker-output/optimizer.checkpoint",
+      "sha256": "d2d8443b545353208364caae410446ce08168afc041f8bc188fc23d0c5e1da9d"
+    },
+    "receipt": {
+      "bytes": 30493,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/unused-worker-output/receipt.json",
+      "sha256": "1106f7979d1e229ffc51f7e6fb8f71ff9c4d952347ace9a3bd8c57f3ce5c5e3f"
+    }
+  },
+  "allocator_before": {
+    "admission": true,
+    "allocated_bytes": 0,
+    "allocator_fraction": 0.008217590861942662,
+    "allocator_fraction_set": true,
+    "budget_bytes": 1073741824,
+    "cuda_version": "13.0",
+    "device": 0,
+    "device_name": "NVIDIA GB10",
+    "free_bytes": 6756732928,
+    "headroom_ok": true,
+    "host_global_gpu_reservation": false,
+    "observed_at": 1797733216.2928414,
+    "other_cuda_allocators_limited": false,
+    "required_free_bytes": 3221225472,
+    "reserved_bytes": 0,
+    "safety_bytes": 2147483648,
+    "scope": "resident_worker_pytorch_allocator_and_observed_device_memory",
+    "torch_version": "2.13.0+cu130",
+    "total_bytes": 130663821312
+  },
+  "authoritative_statutory_admission": false,
+  "cpu_preparation_before_gpu": true,
+  "cpu_preparation_lease": {
+    "acquired_at": 1797733103.8766387,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 0,
+    "lane": "snapshot_evaluation",
+    "lease_id": "af030d45e8ee41f59e6f937d84ff36a9",
+    "memory_mb": 4096,
+    "owner_pid": 3184430,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": false,
+    "unified_memory_mb": 0,
+    "wait_seconds": 1.3918615877628326e-06
+  },
+  "cpu_preparation_lease_released": true,
+  "cpu_source_data_prepared_before_cuda": true,
+  "cuda_runtime": "13.0",
+  "device_uuid": "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4",
+  "different_v5_job_rejected_before_fit": true,
+  "fictional_fixture": true,
+  "lease": {
+    "acquired_at": 1797733215.8467844,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 1024,
+    "lane": "snapshot_evaluation",
+    "lease_id": "8096aa37538242efb35d8717f60927f3",
+    "memory_mb": 4096,
+    "owner_pid": 3184430,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": true,
+    "unified_memory_mb": 5120,
+    "wait_seconds": 1.4079269021749496e-06
+  },
+  "lease_released": true,
+  "live_gpu_allocated_after_cleanup": 0,
+  "load": {
+    "admission_profile": "complete-reviewed-mixed-sort-norm-admission/v3",
+    "artifacts": [
+      {
+        "bytes": 497,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/recipe.json",
+        "sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a"
+      },
+      {
+        "bytes": 848,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/config.json",
+        "sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547"
+      },
+      {
+        "bytes": 775474,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/tokenizer.json",
+        "sha256": "006ab62171f9d7a4e78b034838d9b82b746f7af28d4eb6c3caa426573bb945d2"
+      },
+      {
+        "bytes": 86,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/license.json",
+        "sha256": "6367d84b718f7e483dd643d7698a8fee9d98de72706f363a265b261ec3cbad4e"
+      },
+      {
+        "bytes": 1731093,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/model.pt",
+        "sha256": "828d81e8bf6dacb3874c2d2f6f6049e0122f6222eb36be57b6115d5f3e833ffc"
+      },
+      {
+        "bytes": 7333,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/optimizer.pt",
+        "sha256": "680b8777df2491eb357e4f0daea762cf212c009c22dcb2389ce201d48f3fc736"
+      }
+    ],
+    "assets": [
+      {
+        "bytes": 497,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/recipe.json",
+        "sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a"
+      },
+      {
+        "bytes": 848,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/config.json",
+        "sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547"
+      },
+      {
+        "bytes": 775474,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/tokenizer.json",
+        "sha256": "006ab62171f9d7a4e78b034838d9b82b746f7af28d4eb6c3caa426573bb945d2"
+      },
+      {
+        "bytes": 86,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/license.json",
+        "sha256": "6367d84b718f7e483dd643d7698a8fee9d98de72706f363a265b261ec3cbad4e"
+      },
+      {
+        "bytes": 1731093,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/model.pt",
+        "sha256": "828d81e8bf6dacb3874c2d2f6f6049e0122f6222eb36be57b6115d5f3e833ffc"
+      },
+      {
+        "bytes": 7333,
+        "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/qualified-fit-cpu-data-first/fixture/encoder_decoder/optimizer.pt",
+        "sha256": "680b8777df2491eb357e4f0daea762cf212c009c22dcb2389ce201d48f3fc736"
+      }
+    ],
+    "attention_implementation": "eager",
+    "automatic_old_source_checkpoint_migration": false,
+    "checkpoint_restored": true,
+    "convergence_proved": false,
+    "corpus_admitted": false,
+    "current_bound_component_inputs_sha256": "ac84802ec2692754f79b3a6534d2d2fc2b5871766ff95699ccd796480c5db8ef",
+    "device": "cuda:0",
+    "downloads_performed": false,
+    "dtype": "float32",
+    "expected_backend_identity": {
+      "backend_id": "torch-source-context-shared-reviewed-decoder/v1:2f7702ff21b2ddb6d359b493eabea88af4e98800bb7269a9845398334288fd48",
+      "checkpoint_format": "torch-weights-only-source-context-shared-reviewed-state-pair/v1",
+      "implementation_sha256": "c1ab8f736ac00fa2cd66e440eb9df8fff4c3d8c1b6f5b7da8660c59654a44eea",
+      "pretrained": false,
+      "source_conditioned": true,
+      "target_codec": "complete-reviewed-norm-source-context-shared-json/v1"
+    },
+    "guard_calls": {
+      "asset_policy": 20,
+      "current_admission": 20,
+      "current_bound_component_inputs": 20,
+      "execution": 20
+    },
+    "job_spec_sha256": "057c4340800fd76d8ff6b04fd5ff2c8459bbd35b6e4bc2112958fd89f631003d",
+    "json_artifact_identities": {
+      "model_config": {
+        "canonical_json_sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547",
+        "raw_sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547"
+      },
+      "recipe": {
+        "canonical_json_sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a",
+        "raw_sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a"
+      },
+      "tokenizer": {
+        "canonical_json_sha256": "76682c397bd762e807d2e25ba65c5b4af8b6e2963d96edb117e78b4ff2017a02",
+        "raw_sha256": "006ab62171f9d7a4e78b034838d9b82b746f7af28d4eb6c3caa426573bb945d2"
+      }
+    },
+    "legal_meaning_verified": false,
+    "license_bytes_are_permission": false,
+    "load_performed": true,
+    "loaded_backend_identity": {
+      "backend_id": "torch-source-context-shared-reviewed-decoder/v1:2f7702ff21b2ddb6d359b493eabea88af4e98800bb7269a9845398334288fd48",
+      "checkpoint_format": "torch-weights-only-source-context-shared-reviewed-state-pair/v1",
+      "implementation_sha256": "c1ab8f736ac00fa2cd66e440eb9df8fff4c3d8c1b6f5b7da8660c59654a44eea",
+      "pretrained": false,
+      "source_conditioned": true,
+      "target_codec": "complete-reviewed-norm-source-context-shared-json/v1"
+    },
+    "matched_pair": true,
+    "materialized_model_unique_tensor_bytes": 1718784,
+    "max_model_bytes": 67108864,
+    "model_preflight_estimated_bytes": 6858656,
+    "model_unique_tensor_bytes": 1718784,
+    "optimizer_steps": 0,
+    "parent_checkpoint_sha256": "ee40b2ba9f1bf9cc458c9bf47bc2f241c8f6e9732c7485130766144ac13f9322",
+    "pretrained_quality_verified": false,
+    "producer_pins": {
+      "admission": "4bf11c90b4075a5cd24e3c7632751498344806ffcb8cec9c2dad14363374c920",
+      "consumer": "d918f8b8e96afa66167e95401c50dab35af54e4900155fd35ba34e7e31222246",
+      "dependencies": "d096b38285e28817a418515ee7ae93f25a88156f7d60d6bc76a292eae19ecbad",
+      "inputs": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628",
+      "source_bindings": "9b6601cadddf9975586c1a1bebb3c76162ef2138c9c30afd51c1abc088035c06",
+      "splits": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069",
+      "worker": "c1ab8f736ac00fa2cd66e440eb9df8fff4c3d8c1b6f5b7da8660c59654a44eea"
+    },
+    "proof_authority": false,
+    "reconstructed_deterministic_nonpersistent_buffers": [],
+    "resource_granted": false,
+    "restore_performed": true,
+    "runtime_profile": "builtin-t5-gpt2-float32-cuda/v1",
+    "schema": "reviewed-local-source-bound-decoder-runtime-load/v1",
+    "stage_artifact_sha256": "a640e78ff9f4b0f65f474c613cd0128196cf6f220ab83c0eafa1457ca4896f3d",
+    "staged_bound_component_inputs_sha256": "ac84802ec2692754f79b3a6534d2d2fc2b5871766ff95699ccd796480c5db8ef",
+    "supported_profile": {
+      "attention": "eager",
+      "device": "cuda:0",
+      "dtype": "float32",
+      "experts": "eager",
+      "max_model_bytes": 536870912,
+      "model_types": [
+        "t5",
+        "gpt2"
+      ]
+    },
+    "tokenizer_constructor_option_order": [
+      "bos_token",
+      "eos_token",
+      "unk_token",
+      "pad_token",
+      "model_max_length",
+      "clean_up_tokenization_spaces"
+    ],
+    "training_input_receipt_sha256": "05bc3d8c5901c86108f8d2df94d702df14e651fbf1dc60f8f6390abf67b95b1a",
+    "training_performed": false
+  },
+  "managed_v12_subprocess": false,
+  "peak_gpu_allocated_bytes": 956154880,
+  "peak_gpu_reserved_bytes": 1000341504,
+  "physical_device": "NVIDIA GB10",
+  "pre_cuda_host_window": {
+    "free_kib": 6864316,
+    "seconds": 74.02181417588145
+  },
+  "runtime_guard_refused_closed_device_budget": true,
+  "runtime_guard_refused_reopened_device_budget": true,
+  "schema": "compact-v5-cuda-exact-profile-fixture/v1",
+  "sources": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": {
+      "bytes": 116194,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/source/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+      "sha256": "9b6601cadddf9975586c1a1bebb3c76162ef2138c9c30afd51c1abc088035c06"
+    },
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": {
+      "bytes": 254778,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/source/ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py",
+      "sha256": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "bytes": 702327,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "sha256": "c1ab8f736ac00fa2cd66e440eb9df8fff4c3d8c1b6f5b7da8660c59654a44eea"
+    },
+    "tests/unit/logic/test_autoformal_campaign_training_inputs.py": {
+      "bytes": 350053,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/source/tests/unit/logic/test_autoformal_campaign_training_inputs.py",
+      "sha256": "f639ec5a9a014cbee9f3dd86b3bba16793787829e48d763e8abe7b9ac0e826c0"
+    }
+  },
+  "status": "passed",
+  "tested_worker_base": "fc996557b3512b6da6087409b5e4eddc04a1ee23",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0"
+}

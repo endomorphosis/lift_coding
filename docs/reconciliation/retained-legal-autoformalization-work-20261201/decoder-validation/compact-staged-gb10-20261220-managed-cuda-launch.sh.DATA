@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# The scheduler samples the GPU within the parent process before opening the child.
+# Select the same UUID used by the fixed ReviewedCudaJobBinding before Python starts.
+set -euo pipefail
+umask 077
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+work=$(mktemp -d "$root/managed-v12-preparation/actual-current-gpu-visible-XXXXXXXX")
+run=$root/managed-v12-preparation/run_compact_v12_managed_preserve_pressure_observation.py
+package=$root/managed-v12-preparation/exact-current-train-independent-query/current-fitted-train-and-heldout.json
+fit=$root/qualified-fit-cpu-data-first/actual-v5-cuda-worker.json
+runtime=/home/barberb/codex-recovery/2026-12-16/compact-reviewed-cuda-rebased-t1OvrM/compact-qualification-runtime-8WsDV7/venv/bin/python
+export CUDA_VISIBLE_DEVICES=GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export IPFS_DATASETS_PY_MINIMAL_IMPORTS=1 IPFS_DATASETS_AUTO_INSTALL=0 IPFS_AUTO_INSTALL=false
+printf '%s\n' "$work"
+exec "$runtime" -I -B "$run" "$package" eb938b2ca313173eec99f4dbd6dd0b9c8dd790a4701b35b999db57db7f4444c0 "$fit" c9cef2056290bd10aed379eb8f58875512c6acbbcc782a7ecf6893da1cddb520 "$work"
