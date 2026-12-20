@@ -1,0 +1,136 @@
+{
+  "scope": "Exact two-file raw semantic coverage successor integrated privately with current protected-split retrieval accounting.",
+  "base": "8008088457351e9addd08229e418ca3eb6386728",
+  "local_origin_main_at_close": "8008088457351e9addd08229e418ca3eb6386728",
+  "observed_or_fixture_drift": [],
+  "prior_private_qualification_retained": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-764c-vpj8nr5V/CLOSED-private-partial-raw-metric-coverage-retention.json",
+    "bytes": 6207,
+    "sha256": "593185280ec35c1e26a21f3c2e0f3c52a9544e093dae46599b618153cf7b8971"
+  },
+  "roles": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+      "before": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/owner.before.py.DATA",
+        "bytes": 225007,
+        "sha256": "41d29503d79f1e79ae61c1cbd112491e9503a04d00a76c2285cb9476f03c4fcb",
+        "git_blob": "f732ac0f605596619e3484cd20ee1f9619aaa528"
+      },
+      "after": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/owner.after.py.DATA",
+        "bytes": 225918,
+        "sha256": "3e0db2dcb5483be0af3c0ef3ffa24c411a1ef2f13047f8077d92388cb6487839",
+        "git_blob": "1e1081afdc5fc87339e9d4d6ddd9ff60d0c19dc6"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+      "before": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/owning-test.before.py.DATA",
+        "bytes": 200601,
+        "sha256": "65d710e2db3af151b487055643e63131be1d54b9c554b3c6d82f32b3e7cc9054",
+        "git_blob": "533745c93e8a3c2b4090c491694b237d03838337"
+      },
+      "after": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/owning-test.after.py.DATA",
+        "bytes": 203005,
+        "sha256": "2ad2af9aabed239cf9729ffe78741e5be6e6f82c9aa5cab65e6ca2b01362f4d9",
+        "git_blob": "a5a026e1590020d8796780523a6e317a3e005c4f"
+      }
+    }
+  },
+  "patches": {
+    "forward": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/exact-current-two-file-forward.patch",
+      "bytes": 5606,
+      "sha256": "f0ff629a4c615e5d04ee6f92ffea0a991f7ca984b6b3e6df9ae81d475001405a"
+    },
+    "inverse": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/exact-current-two-file-inverse.patch",
+      "bytes": 5606,
+      "sha256": "380804a3429bccac00ccf4aa81cb20677d2966bd3116a0ce724495bc2fc93452"
+    }
+  },
+  "exact_round_trip": true,
+  "old_owning_test_prefix_exact": true,
+  "upstream_observed_role_changes_since_764c": [
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py"
+  ],
+  "upstream_owner_delta": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/exact-concurrent-retrieval-owner-delta.patch",
+    "bytes": 2589,
+    "sha256": "f706a92d7c759f23b40c78657f6395135b25c16f5db582af7857b18744a17daf"
+  },
+  "applying_peer_delta_before_or_after_qualified_patch_yields_same_exact_bytes": true,
+  "owning_test_postimage_equals_prior": true,
+  "red_current": {
+    "returncode": 1,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/red-current.log",
+      "bytes": 16679,
+      "sha256": "709778c5e8413593badf6326fea908471a7c6228e40870014565b3adc323203e"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/red-current.xml",
+      "bytes": 19084,
+      "sha256": "4406bf42b7f001f8997dae783ae0a64bcb9a412c044061a9d797a8379c9ba472"
+    },
+    "cases": 7,
+    "passed": 2,
+    "failure": 5,
+    "error": 0,
+    "skipped": 0
+  },
+  "owning_current": {
+    "returncode": 0,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/owning-current.log",
+      "bytes": 420,
+      "sha256": "6afaf66b06de86e11578bfe1da4cf4e77ae8ade916bb7c788f7407bbcf01438e"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/owning-current.xml",
+      "bytes": 62397,
+      "sha256": "6f23b7c99d2c7c62661fe93beaae75e0ab974e67d57256171c3a0bb7d2a9c1e0"
+    },
+    "cases": 300,
+    "passed": 300,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "downstream_current": {
+    "returncode": 0,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/consumer-current.log",
+      "bytes": 660,
+      "sha256": "fd9bf418fd33ed92174e77851ba5af4f0e78a541b3671efdc12453a4d6e29bd6"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/consumer-current.xml",
+      "bytes": 113910,
+      "sha256": "3ccd87b1d4aec87965f5dc346693bdbb6ad769172a75c3434a5fd4591f3c39a0"
+    },
+    "cases": 532,
+    "passed": 532,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "total_unique_passed": 832,
+  "same_ordered_300_plus_532_as_previous_qualification": true,
+  "same_seven_regressions_current_preimage_2P5F": true,
+  "same_seven_regressions_passed_in_current": true,
+  "executed_and_fixture_roles": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/executed-and-fixture-role-pins.json",
+    "bytes": 46275,
+    "sha256": "61217d1e87d37a1b2a2cb4e74a02781d4d7e3236e4d046ce57a5adf22ecc102f"
+  },
+  "executed_and_fixture_role_count": 96,
+  "owning_exact_node_selector_file": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase8-partial-metric-coverage-retention-8008-zXRQcbzg/qualified-owning-node-selectors.txt",
+    "bytes": 9080,
+    "sha256": "9e004efccbf082921b7fa2ff3e43d2637987368abb249815a5794b01505dd646"
+  },
+  "model_native_legal_or_source_executed": false,
+  "publication": false
+}

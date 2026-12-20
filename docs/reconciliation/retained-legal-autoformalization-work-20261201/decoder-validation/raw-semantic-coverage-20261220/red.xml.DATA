@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="7" time="0.486" timestamp="2026-12-20T04:12:16.593810+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics" name="test_semantic_gate_retains_previously_computed_facet_coverage[partial-missing-report]" time="0.002"><failure message="AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)&#10; +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-6020c5ffee949d7e2a37ffc9', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted">change = 'missing-report', require_complete = False
+lost = ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)
+
+    @pytest.mark.parametrize(("change", "require_complete", "lost"), [
+        pytest.param("missing-report", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-missing-report"),
+        pytest.param("scalar-only", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-scalar-detachment"),
+        pytest.param("scalar-only", True, SEMANTIC_EQUIVALENCE_METRICS, id="strict-scalar-detachment"),
+        pytest.param("omitted-scenario", False, (COUNTEREXAMPLE_EQUIVALENCE,), id="partial-scenario-loss"),
+        pytest.param("unsupported-surface", False, (STRUCTURAL_EQUIVALENCE, OBLIGATION_EQUIVALENCE),
+                     id="partial-diagnostic-is-not-a-measurement"),
+        pytest.param("unchanged-gap", False, (), id="partial-existing-gap"),
+        pytest.param("new-measurement", False, (), id="partial-new-measurement"),
+    ])
+    def test_semantic_gate_retains_previously_computed_facet_coverage(change, require_complete, lost):
+        reference = _reference_ir()
+        reference["counterexamples"] = []
+        complete = {"reference_ir": reference, "candidate_ir": deepcopy(reference)}
+        partial = deepcopy(complete)
+        del partial["candidate_ir"]["counterexamples"]
+        before, after = complete, complete
+        if change == "missing-report":
+            after = {}
+        elif change == "scalar-only":
+            after = _all_semantic_scores()
+        elif change == "omitted-scenario":
+            after = partial
+        elif change == "unsupported-surface":
+            after = deepcopy(complete)
+            after["candidate_ir"]["rules"][0]["arguments"] = ["agency", "notice"]
+        elif change == "unchanged-gap":
+            before = after = partial
+        elif change == "new-measurement":
+            before = partial
+    
+        def wrap(item):
+            return {"view_family_metrics": {"deontic": item}}
+    
+        # Isolate evidence coverage from the policy's numeric score tolerance.
+        policy = SemanticEquivalenceConfig(
+            families=("deontic",), regression_tolerance=1.0, require_complete_metrics=require_complete,
+        )
+        gate = compare_legal_ir_semantic_equivalence(wrap(before), wrap(after), config=policy)
+        observed = gate.family_results["deontic"]
+&gt;       assert gate.accepted is (not lost)
+E       AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)
+E        +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-6020c5ffee949d7e2a37ffc9', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py:3856: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics" name="test_semantic_gate_retains_previously_computed_facet_coverage[partial-scalar-detachment]" time="0.001"><failure message="AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)&#10; +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-a3802cd4d617c6fb23cfe3ad', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted">change = 'scalar-only', require_complete = False
+lost = ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)
+
+    @pytest.mark.parametrize(("change", "require_complete", "lost"), [
+        pytest.param("missing-report", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-missing-report"),
+        pytest.param("scalar-only", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-scalar-detachment"),
+        pytest.param("scalar-only", True, SEMANTIC_EQUIVALENCE_METRICS, id="strict-scalar-detachment"),
+        pytest.param("omitted-scenario", False, (COUNTEREXAMPLE_EQUIVALENCE,), id="partial-scenario-loss"),
+        pytest.param("unsupported-surface", False, (STRUCTURAL_EQUIVALENCE, OBLIGATION_EQUIVALENCE),
+                     id="partial-diagnostic-is-not-a-measurement"),
+        pytest.param("unchanged-gap", False, (), id="partial-existing-gap"),
+        pytest.param("new-measurement", False, (), id="partial-new-measurement"),
+    ])
+    def test_semantic_gate_retains_previously_computed_facet_coverage(change, require_complete, lost):
+        reference = _reference_ir()
+        reference["counterexamples"] = []
+        complete = {"reference_ir": reference, "candidate_ir": deepcopy(reference)}
+        partial = deepcopy(complete)
+        del partial["candidate_ir"]["counterexamples"]
+        before, after = complete, complete
+        if change == "missing-report":
+            after = {}
+        elif change == "scalar-only":
+            after = _all_semantic_scores()
+        elif change == "omitted-scenario":
+            after = partial
+        elif change == "unsupported-surface":
+            after = deepcopy(complete)
+            after["candidate_ir"]["rules"][0]["arguments"] = ["agency", "notice"]
+        elif change == "unchanged-gap":
+            before = after = partial
+        elif change == "new-measurement":
+            before = partial
+    
+        def wrap(item):
+            return {"view_family_metrics": {"deontic": item}}
+    
+        # Isolate evidence coverage from the policy's numeric score tolerance.
+        policy = SemanticEquivalenceConfig(
+            families=("deontic",), regression_tolerance=1.0, require_complete_metrics=require_complete,
+        )
+        gate = compare_legal_ir_semantic_equivalence(wrap(before), wrap(after), config=policy)
+        observed = gate.family_results["deontic"]
+&gt;       assert gate.accepted is (not lost)
+E       AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)
+E        +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-a3802cd4d617c6fb23cfe3ad', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py:3856: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics" name="test_semantic_gate_retains_previously_computed_facet_coverage[strict-scalar-detachment]" time="0.001"><failure message="AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)&#10; +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-babcdf53991d44aadbeb3765', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted">change = 'scalar-only', require_complete = True
+lost = ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)
+
+    @pytest.mark.parametrize(("change", "require_complete", "lost"), [
+        pytest.param("missing-report", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-missing-report"),
+        pytest.param("scalar-only", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-scalar-detachment"),
+        pytest.param("scalar-only", True, SEMANTIC_EQUIVALENCE_METRICS, id="strict-scalar-detachment"),
+        pytest.param("omitted-scenario", False, (COUNTEREXAMPLE_EQUIVALENCE,), id="partial-scenario-loss"),
+        pytest.param("unsupported-surface", False, (STRUCTURAL_EQUIVALENCE, OBLIGATION_EQUIVALENCE),
+                     id="partial-diagnostic-is-not-a-measurement"),
+        pytest.param("unchanged-gap", False, (), id="partial-existing-gap"),
+        pytest.param("new-measurement", False, (), id="partial-new-measurement"),
+    ])
+    def test_semantic_gate_retains_previously_computed_facet_coverage(change, require_complete, lost):
+        reference = _reference_ir()
+        reference["counterexamples"] = []
+        complete = {"reference_ir": reference, "candidate_ir": deepcopy(reference)}
+        partial = deepcopy(complete)
+        del partial["candidate_ir"]["counterexamples"]
+        before, after = complete, complete
+        if change == "missing-report":
+            after = {}
+        elif change == "scalar-only":
+            after = _all_semantic_scores()
+        elif change == "omitted-scenario":
+            after = partial
+        elif change == "unsupported-surface":
+            after = deepcopy(complete)
+            after["candidate_ir"]["rules"][0]["arguments"] = ["agency", "notice"]
+        elif change == "unchanged-gap":
+            before = after = partial
+        elif change == "new-measurement":
+            before = partial
+    
+        def wrap(item):
+            return {"view_family_metrics": {"deontic": item}}
+    
+        # Isolate evidence coverage from the policy's numeric score tolerance.
+        policy = SemanticEquivalenceConfig(
+            families=("deontic",), regression_tolerance=1.0, require_complete_metrics=require_complete,
+        )
+        gate = compare_legal_ir_semantic_equivalence(wrap(before), wrap(after), config=policy)
+        observed = gate.family_results["deontic"]
+&gt;       assert gate.accepted is (not lost)
+E       AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence', 'counterexample_equivalence', 'graph_isomorphism', 'temporal_window_agreement', 'decompiler_round_trip_preservation', ...)
+E        +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-babcdf53991d44aadbeb3765', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py:3856: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics" name="test_semantic_gate_retains_previously_computed_facet_coverage[partial-scenario-loss]" time="0.002"><failure message="AssertionError: assert True is not ('counterexample_equivalence',)&#10; +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-1505771e0f03b9cbe78705de', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted">change = 'omitted-scenario', require_complete = False
+lost = ('counterexample_equivalence',)
+
+    @pytest.mark.parametrize(("change", "require_complete", "lost"), [
+        pytest.param("missing-report", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-missing-report"),
+        pytest.param("scalar-only", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-scalar-detachment"),
+        pytest.param("scalar-only", True, SEMANTIC_EQUIVALENCE_METRICS, id="strict-scalar-detachment"),
+        pytest.param("omitted-scenario", False, (COUNTEREXAMPLE_EQUIVALENCE,), id="partial-scenario-loss"),
+        pytest.param("unsupported-surface", False, (STRUCTURAL_EQUIVALENCE, OBLIGATION_EQUIVALENCE),
+                     id="partial-diagnostic-is-not-a-measurement"),
+        pytest.param("unchanged-gap", False, (), id="partial-existing-gap"),
+        pytest.param("new-measurement", False, (), id="partial-new-measurement"),
+    ])
+    def test_semantic_gate_retains_previously_computed_facet_coverage(change, require_complete, lost):
+        reference = _reference_ir()
+        reference["counterexamples"] = []
+        complete = {"reference_ir": reference, "candidate_ir": deepcopy(reference)}
+        partial = deepcopy(complete)
+        del partial["candidate_ir"]["counterexamples"]
+        before, after = complete, complete
+        if change == "missing-report":
+            after = {}
+        elif change == "scalar-only":
+            after = _all_semantic_scores()
+        elif change == "omitted-scenario":
+            after = partial
+        elif change == "unsupported-surface":
+            after = deepcopy(complete)
+            after["candidate_ir"]["rules"][0]["arguments"] = ["agency", "notice"]
+        elif change == "unchanged-gap":
+            before = after = partial
+        elif change == "new-measurement":
+            before = partial
+    
+        def wrap(item):
+            return {"view_family_metrics": {"deontic": item}}
+    
+        # Isolate evidence coverage from the policy's numeric score tolerance.
+        policy = SemanticEquivalenceConfig(
+            families=("deontic",), regression_tolerance=1.0, require_complete_metrics=require_complete,
+        )
+        gate = compare_legal_ir_semantic_equivalence(wrap(before), wrap(after), config=policy)
+        observed = gate.family_results["deontic"]
+&gt;       assert gate.accepted is (not lost)
+E       AssertionError: assert True is not ('counterexample_equivalence',)
+E        +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-1505771e0f03b9cbe78705de', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py:3856: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics" name="test_semantic_gate_retains_previously_computed_facet_coverage[partial-diagnostic-is-not-a-measurement]" time="0.002"><failure message="AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence')&#10; +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-7f32d0ef47b6a8783fe7a3f5', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted">change = 'unsupported-surface', require_complete = False
+lost = ('structural_equivalence', 'obligation_equivalence')
+
+    @pytest.mark.parametrize(("change", "require_complete", "lost"), [
+        pytest.param("missing-report", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-missing-report"),
+        pytest.param("scalar-only", False, SEMANTIC_EQUIVALENCE_METRICS, id="partial-scalar-detachment"),
+        pytest.param("scalar-only", True, SEMANTIC_EQUIVALENCE_METRICS, id="strict-scalar-detachment"),
+        pytest.param("omitted-scenario", False, (COUNTEREXAMPLE_EQUIVALENCE,), id="partial-scenario-loss"),
+        pytest.param("unsupported-surface", False, (STRUCTURAL_EQUIVALENCE, OBLIGATION_EQUIVALENCE),
+                     id="partial-diagnostic-is-not-a-measurement"),
+        pytest.param("unchanged-gap", False, (), id="partial-existing-gap"),
+        pytest.param("new-measurement", False, (), id="partial-new-measurement"),
+    ])
+    def test_semantic_gate_retains_previously_computed_facet_coverage(change, require_complete, lost):
+        reference = _reference_ir()
+        reference["counterexamples"] = []
+        complete = {"reference_ir": reference, "candidate_ir": deepcopy(reference)}
+        partial = deepcopy(complete)
+        del partial["candidate_ir"]["counterexamples"]
+        before, after = complete, complete
+        if change == "missing-report":
+            after = {}
+        elif change == "scalar-only":
+            after = _all_semantic_scores()
+        elif change == "omitted-scenario":
+            after = partial
+        elif change == "unsupported-surface":
+            after = deepcopy(complete)
+            after["candidate_ir"]["rules"][0]["arguments"] = ["agency", "notice"]
+        elif change == "unchanged-gap":
+            before = after = partial
+        elif change == "new-measurement":
+            before = partial
+    
+        def wrap(item):
+            return {"view_family_metrics": {"deontic": item}}
+    
+        # Isolate evidence coverage from the policy's numeric score tolerance.
+        policy = SemanticEquivalenceConfig(
+            families=("deontic",), regression_tolerance=1.0, require_complete_metrics=require_complete,
+        )
+        gate = compare_legal_ir_semantic_equivalence(wrap(before), wrap(after), config=policy)
+        observed = gate.family_results["deontic"]
+&gt;       assert gate.accepted is (not lost)
+E       AssertionError: assert True is not ('structural_equivalence', 'obligation_equivalence')
+E        +  where True = SemanticEquivalenceComparisonReport(family_results={'deontic': SemanticEquivalenceFamilyComparison(family='deontic', b...gate_id='lir-semantic-equivalence-7f32d0ef47b6a8783fe7a3f5', schema_version='legal-ir-semantic-equivalence-metrics-v1').accepted
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py:3856: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics" name="test_semantic_gate_retains_previously_computed_facet_coverage[partial-existing-gap]" time="0.002" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_semantic_metrics" name="test_semantic_gate_retains_previously_computed_facet_coverage[partial-new-measurement]" time="0.002" /></testsuite></testsuites>

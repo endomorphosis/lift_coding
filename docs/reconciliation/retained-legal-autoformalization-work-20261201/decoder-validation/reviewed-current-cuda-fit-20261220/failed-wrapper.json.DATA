@@ -1,0 +1,295 @@
+{
+  "actual_one_step": {
+    "candidate": {
+      "bytes": 26816,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/unused-worker-output/reviewed-decoder-checkpoint.json",
+      "sha256": "f8b9340578911674f6ddc5b042748753bb7ff5f47838d4f8ed40671f4c7bbfb1"
+    },
+    "elapsed": 201.69755967496894,
+    "job": {
+      "bytes": 5621,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/selected-cuda-fit-job.json",
+      "sha256": "85a84b177e652c8dbbae9cc3ef68b32ded49bc83640b3ab48c93f220c1cdb8bf"
+    },
+    "model_checkpoint": {
+      "bytes": 1731093,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/unused-worker-output/model.checkpoint",
+      "sha256": "19f7ae6578ed7321419509556b4a94a5656a05f9931ad02fea6989f337821fcb"
+    },
+    "optimizer_checkpoint": {
+      "bytes": 3464883,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/unused-worker-output/optimizer.checkpoint",
+      "sha256": "d05eee729894dc34b5b5ac36f08f5d78d312c16bdc9104a278201246934699ff"
+    },
+    "receipt": {
+      "bytes": 28185,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/unused-worker-output/receipt.json",
+      "sha256": "42434a19c9d6dd0a9a95ce209ae030963c8ac04349e3df05670d0027e5c5db1b"
+    }
+  },
+  "allocator_before": {
+    "admission": true,
+    "allocated_bytes": 0,
+    "allocator_fraction": 0.008217590861942662,
+    "allocator_fraction_set": true,
+    "budget_bytes": 1073741824,
+    "cuda_version": "13.0",
+    "device": 0,
+    "device_name": "NVIDIA GB10",
+    "free_bytes": 8111456256,
+    "headroom_ok": true,
+    "host_global_gpu_reservation": false,
+    "observed_at": 1797739400.6668735,
+    "other_cuda_allocators_limited": false,
+    "required_free_bytes": 3221225472,
+    "reserved_bytes": 0,
+    "safety_bytes": 2147483648,
+    "scope": "resident_worker_pytorch_allocator_and_observed_device_memory",
+    "torch_version": "2.13.0+cu130",
+    "total_bytes": 130663821312
+  },
+  "authoritative_statutory_admission": false,
+  "cpu_preparation_before_gpu": true,
+  "cpu_preparation_lease": {
+    "acquired_at": 1797739359.8781412,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 0,
+    "lane": "snapshot_evaluation",
+    "lease_id": "6113a512145f48fe8a1a9f9eebbc30a0",
+    "memory_mb": 4096,
+    "owner_pid": 3360640,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": false,
+    "unified_memory_mb": 0,
+    "wait_seconds": 1.6640406101942062e-06
+  },
+  "cpu_preparation_lease_released": true,
+  "cpu_source_data_prepared_before_cuda": true,
+  "cuda_runtime": "13.0",
+  "device_uuid": "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4",
+  "different_v5_job_rejected_before_fit": true,
+  "error": {
+    "message": "reviewed decoder CUDA device or budget binding changed",
+    "type": "TrainingJobValidationError"
+  },
+  "fictional_fixture": true,
+  "lease": {
+    "acquired_at": 1797739400.229618,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 1024,
+    "lane": "snapshot_evaluation",
+    "lease_id": "7243a53460454f30a4aef8a02b248420",
+    "memory_mb": 4096,
+    "owner_pid": 3360640,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": true,
+    "unified_memory_mb": 5120,
+    "wait_seconds": 1.503853127360344e-06
+  },
+  "lease_released": true,
+  "live_gpu_allocated_after_cleanup": 0,
+  "load": {
+    "admission_profile": "complete-reviewed-mixed-sort-norm-admission/v3",
+    "artifacts": [
+      {
+        "bytes": 497,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/recipe.json",
+        "sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a"
+      },
+      {
+        "bytes": 848,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/config.json",
+        "sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547"
+      },
+      {
+        "bytes": 775474,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/tokenizer.json",
+        "sha256": "006ab62171f9d7a4e78b034838d9b82b746f7af28d4eb6c3caa426573bb945d2"
+      },
+      {
+        "bytes": 86,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/license.json",
+        "sha256": "6367d84b718f7e483dd643d7698a8fee9d98de72706f363a265b261ec3cbad4e"
+      },
+      {
+        "bytes": 1731093,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/model.pt",
+        "sha256": "c7598fe19505267108a2b8c3186d8cf7bf5c90f38127830a63a7d2ed31512ce0"
+      },
+      {
+        "bytes": 7333,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/optimizer.pt",
+        "sha256": "7760829211aec1cfeb6991a98d74f6d8d54fafd5c66019cabe7e33c85acb0b66"
+      }
+    ],
+    "assets": [
+      {
+        "bytes": 497,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/recipe.json",
+        "sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a"
+      },
+      {
+        "bytes": 848,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/config.json",
+        "sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547"
+      },
+      {
+        "bytes": 775474,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/tokenizer.json",
+        "sha256": "006ab62171f9d7a4e78b034838d9b82b746f7af28d4eb6c3caa426573bb945d2"
+      },
+      {
+        "bytes": 86,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/license.json",
+        "sha256": "6367d84b718f7e483dd643d7698a8fee9d98de72706f363a265b261ec3cbad4e"
+      },
+      {
+        "bytes": 1731093,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/model.pt",
+        "sha256": "c7598fe19505267108a2b8c3186d8cf7bf5c90f38127830a63a7d2ed31512ce0"
+      },
+      {
+        "bytes": 7333,
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/qualified-fit-portable-v2/fixture/encoder_decoder/optimizer.pt",
+        "sha256": "7760829211aec1cfeb6991a98d74f6d8d54fafd5c66019cabe7e33c85acb0b66"
+      }
+    ],
+    "attention_implementation": "eager",
+    "automatic_old_source_checkpoint_migration": false,
+    "checkpoint_restored": true,
+    "convergence_proved": false,
+    "corpus_admitted": false,
+    "current_bound_component_inputs_sha256": "1391396baee06360fd7270e41b382f6457aad5e32aace12ebdfe1ee1ddaec518",
+    "device": "cuda:0",
+    "downloads_performed": false,
+    "dtype": "float32",
+    "expected_backend_identity": {
+      "backend_id": "torch-source-context-shared-reviewed-decoder/v1:cc7418e2fdcfcd629a27a1abded28f2bc6999ca4884ec862672ca0102cbbd157",
+      "checkpoint_format": "torch-weights-only-source-context-shared-reviewed-state-pair/v1",
+      "implementation_sha256": "2e0bfe7698824107c6e43cde98f938370a277d9c827fb96a2ff3c3c8b764b6c4",
+      "pretrained": false,
+      "source_conditioned": true,
+      "target_codec": "complete-reviewed-norm-source-context-shared-json/v1"
+    },
+    "guard_calls": {
+      "asset_policy": 20,
+      "current_admission": 20,
+      "current_bound_component_inputs": 20,
+      "execution": 20
+    },
+    "job_spec_sha256": "85a84b177e652c8dbbae9cc3ef68b32ded49bc83640b3ab48c93f220c1cdb8bf",
+    "json_artifact_identities": {
+      "model_config": {
+        "canonical_json_sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547",
+        "raw_sha256": "a6962a58d14363d7acfc43b9f9e853a2dbb537538795cfa32bc733cb57571547"
+      },
+      "recipe": {
+        "canonical_json_sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a",
+        "raw_sha256": "a678810b7aca1d1fc9d7241fa9ba62f92d9aab023a757a94080512e98da0fc3a"
+      },
+      "tokenizer": {
+        "canonical_json_sha256": "76682c397bd762e807d2e25ba65c5b4af8b6e2963d96edb117e78b4ff2017a02",
+        "raw_sha256": "006ab62171f9d7a4e78b034838d9b82b746f7af28d4eb6c3caa426573bb945d2"
+      }
+    },
+    "legal_meaning_verified": false,
+    "license_bytes_are_permission": false,
+    "load_performed": true,
+    "loaded_backend_identity": {
+      "backend_id": "torch-source-context-shared-reviewed-decoder/v1:cc7418e2fdcfcd629a27a1abded28f2bc6999ca4884ec862672ca0102cbbd157",
+      "checkpoint_format": "torch-weights-only-source-context-shared-reviewed-state-pair/v1",
+      "implementation_sha256": "2e0bfe7698824107c6e43cde98f938370a277d9c827fb96a2ff3c3c8b764b6c4",
+      "pretrained": false,
+      "source_conditioned": true,
+      "target_codec": "complete-reviewed-norm-source-context-shared-json/v1"
+    },
+    "matched_pair": true,
+    "materialized_model_unique_tensor_bytes": 1718784,
+    "max_model_bytes": 67108864,
+    "model_preflight_estimated_bytes": 6858656,
+    "model_unique_tensor_bytes": 1718784,
+    "optimizer_steps": 0,
+    "parent_checkpoint_sha256": "c66e8f210f3f28bf2c4e578ffb3845e1d547b7aad115e5a5fec157d588634b39",
+    "pretrained_quality_verified": false,
+    "producer_pins": {
+      "admission": "4bf11c90b4075a5cd24e3c7632751498344806ffcb8cec9c2dad14363374c920",
+      "consumer": "d918f8b8e96afa66167e95401c50dab35af54e4900155fd35ba34e7e31222246",
+      "dependencies": "d096b38285e28817a418515ee7ae93f25a88156f7d60d6bc76a292eae19ecbad",
+      "inputs": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628",
+      "source_bindings": "2bb57931fad3d56e0ac351abcb19d71df6a0c44d5e80aad86a65147141ec46ce",
+      "splits": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069",
+      "worker": "2e0bfe7698824107c6e43cde98f938370a277d9c827fb96a2ff3c3c8b764b6c4"
+    },
+    "proof_authority": false,
+    "reconstructed_deterministic_nonpersistent_buffers": [],
+    "resource_granted": false,
+    "restore_performed": true,
+    "runtime_profile": "builtin-t5-gpt2-float32-cuda/v1",
+    "schema": "reviewed-local-source-bound-decoder-runtime-load/v1",
+    "stage_artifact_sha256": "a4a14a0f6e8793221785b417fc678f5391d33a37e510cea726781ce2007627b5",
+    "staged_bound_component_inputs_sha256": "1391396baee06360fd7270e41b382f6457aad5e32aace12ebdfe1ee1ddaec518",
+    "supported_profile": {
+      "attention": "eager",
+      "device": "cuda:0",
+      "dtype": "float32",
+      "experts": "eager",
+      "max_model_bytes": 536870912,
+      "model_types": [
+        "t5",
+        "gpt2"
+      ]
+    },
+    "tokenizer_constructor_option_order": [
+      "bos_token",
+      "eos_token",
+      "unk_token",
+      "pad_token",
+      "model_max_length",
+      "clean_up_tokenization_spaces"
+    ],
+    "training_input_receipt_sha256": "29c09dc89cf1057126c958182bd7c7177d53c154be6f4e5cc370c7e05ff59fe0",
+    "training_performed": false
+  },
+  "managed_v12_subprocess": false,
+  "peak_gpu_allocated_bytes": 956154880,
+  "peak_gpu_reserved_bytes": 1000341504,
+  "physical_device": "NVIDIA GB10",
+  "pre_cuda_host_window": {
+    "free_kib": 8214852,
+    "seconds": 3.000894960016012
+  },
+  "producer_pin_profile": "package_relative/v1",
+  "schema": "compact-v5-cuda-exact-profile-fixture/v1",
+  "sources": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": {
+      "bytes": 116374,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/source/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+      "sha256": "2bb57931fad3d56e0ac351abcb19d71df6a0c44d5e80aad86a65147141ec46ce"
+    },
+    "ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py": {
+      "bytes": 254778,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/source/ipfs_datasets_py/logic/autoformal/training_cycle_inputs.py",
+      "sha256": "96a50fefb8f189ef687f109580f9c641763018392a2eb5b3a1c18764c2620628"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "bytes": 704102,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "sha256": "2e0bfe7698824107c6e43cde98f938370a277d9c827fb96a2ff3c3c8b764b6c4"
+    },
+    "tests/unit/logic/test_autoformal_campaign_training_inputs.py": {
+      "bytes": 350053,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/source/tests/unit/logic/test_autoformal_campaign_training_inputs.py",
+      "sha256": "f639ec5a9a014cbee9f3dd86b3bba16793787829e48d763e8abe7b9ac0e826c0"
+    }
+  },
+  "status": "failed",
+  "tested_worker_base": "764c8c59280e3c1ddff223dfc85938e892106614",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0"
+}
