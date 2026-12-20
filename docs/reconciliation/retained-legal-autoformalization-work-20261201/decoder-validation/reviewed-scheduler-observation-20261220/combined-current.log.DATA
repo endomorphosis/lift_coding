@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.6.0
+cachedir: /home/barberb/codex-recovery/2026-12-16/existing-scheduler-single-locked-read-lahb7Xsr/combined-current-cache
+rootdir: /home/barberb/codex-recovery/2026-12-16/existing-scheduler-single-locked-read-lahb7Xsr/source
+configfile: pytest.ini
+asyncio: mode=Mode.STRICT
+collected 316 items
+
+tests/unit/optimizers/logic_theorem_optimizer/test_resource_lease_inspection.py . [  0%]
+.................................................                        [ 15%]
+tests/unit/optimizers/logic_theorem_optimizer/test_resource_operation_deadlines.py . [ 16%]
+.......F..                                                               [ 19%]
+tests/unit/optimizers/logic_theorem_optimizer/test_resource_scheduler_poll_state_cache.py . [ 19%]
+...................................                                      [ 30%]
+tests/unit/optimizers/logic_theorem_optimizer/test_resource_scheduler_durable_reads.py . [ 31%]
+.........                                                                [ 33%]
+tests/unit/optimizers/logic_theorem_optimizer/test_global_resource_scheduler.py . [ 34%]
+..............................................                           [ 48%]
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py . [ 49%]
+........................................................................ [ 71%]
+........................................................................ [ 94%]
+.................                                                        [100%]
+
+=================================== FAILURES ===================================
+__________ test_real_contended_try_acquire_preserves_pending_cleanup ___________
+tests/unit/optimizers/logic_theorem_optimizer/test_resource_operation_deadlines.py:145: in test_real_contended_try_acquire_preserves_pending_cleanup
+    assert caught.value.resource_admission_cleanup_pending is True
+E   AttributeError: 'ResourceAdmissionDeadlineError' object has no attribute 'resource_admission_cleanup_pending'
+- generated xml file: /home/barberb/codex-recovery/2026-12-16/existing-scheduler-single-locked-read-lahb7Xsr/combined-current.xml -
+=========================== short test summary info ============================
+FAILED tests/unit/optimizers/logic_theorem_optimizer/test_resource_operation_deadlines.py::test_real_contended_try_acquire_preserves_pending_cleanup
+======================== 1 failed, 315 passed in 6.29s =========================

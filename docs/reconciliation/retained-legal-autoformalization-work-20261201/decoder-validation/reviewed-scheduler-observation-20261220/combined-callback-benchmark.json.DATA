@@ -1,0 +1,533 @@
+{
+  "median": {
+    "guard_only": {
+      "baseline": {
+        "acknowledged": 48.0,
+        "cpu_seconds": 0.365960112,
+        "locked_and_advisory_reads": 288.0,
+        "scheduler_polls": 144.0,
+        "source_passes": 96.0,
+        "wall_seconds": 0.365980683
+      },
+      "candidate": {
+        "acknowledged": 48.0,
+        "cpu_seconds": 0.251861672,
+        "locked_and_advisory_reads": 97.0,
+        "scheduler_polls": 97.0,
+        "source_passes": 96.0,
+        "wall_seconds": 0.2518643615
+      },
+      "cpu_reduction_pct": 31.177835031376322
+    },
+    "mixed": {
+      "baseline": {
+        "acknowledged": 207.0,
+        "cpu_seconds": 2.682369888,
+        "locked_and_advisory_reads": 2148.0,
+        "scheduler_polls": 1074.0,
+        "source_passes": 716.0,
+        "wall_seconds": 2.6827395175
+      },
+      "candidate": {
+        "acknowledged": 207.0,
+        "cpu_seconds": 1.8729176,
+        "locked_and_advisory_reads": 717.0,
+        "scheduler_polls": 717.0,
+        "source_passes": 716.0,
+        "wall_seconds": 1.8731399305
+      },
+      "cpu_reduction_pct": 30.176758679748495
+    }
+  },
+  "observations": {
+    "baseline": [
+      {
+        "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.3514956,
+          "locked_and_advisory_reads": 288,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 396332597,
+          "read_calls": 7396,
+          "scheduler_polls": 144,
+          "source_passes": 96,
+          "wall_seconds": 0.351509935
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 2.639160976,
+          "locked_and_advisory_reads": 2148,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2955894879,
+          "read_calls": 54832,
+          "scheduler_polls": 1074,
+          "source_passes": 716,
+          "wall_seconds": 2.639232341
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.366682112,
+          "locked_and_advisory_reads": 288,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 396333893,
+          "read_calls": 7396,
+          "scheduler_polls": 144,
+          "source_passes": 96,
+          "wall_seconds": 0.366693949
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 2.706049104,
+          "locked_and_advisory_reads": 2148,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2955904545,
+          "read_calls": 54832,
+          "scheduler_polls": 1074,
+          "source_passes": 716,
+          "wall_seconds": 2.706249344
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.368434016,
+          "locked_and_advisory_reads": 288,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 396333893,
+          "read_calls": 7396,
+          "scheduler_polls": 144,
+          "source_passes": 96,
+          "wall_seconds": 0.368435123
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 2.731436,
+          "locked_and_advisory_reads": 2148,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2955904545,
+          "read_calls": 54832,
+          "scheduler_polls": 1074,
+          "source_passes": 716,
+          "wall_seconds": 2.731787913
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.346787248,
+          "locked_and_advisory_reads": 288,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 396334037,
+          "read_calls": 7396,
+          "scheduler_polls": 144,
+          "source_passes": 96,
+          "wall_seconds": 0.346788669
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 2.553380064,
+          "locked_and_advisory_reads": 2148,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2955905619,
+          "read_calls": 54832,
+          "scheduler_polls": 1074,
+          "source_passes": 716,
+          "wall_seconds": 2.553447505
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.365238112,
+          "locked_and_advisory_reads": 288,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 396334181,
+          "read_calls": 7396,
+          "scheduler_polls": 144,
+          "source_passes": 96,
+          "wall_seconds": 0.365267417
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 2.658690672,
+          "locked_and_advisory_reads": 2148,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2955906693,
+          "read_calls": 54832,
+          "scheduler_polls": 1074,
+          "source_passes": 716,
+          "wall_seconds": 2.659229691
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.390661616,
+          "locked_and_advisory_reads": 288,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 396334037,
+          "read_calls": 7396,
+          "scheduler_polls": 144,
+          "source_passes": 96,
+          "wall_seconds": 0.390697182
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 2.809916848,
+          "locked_and_advisory_reads": 2148,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2955905619,
+          "read_calls": 54832,
+          "scheduler_polls": 1074,
+          "source_passes": 716,
+          "wall_seconds": 2.810203158
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      }
+    ],
+    "candidate": [
+      {
+        "campaign_owner_sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.24610728,
+          "locked_and_advisory_reads": 97,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 376330830,
+          "read_calls": 6638,
+          "scheduler_polls": 97,
+          "source_passes": 96,
+          "wall_seconds": 0.246140239
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 1.813782176,
+          "locked_and_advisory_reads": 717,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2805169832,
+          "read_calls": 49114,
+          "scheduler_polls": 717,
+          "source_passes": 716,
+          "wall_seconds": 1.813887582
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.248576224,
+          "locked_and_advisory_reads": 97,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 376330830,
+          "read_calls": 6638,
+          "scheduler_polls": 97,
+          "source_passes": 96,
+          "wall_seconds": 0.248576149
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 1.833670976,
+          "locked_and_advisory_reads": 717,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2805169832,
+          "read_calls": 49114,
+          "scheduler_polls": 717,
+          "source_passes": 716,
+          "wall_seconds": 1.833851187
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.252175024,
+          "locked_and_advisory_reads": 97,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 376331024,
+          "read_calls": 6638,
+          "scheduler_polls": 97,
+          "source_passes": 96,
+          "wall_seconds": 0.252181126
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 1.85001104,
+          "locked_and_advisory_reads": 717,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2805171266,
+          "read_calls": 49114,
+          "scheduler_polls": 717,
+          "source_passes": 716,
+          "wall_seconds": 1.850183292
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.266975536,
+          "locked_and_advisory_reads": 97,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 376331121,
+          "read_calls": 6638,
+          "scheduler_polls": 97,
+          "source_passes": 96,
+          "wall_seconds": 0.266974088
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 1.904787328,
+          "locked_and_advisory_reads": 717,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2805171983,
+          "read_calls": 49114,
+          "scheduler_polls": 717,
+          "source_passes": 716,
+          "wall_seconds": 1.90504141
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.25154832,
+          "locked_and_advisory_reads": 97,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 376331121,
+          "read_calls": 6638,
+          "scheduler_polls": 97,
+          "source_passes": 96,
+          "wall_seconds": 0.251547597
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 1.89582416,
+          "locked_and_advisory_reads": 717,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2805171983,
+          "read_calls": 49114,
+          "scheduler_polls": 717,
+          "source_passes": 716,
+          "wall_seconds": 1.896096569
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      },
+      {
+        "campaign_owner_sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135",
+        "guard_only": {
+          "acknowledged": 48,
+          "cpu_seconds": 0.268877536,
+          "locked_and_advisory_reads": 97,
+          "operations": {
+            "ADMISSION": 0,
+            "ASSET": 0,
+            "FINISH": 0,
+            "GUARD": 48
+          },
+          "physical_reads": 0,
+          "rchar": 376331121,
+          "read_calls": 6638,
+          "scheduler_polls": 97,
+          "source_passes": 96,
+          "wall_seconds": 0.268912696
+        },
+        "inference_owner_sha256": "2eeb5215384551a5c28a31ee057e2d1615ce1a973658114bde2f51e928599aa3",
+        "lifecycle_roles": 11,
+        "mixed": {
+          "acknowledged": 207,
+          "cpu_seconds": 1.994106384,
+          "locked_and_advisory_reads": 717,
+          "operations": {
+            "ADMISSION": 102,
+            "ASSET": 48,
+            "FINISH": 1,
+            "GUARD": 56
+          },
+          "physical_reads": 0,
+          "rchar": 2805171983,
+          "read_calls": 49114,
+          "scheduler_polls": 717,
+          "source_passes": 716,
+          "wall_seconds": 1.99433847
+        },
+        "scope": "authored CUDA owner, real callback socket, existing scheduler read-only polls and checked source bytes; CPU only"
+      }
+    ]
+  },
+  "paired_trials": 6,
+  "records": 112,
+  "scope": "authored callback owner and request sequence, genuine current source reads and existing scheduler read-only polls",
+  "selected_state_bytes": 61756,
+  "selected_state_sha256": "5d8b73b9c9b493e86db4fd8c00469370b661242e0731484a7bcf2e22f096a97a"
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="0.179" timestamp="2026-12-20T04:24:04.782189+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_resource_lease_inspection" name="test_existing_facade_polls_once_under_lock_and_observes_new_cancellation[False]" time="0.021"><failure message="assert [False, True, False, True] == [True, True]&#10;  &#10;  At index 0 diff: False != True&#10;  Left contains 2 more items, first extra item: False&#10;  Use -v to get more diff">private = namespace(scheduler=&lt;ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler.GlobalResourceScheduler ob...rivate-token-foreign-waiter'}}}, 'proof_backoff': {'until': 1797740704.921905, 'reason': 'foreign retained pressure'}})
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xe65a35b7d250&gt;
+inspection_only = False
+
+    @pytest.mark.parametrize("inspection_only", [False, True])
+    def test_existing_facade_polls_once_under_lock_and_observes_new_cancellation(
+        private, monkeypatch, inspection_only,
+    ):
+        state_path = private.scheduler.state_path
+        facade = existing.open_existing_scheduler(
+            state_path, existing.policy_sha256(private.state["config"]),
+            inspection_only=inspection_only,
+        )
+        passes = []
+        read = existing._read
+    
+        def observed(path, *, require_current=True):
+            if path == state_path:
+                passes.append(require_current)
+            return read(path, require_current=require_current)
+    
+        monkeypatch.setattr(existing, "_read", observed)
+        assert facade.is_cancelled("child") is False
+        private.state["leases"]["owned"]["cancelled"] = True
+        replacement = state_path.with_suffix(".replacement")
+        replacement.write_text(json.dumps(private.state, sort_keys=True, separators=(",", ":")))
+        os.replace(replacement, state_path)
+        assert facade.is_cancelled("child") is True
+&gt;       assert passes == [True, True]
+E       assert [False, True, False, True] == [True, True]
+E         
+E         At index 0 diff: False != True
+E         Left contains 2 more items, first extra item: False
+E         Use -v to get more diff
+
+tests/unit/optimizers/logic_theorem_optimizer/test_resource_lease_inspection.py:438: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_resource_lease_inspection" name="test_existing_facade_polls_once_under_lock_and_observes_new_cancellation[True]" time="0.009"><failure message="assert [False, True, False, True] == [True, True]&#10;  &#10;  At index 0 diff: False != True&#10;  Left contains 2 more items, first extra item: False&#10;  Use -v to get more diff">private = namespace(scheduler=&lt;ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler.GlobalResourceScheduler ob...ivate-token-foreign-waiter'}}}, 'proof_backoff': {'until': 1797740704.9446647, 'reason': 'foreign retained pressure'}})
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xe65a3512f170&gt;
+inspection_only = True
+
+    @pytest.mark.parametrize("inspection_only", [False, True])
+    def test_existing_facade_polls_once_under_lock_and_observes_new_cancellation(
+        private, monkeypatch, inspection_only,
+    ):
+        state_path = private.scheduler.state_path
+        facade = existing.open_existing_scheduler(
+            state_path, existing.policy_sha256(private.state["config"]),
+            inspection_only=inspection_only,
+        )
+        passes = []
+        read = existing._read
+    
+        def observed(path, *, require_current=True):
+            if path == state_path:
+                passes.append(require_current)
+            return read(path, require_current=require_current)
+    
+        monkeypatch.setattr(existing, "_read", observed)
+        assert facade.is_cancelled("child") is False
+        private.state["leases"]["owned"]["cancelled"] = True
+        replacement = state_path.with_suffix(".replacement")
+        replacement.write_text(json.dumps(private.state, sort_keys=True, separators=(",", ":")))
+        os.replace(replacement, state_path)
+        assert facade.is_cancelled("child") is True
+&gt;       assert passes == [True, True]
+E       assert [False, True, False, True] == [True, True]
+E         
+E         At index 0 diff: False != True
+E         Left contains 2 more items, first extra item: False
+E         Use -v to get more diff
+
+tests/unit/optimizers/logic_theorem_optimizer/test_resource_lease_inspection.py:438: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_resource_lease_inspection" name="test_existing_facade_validates_state_before_recreating_missing_lock" time="0.009" /></testsuite></testsuites>

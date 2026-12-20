@@ -1,0 +1,65 @@
+{
+  "base": "9c3060d60023bb7717de7415c47ab4f1badc231e",
+  "callback_role_changes": {
+    "owner": {
+      "after": {
+        "bytes": 42741,
+        "git_blob": "ceb717a18de3f11cbf21839a26c63156ee20bde3",
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-callback-cancellation-read-d1fd-gqWykCbF/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py",
+        "sha256": "ccd0bb18d42f329727f573372bf45de3287ffd95dd314865a77cd3f9d4fc0135"
+      },
+      "before": {
+        "bytes": 42737,
+        "git_blob": "0fa5fc1d425c235868de6d07eaf448431a1e431a",
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-callback-cancellation-read-d1fd-gqWykCbF/before/autoencoder_campaign_process.py",
+        "sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2"
+      },
+      "role": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py"
+    },
+    "test": {
+      "after": {
+        "bytes": 97959,
+        "git_blob": "d5594288c40140fb4eaf020ff6fc110e60f0164c",
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-callback-cancellation-read-d1fd-gqWykCbF/source/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py",
+        "sha256": "6cc94abe8719f3547d8f102a6fd1a346e5592098defb89aa6bc5ecd4920bf8ef"
+      },
+      "before": {
+        "bytes": 95501,
+        "git_blob": "c15baf14e43373c571702711ea6426e5add11c5b",
+        "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-callback-cancellation-read-d1fd-gqWykCbF/before/test_autoencoder_campaign_process.py",
+        "sha256": "87f96b05b7cbc6f633d732c4c9a153734f0aa48eec19d692274e015aa5d8b696"
+      },
+      "role": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py"
+    }
+  },
+  "peer_changed": [
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+    "ipfs_datasets_py/logic/autoformal/corpus_source_history.py",
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+    "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md",
+    "ipfs_datasets_py/logic/autoformal/docs/guides/corpus_source_review_responses.md",
+    "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md",
+    "ipfs_datasets_py/logic/autoformal/uscode_proof_feedback.py",
+    "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py",
+    "ipfs_datasets_py/logic/legal_ir/statutory_scope_declaration_binding.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py",
+    "tests/unit/logic/autoformal/test_corpus_source_bindings.py",
+    "tests/unit/logic/autoformal/test_corpus_source_history.py",
+    "tests/unit/logic/autoformal/test_uscode_proof_feedback.py",
+    "tests/unit/logic/legal_ir/test_statutory_scope_declaration_binding.py",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py"
+  ],
+  "previous": "d1fd4751c2eb9901c171dcdb158be6d9b4699287",
+  "source_original_roles": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/existing_resource_scheduler.py": {
+      "bytes": 25411,
+      "git_blob": "f0a0177948fa7b997937003033edf5bedfa7642b",
+      "sha256": "b2b8022a1d1a10676fd809862ff1db069387c0619cadcb6731e37345e0a20114"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_resource_lease_inspection.py": {
+      "bytes": 20016,
+      "git_blob": "034bc0844768512422d7d4f3d8874f3c19b5351a",
+      "sha256": "ed1d227d937c68903000c99496300ea2a33e34c16a1a5a36d8435a67f7751be8"
+    }
+  }
+}

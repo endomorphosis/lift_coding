@@ -1,0 +1,96 @@
+{
+  "cpu_reduction_pct": 42.32113766045927,
+  "fixture_bytes": 61756,
+  "fixture_records": 112,
+  "fixture_sha256": "f6cbf3d1b0c06018f64a39cfe94306d3a9f84f02b1f5d03e6b6897f66d050051",
+  "median_seconds": {
+    "baseline": {
+      "cpu": 0.230448512,
+      "wall": 0.23046533251181245
+    },
+    "candidate": {
+      "cpu": 0.13292008,
+      "wall": 0.1329184288624674
+    }
+  },
+  "observations": {
+    "baseline": [
+      {
+        "cpu": 0.23159795200000002,
+        "polls": 220,
+        "state_decode_passes": 440,
+        "wall": 0.2316282109823078
+      },
+      {
+        "cpu": 0.23026830399999998,
+        "polls": 220,
+        "state_decode_passes": 440,
+        "wall": 0.23028212995268404
+      },
+      {
+        "cpu": 0.23105241599999998,
+        "polls": 220,
+        "state_decode_passes": 440,
+        "wall": 0.2310518198646605
+      },
+      {
+        "cpu": 0.230083696,
+        "polls": 220,
+        "state_decode_passes": 440,
+        "wall": 0.2300920479465276
+      },
+      {
+        "cpu": 0.23062872,
+        "polls": 220,
+        "state_decode_passes": 440,
+        "wall": 0.23064853507094085
+      },
+      {
+        "cpu": 0.22908500800000003,
+        "polls": 220,
+        "state_decode_passes": 440,
+        "wall": 0.2291322280652821
+      }
+    ],
+    "candidate": [
+      {
+        "cpu": 0.13376064,
+        "polls": 220,
+        "state_decode_passes": 220,
+        "wall": 0.13375897519290447
+      },
+      {
+        "cpu": 0.132655888,
+        "polls": 220,
+        "state_decode_passes": 220,
+        "wall": 0.1326543688774109
+      },
+      {
+        "cpu": 0.133647808,
+        "polls": 220,
+        "state_decode_passes": 220,
+        "wall": 0.13364641298539937
+      },
+      {
+        "cpu": 0.132481296,
+        "polls": 220,
+        "state_decode_passes": 220,
+        "wall": 0.13247975916601717
+      },
+      {
+        "cpu": 0.133184272,
+        "polls": 220,
+        "state_decode_passes": 220,
+        "wall": 0.13318248884752393
+      },
+      {
+        "cpu": 0.132026256,
+        "polls": 220,
+        "state_decode_passes": 220,
+        "wall": 0.13204781711101532
+      }
+    ]
+  },
+  "operating_scope": "isolated authored current scheduler file without a device workload",
+  "paired_trials": 6
+}
