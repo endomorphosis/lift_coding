@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="14" time="32.468" timestamp="2026-12-19T23:56:43.217422+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[own-canonical-reviewed_digest_omitted_retention_artifacts]" time="24.791" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[own-canonical-reviewed_terminal_retention_artifacts]" time="0.040" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[other-canonical-reviewed_digest_omitted_retention_artifacts]" time="0.029" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[other-canonical-reviewed_terminal_retention_artifacts]" time="0.029" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_digest_omitted_retention_artifacts]" time="0.019"><failure message="ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_evaluation_cache.InvalidEvaluationArtifactError: normal retention identical observed token bodies have conflicting decodings">request = &lt;FixtureRequest for &lt;Function test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_digest_omitted_retention_artifacts]&gt;&gt;
+fixture_name = 'reviewed_digest_omitted_retention_artifacts'
+wire_kind = 'digest-present'
+
+    @pytest.mark.parametrize("fixture_name", [
+        "reviewed_digest_omitted_retention_artifacts",
+        "reviewed_terminal_retention_artifacts",
+    ])
+    @pytest.mark.parametrize("wire_kind", ["own-canonical", "other-canonical", "digest-present"])
+    def test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire(
+            request, fixture_name, wire_kind):
+        from hashlib import sha256
+    
+        from ipfs_datasets_py.logic.autoformal import training_cycle_inputs as inputs
+    
+        original = request.getfixturevalue(fixture_name)["normal"][0]
+        observed = original.metadata["source_generation_observation"]
+        prefix = observed["input_profile_id"].partition(":")[0] + ":"
+        invalid = _controlled_digest_omitted_retention_outputs(original, outcome="invalid")
+        rows = _producer_payload(invalid)["reference_population"]
+        reference = rows[1 if wire_kind == "other-canonical" else 0]["canonical_ir"]
+        codec = "complete-reviewed-norm-digest-omitted-json/v1"
+        if wire_kind == "digest-present":
+            # Well-formed JSON still fails this codec when it carries the omitted field.
+            body = inputs._reviewed_wire(reference).decode("utf-8")
+            with pytest.raises(ValueError, match="must omit content_digest"):
+                inputs.assemble_reviewed_decoder_digest_omitted_target(body, target_codec=codec)
+        else:
+            body = inputs.encode_reviewed_decoder_digest_omitted_target(reference, target_codec=codec)
+            assert inputs.assemble_reviewed_decoder_digest_omitted_target(body, target_codec=codec) == reference
+    
+        offered = invalid.to_dict()
+        call = offered["metadata"]["source_generation_observation"]["last_call"]
+        call["raw_generation_outputs"][0]["generated_text"] = body
+        call["output_derivation"][0]["raw_model_text_sha256"] = sha256(body.encode("utf-8")).hexdigest()
+        artifact = _recommit_profiled_retention(invalid, offered, prefix=prefix)
+        _, pairs, pins = _reviewed_source_contrast_arguments(artifact)
+        if wire_kind == "digest-present":
+&gt;           report = _producer_owner.evaluate_reviewed_source_contrasts(artifact, pairs, **pins)
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:6306: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:2508: in evaluate_reviewed_source_contrasts
+    replay = compare_reviewed_source_span_retention(
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:2450: in compare_reviewed_source_span_retention
+    return _compare_reviewed_source_span_artifacts(
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:3836: in _compare_reviewed_source_span_artifacts
+    prior_generation, prior_row_phase = normal_source_observation(previous, prior_payload, prior_config)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:3815: in normal_source_observation
+    require(observed_decodings.setdefault(key, text) == text,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = 'normal retention identical observed token bodies have conflicting decodings'
+
+    def require(condition, message):
+        if not condition:
+&gt;           raise InvalidEvaluationArtifactError(message)
+E           ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_evaluation_cache.InvalidEvaluationArtifactError: normal retention identical observed token bodies have conflicting decodings
+
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:3027: InvalidEvaluationArtifactError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_terminal_retention_artifacts]" time="0.020"><failure message="ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_evaluation_cache.InvalidEvaluationArtifactError: normal retention identical observed token bodies have conflicting decodings">request = &lt;FixtureRequest for &lt;Function test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_terminal_retention_artifacts]&gt;&gt;
+fixture_name = 'reviewed_terminal_retention_artifacts'
+wire_kind = 'digest-present'
+
+    @pytest.mark.parametrize("fixture_name", [
+        "reviewed_digest_omitted_retention_artifacts",
+        "reviewed_terminal_retention_artifacts",
+    ])
+    @pytest.mark.parametrize("wire_kind", ["own-canonical", "other-canonical", "digest-present"])
+    def test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire(
+            request, fixture_name, wire_kind):
+        from hashlib import sha256
+    
+        from ipfs_datasets_py.logic.autoformal import training_cycle_inputs as inputs
+    
+        original = request.getfixturevalue(fixture_name)["normal"][0]
+        observed = original.metadata["source_generation_observation"]
+        prefix = observed["input_profile_id"].partition(":")[0] + ":"
+        invalid = _controlled_digest_omitted_retention_outputs(original, outcome="invalid")
+        rows = _producer_payload(invalid)["reference_population"]
+        reference = rows[1 if wire_kind == "other-canonical" else 0]["canonical_ir"]
+        codec = "complete-reviewed-norm-digest-omitted-json/v1"
+        if wire_kind == "digest-present":
+            # Well-formed JSON still fails this codec when it carries the omitted field.
+            body = inputs._reviewed_wire(reference).decode("utf-8")
+            with pytest.raises(ValueError, match="must omit content_digest"):
+                inputs.assemble_reviewed_decoder_digest_omitted_target(body, target_codec=codec)
+        else:
+            body = inputs.encode_reviewed_decoder_digest_omitted_target(reference, target_codec=codec)
+            assert inputs.assemble_reviewed_decoder_digest_omitted_target(body, target_codec=codec) == reference
+    
+        offered = invalid.to_dict()
+        call = offered["metadata"]["source_generation_observation"]["last_call"]
+        call["raw_generation_outputs"][0]["generated_text"] = body
+        call["output_derivation"][0]["raw_model_text_sha256"] = sha256(body.encode("utf-8")).hexdigest()
+        artifact = _recommit_profiled_retention(invalid, offered, prefix=prefix)
+        _, pairs, pins = _reviewed_source_contrast_arguments(artifact)
+        if wire_kind == "digest-present":
+&gt;           report = _producer_owner.evaluate_reviewed_source_contrasts(artifact, pairs, **pins)
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:6306: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:2508: in evaluate_reviewed_source_contrasts
+    replay = compare_reviewed_source_span_retention(
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:2450: in compare_reviewed_source_span_retention
+    return _compare_reviewed_source_span_artifacts(
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:3836: in _compare_reviewed_source_span_artifacts
+    prior_generation, prior_row_phase = normal_source_observation(previous, prior_payload, prior_config)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:3815: in normal_source_observation
+    require(observed_decodings.setdefault(key, text) == text,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = 'normal retention identical observed token bodies have conflicting decodings'
+
+    def require(condition, message):
+        if not condition:
+&gt;           raise InvalidEvaluationArtifactError(message)
+E           ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_evaluation_cache.InvalidEvaluationArtifactError: normal retention identical observed token bodies have conflicting decodings
+
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py:3027: InvalidEvaluationArtifactError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_only_retention_refuses_claimed_exception_with_successful_outputs" time="1.978" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_only_retention_refuses_invalid_producer_callback_count[zero]" time="0.013" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_only_retention_refuses_invalid_producer_callback_count[boolean]" time="0.013" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_only_retention_refuses_invalid_producer_callback_count[two]" time="0.012" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_only_retention_keeps_returned_all_error_outputs" time="1.294" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_comparisons_distinguish_terminal_eos_from_complete_payloads[retention]" time="2.580" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_comparisons_distinguish_terminal_eos_from_complete_payloads[envelope]" time="0.233" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_callback_only_retention_has_no_terminal_eos_observation" time="0.016" /></testsuite></testsuites>

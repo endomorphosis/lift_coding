@@ -1,0 +1,67 @@
+{
+  "attachments": {
+    "phase8-base-qualification.json": {
+      "bytes": 12049,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/actual-phase8-source-contrast-exposure-and-cohort-qualification.json",
+      "sha256": "c93c1d2385e107a9da98e0314fd4b8697d7b502087a5f10d0dad3bf2e90ce988"
+    },
+    "phase8-baseline.xml": {
+      "bytes": 14185,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/cohort-before.xml",
+      "sha256": "42894a1a0013281c6d24c49685199355d8ade7571dbf7ea6468eef35786c05a2"
+    },
+    "phase8-composed.xml": {
+      "bytes": 5792,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/cohort-after.xml",
+      "sha256": "58fd5a18f3f833e4661b220d892c5fde2e794041e0b7dc87387ea887208cf7b4"
+    },
+    "phase8-composition.json": {
+      "bytes": 17094,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/actual-phase8-compact-p5-composite-qualification.json",
+      "sha256": "28d823b1e10725c64261b623c7142eadec997f9c99418c81edd48c8de847d9b2"
+    },
+    "phase8-fwd.patch": {
+      "bytes": 7894,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/forward.patch",
+      "sha256": "1a92994d827af826996376ac7dd2af504e59dbcf31d24614d9fdecc459ef67d0"
+    },
+    "phase8-inv.patch": {
+      "bytes": 7894,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/inverse.patch",
+      "sha256": "777b319a3480f230c309c37504630348802097ebc9623b68e6f6752a55f451c5"
+    },
+    "phase8-retention-baseline.xml": {
+      "bytes": 12011,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/supplemental-before.xml",
+      "sha256": "2ee4a1e62f9048726ca261c0af36d6e7fbcb7aabca077d4a75a81eb2333ca270"
+    },
+    "phase8-retention-composed.xml": {
+      "bytes": 12011,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/supplemental-after.xml",
+      "sha256": "c310dc328d68e472be2a34c06693db63597477ed3276cdbe159a0442e8d1ac8a"
+    }
+  },
+  "base": "76c8c27169195f08e28711a2923419cad0fe35fc",
+  "exact_changed_code_and_tests": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": "25f25fd79e2d2086204f2f0d3b9ead7f4c1192ad",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py": "0b9b1d35ea0eb5ee91de664ec9c4f1c9d7c58e92"
+  },
+  "independent_statutory_admission": false,
+  "new_checkpoint_training_or_physical_statutory_replay_performed": false,
+  "qualified_source_role_counts": {
+    "Recorded source-contrast token exposure and complete original-cohort payload facets": 153
+  },
+  "schema": "legalir-source-contrast-evidence/v1",
+  "units": [
+    "Recorded source-contrast token exposure and complete original-cohort payload facets"
+  ],
+  "verified_tests": {
+    "Recorded source-contrast token exposure and complete original-cohort payload facets": {
+      "composite_25_passed": 25,
+      "independent_causal_source_dependence_established": false,
+      "same_14_retention_failed_before_and_after": 2,
+      "same_14_retention_passed": 12,
+      "same_25_baseline_failed": 5
+    }
+  }
+}

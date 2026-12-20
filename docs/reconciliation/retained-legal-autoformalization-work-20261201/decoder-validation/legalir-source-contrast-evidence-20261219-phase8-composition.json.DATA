@@ -1,0 +1,340 @@
+{
+  "actual_composite_runs": {
+    "cohort-after": {
+      "counts": {
+        "pass": 25
+      },
+      "executed_role_changes_from_prior": {
+        "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+          "composite": {
+            "bytes": 680819,
+            "sha256": "d530b4e30b0aede30ef49dcae59f4ccfcc59aabcfa8f804917733af01a003083"
+          },
+          "prior": {
+            "bytes": 673079,
+            "sha256": "5d3dfc3c3b22f1c1f57198f91151d4081ee34298c560ec8b58aa4fa3392bf77e"
+          }
+        },
+        "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": {
+          "composite": {
+            "bytes": 1315400,
+            "sha256": "1b3149c223f66ed1895a904041367ce3e4c273264639b863fb60beb99ee41984"
+          },
+          "prior": {
+            "bytes": 1306883,
+            "sha256": "3aee292b22d2e9bd632e89f85cfa4359d9d6369e5c1fcf0f137e5caf31d06630"
+          }
+        }
+      },
+      "executed_role_count": 150,
+      "executed_role_names": {
+        "bytes": 8699,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/cohort-after-executed-roles.txt",
+        "sha256": "d35293d50f40e87a85863b57a7afec24001ddeea045e50d143a1306d99bfd259"
+      },
+      "executed_role_pins": {
+        "bytes": 25624,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/cohort-after-role-pins.json",
+        "sha256": "049732d7b15db22c9e697dacd0ca14840c96bde327eb41c9b45b24f87311738c"
+      },
+      "failed": [],
+      "junit": {
+        "bytes": 5792,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/cohort-after.xml",
+        "sha256": "58fd5a18f3f833e4661b220d892c5fde2e794041e0b7dc87387ea887208cf7b4"
+      },
+      "log": {
+        "bytes": 275,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/cohort-after.log",
+        "sha256": "0db193c216f219684506cc3bc518cd2efb799b3052fc9d94db5d4bfa03a93574"
+      },
+      "returncode": 0,
+      "same_ordered_roster_as_prior": true
+    },
+    "supplemental-after": {
+      "counts": {
+        "failure": 2,
+        "pass": 12
+      },
+      "executed_role_changes_from_prior": {
+        "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": {
+          "composite": {
+            "bytes": 223975,
+            "sha256": "a89b71277511551d26d25eae15a451226448ff8658b13422fe91ac0acd5d1db4"
+          },
+          "prior": {
+            "bytes": 221607,
+            "sha256": "7e68b5bbb4e4cb8b12b228959378f296b3964c1639b65867ddc3a817bd72c74c"
+          }
+        },
+        "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+          "composite": {
+            "bytes": 680819,
+            "sha256": "d530b4e30b0aede30ef49dcae59f4ccfcc59aabcfa8f804917733af01a003083"
+          },
+          "prior": {
+            "bytes": 673079,
+            "sha256": "5d3dfc3c3b22f1c1f57198f91151d4081ee34298c560ec8b58aa4fa3392bf77e"
+          }
+        },
+        "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": {
+          "composite": {
+            "bytes": 1315400,
+            "sha256": "1b3149c223f66ed1895a904041367ce3e4c273264639b863fb60beb99ee41984"
+          },
+          "prior": {
+            "bytes": 1306883,
+            "sha256": "3aee292b22d2e9bd632e89f85cfa4359d9d6369e5c1fcf0f137e5caf31d06630"
+          }
+        }
+      },
+      "executed_role_count": 153,
+      "executed_role_names": {
+        "bytes": 8952,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/supplemental-after-executed-roles.txt",
+        "sha256": "6ee6f9d6e32915291a70f052c667a8c3f13fedcf00a7baf0974fa7b23a3bb6fe"
+      },
+      "executed_role_pins": {
+        "bytes": 26217,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/supplemental-after-role-pins.json",
+        "sha256": "78c3388632f4ad7607c3c296f61d6a4f80e3f7665140909044556538baa64eb8"
+      },
+      "failed": [
+        "test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_digest_omitted_retention_artifacts]",
+        "test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_terminal_retention_artifacts]"
+      ],
+      "junit": {
+        "bytes": 12011,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/supplemental-after.xml",
+        "sha256": "c310dc328d68e472be2a34c06693db63597477ed3276cdbe159a0442e8d1ac8a"
+      },
+      "log": {
+        "bytes": 9299,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/supplemental-after.log",
+        "sha256": "798f8e8708c54a16863e118fa4429d427f1d1fea79d6213c488b351aaae27154"
+      },
+      "returncode": 1,
+      "same_ordered_roster_as_prior": true
+    }
+  },
+  "audit_runner": {
+    "bytes": 659,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/run-with-audit.py",
+    "sha256": "d9c3c6b997d394827047ed3ac68e9d5412a2df810097799b721b9a86eeea0a53"
+  },
+  "base": "6ba362825ae5718bb6573c3cec87976a430a948c",
+  "cohort_runner": {
+    "bytes": 1067,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/run-cohort.sh",
+    "sha256": "8a99607c406be044c128a5332d74018ebed66a870f37ee1688c04334f151d2e9"
+  },
+  "four_prospective_p5_posts": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": {
+      "copied_path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py",
+      "current_base": {
+        "bytes": 221607,
+        "sha256": "7e68b5bbb4e4cb8b12b228959378f296b3964c1639b65867ddc3a817bd72c74c"
+      },
+      "selected_origin": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py",
+      "selected_post": {
+        "bytes": 223975,
+        "sha256": "a89b71277511551d26d25eae15a451226448ff8658b13422fe91ac0acd5d1db4"
+      }
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "copied_path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "current_base": {
+        "bytes": 673079,
+        "sha256": "5d3dfc3c3b22f1c1f57198f91151d4081ee34298c560ec8b58aa4fa3392bf77e"
+      },
+      "selected_origin": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+      "selected_post": {
+        "bytes": 680819,
+        "sha256": "d530b4e30b0aede30ef49dcae59f4ccfcc59aabcfa8f804917733af01a003083"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py": {
+      "copied_path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/source/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py",
+      "current_base": {
+        "bytes": 518794,
+        "sha256": "942ef04d5802c870ac626c8de57f3304882ba9565026566ac5c435976efb9dd8"
+      },
+      "selected_origin": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/source/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py",
+      "selected_post": {
+        "bytes": 526625,
+        "sha256": "4416061b5508a8ef3663862e0ac5834f8b8a8d1d3312fc851bad0c46ccf3695d"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": {
+      "copied_path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/source/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py",
+      "current_base": {
+        "bytes": 1306883,
+        "sha256": "3aee292b22d2e9bd632e89f85cfa4359d9d6369e5c1fcf0f137e5caf31d06630"
+      },
+      "selected_origin": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/source/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py",
+      "selected_post": {
+        "bytes": 1315400,
+        "sha256": "1b3149c223f66ed1895a904041367ce3e4c273264639b863fb60beb99ee41984"
+      }
+    }
+  },
+  "input_role_count": 2368,
+  "input_role_manifest": {
+    "bytes": 461140,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/selected-composite-roles.json",
+    "sha256": "4039e66af69ed48a7bd935ae8bff6a553bf29c18d5bfbd328b70ed0a563b29c4"
+  },
+  "peer_terminal_readback": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": {
+      "equals_selected": true,
+      "selected": {
+        "bytes": 223975,
+        "sha256": "a89b71277511551d26d25eae15a451226448ff8658b13422fe91ac0acd5d1db4"
+      },
+      "terminal_readback": {
+        "bytes": 223975,
+        "sha256": "a89b71277511551d26d25eae15a451226448ff8658b13422fe91ac0acd5d1db4"
+      }
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": {
+      "equals_selected": true,
+      "selected": {
+        "bytes": 680819,
+        "sha256": "d530b4e30b0aede30ef49dcae59f4ccfcc59aabcfa8f804917733af01a003083"
+      },
+      "terminal_readback": {
+        "bytes": 680819,
+        "sha256": "d530b4e30b0aede30ef49dcae59f4ccfcc59aabcfa8f804917733af01a003083"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py": {
+      "equals_selected": true,
+      "selected": {
+        "bytes": 526625,
+        "sha256": "4416061b5508a8ef3663862e0ac5834f8b8a8d1d3312fc851bad0c46ccf3695d"
+      },
+      "terminal_readback": {
+        "bytes": 526625,
+        "sha256": "4416061b5508a8ef3663862e0ac5834f8b8a8d1d3312fc851bad0c46ccf3695d"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": {
+      "equals_selected": true,
+      "selected": {
+        "bytes": 1315400,
+        "sha256": "1b3149c223f66ed1895a904041367ce3e4c273264639b863fb60beb99ee41984"
+      },
+      "terminal_readback": {
+        "bytes": 1315400,
+        "sha256": "1b3149c223f66ed1895a904041367ce3e4c273264639b863fb60beb99ee41984"
+      }
+    }
+  },
+  "phase8_roles_preserved": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": {
+      "bytes": 279793,
+      "sha256": "7a475ebee6d1813b776ab1f8b699edc89f34b515216cc8972156a0152bf07830"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py": {
+      "bytes": 567643,
+      "sha256": "297345bd9492e9c375d0369953c5db755cdeb2f5cfc9d60568a831d335fecd52"
+    }
+  },
+  "prior_phase8_forward": {
+    "bytes": 7894,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/forward.patch",
+    "sha256": "1a92994d827af826996376ac7dd2af504e59dbcf31d24614d9fdecc459ef67d0"
+  },
+  "prior_phase8_inverse": {
+    "bytes": 7894,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/inverse.patch",
+    "sha256": "777b319a3480f230c309c37504630348802097ebc9623b68e6f6752a55f451c5"
+  },
+  "prior_phase8_qualification": {
+    "bytes": 12049,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/actual-phase8-source-contrast-exposure-and-cohort-qualification.json",
+    "sha256": "c93c1d2385e107a9da98e0314fd4b8697d7b502087a5f10d0dad3bf2e90ce988"
+  },
+  "reused_6ba_base_baselines": {
+    "cohort-after": {
+      "counts": {
+        "failure": 5,
+        "pass": 20
+      },
+      "executed_role_count": 150,
+      "executed_role_names": {
+        "bytes": 8699,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/cohort-before-executed-roles.txt",
+        "sha256": "d35293d50f40e87a85863b57a7afec24001ddeea045e50d143a1306d99bfd259"
+      },
+      "executed_role_pins": {
+        "bytes": 25624,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/cohort-before-role-pins.json",
+        "sha256": "917455390e6800eb49d2d44f2b397ec8f28fb5a80b422d32712e103485f090d1"
+      },
+      "failed": [
+        "test_reviewed_source_contrast_reports_recorded_token_input_exposure[distinct-digests]",
+        "test_reviewed_source_contrast_reports_recorded_token_input_exposure[identical-digests]",
+        "test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort[complete]",
+        "test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort[incomplete]",
+        "test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort[invalid]"
+      ],
+      "junit": {
+        "bytes": 14185,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/cohort-before.xml",
+        "sha256": "42894a1a0013281c6d24c49685199355d8ade7571dbf7ea6468eef35786c05a2"
+      },
+      "log": {
+        "bytes": 9794,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/cohort-before.log",
+        "sha256": "f4c131c1da1b1d22ffbfb21abd3950c2d6059f11b8c906b33d2f58323008e5ba"
+      },
+      "returncode": 1
+    },
+    "supplemental-after": {
+      "counts": {
+        "failure": 2,
+        "pass": 12
+      },
+      "executed_role_count": 153,
+      "executed_role_names": {
+        "bytes": 8952,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/supplemental-before-executed-roles.txt",
+        "sha256": "6ee6f9d6e32915291a70f052c667a8c3f13fedcf00a7baf0974fa7b23a3bb6fe"
+      },
+      "executed_role_pins": {
+        "bytes": 26217,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/supplemental-before-role-pins.json",
+        "sha256": "28fedc70e0f56e8470c29e8e9d5018fc04d78137bcb9384d4b0a16fd9319e048"
+      },
+      "failed": [
+        "test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_digest_omitted_retention_artifacts]",
+        "test_reviewed_digest_omitted_contrast_checks_the_observed_invalid_wire[digest-present-reviewed_terminal_retention_artifacts]"
+      ],
+      "junit": {
+        "bytes": 12011,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/supplemental-before.xml",
+        "sha256": "2ee4a1e62f9048726ca261c0af36d6e7fbcb7aabca077d4a75a81eb2333ca270"
+      },
+      "log": {
+        "bytes": 9287,
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-6ba3628-NEo6HruM/supplemental-before.log",
+        "sha256": "cca24cabfd9a3aec10eec16abda2339f2de7e5bb32cb402127e1fbc4d81a1452"
+      },
+      "returncode": 1
+    }
+  },
+  "role_freezer": {
+    "bytes": 3951,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/freeze-roles.py",
+    "sha256": "fd8319165b099d4775542ad1a6f0821e083a9856e87156cd64e4b46fb4a331d3"
+  },
+  "scope": "Phase 8 controlled saved source-contrast and retention software on four exact prospective P5 posts. Original Phase 8 posts and full cohort rosters preserved. No model, scheduler, native, Source lease, canonical integration or publication.",
+  "status": "exact_selected_peer_bytes_still_match",
+  "supplemental_failures_match_preexisting": true,
+  "supplemental_runner": {
+    "bytes": 1031,
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase8-source-contrast-compact-p5-composite-6t3eIsOh/run-supplemental.sh",
+    "sha256": "41d2672347c7e3d70fd64eaa1263ec78c6446a6f9ac47940664dd2e4a875a6b6"
+  }
+}

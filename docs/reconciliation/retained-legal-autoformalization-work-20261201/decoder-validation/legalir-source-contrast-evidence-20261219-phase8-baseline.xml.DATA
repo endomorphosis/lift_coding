@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="25" time="10.464" timestamp="2026-12-19T23:49:55.678012+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_joins_the_saved_rows_and_retains_unpaired_observation[complete]" time="5.466" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_joins_the_saved_rows_and_retains_unpaired_observation[incomplete]" time="0.062" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_joins_the_saved_rows_and_retains_unpaired_observation[invalid]" time="0.051" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_retention_distinguishes_output_limit_and_invalid_generation" time="0.047" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_conflicting_decoding_of_repeated_tokens" time="0.084" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[artifact-pin-artifact commitment differs]" time="0.018" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[pair-pin-pair commitment differs]" time="0.011" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[outside-case-outside the saved observation]" time="0.061" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[duplicate-case-distinct reviewed source contrast cases]" time="0.011" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[source-hash-distinct enrolled source identities]" time="0.062" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[missing-receipt-completed source generation with its input receipt]" time="0.040" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[invalid-receipt-source-only input receipt differs]" time="0.103" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_unjoined_pairs_or_changed_saved_evidence[corrupt-full-score-stored retention scores differ]" time="0.082" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_checks_the_observed_invalid_wire[own-canonical]" time="0.058" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_checks_the_observed_invalid_wire[other-canonical]" time="0.056" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_checks_the_observed_invalid_wire[noncanonical]" time="0.076" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_refuses_generic_callback" time="0.946" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_retention_requires_exact_json_types_in_generation_join[producer_outputs]" time="0.087" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_retention_requires_exact_json_types_in_generation_join[raw_generation_outputs]" time="0.057" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_only_retention_keeps_returned_all_error_outputs" time="1.325" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_reports_recorded_token_input_exposure[distinct-digests]" time="0.072"><failure message="KeyError: 'recorded_token_input_pairs'">reviewed_source_contrast_controls = {'complete': LegalIREvaluationArtifact(key=LegalIREvaluationCacheKey(sample_hash='4246fc5bfae0a8e16e8e59869325ee3d6747...0.012024188181385398, created_at='2026-12-19T23:50:01.881550+00:00', schema_version='legal-ir-evaluation-artifact-v1')}
+same_recorded_input = False
+
+    @pytest.mark.parametrize("same_recorded_input", [False, True], ids=["distinct-digests", "identical-digests"])
+    def test_reviewed_source_contrast_reports_recorded_token_input_exposure(
+            reviewed_source_contrast_controls, same_recorded_input):
+        artifact = reviewed_source_contrast_controls["complete"]
+        offered = artifact.to_dict()
+        commitments = offered["metadata"]["source_generation_observation"]["last_call"]["input_receipt"]["row_commitments"]
+        left, right, _ = commitments
+        assert left["source_wire_sha256"] != right["source_wire_sha256"]
+        assert left["source_token_ids_sha256"] != right["source_token_ids_sha256"]
+        if same_recorded_input:
+            # This is an altered saved observation, not a claim that lossless
+            # tokenization of these two distinct source wires collided.
+            right["source_token_ids_sha256"] = left["source_token_ids_sha256"]
+            artifact = _reseal_reviewed_retention(artifact, offered)
+        _, pairs, pins = _reviewed_source_contrast_arguments(artifact)
+        # The pair is independently ordered, so joins must use the case IDs.
+        from hashlib import sha256
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_semantic_metrics import _complete_norm_payload_wire
+    
+        pair = pairs[0]
+        pair["left"], pair["right"] = pair["right"], pair["left"]
+        pins["expected_pairs_sha256"] = sha256(_complete_norm_payload_wire(pairs)).hexdigest()
+        report = _producer_owner.evaluate_reviewed_source_contrasts(artifact, pairs, **pins)
+    
+        assert report["contrast"]["counts"]["both_follow_typed_contrast"] == 1
+        assert report["causal_source_dependence_established"] is False
+&gt;       observed = report["recorded_token_input_pairs"]
+E       KeyError: 'recorded_token_input_pairs'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:9469: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_reports_recorded_token_input_exposure[identical-digests]" time="0.112"><failure message="KeyError: 'recorded_token_input_pairs'">reviewed_source_contrast_controls = {'complete': LegalIREvaluationArtifact(key=LegalIREvaluationCacheKey(sample_hash='4246fc5bfae0a8e16e8e59869325ee3d6747...0.012024188181385398, created_at='2026-12-19T23:50:01.881550+00:00', schema_version='legal-ir-evaluation-artifact-v1')}
+same_recorded_input = True
+
+    @pytest.mark.parametrize("same_recorded_input", [False, True], ids=["distinct-digests", "identical-digests"])
+    def test_reviewed_source_contrast_reports_recorded_token_input_exposure(
+            reviewed_source_contrast_controls, same_recorded_input):
+        artifact = reviewed_source_contrast_controls["complete"]
+        offered = artifact.to_dict()
+        commitments = offered["metadata"]["source_generation_observation"]["last_call"]["input_receipt"]["row_commitments"]
+        left, right, _ = commitments
+        assert left["source_wire_sha256"] != right["source_wire_sha256"]
+        assert left["source_token_ids_sha256"] != right["source_token_ids_sha256"]
+        if same_recorded_input:
+            # This is an altered saved observation, not a claim that lossless
+            # tokenization of these two distinct source wires collided.
+            right["source_token_ids_sha256"] = left["source_token_ids_sha256"]
+            artifact = _reseal_reviewed_retention(artifact, offered)
+        _, pairs, pins = _reviewed_source_contrast_arguments(artifact)
+        # The pair is independently ordered, so joins must use the case IDs.
+        from hashlib import sha256
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_semantic_metrics import _complete_norm_payload_wire
+    
+        pair = pairs[0]
+        pair["left"], pair["right"] = pair["right"], pair["left"]
+        pins["expected_pairs_sha256"] = sha256(_complete_norm_payload_wire(pairs)).hexdigest()
+        report = _producer_owner.evaluate_reviewed_source_contrasts(artifact, pairs, **pins)
+    
+        assert report["contrast"]["counts"]["both_follow_typed_contrast"] == 1
+        assert report["causal_source_dependence_established"] is False
+&gt;       observed = report["recorded_token_input_pairs"]
+E       KeyError: 'recorded_token_input_pairs'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:9469: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort[complete]" time="0.069"><failure message="KeyError: 'observation_payload_facets'">reviewed_source_contrast_controls = {'complete': LegalIREvaluationArtifact(key=LegalIREvaluationCacheKey(sample_hash='4246fc5bfae0a8e16e8e59869325ee3d6747...0.012024188181385398, created_at='2026-12-19T23:50:01.881550+00:00', schema_version='legal-ir-evaluation-artifact-v1')}
+right_outcome = 'complete'
+
+    @pytest.mark.parametrize("right_outcome", ["complete", "incomplete", "invalid"])
+    def test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort(
+            reviewed_source_contrast_controls, right_outcome):
+        artifact = reviewed_source_contrast_controls[right_outcome]
+        rows, pairs, pins = _reviewed_source_contrast_arguments(artifact)
+        report = _producer_owner.evaluate_reviewed_source_contrasts(artifact, pairs, **pins)
+    
+        assert report["contrast"]["pair_denominator"] == 1
+        assert report["observation_denominator"] == 3
+        assert report["unpaired_case_ids"] == [rows[2]["id"]]
+&gt;       facets = report["observation_payload_facets"]
+E       KeyError: 'observation_payload_facets'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:9494: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort[incomplete]" time="0.062"><failure message="KeyError: 'observation_payload_facets'">reviewed_source_contrast_controls = {'complete': LegalIREvaluationArtifact(key=LegalIREvaluationCacheKey(sample_hash='4246fc5bfae0a8e16e8e59869325ee3d6747...0.012024188181385398, created_at='2026-12-19T23:50:01.881550+00:00', schema_version='legal-ir-evaluation-artifact-v1')}
+right_outcome = 'incomplete'
+
+    @pytest.mark.parametrize("right_outcome", ["complete", "incomplete", "invalid"])
+    def test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort(
+            reviewed_source_contrast_controls, right_outcome):
+        artifact = reviewed_source_contrast_controls[right_outcome]
+        rows, pairs, pins = _reviewed_source_contrast_arguments(artifact)
+        report = _producer_owner.evaluate_reviewed_source_contrasts(artifact, pairs, **pins)
+    
+        assert report["contrast"]["pair_denominator"] == 1
+        assert report["observation_denominator"] == 3
+        assert report["unpaired_case_ids"] == [rows[2]["id"]]
+&gt;       facets = report["observation_payload_facets"]
+E       KeyError: 'observation_payload_facets'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:9494: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_evaluation_artifacts" name="test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort[invalid]" time="0.051"><failure message="KeyError: 'observation_payload_facets'">reviewed_source_contrast_controls = {'complete': LegalIREvaluationArtifact(key=LegalIREvaluationCacheKey(sample_hash='4246fc5bfae0a8e16e8e59869325ee3d6747...0.012024188181385398, created_at='2026-12-19T23:50:01.881550+00:00', schema_version='legal-ir-evaluation-artifact-v1')}
+right_outcome = 'invalid'
+
+    @pytest.mark.parametrize("right_outcome", ["complete", "incomplete", "invalid"])
+    def test_reviewed_source_contrast_reports_payload_facets_over_the_original_cohort(
+            reviewed_source_contrast_controls, right_outcome):
+        artifact = reviewed_source_contrast_controls[right_outcome]
+        rows, pairs, pins = _reviewed_source_contrast_arguments(artifact)
+        report = _producer_owner.evaluate_reviewed_source_contrasts(artifact, pairs, **pins)
+    
+        assert report["contrast"]["pair_denominator"] == 1
+        assert report["observation_denominator"] == 3
+        assert report["unpaired_case_ids"] == [rows[2]["id"]]
+&gt;       facets = report["observation_payload_facets"]
+E       KeyError: 'observation_payload_facets'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py:9494: KeyError</failure></testcase></testsuite></testsuites>
