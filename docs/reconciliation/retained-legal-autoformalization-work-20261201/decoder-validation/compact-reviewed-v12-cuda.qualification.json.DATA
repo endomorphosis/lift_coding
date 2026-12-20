@@ -1,0 +1,46 @@
+{
+  "actual_cuda_optimizer_updates": 1,
+  "actual_managed_receipt_sha256": "1634c2f6fb9297e78ba88eddbe205ffce4a56e95ebcf7dd310939d0f74a80788",
+  "changed_support_roles": [
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py"
+  ],
+  "code_adopted_to_datasets_main": false,
+  "composed_code_commit": "a71ffadcd43e77ffe112008ea747b09d40ed76af",
+  "composed_code_tree": "10197bd6a07dfdcf6dbfe1eeb2920cd8b0749ccf",
+  "datasets_main_with_parallel_smollm2_work": "4f39c7e2d9e92d6b6bbec5a2a1f793af732ee7f8",
+  "forward_and_inverse_tree_replay_verified": true,
+  "fresh_fit_receipt_sha256": "6510e07c846e32ff658c3aefe7762bb779a14972a5ec2a0fd0f9740a9e7e8576",
+  "heldout_generation": {
+    "architecture": "compact-T5",
+    "completed_rows": 3,
+    "device": "cuda:0",
+    "dtype": "float32",
+    "generated_tokens_including_bos": [
+      3,
+      3,
+      3
+    ],
+    "row_outcomes": [
+      "incomplete",
+      "incomplete",
+      "incomplete"
+    ]
+  },
+  "legal_authority": false,
+  "managed_original_owner_closed": true,
+  "matched_software_role_manifest_sha256": "0dbae867022097cfc4ae0fd94192f529d17a0333d38e657e3c805ad9b36d31fb",
+  "model_quality_qualified": false,
+  "parallel_changed_selected_paths_requiring_manual_resolution": [
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py"
+  ],
+  "patch_bytes": 133285,
+  "patch_sha256": "01c3c5cb768dc74137911ece2d44450316c8e8d14967779da11fdbc230224650",
+  "saved_output_replay_verified": true,
+  "schema": "legalir-qualified-compact-managed-cuda-recovery/v1",
+  "software_cases_passed": 166,
+  "source_scope": "signed fictional isolated TRAIN and held-out software fixture",
+  "tested_base": "8ef0e98533ca9dd4bba23195b393968329a19d48"
+}
