@@ -1,0 +1,106 @@
+{
+  "gpu_utilization_scope": "whole device",
+  "io_scope": "exact worker process cumulative counters",
+  "samples": [
+    {
+      "at_unix_s": 1797734414.2476676,
+      "cpu_user_system_ticks": 13024,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 12,
+      "observed_owner_pid": 3222889,
+      "rchar": 29687258078,
+      "read_bytes": 413696,
+      "syscr": 378705
+    },
+    {
+      "at_unix_s": 1797734415.2712464,
+      "cpu_user_system_ticks": 13065,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 0,
+      "observed_owner_pid": 3222889,
+      "rchar": 29809800359,
+      "read_bytes": 413696,
+      "syscr": 380006
+    },
+    {
+      "at_unix_s": 1797734416.2920878,
+      "cpu_user_system_ticks": 13099,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 0,
+      "observed_owner_pid": 3222889,
+      "rchar": 29958837147,
+      "read_bytes": 413696,
+      "syscr": 381450
+    },
+    {
+      "at_unix_s": 1797734417.314073,
+      "cpu_user_system_ticks": 13144,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 0,
+      "observed_owner_pid": 3222889,
+      "rchar": 30080926084,
+      "read_bytes": 413696,
+      "syscr": 382680
+    },
+    {
+      "at_unix_s": 1797734418.3379767,
+      "cpu_user_system_ticks": 13177,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 0,
+      "observed_owner_pid": 3222889,
+      "rchar": 30220614175,
+      "read_bytes": 413696,
+      "syscr": 384337
+    },
+    {
+      "at_unix_s": 1797734419.3592093,
+      "cpu_user_system_ticks": 13222,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 0,
+      "observed_owner_pid": 3222889,
+      "rchar": 30343858804,
+      "read_bytes": 413696,
+      "syscr": 385639
+    },
+    {
+      "at_unix_s": 1797734420.3828561,
+      "cpu_user_system_ticks": 13266,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 1,
+      "observed_owner_pid": 3222889,
+      "rchar": 30467105049,
+      "read_bytes": 413696,
+      "syscr": 386950
+    },
+    {
+      "at_unix_s": 1797734421.4048672,
+      "cpu_user_system_ticks": 13303,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 2,
+      "observed_owner_pid": 3222889,
+      "rchar": 30616137696,
+      "read_bytes": 413696,
+      "syscr": 388369
+    },
+    {
+      "at_unix_s": 1797734422.427666,
+      "cpu_user_system_ticks": 13346,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 0,
+      "observed_owner_pid": 3222889,
+      "rchar": 30739386360,
+      "read_bytes": 413696,
+      "syscr": 389696
+    },
+    {
+      "at_unix_s": 1797734423.4504812,
+      "cpu_user_system_ticks": 13380,
+      "gpu_memory_utilization_percent": 0,
+      "gpu_utilization_percent": 0,
+      "observed_owner_pid": 3222889,
+      "rchar": 30877920418,
+      "read_bytes": 413696,
+      "syscr": 391290
+    }
+  ]
+}

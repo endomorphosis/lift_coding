@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="17.657" timestamp="2026-12-20T02:49:58.314959+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_reviewed_inference_refuses_parent_receipt_when_final_validation_uses_deadline[callback_live]" time="3.999"><failure message="AssertionError: assert {'completed':...de': -15, ...} == {'completed':...de': -15, ...}&#10;  &#10;  Omitting 9 identical items, use -vv to show&#10;  Differing items:&#10;  {'failure_kind': 'error'} != {'failure_kind': 'timeout'}&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:1283: in test_reviewed_inference_refuses_parent_receipt_when_final_validation_uses_deadline
+    assert receipt == {
+E   AssertionError: assert {'completed':...de': -15, ...} == {'completed':...de': -15, ...}
+E     
+E     Omitting 9 identical items, use -vv to show
+E     Differing items:
+E     {'failure_kind': 'error'} != {'failure_kind': 'timeout'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_reviewed_inference_refuses_parent_receipt_when_final_validation_uses_deadline[callback_reaped]" time="10.312"><failure message="AssertionError: assert {'completed':...code': 0, ...} == {'completed':...code': 0, ...}&#10;  &#10;  Omitting 9 identical items, use -vv to show&#10;  Differing items:&#10;  {'failure_kind': 'error'} != {'failure_kind': 'timeout'}&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:1283: in test_reviewed_inference_refuses_parent_receipt_when_final_validation_uses_deadline
+    assert receipt == {
+E   AssertionError: assert {'completed':...code': 0, ...} == {'completed':...code': 0, ...}
+E     
+E     Omitting 9 identical items, use -vv to show
+E     Differing items:
+E     {'failure_kind': 'error'} != {'failure_kind': 'timeout'}
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

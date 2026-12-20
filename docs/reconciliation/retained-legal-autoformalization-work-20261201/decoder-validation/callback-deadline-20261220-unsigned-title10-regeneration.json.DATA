@@ -1,0 +1,130 @@
+{
+  "cohorts": {
+    "original-four": {
+      "cli_summary_matches": true,
+      "command": {
+        "bytes": 3191,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/original-four-command.json",
+        "sha256": "6faf6762122c66ee3ff65ae4fbd1c5b4496ffc016ebeb3e7970808372f789df8"
+      },
+      "elapsed_seconds": 0.5772715171333402,
+      "observed_changed_imports_since_prior": [],
+      "observed_imported_source_roles": {
+        "scripts/ops/legal_ir/check_legal_review_admission.py": {
+          "git_blob": "22f80b7732d220c07e34a0f07983b17d0a78f56a",
+          "sha256": "82c22183dcf17e69b8a8f3ae02dbab9e733fdce7c14db3bc42b5ba5d2a960f7f"
+        }
+      },
+      "pass": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_import_trace": {
+        "bytes": 335076,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/original-four-stderr-imports.log",
+        "sha256": "d5fd4c09770bb1b7da4fc1f16d43f44b03bdea275697e8fcb3453e2650dbdcb3"
+      },
+      "stdout": {
+        "bytes": 275,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/original-four-stdout.jsonl",
+        "sha256": "072dc98d146b527c600867a7dc15fc424cea95279660b5bbda956606aa604e37"
+      },
+      "template": {
+        "bytes": 3078,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/original-four-return-template-0.json",
+        "sha256": "3c455d502172ec1abdc2cdc6a80e2366cb9120b6aca01bd856d242bc5110842e"
+      },
+      "template_matches_prior_bytes": true,
+      "unmatched_imports_from_source_tree": [],
+      "unsigned_blank": true
+    },
+    "section101-supplement-two": {
+      "cli_summary_matches": true,
+      "command": {
+        "bytes": 3310,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/section101-supplement-two-command.json",
+        "sha256": "bd7d86e6e397dbeb9945b4479bd0a5b9d045811f4fdfb53ed70a0ea37c52f0bd"
+      },
+      "elapsed_seconds": 0.535462673055008,
+      "observed_changed_imports_since_prior": [],
+      "observed_imported_source_roles": {
+        "scripts/ops/legal_ir/check_legal_review_admission.py": {
+          "git_blob": "22f80b7732d220c07e34a0f07983b17d0a78f56a",
+          "sha256": "82c22183dcf17e69b8a8f3ae02dbab9e733fdce7c14db3bc42b5ba5d2a960f7f"
+        }
+      },
+      "pass": true,
+      "reaped": true,
+      "returncode": 0,
+      "stderr_import_trace": {
+        "bytes": 335076,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/section101-supplement-two-stderr-imports.log",
+        "sha256": "5cc9119aab732f569c92f02bbfda9e941f0daee62be147e91e15e9d9e361c1a6"
+      },
+      "stdout": {
+        "bytes": 287,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/section101-supplement-two-stdout.jsonl",
+        "sha256": "dac0134c01ae3b468b10c338ff282fa89737cdbd00720e695165de8230a9958d"
+      },
+      "template": {
+        "bytes": 3078,
+        "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/section101-supplement-two-return-template-0.json",
+        "sha256": "3ef3a1dcd725b0bfef877fbab1653ad44046d2af86a8e24137e69699a882a455"
+      },
+      "template_matches_prior_bytes": true,
+      "unmatched_imports_from_source_tree": [],
+      "unsigned_blank": true
+    }
+  },
+  "external_delivery": false,
+  "governing_edition_selected": false,
+  "interpreter": {
+    "bytes": 7845032,
+    "path": "/usr/bin/python3.12",
+    "sha256": "1a301bb1763139d48ae638d97b11edf56de6cd185e1b054eae6dc28c271c0c5f"
+  },
+  "interpreter_command_path": "/home/barberb/lift_coding/.venv/bin/python",
+  "interpreter_version": "3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+  "prior_kit": {
+    "bytes": 8341,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-fc996-current-return-kit-lwvr6yz0/title10-return-handoff/actual-title10-blank-return-kit-closeout.json",
+    "sha256": "52c47bf6ea39006754d2bedcfbbde7ab483a7025bedbbec6069f0f225250eed0"
+  },
+  "prior_reissue": {
+    "bytes": 15128,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-fc996-current-return-kit-lwvr6yz0/actual-title10-fc996-four-plus-two-unsigned-reissue.json",
+    "sha256": "2dd1f66fdb03b8212cab4393f15d0a53e111adf26ff4b0cff00103f3fc3ca94a"
+  },
+  "prior_source_frame": {
+    "bytes": 164586,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-fc996-current-return-kit-lwvr6yz0/source-stage0-readback.json",
+    "sha256": "8058da37c7e52887d295c243fab6ae692ce13c1ca7c88da26a97b197f0346c23"
+  },
+  "recipe": {
+    "bytes": 10986,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/regenerate.py",
+    "sha256": "aee82faaba05dd62d9de82223a990588c25638668490a147b4a1f9f715fe8490"
+  },
+  "reviews_created": 0,
+  "schema": "title10-current-two-cohort-unsigned-template-regeneration/v1",
+  "semantic_admission_or_proof_established": false,
+  "signed_returns": 0,
+  "source_head": "bda12fb852e4598093756aab2b2066f4e4d6776f",
+  "source_lease": {
+    "canonical_root": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/source",
+    "cooperative": true,
+    "lock_path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/source/workspace/control-plane/source-leases/source.lock",
+    "mode": "read",
+    "schema_version": "autoencoder-source-lease/v1",
+    "waited_seconds": 8.790520951151848e-05
+  },
+  "source_read_closed": true,
+  "source_stage0_readback": {
+    "bytes": 326445,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/current-source-stage0-readback.json",
+    "sha256": "2b3864eab65b982acade7c94349cfc21c40394088bbecfaeb81c24a1257f733c"
+  },
+  "source_tree": "f8085d04c8661e8ba7f4ea7032f29a333f988dcb",
+  "source_verified_after": true,
+  "terminal_returncode": 0,
+  "trust_selected": false
+}

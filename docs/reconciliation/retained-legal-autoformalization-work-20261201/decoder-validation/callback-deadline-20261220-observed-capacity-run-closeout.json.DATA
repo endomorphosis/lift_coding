@@ -1,0 +1,58 @@
+{
+  "actual_cuda_generation": null,
+  "actual_hardware_run": {
+    "bytes": 4885,
+    "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/managed-v12-preparation/actual-capacity-sized-gpu-JOq9BPJx/actual-managed-v12-cuda.json",
+    "sha256": "3fa745728312fd38d0f6972010d49e8d255cde2bac386b386ad50b7bbe78a3a5"
+  },
+  "capacity": {
+    "bytes": 1260,
+    "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/managed-v12-preparation/full-typed-target-token-capacity.json",
+    "sha256": "7c5e9f9bf277a2f04551fb537459e7b694469ba59394c99e38501d0b74122f41"
+  },
+  "fixed_shared_cap": 1536,
+  "legal_admission": false,
+  "managed_run_receipt_status": "failed",
+  "measured_worker": {
+    "device_utilization_samples": [
+      12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    "elapsed_seconds": 9.202813625335693,
+    "physical_read_delta": 0,
+    "rchar_delta": 1190662340,
+    "receipt": {
+      "bytes": 2962,
+      "path": "/home/barberb/codex-recovery/2026-12-16/compact-cuda-staged-fc996-mMdEoFOX/managed-v12-preparation/actual-capacity-sized-gpu-JOq9BPJx/admitted-live-resource-samples.json",
+      "sha256": "8701df9478fe4db97ed6ac92921e3ab9ac3dc4979ac9e75900669314507ef241"
+    }
+  },
+  "original_proof_scope": "signed fictional fixture from published fc996557b3",
+  "pilot_import_audit": {
+    "bytes": 39165,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/actual-two-unsigned-template-import-audit-correction.json",
+    "sha256": "42885543c8dce8d6acf36cdca1b5bf58bd16455688002c4c3c45b8a647e11f2b"
+  },
+  "pilot_receipt": {
+    "bytes": 6215,
+    "path": "/home/barberb/codex-recovery/2026-12-16/title10-bda12-unsigned-template-regeneration-LwGr0Iwn/actual-two-current-unsigned-template-regenerations.json",
+    "sha256": "35ddc25eba0d368baf0f8290398c5d0191864bf8c68cac020ed08d9657eae83b"
+  },
+  "pilots_signed_returns": 0,
+  "schema": "compact-v12-capacity-and-unsigned-pilot-reconciliation/v1",
+  "scientific_quality_qualified": false,
+  "terminal_error": {
+    "message": "original parent callback deadline expired",
+    "type": "CampaignProcessError"
+  },
+  "trained_checkpoint_original_step_count": 1,
+  "unsigned_pilot_current_unsigned_templates_replayed": 2
+}
