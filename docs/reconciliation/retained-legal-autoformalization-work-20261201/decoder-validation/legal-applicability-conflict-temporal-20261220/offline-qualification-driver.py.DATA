@@ -1,0 +1,33 @@
+from pathlib import Path
+import os
+import sys
+
+def main():
+    repo = Path(__file__).resolve().parent / "source"
+    assert Path.cwd() == repo
+    sys.path.insert(0, str(repo))
+    os.environ["IPFS_DATASETS_PY_MINIMAL_IMPORTS"] = "1"
+    os.environ["IPFS_DATASETS_AUTO_INSTALL"] = "0"
+    os.environ["IPFS_AUTO_INSTALL"] = "false"
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    os.environ["HF_DATASETS_OFFLINE"] = "1"
+    os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    import pytest
+    seen = set()
+    def audit(event, args):
+        if event == "exec":
+            filename = args[0].co_filename
+            if type(filename) is str and filename.startswith(str(repo) + "/"):
+                seen.add(filename.removeprefix(str(repo) + "/"))
+    sys.addaudithook(audit)
+    status = pytest.main(["-q", *sys.argv[1:]])
+    with (repo.parent / (os.environ["QUALIFICATION_PHASE"] + "-role-execution-observations.txt")).open("x") as stream:
+        stream.write("".join(name + "\n" for name in sorted(seen)))
+    raise SystemExit(status)
+
+
+if __name__ == "__main__":
+    main()
