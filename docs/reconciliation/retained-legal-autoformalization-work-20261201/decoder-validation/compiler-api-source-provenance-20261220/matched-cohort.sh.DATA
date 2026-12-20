@@ -1,0 +1,20 @@
+#!/bin/bash
+set -eu
+role=$1
+root=$2
+cd "$root/source"
+export QUALIFICATION_PHASE="$role" CUDA_VISIBLE_DEVICES=
+files=(
+  tests/unit/logic/integration/test_legal_ir_compiler_api.py
+  tests/unit/logic/integration/test_legal_ir_incremental_compiler.py
+  tests/unit/logic/integration/test_legal_ir_pass_manager.py
+  tests/unit/logic/integration/test_legal_ir_source_maps.py
+  tests/unit/logic/integration/test_legal_ir_diagnostics.py
+  tests/unit/logic/integration/test_legal_ir_semantic_diff.py
+  tests/unit/logic/integration/test_legal_ir_proof_carrying_artifacts.py
+)
+set +e
+/home/barberb/lift_coding/.venv/bin/python -B "$root/run-suite.py" -o "cache_dir=$root/matched-cache" --basetemp "$root/matched-tmp" --junitxml "$root/matched.xml" "${files[@]}" > "$root/matched.log" 2>&1
+rc=$?
+printf '%s\n' "$rc" > "$root/matched.exit"
+exit "$rc"

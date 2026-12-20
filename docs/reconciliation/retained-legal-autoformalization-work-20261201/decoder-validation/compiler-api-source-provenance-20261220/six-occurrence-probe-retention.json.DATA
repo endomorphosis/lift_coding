@@ -1,0 +1,83 @@
+{
+  "archive_scope": "private probe DATA only",
+  "baseline": "7f9db14dde9c62d0128e42bfdabe9445d573de4f",
+  "evidence": {
+    "diagnostic_test_delta": {
+      "bytes": 3800,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/diagnostic-only.patch.DATA",
+      "sha256": "5e0bb9050f9a04fc857b30bf53919f3a8bde24c5f63aaa0f738dd2b6dd33007a"
+    },
+    "measured_receipt": {
+      "bytes": 5508,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/actual-six-occurrence-realization-refusal-and-successor.json",
+      "sha256": "b1580438c00a8b251bf1025fb6cefe196bac45c18860321f2da34e86e9c47e40"
+    },
+    "raw_junit": {
+      "bytes": 6823,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/observed-refusal/result.xml",
+      "sha256": "89ecbd03ffa75f1a2708d4eb8de903e098cd99e58625ba31642179c06ec84102"
+    },
+    "role_map": {
+      "bytes": 125554,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/exact-executed-roles-and-diagnostic-pins.json",
+      "sha256": "cd0c4000bf20b3371e2083f77543cacf8a47f58d8f7f14d7a5a0e8b2f54b7b2e"
+    },
+    "successor_contract": {
+      "bytes": 2230,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/minimal-successor-contract.md",
+      "sha256": "45519ab3f734a169c331e8933806c17bf214fdc89f383c883b7d408ba653effc"
+    }
+  },
+  "exact_execution": [
+    "signed fictional V3 admission",
+    "exact signed source-bound V4 graph with two governing parents",
+    "V4 preservation of all six occurrences in declaration order",
+    "V2 realization refusal before realization project output"
+  ],
+  "guard": {
+    "message": "nested realization requires two distinct definitions and two distinct uses",
+    "repo_path": "ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py",
+    "selector_line": 1910
+  },
+  "model_execution": false,
+  "native_execution": false,
+  "older_one_parent_control": {
+    "id": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3::test_direct_official_nested_realization_binds_both_definitions",
+    "outcome": "pass"
+  },
+  "ordinary_qualification_credit": false,
+  "product_adopted": false,
+  "saved_junit_outcomes": {
+    "errors": 0,
+    "intentional_refusal": 1,
+    "passed": 3,
+    "skipped": 0
+  },
+  "schema": "private-reviewed-realization-probe-retention/v1",
+  "source_operation": false,
+  "source_preimages": {
+    "checked_observer": {
+      "git_blob": "5b7b27b85f675432455bcb31e5fe7a86a8c5223a",
+      "repo_path": "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py",
+      "single_parent_body_witness_consumer_line": 4902
+    },
+    "owning_test": {
+      "bytes": 198473,
+      "git_blob": "2756164144db1eae337013681c2c8c6c22e01cee",
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/before/tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+      "sha256": "6f831319cd85e34cf38a0976374e04ec17a75aeaa8aa4732894cf406204c473f"
+    },
+    "realization_owner": {
+      "bytes": 257461,
+      "git_blob": "5a42b9645be7f362804768a0452ce369730e44bd",
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/before/ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py",
+      "sha256": "7877962c4b58adc123953aaed08e10feb01ca4b3294c1b4d8f39ecc0c433ac81"
+    }
+  },
+  "successor_shape": [
+    "Explicit versioned, bounded DAG of exact source-bound definition occurrences and their typed-path edges.",
+    "Topological replay in the existing realization owner with exact original and intermediate ASTs and transitive premises.",
+    "One exact checked definition-body witness per occurrence and a complete theorem-to-occurrence and compiled-file mapping."
+  ],
+  "terminal_returncode": 1
+}
