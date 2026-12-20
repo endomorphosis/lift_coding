@@ -1,0 +1,23 @@
+{
+  "candidate_report_sha256": "a9b23e4b62abf4b1b7ad734324027ba0fc6fe9b2b45d07ab7cd52aa0512438c7",
+  "comparison_device": "cpu",
+  "model_checkpoint": {
+    "different_tensors": [],
+    "metadata_differences": [
+      [
+        "configuration_sha256"
+      ]
+    ],
+    "tensors": 29
+  },
+  "optimizer_checkpoint": {
+    "different_tensors": [],
+    "metadata_differences": [
+      [
+        "configuration_sha256"
+      ]
+    ],
+    "tensors": 80
+  },
+  "prior_report_sha256": "591c4e4f1ff04a82f228009e829b7bd7fb404594bbdc03d581baa5125c82b1cd"
+}

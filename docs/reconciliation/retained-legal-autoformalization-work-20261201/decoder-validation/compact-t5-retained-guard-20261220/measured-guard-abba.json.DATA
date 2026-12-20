@@ -1,0 +1,1851 @@
+{
+  "baseline_value_returning_method": {
+    "bytes": 256204,
+    "path": "/home/barberb/codex-recovery/2026-12-16/compact-t5-grouped-artifact-reuse-2VqYQpQ5/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py",
+    "sha256": "64e7fe340829c18d40823f0b7cdc81d17aadcf288c3b1a40101a466b7fa79574"
+  },
+  "candidate_guard_only_method": {
+    "bytes": 257077,
+    "path": "/home/barberb/codex-recovery/2026-12-16/compact-t5-retained-guard-2ingJMXI/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py",
+    "sha256": "7c49eaf3535ba934423d868694a9289445ae773646f97a35db3a91d31807fc78"
+  },
+  "copied_scheduler_origin": {
+    "bytes": 61756,
+    "path": "/home/barberb/codex-recovery/2026-12-16/existing-scheduler-single-locked-read-lahb7Xsr/socket-measurement-private/fixture-scheduler.json",
+    "sha256": "5d8b73b9c9b493e86db4fd8c00469370b661242e0731484a7bcf2e22f096a97a"
+  },
+  "exact_descriptor_multiset_per_guard": [
+    {
+      "bytes": 670277,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/actual-cuda-hN4NsG7E/checkpoint-bound-transport.zlib",
+      "sha256": "455333aead1c41d8cef2f41ce9e59df300e85bc4df38f714993d1d7f6c4ea35e"
+    },
+    {
+      "bytes": 671527,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/actual-cuda-hN4NsG7E/query-bound-transport.zlib",
+      "sha256": "3388d1f9fb1c8b00b80c06c4e1aa16f570f650b90afab07d31b45339a448db1b"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/016d4140bad3b39dfecb23bc2a2efa9488a85558a6ea713fc1374e7448196400.artifact",
+      "sha256": "016d4140bad3b39dfecb23bc2a2efa9488a85558a6ea713fc1374e7448196400"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/03e8cd57454624d270847f30a3fdd26bfe8929f063eae060f3e8ef3df8229645.artifact",
+      "sha256": "03e8cd57454624d270847f30a3fdd26bfe8929f063eae060f3e8ef3df8229645"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/0a6f843dc45266acf7506809eb2976cbc23e706bddcc89205b23261bd48c8a5e.artifact",
+      "sha256": "0a6f843dc45266acf7506809eb2976cbc23e706bddcc89205b23261bd48c8a5e"
+    },
+    {
+      "bytes": 87,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086.artifact",
+      "sha256": "0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/0e3bacd00b7c7956a2e3cd08c16e2f5e8345944376aac2d680e65fc5122a57b2.artifact",
+      "sha256": "0e3bacd00b7c7956a2e3cd08c16e2f5e8345944376aac2d680e65fc5122a57b2"
+    },
+    {
+      "bytes": 7752,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/11b2144af9342c030c6e6f3472dd01c5cd1edd5b00fcfd3b32fab9cb81a26966.artifact",
+      "sha256": "11b2144af9342c030c6e6f3472dd01c5cd1edd5b00fcfd3b32fab9cb81a26966"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/171033482f308f6fd339057818526c0c4de742a15000af8e289b52b72b1e2fee.artifact",
+      "sha256": "171033482f308f6fd339057818526c0c4de742a15000af8e289b52b72b1e2fee"
+    },
+    {
+      "bytes": 53525,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/1a45f3e8818dc779e00e9eb9be36df78fffc109411b3f8d99ef1ac735b85f331.artifact",
+      "sha256": "1a45f3e8818dc779e00e9eb9be36df78fffc109411b3f8d99ef1ac735b85f331"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/1b0164b38d49d387b956940cf826c4d74dad2a3aca4ef00600314b6a929dac28.artifact",
+      "sha256": "1b0164b38d49d387b956940cf826c4d74dad2a3aca4ef00600314b6a929dac28"
+    },
+    {
+      "bytes": 180039,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/1d3724f9ffc1a561b8209029fc364ddfb4120907d6ef887fbc8b1384e42da590.artifact",
+      "sha256": "1d3724f9ffc1a561b8209029fc364ddfb4120907d6ef887fbc8b1384e42da590"
+    },
+    {
+      "bytes": 283932,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/1f71c3cc697403a1ea8ea9be83a68f8117288c0e51028509d7b2ddd680bae97e.artifact",
+      "sha256": "1f71c3cc697403a1ea8ea9be83a68f8117288c0e51028509d7b2ddd680bae97e"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/20648bb74e5ee46b774a237c346c8a614eb1a36a1f4b8233f9107c4b5af787fb.artifact",
+      "sha256": "20648bb74e5ee46b774a237c346c8a614eb1a36a1f4b8233f9107c4b5af787fb"
+    },
+    {
+      "bytes": 137889,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/2282e4b52f61cc3d802e042275bc0ae304a0d43f09c9ce4d1a220fd0b71d5d4b.artifact",
+      "sha256": "2282e4b52f61cc3d802e042275bc0ae304a0d43f09c9ce4d1a220fd0b71d5d4b"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/2a8c22df892c82cd1516c55e939fe03bc3ed0ce6dfae073b187dd44b164d3d51.artifact",
+      "sha256": "2a8c22df892c82cd1516c55e939fe03bc3ed0ce6dfae073b187dd44b164d3d51"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/3694cc4c4eade141590c168bbf628eb13c977e2c7aaf13f2346c5c31fba34de1.artifact",
+      "sha256": "3694cc4c4eade141590c168bbf628eb13c977e2c7aaf13f2346c5c31fba34de1"
+    },
+    {
+      "bytes": 14415,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/3a86c0dd089f8d42df90ef1acced42e244ba271d1625882dea10af839ad699d0.artifact",
+      "sha256": "3a86c0dd089f8d42df90ef1acced42e244ba271d1625882dea10af839ad699d0"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/4a494c6359bdce7f78a2c414228d4a393b8d0bc6269fe2a98b14bdae7f3cfe42.artifact",
+      "sha256": "4a494c6359bdce7f78a2c414228d4a393b8d0bc6269fe2a98b14bdae7f3cfe42"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/4bcf432b1ffca0ca970e19f8dc8b7d6e85b8c7e1fd6f1b159bd5432d716ac5fc.artifact",
+      "sha256": "4bcf432b1ffca0ca970e19f8dc8b7d6e85b8c7e1fd6f1b159bd5432d716ac5fc"
+    },
+    {
+      "bytes": 67,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/4edc0459ecb533c5226fdeb81162f2bbd5b9ad90ab1af5c9ba340fbefdfed64a.artifact",
+      "sha256": "4edc0459ecb533c5226fdeb81162f2bbd5b9ad90ab1af5c9ba340fbefdfed64a"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/53ccc9f5c87d9ec8f9d2feb09aedbb2f1ed028f58713f8b556e1d16bc15ea543.artifact",
+      "sha256": "53ccc9f5c87d9ec8f9d2feb09aedbb2f1ed028f58713f8b556e1d16bc15ea543"
+    },
+    {
+      "bytes": 31763,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/57c8bd8a37e86aeddbb0773420768508a072f87fbe66e0551dcf4b68e74e1e2c.artifact",
+      "sha256": "57c8bd8a37e86aeddbb0773420768508a072f87fbe66e0551dcf4b68e74e1e2c"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/58634145a6af0fd95cbf7b80be47da7f89f33b8c52c314961b6ffe4a72e9e9e9.artifact",
+      "sha256": "58634145a6af0fd95cbf7b80be47da7f89f33b8c52c314961b6ffe4a72e9e9e9"
+    },
+    {
+      "bytes": 144144,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/58dd18a5114e0af4d40ff8ab90a76edf50dae49f267f32ba30caf5bf4ea38519.artifact",
+      "sha256": "58dd18a5114e0af4d40ff8ab90a76edf50dae49f267f32ba30caf5bf4ea38519"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/5ebf69ce0b51475f18f149fa1fb22899af2b27109ac6366fc287c769fffedf3e.artifact",
+      "sha256": "5ebf69ce0b51475f18f149fa1fb22899af2b27109ac6366fc287c769fffedf3e"
+    },
+    {
+      "bytes": 33667,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/61396b4deada608d8d5a8e5ac2718605f740e215f9c7f9a7976e6b3c81d49b6a.artifact",
+      "sha256": "61396b4deada608d8d5a8e5ac2718605f740e215f9c7f9a7976e6b3c81d49b6a"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/66e260d771e922066613d79322b68a211ff447fdc32b730ebdc58823331fbaac.artifact",
+      "sha256": "66e260d771e922066613d79322b68a211ff447fdc32b730ebdc58823331fbaac"
+    },
+    {
+      "bytes": 14156,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/68c3a8684d0f7290f72c2f201f83fb2c4e7393f780db30679478fedc46cac8e8.artifact",
+      "sha256": "68c3a8684d0f7290f72c2f201f83fb2c4e7393f780db30679478fedc46cac8e8"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/6f95bec6169415124c04294dac30cc3f0229e5fea0f5e3cf62f8734d974a1cea.artifact",
+      "sha256": "6f95bec6169415124c04294dac30cc3f0229e5fea0f5e3cf62f8734d974a1cea"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/7213149dccfebff9f16d166839c69af2d1f57190fe7d71eaf483c7982f292553.artifact",
+      "sha256": "7213149dccfebff9f16d166839c69af2d1f57190fe7d71eaf483c7982f292553"
+    },
+    {
+      "bytes": 177540,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/75811f7d4b201146ad1013393ee0a845bfb41f994534105cc87b7056fafbf325.artifact",
+      "sha256": "75811f7d4b201146ad1013393ee0a845bfb41f994534105cc87b7056fafbf325"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/759b84b79c1500e2aaadf2288a15c1e20c591a7195459ec8eab07223eb84630c.artifact",
+      "sha256": "759b84b79c1500e2aaadf2288a15c1e20c591a7195459ec8eab07223eb84630c"
+    },
+    {
+      "bytes": 63,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/7b5a7fb1412886cd8b0b71dd6856e54cf60b7b374881707514eab3082c0f578d.artifact",
+      "sha256": "7b5a7fb1412886cd8b0b71dd6856e54cf60b7b374881707514eab3082c0f578d"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/7d48f50de819d703550f21e345e4ea6b4d2f2287d454e807c492abb03b6030c8.artifact",
+      "sha256": "7d48f50de819d703550f21e345e4ea6b4d2f2287d454e807c492abb03b6030c8"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/7daabb51932292e8d0241691d49c8d78fb257a37e497f64cfab32046b752998e.artifact",
+      "sha256": "7daabb51932292e8d0241691d49c8d78fb257a37e497f64cfab32046b752998e"
+    },
+    {
+      "bytes": 78,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/7e6c576dbbd4632ae54c9469ccc74ff5510180e18413835811f509fbbc17745b.artifact",
+      "sha256": "7e6c576dbbd4632ae54c9469ccc74ff5510180e18413835811f509fbbc17745b"
+    },
+    {
+      "bytes": 64,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/80d22cbfe834626d16832427afeec175e1be39fe7bfe5375d1b70d107615e2f0.artifact",
+      "sha256": "80d22cbfe834626d16832427afeec175e1be39fe7bfe5375d1b70d107615e2f0"
+    },
+    {
+      "bytes": 62,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/82912432b87db07d674c26adcbd994d3088307aaceae7e163c4666b8714162bd.artifact",
+      "sha256": "82912432b87db07d674c26adcbd994d3088307aaceae7e163c4666b8714162bd"
+    },
+    {
+      "bytes": 679,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/83f00a1cecde4a276a6111100ce3507f743afae3a57de6d9aeb7c7d0d7d90daa.artifact",
+      "sha256": "83f00a1cecde4a276a6111100ce3507f743afae3a57de6d9aeb7c7d0d7d90daa"
+    },
+    {
+      "bytes": 35396,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/84e5c4d10dd229f6f3cf5db937a06de0ffca9bcfd29e61dc6245ca17c92675e4.artifact",
+      "sha256": "84e5c4d10dd229f6f3cf5db937a06de0ffca9bcfd29e61dc6245ca17c92675e4"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/89a9bbd8907eb2af9a54628500a229f222bace894fb99ef7cc629cdd0324ab78.artifact",
+      "sha256": "89a9bbd8907eb2af9a54628500a229f222bace894fb99ef7cc629cdd0324ab78"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/8a96bd12f6014e630264c4ef58d6fe2ad031b3be81e168087425afc54abf0d05.artifact",
+      "sha256": "8a96bd12f6014e630264c4ef58d6fe2ad031b3be81e168087425afc54abf0d05"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/927dfc151bca8829ff1dc0d4a8c57020608a9ffbe1744990e08c00d40472ad53.artifact",
+      "sha256": "927dfc151bca8829ff1dc0d4a8c57020608a9ffbe1744990e08c00d40472ad53"
+    },
+    {
+      "bytes": 7817,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/9df9f2cc180a33f53ba96dd63595bbf418cef37e0790f4db7e4e50e34e567dc1.artifact",
+      "sha256": "9df9f2cc180a33f53ba96dd63595bbf418cef37e0790f4db7e4e50e34e567dc1"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/9f49a4717ec710bb9e72fa149fc29884698cb285ffe63894e58648aa01e6dc5e.artifact",
+      "sha256": "9f49a4717ec710bb9e72fa149fc29884698cb285ffe63894e58648aa01e6dc5e"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/a45c8f21f89c85f41acd4b982e7cb14ffe88770a88a5c337421b68dac26dd800.artifact",
+      "sha256": "a45c8f21f89c85f41acd4b982e7cb14ffe88770a88a5c337421b68dac26dd800"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/aa59abe209f342086bfdec3ef369dcf0188dc559ef0f343459bd3a2b2f63c65c.artifact",
+      "sha256": "aa59abe209f342086bfdec3ef369dcf0188dc559ef0f343459bd3a2b2f63c65c"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/ab2876a06cd4256ce0c8dceb5312bdca00be227f57f80679846b3f9b85f7d0e9.artifact",
+      "sha256": "ab2876a06cd4256ce0c8dceb5312bdca00be227f57f80679846b3f9b85f7d0e9"
+    },
+    {
+      "bytes": 7752,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/ad72619eb1ec18d650ff6e649ece02807d910a1fd61a0046c3b611d4d5170c02.artifact",
+      "sha256": "ad72619eb1ec18d650ff6e649ece02807d910a1fd61a0046c3b611d4d5170c02"
+    },
+    {
+      "bytes": 8444,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/adc980582519e1e7d3e997b564dce84e9495b555b5d25fadb8b59328e733a1e5.artifact",
+      "sha256": "adc980582519e1e7d3e997b564dce84e9495b555b5d25fadb8b59328e733a1e5"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/aff15c6c24cc3e4879721fcadb7aecccd7af741be490fdf7908ad205c0c30824.artifact",
+      "sha256": "aff15c6c24cc3e4879721fcadb7aecccd7af741be490fdf7908ad205c0c30824"
+    },
+    {
+      "bytes": 5893,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/b2c38250d581e0b0e0fda6843728edb4b62ff138ea60ca879404b5c875a1b18c.artifact",
+      "sha256": "b2c38250d581e0b0e0fda6843728edb4b62ff138ea60ca879404b5c875a1b18c"
+    },
+    {
+      "bytes": 3697,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/b906fa83a34181ab24a5f844783a2d27bf7a6d2e003e67126a066bd154115f2d.artifact",
+      "sha256": "b906fa83a34181ab24a5f844783a2d27bf7a6d2e003e67126a066bd154115f2d"
+    },
+    {
+      "bytes": 354,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/b9e4796ab15b43b6b299e9848959bc5bfebe0b3c3cc5ce52387a48aaea7a7f0f.artifact",
+      "sha256": "b9e4796ab15b43b6b299e9848959bc5bfebe0b3c3cc5ce52387a48aaea7a7f0f"
+    },
+    {
+      "bytes": 30922,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/bb62fde6a0a7b791d1315f84a56d6721126206a4e3c94ab777543e36a2e6004a.artifact",
+      "sha256": "bb62fde6a0a7b791d1315f84a56d6721126206a4e3c94ab777543e36a2e6004a"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/ceee46002e2a3ba2bf8f47dfda0b3ed85aae3779ea10675f9a482409eea0739d.artifact",
+      "sha256": "ceee46002e2a3ba2bf8f47dfda0b3ed85aae3779ea10675f9a482409eea0739d"
+    },
+    {
+      "bytes": 7752,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/d337d642f76452c5fbc42d8ffbe1259c41555a35310eae045e6ff0de06ed5008.artifact",
+      "sha256": "d337d642f76452c5fbc42d8ffbe1259c41555a35310eae045e6ff0de06ed5008"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/exact-current-train-independent-query/typed-artifacts/fa8ffb6435f83b263e4728b449e0c25e426673e1ad22464da1f8df7bd19579ff.artifact",
+      "sha256": "fa8ffb6435f83b263e4728b449e0c25e426673e1ad22464da1f8df7bd19579ff"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/0b47ec15671cddfe18fce2a1c68adc5e1b9cc4407080365e5b46eceed1ae7c91",
+      "sha256": "0b47ec15671cddfe18fce2a1c68adc5e1b9cc4407080365e5b46eceed1ae7c91"
+    },
+    {
+      "bytes": 87,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086",
+      "sha256": "0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/0e5bb2f61f53140bba010a4214b7fb341febee0cd2cd71d7bd4dbdb777e49826",
+      "sha256": "0e5bb2f61f53140bba010a4214b7fb341febee0cd2cd71d7bd4dbdb777e49826"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/1f8dd26b9b80a7f8d632590570673b8c19f7193ac774bb73ac620b68bdffde56",
+      "sha256": "1f8dd26b9b80a7f8d632590570673b8c19f7193ac774bb73ac620b68bdffde56"
+    },
+    {
+      "bytes": 283681,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/20187e2fba6435b702d050203a806303a3ab7e1655e6ea9075ed0e13e04f19a3",
+      "sha256": "20187e2fba6435b702d050203a806303a3ab7e1655e6ea9075ed0e13e04f19a3"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/262c18a097b5ba72a07667c401d52bd9a14d9874ede5b230271b2b5a8c562f65",
+      "sha256": "262c18a097b5ba72a07667c401d52bd9a14d9874ede5b230271b2b5a8c562f65"
+    },
+    {
+      "bytes": 7768,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/28acf0506b8999668d133a88f480b0268dc045c1d155f3bc9ab9f8f4c89ca710",
+      "sha256": "28acf0506b8999668d133a88f480b0268dc045c1d155f3bc9ab9f8f4c89ca710"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/2f8d4628d73334d291dfa5ef0446919c545212aa681a1b8d28949d731ad2671f",
+      "sha256": "2f8d4628d73334d291dfa5ef0446919c545212aa681a1b8d28949d731ad2671f"
+    },
+    {
+      "bytes": 33607,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/31ff81269fac341887d7a5cb68e33cc6652490136baae3c0a8bbd80ef77418f3",
+      "sha256": "31ff81269fac341887d7a5cb68e33cc6652490136baae3c0a8bbd80ef77418f3"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/350299e0ec55ac59070984705e775d0e09cb9877d89d0c44c3a0c14a5737e152",
+      "sha256": "350299e0ec55ac59070984705e775d0e09cb9877d89d0c44c3a0c14a5737e152"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/3d016b11495351e8e85a694717a9937b9341675ea985c63ce106cd97a420492a",
+      "sha256": "3d016b11495351e8e85a694717a9937b9341675ea985c63ce106cd97a420492a"
+    },
+    {
+      "bytes": 67,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/4edc0459ecb533c5226fdeb81162f2bbd5b9ad90ab1af5c9ba340fbefdfed64a",
+      "sha256": "4edc0459ecb533c5226fdeb81162f2bbd5b9ad90ab1af5c9ba340fbefdfed64a"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/5a65aab46e100389fa30e22aab6f305800d1312d142f0f0f83f97403abf14d80",
+      "sha256": "5a65aab46e100389fa30e22aab6f305800d1312d142f0f0f83f97403abf14d80"
+    },
+    {
+      "bytes": 179800,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/5e441addc4f65027fd61860f7b78e37b46db7945f22c1682f4adba4f8d2f7230",
+      "sha256": "5e441addc4f65027fd61860f7b78e37b46db7945f22c1682f4adba4f8d2f7230"
+    },
+    {
+      "bytes": 7744,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/66f5b0af42bc7a69ede4ab8400951be68dcb9158c2ed851a297353fd3034d0b1",
+      "sha256": "66f5b0af42bc7a69ede4ab8400951be68dcb9158c2ed851a297353fd3034d0b1"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/680b2cbd59fc020d98dae4f3385560201fc41cc6956f031eb29b0a3fe8a2f5d4",
+      "sha256": "680b2cbd59fc020d98dae4f3385560201fc41cc6956f031eb29b0a3fe8a2f5d4"
+    },
+    {
+      "bytes": 8444,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/683b99f37a22ebd6273b2b15a7467354be66cf0483b61dbf02c97b3af4381143",
+      "sha256": "683b99f37a22ebd6273b2b15a7467354be66cf0483b61dbf02c97b3af4381143"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/68ec12af979f61ee4515ff10e2eff8ee1e3327603dd39a36915d6398ba22e920",
+      "sha256": "68ec12af979f61ee4515ff10e2eff8ee1e3327603dd39a36915d6398ba22e920"
+    },
+    {
+      "bytes": 143905,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/75786f6853dca0e1b4ea683114f5de673bcc46ae1478b8cbe782a42e1182964e",
+      "sha256": "75786f6853dca0e1b4ea683114f5de673bcc46ae1478b8cbe782a42e1182964e"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/7766e881a356df20c4060f2c5a1d257d9c6502a329fa0bfe462bb02a6272a57c",
+      "sha256": "7766e881a356df20c4060f2c5a1d257d9c6502a329fa0bfe462bb02a6272a57c"
+    },
+    {
+      "bytes": 63,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/7b5a7fb1412886cd8b0b71dd6856e54cf60b7b374881707514eab3082c0f578d",
+      "sha256": "7b5a7fb1412886cd8b0b71dd6856e54cf60b7b374881707514eab3082c0f578d"
+    },
+    {
+      "bytes": 78,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/7e6c576dbbd4632ae54c9469ccc74ff5510180e18413835811f509fbbc17745b",
+      "sha256": "7e6c576dbbd4632ae54c9469ccc74ff5510180e18413835811f509fbbc17745b"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/80b1eba3d1b3f9c67b5d0a38be139f695e29f82c4fe1d0cb26fb68f92f73f02d",
+      "sha256": "80b1eba3d1b3f9c67b5d0a38be139f695e29f82c4fe1d0cb26fb68f92f73f02d"
+    },
+    {
+      "bytes": 64,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/80d22cbfe834626d16832427afeec175e1be39fe7bfe5375d1b70d107615e2f0",
+      "sha256": "80d22cbfe834626d16832427afeec175e1be39fe7bfe5375d1b70d107615e2f0"
+    },
+    {
+      "bytes": 62,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/82912432b87db07d674c26adcbd994d3088307aaceae7e163c4666b8714162bd",
+      "sha256": "82912432b87db07d674c26adcbd994d3088307aaceae7e163c4666b8714162bd"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/86f7775652e7ce316f7712c63fbda856a11f33ea1fbfbb631fa198f78c6cc50e",
+      "sha256": "86f7775652e7ce316f7712c63fbda856a11f33ea1fbfbb631fa198f78c6cc50e"
+    },
+    {
+      "bytes": 14203,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/87676595c8028dafbc23cda6b153cb0848806ed76430562aa74c4d9330e2ebda",
+      "sha256": "87676595c8028dafbc23cda6b153cb0848806ed76430562aa74c4d9330e2ebda"
+    },
+    {
+      "bytes": 30922,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/8e841087cb023314bb3f084cd5fd129e65be989bf23b72806a55370652447d87",
+      "sha256": "8e841087cb023314bb3f084cd5fd129e65be989bf23b72806a55370652447d87"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/8eca043f29c240e4205e447b07b29fea379519ba7ceae3cacb87f5f2b2c01f11",
+      "sha256": "8eca043f29c240e4205e447b07b29fea379519ba7ceae3cacb87f5f2b2c01f11"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/8ecb638f3964576c647eb493e89a8c7747965e6a398e80bd0baf3b24c3107e1e",
+      "sha256": "8ecb638f3964576c647eb493e89a8c7747965e6a398e80bd0baf3b24c3107e1e"
+    },
+    {
+      "bytes": 3655,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/9228ca1cb3ea9e0c586046938d0707f7f6c6e25df85f9241c2d60147ce1df6d6",
+      "sha256": "9228ca1cb3ea9e0c586046938d0707f7f6c6e25df85f9241c2d60147ce1df6d6"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/98e18f6dd2666972a7caf83a20198cd10e8a577257a1e3f2b8e089ff863b9f7d",
+      "sha256": "98e18f6dd2666972a7caf83a20198cd10e8a577257a1e3f2b8e089ff863b9f7d"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/a346df224f3445a2001503fb26d59013048f9ee9fdd08f9106404a4fdffb955f",
+      "sha256": "a346df224f3445a2001503fb26d59013048f9ee9fdd08f9106404a4fdffb955f"
+    },
+    {
+      "bytes": 35396,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/a3940d88a78a9b65995b1ba64d4e4534bd7fbd9ddb7c3bb459f857dd417c396c",
+      "sha256": "a3940d88a78a9b65995b1ba64d4e4534bd7fbd9ddb7c3bb459f857dd417c396c"
+    },
+    {
+      "bytes": 5641,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/a7401613e523b7fcabd6997a8e1efeeeb4d2cecd22f8442531daaca21ec35cf6",
+      "sha256": "a7401613e523b7fcabd6997a8e1efeeeb4d2cecd22f8442531daaca21ec35cf6"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/a8eba33fc85886e752282ea4700066acc3e6227c1f66da8b70c3d60de5f41d6e",
+      "sha256": "a8eba33fc85886e752282ea4700066acc3e6227c1f66da8b70c3d60de5f41d6e"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/aa550398470d18bdcad389b1d95808a5f3593f9f381f8c6a1cc47020291bf65a",
+      "sha256": "aa550398470d18bdcad389b1d95808a5f3593f9f381f8c6a1cc47020291bf65a"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/aa59476ec93990ae68eb87bf5e8b667c68e15b8d882026a308c49beeff1d6d45",
+      "sha256": "aa59476ec93990ae68eb87bf5e8b667c68e15b8d882026a308c49beeff1d6d45"
+    },
+    {
+      "bytes": 174996,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/b72d844245bfb1d26f4eef3dcdfc46181a42d6dd2871a5a9672855405a5c4a8d",
+      "sha256": "b72d844245bfb1d26f4eef3dcdfc46181a42d6dd2871a5a9672855405a5c4a8d"
+    },
+    {
+      "bytes": 14156,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/b961288f1eb502b9e6b0f4a0d21117a9359d5584eb36026ee28540ff6bdff438",
+      "sha256": "b961288f1eb502b9e6b0f4a0d21117a9359d5584eb36026ee28540ff6bdff438"
+    },
+    {
+      "bytes": 6682,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/bd35d5f510bfcbcff38f728ea8563b59f3249a5110d06a2cc4f81eb9f4d8fe50",
+      "sha256": "bd35d5f510bfcbcff38f728ea8563b59f3249a5110d06a2cc4f81eb9f4d8fe50"
+    },
+    {
+      "bytes": 53390,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/c28018b60cc4ae2e8a8d66940ed699329ef13dd16cef5888738f280bcb82bb47",
+      "sha256": "c28018b60cc4ae2e8a8d66940ed699329ef13dd16cef5888738f280bcb82bb47"
+    },
+    {
+      "bytes": 674,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/c42381eb43a16a9d6119dddb87056e02050e17700fca296296da5a1d9bc25d70",
+      "sha256": "c42381eb43a16a9d6119dddb87056e02050e17700fca296296da5a1d9bc25d70"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/c649ea89cc32622968ee3dbe60ccb04c6fc1583eea73d43fddaed94e9d89b2fe",
+      "sha256": "c649ea89cc32622968ee3dbe60ccb04c6fc1583eea73d43fddaed94e9d89b2fe"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/cac85e83e1422d2d223a83abfb4a5de2f975625ad3bcec9b7283d2661840c026",
+      "sha256": "cac85e83e1422d2d223a83abfb4a5de2f975625ad3bcec9b7283d2661840c026"
+    },
+    {
+      "bytes": 31613,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/cdee3557b45cb0d20756ff7e4a1fffc2128383a9ef6abe853da1596672aa2a32",
+      "sha256": "cdee3557b45cb0d20756ff7e4a1fffc2128383a9ef6abe853da1596672aa2a32"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/d0b2f7366971f9aa00d8b35b0448c4a0939fbfbee8a7a3b03a997fe732f6f3f8",
+      "sha256": "d0b2f7366971f9aa00d8b35b0448c4a0939fbfbee8a7a3b03a997fe732f6f3f8"
+    },
+    {
+      "bytes": 7744,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/d9152698ee7904db4abbeab661d0b6e096a78dbe0bb96b980b00127212a56f53",
+      "sha256": "d9152698ee7904db4abbeab661d0b6e096a78dbe0bb96b980b00127212a56f53"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/d9ead2be21d405036192ba9300df8cc08db72f5adf8fdeb2cc2d18f89b957073",
+      "sha256": "d9ead2be21d405036192ba9300df8cc08db72f5adf8fdeb2cc2d18f89b957073"
+    },
+    {
+      "bytes": 9441,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/dfe7e339f8aca6d9ecd82a98b7fcdf77ea577b5711855f3788e1749e0c63bf48",
+      "sha256": "dfe7e339f8aca6d9ecd82a98b7fcdf77ea577b5711855f3788e1749e0c63bf48"
+    },
+    {
+      "bytes": 137515,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/e02aef1f38ee42f361e3364ff3644c11d770e7ad9dfa7a68fc821fc71d33ba1f",
+      "sha256": "e02aef1f38ee42f361e3364ff3644c11d770e7ad9dfa7a68fc821fc71d33ba1f"
+    },
+    {
+      "bytes": 344,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/e2d89259a3d7c6f82a1387891fe81c558312c563b1f9da3047df7995a243f87b",
+      "sha256": "e2d89259a3d7c6f82a1387891fe81c558312c563b1f9da3047df7995a243f87b"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/e445f96d26b764268b52f12463226cae8651dd58b7d4e7aded5db1c22910257e",
+      "sha256": "e445f96d26b764268b52f12463226cae8651dd58b7d4e7aded5db1c22910257e"
+    },
+    {
+      "bytes": 5830,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/eb855e1fd9492f53e8e2628b622244648dc1f943a2bb3a7b1e12e86843ba67db",
+      "sha256": "eb855e1fd9492f53e8e2628b622244648dc1f943a2bb3a7b1e12e86843ba67db"
+    },
+    {
+      "bytes": 12294,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/ece7d8182a3761b8189896421555330f613978821e4616e7759d3068c7d3a444",
+      "sha256": "ece7d8182a3761b8189896421555330f613978821e4616e7759d3068c7d3a444"
+    },
+    {
+      "bytes": 7744,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/f19dd235456ca582652126e47f94f17c61e75a272d516f96c1b0a3f6d3b5e156",
+      "sha256": "f19dd235456ca582652126e47f94f17c61e75a272d516f96c1b0a3f6d3b5e156"
+    },
+    {
+      "bytes": 9440,
+      "opens": 1,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/qualified-fit-portable-v2/fixture/mixed-registry/fe8f2110fa2ca414a2ec9958b734e5a8271098560c02c1ca27cf0d7510ceda04",
+      "sha256": "fe8f2110fa2ca414a2ec9958b734e5a8271098560c02c1ca27cf0d7510ceda04"
+    }
+  ],
+  "excluded": [
+    "real CUDA owner or admission",
+    "GPU scope checks and numerical forwards",
+    "full child producer identity checks",
+    "production process census",
+    "full-wait lifecycle, deadlines and contention"
+  ],
+  "grouped_actual_bytes_hashed_per_guard": 4235281,
+  "grouped_artifact_opens_per_guard": 116,
+  "median_exclusive_ns": {
+    "baseline": {
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56282592.0,
+        "ASSET exact two-side policy validation": 235952.0,
+        "callback framing and custody overhead": 903528.0,
+        "child lifecycle and request verification": 1393104.0,
+        "child tokenizer contract": 14951136.0,
+        "four detached child role equality predicates": 28207840.0,
+        "grouped exact artifact open/hash": 8090200.0,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 56761328.0,
+        "parent lifecycle byte verification": 11632960.0,
+        "parent source census and worker pins": 18623704.0,
+        "private scheduler cancellation polls": 9557144.0
+      },
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56280805.0,
+        "ASSET exact two-side policy validation": 235891.0,
+        "callback framing and custody overhead": 918293.0,
+        "child lifecycle and request verification": 1392754.0,
+        "child tokenizer contract": 14949600.5,
+        "four detached child role equality predicates": 28208252.0,
+        "grouped exact artifact open/hash": 8087739.5,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 56764202.5,
+        "parent lifecycle byte verification": 11628536.0,
+        "parent source census and worker pins": 18618551.0,
+        "private scheduler cancellation polls": 9555322.0
+      }
+    },
+    "candidate": {
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56525248.0,
+        "ASSET exact two-side policy validation": 233232.0,
+        "callback framing and custody overhead": 867080.0,
+        "child lifecycle and request verification": 1384240.0,
+        "child tokenizer contract": 14761232.0,
+        "grouped exact artifact open/hash": 8043064.0,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1832280.0,
+        "parent lifecycle byte verification": 11561832.0,
+        "parent source census and worker pins": 18474680.0,
+        "private scheduler cancellation polls": 9469608.0
+      },
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56527743.5,
+        "ASSET exact two-side policy validation": 233187.0,
+        "callback framing and custody overhead": 881923.5,
+        "child lifecycle and request verification": 1383937.5,
+        "child tokenizer contract": 14760006.5,
+        "grouped exact artifact open/hash": 8040577.5,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1835102.0,
+        "parent lifecycle byte verification": 11557869.5,
+        "parent source census and worker pins": 18468883.5,
+        "private scheduler cancellation polls": 9467456.5
+      }
+    }
+  },
+  "median_ns": {
+    "baseline": {
+      "total_cpu_ns": 207757304.0,
+      "total_wall_ns": 207763244.0
+    },
+    "candidate": {
+      "total_cpu_ns": 123044472.0,
+      "total_wall_ns": 123049864.0
+    }
+  },
+  "modeled_callback_sequence_per_guard": [
+    "GUARD",
+    "ASSET",
+    "ADMISSION",
+    "ADMISSION"
+  ],
+  "observations": [
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 57340160,
+        "ASSET exact two-side policy validation": 232304,
+        "callback framing and custody overhead": 810720,
+        "child lifecycle and request verification": 1394288,
+        "child tokenizer contract": 14937808,
+        "four detached child role equality predicates": 28140064,
+        "grouped exact artifact open/hash": 8055600,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 31221120,
+        "parent lifecycle byte verification": 11561648,
+        "parent source census and worker pins": 18437408,
+        "private scheduler cancellation polls": 9250528
+      },
+      "total_cpu_ns": 181404896,
+      "total_wall_ns": 181406559,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 57338370,
+        "ASSET exact two-side policy validation": 232115,
+        "callback framing and custody overhead": 824555,
+        "child lifecycle and request verification": 1393810,
+        "child tokenizer contract": 14936304,
+        "four detached child role equality predicates": 28140282,
+        "grouped exact artifact open/hash": 8052886,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 31223716,
+        "parent lifecycle byte verification": 11557813,
+        "parent source census and worker pins": 18432573,
+        "private scheduler cancellation polls": 9248327
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56966656,
+        "ASSET exact two-side policy validation": 236912,
+        "callback framing and custody overhead": 918448,
+        "child lifecycle and request verification": 1393664,
+        "child tokenizer contract": 14631392,
+        "grouped exact artifact open/hash": 8098288,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1834752,
+        "parent lifecycle byte verification": 11688736,
+        "parent source census and worker pins": 18578640,
+        "private scheduler cancellation polls": 9588384
+      },
+      "total_cpu_ns": 123955776,
+      "total_wall_ns": 123956540,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56965373,
+        "ASSET exact two-side policy validation": 236867,
+        "callback framing and custody overhead": 933612,
+        "child lifecycle and request verification": 1393506,
+        "child tokenizer contract": 14630252,
+        "grouped exact artifact open/hash": 8095447,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1837577,
+        "parent lifecycle byte verification": 11684007,
+        "parent source census and worker pins": 18572769,
+        "private scheduler cancellation polls": 9586314
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56672896,
+        "ASSET exact two-side policy validation": 223616,
+        "callback framing and custody overhead": 839472,
+        "child lifecycle and request verification": 1374064,
+        "child tokenizer contract": 14722832,
+        "grouped exact artifact open/hash": 7947744,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1808800,
+        "parent lifecycle byte verification": 11465200,
+        "parent source census and worker pins": 18332176,
+        "private scheduler cancellation polls": 9392672
+      },
+      "total_cpu_ns": 122798944,
+      "total_wall_ns": 122808317,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56679449,
+        "ASSET exact two-side policy validation": 223571,
+        "callback framing and custody overhead": 854537,
+        "child lifecycle and request verification": 1373889,
+        "child tokenizer contract": 14721214,
+        "grouped exact artifact open/hash": 7945337,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1811205,
+        "parent lifecycle byte verification": 11460404,
+        "parent source census and worker pins": 18326765,
+        "private scheduler cancellation polls": 9390697
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56154768,
+        "ASSET exact two-side policy validation": 233296,
+        "callback framing and custody overhead": 902560,
+        "child lifecycle and request verification": 1384528,
+        "child tokenizer contract": 15047312,
+        "four detached child role equality predicates": 28623296,
+        "grouped exact artifact open/hash": 8057248,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 92334528,
+        "parent lifecycle byte verification": 11667424,
+        "parent source census and worker pins": 18687248,
+        "private scheduler cancellation polls": 9590992
+      },
+      "total_cpu_ns": 242705936,
+      "total_wall_ns": 242708661,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56153362,
+        "ASSET exact two-side policy validation": 233251,
+        "callback framing and custody overhead": 916911,
+        "child lifecycle and request verification": 1384274,
+        "child tokenizer contract": 15045793,
+        "four detached child role equality predicates": 28623680,
+        "grouped exact artifact open/hash": 8054120,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 92338229,
+        "parent lifecycle byte verification": 11663400,
+        "parent source census and worker pins": 18680928,
+        "private scheduler cancellation polls": 9589304
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56086880,
+        "ASSET exact two-side policy validation": 254864,
+        "callback framing and custody overhead": 969040,
+        "child lifecycle and request verification": 1424624,
+        "child tokenizer contract": 14808128,
+        "four detached child role equality predicates": 27837632,
+        "grouped exact artifact open/hash": 8114608,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 30633728,
+        "parent lifecycle byte verification": 11735744,
+        "parent source census and worker pins": 18700640,
+        "private scheduler cancellation polls": 9485664
+      },
+      "total_cpu_ns": 180075280,
+      "total_wall_ns": 180077214,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56085666,
+        "ASSET exact two-side policy validation": 254755,
+        "callback framing and custody overhead": 983872,
+        "child lifecycle and request verification": 1424290,
+        "child tokenizer contract": 14807007,
+        "four detached child role equality predicates": 27837815,
+        "grouped exact artifact open/hash": 8111381,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 30637309,
+        "parent lifecycle byte verification": 11731239,
+        "parent source census and worker pins": 18694830,
+        "private scheduler cancellation polls": 9483274
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56266672,
+        "ASSET exact two-side policy validation": 228224,
+        "callback framing and custody overhead": 903376,
+        "child lifecycle and request verification": 1382080,
+        "child tokenizer contract": 14551632,
+        "grouped exact artifact open/hash": 8042496,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1830368,
+        "parent lifecycle byte verification": 11589856,
+        "parent source census and worker pins": 18509360,
+        "private scheduler cancellation polls": 9630544
+      },
+      "total_cpu_ns": 122952064,
+      "total_wall_ns": 122953151,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56265172,
+        "ASSET exact two-side policy validation": 228163,
+        "callback framing and custody overhead": 916991,
+        "child lifecycle and request verification": 1381841,
+        "child tokenizer contract": 14550555,
+        "grouped exact artifact open/hash": 8039433,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1833717,
+        "parent lifecycle byte verification": 11586056,
+        "parent source census and worker pins": 18504252,
+        "private scheduler cancellation polls": 9628235
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 55960240,
+        "ASSET exact two-side policy validation": 233584,
+        "callback framing and custody overhead": 840960,
+        "child lifecycle and request verification": 1363552,
+        "child tokenizer contract": 14765344,
+        "grouped exact artifact open/hash": 8037312,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1834192,
+        "parent lifecycle byte verification": 11437440,
+        "parent source census and worker pins": 18342800,
+        "private scheduler cancellation polls": 9421888
+      },
+      "total_cpu_ns": 122256656,
+      "total_wall_ns": 122257638,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 55958929,
+        "ASSET exact two-side policy validation": 233587,
+        "callback framing and custody overhead": 853918,
+        "child lifecycle and request verification": 1363345,
+        "child tokenizer contract": 14763999,
+        "grouped exact artifact open/hash": 8035160,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1836487,
+        "parent lifecycle byte verification": 11433875,
+        "parent source census and worker pins": 18337562,
+        "private scheduler cancellation polls": 9420040
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56206464,
+        "ASSET exact two-side policy validation": 238480,
+        "callback framing and custody overhead": 915712,
+        "child lifecycle and request verification": 1393056,
+        "child tokenizer contract": 14900144,
+        "four detached child role equality predicates": 28313200,
+        "grouped exact artifact open/hash": 8052592,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 91910192,
+        "parent lifecycle byte verification": 11668848,
+        "parent source census and worker pins": 18711808,
+        "private scheduler cancellation polls": 9695744
+      },
+      "total_cpu_ns": 242030960,
+      "total_wall_ns": 242033468,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56205075,
+        "ASSET exact two-side policy validation": 238419,
+        "callback framing and custody overhead": 932299,
+        "child lifecycle and request verification": 1392754,
+        "child tokenizer contract": 14898800,
+        "four detached child role equality predicates": 28312397,
+        "grouped exact artifact open/hash": 8049258,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 91914702,
+        "parent lifecycle byte verification": 11664405,
+        "parent source census and worker pins": 18706240,
+        "private scheduler cancellation polls": 9691599
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56291568,
+        "ASSET exact two-side policy validation": 231856,
+        "callback framing and custody overhead": 895008,
+        "child lifecycle and request verification": 1379312,
+        "child tokenizer contract": 14832576,
+        "four detached child role equality predicates": 28429488,
+        "grouped exact artifact open/hash": 8150864,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 31299456,
+        "parent lifecycle byte verification": 11533472,
+        "parent source census and worker pins": 18416080,
+        "private scheduler cancellation polls": 9438800
+      },
+      "total_cpu_ns": 180919904,
+      "total_wall_ns": 180928602,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56290165,
+        "ASSET exact two-side policy validation": 231715,
+        "callback framing and custody overhead": 909976,
+        "child lifecycle and request verification": 1378962,
+        "child tokenizer contract": 14831616,
+        "four detached child role equality predicates": 28428718,
+        "grouped exact artifact open/hash": 8148974,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 31302092,
+        "parent lifecycle byte verification": 11535495,
+        "parent source census and worker pins": 18410429,
+        "private scheduler cancellation polls": 9436732
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 57516240,
+        "ASSET exact two-side policy validation": 236656,
+        "callback framing and custody overhead": 950848,
+        "child lifecycle and request verification": 1399808,
+        "child tokenizer contract": 14791216,
+        "grouped exact artifact open/hash": 8089536,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1857280,
+        "parent lifecycle byte verification": 11826288,
+        "parent source census and worker pins": 18758720,
+        "private scheduler cancellation polls": 9751712
+      },
+      "total_cpu_ns": 125200256,
+      "total_wall_ns": 125201308,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 57514564,
+        "ASSET exact two-side policy validation": 236563,
+        "callback framing and custody overhead": 964702,
+        "child lifecycle and request verification": 1399570,
+        "child tokenizer contract": 14790383,
+        "grouped exact artifact open/hash": 8085207,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1861801,
+        "parent lifecycle byte verification": 11822280,
+        "parent source census and worker pins": 18753745,
+        "private scheduler cancellation polls": 9749549
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 57345872,
+        "ASSET exact two-side policy validation": 237264,
+        "callback framing and custody overhead": 891632,
+        "child lifecycle and request verification": 1405936,
+        "child tokenizer contract": 14707376,
+        "grouped exact artifact open/hash": 8053984,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1839184,
+        "parent lifecycle byte verification": 11647824,
+        "parent source census and worker pins": 18621888,
+        "private scheduler cancellation polls": 9548864
+      },
+      "total_cpu_ns": 124320032,
+      "total_wall_ns": 124320977,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 57343714,
+        "ASSET exact two-side policy validation": 237251,
+        "callback framing and custody overhead": 905386,
+        "child lifecycle and request verification": 1405683,
+        "child tokenizer contract": 14705453,
+        "grouped exact artifact open/hash": 8051540,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1841725,
+        "parent lifecycle byte verification": 11644261,
+        "parent source census and worker pins": 18617072,
+        "private scheduler cancellation polls": 9546603
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 57431232,
+        "ASSET exact two-side policy validation": 234944,
+        "callback framing and custody overhead": 880320,
+        "child lifecycle and request verification": 1386464,
+        "child tokenizer contract": 15064288,
+        "four detached child role equality predicates": 28766256,
+        "grouped exact artifact open/hash": 8074272,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 86100288,
+        "parent lifecycle byte verification": 11751456,
+        "parent source census and worker pins": 18625536,
+        "private scheduler cancellation polls": 9652864
+      },
+      "total_cpu_ns": 237991936,
+      "total_wall_ns": 237994360,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 57429939,
+        "ASSET exact two-side policy validation": 234835,
+        "callback framing and custody overhead": 892846,
+        "child lifecycle and request verification": 1386226,
+        "child tokenizer contract": 15062386,
+        "four detached child role equality predicates": 28765890,
+        "grouped exact artifact open/hash": 8071885,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 86103568,
+        "parent lifecycle byte verification": 11747653,
+        "parent source census and worker pins": 18621167,
+        "private scheduler cancellation polls": 9650749
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56528992,
+        "ASSET exact two-side policy validation": 252784,
+        "callback framing and custody overhead": 1037664,
+        "child lifecycle and request verification": 1422512,
+        "child tokenizer contract": 14802480,
+        "four detached child role equality predicates": 27682192,
+        "grouped exact artifact open/hash": 8184480,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 30484608,
+        "parent lifecycle byte verification": 11985616,
+        "parent source census and worker pins": 19137808,
+        "private scheduler cancellation polls": 9946336
+      },
+      "total_cpu_ns": 181488656,
+      "total_wall_ns": 181490209,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56526664,
+        "ASSET exact two-side policy validation": 252676,
+        "callback framing and custody overhead": 1052444,
+        "child lifecycle and request verification": 1422274,
+        "child tokenizer contract": 14801487,
+        "four detached child role equality predicates": 27682709,
+        "grouped exact artifact open/hash": 8180889,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 30487785,
+        "parent lifecycle byte verification": 11981308,
+        "parent source census and worker pins": 19132646,
+        "private scheduler cancellation polls": 9944335
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56078096,
+        "ASSET exact two-side policy validation": 224672,
+        "callback framing and custody overhead": 845456,
+        "child lifecycle and request verification": 1375488,
+        "child tokenizer contract": 14821216,
+        "grouped exact artifact open/hash": 8004160,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1803360,
+        "parent lifecycle byte verification": 11376080,
+        "parent source census and worker pins": 18279408,
+        "private scheduler cancellation polls": 9370736
+      },
+      "total_cpu_ns": 122197760,
+      "total_wall_ns": 122198597,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56077106,
+        "ASSET exact two-side policy validation": 224563,
+        "callback framing and custody overhead": 859133,
+        "child lifecycle and request verification": 1375090,
+        "child tokenizer contract": 14819870,
+        "grouped exact artifact open/hash": 8002298,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1805396,
+        "parent lifecycle byte verification": 11371492,
+        "parent source census and worker pins": 18274408,
+        "private scheduler cancellation polls": 9368632
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56377600,
+        "ASSET exact two-side policy validation": 235216,
+        "callback framing and custody overhead": 860080,
+        "child lifecycle and request verification": 1384976,
+        "child tokenizer contract": 14905456,
+        "grouped exact artifact open/hash": 8042832,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1826672,
+        "parent lifecycle byte verification": 11517504,
+        "parent source census and worker pins": 18495776,
+        "private scheduler cancellation polls": 9472432
+      },
+      "total_cpu_ns": 123136880,
+      "total_wall_ns": 123146577,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56376038,
+        "ASSET exact two-side policy validation": 235059,
+        "callback framing and custody overhead": 876366,
+        "child lifecycle and request verification": 1384753,
+        "child tokenizer contract": 14904208,
+        "grouped exact artifact open/hash": 8040152,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1829510,
+        "parent lifecycle byte verification": 11520759,
+        "parent source census and worker pins": 18489548,
+        "private scheduler cancellation polls": 9470024
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56273616,
+        "ASSET exact two-side policy validation": 236960,
+        "callback framing and custody overhead": 874608,
+        "child lifecycle and request verification": 1376208,
+        "child tokenizer contract": 15041056,
+        "four detached child role equality predicates": 28163040,
+        "grouped exact artifact open/hash": 8052144,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 84358384,
+        "parent lifecycle byte verification": 11524320,
+        "parent source census and worker pins": 18507360,
+        "private scheduler cancellation polls": 9523296
+      },
+      "total_cpu_ns": 233952576,
+      "total_wall_ns": 233954885,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56271445,
+        "ASSET exact two-side policy validation": 236947,
+        "callback framing and custody overhead": 889159,
+        "child lifecycle and request verification": 1375953,
+        "child tokenizer contract": 15039794,
+        "four detached child role equality predicates": 28163259,
+        "grouped exact artifact open/hash": 8049162,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 84362235,
+        "parent lifecycle byte verification": 11520405,
+        "parent source census and worker pins": 18501760,
+        "private scheduler cancellation polls": 9521340
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56023632,
+        "ASSET exact two-side policy validation": 251328,
+        "callback framing and custody overhead": 920848,
+        "child lifecycle and request verification": 1397168,
+        "child tokenizer contract": 14774640,
+        "four detached child role equality predicates": 27884112,
+        "grouped exact artifact open/hash": 8107136,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 30695840,
+        "parent lifecycle byte verification": 11522912,
+        "parent source census and worker pins": 18426912,
+        "private scheduler cancellation polls": 9401136
+      },
+      "total_cpu_ns": 179426880,
+      "total_wall_ns": 179435047,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56028738,
+        "ASSET exact two-side policy validation": 251187,
+        "callback framing and custody overhead": 934989,
+        "child lifecycle and request verification": 1396770,
+        "child tokenizer contract": 14773582,
+        "four detached child role equality predicates": 27883223,
+        "grouped exact artifact open/hash": 8105321,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 30698555,
+        "parent lifecycle byte verification": 11518242,
+        "parent source census and worker pins": 18422078,
+        "private scheduler cancellation polls": 9398810
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56092896,
+        "ASSET exact two-side policy validation": 239136,
+        "callback framing and custody overhead": 874080,
+        "child lifecycle and request verification": 1383504,
+        "child tokenizer contract": 14563680,
+        "grouped exact artifact open/hash": 7970384,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1819888,
+        "parent lifecycle byte verification": 11501744,
+        "parent source census and worker pins": 18375840,
+        "private scheduler cancellation polls": 9418096
+      },
+      "total_cpu_ns": 122257984,
+      "total_wall_ns": 122259286,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56091346,
+        "ASSET exact two-side policy validation": 239027,
+        "callback framing and custody overhead": 887481,
+        "child lifecycle and request verification": 1383122,
+        "child tokenizer contract": 14561916,
+        "grouped exact artifact open/hash": 7967743,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1822671,
+        "parent lifecycle byte verification": 11497187,
+        "parent source census and worker pins": 18371357,
+        "private scheduler cancellation polls": 9416300
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56296000,
+        "ASSET exact two-side policy validation": 232320,
+        "callback framing and custody overhead": 855872,
+        "child lifecycle and request verification": 1380160,
+        "child tokenizer contract": 14791952,
+        "grouped exact artifact open/hash": 8043296,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1822384,
+        "parent lifecycle byte verification": 11553024,
+        "parent source census and worker pins": 18404624,
+        "private scheduler cancellation polls": 9466784
+      },
+      "total_cpu_ns": 122866208,
+      "total_wall_ns": 122867279,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56294677,
+        "ASSET exact two-side policy validation": 232163,
+        "callback framing and custody overhead": 868668,
+        "child lifecycle and request verification": 1379826,
+        "child tokenizer contract": 14790559,
+        "grouped exact artifact open/hash": 8041003,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1824803,
+        "parent lifecycle byte verification": 11549414,
+        "parent source census and worker pins": 18399469,
+        "private scheduler cancellation polls": 9464889
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56394912,
+        "ASSET exact two-side policy validation": 232752,
+        "callback framing and custody overhead": 904496,
+        "child lifecycle and request verification": 1393152,
+        "child tokenizer contract": 15879856,
+        "four detached child role equality predicates": 28070208,
+        "grouped exact artifact open/hash": 8048064,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 81402688,
+        "parent lifecycle byte verification": 11598496,
+        "parent source census and worker pins": 18621872,
+        "private scheduler cancellation polls": 9594208
+      },
+      "total_cpu_ns": 232164672,
+      "total_wall_ns": 232167326,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56393398,
+        "ASSET exact two-side policy validation": 232611,
+        "callback framing and custody overhead": 919675,
+        "child lifecycle and request verification": 1392754,
+        "child tokenizer contract": 15878173,
+        "four detached child role equality predicates": 28070633,
+        "grouped exact artifact open/hash": 8045818,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 81405142,
+        "parent lifecycle byte verification": 11593672,
+        "parent source census and worker pins": 18615935,
+        "private scheduler cancellation polls": 9592315
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 56228560,
+        "ASSET exact two-side policy validation": 255536,
+        "callback framing and custody overhead": 1014112,
+        "child lifecycle and request verification": 1410880,
+        "child tokenizer contract": 15163920,
+        "four detached child role equality predicates": 28668864,
+        "grouped exact artifact open/hash": 8142208,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 32119968,
+        "parent lifecycle byte verification": 11790080,
+        "parent source census and worker pins": 18836352,
+        "private scheduler cancellation polls": 9692688
+      },
+      "total_cpu_ns": 183349936,
+      "total_wall_ns": 183359162,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 56226277,
+        "ASSET exact two-side policy validation": 255395,
+        "callback framing and custody overhead": 1030571,
+        "child lifecycle and request verification": 1410690,
+        "child tokenizer contract": 15162116,
+        "four detached child role equality predicates": 28668097,
+        "grouped exact artifact open/hash": 8147240,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 32123263,
+        "parent lifecycle byte verification": 11785944,
+        "parent source census and worker pins": 18829635,
+        "private scheduler cancellation polls": 9690350
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 57703312,
+        "ASSET exact two-side policy validation": 232592,
+        "callback framing and custody overhead": 878224,
+        "child lifecycle and request verification": 1403584,
+        "child tokenizer contract": 14757120,
+        "grouped exact artifact open/hash": 8063904,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1838128,
+        "parent lifecycle byte verification": 11570640,
+        "parent source census and worker pins": 18531392,
+        "private scheduler cancellation polls": 9500208
+      },
+      "total_cpu_ns": 124497936,
+      "total_wall_ns": 124499332,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 57702199,
+        "ASSET exact two-side policy validation": 232403,
+        "callback framing and custody overhead": 891819,
+        "child lifecycle and request verification": 1403186,
+        "child tokenizer contract": 14756014,
+        "grouped exact artifact open/hash": 8059895,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1842248,
+        "parent lifecycle byte verification": 11566325,
+        "parent source census and worker pins": 18526159,
+        "private scheduler cancellation polls": 9498219
+      }
+    },
+    {
+      "arm": "candidate",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 57650064,
+        "ASSET exact two-side policy validation": 232880,
+        "callback framing and custody overhead": 855120,
+        "child lifecycle and request verification": 1388496,
+        "child tokenizer contract": 14789184,
+        "grouped exact artifact open/hash": 8109296,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1875472,
+        "parent lifecycle byte verification": 11616832,
+        "parent source census and worker pins": 18453584,
+        "private scheduler cancellation polls": 9432944
+      },
+      "total_cpu_ns": 124421744,
+      "total_wall_ns": 124423026,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 57648647,
+        "ASSET exact two-side policy validation": 232787,
+        "callback framing and custody overhead": 869005,
+        "child lifecycle and request verification": 1388274,
+        "child tokenizer contract": 14787790,
+        "grouped exact artifact open/hash": 8106930,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1877983,
+        "parent lifecycle byte verification": 11612420,
+        "parent source census and worker pins": 18448219,
+        "private scheduler cancellation polls": 9431243
+      }
+    },
+    {
+      "arm": "baseline",
+      "artifact_opens": 116,
+      "calls": {
+        "ADMISSION parent live role checks": 2,
+        "ASSET exact two-side policy validation": 2,
+        "callback framing and custody overhead": 4,
+        "child lifecycle and request verification": 1,
+        "child tokenizer contract": 1,
+        "four detached child role equality predicates": 4,
+        "grouped exact artifact open/hash": 116,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 1,
+        "parent lifecycle byte verification": 14,
+        "parent source census and worker pins": 14,
+        "private scheduler cancellation polls": 14
+      },
+      "cpu_exclusive_ns": {
+        "ADMISSION parent live role checks": 57690784,
+        "ASSET exact two-side policy validation": 233712,
+        "callback framing and custody overhead": 805888,
+        "child lifecycle and request verification": 1378928,
+        "child tokenizer contract": 14964464,
+        "four detached child role equality predicates": 28252640,
+        "grouped exact artifact open/hash": 8106128,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 83587152,
+        "parent lifecycle byte verification": 11472304,
+        "parent source census and worker pins": 18246368,
+        "private scheduler cancellation polls": 9329696
+      },
+      "total_cpu_ns": 234089040,
+      "total_wall_ns": 234091512,
+      "wall_exclusive_ns": {
+        "ADMISSION parent live role checks": 57689655,
+        "ASSET exact two-side policy validation": 233603,
+        "callback framing and custody overhead": 819324,
+        "child lifecycle and request verification": 1378626,
+        "child tokenizer contract": 14962897,
+        "four detached child role equality predicates": 28253245,
+        "grouped exact artifact open/hash": 8103594,
+        "grouped file/dir stamps, optional detached copying and bookkeeping": 83590018,
+        "parent lifecycle byte verification": 11468117,
+        "parent source census and worker pins": 18241387,
+        "private scheduler cancellation polls": 9327558
+      }
+    }
+  ],
+  "packed_replays_retained": true,
+  "private_scheduler_before_and_after_equal": true,
+  "private_scheduler_records": 112,
+  "request": {
+    "bytes": 32757,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/actual-cuda-hN4NsG7E/reviewed-evaluation-request.json",
+    "sha256": "e809ae46b48f00aa2cab70b1df2ca877887a64df08b596200d374a4260358894"
+  },
+  "scope": "12 ABBA warm current V12 guard subsets per arm with real socketpair, copied scheduler and identical held role objects"
+}

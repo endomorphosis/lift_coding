@@ -1,0 +1,283 @@
+"""Counterbalance two V12 retained-group policies on one private callback channel."""
+
+import ast
+from collections import Counter
+from contextlib import closing
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+from statistics import median
+import sys
+import time
+from types import SimpleNamespace
+
+source, run, fixture, baseline, candidate, output = map(Path, sys.argv[1:])
+assert os.environ["CUDA_VISIBLE_DEVICES"] == ""
+sys.modules["torch"] = None
+sys.path.insert(0, str(source))
+import pytest
+from ipfs_datasets_py.logic.autoformal import training_cycle_inputs as inputs
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_inference as inf
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_training_worker as worker
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import existing_resource_scheduler as existing
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import resource_scheduler as native
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_span_consumer_binding import reviewed_admission_inputs_sha256
+from tests.unit.optimizers.logic_theorem_optimizer import test_autoencoder_campaign_process as control
+from tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference import _load_source_bound_v12_frozen_fixture
+
+
+def pin(path, data):
+    return dict(path=str(path), bytes=len(data), sha256=sha256(data).hexdigest())
+
+
+def read(reference):
+    path = Path(reference["path"])
+    raw = path.read_bytes()
+    assert pin(path, raw) == reference
+    return raw
+
+
+def compile_group(path):
+    raw = path.read_bytes()
+    [owner] = [node for node in ast.parse(raw).body if isinstance(node, ast.ClassDef)
+               and node.name == "_SourceBoundReplayRole"]
+    [method] = [node for node in owner.body if isinstance(node, ast.FunctionDef)
+                and node.name == "read_retained_group"]
+    owner.decorator_list = []
+    owner.body = [method]
+    scope = dict(vars(inf))
+    exec(compile(ast.Module([owner], type_ignores=[]), str(path), "exec"), scope)
+    function = scope["_SourceBoundReplayRole"].read_retained_group
+    scope["_SourceBoundReplayRole"] = inf._SourceBoundReplayRole
+    return function, pin(path, raw)
+
+
+baseline_method, baseline_pin = compile_group(baseline)
+candidate_method, candidate_pin = compile_group(candidate)
+
+
+report_path = run / "actual-managed-v12-cuda.json"
+report = json.loads(report_path.read_bytes())
+reference = report["request"]
+request_raw = read(reference)
+request = json.loads(request_raw)
+assert request["schema"] == inf.REVIEWED_SOURCE_BOUND_EVALUATION_REQUEST_SCHEMA
+pinned_source = inf._reviewed_evaluation_lifecycle_source_sha256(**inf._reviewed_evaluation_lifecycle_options(request))
+assert pinned_source == request["lifecycle_source_sha256"]
+captured_source = inf._capture_reviewed_evaluation_lifecycle(request)
+assert worker._reviewed_decoder_source_pins(admission_profile=request["admission_profile"],
+                                          source_bound=True) == request["source_sha256"]
+spec = inf._read_source_bound_checkpoint_job(request)
+data = _load_source_bound_v12_frozen_fixture(report["frozen_source_join"])
+assert data.physical is None
+root_hash = reviewed_admission_inputs_sha256(inf._source_bound_evaluation_commitment(request))
+current_admission, _ = inf._source_bound_admission_callbacks(request, lambda: data.live)
+assert reviewed_admission_inputs_sha256(current_admission()) == root_hash
+
+assets = request["assets"]
+context = worker.CheckpointArtifact.from_dict(request["source_contexts_artifact"])
+contexts_value = worker._parse_json(worker._reviewed_decoder_artifact(context))
+policy = dict(schema="reviewed-decoder-source-producer-policy/v2", backend_identity=request["backend_identity"],
+              assets=[assets[k] for k in ("recipe_artifact", "model_config_artifact", "tokenizer_artifact", "license_artifact")],
+              model_checkpoint=assets["model_checkpoint"], optimizer_checkpoint=assets["optimizer_checkpoint"],
+              source_contexts_sha256=sha256(worker._json_bytes(contexts_value)).hexdigest(),
+              training_requested=False, restore_requested=False,
+              **{k: request[k] for k in ("admission_inputs_sha256", "max_source_tokens", "max_output_tokens",
+                                          "operation", "admission_profile", "generation_policy")},
+              **inf._V12_COMPACT_CUDA_RUNTIME_FIELDS)
+inf._check_source_bound_asset_policy(request, spec, policy)
+tokenizer_run = json.loads((output.parent / "actual-e385-tokenizer-contract.json").read_bytes())
+expected_tokenizer = tokenizer_run["tokenizer_contract"]
+tokenizer = inf._reviewed_generation_tokenizer(
+    assets, {k: expected_tokenizer[k] for k in ("bos_token_id", "eos_token_id", "vocab_size")},
+    scope="v12", target_codec=worker.REVIEWED_SOURCE_CONTEXT_SHARED_TARGET_CODEC)
+assert inputs._reviewed_decoder_tokenizer_contract(tokenizer) == expected_tokenizer
+
+private = output.parent / "private-scheduler-abba"
+private.mkdir(mode=0o700)
+state_path = private / "scheduler.json"
+fixture_body = fixture.read_bytes()
+fixture_state = json.loads(fixture_body)
+record = fixture_state["leases"]["fixture-lease-0"]
+now = time.time()
+record.update(owner_pid=os.getpid(), owner_birth_marker=native._owner_birth_marker(os.getpid()),
+              owner_boot_id=native._owner_boot_id(), acquired_at=now, heartbeat_at=now,
+              expires_at=now+120, cancelled=False)
+state_body = json.dumps(fixture_state, sort_keys=True, separators=(",", ":")).encode()
+with state_path.open("xb") as out:
+    out.write(state_body)
+state_path.with_suffix(".json.lock").touch()
+scheduler = existing.open_existing_scheduler(state_path, existing.policy_sha256(fixture_state["config"]))
+assert scheduler.is_cancelled("fixture-lease-0", missing_is_cancelled=True) is False
+
+wall, cpu, count, nested = Counter(), Counter(), Counter(), []
+
+
+def measure(label, call, *args):
+    parent = nested[-1] if nested else None
+    child = [0, 0]
+    nested.append(child)
+    start_wall, start_cpu = time.perf_counter_ns(), time.process_time_ns()
+    try:
+        return call(*args)
+    finally:
+        dw, dc = time.perf_counter_ns() - start_wall, time.process_time_ns() - start_cpu
+        nested.pop()
+        wall[label] += dw - child[0]
+        cpu[label] += dc - child[1]
+        count[label] += 1
+        if parent is not None:
+            parent[0] += dw
+            parent[1] += dc
+
+
+def outer_source():
+    assert all(sha256(Path(path).read_bytes()).hexdigest() == digest for path, digest in pinned_source.items())
+    assert worker._reviewed_decoder_source_pins(admission_profile=request["admission_profile"],
+                                              source_bound=True) == request["source_sha256"]
+
+
+def child_source():
+    inf._check_reviewed_evaluation_lifecycle(request)
+    assert worker._reviewed_decoder_artifact(worker.CheckpointArtifact.from_dict(reference)) == request_raw
+
+
+def asset_guard(payload):
+    measure("ASSET exact two-side policy validation", inf._check_source_bound_asset_policy, request, spec, payload)
+    assert payload["training_requested"] is False and payload["device"] == "cuda:0"
+    measure("ASSET exact two-side policy validation", inf._check_source_bound_asset_policy, request, spec, payload)
+
+
+def source_guard():
+    measure("parent source census and worker pins", outer_source)
+    measure("parent lifecycle byte verification", captured_source)
+
+
+with pytest.MonkeyPatch.context() as patch:
+    def cancelled(_owner):
+        return measure("private scheduler cancellation polls",
+                       lambda: scheduler.is_cancelled("fixture-lease-0", missing_is_cancelled=True))
+
+    patch.setattr(control.module.DaemonResourceReservation, "cancelled", property(cancelled))
+    with closing(control.reviewed_callback_channel.__wrapped__(
+            patch, SimpleNamespace(param="explicit"))) as channel_generator:
+        channel = next(channel_generator)
+        channel.source[0] = source_guard
+        channel.asset[0] = asset_guard
+        channel.server._admission_provider = lambda: measure("ADMISSION parent live role checks", current_admission)
+
+        def exchange(op, payload=None):
+            return measure("callback framing and custody overhead", control._reviewed_callback_roundtrip,
+                           channel, op, payload)[0]
+
+        def acknowledge():
+            assert exchange("ADMISSION", {"expected_sha256": root_hash})["admission_sha256"] == root_hash
+
+        reserved = [0]
+
+        def reserve(size):
+            if reserved[0] + size > inputs.MAX_REVIEWED_ARTIFACT_BYTES:
+                return False
+            reserved[0] += size
+            return True
+
+        joined = request["source_bound_replay"]
+        names = ("query_admission", "checkpoint_admission", "checkpoint_bound_component_inputs",
+                 "query_bound_component_inputs")
+        role_refs = (request["admission_transport_artifact"], joined["checkpoint_admission_transport_artifact"],
+                     joined["checkpoint_bound_component_transport_artifact"], joined["query_bound_component_transport_artifact"])
+        pins = inf._source_bound_evaluation_commitment(request)
+        packed = joined["packed_bound_component_transports"]
+        packed_refs = (None, None, packed["checkpoint"], packed["query"])
+        ref_type = worker.CheckpointArtifact.from_dict
+        providers = tuple(inf._SourceBoundReplayRole(
+            name, ref_type(ref), pins[name], acknowledge, reserve, None if packed_ref is None else ref_type(packed_ref))
+            for name, ref, packed_ref in zip(names, role_refs, packed_refs, strict=True))
+
+        artifact_reader = worker._reviewed_decoder_artifact
+        read_artifacts = Counter()
+
+        def observe_artifact(item, **options):
+            read_artifacts[(item.path, item.bytes, item.sha256)] += 1
+            return measure("grouped exact artifact open/hash", lambda: artifact_reader(item, **options))
+
+        def roles(arm):
+            with pytest.MonkeyPatch.context() as scope:
+                scope.setattr(worker, "_reviewed_decoder_artifact", observe_artifact)
+                if arm == "candidate":
+                    assert candidate_method(providers, guard_digests=tuple(pins[name] for name in names)) is True
+                    return
+                assert arm == "baseline"
+                observed = baseline_method(providers)
+            assert type(observed) is tuple and len(observed) == 4
+            for name, value, provider in zip(names, observed, providers, strict=True):
+                assert measure("four detached child role equality predicates",
+                               worker._reviewed_replay_role_matches, provider, name, value, pins[name])
+
+        for provider in providers:
+            provider()
+        roles("baseline")
+        warm_reads = read_artifacts.copy()
+        read_artifacts.clear()
+        roles("candidate")
+        assert read_artifacts == warm_reads
+        exchange("GUARD")
+        exchange("ASSET", policy)
+        start_acks = channel.server.observation()["acknowledged_requests"]
+        for stats in (wall, cpu, count):
+            stats.clear()
+
+        observations = []
+        order = ("baseline", "candidate", "candidate", "baseline") * 6
+        for arm in order:
+            before_wall, before_cpu, before_counts = wall.copy(), cpu.copy(), count.copy()
+            read_artifacts.clear()
+            start_wall, start_cpu = time.perf_counter_ns(), time.process_time_ns()
+            exchange("GUARD")
+            measure("child lifecycle and request verification", child_source)
+            exchange("ASSET", policy)
+            measure("grouped file/dir stamps, optional detached copying and bookkeeping", roles, arm)
+            assert measure("child tokenizer contract", inputs._reviewed_decoder_tokenizer_contract,
+                           tokenizer) == expected_tokenizer
+            observations.append(dict(arm=arm,
+                total_wall_ns=time.perf_counter_ns()-start_wall, total_cpu_ns=time.process_time_ns()-start_cpu,
+                wall_exclusive_ns=dict(wall-before_wall), cpu_exclusive_ns=dict(cpu-before_cpu),
+                calls=dict(count-before_counts), artifact_opens=sum(read_artifacts.values())))
+            assert read_artifacts == warm_reads
+        assert channel.server.observation()["acknowledged_requests"] == start_acks + len(order) * 4
+
+assert sys.modules["torch"] is None
+assert fixture.read_bytes() == fixture_body and state_path.read_bytes() == state_body
+assert request_raw == Path(reference["path"]).read_bytes()
+assert all(pin(Path(p["path"]), Path(p["path"]).read_bytes()) == p for p in (baseline_pin, candidate_pin))
+arms = {arm: [row for row in observations if row["arm"] == arm] for arm in ("baseline", "candidate")}
+assert all(len(rows) == 12 for rows in arms.values())
+original_counts = dict(arms["baseline"][0]["calls"])
+assert original_counts.pop("four detached child role equality predicates") == 4
+assert all(row["calls"] == original_counts for row in arms["candidate"])
+result = {
+    "scope": "12 ABBA warm current V12 guard subsets per arm with real socketpair, copied scheduler and identical held role objects",
+    "excluded": ["real CUDA owner or admission", "GPU scope checks and numerical forwards", "full child producer identity checks",
+                 "production process census", "full-wait lifecycle, deadlines and contention"],
+    "request": reference, "copied_scheduler_origin": pin(fixture, fixture_body),
+    "private_scheduler_before_and_after_equal": True, "private_scheduler_records": len(fixture_state["leases"]),
+    "packed_replays_retained": True, "modeled_callback_sequence_per_guard": ["GUARD","ASSET","ADMISSION","ADMISSION"],
+    "baseline_value_returning_method": baseline_pin, "candidate_guard_only_method": candidate_pin,
+    "exact_descriptor_multiset_per_guard": [
+        {"path": path, "bytes": size, "sha256": digest, "opens": hits}
+        for (path, size, digest), hits in sorted(warm_reads.items())],
+    "grouped_artifact_opens_per_guard": sum(warm_reads.values()),
+    "grouped_actual_bytes_hashed_per_guard": sum(size * hits for (_, size, _), hits in warm_reads.items()),
+    "median_ns": {arm: {k: median(row[k] for row in rows) for k in ("total_wall_ns","total_cpu_ns")}
+                  for arm, rows in arms.items()},
+    "median_exclusive_ns": {
+        arm: {clock: {key: median(row[clock][key] for row in rows) for key in rows[0][clock]}
+              for clock in ("wall_exclusive_ns", "cpu_exclusive_ns")} for arm, rows in arms.items()},
+    "observations": observations,
+}
+with output.open("x") as stream:
+    json.dump(result, stream, sort_keys=True, indent=2, allow_nan=False)
+    stream.write("\n")
+print(json.dumps({key: result[key] for key in ("scope", "median_ns", "median_exclusive_ns",
+                  "grouped_artifact_opens_per_guard", "grouped_actual_bytes_hashed_per_guard")}))
