@@ -1,0 +1,143 @@
+import gc
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / ("baseline-source" if sys.argv[1] == "baseline" else "source")
+GIB = 1024**3
+DEVICE_UUID = "fd94473f-d6ba-bada-c1e2-5a1e9ad037e4"
+SCHEDULER = "/tmp/ipfs-datasets-resource-scheduler-1000.json"
+POLICY = "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661"
+sys.path.insert(0, str(SOURCE))
+
+import torch
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_training_worker as worker
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.existing_resource_scheduler import open_existing_scheduler
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legacy_span_campaign_resources import CudaDeviceBudget, admit_cuda_device
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler import ResourceLane
+
+
+def measure(implementation, budget):
+    compare = implementation._same
+    original_cpu = torch.Tensor.cpu
+    cuda_copies = []
+
+    def observed_cpu(tensor, *args, **kwargs):
+        if tensor.device.type == "cuda":
+            cuda_copies.append(tensor.element_size() * tensor.numel())
+        return original_cpu(tensor, *args, **kwargs)
+
+    def check(name, left, right, expected):
+        with patch.object(torch.Tensor, "cpu", observed_cpu):
+            cuda_copies.clear()
+            actual = compare(left, right)
+            assert actual is expected, (name, actual, expected)
+            outcomes[name] = dict(result=actual, cuda_tensor_copies=len(cuda_copies), copied_bytes=sum(cuda_copies))
+
+    outcomes = {}
+    timings = {}
+    for dtype in (torch.float32, torch.bfloat16):
+        label = str(dtype)
+        values = torch.tensor([[0.0, 1.0], [-2.0, 3.0]], dtype=dtype, device="cuda:0")
+        other = values.clone()
+        check(label + "/equal", values, other, True)
+        other[0, 1] = 2.0
+        check(label + "/changed", values, other, False)
+        other.copy_(values)
+        other[0, 0] = -0.0
+        check(label + "/signed-zero", values, other, False)
+        other[0, 0] = float("nan")
+        check(label + "/same-nan-bytes", other, other.clone(), False)
+        check(label + "/aliased-nan", other, other, False)
+        check(label + "/noncontiguous", values.T, values.clone().T, True)
+        check(label + "/negative-view", torch._neg_view(values), -values, True)
+        check(label + "/mixed-device", values, values.cpu(), True)
+        check(label + "/scalar", values[0, 1], values[0, 1].clone(), True)
+        check(label + "/empty", values[:0], values[:0].clone(), True)
+        extended = torch.zeros(2**20 + 1, dtype=dtype, device="cuda:0")
+        extended_copy = extended.clone()
+        check(label + "/cross-chunk-equal", extended, extended_copy, True)
+        extended_copy[-1] = -0.0
+        check(label + "/last-chunk-signed-zero", extended, extended_copy, False)
+        extended_copy[-1] = float("nan")
+        check(label + "/last-chunk-same-nan-bytes", extended_copy, extended_copy.clone(), False)
+        del extended, extended_copy
+
+        contiguous = torch.ones(2**20, dtype=dtype, device="cuda:0")
+        snapshot = contiguous.clone()
+        assert compare(contiguous, snapshot)
+        torch.cuda.synchronize()
+        start = time.perf_counter()
+        for _ in range(40):
+            assert compare(contiguous, snapshot)
+        torch.cuda.synchronize()
+        timings[label] = dict(comparisons=40, values_per_tensor=contiguous.numel(),
+                              wall_seconds=time.perf_counter() - start)
+        budget.check()
+    return outcomes, timings
+
+
+def main():
+    mode, output = sys.argv[1], Path(sys.argv[2])
+    assert mode in ("baseline", "candidate")
+    body_path = Path(worker.__file__).resolve()
+    source_body = body_path.read_bytes()
+    original = (ROOT / "baseline-worker.py").read_bytes()
+    assert body_path.is_relative_to(SOURCE) and (source_body == original) == (mode == "baseline")
+    report = dict(mode=mode, torch=str(torch.__version__), source_sha256=hashlib.sha256(source_body).hexdigest())
+    lease = None
+    budget = None
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    assert not torch.cuda.is_initialized()
+    try:
+        scheduler = open_existing_scheduler(SCHEDULER, POLICY)
+        lease = scheduler.acquire(ResourceLane.SNAPSHOT_EVALUATION, cpu_slots=1, memory_mb=4096,
+            gpu_memory_mb=1024, unified_memory_mb=5120, requires_gpu=True, timeout=25,
+            request_id=f"legalir-exact-cuda-state-comparison-{mode}")
+        report["lease"] = lease.to_dict()
+        budget = CudaDeviceBudget(ROOT, device=0, budget_bytes=GIB, safety_bytes=2 * GIB)
+        with budget:
+            try:
+                assert str(torch.cuda.get_device_properties(0).uuid).lower().removeprefix("gpu-") == DEVICE_UUID
+                report["allocator"] = admit_cuda_device(0, budget_bytes=GIB, safety_bytes=2 * GIB, torch_module=torch)
+                implementation = object.__new__(worker.TorchReviewedDecoderBackend)
+                report["cases"], report["timings"] = measure(implementation, budget)
+                expected_fast = (2 if mode == "baseline" else 0)
+                for case in ("equal", "changed", "signed-zero", "same-nan-bytes", "scalar", "cross-chunk-equal",
+                             "last-chunk-signed-zero", "last-chunk-same-nan-bytes"):
+                    for dtype in ("float32", "bfloat16"):
+                        assert report["cases"][f"torch.{dtype}/{case}"]["cuda_tensor_copies"] == expected_fast
+                assert not lease.released and not lease.cancelled
+            finally:
+                gc.collect()
+                torch.cuda.synchronize()
+                if hasattr(torch._C, "_cuda_clearCublasWorkspaces"):
+                    torch._C._cuda_clearCublasWorkspaces()
+                torch.cuda.empty_cache()
+                report["peak_allocated_cuda_bytes"] = torch.cuda.max_memory_allocated()
+                report["live_cuda_bytes_after_cleanup"] = torch.cuda.memory_allocated()
+        assert report["live_cuda_bytes_after_cleanup"] == 0 and body_path.read_bytes() == source_body
+        report["status"] = "passed"
+    except BaseException as error:
+        report["status"] = "failed"
+        report["error"] = {"type": type(error).__name__, "message": str(error)}
+        raise
+    finally:
+        report["device_budget_closed"] = budget is None or budget.open_token is None
+        try:
+            if lease is not None:
+                lease.release()
+                report["lease_released"] = lease.released
+        finally:
+            with output.open("x") as stream:
+                json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
+                stream.write("\n")
+
+
+if __name__ == "__main__":
+    main()

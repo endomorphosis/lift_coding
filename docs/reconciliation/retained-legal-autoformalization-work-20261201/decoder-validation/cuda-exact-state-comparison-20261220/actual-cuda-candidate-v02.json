@@ -1,0 +1,191 @@
+{
+  "allocator": {
+    "admission": true,
+    "allocated_bytes": 0,
+    "allocator_fraction": 0.008217590861942662,
+    "allocator_fraction_set": true,
+    "budget_bytes": 1073741824,
+    "cuda_version": "13.0",
+    "device": 0,
+    "device_name": "NVIDIA GB10",
+    "free_bytes": 31580364800,
+    "headroom_ok": true,
+    "host_global_gpu_reservation": false,
+    "observed_at": 1797753062.663562,
+    "other_cuda_allocators_limited": false,
+    "required_free_bytes": 3221225472,
+    "reserved_bytes": 0,
+    "safety_bytes": 2147483648,
+    "scope": "resident_worker_pytorch_allocator_and_observed_device_memory",
+    "torch_version": "2.13.0+cu130",
+    "total_bytes": 130663821312
+  },
+  "cases": {
+    "torch.bfloat16/aliased-nan": {
+      "copied_bytes": 16,
+      "cuda_tensor_copies": 2,
+      "result": false
+    },
+    "torch.bfloat16/changed": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.bfloat16/cross-chunk-equal": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.bfloat16/empty": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.bfloat16/equal": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.bfloat16/last-chunk-same-nan-bytes": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.bfloat16/last-chunk-signed-zero": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.bfloat16/mixed-device": {
+      "copied_bytes": 8,
+      "cuda_tensor_copies": 1,
+      "result": true
+    },
+    "torch.bfloat16/negative-view": {
+      "copied_bytes": 16,
+      "cuda_tensor_copies": 2,
+      "result": true
+    },
+    "torch.bfloat16/noncontiguous": {
+      "copied_bytes": 16,
+      "cuda_tensor_copies": 2,
+      "result": true
+    },
+    "torch.bfloat16/same-nan-bytes": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.bfloat16/scalar": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.bfloat16/signed-zero": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.float32/aliased-nan": {
+      "copied_bytes": 32,
+      "cuda_tensor_copies": 2,
+      "result": false
+    },
+    "torch.float32/changed": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.float32/cross-chunk-equal": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.float32/empty": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.float32/equal": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.float32/last-chunk-same-nan-bytes": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.float32/last-chunk-signed-zero": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.float32/mixed-device": {
+      "copied_bytes": 16,
+      "cuda_tensor_copies": 1,
+      "result": true
+    },
+    "torch.float32/negative-view": {
+      "copied_bytes": 32,
+      "cuda_tensor_copies": 2,
+      "result": true
+    },
+    "torch.float32/noncontiguous": {
+      "copied_bytes": 32,
+      "cuda_tensor_copies": 2,
+      "result": true
+    },
+    "torch.float32/same-nan-bytes": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    },
+    "torch.float32/scalar": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": true
+    },
+    "torch.float32/signed-zero": {
+      "copied_bytes": 0,
+      "cuda_tensor_copies": 0,
+      "result": false
+    }
+  },
+  "device_budget_closed": true,
+  "lease": {
+    "acquired_at": 1797753062.2865057,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 1024,
+    "lane": "snapshot_evaluation",
+    "lease_id": "a482a5bf1dc64a7594e92b9b60ff6754",
+    "memory_mb": 4096,
+    "owner_pid": 3798764,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": true,
+    "unified_memory_mb": 5120,
+    "wait_seconds": 1.983949914574623e-06
+  },
+  "lease_released": true,
+  "live_cuda_bytes_after_cleanup": 0,
+  "mode": "candidate",
+  "peak_allocated_cuda_bytes": 16781312,
+  "source_sha256": "b613c27e80ce360e7be4731e10a810c1a40116151c94a3d37052dd6292523060",
+  "status": "passed",
+  "timings": {
+    "torch.bfloat16": {
+      "comparisons": 40,
+      "values_per_tensor": 1048576,
+      "wall_seconds": 0.002083163009956479
+    },
+    "torch.float32": {
+      "comparisons": 40,
+      "values_per_tensor": 1048576,
+      "wall_seconds": 0.002439327072352171
+    }
+  },
+  "torch": "2.13.0+cu130"
+}

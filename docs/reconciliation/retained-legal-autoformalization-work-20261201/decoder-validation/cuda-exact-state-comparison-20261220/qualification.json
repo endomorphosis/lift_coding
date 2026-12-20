@@ -1,0 +1,99 @@
+{
+  "adoption": "Candidate only. Checkpoint self-pins require an independently qualified successor fit or supported migration.",
+  "bounded_timing": {
+    "baseline": {
+      "torch.bfloat16": {
+        "comparisons": 40,
+        "values_per_tensor": 1048576,
+        "wall_seconds": 0.06847942201420665
+      },
+      "torch.float32": {
+        "comparisons": 40,
+        "values_per_tensor": 1048576,
+        "wall_seconds": 0.09129717107862234
+      }
+    },
+    "candidate": {
+      "torch.bfloat16": {
+        "comparisons": 40,
+        "values_per_tensor": 1048576,
+        "wall_seconds": 0.002083163009956479
+      },
+      "torch.float32": {
+        "comparisons": 40,
+        "values_per_tensor": 1048576,
+        "wall_seconds": 0.002439327072352171
+      }
+    }
+  },
+  "canonical_worker_changed": false,
+  "change": "compare independent same-device contiguous CUDA tensors in bounded blocks, retaining exact numeric and byte equality",
+  "cpu_failed_both": [
+    [
+      "tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker",
+      "test_readonly_epoch_refactor_mechanical_projection_is_exact_and_records_buffer_scope"
+    ],
+    [
+      "tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker",
+      "test_readonly_epoch_refactor_projection_refuses_other_numerics_or_cleanup[wrong_state_binding]"
+    ],
+    [
+      "tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker",
+      "test_readonly_epoch_refactor_projection_refuses_other_numerics_or_cleanup[model_attribute_binding]"
+    ]
+  ],
+  "cpu_passed_both": 26,
+  "cpu_setup_first_attempt": "pytest cache provider disabled while the existing conftest requires Config.cache",
+  "evidence": {
+    "actual-cuda-baseline-v02.json": {
+      "bytes": 4942,
+      "sha256": "8c7c2b08e80b4b8531c8603786129ca9f6517aacfa47cd45032ffdb2c5c9dc81"
+    },
+    "actual-cuda-baseline.json": {
+      "bytes": 4121,
+      "sha256": "e687db67a3550a6053acf4627e823b5819dbf391356744429bf696b2eb39e6f6"
+    },
+    "actual-cuda-candidate-v02.json": {
+      "bytes": 4899,
+      "sha256": "f65e2ed8796053e5c2faeef4fd6f809143ea08fa4382511cb31866a098df0079"
+    },
+    "actual-cuda-candidate.json": {
+      "bytes": 4118,
+      "sha256": "9063f655ee657c61d66b219ee6e29537a1fd322dffd59899550c3765974080c5"
+    },
+    "baseline-cpu-junit.xml.gz.DATA": {
+      "bytes": 1303,
+      "sha256": "8a4292e1ac49c94bba836f5ed191b0738e37cb49801bc95548d3df0618cb1bb8"
+    },
+    "candidate-cpu-junit.xml.gz.DATA": {
+      "bytes": 1301,
+      "sha256": "4bf9e052a3d437968c9e4c3ff19e2abdacb4fbb3fbb45c9a86e08d0812b9cc4c"
+    },
+    "candidate.patch.gz.DATA": {
+      "bytes": 737,
+      "sha256": "643aaa98b7dd16a7d135ef458be39c8d066fc3a92f5228dae55960a6737bf577"
+    },
+    "qualify-cuda-comparison-v02.py.DATA": {
+      "bytes": 6868,
+      "sha256": "ec19f33d0db813d67683c298df169ef5702f3ce258e0fe5fb813674ac0ba38f4"
+    },
+    "qualify-cuda-comparison.py.DATA": {
+      "bytes": 6233,
+      "sha256": "3d35a8a94367a00ad7e20a2352b8888b15a26e28cf3f51b3b12e0be109de4a7b"
+    }
+  },
+  "exact_cpu_owning_cases": 29,
+  "full_decoder_qualification": false,
+  "scope": "authored FP32 and BF16 tensor comparison on NVIDIA GB10, with no decoder weights loaded",
+  "source_candidate": {
+    "bytes": 721740,
+    "git_blob": "47c2b52b365218407bb525f799289d448a4a6799",
+    "sha256": "b613c27e80ce360e7be4731e10a810c1a40116151c94a3d37052dd6292523060"
+  },
+  "source_preimage": {
+    "bytes": 720238,
+    "git_blob": "324553cfd8d463d4e89a7109b4cd8197aaf4444e",
+    "sha256": "36cd86b05c79b0918871f95a10e182e76d4fe4a89fadc93a04388da07891c42a"
+  },
+  "unique_matching_cuda_cases": 26
+}
