@@ -1,0 +1,59 @@
+{
+  "architecture": "encoder_decoder",
+  "counts": {
+    "query": [
+      {
+        "row_id": "reviewed:fixture:lir02-archive-holdout/unit-1",
+        "source_tokens": 265,
+        "target_tokens": 917
+      },
+      {
+        "row_id": "reviewed:fixture:lir02-archive-holdout/unit-2",
+        "source_tokens": 268,
+        "target_tokens": 1070
+      },
+      {
+        "row_id": "reviewed:fixture:lir02-archive-holdout/unit-3",
+        "source_tokens": 301,
+        "target_tokens": 1319
+      }
+    ],
+    "train": [
+      {
+        "row_id": "reviewed:fixture:lir02-handoff/unit-1",
+        "source_tokens": 260,
+        "target_tokens": 895
+      },
+      {
+        "row_id": "reviewed:fixture:lir02-handoff/unit-2",
+        "source_tokens": 253,
+        "target_tokens": 1049
+      },
+      {
+        "row_id": "reviewed:fixture:lir02-handoff/unit-3",
+        "source_tokens": 298,
+        "target_tokens": 1300
+      }
+    ]
+  },
+  "fit_sha256": "43f4007a37e6eafa1b63adc5cf2aceaf9c3340590137c82ddb720aa98ff4ed9c",
+  "full_ir_restoration": true,
+  "gpu_used": false,
+  "join_sha256": "d6e300b3fad3baab4247691e9bfd39ebee3a24b0411af5054389408b206cef45",
+  "max_sequence_tokens": 4096,
+  "model_checkpoint_loaded": false,
+  "published_source_base": "bbbf9fc7ee70db3b31d720a0d90d717939dad5a2",
+  "recipe": "reviewed-local-source-context-shared-decoder-recipe/v1",
+  "same_root_checkpoint_tokenizer_contract": true,
+  "target_counts_only": true,
+  "targets_sent_to_gpu": false,
+  "tokenizer_contract": {
+    "bos_token_id": 257,
+    "eos_token_id": 0,
+    "pipeline_bytes": 786959,
+    "pipeline_kind": "huggingface_fast",
+    "pipeline_sha256": "8b1947ab54f55c1b964034b7b15337d9eb791bf56f250543879ec256459f70fe",
+    "schema": "reviewed-decoder-tokenizer-contract/v2",
+    "vocab_size": 53529
+  }
+}

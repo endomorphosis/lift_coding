@@ -1,0 +1,26 @@
+{
+  "comparison": "cpu safe decoded tensor and scalar state",
+  "model_checkpoint": {
+    "other_changes": 1,
+    "serialized_bytes_equal": false,
+    "tensors": 29,
+    "tensors_with_different_bytes": 0
+  },
+  "new_completed_fit": {
+    "bytes": 14069,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/qualified-fit-portable-v2/actual-v5-cuda-worker.json",
+    "sha256": "43f4007a37e6eafa1b63adc5cf2aceaf9c3340590137c82ddb720aa98ff4ed9c"
+  },
+  "old_completed_fit_audit": {
+    "bytes": 14844,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-764c-TGXloVrX/managed-v12-portable/completed-fit-output-audit.json",
+    "sha256": "dc7993ef22351b577056858503725238459b800626bcd3ad4751731c50b6c23a"
+  },
+  "optimizer_checkpoint": {
+    "other_changes": 1,
+    "serialized_bytes_equal": false,
+    "tensors": 80,
+    "tensors_with_different_bytes": 0
+  },
+  "same_profile": true
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/managed-v12-portable/run_compact_v12_packed_capacity_pinned.py", line 242, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/managed-v12-portable/run_compact_v12_packed_capacity_pinned.py", line 186, in main
+    evaluated=inference.run_reviewed_source_inference_cycle(dict(execution_mode='inference',
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py", line 3430, in run_reviewed_source_inference_cycle
+    server.poll()
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py", line 694, in poll
+    self._channel_current()
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py", line 539, in _channel_current
+    raise ReviewedParentCallbackDeadlineError("original parent callback deadline expired")
+ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_campaign_process.ReviewedParentCallbackDeadlineError: original parent callback deadline expired
