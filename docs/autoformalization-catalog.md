@@ -11,22 +11,24 @@ python3 -BIS scripts/autoformalization_catalog.py list hub/model/
 
 The columns give the registry name, file count, byte count and Hugging Face link at the recorded commit. The catalog in `docs/autoformalization-hub.json` records public readbacks from `Publicus/autoformalization-artifacts` and `Publicus/legal-ir-autoencoder`. It omits credentials, local paths and releases without public byte verification. The JSON and its companion digest travel together. Your trusted checkout or a separately trusted digest provides the reference for verification.
 
-The 20 December 2026 recovery snapshot has 106 dataset releases and 61 model releases. The 5,022 member records total 6,630,216,046 bytes across revisions. Some paths appear again in another release. A fresh anonymous download check verified all 5,005 earlier records and all 17 v9 records. The catalog SHA-256 for this snapshot is `480613b2dbc6a15c3ad167b65ca4dc8be73f942dc22138b751d6a2ecc3df14dc`.
+The 20 December 2026 recovery snapshot has 108 dataset releases and 65 model releases. The 5,167 member records total 6,756,301,557 bytes across revisions. Some paths appear again in another release. The previous 5,022 records are unchanged. The six additions have 145 anonymously verified files. The catalog SHA-256 is `747c21562bd8e3e59f0001abffd9c6143b3bc2e9dca17c2838e5df8097d6a201`.
+
+Use [the U.S. Code cohort checker](autoformalization-cohort.md) to recover the nine related releases for the paired decoder studies. It refuses historical split-v9 checkpoints for that selection.
 
 ## Restore offline and fetch only what you need
 
 ```sh
 python3 -BIS scripts/autoformalization_catalog.py restore --store ./recovered
 python3 -BIS scripts/autoformalization_versions.py --store ./recovered list hub/
-python3 -BIS scripts/autoformalization_catalog.py fetch hub/dataset/ipfs-uscode-training-cache-map-v9 ./recovered-files
-python3 -BIS scripts/autoformalization_catalog.py fetch hub/dataset/ipfs-uscode-training-cache-map-v9 ./recovered-files --verify-only
+python3 -BIS scripts/autoformalization_catalog.py fetch hub/dataset/ipfs-uscode-training-cache-map-v10 ./recovered-files
+python3 -BIS scripts/autoformalization_catalog.py fetch hub/dataset/ipfs-uscode-training-cache-map-v10 ./recovered-files --verify-only
 ```
 
 Restore recreates the public receipts byte for byte and registers missing names together in a local store. It leaves identical names in place and refuses conflicts. The catalog preserves the original snapshot and record IDs for comparison. A recovered store has its own history because the receipt paths have changed. Recover the private [version registry backup](autoformalization-versions.md) separately for agent history, recipe inputs and unpublished work.
 
 Fetch reads only the listed files at a specific commit. It checks the byte count, SHA-256 and Git blob ID for each member, including existing files. It saves verified files under `DIRECTORY/KIND/Publicus/REPOSITORY/COMMIT/` using their repository paths. Rerun after an interrupted download to reuse verified files. If an existing file fails verification, keep that copy for investigation and recover into a new directory. The last command works offline and fails if any member is missing. These commands never load a checkpoint or execute a downloaded program.
 
-The [v9 training map](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/2b861eb69ccf2ed84d475e1776dc2099e2d35ea8/experiments/20261220-ipfs-uscode-training-cache-map-v9) separates 1,130 fit, 196 development and 174 reserve positions within the training partition of two earlier experiments. Another 1,776 positions from those experiments are on hold. Preserve the recorded split when comparing jobs. Earlier scores belong to their original splits. Recovery verifies file identity. Legal interpretation, proof obligations and model quality need separate evidence.
+The [v10 training map](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/ef042279e26f82f4fd8ce1778c888df8850d3490/experiments/20261220-ipfs-uscode-training-cache-map-v10) separates 1,102 fit, 192 development and 170 reserve positions within TRAIN. Another 1,812 positions remain on hold. Versions before the outer XML section check remain available for historical reproduction. Recovery verifies file identity. Legal interpretation, proof obligations and model quality need separate evidence.
 
 ## Record a new public snapshot
 
