@@ -1,0 +1,578 @@
+{
+  "__init__.py": {
+    "bytes": 478,
+    "git_blob": "f193dac78f8856b9144978fe4ba0f07ffc6fe19c",
+    "sha256": "bd518ec0f37a0a5c4c0b35e7cf36504716a1fe4dbe4f0a803629a965a9fdeeb1",
+    "tracked_preimage": "f193dac78f8856b9144978fe4ba0f07ffc6fe19c"
+  },
+  "ipfs_datasets_py/__init__.py": {
+    "bytes": 56829,
+    "git_blob": "7d8b29b674206355ec12a84f69920a819338e43c",
+    "sha256": "f258f8eada774251feacd8e2ee2048efe56c89a8ee88efd50e4271ea41d43dc9",
+    "tracked_preimage": "7d8b29b674206355ec12a84f69920a819338e43c"
+  },
+  "ipfs_datasets_py/logic/__init__.py": {
+    "bytes": 4434,
+    "git_blob": "950f95b6c859021bbd76326adcf602bdd4d19482",
+    "sha256": "f25a9702ddc282092dbae1bc1731afdcc35576c10745487dccedaa531ccc9e79",
+    "tracked_preimage": "950f95b6c859021bbd76326adcf602bdd4d19482"
+  },
+  "ipfs_datasets_py/logic/backends/cache_protocol.py": {
+    "bytes": 47300,
+    "git_blob": "d191b5a5f3e38c2f226e2e6cc4b1b5c17326e2a8",
+    "sha256": "98361f77b5bc56bcdf37a92d5e8e75965fac8ad6a335c8358db4b24efb7fe883",
+    "tracked_preimage": "d191b5a5f3e38c2f226e2e6cc4b1b5c17326e2a8"
+  },
+  "ipfs_datasets_py/logic/backends/installers/isabelle_execution.py": {
+    "bytes": 16242,
+    "git_blob": "89c92732d46ecf232e3a99ec23d7b077a5dedde0",
+    "sha256": "d736659516f38dd05ba90ba018a7a2da2476cc9f917b3fab1df421967d729b43",
+    "tracked_preimage": "89c92732d46ecf232e3a99ec23d7b077a5dedde0"
+  },
+  "ipfs_datasets_py/logic/backends/installers/isabelle_preparation.py": {
+    "bytes": 14177,
+    "git_blob": "cb1a33f034010f276af6538486f99bc568521c25",
+    "sha256": "ce07230a8b77e328acb1c79676d0e82886b5c29384c1e0910a7f415d0d2a52c4",
+    "tracked_preimage": "cb1a33f034010f276af6538486f99bc568521c25"
+  },
+  "ipfs_datasets_py/logic/backends/installers/isabelle_profile.py": {
+    "bytes": 8165,
+    "git_blob": "9d7b4f777adf49e39c089d3df8ae9d61c12c62d1",
+    "sha256": "4bc9d652cb7cd9ac27a41727c26f893d312d3853e8d995399c4197064d5ffecc",
+    "tracked_preimage": "9d7b4f777adf49e39c089d3df8ae9d61c12c62d1"
+  },
+  "ipfs_datasets_py/logic/backends/kernel/isabelle.py": {
+    "bytes": 53029,
+    "git_blob": "c148cd4a9760ca6f34ec6a4bc8ca889ffe7275c7",
+    "sha256": "d7157123db3ac1e997e0edc957303fc56ba36d50fcb26dc564123f3c0f6d62bf",
+    "tracked_preimage": "c148cd4a9760ca6f34ec6a4bc8ca889ffe7275c7"
+  },
+  "ipfs_datasets_py/logic/backends/kernel/lean.py": {
+    "bytes": 138538,
+    "git_blob": "64a1202b66eefc06f35e50c3699b8e8459d0d72c",
+    "sha256": "07ddaae3be657399e21356052fc5d50172498d3dd8550c9b6b3e521e57e2a5e4",
+    "tracked_preimage": "64a1202b66eefc06f35e50c3699b8e8459d0d72c"
+  },
+  "ipfs_datasets_py/logic/backends/kernel/wasm.py": {
+    "bytes": 24933,
+    "git_blob": "452f7d2fa0d285ae213abdc4a7b9ea83875b8c1b",
+    "sha256": "49cfdbc0108b43d45ab9f567b4153f384985563b075f369b32e37f855252d6cc",
+    "tracked_preimage": "452f7d2fa0d285ae213abdc4a7b9ea83875b8c1b"
+  },
+  "ipfs_datasets_py/logic/backends/process.py": {
+    "bytes": 112616,
+    "git_blob": "e8d25cda774613aebda02ecdd92b0866072d6691",
+    "sha256": "d00cb88127417a8a598b4c526d2146f0975d116e0230448372a7c094151d1554",
+    "tracked_preimage": "e8d25cda774613aebda02ecdd92b0866072d6691"
+  },
+  "ipfs_datasets_py/logic/backends/resource_admission.py": {
+    "bytes": 23739,
+    "git_blob": "fcac5793806b822203c46f326ac130651bf2581e",
+    "sha256": "1db2fd446197b40e7fbafe2717fa43af5000171f49725c97555448135820fd5b",
+    "tracked_preimage": "fcac5793806b822203c46f326ac130651bf2581e"
+  },
+  "ipfs_datasets_py/logic/backends/results.py": {
+    "bytes": 27160,
+    "git_blob": "7ffdc5b4019faa80749df5fb0bb7d1f06379573f",
+    "sha256": "afda793472d3a6ba13f20bee13a992bfce68177388bdf338548157a5aa201458",
+    "tracked_preimage": "7ffdc5b4019faa80749df5fb0bb7d1f06379573f"
+  },
+  "ipfs_datasets_py/logic/common/__init__.py": {
+    "bytes": 2438,
+    "git_blob": "c06c400f28c7a07e5c0ce719a7e3d3227a3bef0f",
+    "sha256": "e574c74067e7059cc506b32c780bc0444de89c63b55dade3df00ae9fd563431e",
+    "tracked_preimage": "c06c400f28c7a07e5c0ce719a7e3d3227a3bef0f"
+  },
+  "ipfs_datasets_py/logic/common/bounded_cache.py": {
+    "bytes": 6656,
+    "git_blob": "9d37b6c2c22299cc433b565e2ff5148808f9790e",
+    "sha256": "29a450b5fc08c5577964774035717dc5d7be85c159cfd502fba5252c4ec9c9fa",
+    "tracked_preimage": "9d37b6c2c22299cc433b565e2ff5148808f9790e"
+  },
+  "ipfs_datasets_py/logic/common/converters.py": {
+    "bytes": 13962,
+    "git_blob": "f2ed787161b6303057d125c3149cb1df5f4b8c9b",
+    "sha256": "f530c453775f2c1a4a2f8a26aa647df1f725be109078df258288eab33a427fde",
+    "tracked_preimage": "f2ed787161b6303057d125c3149cb1df5f4b8c9b"
+  },
+  "ipfs_datasets_py/logic/common/errors.py": {
+    "bytes": 2268,
+    "git_blob": "c84a797f91f8a512178527e66ddc7bdfe06b4948",
+    "sha256": "10d21acd8d0fd6049297a1b36d10db1fcc09146095f1dabfe5a686b887f4b8cf",
+    "tracked_preimage": "c84a797f91f8a512178527e66ddc7bdfe06b4948"
+  },
+  "ipfs_datasets_py/logic/common/feature_detection.py": {
+    "bytes": 4875,
+    "git_blob": "227753dce0379026054a44604ac65361f7108031",
+    "sha256": "a285d84f9b13ee3c2c54023e07ccf9da94ce93e6736362c1881421db9e509d76",
+    "tracked_preimage": "227753dce0379026054a44604ac65361f7108031"
+  },
+  "ipfs_datasets_py/logic/common/proof_cache.py": {
+    "bytes": 170245,
+    "git_blob": "9015a3324086843253893cabcc5787b788580134",
+    "sha256": "778370808ed5d915de50df940182aca4413a8643b277c533b0c8bc6983238d09",
+    "tracked_preimage": "9015a3324086843253893cabcc5787b788580134"
+  },
+  "ipfs_datasets_py/logic/common/utility_monitor.py": {
+    "bytes": 6398,
+    "git_blob": "bbb296dcc09ca863536e40a7503a061fdc4f6c50",
+    "sha256": "ef23631a622dfd555cefcdf69793e78a7c64a115c7451aea4dfff5389b014985",
+    "tracked_preimage": "bbb296dcc09ca863536e40a7503a061fdc4f6c50"
+  },
+  "ipfs_datasets_py/logic/common/validators.py": {
+    "bytes": 8374,
+    "git_blob": "121b08d093b79f6dc2298b5fa799e7b15b2e682a",
+    "sha256": "e58dbba7d3f346545e2ff572928ed9c7bb9adc71b20e8cc8dc816a7fc060e0c7",
+    "tracked_preimage": "121b08d093b79f6dc2298b5fa799e7b15b2e682a"
+  },
+  "ipfs_datasets_py/logic/external_provers/__init__.py": {
+    "bytes": 6564,
+    "git_blob": "c976c7f1c97df45e7c23817a50b55faaa8b208d6",
+    "sha256": "3b35170a3a81dcc45a762fafdd9db6cc6a223cd96e4361338c47c78f0703298e",
+    "tracked_preimage": "c976c7f1c97df45e7c23817a50b55faaa8b208d6"
+  },
+  "ipfs_datasets_py/logic/external_provers/deterministic_router.py": {
+    "bytes": 6626,
+    "git_blob": "18fa1fc2f990c3b4a5520fa93dde3471da2e3e39",
+    "sha256": "e2e46a43722048394f5ce9dc901dd6da2f2fc9c0bbc0008b53e41c964a28cbda",
+    "tracked_preimage": "18fa1fc2f990c3b4a5520fa93dde3471da2e3e39"
+  },
+  "ipfs_datasets_py/logic/external_provers/formula_analyzer.py": {
+    "bytes": 26768,
+    "git_blob": "b27b6c8740d7d152b0b0c68f8c6f9e976def1d26",
+    "sha256": "e3eef67bba868310c6622892c3dd091ee442241049ddc1b7f477879e0e65ba00",
+    "tracked_preimage": "b27b6c8740d7d152b0b0c68f8c6f9e976def1d26"
+  },
+  "ipfs_datasets_py/logic/external_provers/interactive/__init__.py": {
+    "bytes": 249,
+    "git_blob": "67619a7a4b6d8942d692eb82f3317473849dbaec",
+    "sha256": "0c68e8ff21db27cf87d49ef41ce981c563486d499826f4876c1266e05769f4cc",
+    "tracked_preimage": "67619a7a4b6d8942d692eb82f3317473849dbaec"
+  },
+  "ipfs_datasets_py/logic/external_provers/interactive/coq_prover_bridge.py": {
+    "bytes": 14094,
+    "git_blob": "e09690f8288f146d401e2a6062975013bc2ade98",
+    "sha256": "aec2c8fbcc906fface28c11719fa9474916afffb0e0ed747081d4d2247fba586",
+    "tracked_preimage": "e09690f8288f146d401e2a6062975013bc2ade98"
+  },
+  "ipfs_datasets_py/logic/external_provers/interactive/lean_prover_bridge.py": {
+    "bytes": 14210,
+    "git_blob": "99160f781f7605e098201ee9a54964fba4e3018a",
+    "sha256": "a395de8c036764429dfe6dc12745624c9ec3c22a28534c0ed8ccf1060e5d5a40",
+    "tracked_preimage": "99160f781f7605e098201ee9a54964fba4e3018a"
+  },
+  "ipfs_datasets_py/logic/external_provers/isabelle_runtime.py": {
+    "bytes": 1801,
+    "git_blob": "6cc5eb37dfb302c03d1c9a9e9da4ab1c3e694d8a",
+    "sha256": "2aba421e5793e56df615987054ebb9b99f5136c44631eda859853213c91e16a7",
+    "tracked_preimage": "6cc5eb37dfb302c03d1c9a9e9da4ab1c3e694d8a"
+  },
+  "ipfs_datasets_py/logic/external_provers/lazy_installer.py": {
+    "bytes": 71761,
+    "git_blob": "5809d2e9519c8e41831f552a70329fc3de246454",
+    "sha256": "2d6ae631cabdb5b206df815ebdb519e397171760de9f6dc52585048dfddd7837",
+    "tracked_preimage": "5809d2e9519c8e41831f552a70329fc3de246454"
+  },
+  "ipfs_datasets_py/logic/external_provers/prover_router.py": {
+    "bytes": 48048,
+    "git_blob": "9ab8eb54f17cc24b097c9468f52ef302cb351d2f",
+    "sha256": "cc4048edefd664f3d8c1392fe3400c9059caf353f04b96d42d4f5b21edca9b9d",
+    "tracked_preimage": "9ab8eb54f17cc24b097c9468f52ef302cb351d2f"
+  },
+  "ipfs_datasets_py/logic/external_provers/smt/__init__.py": {
+    "bytes": 274,
+    "git_blob": "ba582a52ea7edd43fdc583cb1451a02758549552",
+    "sha256": "1fda00d8cf473e2376a60d3ac60c2b5966e72d510b8c0097cee762cf90ae790e",
+    "tracked_preimage": "ba582a52ea7edd43fdc583cb1451a02758549552"
+  },
+  "ipfs_datasets_py/logic/external_provers/smt/cvc5_prover_bridge.py": {
+    "bytes": 19263,
+    "git_blob": "1152d7b11eb0c3948cace5835ccb4ae3be639846",
+    "sha256": "754230f095393fb63bf4df79d5a9d9868f06c30a05e616c6538c31eca4dcc964",
+    "tracked_preimage": "1152d7b11eb0c3948cace5835ccb4ae3be639846"
+  },
+  "ipfs_datasets_py/logic/external_provers/smt/z3_prover_bridge.py": {
+    "bytes": 19836,
+    "git_blob": "57eb331575b22b00d67965aa65f6b9c1abc57585",
+    "sha256": "36be1c8349ef7c821ae4af3141625175db4e1fb51f7dbc50d889f59d70f22afa",
+    "tracked_preimage": "57eb331575b22b00d67965aa65f6b9c1abc57585"
+  },
+  "ipfs_datasets_py/logic/families/models.py": {
+    "bytes": 36277,
+    "git_blob": "053af9eaf293ba268c2dc8155844f2e3dc5355ce",
+    "sha256": "1a92305ef498812e3757147179907d4ddf4a4518371034fc2363922d5d5fed3f",
+    "tracked_preimage": "053af9eaf293ba268c2dc8155844f2e3dc5355ce"
+  },
+  "ipfs_datasets_py/logic/hammers/__init__.py": {
+    "bytes": 17135,
+    "git_blob": "698f5755806fa4c2347f28e8e5146bac67528533",
+    "sha256": "915318c85c85ab62c3ed1307f23598a4d837ae9abe4b714fe3d25e3f7080d9c0",
+    "tracked_preimage": "698f5755806fa4c2347f28e8e5146bac67528533"
+  },
+  "ipfs_datasets_py/logic/hammers/corpus.py": {
+    "bytes": 36242,
+    "git_blob": "b7e465729006a1223aa21496e4f29ebee9c0f444",
+    "sha256": "cb0abbba45e927e4f2cb96698ad9511165ec27da7a91615312060a677f0a6457",
+    "tracked_preimage": "b7e465729006a1223aa21496e4f29ebee9c0f444"
+  },
+  "ipfs_datasets_py/logic/hammers/fallbacks.py": {
+    "bytes": 63615,
+    "git_blob": "e1dec69aaf2c54536830c086675ea6460f7a5c2d",
+    "sha256": "8a777b664f670ecca86eb39d004e46cdf2bf8e6058febd9d375aaa33067d16ca",
+    "tracked_preimage": "e1dec69aaf2c54536830c086675ea6460f7a5c2d"
+  },
+  "ipfs_datasets_py/logic/hammers/frontends/__init__.py": {
+    "bytes": 2942,
+    "git_blob": "ef99160ffe2d064a9449e34b0f92cb349e6faf9c",
+    "sha256": "728f609f5893cd55b2e98dd1b86323c5540d95015ceb2bec4381e94c68147a75",
+    "tracked_preimage": "ef99160ffe2d064a9449e34b0f92cb349e6faf9c"
+  },
+  "ipfs_datasets_py/logic/hammers/frontends/base.py": {
+    "bytes": 24125,
+    "git_blob": "985697bfdf58c82bed08602a81f9355d0b113dec",
+    "sha256": "de66a0a2348455c63a52a9029ef1da3aab33ff726a62ef02032fa5d244ff5c07",
+    "tracked_preimage": "985697bfdf58c82bed08602a81f9355d0b113dec"
+  },
+  "ipfs_datasets_py/logic/hammers/frontends/coq.py": {
+    "bytes": 11010,
+    "git_blob": "70e40fd75ccb54d104d6f3dd92b11891efb12d17",
+    "sha256": "3c5d0f7d40890d138e6552aa751b2dd5a2ed47d06d1123c12358daaf0b38610c",
+    "tracked_preimage": "70e40fd75ccb54d104d6f3dd92b11891efb12d17"
+  },
+  "ipfs_datasets_py/logic/hammers/frontends/isabelle.py": {
+    "bytes": 13700,
+    "git_blob": "34ffa716d065daf0379c00c271294185c6e08bef",
+    "sha256": "a40236582fe181f690ba841aeffea7b664a100d143017e487e7b13142770580a",
+    "tracked_preimage": "34ffa716d065daf0379c00c271294185c6e08bef"
+  },
+  "ipfs_datasets_py/logic/hammers/frontends/lean.py": {
+    "bytes": 12403,
+    "git_blob": "589ff99254f5a8207e099bfabea27887d0462bc6",
+    "sha256": "bf9b85389a8616424db741fd49d2951a2565a2d47ddfb39a3d856851162b6325",
+    "tracked_preimage": "589ff99254f5a8207e099bfabea27887d0462bc6"
+  },
+  "ipfs_datasets_py/logic/hammers/learned_selector.py": {
+    "bytes": 54361,
+    "git_blob": "ace2b77fd7773b44211f1ae3f7c17389a7415c9f",
+    "sha256": "a2f47a93b81452e8c17cbbb38bae972197fd9b0ac9ea7a908149eb23d09fe1d6",
+    "tracked_preimage": "ace2b77fd7773b44211f1ae3f7c17389a7415c9f"
+  },
+  "ipfs_datasets_py/logic/hammers/models.py": {
+    "bytes": 55431,
+    "git_blob": "6317e7f0f2a1708a572c435d100d6ba0a3c532e1",
+    "sha256": "fa73245e1091f3c6d8a13eee0e6d11876d76c2db944228188f6e21474e79736c",
+    "tracked_preimage": "6317e7f0f2a1708a572c435d100d6ba0a3c532e1"
+  },
+  "ipfs_datasets_py/logic/hammers/policy.py": {
+    "bytes": 21665,
+    "git_blob": "b01a6977f3c80696d1df99ceaee50dbbf7634754",
+    "sha256": "bbebb2b8c93f4f22b0726b51f062cf13ed29576f0854cb18cf54d96c453589a1",
+    "tracked_preimage": "b01a6977f3c80696d1df99ceaee50dbbf7634754"
+  },
+  "ipfs_datasets_py/logic/hammers/portfolio.py": {
+    "bytes": 45263,
+    "git_blob": "c967a8bfc6e913c6a371079eee2feb1aad15dd13",
+    "sha256": "4305d6f9f36c80960f8122907e86b6571ed036b05be211bc54b2e212d765b979",
+    "tracked_preimage": "c967a8bfc6e913c6a371079eee2feb1aad15dd13"
+  },
+  "ipfs_datasets_py/logic/hammers/premise_selection.py": {
+    "bytes": 41069,
+    "git_blob": "74aa7d7f4e2ba7902a8fe89f77e8bebeb2c6d19c",
+    "sha256": "ab84a3d42d376aa097313dda48ee37029a36855c4f181213db3fb94626ed0ab3",
+    "tracked_preimage": "74aa7d7f4e2ba7902a8fe89f77e8bebeb2c6d19c"
+  },
+  "ipfs_datasets_py/logic/hammers/process_lifecycle.py": {
+    "bytes": 38705,
+    "git_blob": "e007c4c68ed0c30823ca863ad03b5b321f61fa46",
+    "sha256": "1a3ceda014515e8fd82d8a821dad26313fdd8761c948c05174d32bed18e90234",
+    "tracked_preimage": "e007c4c68ed0c30823ca863ad03b5b321f61fa46"
+  },
+  "ipfs_datasets_py/logic/hammers/proof_cache.py": {
+    "bytes": 33626,
+    "git_blob": "b9e12928c6ca2a18050f8a49e44b5ecc9766564f",
+    "sha256": "66060c69605cb463c0d08b85337f75452f8c33feb40162095ab0cf07d90a2166",
+    "tracked_preimage": "b9e12928c6ca2a18050f8a49e44b5ecc9766564f"
+  },
+  "ipfs_datasets_py/logic/hammers/provenance.py": {
+    "bytes": 51394,
+    "git_blob": "28eca60c4beefd7b2d84e7dc6545cb79867e16c8",
+    "sha256": "1ff7640f131dadf803dfae4b49582afe1b41ab826ffcd5c21aa9139e67563dd2",
+    "tracked_preimage": "28eca60c4beefd7b2d84e7dc6545cb79867e16c8"
+  },
+  "ipfs_datasets_py/logic/hammers/receipts.py": {
+    "bytes": 41508,
+    "git_blob": "d0561073051acb13fae77f2aa11082b8f6698d24",
+    "sha256": "3ab3dbca22230ff477fe4de42c3fa414776d2615b22373bd86d370bbb05de3d8",
+    "tracked_preimage": "d0561073051acb13fae77f2aa11082b8f6698d24"
+  },
+  "ipfs_datasets_py/logic/hammers/reconstruction.py": {
+    "bytes": 29038,
+    "git_blob": "9786061b2464d4074ea6f3a7637e94b07fe5eaf0",
+    "sha256": "69e83bd38abda4c717e90c83042475acf4d4320c9246c082c8c7a8346dd066ae",
+    "tracked_preimage": "9786061b2464d4074ea6f3a7637e94b07fe5eaf0"
+  },
+  "ipfs_datasets_py/logic/hammers/reconstructors/__init__.py": {
+    "bytes": 2924,
+    "git_blob": "1465678f75b54b9033e0ba80deae77b86bb78434",
+    "sha256": "92caaa9bcbdadaaf04b7685297c1fd01a1b8aa4d98e9369a2e8a3c977301ff61",
+    "tracked_preimage": "1465678f75b54b9033e0ba80deae77b86bb78434"
+  },
+  "ipfs_datasets_py/logic/hammers/reconstructors/coq.py": {
+    "bytes": 11991,
+    "git_blob": "64c2928ed7cddbd7289e6620b132a1b5ca858587",
+    "sha256": "168912cad9cee9397f7d784129e8fae1f00be620e7597a0a67dbd078ff8e7685",
+    "tracked_preimage": "64c2928ed7cddbd7289e6620b132a1b5ca858587"
+  },
+  "ipfs_datasets_py/logic/hammers/reconstructors/isabelle.py": {
+    "bytes": 14887,
+    "git_blob": "034ad4a857ab8ec43a8733d22fe20578ee278164",
+    "sha256": "a1c82f25ba6acfcdf45bbaba22565cd6c0209941a358cb1cb12be9c6778ae495",
+    "tracked_preimage": "034ad4a857ab8ec43a8733d22fe20578ee278164"
+  },
+  "ipfs_datasets_py/logic/hammers/reconstructors/lean.py": {
+    "bytes": 12336,
+    "git_blob": "f4ed35681584dbd471da39a1b42f069d36f16ca6",
+    "sha256": "f12479d03345f394801edeabeb0d0b94b45a7d0a26f96bd66dd73497a2aaf256",
+    "tracked_preimage": "f4ed35681584dbd471da39a1b42f069d36f16ca6"
+  },
+  "ipfs_datasets_py/logic/hammers/smtlib.py": {
+    "bytes": 15873,
+    "git_blob": "a96477c1300fcdbca965ebafc1efa6c79e8f3e51",
+    "sha256": "c51e5cd1c91dbb8a37b9811009028b28b4bac0a16b8edcf563c0ac663a2c460f",
+    "tracked_preimage": "a96477c1300fcdbca965ebafc1efa6c79e8f3e51"
+  },
+  "ipfs_datasets_py/logic/hammers/tptp.py": {
+    "bytes": 20233,
+    "git_blob": "feaa45b2608aa3b54cb9a712b02fb21dac632ee6",
+    "sha256": "eca360a242c680e6fc65dd2a3e8fe7d773f3f986530758b6d2d20aa3e3648a83",
+    "tracked_preimage": "feaa45b2608aa3b54cb9a712b02fb21dac632ee6"
+  },
+  "ipfs_datasets_py/logic/hammers/translation.py": {
+    "bytes": 49139,
+    "git_blob": "5656fc71afb5c08e7816891d0782057d44db9d4f",
+    "sha256": "681e71953840b1ed0cb2880f40b7fbe360c6f523ceb542d5271d7e7d5f698996",
+    "tracked_preimage": "5656fc71afb5c08e7816891d0782057d44db9d4f"
+  },
+  "ipfs_datasets_py/logic/integration/__init__.py": {
+    "bytes": 14312,
+    "git_blob": "2b1d3116c4db56d0c4c17dc2c7b364c574afd8f9",
+    "sha256": "11c1b240f9c1fb53653322c57f9150847ac62c43491da61b5dede542b4cc9b41",
+    "tracked_preimage": "2b1d3116c4db56d0c4c17dc2c7b364c574afd8f9"
+  },
+  "ipfs_datasets_py/logic/integration/reasoning/__init__.py": {
+    "bytes": 48019,
+    "git_blob": "0d9ec25dea3f61c647ffa68eefc1676d1a5b5f1c",
+    "sha256": "40610ac00bd3b1d123a4bf5aa7dfd08d2164aa859130c1f72b625471accfce2e",
+    "tracked_preimage": "0d9ec25dea3f61c647ffa68eefc1676d1a5b5f1c"
+  },
+  "ipfs_datasets_py/logic/integration/reasoning/hammer.py": {
+    "bytes": 45715,
+    "git_blob": "5ccada2606808c528d5033c87eba4976efa8be37",
+    "sha256": "6e5d11ad08d01dc3bb32edcb8edbac225130197b3144435c1bbb1a8fa4779114",
+    "tracked_preimage": "5ccada2606808c528d5033c87eba4976efa8be37"
+  },
+  "ipfs_datasets_py/logic/integration/reasoning/legal_ir_premise_security.py": {
+    "bytes": 29576,
+    "git_blob": "463b73a05d61dd61058c17381d4dae1db8d53fa4",
+    "sha256": "6d5650b7b0e112a16171a43637d80886eff643255b41516ba0ce52d5dc54df06",
+    "tracked_preimage": "463b73a05d61dd61058c17381d4dae1db8d53fa4"
+  },
+  "ipfs_datasets_py/logic/ir_core/__init__.py": {
+    "bytes": 6942,
+    "git_blob": "71c13cae5d6ffc38d9b1ec4bee8ee90b255b3d0a",
+    "sha256": "4c0070482e009dd7cb9875e91124d48683da37d53f691cccb306ec50f23c946c",
+    "tracked_preimage": "71c13cae5d6ffc38d9b1ec4bee8ee90b255b3d0a"
+  },
+  "ipfs_datasets_py/logic/ir_core/claims.py": {
+    "bytes": 16193,
+    "git_blob": "65e3bef500676a3e3dad51b536ea4afa2fe658f5",
+    "sha256": "8596a23410f17cd7dd93c18759cefb41845e57c78ad7208ba17750d3446976da",
+    "tracked_preimage": "65e3bef500676a3e3dad51b536ea4afa2fe658f5"
+  },
+  "ipfs_datasets_py/logic/ir_core/protocols.py": {
+    "bytes": 59946,
+    "git_blob": "a4196473f36b84dda31a7d326a5a10d7e5281a7a",
+    "sha256": "573c6d1f133af157ec5ad0b613a008689f84a815dbb097142f97f65aa052dbe7",
+    "tracked_preimage": "a4196473f36b84dda31a7d326a5a10d7e5281a7a"
+  },
+  "ipfs_datasets_py/logic/modal/__init__.py": {
+    "bytes": 39307,
+    "git_blob": "8b11e32e76c751829fac4fe3c1aeed21cdf907f4",
+    "sha256": "182318acdd315f7a9803465ffeb644db962b1f738257cad80c778b6904f7e199",
+    "tracked_preimage": "8b11e32e76c751829fac4fe3c1aeed21cdf907f4"
+  },
+  "ipfs_datasets_py/logic/modal/lean_runtime.py": {
+    "bytes": 3656,
+    "git_blob": "6c98370c491430e6812e97c8ff473fc483b2da6f",
+    "sha256": "4c660537439a6780eda9ef08f0c2e3f79f6a100843c295116c050f3e7d0b1d6e",
+    "tracked_preimage": "6c98370c491430e6812e97c8ff473fc483b2da6f"
+  },
+  "ipfs_datasets_py/optimizers/__init__.py": {
+    "bytes": 957,
+    "git_blob": "7ba70fc5215c797c6b3be4f27ca0c74c6d705491",
+    "sha256": "a12bab3724da07be67b447719ace42fc1f480cb5635581f320a99a372f02f450",
+    "tracked_preimage": "7ba70fc5215c797c6b3be4f27ca0c74c6d705491"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/__init__.py": {
+    "bytes": 69336,
+    "git_blob": "ba048421b90e32e87300c10b13e199da350b6207",
+    "sha256": "9d693fa576f00dc36899faad75ef3044c437e2bfec5c62306f7031236725bb0e",
+    "tracked_preimage": "ba048421b90e32e87300c10b13e199da350b6207"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py": {
+    "bytes": 78392,
+    "git_blob": "b6828348000d7f8d8e29c2468f85221ed5ad1cf6",
+    "sha256": "04c83ec2c15bedd2b2b69f2f62d0a62f14549a1a995cb4bd3032c37d3f4f3069",
+    "tracked_preimage": "b6828348000d7f8d8e29c2468f85221ed5ad1cf6"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": {
+    "bytes": 76288,
+    "git_blob": "d55dc89a5c8b4c8ad2157b366825683e09a77eb4",
+    "sha256": "f3184c874fc894966c0cebf0274b3c3a9ff3289424f1aded056234385254d50e",
+    "tracked_preimage": "5df80db3bee71769eac0ac0e200d202a9780f3d5"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_family_evaluator.py": {
+    "bytes": 42137,
+    "git_blob": "53d7123051e1a1b9737edeb8928dfe57a579286c",
+    "sha256": "3b6cd3a6fade78fed275a478f010329e5d030a250b914c4b46ab0f0d77b9d5ab",
+    "tracked_preimage": "53d7123051e1a1b9737edeb8928dfe57a579286c"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py": {
+    "bytes": 224723,
+    "git_blob": "7eb360c4c3a7925963df1e8eeb8ac581696043c3",
+    "sha256": "5daf91c1aba66575714b6a7881a874532205e6565e70cf998cbdb892545e6e7d",
+    "tracked_preimage": "7eb360c4c3a7925963df1e8eeb8ac581696043c3"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_resource_safety.py": {
+    "bytes": 15543,
+    "git_blob": "ab690a0e50ac4fd66037d3281eb4a859af4806ff",
+    "sha256": "3655923785cb99409171caaba8c523354f03dbe8d82b6deb45a7b46db8394633",
+    "tracked_preimage": "ab690a0e50ac4fd66037d3281eb4a859af4806ff"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py": {
+    "bytes": 151350,
+    "git_blob": "54dc1effc87deb3fba782f1b9df4db460ffb4f1a",
+    "sha256": "7a0dac2d13b4be7775e278054e1a57808f5629d3c58952164b91514e6e2ae2d3",
+    "tracked_preimage": "54dc1effc87deb3fba782f1b9df4db460ffb4f1a"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/runtime_telemetry.py": {
+    "bytes": 53075,
+    "git_blob": "f9f476b8af6dafab5606c349cfb30546c0ba7a29",
+    "sha256": "542f705867b93fcb138a117e1f5c97a144ad6635dc92c37bc5034eee5065ef63",
+    "tracked_preimage": "f9f476b8af6dafab5606c349cfb30546c0ba7a29"
+  },
+  "ipfs_datasets_py/optimizers/logic_theorem_optimizer/snapshot_evaluator.py": {
+    "bytes": 40251,
+    "git_blob": "86bc510ca0b001c1181828a7b9a590c0701b7b62",
+    "sha256": "da401b3a22810c47e29fb69c246ca0110baffbe72b947f18a0dea7a0889ab0b7",
+    "tracked_preimage": "86bc510ca0b001c1181828a7b9a590c0701b7b62"
+  },
+  "ipfs_datasets_py/router_deps.py": {
+    "bytes": 5845,
+    "git_blob": "906a415bac365db7ba03b2be71f1086edb0fd926",
+    "sha256": "56f66dfff183d9d0ee7977a314c49adbaa181e6fe0087c8f1c581a7d2973bf4c",
+    "tracked_preimage": "906a415bac365db7ba03b2be71f1086edb0fd926"
+  },
+  "ipfs_datasets_py/utils/__init__.py": {
+    "bytes": 175,
+    "git_blob": "dd98bbea10f2938d6f040b8aa5c4377bbb14beb9",
+    "sha256": "78f4cd7f8e14b4fff482c0c91ada5c49f8b9edf707bffd9cd58840b5503e66c2",
+    "tracked_preimage": "dd98bbea10f2938d6f040b8aa5c4377bbb14beb9"
+  },
+  "ipfs_datasets_py/utils/cid_utils.py": {
+    "bytes": 6818,
+    "git_blob": "435da51f7b32e39aa0e54b86050ac4f7fd7e1a9c",
+    "sha256": "65107d5699b6db346896f68168d5906fd134bbe70f77ee13ad33dc46ef20a60e",
+    "tracked_preimage": "435da51f7b32e39aa0e54b86050ac4f7fd7e1a9c"
+  },
+  "scripts/__init__.py": {
+    "bytes": 46,
+    "git_blob": "1a6fca188f499bab4a2052a55378010c7f4ef010",
+    "sha256": "8bae0240c318680619db09765fadb6f8159d857d1ade30d030148a24da0c585e",
+    "tracked_preimage": "1a6fca188f499bab4a2052a55378010c7f4ef010"
+  },
+  "scripts/ops/__init__.py": {
+    "bytes": 35,
+    "git_blob": "c55c75721201d05997c5242b4f6f69e58641ed74",
+    "sha256": "4c9d3c43d6e3f9cf1ef247346a713679a5a93f3c4c47345ad8e2780983132a5a",
+    "tracked_preimage": "c55c75721201d05997c5242b4f6f69e58641ed74"
+  },
+  "scripts/ops/legal_ir/__init__.py": {
+    "bytes": 36,
+    "git_blob": "d6334f618199bf20a3eb354f4a888cd05f1d4147",
+    "sha256": "f01f69ade8a699c97cfcad8ba04a79fab4b219f4ac39e3b5a47b0d4a8a4426c5",
+    "tracked_preimage": "d6334f618199bf20a3eb354f4a888cd05f1d4147"
+  },
+  "scripts/ops/legal_ir/hammer_leanstral_rollout_gate.py": {
+    "bytes": 236269,
+    "git_blob": "59b64edff0799d3057fc40d26b15f70490657248",
+    "sha256": "37b04cc8f30303d6626b41fe49b861ad86ec3407a784c31f9625380b3b4e153a",
+    "tracked_preimage": "59b64edff0799d3057fc40d26b15f70490657248"
+  },
+  "tests/__init__.py": {
+    "bytes": 20,
+    "git_blob": "ae78246ec23f342d440481a9b77b868c14d26463",
+    "sha256": "89588b0c2be9d872060e78aa68ccf95f94ca27ea6bcb79a43509d66c296c73ce",
+    "tracked_preimage": "ae78246ec23f342d440481a9b77b868c14d26463"
+  },
+  "tests/conftest.py": {
+    "bytes": 20716,
+    "git_blob": "feac04dd85490c131e0bf8b132f0b221d7446de4",
+    "sha256": "0a255dc653799cb980d7edbb1d7b2e3c8f0d81b091d4986aa712e1e8e12b7f10",
+    "tracked_preimage": "feac04dd85490c131e0bf8b132f0b221d7446de4"
+  },
+  "tests/fixtures/legal_ir/external_expert_benchmark.jsonl": {
+    "bytes": 5763,
+    "git_blob": "03c13bdb014e25448fbcb4344ba71504b15622b4",
+    "sha256": "fb9a76552e2b938369d93d73a2a25aa76a963101cac96fd487a246bc43c54971",
+    "tracked_preimage": "03c13bdb014e25448fbcb4344ba71504b15622b4"
+  },
+  "tests/unit/__init__.py": {
+    "bytes": 26,
+    "git_blob": "ea3f8b923c2804f646990530711c8d6fe09d129b",
+    "sha256": "9d566025eaa21543b52722147774afc45981154f677dcc38078a2632e5b52947",
+    "tracked_preimage": "ea3f8b923c2804f646990530711c8d6fe09d129b"
+  },
+  "tests/unit/conftest.py": {
+    "bytes": 1204,
+    "git_blob": "998f93deb362b71ccf555e1ff43fd56117137978",
+    "sha256": "2abb4618add06f636ab71406c19ccd828084a48ecf75448397ddb6cd2bca53a2",
+    "tracked_preimage": "998f93deb362b71ccf555e1ff43fd56117137978"
+  },
+  "tests/unit/optimizers/__init__.py": {
+    "bytes": 33,
+    "git_blob": "15d197077884b957db59b30b05de012377d88027",
+    "sha256": "a2915ce482d690b118753f039d6d394743a89b07fe4392781656952e584531c1",
+    "tracked_preimage": "15d197077884b957db59b30b05de012377d88027"
+  },
+  "tests/unit/optimizers/conftest.py": {
+    "bytes": 39426,
+    "git_blob": "6685eb59bbea1d8cc15321e2568e92c0659a1e3d",
+    "sha256": "44b5cc7d0f551c60e19d2ecaf824b07b01f1b40c8acb904fbabb4205e8abd97f",
+    "tracked_preimage": "6685eb59bbea1d8cc15321e2568e92c0659a1e3d"
+  },
+  "tests/unit/optimizers/logic_theorem_optimizer/conftest.py": {
+    "bytes": 5647,
+    "git_blob": "81cf45c01ee456a6747611412590bd3fabdd7707",
+    "sha256": "28c6a027bf1dab9365f1b70f9b90428a136cb5e6436994176f5b6a9ddc6efc11",
+    "tracked_preimage": "81cf45c01ee456a6747611412590bd3fabdd7707"
+  },
+  "tests/unit/optimizers/logic_theorem_optimizer/test_external_validity_promotion_gate.py": {
+    "bytes": 61483,
+    "git_blob": "0394f1b2e4a46551fc76edaec06f566895672e88",
+    "sha256": "5924d7e18921e78427a68cca5e0eb927c078d9adc9b900e8e0be0626f137a93f",
+    "tracked_preimage": "d9b7ed19d1d3a8afb014c4ac015574a493e5173c"
+  },
+  "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+    "bytes": 109783,
+    "git_blob": "3c74e04aa720155d731d12a1d5c7cd62cd2ccede",
+    "sha256": "65f090e8ed78d10eb40e1776180f7d420038452a68fca47e3d92f58a354fee9a",
+    "tracked_preimage": "2ae977976fce1f7b979b6c3b2501006a12d04ecf"
+  },
+  "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py": {
+    "bytes": 200601,
+    "git_blob": "533745c93e8a3c2b4090c491694b237d03838337",
+    "sha256": "65d710e2db3af151b487055643e63131be1d54b9c554b3c6d82f32b3e7cc9054",
+    "tracked_preimage": "533745c93e8a3c2b4090c491694b237d03838337"
+  }
+}

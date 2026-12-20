@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.756" timestamp="2026-12-20T02:58:40.276319+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_keeps_partial_measurements_in_original_cohort" time="0.018"><failure message="KeyError: 'semantic_facet_coverage'">def test_external_facet_summary_keeps_partial_measurements_in_original_cohort():
+        from dataclasses import replace
+    
+        selected, control = _packets()
+        reference = {**selected.reference_ir, "graph": {"nodes": [], "edges": []}}
+        selected = replace(selected, reference_ir=reference)
+        missing_graph = {key: value for key, value in reference.items() if key != "graph"}
+        different = replace(selected, packet_id="fixture:external-wrong-round-trip")
+        candidate = different.to_dict()["reference_ir"]
+        candidate["round_trip"]["recompiled_ir"] = "O(agency, Publish_notice)"
+        omitted = replace(control, packet_id="fixture:external-omitted-prediction")
+        report = evaluate_external_legal_expert_benchmark(
+            [selected, different, control, omitted],
+            [
+                {**_prediction(selected), "candidate_ir": missing_graph},
+                {**_prediction(different), "candidate_ir": candidate},
+                _prediction(control),
+            ],
+        ).to_dict()
+    
+        assert report["measured_validity"]["measured_pair_count"] == 2
+        assert report["generation_dispositions"]["counts"]["missing"] == 1
+&gt;       summary = report["semantic_facet_coverage"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'semantic_facet_coverage'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2230: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_excludes_unmeasured_similarity_diagnostics" time="0.007"><failure message="KeyError: 'semantic_facet_coverage'">def test_external_facet_summary_excludes_unmeasured_similarity_diagnostics():
+        from dataclasses import replace
+    
+        packet = _packets()[0]
+        reference = packet.to_dict()["reference_ir"]
+        reference["rules"][0]["arguments"] = ["agency", "notice"]
+        packet = replace(packet, reference_ir=reference)
+        report = evaluate_external_legal_expert_benchmark([packet], [_prediction(packet)])
+        semantic = report.packet_results[0].detail["semantic_equivalence"]
+        assert semantic["scores"]["structural_equivalence"] == 1.0
+        assert "structural_equivalence" in semantic["missing_metrics"]
+    
+&gt;       facets = report.to_dict()["semantic_facet_coverage"]["facets"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'semantic_facet_coverage'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2260: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_replay_refuses_changed_accounting[inflated-count]" time="0.009"><failure message="KeyError: 'semantic_facet_coverage'">damage = 'inflated-count'
+
+    @pytest.mark.parametrize("damage", ["inflated-count", "boolean-count", "omitted-result-row"])
+    def test_external_facet_summary_replay_refuses_changed_accounting(damage):
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+            external_benchmark_measurement_mismatches,
+        )
+    
+        packets = _packets()
+        report = evaluate_external_legal_expert_benchmark(packets, [_prediction(p) for p in packets]).to_dict()
+        results = report["external_validity"]["packet_results"]
+        assert external_benchmark_measurement_mismatches(results, report) == ()
+    
+&gt;       summary = report["semantic_facet_coverage"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'semantic_facet_coverage'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2282: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_replay_refuses_changed_accounting[boolean-count]" time="0.009"><failure message="KeyError: 'semantic_facet_coverage'">damage = 'boolean-count'
+
+    @pytest.mark.parametrize("damage", ["inflated-count", "boolean-count", "omitted-result-row"])
+    def test_external_facet_summary_replay_refuses_changed_accounting(damage):
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+            external_benchmark_measurement_mismatches,
+        )
+    
+        packets = _packets()
+        report = evaluate_external_legal_expert_benchmark(packets, [_prediction(p) for p in packets]).to_dict()
+        results = report["external_validity"]["packet_results"]
+        assert external_benchmark_measurement_mismatches(results, report) == ()
+    
+&gt;       summary = report["semantic_facet_coverage"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'semantic_facet_coverage'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2282: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_replay_refuses_changed_accounting[omitted-result-row]" time="0.009"><failure message="KeyError: 'semantic_facet_coverage'">damage = 'omitted-result-row'
+
+    @pytest.mark.parametrize("damage", ["inflated-count", "boolean-count", "omitted-result-row"])
+    def test_external_facet_summary_replay_refuses_changed_accounting(damage):
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+            external_benchmark_measurement_mismatches,
+        )
+    
+        packets = _packets()
+        report = evaluate_external_legal_expert_benchmark(packets, [_prediction(p) for p in packets]).to_dict()
+        results = report["external_validity"]["packet_results"]
+        assert external_benchmark_measurement_mismatches(results, report) == ()
+    
+&gt;       summary = report["semantic_facet_coverage"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'semantic_facet_coverage'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2282: KeyError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_facet_summary_preserves_legacy_replay_and_marks_empty_rates_unavailable" time="0.006"><failure message="KeyError: 'semantic_facet_coverage'">def test_external_facet_summary_preserves_legacy_replay_and_marks_empty_rates_unavailable():
+        from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legal_ir_external_benchmark import (
+            external_benchmark_measurement_mismatches,
+        )
+    
+        packet = _packets()[0]
+        saved = evaluate_external_legal_expert_benchmark([packet], [_prediction(packet)]).to_dict()
+&gt;       del saved["semantic_facet_coverage"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'semantic_facet_coverage'
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2299: KeyError</failure></testcase></testsuite></testsuites>

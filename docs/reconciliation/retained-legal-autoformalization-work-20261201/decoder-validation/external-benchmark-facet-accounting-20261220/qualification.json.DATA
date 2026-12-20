@@ -1,0 +1,57 @@
+{
+  "files": {
+    "initial-legacy-fixture-refusal.xml.DATA": {
+      "bytes": 49105,
+      "git_blob": "268e1ea246b73e17a233992de2389345332eadcd",
+      "sha256": "14b07174e88fc029f4e795f2e8451753dc3ffd88bc30d30dd118208a64cb242e"
+    },
+    "observed-roles.json.DATA": {
+      "bytes": 27967,
+      "git_blob": "9906fe7f422dbc797f64e9e25a562c74229eb343",
+      "sha256": "2192733a113ba7803412f8031dfad75d4c43710dd4f9f32bbca39d1ef4582198"
+    },
+    "original-facet-gap-red.xml.DATA": {
+      "bytes": 7633,
+      "git_blob": "eae62bdc52fc5859092360f4ae69e309415f22cb",
+      "sha256": "01ee01e3f331856ba8c3946a9e00451bc2bc6cbc1266c3e6f96b3fbdf2eb2a44"
+    },
+    "qualified-526.xml.DATA": {
+      "bytes": 112688,
+      "git_blob": "a0ea08c067d0a90f567e1b63ef7e324322408b54",
+      "sha256": "ad48c226c122d43ed23a3087901393f74389e472cefabd49926266b0197b5060"
+    },
+    "qualified-forward.patch.DATA": {
+      "bytes": 11421,
+      "git_blob": "3e6adb53898b2f74f9766380278b49bead641307",
+      "sha256": "8822b699b4c9d2c276fda906d9c86163f7c7f19ec9c02e84c014c625e4efcbe7"
+    },
+    "qualified-inverse.patch.DATA": {
+      "bytes": 11421,
+      "git_blob": "069c9d5d48a0efd1446c394fa196351f8896b230",
+      "sha256": "3fd9b756171a076761c609f61026eccdb0b19524622492e2c114b5fac52588e4"
+    },
+    "stripped-prediction-commitments-red.xml.DATA": {
+      "bytes": 5541,
+      "git_blob": "a7a5bc612d560b8bd72fae3cd30ada734477071b",
+      "sha256": "e76e9b39673c08ac8273a68c9f74221c04bd3cca553d396cc1cfc000041189e6"
+    }
+  },
+  "legacy_compatibility": "An absent aggregate is permitted for historical reports. A supplied aggregate requires each prediction commitment field. An explicit null denotes an omitted prediction.",
+  "legal_admission_verified": false,
+  "model_execution_performed": false,
+  "native_proof_executed": false,
+  "qualification": {
+    "baseline_missing_aggregate_failures": 6,
+    "downstream": 183,
+    "errors": 0,
+    "failed": 0,
+    "owning": 343,
+    "passed": 526,
+    "prior_missing_commitment_failures": 2,
+    "skipped": 0,
+    "superseded_legacy_fixture_shape_failures": 3
+  },
+  "qualified_base": "3ca3a20f4a2957bc9daf6c322863ed77ddcfac15",
+  "scope": "External benchmark software facet accounting on the original selected packet cohort.",
+  "semantics": "Existing reported IR pair measurements. Unavailable facets earn no exact credit and remain in the cohort."
+}
