@@ -1,0 +1,47 @@
+{
+  "baseline_policy": "full-prefix/v1",
+  "baseline_request": {
+    "bytes": 30253,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-current-compact-v5-single-locked-poll-H35nKlpL/managed-v12-portable/actual-cuda-dyvHIEbl/reviewed-evaluation-request.json",
+    "sha256": "354abb14537b6ee9501060b22a5b11b74b1782061cbed852063f455570a84784"
+  },
+  "byte_exact_heldout_axes": {
+    "exposure_artifact": {
+      "bytes": 1033,
+      "sha256": "20f81f689dd81ca2b9305630df4a62aa7bd5ac434beb08d79c9614ccd90f6a81"
+    },
+    "rows_artifact": {
+      "bytes": 22282,
+      "sha256": "39c4e719c0d3e318ee7efddb40ef366005ccc515a96b9127c8a69ec765b2eee7"
+    },
+    "source_contexts_artifact": {
+      "bytes": 2077,
+      "sha256": "d4a2283131ea833cbd17eba8ffd0d9501b60a61df086c3717b0b5da8acab8042"
+    },
+    "split_manifest_artifact": {
+      "bytes": 3085,
+      "sha256": "d79050c3d9692173935ddec717c94476f9500343f50dff7f5590044e6b05a4ba"
+    }
+  },
+  "candidate_policy": {
+    "conditioning_profile": "raw-source-bos/v1",
+    "generation_profile": "builtin-compact-t5-incremental/v1",
+    "max_generation_seconds": null,
+    "schema": "reviewed-compact-t5-generation-policy/v1"
+  },
+  "candidate_request": {
+    "bytes": 32757,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-t5-incremental-313f-gUZemHXZ/reviewed-current-private-cuda-B4NOsmxu/managed-v12-portable/actual-cuda-hN4NsG7E/reviewed-evaluation-request.json",
+    "sha256": "e809ae46b48f00aa2cab70b1df2ca877887a64df08b596200d374a4260358894"
+  },
+  "same_request_limits": {
+    "max_model_bytes": 67108864,
+    "max_output_tokens": 1536,
+    "max_source_tokens": 4096,
+    "operation": "heldout_evaluation",
+    "runtime_profile": "builtin-t5-gpt2-float32-cuda/v1",
+    "schema": "reviewed-source-evaluation-request/v12"
+  },
+  "source_producer_epoch_changed": true,
+  "trained_numeric_state_comparison_file": "fit-tensor-comparison.json"
+}
