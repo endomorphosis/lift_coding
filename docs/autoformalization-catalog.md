@@ -11,7 +11,9 @@ python3 -BIS scripts/autoformalization_catalog.py list hub/model/
 
 The columns give the registry name, file count, byte count and Hugging Face link at the recorded commit. The catalog in `docs/autoformalization-hub.json` records public readbacks from `Publicus/autoformalization-artifacts` and `Publicus/legal-ir-autoencoder`. It omits credentials, local paths and releases without public byte verification. The JSON and its companion digest travel together. Your trusted checkout or a separately trusted digest provides the reference for verification.
 
-The 20 December 2026 recovery snapshot has 108 dataset releases and 65 model releases. The 5,167 member records total 6,756,301,557 bytes across revisions. Some paths appear again in another release. The previous 5,022 records are unchanged. The six additions have 145 anonymously verified files. The catalog SHA-256 is `747c21562bd8e3e59f0001abffd9c6143b3bc2e9dca17c2838e5df8097d6a201`.
+The 20 December 2026 snapshot contains 110 dataset releases and 66 model releases. Its 5,274 member records total 6,803,582,575 bytes across revisions. Paths can repeat across releases. The previous 5,167 records remain unchanged. The three new releases add 107 files with anonymous readback. The catalog SHA-256 is `2f3b749cf10562845f6a509582e9414c42b1b6c11515991f0dc18ba27236ffe5`.
+
+Use [the proof and checkpoint checker](autoformalization-experiment.md) to recover the nine matched conjunction decoders, both restart epochs and their training and development proof caches. These are experimental checkpoints. The polarity control failed.
 
 Use [the U.S. Code cohort checker](autoformalization-cohort.md) to recover the nine related releases for the paired decoder studies. It refuses historical split-v9 checkpoints for that selection.
 
