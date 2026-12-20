@@ -1,0 +1,113 @@
+{
+  "datasets_base": "4ee5ba8e36ea058bece9ab9a7880273626dd49c1",
+  "datasets_commit": "b012aabf2d228ef17f6054e06240008b980f4a9e",
+  "fresh_current_cuda_generation_qualified": false,
+  "legal_meaning_verified": false,
+  "model_quality_verified": false,
+  "parent_ready_software_and_headroom_attempts": {
+    "fresh_cuda_fit_attempts": [
+      {
+        "bytes": 2629,
+        "error": {
+          "message": "insufficient observed CUDA memory headroom",
+          "type": "CudaHeadroomPressure"
+        },
+        "lease_released": true,
+        "optimizer_output_present": false,
+        "receipt_sha256": "383f74d5bfc460c7fb55cdde23538c5f2cee5d4e12ec3ecdcb017b3990f13031"
+      },
+      {
+        "bytes": 2622,
+        "error": {
+          "message": "insufficient observed CUDA memory headroom",
+          "type": "CudaHeadroomPressure"
+        },
+        "lease_released": true,
+        "optimizer_output_present": false,
+        "receipt_sha256": "1c5afca45bb5d1e48736fea54f3ea25b3ba319b97c6e64587fd1553d72dd2ae1"
+      },
+      {
+        "bytes": 985,
+        "error": {
+          "message": "CUDA memory telemetry unavailable",
+          "type": "LegacySpanResourceError"
+        },
+        "lease_released": true,
+        "optimizer_output_present": false,
+        "receipt_sha256": "6166bee631446e88539ab3fca335f467eca64a040ad6f2da70f44244868853c9"
+      }
+    ],
+    "green": {
+      "bytes": 863,
+      "sha256": "6b8c2b6d1a04c104713415261b84590bc0a56eb46b68222ac1247768fdf52cfc"
+    },
+    "preliminary_fit": {
+      "bytes": 2629,
+      "lease_released": true,
+      "reason": "CudaHeadroomPressure",
+      "sha256": "383f74d5bfc460c7fb55cdde23538c5f2cee5d4e12ec3ecdcb017b3990f13031"
+    },
+    "preliminary_interrupted_software": {
+      "bytes": 252,
+      "sha256": "1fb27abba371d07f0d4e41b3f3581ae9576b2181a233e8ef269ff6934bf2ce0d"
+    },
+    "red": {
+      "bytes": 942,
+      "sha256": "ca1ed0d39c0f49274c61b5e30cd261edd84ec411a9848b1569b62ebdc8a5fc44"
+    },
+    "v15_corrected_refusal_writes_run": false,
+    "v15_prior_precise_negative_failures": 1,
+    "v15_prior_refusal_wrote_run": true,
+    "v15_simulated_parent_controls": 7,
+    "v15_software_only": true
+  },
+  "physical_cuda_evidence": {
+    "actual_fit_sha256": "6510e07c846e32ff658c3aefe7762bb779a14972a5ec2a0fd0f9740a9e7e8576",
+    "child_reaped": true,
+    "generation": {
+      "architecture": "compact-T5",
+      "completed_rows": 3,
+      "device": "cuda:0",
+      "dtype": "float32",
+      "generated_tokens_including_bos": [
+        3,
+        3,
+        3
+      ],
+      "row_outcomes": [
+        "incomplete",
+        "incomplete",
+        "incomplete"
+      ]
+    },
+    "observed_worker_sha256": "bc952b975c4671069a1ebb063b833f951c772dea7c028cfc5c3949ffcb3e416d",
+    "parent_finished": true,
+    "qualification_sha256": "1634c2f6fb9297e78ba88eddbe205ffce4a56e95ebcf7dd310939d0f74a80788",
+    "resource_lease_released": true,
+    "saved_evaluation_sha256": "41ff722638faaaab0e4cd6e38f464ce419cd04365199b0b989d9c90093e671e9",
+    "saved_generation_sha256": "2cd9ee13fe60000aa4709fc19f3aa806ff5985c6639ce50307e49561c197aa00",
+    "saved_loader_sha256": "488d995eb44a5714dc5c45553f61e499d6a7512e7e58ddf9dcf14a6758ba3d6b",
+    "scope": "prior qualified worker",
+    "training_optimizer_steps": 1
+  },
+  "schema": "legalir-managed-compact-t5-physical-cuda-v12-qualification/v1",
+  "selected_path_blobs": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py": "1720d4e84cd49590257b3ec0b35c18f9416e6245",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py": "dc54456c70306566cc16a37a637bcd3c9ae8ead3",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_invocation_worker.py": "0fc944b31f56ae3c503cf923e5096c2766d5552c",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_resources.py": "8dcfb94d97947cb9ebe89685af7930b4d2519c0e",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": "96cb806e97317947e6d0a63ffcd4a75badc7113c",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": "e95b6a2cd0c659cda35038240a1fe7b2b6550a58",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legacy_span_campaign_resources.py": "5161b13a5e3b0c8f39217035e901866388694d43",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py": "dfd6504d67ee3686409d18155d68a575e42c58fc",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_daemon_resources.py": "3c0c2df2f83e490fee3d92cd121a676c5a31c792",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py": "b1efeba50dec7db95f4e06ea0825f6ab87e85c05",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": "d5f9396a8ff0b03778ba1d93b25628e4bc87e2ed",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legacy_span_campaign_resources.py": "f5fe632587a19abaeb37b9a2e9a69b8b954bbebd"
+  },
+  "software_cases_passed": 220,
+  "software_junit_sha256": "2b41145efb82f76095593df1de195419af22eefa47e4d54249f8bc3c2b995039",
+  "source_scope": "signed fictional isolated TRAIN and held-out software fixture",
+  "tested_source_base": "4f39c7e2d9e92d6b6bbec5a2a1f793af732ee7f8",
+  "unchanged_observed_source_roles": 211
+}
