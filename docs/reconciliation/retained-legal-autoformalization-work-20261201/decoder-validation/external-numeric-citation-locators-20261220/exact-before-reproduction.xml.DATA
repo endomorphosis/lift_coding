@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="6" time="0.676" timestamp="2026-12-20T03:33:57.263557+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_opaque_citation_preserves_compact_numeric_locator[ordinary-ascii-format]" time="0.010" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_opaque_citation_preserves_compact_numeric_locator[hyphen]" time="0.009"><failure message="AssertionError: assert True is False&#10; +  where True = ExternalBenchmarkPacketResult(packet_id='external-expert-privacy-notice-001', accepted=True, scores={'citations': 1.0,...window_agreement': 1.0}}}, prediction_digest='sha256:c171c5029fbd7e5fdb2ff26657a286ddd9873c579fd9d5c9597cf9c3d024405b').accepted">offered = 'Model Procedure Act art. 7-2', matched = False
+
+    @pytest.mark.parametrize(("offered", "matched"), [
+        pytest.param("MODEL PROCEDURE ACT art 7.2", True, id="ordinary-ascii-format"),
+        pytest.param("Model Procedure Act art. 7-2", False, id="hyphen"),
+        pytest.param("Model Procedure Act art. 7/2", False, id="slash"),
+    ])
+    def test_external_opaque_citation_preserves_compact_numeric_locator(offered, matched):
+        from dataclasses import replace
+    
+        packet, control = _packets()
+        anchor = replace(packet.citations[0], citation="Model Procedure Act art. 7.2")
+        selected = replace(packet, citations=(anchor,))
+        prediction = {**_prediction(selected), "citations": [{**anchor.to_dict(), "citation": offered}]}
+        report = evaluate_external_legal_expert_benchmark([selected, control], [prediction, _prediction(control)])
+        result, retained = report.packet_results
+    
+&gt;       assert result.accepted is matched
+E       AssertionError: assert True is False
+E        +  where True = ExternalBenchmarkPacketResult(packet_id='external-expert-privacy-notice-001', accepted=True, scores={'citations': 1.0,...window_agreement': 1.0}}}, prediction_digest='sha256:c171c5029fbd7e5fdb2ff26657a286ddd9873c579fd9d5c9597cf9c3d024405b').accepted
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2345: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_opaque_citation_preserves_compact_numeric_locator[slash]" time="0.009"><failure message="AssertionError: assert True is False&#10; +  where True = ExternalBenchmarkPacketResult(packet_id='external-expert-privacy-notice-001', accepted=True, scores={'citations': 1.0,...window_agreement': 1.0}}}, prediction_digest='sha256:812ad859169cb8e70b2c5fb47e30d03b292df77d2eb11d1aabc398f50e5fd753').accepted">offered = 'Model Procedure Act art. 7/2', matched = False
+
+    @pytest.mark.parametrize(("offered", "matched"), [
+        pytest.param("MODEL PROCEDURE ACT art 7.2", True, id="ordinary-ascii-format"),
+        pytest.param("Model Procedure Act art. 7-2", False, id="hyphen"),
+        pytest.param("Model Procedure Act art. 7/2", False, id="slash"),
+    ])
+    def test_external_opaque_citation_preserves_compact_numeric_locator(offered, matched):
+        from dataclasses import replace
+    
+        packet, control = _packets()
+        anchor = replace(packet.citations[0], citation="Model Procedure Act art. 7.2")
+        selected = replace(packet, citations=(anchor,))
+        prediction = {**_prediction(selected), "citations": [{**anchor.to_dict(), "citation": offered}]}
+        report = evaluate_external_legal_expert_benchmark([selected, control], [prediction, _prediction(control)])
+        result, retained = report.packet_results
+    
+&gt;       assert result.accepted is matched
+E       AssertionError: assert True is False
+E        +  where True = ExternalBenchmarkPacketResult(packet_id='external-expert-privacy-notice-001', accepted=True, scores={'citations': 1.0,...window_agreement': 1.0}}}, prediction_digest='sha256:812ad859169cb8e70b2c5fb47e30d03b292df77d2eb11d1aabc398f50e5fd753').accepted
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2345: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_compact_numeric_locators_keep_distinct_same_span_anchors" time="0.006"><failure message="assert 1.0 == 0.5">def test_external_compact_numeric_locators_keep_distinct_same_span_anchors():
+        from dataclasses import replace
+    
+        packet = _packets()[0]
+        first = replace(packet.citations[0], citation="Model Procedure Act art. 7.2")
+        second = replace(first, citation="Model Procedure Act art. 7-2")
+        selected = replace(packet, citations=(first, second))
+        prediction = {**_prediction(selected), "citations": [first.to_dict()]}
+        partial, = evaluate_external_legal_expert_benchmark([selected], [prediction]).packet_results
+&gt;       assert partial.scores["citations"] == 0.5
+E       assert 1.0 == 0.5
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2362: AssertionError</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_replay_requires_one_opaque_locator_per_legacy_repeated_label[same-locator]" time="0.006" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_legal_ir_external_benchmark" name="test_external_replay_requires_one_opaque_locator_per_legacy_repeated_label[ambiguous-old-key]" time="0.006"><failure message="AssertionError: assert True is not True&#10; +  where True = external_benchmark_acceptance_consistent({'accepted': True, 'block_reasons': [], 'detail': {'acceptable_ambiguity': {'acceptable_family_alternatives': {'tempor...e'], 'missing_required': [], 'predicted': ['deontic', 'temporal', 'provenance'], ...}, ...}, 'minimum_score': 1.0, ...})">mixed_locators = True
+
+    @pytest.mark.parametrize("mixed_locators", [False, True], ids=["same-locator", "ambiguous-old-key"])
+    def test_external_replay_requires_one_opaque_locator_per_legacy_repeated_label(mixed_locators):
+        from dataclasses import replace
+    
+        packet = _packets()[0]
+        first = replace(packet.citations[0], citation="Model Procedure Act art. 7.2")
+        second = replace(first, span={"start": 170, "end": 189})
+        selected = replace(packet, citations=(first, second))
+        prediction = {**_prediction(selected), "citations": [first.to_dict(), second.to_dict()]}
+        report = evaluate_external_legal_expert_benchmark([selected], [prediction])
+        assert report.accepted
+        row = report.to_dict()["external_validity"]["packet_results"][0]
+        old_key = "text:model:procedure:act:art:7:2"
+        detail = row["detail"]["citations"]
+        detail["required"] = detail["matched"] = [old_key, old_key]
+        if mixed_locators:
+            detail["repeated_label_anchors"][1]["citation"] = "Model Procedure Act art. 7-2"
+    
+&gt;       assert external_benchmark_acceptance_consistent(row) is not mixed_locators
+E       AssertionError: assert True is not True
+E        +  where True = external_benchmark_acceptance_consistent({'accepted': True, 'block_reasons': [], 'detail': {'acceptable_ambiguity': {'acceptable_family_alternatives': {'tempor...e'], 'missing_required': [], 'predicted': ['deontic', 'temporal', 'provenance'], ...}, ...}, 'minimum_score': 1.0, ...})
+
+tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py:2389: AssertionError</failure></testcase></testsuite></testsuites>
