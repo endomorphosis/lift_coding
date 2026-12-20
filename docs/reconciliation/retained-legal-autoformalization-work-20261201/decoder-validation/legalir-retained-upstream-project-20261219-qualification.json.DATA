@@ -1,0 +1,67 @@
+{
+  "attachments": {
+    "phase2-base-qualification.json": {
+      "bytes": 12819,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/CLOSED-private-Title10-retained-upstream-a032-v2.json",
+      "sha256": "5338d07cbf527e4a25727e49a1d0f52e13c97d2f822acc5f4299a525f506cd6c"
+    },
+    "phase2-baseline.xml": {
+      "bytes": 1963,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red-v2.xml",
+      "sha256": "4b60e1948d63f100e507caf4c7166c992e8ffe76ba1b6f09f210e5cf48977443"
+    },
+    "phase2-composed.json": {
+      "bytes": 7955,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/CLOSED-Phase2-retained-upstream-0db-P5-composite-v1.json",
+      "sha256": "8c42545a6c3677c36be794506d6d06aec2da1a9d3b703181582289350be748c0"
+    },
+    "phase2-composed.xml": {
+      "bytes": 1314,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/current-composed.xml",
+      "sha256": "e217d8c200695fd3f1aaa3c60838d2beb25b21032492345b20432f2f9b8b059a"
+    },
+    "phase2-executed-roles.json": {
+      "bytes": 163442,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/current-composed-compiled-role-pins.json",
+      "sha256": "1ebbd37468cd29ed0919190e7a3d4a40f84b88d1981c4919a93038256f1887d1"
+    },
+    "phase2-fwd.patch": {
+      "bytes": 6546,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/retained-upstream.forward.v2.patch",
+      "sha256": "4488f66bd5b51224b24d9d59097549cf548b3fd88f2da6d6ec670501bc6da0e9"
+    },
+    "phase2-inv.patch": {
+      "bytes": 6546,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/retained-upstream.inverse.v2.patch",
+      "sha256": "c918c21433121aadf8ede56731af15f4ac80aa167693d2b274331db9fe4b2988"
+    },
+    "phase2-prior-owner-guard.xml": {
+      "bytes": 2513,
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red.xml",
+      "sha256": "3503102c5990439d44cac21efa763cf57c4d1b0ab0e52787386bd9cbca88c5c6"
+    }
+  },
+  "base": "6b127baf6052cd844187d11c509423ae69670356",
+  "exact_changed_code_and_tests": {
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": "82ebf27517f700fa8c51cdb8c43a8e104662fddd",
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": "3ce666e8ef7fed24eecd0f5ab18e34a928d0a8cf"
+  },
+  "independent_statutory_admission": false,
+  "new_checkpoint_training_or_physical_statutory_replay_performed": false,
+  "qualified_source_role_counts": {
+    "Retained corpus replay requires the independently rebuilt upstream Lean project": 219
+  },
+  "schema": "legalir-retained-upstream-project/v1",
+  "units": [
+    "Retained corpus replay requires the independently rebuilt upstream Lean project"
+  ],
+  "verified_tests": {
+    "Retained corpus replay requires the independently rebuilt upstream Lean project": {
+      "composed_passed": 6,
+      "fictional_source_only": true,
+      "independent_legal_approval": false,
+      "native_execution": false,
+      "prior_same_defect_false_acceptance": 1
+    }
+  }
+}

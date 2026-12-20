@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="86.973" timestamp="2026-12-19T23:39:35.798459+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_plain_corpus_requires_the_independently_replayed_upstream_project" time="85.533"><failure message="ipfs_datasets_py.logic.autoformal.corpus_contracts.CorpusContractError: loaded-owner implementation binding differs">tests/unit/logic/autoformal/test_corpus_release_cli.py:11357: in test_retained_plain_corpus_requires_the_independently_replayed_upstream_project
+    matched = replay(upstream)
+              ^^^^^^^^^^^^^^^^
+tests/unit/logic/autoformal/test_corpus_release_cli.py:11354: in replay
+    return release.validate_uscode_release_closure_v4(
+ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py:3888: in validate_uscode_release_closure_v4
+    return _replay_uscode_release_closure_v4(request_raw, expected_request_sha256=expected_request_sha256,
+ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py:3918: in _replay_uscode_release_closure_v4
+    _release_v4_policy()
+ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py:3144: in _release_v4_policy
+    _joined_release_guard()
+ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py:2992: in _joined_release_guard
+    _JOIN_LOADED_OWNER_GUARD_V1()
+ipfs_datasets_py/logic/autoformal/corpus_contracts.py:512: in verifier
+    raise CorpusContractError("loaded-owner implementation binding differs")
+E   ipfs_datasets_py.logic.autoformal.corpus_contracts.CorpusContractError: loaded-owner implementation binding differs</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]" time="0.001" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]" time="0.001" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]" time="0.001" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]" time="0.001" /></testsuite></testsuites>

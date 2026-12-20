@@ -1,0 +1,114 @@
+--- a/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py
++++ b/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py
+@@ -3563,13 +3563,16 @@
+ 
+ 
+ def _require_retained_corpus_manifest_binding(manifest, receipt):
++    from ...utils.cid_utils import canonical_dag_json_bytes
+     from . import legal_corpus_definition_use_native_v2 as native
+ 
+     expected = native._reviewed_physical_definition_realization_receipt_binding(
+         manifest, {"formal_assumptions": receipt["formal_assumptions"]},
+         instance_identity_profile=receipt["instance_identity_profile"],
+         definition_application_profile=receipt["definition_application_profile"], source_bound=True)
+-    _need(all(key in receipt and receipt[key] == value for key, value in expected.items()),
++    _need(all(key in receipt and receipt[key] == value for key, value in expected.items())
++          and canonical_dag_json_bytes(receipt["upstream_manifest"])
++          == canonical_dag_json_bytes(manifest["upstream_manifest"]),
+           "retained checked corpus build receipt differs from its original manifest binding")
+ 
+ 
+@@ -3788,10 +3791,16 @@
+ 
+ 
+ def _require_retained_checked_corpus_context(record, receipt, context):
++    from ...utils.cid_utils import canonical_dag_json_bytes
++
+     _need(receipt["toolchain"] == context["toolchain"],
+           "retained checked corpus toolchain differs from the replayed physical request")
+     _need(record["formal_assumptions"] == context["admission"]["formal_assumptions"],
+           "retained checked corpus formal assumptions differ from the replayed admission")
++    upstream = context["preparation"].to_dict()
++    _need(canonical_dag_json_bytes(receipt["upstream_manifest"]) == canonical_dag_json_bytes(upstream),
++          "retained checked corpus application belongs to a different preservation project")
++    return upstream
+ 
+ 
+ def _retained_checked_corpus_observation(archived, report, review, retained_application_scope, *,
+@@ -3857,6 +3866,8 @@
+     replays the archived evaluation time with the same selected review
+     inputs. The saved toolchain must match the independently replayed physical
+     request, and formal assumptions must match the replayed admission.
++    The archived realization must include the exact replayed upstream
++    preservation manifest.
+     For the grouped multi-use profile, the archived checked application
+     order and realization artifact
+     must also agree with the signed graph. The result records historical
+@@ -4567,10 +4578,7 @@
+     from . import legal_corpus_shared_lake as shared, legal_native_ast_preservation as ast
+ 
+     record, historical_review, checked, _, (manifest, receipt) = archived
+-    _require_retained_checked_corpus_context(record, receipt, context)
+-    upstream = context["preparation"].to_dict()
+-    _need(_canonical(manifest["upstream_manifest"]) == _canonical(upstream),
+-          "retained checked corpus application belongs to a different preservation project")
++    upstream = _require_retained_checked_corpus_context(record, receipt, context)
+     # Reuse the verified current admission to regenerate the selection and
+     # typed expansions, leaving the saved compiler and physical owner pins historical.
+     selection = shared._reviewed_definition_realization_selection(
+--- a/tests/unit/logic/autoformal/test_corpus_release_cli.py
++++ b/tests/unit/logic/autoformal/test_corpus_release_cli.py
+@@ -11309,6 +11309,53 @@
+             release._retained_checked_corpus_observation(archived, report, review, {})
+ 
+ 
++def test_retained_plain_corpus_requires_the_independently_replayed_upstream_project(
++        source_bound_physical_context_packet):
++    from ipfs_datasets_py.logic.autoformal import legal_release_coordinator_v1 as release
++
++    packet = source_bound_physical_context_packet
++    control = packet["control"]
++    source_options = release._physical_bound_source_selection(
++        packet["source_options"]["bound_component_inputs"],
++        packet["source_options"]["expected_bound_component_inputs_sha256"])
++    selection = release._physical_v4_current_review_selection(
++        _physical_v4_review_observation_inputs(control), source_bound=True)
++    openings = release._physical_source_openings()
++    upstream = control["preparation"].to_dict()
++    record = {"formal_assumptions": control["admission"]["formal_assumptions"]}
++    receipt = {"toolchain": upstream["toolchain"], "upstream_manifest": upstream}
++    changed_files = {**upstream["file_sha256"],
++        "lakefile.toml": hashlib.sha256(b"fictional alternate Lean project").hexdigest()}
++    assert changed_files != upstream["file_sha256"]
++    different = seal_record({
++        **{key: value for key, value in upstream.items() if key not in {"record_cid", "cid_scope"}},
++        "file_sha256": changed_files,
++    })
++    observed = []
++
++    def observe(context):
++        assert context["definition_application_profile"] == "whole-norm-definition-expansion/v1"
++        assert context["preparation"].to_dict() == upstream
++        assert context["pins"]["graph"] == control["graph_sha"]
++        observed.append(release._observe_physical_v4_current_review(
++            context, selection, source_options=source_options, opening_reuse=openings))
++        # Use the existing non-grouped archive join with an authored
++        # post-parser receipt projection. The replay context is independent.
++        release._require_retained_checked_corpus_context(record, receipt, context)
++        with pytest.raises(release.ReleaseCoordinatorError, match="different preservation project"):
++            release._require_retained_checked_corpus_context(
++                record, {**receipt, "upstream_manifest": different}, context)
++
++    result = release._validate_uscode_release_physical_closure(
++        packet["raw"], expected_request_sha256=packet["request_sha256"], reviewed_version=4,
++        _native_transport="direct-packet/v1", _observe_checked_context=observe,
++        _bound_source_options=source_options, _include_verified_corpus_row_bindings=True,
++        _opening_reuse=openings)
++    assert len(observed) == 1 and result["verified_corpus_row_bindings"]
++    assert result["fixture_only"] is True
++    assert result["release_ready"] is result["admitted"] is result["proof_verified"] is False
++
++
+ @pytest.mark.parametrize("selection", ["selected", "absent", "wrong-pin", "null"])
+ def test_physical_v4_cli_retains_exact_checked_occurrences_archive_pin(
+         tmp_path, capsys, monkeypatch, selection):

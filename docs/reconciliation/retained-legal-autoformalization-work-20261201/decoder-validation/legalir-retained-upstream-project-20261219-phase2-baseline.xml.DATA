@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="80.283" timestamp="2026-12-19T23:41:57.512046+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_plain_corpus_requires_the_independently_replayed_upstream_project" time="79.082"><failure message="Failed: DID NOT RAISE ReleaseCoordinatorError">tests/unit/logic/autoformal/test_corpus_release_cli.py:11349: in test_retained_plain_corpus_requires_the_independently_replayed_upstream_project
+    result = release._validate_uscode_release_physical_closure(
+ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py:2520: in _validate_uscode_release_physical_closure
+    raise observer_error
+ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py:2497: in _validate_uscode_release_physical_closure
+    _observe_checked_context(context)
+tests/unit/logic/autoformal/test_corpus_release_cli.py:11345: in observe
+    with pytest.raises(release.ReleaseCoordinatorError, match="different preservation project"):
+E   Failed: DID NOT RAISE ReleaseCoordinatorError</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]" time="0.001" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]" time="0.001" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]" time="0.001" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]" time="0.001" /></testsuite></testsuites>

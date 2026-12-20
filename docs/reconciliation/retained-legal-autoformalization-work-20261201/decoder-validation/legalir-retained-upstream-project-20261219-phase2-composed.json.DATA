@@ -1,0 +1,140 @@
+{
+  "schema": "Phase2-retained-upstream-current-P5-composite-software-requalification/v1",
+  "base": "0db537e8d345f441567e97f706d45c2d282008ec",
+  "composition": "Exact 0db product Python roles plus the selected frozen P5 four and unchanged Phase2 v2 owner/test patch.",
+  "phase2_exact_targets": {
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py",
+        "bytes": 349319,
+        "sha256": "902ed8fe698a6ff4cc7ef03972a93784b63dd1afe7fdf51a774cccc1988b018d",
+        "git_blob": "fc7ba69c1c8d5a67e3dbb0553d6621e92c1ba4b2"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/source/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py",
+        "bytes": 349733,
+        "sha256": "6b3be6b2cf7b8d49ab695be4e9200b74d8ca4b81eb03f1ea77089aa4605d05c0",
+        "git_blob": "82ebf27517f700fa8c51cdb8c43a8e104662fddd"
+      }
+    },
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/tests/unit/logic/autoformal/test_corpus_release_cli.py",
+        "bytes": 661883,
+        "sha256": "1b583fd601dab3079fd25005155ac692971081215ff007659cc6c4273c02bf80",
+        "git_blob": "fe8693131b32163eb7a18f8ad56f9fa98004789a"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/source/tests/unit/logic/autoformal/test_corpus_release_cli.py",
+        "bytes": 664618,
+        "sha256": "8d6a2de4b26d697eae99909348f72a049110fe7a96d3cd11931eefbae8e4eb8a",
+        "git_blob": "3ce666e8ef7fed24eecd0f5ab18e34a928d0a8cf"
+      }
+    }
+  },
+  "phase2_selected_patch": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/retained-upstream.forward.v2.patch",
+    "bytes": 6546,
+    "sha256": "4488f66bd5b51224b24d9d59097549cf548b3fd88f2da6d6ec670501bc6da0e9",
+    "git_blob": "5d8f3f8666727446261665fc092b597c3e135582"
+  },
+  "materialization": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/exact-current-materialization.json",
+    "bytes": 3122,
+    "sha256": "6db08b6b679c7730bb22f99782782862fcf361780671d0ceccf812c2a4886bae",
+    "git_blob": "453acf12cce5b6ad1e445c2f20191f6da8666987"
+  },
+  "compiled_role_receipt": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/current-composed-compiled-role-pins.json",
+    "bytes": 163442,
+    "sha256": "1ebbd37468cd29ed0919190e7a3d4a40f84b88d1981c4919a93038256f1887d1",
+    "git_blob": "d32ff1ba4460af6e708428fd04aaef1694810c0b"
+  },
+  "compiled_role_trace": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/current-composed-role-execution-observations.txt",
+    "bytes": 12306,
+    "sha256": "345ab82355500e0cafb309af7c3958fff0ab7e8438b2d7d3466ec1ddb45cc050",
+    "git_blob": "0fbbd17d8d81deb6d95a7bf4b0e0dc7b40e09d33"
+  },
+  "comparison": {
+    "same_six_cases_as_a032_final_green": true,
+    "same_219_compiled_repo_role_names": true,
+    "known_executed_path_changes_from_a032": [
+      {
+        "name": "ipfs_datasets_py/logic/autoformal/supervisor_dispatch.py",
+        "prior_executed_blob": "2d68c4a64f96b694ffd5ce16a03fa17f6cc76a44",
+        "current_executed_blob": "347338d45bd818a22cb21ab315d5a04b003a5fd9",
+        "source": "verified_product_tree"
+      },
+      {
+        "name": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py",
+        "prior_executed_blob": "1102de94b7a860ce1ac30c1548097d03d7f8f262",
+        "current_executed_blob": "c885ef5b451a0b6beeac0482e76f8df6f4b42023",
+        "source": "selected_P5_prospective"
+      }
+    ],
+    "first_unresolved_body_divergence": null,
+    "other_three_frozen_P5_paths_only_materialized": [
+      "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py",
+      "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py"
+    ]
+  },
+  "execution": {
+    "returncode": 0,
+    "cases": {
+      "tests.unit.logic.autoformal.test_corpus_release_cli::test_retained_plain_corpus_requires_the_independently_replayed_upstream_project": "pass",
+      "tests.unit.logic.autoformal.test_corpus_release_cli::test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]": "pass",
+      "tests.unit.logic.autoformal.test_corpus_release_cli::test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]": "pass",
+      "tests.unit.logic.autoformal.test_corpus_release_cli::test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]": "pass",
+      "tests.unit.logic.autoformal.test_corpus_release_cli::test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]": "pass",
+      "tests.unit.logic.autoformal.test_corpus_release_cli::test_retained_corpus_receipt_matches_source_bound_realization": "pass"
+    },
+    "raw_junit": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/current-composed.xml",
+      "bytes": 1314,
+      "sha256": "e217d8c200695fd3f1aaa3c60838d2beb25b21032492345b20432f2f9b8b059a",
+      "git_blob": "256fae9ba1eea8c44409a73cba8d4dc6f8da39f4"
+    },
+    "stdout": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/current-composed.log",
+      "bytes": 958,
+      "sha256": "3c05ffc8df034b2ebdca7e573a7fa6167ec84e3076db8de6a38ff00c12a796d1",
+      "git_blob": "a38a6c2b4f9075171a83ada90bb88abb31443b3a"
+    },
+    "exact_local_runner": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-0db-requalification-23dtjrI4/run-suite.py",
+      "bytes": 1061,
+      "sha256": "60b4f3d36cee21ea724b02ff7846bf7caaf42688e3331d688733f3c68036201a",
+      "git_blob": "0c487c4417fb124a6dc1d34101e00ef3ee7680da"
+    }
+  },
+  "preserved_a032_lineage": {
+    "qualified_v2": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/CLOSED-private-Title10-retained-upstream-a032-v2.json",
+      "bytes": 12819,
+      "sha256": "5338d07cbf527e4a25727e49a1d0f52e13c97d2f822acc5f4299a525f506cd6c",
+      "git_blob": "3445431d8b6baa976c27c991fd5a2ba6bcccb98a"
+    },
+    "true_baseline_regression": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red-v2.xml",
+      "bytes": 1963,
+      "sha256": "4b60e1948d63f100e507caf4c7166c992e8ffe76ba1b6f09f210e5cf48977443"
+    },
+    "earlier_loaded_owner_refusal": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red.xml",
+      "bytes": 2513,
+      "sha256": "3503102c5990439d44cac21efa763cf57c4d1b0ab0e52787386bd9cbca88c5c6"
+    }
+  },
+  "scope": {
+    "Phase2_software_controls_only": true,
+    "archive_parser_fully_qualified": false,
+    "prospective_Phase5_qualification_claimed": false,
+    "Phase8_delta_composed": false,
+    "native_or_model_executed": false,
+    "legal_review_admission_or_release_established": false,
+    "canonical_write_or_publication": false,
+    "all_owned_processes_terminal": true
+  }
+}

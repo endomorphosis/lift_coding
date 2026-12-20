@@ -1,0 +1,251 @@
+{
+  "schema": "private-title10-plain-retained-upstream-replay-qualification/v1",
+  "base": "a032554d931b2d92408ff435a3a7597c06922839",
+  "defect": "The ordinary retained archive context accepted an upstream manifest with a different Lake project digest despite the independently replayed physical request selecting the original preservation project.",
+  "fix": "Require canonical equality of receipt/realization embedded upstream manifests and independently match that complete commitment to the replayed preparation for both ordinary and grouped replay. The canonical DAG JSON comparison preserves existing parser size limits.",
+  "exact_two_paths": {
+    "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py",
+        "bytes": 349319,
+        "sha256": "902ed8fe698a6ff4cc7ef03972a93784b63dd1afe7fdf51a774cccc1988b018d",
+        "git_blob": "fc7ba69c1c8d5a67e3dbb0553d6621e92c1ba4b2"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/source/ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py",
+        "bytes": 349733,
+        "sha256": "6b3be6b2cf7b8d49ab695be4e9200b74d8ca4b81eb03f1ea77089aa4605d05c0",
+        "git_blob": "82ebf27517f700fa8c51cdb8c43a8e104662fddd"
+      }
+    },
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/tests/unit/logic/autoformal/test_corpus_release_cli.py",
+        "bytes": 661883,
+        "sha256": "1b583fd601dab3079fd25005155ac692971081215ff007659cc6c4273c02bf80",
+        "git_blob": "fe8693131b32163eb7a18f8ad56f9fa98004789a"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/source/tests/unit/logic/autoformal/test_corpus_release_cli.py",
+        "bytes": 664618,
+        "sha256": "8d6a2de4b26d697eae99909348f72a049110fe7a96d3cd11931eefbae8e4eb8a",
+        "git_blob": "3ce666e8ef7fed24eecd0f5ab18e34a928d0a8cf"
+      }
+    }
+  },
+  "forward_patch": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/retained-upstream.forward.v2.patch",
+    "bytes": 6546,
+    "sha256": "4488f66bd5b51224b24d9d59097549cf548b3fd88f2da6d6ec670501bc6da0e9"
+  },
+  "inverse_patch": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/retained-upstream.inverse.v2.patch",
+    "bytes": 6546,
+    "sha256": "c918c21433121aadf8ede56731af15f4ac80aa167693d2b274331db9fe4b2988"
+  },
+  "patch_checks": "Forward actual private apply and exact byte compare, inverse actual private apply and exact before byte compare; whitespace check passed.",
+  "baseline": {
+    "returncode": 1,
+    "junit": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red-v2.xml",
+      "bytes": 1963,
+      "sha256": "4b60e1948d63f100e507caf4c7166c992e8ffe76ba1b6f09f210e5cf48977443"
+    },
+    "stdout": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red-v2.log",
+      "bytes": 2025,
+      "sha256": "c4521e56e22b58a3e49baf3cdc4e09c7c66ba7d47be5da7d503d2a3b552ffef3"
+    },
+    "cases": {
+      "test_retained_plain_corpus_requires_the_independently_replayed_upstream_project": {
+        "status": "failure",
+        "message": "Failed: DID NOT RAISE ReleaseCoordinatorError"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]": {
+        "status": "pass"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]": {
+        "status": "pass"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]": {
+        "status": "pass"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]": {
+        "status": "pass"
+      }
+    }
+  },
+  "final_candidate": {
+    "returncode": 0,
+    "junit": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/green-v2.xml",
+      "bytes": 1314,
+      "sha256": "410497ca0c86c274ba9b246d98af77f19d3f0f0f9a03050562372d42240e139a"
+    },
+    "stdout": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/green-v2.log",
+      "bytes": 914,
+      "sha256": "73b226e082b20e26c8d2c15e69aeace04b93f041acbbb6a74770fa4db00d0ba7"
+    },
+    "cases": {
+      "test_retained_plain_corpus_requires_the_independently_replayed_upstream_project": {
+        "status": "pass"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]": {
+        "status": "pass"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]": {
+        "status": "pass"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]": {
+        "status": "pass"
+      },
+      "test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]": {
+        "status": "pass"
+      },
+      "test_retained_corpus_receipt_matches_source_bound_realization": {
+        "status": "pass"
+      }
+    }
+  },
+  "interpreter": {
+    "path": "/usr/bin/python3.12",
+    "version": "3.12.3",
+    "runner": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/run-suite.py",
+      "bytes": 1061,
+      "sha256": "60b4f3d36cee21ea724b02ff7846bf7caaf42688e3331d688733f3c68036201a"
+    }
+  },
+  "executed_roles": {
+    "baseline": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red-v2-role-execution-observations.txt",
+      "bytes": 12306,
+      "sha256": "345ab82355500e0cafb309af7c3958fff0ab7e8438b2d7d3466ec1ddb45cc050"
+    },
+    "final_candidate": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/green-v2-role-execution-observations.txt",
+      "bytes": 12306,
+      "sha256": "345ab82355500e0cafb309af7c3958fff0ab7e8438b2d7d3466ec1ddb45cc050"
+    },
+    "same_unique_paths_count": 219,
+    "baseline_tree_check": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/baseline-compiled-roles-tree-comparison.json",
+      "bytes": 443,
+      "sha256": "9984509f15be1aaeffc70c24522ea6563868af93e11a26267db38d95b06cc2d2"
+    },
+    "final_pinned_bodies": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/final-compiled-role-pins-a032.json",
+      "bytes": 67324,
+      "sha256": "97373d323acce83d65afb7dbffa1cb943c6db9a9bdcadf5d009922b576bb320e"
+    }
+  },
+  "prior_attempts_retained": [
+    {
+      "owner_guard_setup_refusal": {
+        "returncode": 1,
+        "junit": {
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red.xml",
+          "bytes": 2513,
+          "sha256": "3503102c5990439d44cac21efa763cf57c4d1b0ab0e52787386bd9cbca88c5c6"
+        },
+        "stdout": {
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/red.log",
+          "bytes": 2499,
+          "sha256": "22132b3004b424eb6d33ad9c0bb0b58ebe19bab52705f6869b8422bb270d8e7d"
+        },
+        "cases": {
+          "test_retained_plain_corpus_requires_the_independently_replayed_upstream_project": {
+            "status": "failure",
+            "message": "ipfs_datasets_py.logic.autoformal.corpus_contracts.CorpusContractError: loaded-owner implementation binding differs"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]": {
+            "status": "pass"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]": {
+            "status": "pass"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]": {
+            "status": "pass"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]": {
+            "status": "pass"
+          }
+        }
+      },
+      "authored_setup_test_body": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/owning-test-first-setup-refusal.py.DATA",
+        "bytes": 665325,
+        "sha256": "05d894c23dc96aeff6119db713365e80125e763921c03ee7a4431e763010ae5f"
+      }
+    },
+    {
+      "superseded_v1": {
+        "returncode": 0,
+        "junit": {
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/green.xml",
+          "bytes": 1314,
+          "sha256": "965ee2879ed79dc2a035cab8801ac4b761675996f0a3731968f126bda49dda84"
+        },
+        "stdout": {
+          "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/green.log",
+          "bytes": 908,
+          "sha256": "cd9ffef906a4c4c069407674332f0c03109f45d113dff46c2cd43885c8b70f1c"
+        },
+        "cases": {
+          "test_retained_plain_corpus_requires_the_independently_replayed_upstream_project": {
+            "status": "pass"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-plain]": {
+            "status": "pass"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[same-modal]": {
+            "status": "pass"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[plain-archive-modal-request]": {
+            "status": "pass"
+          },
+          "test_retained_checked_corpus_requires_the_replayed_proof_profiles[modal-archive-plain-request]": {
+            "status": "pass"
+          },
+          "test_retained_corpus_receipt_matches_source_bound_realization": {
+            "status": "pass"
+          }
+        }
+      },
+      "reason": "This first comparison imposed a stricter subobject size ceiling; the final comparison uses existing corpus DAG JSON canonicalization.",
+      "owner": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/coordinator-green-v1.py.DATA",
+        "bytes": 349546,
+        "sha256": "3517bb3e2bad017b74928d95ff405f2a6fc28f9fdae89b4f54f7e6f0b9e06cb4"
+      },
+      "patch": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/retained-upstream.forward.v1.patch",
+        "bytes": 5996,
+        "sha256": "9c8e3428d6c530a7de7b6657b68e8b9e1b0d024eb796630ca460e64af8538b4f"
+      }
+    }
+  ],
+  "tests_scope": "Fictional source and independent signed review fixtures, real physical reopening and typed upstream preparation, authored post-archive-parser receipt projection. A separate existing test replays the receipt/realization binder. No full archive parser or Native execution was tested.",
+  "independent_review": "Confirmed the missing plain join and the existing grouped constraint. Recommended preserving the corpus size limit by using existing canonical DAG JSON.",
+  "pilot_worksheet_and_stage_readback": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-retained-upstream-a032-xq4Iq5OX/observed-exact-title10-worksheet-and-transition-evidence.json",
+    "bytes": 2399,
+    "sha256": "cddb2f2ff30592266c1c7aa1d22257968f3f48ecb2ff1f8ce7e496e5679f769f"
+  },
+  "real_pilot_dependencies": [
+    "Completed independent \u00a7101/\u00a77213/\u00a77214 responses, applicable edition and independently selected trust.",
+    "Independent substantive meaning/application decisions for the selected definition and two distinct uses.",
+    "Original-bound graph replay and genuine checked corpus entry after those decisions."
+  ],
+  "authority": {
+    "approval": false,
+    "native_execution": false,
+    "proof_authority": false,
+    "corpus_admission": false,
+    "release": false,
+    "publication": false,
+    "training": false,
+    "canonical_edit": false
+  }
+}
