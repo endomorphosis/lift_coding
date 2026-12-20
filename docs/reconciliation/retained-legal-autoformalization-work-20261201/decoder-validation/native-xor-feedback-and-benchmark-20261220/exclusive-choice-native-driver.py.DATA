@@ -1,0 +1,59 @@
+"""Run the existing native-family Lake tests inside one validation reservation."""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import runpy
+import sys
+
+root = Path(__file__).resolve().parent
+source = root / "source"
+output = Path(sys.argv.pop(1)).resolve(strict=True)
+assert Path.cwd() == source
+toolchain = Path("/home/barberb/.elan/toolchains/leanprover--lean4---v4.34.1/bin")
+expected = {
+    "lean": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+    "lake": "f80f50cbab5322e35bcb0bf88937e22e9d908b5e4e336e83ddfc30eb1506aacf",
+}
+for name, digest in expected.items():
+    path = toolchain / name
+    assert path.resolve(strict=True) == path and sha256(path.read_bytes()).hexdigest() == digest
+owner_path = source / "ipfs_datasets_py/logic/formalization/autoencoder/native_family_lean_emitters.py"
+owner = sha256(owner_path.read_bytes()).hexdigest()
+os.environ.update({
+    "IPFS_DATASETS_PY_MINIMAL_IMPORTS": "1", "IPFS_DATASETS_AUTO_INSTALL": "0",
+    "IPFS_AUTO_INSTALL": "false", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
+    "IPFS_DATASETS_NATIVE_LAKE_TEST_EXECUTABLE": str(toolchain / "lake"),
+    "LEAN_NUM_THREADS": "1", "LAKE_JOBS": "1",
+})
+assert os.environ["CUDA_VISIBLE_DEVICES"] == ""
+sys.path.insert(0, str(source))
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.existing_resource_scheduler import open_existing_scheduler
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler import ResourceLane
+
+scheduler = open_existing_scheduler("/tmp/ipfs-datasets-resource-scheduler-1000.json",
+    "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661")
+request = "legalir-native-exclusive-choice-fixtures-v1"
+settings = dict(cpu_slots=1, memory_mb=3072, child_process_slots=4, requires_gpu=False)
+lease = scheduler.acquire(ResourceLane.VALIDATION, **settings, timeout=25, request_id=request)
+admitted = lease.to_dict()
+assert all(admitted[key] == value for key, value in settings.items())
+cpu = min(os.sched_getaffinity(0))
+os.sched_setaffinity(0, {cpu})
+status = None
+try:
+    runpy.run_path(str(root / "run-suite.py"), run_name="__main__")
+except SystemExit as error:
+    status = error.code
+    raise
+finally:
+    lease.release()
+    status_after = scheduler.inspect_lease(lease.lease_id, expected_request_id=request,
+        expected_lane=ResourceLane.VALIDATION.value, expected_owner_pid=os.getpid())
+    assert sha256(owner_path.read_bytes()).hexdigest() == owner
+    assert lease.released and status_after["status"] == "absent"
+    with (output / "lease-closeout.json").open("x", encoding="utf-8") as stream:
+        json.dump(dict(exit_code=status, owner_source_sha256=owner, lean_and_lake_sha256=expected,
+                       lease=admitted, released=True, state=status_after, cpu=cpu,
+                       fictional_semantics=True, legal_admission=False), stream, sort_keys=True, indent=2)
+        stream.write("\n")

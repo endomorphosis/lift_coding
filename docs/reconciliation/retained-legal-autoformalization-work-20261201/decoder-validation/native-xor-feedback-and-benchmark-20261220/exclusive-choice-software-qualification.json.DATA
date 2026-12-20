@@ -1,0 +1,125 @@
+{
+  "scope": "Private typed operator lowering and local owned CPU software tests.",
+  "source_root": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/source",
+  "published_base": "2fa9fbc89f64461662078a148a45b1d642d517a2",
+  "roles": {
+    "ipfs_datasets_py/logic/formalization/autoencoder/native_family_lean_emitters.py": {
+      "before": {
+        "bytes": 40555,
+        "sha256": "b05e3ce3fcc0d130cc1f358abafb68eb5f9da4c023925d34135838b369bf0c30",
+        "git_blob": "16e1d03c09bd251708ef20fbcd41289717f100f5"
+      },
+      "after": {
+        "bytes": 40864,
+        "sha256": "006631aca8ac22408e01c9645f07835b1a997e55c20bed1511bc056806d7d539",
+        "git_blob": "84ad88b568e304466873502babc0637620ae5d8c"
+      }
+    },
+    "tests/unit/logic/autoformal/test_legal_relational_norm_v1.py": {
+      "before": {
+        "bytes": 92757,
+        "sha256": "a599b2a6d194e69e0bfae68d22c8d84803dc8e55ecb727d454dea7790cf34930",
+        "git_blob": "ca4679c6aa611c5ec9a51128730d66992300f9db"
+      },
+      "after": {
+        "bytes": 95777,
+        "sha256": "e9f8bb5e0f0a3db7fd8f3a5d141e6337259aeeed30a0ccff4f949f068ae81d20",
+        "git_blob": "5b7b90b4c324db0dd0cbafd742dc798c344fc15c"
+      }
+    }
+  },
+  "exact_patch": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-native-modal-emitter-and-ownership-tests.patch",
+    "bytes": 4733,
+    "sha256": "6e001e2c48e8d3ab17568e2bfd9f535878d392bc7c927ae6b356a4851f1c4490"
+  },
+  "same_two_nodeids": [
+    "test_conditional_deontic_xor_keeps_exact_source_and_differs_from_inclusive_or",
+    "test_nested_xor_renders_each_operand_once"
+  ],
+  "focused_before": {
+    "counts": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "raw_xml": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-red-v02.xml",
+      "bytes": 4573,
+      "sha256": "2e5a2b90cf11783ccfb8d9584b133ea6ec139eae16e25c6dd2e88667a4fb8887"
+    },
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-red-v02.log",
+      "bytes": 4482,
+      "sha256": "fd2188aadeb102e0e8d470fdd2330d685d766966839bb009baad704f23fd308d"
+    },
+    "executed_workspace_roles": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-red-v02-role-execution-observations.txt",
+      "bytes": 2507,
+      "sha256": "8665612e152b2dd9f65f468d40f7fcf958e8c5cc2028c47aa15d0afc2df318ed"
+    }
+  },
+  "focused_after": {
+    "counts": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "raw_xml": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-green-v01.xml",
+      "bytes": 550,
+      "sha256": "e0f1089d46410cedf329003fe618e2ee7226f04b9e2bd2fe6b4788ee93819b72"
+    },
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-green-v01.log",
+      "bytes": 227,
+      "sha256": "3a1df913458c3842e0695fd4d23454f9a6c5ddc98447a37a0e465ab9bc53021a"
+    },
+    "executed_workspace_roles": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-green-v01-role-execution-observations.txt",
+      "bytes": 2507,
+      "sha256": "8665612e152b2dd9f65f468d40f7fcf958e8c5cc2028c47aa15d0afc2df318ed"
+    }
+  },
+  "owning_after": {
+    "counts": {
+      "tests": 122,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "raw_xml": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-owning-green-v02.xml",
+      "bytes": 22194,
+      "sha256": "0aa8826be3476b853d611125e209175018966fe55c09509fc584d90a67c3fa75"
+    },
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-owning-green-v02.log",
+      "bytes": 312,
+      "sha256": "35cedf0233da1dc0f4ba95f36954c55bd7ea89dd6c64e0364e64dfd0550429e2"
+    },
+    "executed_workspace_roles": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-owning-green-v02-role-execution-observations.txt",
+      "bytes": 3491,
+      "sha256": "875420ec8ece5ebddb129ebaffcd2940f930e345eb60cc86f5d4d1e8d09de1dc"
+    }
+  },
+  "retained_attempts": [
+    {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-red-v01.xml",
+      "bytes": 1287,
+      "sha256": "7d7fae6b331dd8c1c713a46abc9af28a1a27cc0ce27b7777765461f6f9212373"
+    },
+    {
+      "path": "/home/barberb/codex-recovery/2026-12-16/current-legal-closure-RjP35r73/xor-owning-green-v01.xml",
+      "bytes": 66839,
+      "sha256": "93b48c2c94e25a5c6aaa14af25b6e758dec0590f7ee5c96e157fca11c9ad6a78"
+    }
+  ],
+  "test_retention": "Exact 92757-byte prefix, 120 collected retained, 119 passed and 1 separately gated Native test intentionally skipped.",
+  "negative_control": "Ready, NoticeFiled, HearingHeld all true in the same explicitly one-world modal policy: XOR false, inclusive OR true.",
+  "local_lean_compilation": false,
+  "git_write_or_publication": false
+}

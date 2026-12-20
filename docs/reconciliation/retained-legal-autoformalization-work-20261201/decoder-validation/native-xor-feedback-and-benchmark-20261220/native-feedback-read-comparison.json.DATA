@@ -1,0 +1,26 @@
+{
+  "baseline_source_sha256": "d11ed57fd77f65ce3923a4c4b7b0f834806b1e368660124bca374f73eada0662",
+  "candidate_source_sha256": "cb6048cbea590a5b022ccd6de645f36ffc3484bb1e002a210cafd8bbcebb58f5",
+  "database_writes": false,
+  "datasets_baseline": "2fa9fbc89f64461662078a148a45b1d642d517a2",
+  "discarded_initial_task_rows": 100,
+  "matched_native_callable_ast": {
+    "_cursor_decode": "7b44576dc75e39c30a00ae7b659a203a3fefd5db3809fd11a5d33dac6c1fe9c2",
+    "_cursor_encode": "889922e7afd3d46ef801c0bbf7b8e16e1fbd3de484d0b63c7cc5cb27f47b53b3",
+    "list_tasks": "fd22b5e67923df7822acada796257cd408e2b6aef98f36c5b628c3d744889890"
+  },
+  "memory_fixture": true,
+  "models_executed": false,
+  "native_cursor_reproduced": true,
+  "observed_after_retry": {
+    "counts": {
+      "completed": 101
+    },
+    "has_eligible_task": false,
+    "revision": 83
+  },
+  "pinned_accelerate_commit": "655016eff4180621e80f282b10c089b1412eb4b5",
+  "reads_after_fix": 4,
+  "reads_on_baseline": 2,
+  "tasks_claimed": false
+}

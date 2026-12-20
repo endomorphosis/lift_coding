@@ -1,0 +1,47 @@
+{
+  "cpu": 0,
+  "exit_code": 0,
+  "fictional_semantics": true,
+  "lean_and_lake_sha256": {
+    "lake": "f80f50cbab5322e35bcb0bf88937e22e9d908b5e4e336e83ddfc30eb1506aacf",
+    "lean": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085"
+  },
+  "lease": {
+    "acquired_at": 1797751586.4578207,
+    "cancelled": false,
+    "child_process_slots": 4,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 0,
+    "lane": "validation",
+    "lease_id": "ec90198884d649d1863a70a89c80f8c8",
+    "memory_mb": 3072,
+    "owner_pid": 3758801,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": false,
+    "unified_memory_mb": 0,
+    "wait_seconds": 1.216074451804161e-06
+  },
+  "legal_admission": false,
+  "owner_source_sha256": "006631aca8ac22408e01c9645f07835b1a997e55c20bed1511bc056806d7d539",
+  "released": true,
+  "state": {
+    "binding_verified": null,
+    "descendant_count": 0,
+    "descendants": [],
+    "expected_lane": "validation",
+    "expected_owner_birth_marker": null,
+    "expected_owner_pid": 3758801,
+    "expected_request_id": "legalir-native-exclusive-choice-fixtures-v1",
+    "historical_release_reason": "current scheduler state contains no release history",
+    "historical_release_status": null,
+    "lease": null,
+    "lease_id": "ec90198884d649d1863a70a89c80f8c8",
+    "live_descendant_count": 0,
+    "observed_at": 1797751588.1676755,
+    "owner_birth_binding_verified": null,
+    "read_only": true,
+    "schema": "exact-resource-lease-inspection/v1",
+    "status": "absent"
+  }
+}

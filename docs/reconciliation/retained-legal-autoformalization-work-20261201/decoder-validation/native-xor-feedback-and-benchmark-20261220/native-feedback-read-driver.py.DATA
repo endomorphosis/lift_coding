@@ -1,0 +1,107 @@
+import ast
+from hashlib import sha256
+import inspect
+import json
+from pathlib import Path
+import subprocess
+import sys
+from textwrap import dedent
+from types import ModuleType, SimpleNamespace
+
+root = Path(__file__).resolve().parent
+source = root / "source"
+accelerate = Path("/home/barberb/lift_coding/external/ipfs_accelerate")
+published_a = "655016eff4180621e80f282b10c089b1412eb4b5"
+published_d = "2fa9fbc89f64461662078a148a45b1d642d517a2"
+datasets = root.parent / "legalir-structured-envelope-xM70LV/publication/datasets.git"
+
+sys.path.insert(0, str(accelerate))
+sys.path.insert(0, str(source))
+from ipfs_accelerate_py.agent_supervisor.task_sources import database_task_source as native
+from ipfs_datasets_py.logic.autoformal import feedback_cycle as current
+
+def shown(repo, rev, file):
+    return subprocess.check_output(
+        ["git", "-C", str(repo), "-c", "gc.auto=0", "-c", "maintenance.auto=false", "show", f"{rev}:{file}"])
+
+
+def dump(node):
+    return ast.dump(node, include_attributes=False)
+
+
+path = "ipfs_accelerate_py/agent_supervisor/task_sources/database_task_source.py"
+native_tree = ast.parse(shown(accelerate, published_a, path))
+pinned_owner = next(node for node in native_tree.body if isinstance(node, ast.ClassDef) and node.name == "DatabaseTaskSource")
+pinned_callable = next(node for node in pinned_owner.body if isinstance(node, ast.FunctionDef) and node.name == "list_tasks")
+checked = {}
+for fn, pinned in [
+    (native.DatabaseTaskSource.list_tasks, pinned_callable),
+    *[(getattr(native, name), next(node for node in native_tree.body if getattr(node, "name", None) == name))
+      for name in ("_cursor_encode", "_cursor_decode")],
+]:
+    own = dump(ast.parse(dedent(inspect.getsource(fn))).body[0])
+    assert own == dump(pinned), fn.__name__
+    checked[fn.__name__] = sha256(own.encode()).hexdigest()
+
+historical = ModuleType("ipfs_datasets_py.logic.autoformal.feedback_cycle_before")
+historical.__package__ = "ipfs_datasets_py.logic.autoformal"
+old = shown(datasets, published_d, "ipfs_datasets_py/logic/autoformal/feedback_cycle.py")
+exec(compile(old, str(root / "historical-feedback-cycle.py.DATA"), "exec"), historical.__dict__)
+
+class IntentProjection:
+    revision = 82
+
+    def snapshot(self):
+        return SimpleNamespace(event_watermark=self.revision)
+
+    def list_tasks(self, *, status, limit, offset):
+        assert status is None
+        return [dict(task_cid=f"test-row-{index}", status="pending" if self.revision == 82 else "completed",
+                     body={"board_namespace": current.NAMESPACE})
+                for index in range(offset, min(offset + limit, 101))]
+
+class ReadOnlyBoard:
+    def __init__(self):
+        self._intent = IntentProjection()
+        self.calls = []
+
+    def list_tasks(self, *, cursor, limit):
+        self.calls.append(cursor)
+        if len(self.calls) == 2:
+            assert cursor
+            self._intent.revision = 83
+        return native.DatabaseTaskSource.list_tasks(self, cursor=cursor, limit=limit)
+
+    def ready_tasks(self, *, limit):
+        assert limit == 1
+        return SimpleNamespace(tasks=(), revision=self._intent.revision)
+
+    def snapshot(self):
+        return SimpleNamespace(revision=self._intent.revision)
+
+baseline = ReadOnlyBoard()
+try:
+    historical.queue_observation(baseline)
+except native.TaskSourceConflictError as error:
+    assert str(error) == "task page cursor revision is stale"
+else:
+    raise AssertionError("preimage did not return the native stale cursor")
+assert len(baseline.calls) == 2
+
+candidate = ReadOnlyBoard()
+observed = current.queue_observation(candidate)
+assert observed == {"counts": {"completed": 101}, "revision": 83, "has_eligible_task": False}
+assert [bool(value) for value in candidate.calls] == [False, True, False, True]
+assert current.next_phase(observed, "new", None) == "train"
+result = dict(
+    pinned_accelerate_commit=published_a, matched_native_callable_ast=checked,
+    datasets_baseline=published_d, baseline_source_sha256=sha256(old).hexdigest(),
+    candidate_source_sha256=sha256(Path(current.__file__).read_bytes()).hexdigest(),
+    native_cursor_reproduced=True, observed_after_retry=observed, discarded_initial_task_rows=100,
+    reads_on_baseline=2, reads_after_fix=4, memory_fixture=True, database_writes=False,
+    models_executed=False, tasks_claimed=False,
+)
+with (root / "native-feedback-read-comparison.json").open("x") as stream:
+    json.dump(result, stream, indent=2, sort_keys=True)
+    stream.write("\n")
+print(json.dumps(result))
