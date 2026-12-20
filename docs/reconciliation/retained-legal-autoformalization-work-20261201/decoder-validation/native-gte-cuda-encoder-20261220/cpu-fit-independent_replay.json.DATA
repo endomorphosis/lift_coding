@@ -1,0 +1,3115 @@
+{
+  "candidate_bank_bound_to_producer_index": true,
+  "candidate_view_count": 6,
+  "cutoffs": [
+    1,
+    2,
+    4
+  ],
+  "eligibility_evidence_replayed": true,
+  "evaluation_judgment_template": {
+    "candidate_materials": [
+      {
+        "canonical_ir": {
+          "argument_roles": [
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "CoveredOfficer"
+            },
+            {
+              "roles": [
+                "officer",
+                "supervisor",
+                "event",
+                "moment"
+              ],
+              "symbol": "InspectsRegisterAt"
+            }
+          ],
+          "assumptions": [],
+          "cross_references": [],
+          "definition_uses": [
+            {
+              "applicability": "governing",
+              "defined_predicate": "CoveredOfficer",
+              "definition_unit_id": "fixture:v4-context-a/unit-1",
+              "evidence_refs": [
+                {
+                  "artifact_id": "fixture:reviewed-process-evidence",
+                  "sha256": "0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086"
+                }
+              ],
+              "interpretation_id": "fixture:v4-context-a/selected-interpretation",
+              "target_typed_paths": [
+                "/root/arguments/0/arguments/0/arguments/0/arguments/0/arguments/0/arguments/0",
+                "/root/arguments/0/arguments/0/arguments/0/arguments/0/arguments/0/arguments/1"
+              ],
+              "use_occurrence_cid": "baguqeera2ln7gilx6cz3w2op52t2zqlmpcz4vauvhbkpqf2agackw6oxd42q",
+              "use_unit_id": "fixture:v4-context-a/unit-3"
+            }
+          ],
+          "governing_context": {
+            "governing_edition": "fictional-edition-1",
+            "instrument_id": "fixture:shared-v4-governing-act",
+            "jurisdiction": "fictional-jurisdiction",
+            "legal_as_of_utc": "2026-10-15T12:03:00Z",
+            "valid_from_utc": "2026-10-01T00:00:00Z",
+            "valid_until_utc": "2026-11-01T00:00:00Z"
+          },
+          "interpretation_id": "fixture:v4-context-a/selected-interpretation",
+          "profile": "authored-many-sorted-relational-deontic/v1",
+          "source_binding": {
+            "document_revision": "fixture:v4-context-a/revision-1",
+            "occurrence_cid": "baguqeera2ln7gilx6cz3w2op52t2zqlmpcz4vauvhbkpqf2agackw6oxd42q",
+            "source_version_cid": "baguqeeram3wn5k5w7kwrknxkis5z4lxsjgv4wk4yrlhghg4zfo2vcvr4dg7a"
+          },
+          "typed_expression": {
+            "content_digest": "c69b6a0dbfd514f4bd2b48e3b7820a4e5f7f7ec260f27b6a6e67c6b94edacf6b",
+            "expression_id": "fixture:complete-mixed-expression",
+            "family": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "family",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol",
+              "version": "1.0.0"
+            },
+            "interface": "TypedExpression@1",
+            "metadata": {},
+            "profile": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "profile",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol_default",
+              "version": "1.0.0"
+            },
+            "root": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "arguments": [
+                                {
+                                  "arguments": [
+                                    {
+                                      "arguments": [
+                                        {
+                                          "arguments": [],
+                                          "binders": [],
+                                          "kind": "variable",
+                                          "metadata": {},
+                                          "node_id": "fixture:node:3",
+                                          "schema_version": "syntax-logic-node/v1",
+                                          "sort": {
+                                            "arguments": [],
+                                            "kind": "atomic",
+                                            "name": "Object",
+                                            "schema_version": "syntax-logic-sort/v1"
+                                          },
+                                          "symbol": "officer"
+                                        }
+                                      ],
+                                      "binders": [],
+                                      "kind": "predicate",
+                                      "metadata": {},
+                                      "node_id": "fixture:node:2",
+                                      "schema_version": "syntax-logic-node/v1",
+                                      "sort": {
+                                        "arguments": [],
+                                        "kind": "bool",
+                                        "name": "Bool",
+                                        "schema_version": "syntax-logic-sort/v1"
+                                      },
+                                      "symbol": "CoveredOfficer"
+                                    },
+                                    {
+                                      "arguments": [
+                                        {
+                                          "arguments": [],
+                                          "binders": [],
+                                          "kind": "variable",
+                                          "metadata": {},
+                                          "node_id": "fixture:node:5",
+                                          "schema_version": "syntax-logic-node/v1",
+                                          "sort": {
+                                            "arguments": [],
+                                            "kind": "atomic",
+                                            "name": "Object",
+                                            "schema_version": "syntax-logic-sort/v1"
+                                          },
+                                          "symbol": "supervisor"
+                                        }
+                                      ],
+                                      "binders": [],
+                                      "kind": "predicate",
+                                      "metadata": {},
+                                      "node_id": "fixture:node:4",
+                                      "schema_version": "syntax-logic-node/v1",
+                                      "sort": {
+                                        "arguments": [],
+                                        "kind": "bool",
+                                        "name": "Bool",
+                                        "schema_version": "syntax-logic-sort/v1"
+                                      },
+                                      "symbol": "CoveredOfficer"
+                                    }
+                                  ],
+                                  "binders": [],
+                                  "kind": "and",
+                                  "metadata": {},
+                                  "node_id": "fixture:node:1",
+                                  "schema_version": "syntax-logic-node/v1",
+                                  "sort": {
+                                    "arguments": [],
+                                    "kind": "bool",
+                                    "name": "Bool",
+                                    "schema_version": "syntax-logic-sort/v1"
+                                  },
+                                  "symbol": ""
+                                },
+                                {
+                                  "arguments": [],
+                                  "binders": [],
+                                  "extension": {
+                                    "children": [
+                                      {
+                                        "arguments": [
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:7",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "Object",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "officer"
+                                          },
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:8",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "Object",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "supervisor"
+                                          },
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:9",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "EventFrame",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "event"
+                                          },
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:10",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "TimeFrame",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "moment"
+                                          }
+                                        ],
+                                        "binders": [],
+                                        "kind": "predicate",
+                                        "metadata": {},
+                                        "node_id": "fixture:node:6",
+                                        "schema_version": "syntax-logic-node/v1",
+                                        "sort": {
+                                          "arguments": [],
+                                          "kind": "bool",
+                                          "name": "Bool",
+                                          "schema_version": "syntax-logic-sort/v1"
+                                        },
+                                        "symbol": "InspectsRegisterAt"
+                                      }
+                                    ],
+                                    "family": {
+                                      "interface": "LogicIdentityNamespaces@1",
+                                      "namespace": "family",
+                                      "schema_version": "logic-identity-namespaces/v1",
+                                      "value": "tdfol",
+                                      "version": "1.0.0"
+                                    },
+                                    "features": [
+                                      "legacy.classic_letter",
+                                      "legacy.permission"
+                                    ],
+                                    "interface": "LogicExtensionNode@1",
+                                    "metadata": {},
+                                    "node_id": "fixture:node:12:ext",
+                                    "payload": {
+                                      "kind": "permission",
+                                      "letter": "P",
+                                      "resolution": "deontic",
+                                      "schema_version": "legacy.deontic/v1"
+                                    },
+                                    "payload_schema": "legacy.deontic/v1",
+                                    "profile": {
+                                      "interface": "LogicIdentityNamespaces@1",
+                                      "namespace": "profile",
+                                      "schema_version": "logic-identity-namespaces/v1",
+                                      "value": "tdfol_default",
+                                      "version": "1.0.0"
+                                    },
+                                    "schema_version": "syntax-logic-extension-node/v1"
+                                  },
+                                  "kind": "extension",
+                                  "metadata": {},
+                                  "node_id": "fixture:node:12",
+                                  "schema_version": "syntax-logic-node/v1",
+                                  "sort": {
+                                    "arguments": [],
+                                    "kind": "bool",
+                                    "name": "Bool",
+                                    "schema_version": "syntax-logic-sort/v1"
+                                  },
+                                  "symbol": ""
+                                }
+                              ],
+                              "binders": [],
+                              "kind": "implies",
+                              "metadata": {},
+                              "node_id": "fixture:node:11",
+                              "schema_version": "syntax-logic-node/v1",
+                              "sort": {
+                                "arguments": [],
+                                "kind": "bool",
+                                "name": "Bool",
+                                "schema_version": "syntax-logic-sort/v1"
+                              },
+                              "symbol": ""
+                            }
+                          ],
+                          "binders": [
+                            {
+                              "name": "moment",
+                              "schema_version": "syntax-binder/v1",
+                              "sort": {
+                                "arguments": [],
+                                "kind": "atomic",
+                                "name": "TimeFrame",
+                                "schema_version": "syntax-logic-sort/v1"
+                              }
+                            }
+                          ],
+                          "kind": "forall",
+                          "metadata": {},
+                          "node_id": "fixture:node:13",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "bool",
+                            "name": "Bool",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": ""
+                        }
+                      ],
+                      "binders": [
+                        {
+                          "name": "event",
+                          "schema_version": "syntax-binder/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "atomic",
+                            "name": "EventFrame",
+                            "schema_version": "syntax-logic-sort/v1"
+                          }
+                        }
+                      ],
+                      "kind": "forall",
+                      "metadata": {},
+                      "node_id": "fixture:node:14",
+                      "schema_version": "syntax-logic-node/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "bool",
+                        "name": "Bool",
+                        "schema_version": "syntax-logic-sort/v1"
+                      },
+                      "symbol": ""
+                    }
+                  ],
+                  "binders": [
+                    {
+                      "name": "supervisor",
+                      "schema_version": "syntax-binder/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "atomic",
+                        "name": "Object",
+                        "schema_version": "syntax-logic-sort/v1"
+                      }
+                    }
+                  ],
+                  "kind": "forall",
+                  "metadata": {},
+                  "node_id": "fixture:node:15",
+                  "schema_version": "syntax-logic-node/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "symbol": ""
+                }
+              ],
+              "binders": [
+                {
+                  "name": "officer",
+                  "schema_version": "syntax-binder/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "atomic",
+                    "name": "Object",
+                    "schema_version": "syntax-logic-sort/v1"
+                  }
+                }
+              ],
+              "kind": "forall",
+              "metadata": {},
+              "node_id": "fixture:node:16",
+              "schema_version": "syntax-logic-node/v1",
+              "sort": {
+                "arguments": [],
+                "kind": "bool",
+                "name": "Bool",
+                "schema_version": "syntax-logic-sort/v1"
+              },
+              "symbol": ""
+            },
+            "schema_version": "syntax-typed-expression/v1",
+            "signature": {
+              "family": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "family",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol",
+                "version": "1.0.0"
+              },
+              "features": [],
+              "interface": "LogicSignature@1",
+              "metadata": {},
+              "profile": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "profile",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol_default",
+                "version": "1.0.0"
+              },
+              "schema_version": "syntax-logic-signature/v1",
+              "signature_id": "fixture:complete-mixed-signature",
+              "sorts": [
+                {
+                  "arguments": [],
+                  "kind": "bool",
+                  "name": "Bool",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "Object",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "EventFrame",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "TimeFrame",
+                  "schema_version": "syntax-logic-sort/v1"
+                }
+              ],
+              "symbols": [
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "CoveredOfficer",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                },
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    },
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    },
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "EventFrame",
+                      "schema_version": "syntax-logic-sort/v1"
+                    },
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "TimeFrame",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "InspectsRegisterAt",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                }
+              ]
+            }
+          }
+        },
+        "id": "formal:a:2",
+        "train_endpoint": {
+          "admission_id": "fixture:v4-admission-a",
+          "admission_sha256": "92c187e740a85ea283bf53efc288b5f84ab0fb6099f0545d51f5c2494d0446c7",
+          "context_sha256": "923ca62ec2ff410ba1072cdb560ed65cc0ca9fd14cdc1cbeff8b6eef3d0f7a4e",
+          "dependency_group_sha256": "d96550a520a1fcacec119ed198f7e3d5a65ac55ded52dc5625f86b99298544f6",
+          "exposure_group": "fixture:v4-lineage-a",
+          "formal_view_sha256": "90c289f97a2f9c493abef60a079ef4a922833e8efc9576e41f2838b7593fefb2",
+          "id": "formal:a:2",
+          "input_sha256": "c3c978f20744b2527abe8c0e87ab1f9aec0663162a10b5fde4971bc9b91b1e4c",
+          "jurisdiction": "fictional-jurisdiction",
+          "producer_row_sha256": "ebf55ac3c0d8c7913c36633d007ac22fe42f80b8a264a3711f2e12cd48cb476a",
+          "scope": {
+            "assumptions": [],
+            "governing_context": {
+              "governing_edition": "fictional-edition-1",
+              "instrument_id": "fixture:shared-v4-governing-act",
+              "jurisdiction": "fictional-jurisdiction",
+              "legal_as_of_utc": "2026-10-15T12:03:00Z",
+              "valid_from_utc": "2026-10-01T00:00:00Z",
+              "valid_until_utc": "2026-11-01T00:00:00Z"
+            },
+            "interpretation_id": "fixture:v4-context-a/selected-interpretation"
+          },
+          "source_sha256": "4f02d39cae31e51fa873a510d5597ef8f679b8c63f829fc10cab113f41e58e6e",
+          "split": "train",
+          "split_sample_id": "v4:a:1",
+          "unit_id": "fixture:v4-context-a/unit-3",
+          "vector_sha256": "ddb6f15138b6dabf1132424009ac5e9386c62e305209382ae414672f3d63d1c9"
+        }
+      },
+      {
+        "canonical_ir": {
+          "argument_roles": [
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "CoveredOfficer"
+            },
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "Excused"
+            },
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "FilesReport"
+            }
+          ],
+          "assumptions": [],
+          "cross_references": [],
+          "definition_uses": [
+            {
+              "applicability": "governing",
+              "defined_predicate": "CoveredOfficer",
+              "definition_unit_id": "fixture:v4-context-b/unit-1",
+              "evidence_refs": [
+                {
+                  "artifact_id": "fixture:reviewed-process-evidence",
+                  "sha256": "0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086"
+                }
+              ],
+              "interpretation_id": "fixture:v4-context-b/selected-interpretation",
+              "target_typed_paths": [
+                "/root/arguments/0/arguments/0"
+              ],
+              "use_occurrence_cid": "baguqeeraquiksqv5luocklihtnc57xkukurwzah6qmdxwemu4p5wrgmwtmga",
+              "use_unit_id": "fixture:v4-context-b/unit-2"
+            }
+          ],
+          "governing_context": {
+            "governing_edition": "fictional-edition-1",
+            "instrument_id": "fixture:shared-v4-governing-act",
+            "jurisdiction": "fictional-jurisdiction",
+            "legal_as_of_utc": "2026-10-15T12:03:00Z",
+            "valid_from_utc": "2026-10-01T00:00:00Z",
+            "valid_until_utc": "2026-11-01T00:00:00Z"
+          },
+          "interpretation_id": "fixture:v4-context-b/selected-interpretation",
+          "profile": "authored-object-relational-deontic/v1",
+          "source_binding": {
+            "document_revision": "fixture:v4-context-b/revision-1",
+            "occurrence_cid": "baguqeeraquiksqv5luocklihtnc57xkukurwzah6qmdxwemu4p5wrgmwtmga",
+            "source_version_cid": "baguqeerayam53bkoponngxvxvvlptrbxx6wizp4oskk6b7twf3z4qv6p5sdq"
+          },
+          "typed_expression": {
+            "content_digest": "bf1648a1fb7fab9299ebe80b200da5f61ecb515374af81d83a9b4c7503130c7d",
+            "expression_id": "fixture:expression",
+            "family": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "family",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol",
+              "version": "1.0.0"
+            },
+            "interface": "TypedExpression@1",
+            "metadata": {},
+            "profile": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "profile",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol_default",
+              "version": "1.0.0"
+            },
+            "root": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [],
+                          "binders": [],
+                          "kind": "variable",
+                          "metadata": {},
+                          "node_id": "fixture:node:2",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "atomic",
+                            "name": "Object",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": "officer"
+                        }
+                      ],
+                      "binders": [],
+                      "kind": "predicate",
+                      "metadata": {},
+                      "node_id": "fixture:node:1",
+                      "schema_version": "syntax-logic-node/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "bool",
+                        "name": "Bool",
+                        "schema_version": "syntax-logic-sort/v1"
+                      },
+                      "symbol": "CoveredOfficer"
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "arguments": [
+                                {
+                                  "arguments": [],
+                                  "binders": [],
+                                  "kind": "variable",
+                                  "metadata": {},
+                                  "node_id": "fixture:node:5",
+                                  "schema_version": "syntax-logic-node/v1",
+                                  "sort": {
+                                    "arguments": [],
+                                    "kind": "atomic",
+                                    "name": "Object",
+                                    "schema_version": "syntax-logic-sort/v1"
+                                  },
+                                  "symbol": "officer"
+                                }
+                              ],
+                              "binders": [],
+                              "kind": "predicate",
+                              "metadata": {},
+                              "node_id": "fixture:node:4",
+                              "schema_version": "syntax-logic-node/v1",
+                              "sort": {
+                                "arguments": [],
+                                "kind": "bool",
+                                "name": "Bool",
+                                "schema_version": "syntax-logic-sort/v1"
+                              },
+                              "symbol": "Excused"
+                            }
+                          ],
+                          "binders": [],
+                          "kind": "not",
+                          "metadata": {},
+                          "node_id": "fixture:node:3",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "bool",
+                            "name": "Bool",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": ""
+                        },
+                        {
+                          "arguments": [],
+                          "binders": [],
+                          "extension": {
+                            "children": [
+                              {
+                                "arguments": [
+                                  {
+                                    "arguments": [],
+                                    "binders": [],
+                                    "kind": "variable",
+                                    "metadata": {},
+                                    "node_id": "fixture:node:7",
+                                    "schema_version": "syntax-logic-node/v1",
+                                    "sort": {
+                                      "arguments": [],
+                                      "kind": "atomic",
+                                      "name": "Object",
+                                      "schema_version": "syntax-logic-sort/v1"
+                                    },
+                                    "symbol": "officer"
+                                  }
+                                ],
+                                "binders": [],
+                                "kind": "predicate",
+                                "metadata": {},
+                                "node_id": "fixture:node:6",
+                                "schema_version": "syntax-logic-node/v1",
+                                "sort": {
+                                  "arguments": [],
+                                  "kind": "bool",
+                                  "name": "Bool",
+                                  "schema_version": "syntax-logic-sort/v1"
+                                },
+                                "symbol": "FilesReport"
+                              }
+                            ],
+                            "family": {
+                              "interface": "LogicIdentityNamespaces@1",
+                              "namespace": "family",
+                              "schema_version": "logic-identity-namespaces/v1",
+                              "value": "tdfol",
+                              "version": "1.0.0"
+                            },
+                            "features": [
+                              "legacy.classic_letter",
+                              "legacy.obligation"
+                            ],
+                            "interface": "LogicExtensionNode@1",
+                            "metadata": {},
+                            "node_id": "fixture:node:8:ext",
+                            "payload": {
+                              "kind": "obligation",
+                              "letter": "O",
+                              "resolution": "deontic",
+                              "schema_version": "legacy.deontic/v1"
+                            },
+                            "payload_schema": "legacy.deontic/v1",
+                            "profile": {
+                              "interface": "LogicIdentityNamespaces@1",
+                              "namespace": "profile",
+                              "schema_version": "logic-identity-namespaces/v1",
+                              "value": "tdfol_default",
+                              "version": "1.0.0"
+                            },
+                            "schema_version": "syntax-logic-extension-node/v1"
+                          },
+                          "kind": "extension",
+                          "metadata": {},
+                          "node_id": "fixture:node:8",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "bool",
+                            "name": "Bool",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": ""
+                        }
+                      ],
+                      "binders": [],
+                      "kind": "implies",
+                      "metadata": {},
+                      "node_id": "fixture:node:9",
+                      "schema_version": "syntax-logic-node/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "bool",
+                        "name": "Bool",
+                        "schema_version": "syntax-logic-sort/v1"
+                      },
+                      "symbol": ""
+                    }
+                  ],
+                  "binders": [],
+                  "kind": "implies",
+                  "metadata": {},
+                  "node_id": "fixture:node:10",
+                  "schema_version": "syntax-logic-node/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "symbol": ""
+                }
+              ],
+              "binders": [
+                {
+                  "name": "officer",
+                  "schema_version": "syntax-binder/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "atomic",
+                    "name": "Object",
+                    "schema_version": "syntax-logic-sort/v1"
+                  }
+                }
+              ],
+              "kind": "forall",
+              "metadata": {},
+              "node_id": "fixture:node:11",
+              "schema_version": "syntax-logic-node/v1",
+              "sort": {
+                "arguments": [],
+                "kind": "bool",
+                "name": "Bool",
+                "schema_version": "syntax-logic-sort/v1"
+              },
+              "symbol": ""
+            },
+            "schema_version": "syntax-typed-expression/v1",
+            "signature": {
+              "family": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "family",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol",
+                "version": "1.0.0"
+              },
+              "features": [],
+              "interface": "LogicSignature@1",
+              "metadata": {},
+              "profile": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "profile",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol_default",
+                "version": "1.0.0"
+              },
+              "schema_version": "syntax-logic-signature/v1",
+              "signature_id": "fixture:signature",
+              "sorts": [
+                {
+                  "arguments": [],
+                  "kind": "bool",
+                  "name": "Bool",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "Object",
+                  "schema_version": "syntax-logic-sort/v1"
+                }
+              ],
+              "symbols": [
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "CoveredOfficer",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                },
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "Excused",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                },
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "FilesReport",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                }
+              ]
+            }
+          }
+        },
+        "id": "formal:b:0",
+        "train_endpoint": {
+          "admission_id": "fixture:v4-admission-b",
+          "admission_sha256": "55110298dc6058d94091759823f221226fc87ed8311d44a3fa310db05aaaaec2",
+          "context_sha256": "67351cdad07a799262109c40cb5e5af408deece0e14dfadf62e4303c9e029851",
+          "dependency_group_sha256": "c0509c80b1e67100a20596367463f85d3aa5e782c8ff97065f9d6eff03ebf066",
+          "exposure_group": "fixture:v4-lineage-b",
+          "formal_view_sha256": "ab3ac04ebfb3cf5cfd52113a38975ec13760db6fd40fc27434e1208896517214",
+          "id": "formal:b:0",
+          "input_sha256": "68bcf98f5009b8cc44ff298f872708c937870ebf015e8752c4cec344f2c3a0fa",
+          "jurisdiction": "fictional-jurisdiction",
+          "producer_row_sha256": "cc27a3ea16d497529ddb56637e0e0ed0d6adf29713b3ae2090d9c9befaa94214",
+          "scope": {
+            "assumptions": [],
+            "governing_context": {
+              "governing_edition": "fictional-edition-1",
+              "instrument_id": "fixture:shared-v4-governing-act",
+              "jurisdiction": "fictional-jurisdiction",
+              "legal_as_of_utc": "2026-10-15T12:03:00Z",
+              "valid_from_utc": "2026-10-01T00:00:00Z",
+              "valid_until_utc": "2026-11-01T00:00:00Z"
+            },
+            "interpretation_id": "fixture:v4-context-b/selected-interpretation"
+          },
+          "source_sha256": "8a0492273382c315d88deb07eb64948e4d914e69ba357b00bf9714d011b5c49e",
+          "split": "train",
+          "split_sample_id": "v4:b:0",
+          "unit_id": "fixture:v4-context-b/unit-2",
+          "vector_sha256": "0192b8c67ac8afea2eff73fc37c8ab6c4bb1c95750db393fb985688115f11595"
+        }
+      },
+      {
+        "canonical_ir": {
+          "argument_roles": [
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "CoveredOfficer"
+            },
+            {
+              "roles": [
+                "officer",
+                "supervisor",
+                "event",
+                "moment"
+              ],
+              "symbol": "InspectsRegisterAt"
+            }
+          ],
+          "assumptions": [],
+          "cross_references": [],
+          "definition_uses": [
+            {
+              "applicability": "governing",
+              "defined_predicate": "CoveredOfficer",
+              "definition_unit_id": "fixture:v4-context-b/unit-1",
+              "evidence_refs": [
+                {
+                  "artifact_id": "fixture:reviewed-process-evidence",
+                  "sha256": "0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086"
+                }
+              ],
+              "interpretation_id": "fixture:v4-context-b/selected-interpretation",
+              "target_typed_paths": [
+                "/root/arguments/0/arguments/0/arguments/0/arguments/0/arguments/0/arguments/0",
+                "/root/arguments/0/arguments/0/arguments/0/arguments/0/arguments/0/arguments/1"
+              ],
+              "use_occurrence_cid": "baguqeerajxjqarzy4euq35b5ltjmhzrohqt67aby43havhniusgwpkriq73a",
+              "use_unit_id": "fixture:v4-context-b/unit-3"
+            }
+          ],
+          "governing_context": {
+            "governing_edition": "fictional-edition-1",
+            "instrument_id": "fixture:shared-v4-governing-act",
+            "jurisdiction": "fictional-jurisdiction",
+            "legal_as_of_utc": "2026-10-15T12:03:00Z",
+            "valid_from_utc": "2026-10-01T00:00:00Z",
+            "valid_until_utc": "2026-11-01T00:00:00Z"
+          },
+          "interpretation_id": "fixture:v4-context-b/selected-interpretation",
+          "profile": "authored-many-sorted-relational-deontic/v1",
+          "source_binding": {
+            "document_revision": "fixture:v4-context-b/revision-1",
+            "occurrence_cid": "baguqeerajxjqarzy4euq35b5ltjmhzrohqt67aby43havhniusgwpkriq73a",
+            "source_version_cid": "baguqeerax3pvklm3gaces6vytlybsjfv5vpmxjdupsxaou4ipgfdfkfudrqa"
+          },
+          "typed_expression": {
+            "content_digest": "c69b6a0dbfd514f4bd2b48e3b7820a4e5f7f7ec260f27b6a6e67c6b94edacf6b",
+            "expression_id": "fixture:complete-mixed-expression",
+            "family": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "family",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol",
+              "version": "1.0.0"
+            },
+            "interface": "TypedExpression@1",
+            "metadata": {},
+            "profile": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "profile",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol_default",
+              "version": "1.0.0"
+            },
+            "root": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "arguments": [
+                                {
+                                  "arguments": [
+                                    {
+                                      "arguments": [
+                                        {
+                                          "arguments": [],
+                                          "binders": [],
+                                          "kind": "variable",
+                                          "metadata": {},
+                                          "node_id": "fixture:node:3",
+                                          "schema_version": "syntax-logic-node/v1",
+                                          "sort": {
+                                            "arguments": [],
+                                            "kind": "atomic",
+                                            "name": "Object",
+                                            "schema_version": "syntax-logic-sort/v1"
+                                          },
+                                          "symbol": "officer"
+                                        }
+                                      ],
+                                      "binders": [],
+                                      "kind": "predicate",
+                                      "metadata": {},
+                                      "node_id": "fixture:node:2",
+                                      "schema_version": "syntax-logic-node/v1",
+                                      "sort": {
+                                        "arguments": [],
+                                        "kind": "bool",
+                                        "name": "Bool",
+                                        "schema_version": "syntax-logic-sort/v1"
+                                      },
+                                      "symbol": "CoveredOfficer"
+                                    },
+                                    {
+                                      "arguments": [
+                                        {
+                                          "arguments": [],
+                                          "binders": [],
+                                          "kind": "variable",
+                                          "metadata": {},
+                                          "node_id": "fixture:node:5",
+                                          "schema_version": "syntax-logic-node/v1",
+                                          "sort": {
+                                            "arguments": [],
+                                            "kind": "atomic",
+                                            "name": "Object",
+                                            "schema_version": "syntax-logic-sort/v1"
+                                          },
+                                          "symbol": "supervisor"
+                                        }
+                                      ],
+                                      "binders": [],
+                                      "kind": "predicate",
+                                      "metadata": {},
+                                      "node_id": "fixture:node:4",
+                                      "schema_version": "syntax-logic-node/v1",
+                                      "sort": {
+                                        "arguments": [],
+                                        "kind": "bool",
+                                        "name": "Bool",
+                                        "schema_version": "syntax-logic-sort/v1"
+                                      },
+                                      "symbol": "CoveredOfficer"
+                                    }
+                                  ],
+                                  "binders": [],
+                                  "kind": "and",
+                                  "metadata": {},
+                                  "node_id": "fixture:node:1",
+                                  "schema_version": "syntax-logic-node/v1",
+                                  "sort": {
+                                    "arguments": [],
+                                    "kind": "bool",
+                                    "name": "Bool",
+                                    "schema_version": "syntax-logic-sort/v1"
+                                  },
+                                  "symbol": ""
+                                },
+                                {
+                                  "arguments": [],
+                                  "binders": [],
+                                  "extension": {
+                                    "children": [
+                                      {
+                                        "arguments": [
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:7",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "Object",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "officer"
+                                          },
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:8",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "Object",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "supervisor"
+                                          },
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:9",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "EventFrame",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "event"
+                                          },
+                                          {
+                                            "arguments": [],
+                                            "binders": [],
+                                            "kind": "variable",
+                                            "metadata": {},
+                                            "node_id": "fixture:node:10",
+                                            "schema_version": "syntax-logic-node/v1",
+                                            "sort": {
+                                              "arguments": [],
+                                              "kind": "atomic",
+                                              "name": "TimeFrame",
+                                              "schema_version": "syntax-logic-sort/v1"
+                                            },
+                                            "symbol": "moment"
+                                          }
+                                        ],
+                                        "binders": [],
+                                        "kind": "predicate",
+                                        "metadata": {},
+                                        "node_id": "fixture:node:6",
+                                        "schema_version": "syntax-logic-node/v1",
+                                        "sort": {
+                                          "arguments": [],
+                                          "kind": "bool",
+                                          "name": "Bool",
+                                          "schema_version": "syntax-logic-sort/v1"
+                                        },
+                                        "symbol": "InspectsRegisterAt"
+                                      }
+                                    ],
+                                    "family": {
+                                      "interface": "LogicIdentityNamespaces@1",
+                                      "namespace": "family",
+                                      "schema_version": "logic-identity-namespaces/v1",
+                                      "value": "tdfol",
+                                      "version": "1.0.0"
+                                    },
+                                    "features": [
+                                      "legacy.classic_letter",
+                                      "legacy.permission"
+                                    ],
+                                    "interface": "LogicExtensionNode@1",
+                                    "metadata": {},
+                                    "node_id": "fixture:node:12:ext",
+                                    "payload": {
+                                      "kind": "permission",
+                                      "letter": "P",
+                                      "resolution": "deontic",
+                                      "schema_version": "legacy.deontic/v1"
+                                    },
+                                    "payload_schema": "legacy.deontic/v1",
+                                    "profile": {
+                                      "interface": "LogicIdentityNamespaces@1",
+                                      "namespace": "profile",
+                                      "schema_version": "logic-identity-namespaces/v1",
+                                      "value": "tdfol_default",
+                                      "version": "1.0.0"
+                                    },
+                                    "schema_version": "syntax-logic-extension-node/v1"
+                                  },
+                                  "kind": "extension",
+                                  "metadata": {},
+                                  "node_id": "fixture:node:12",
+                                  "schema_version": "syntax-logic-node/v1",
+                                  "sort": {
+                                    "arguments": [],
+                                    "kind": "bool",
+                                    "name": "Bool",
+                                    "schema_version": "syntax-logic-sort/v1"
+                                  },
+                                  "symbol": ""
+                                }
+                              ],
+                              "binders": [],
+                              "kind": "implies",
+                              "metadata": {},
+                              "node_id": "fixture:node:11",
+                              "schema_version": "syntax-logic-node/v1",
+                              "sort": {
+                                "arguments": [],
+                                "kind": "bool",
+                                "name": "Bool",
+                                "schema_version": "syntax-logic-sort/v1"
+                              },
+                              "symbol": ""
+                            }
+                          ],
+                          "binders": [
+                            {
+                              "name": "moment",
+                              "schema_version": "syntax-binder/v1",
+                              "sort": {
+                                "arguments": [],
+                                "kind": "atomic",
+                                "name": "TimeFrame",
+                                "schema_version": "syntax-logic-sort/v1"
+                              }
+                            }
+                          ],
+                          "kind": "forall",
+                          "metadata": {},
+                          "node_id": "fixture:node:13",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "bool",
+                            "name": "Bool",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": ""
+                        }
+                      ],
+                      "binders": [
+                        {
+                          "name": "event",
+                          "schema_version": "syntax-binder/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "atomic",
+                            "name": "EventFrame",
+                            "schema_version": "syntax-logic-sort/v1"
+                          }
+                        }
+                      ],
+                      "kind": "forall",
+                      "metadata": {},
+                      "node_id": "fixture:node:14",
+                      "schema_version": "syntax-logic-node/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "bool",
+                        "name": "Bool",
+                        "schema_version": "syntax-logic-sort/v1"
+                      },
+                      "symbol": ""
+                    }
+                  ],
+                  "binders": [
+                    {
+                      "name": "supervisor",
+                      "schema_version": "syntax-binder/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "atomic",
+                        "name": "Object",
+                        "schema_version": "syntax-logic-sort/v1"
+                      }
+                    }
+                  ],
+                  "kind": "forall",
+                  "metadata": {},
+                  "node_id": "fixture:node:15",
+                  "schema_version": "syntax-logic-node/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "symbol": ""
+                }
+              ],
+              "binders": [
+                {
+                  "name": "officer",
+                  "schema_version": "syntax-binder/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "atomic",
+                    "name": "Object",
+                    "schema_version": "syntax-logic-sort/v1"
+                  }
+                }
+              ],
+              "kind": "forall",
+              "metadata": {},
+              "node_id": "fixture:node:16",
+              "schema_version": "syntax-logic-node/v1",
+              "sort": {
+                "arguments": [],
+                "kind": "bool",
+                "name": "Bool",
+                "schema_version": "syntax-logic-sort/v1"
+              },
+              "symbol": ""
+            },
+            "schema_version": "syntax-typed-expression/v1",
+            "signature": {
+              "family": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "family",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol",
+                "version": "1.0.0"
+              },
+              "features": [],
+              "interface": "LogicSignature@1",
+              "metadata": {},
+              "profile": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "profile",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol_default",
+                "version": "1.0.0"
+              },
+              "schema_version": "syntax-logic-signature/v1",
+              "signature_id": "fixture:complete-mixed-signature",
+              "sorts": [
+                {
+                  "arguments": [],
+                  "kind": "bool",
+                  "name": "Bool",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "Object",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "EventFrame",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "TimeFrame",
+                  "schema_version": "syntax-logic-sort/v1"
+                }
+              ],
+              "symbols": [
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "CoveredOfficer",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                },
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    },
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    },
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "EventFrame",
+                      "schema_version": "syntax-logic-sort/v1"
+                    },
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "TimeFrame",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "InspectsRegisterAt",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                }
+              ]
+            }
+          }
+        },
+        "id": "formal:b:2",
+        "train_endpoint": {
+          "admission_id": "fixture:v4-admission-b",
+          "admission_sha256": "55110298dc6058d94091759823f221226fc87ed8311d44a3fa310db05aaaaec2",
+          "context_sha256": "67351cdad07a799262109c40cb5e5af408deece0e14dfadf62e4303c9e029851",
+          "dependency_group_sha256": "c0509c80b1e67100a20596367463f85d3aa5e782c8ff97065f9d6eff03ebf066",
+          "exposure_group": "fixture:v4-lineage-b",
+          "formal_view_sha256": "ddde7c7bb28c10191ff25e9291e7024c7e98a577729c149e71e7d1fc295ab79f",
+          "id": "formal:b:2",
+          "input_sha256": "2e20a909c1507d7aee737c44bac15be4d57e0625dd1ef65b026c3adf59852e6f",
+          "jurisdiction": "fictional-jurisdiction",
+          "producer_row_sha256": "0921ef54fd47f9fc552dd417cc77ad73309e965a230b89db82a4374dc2b51a56",
+          "scope": {
+            "assumptions": [],
+            "governing_context": {
+              "governing_edition": "fictional-edition-1",
+              "instrument_id": "fixture:shared-v4-governing-act",
+              "jurisdiction": "fictional-jurisdiction",
+              "legal_as_of_utc": "2026-10-15T12:03:00Z",
+              "valid_from_utc": "2026-10-01T00:00:00Z",
+              "valid_until_utc": "2026-11-01T00:00:00Z"
+            },
+            "interpretation_id": "fixture:v4-context-b/selected-interpretation"
+          },
+          "source_sha256": "4f02d39cae31e51fa873a510d5597ef8f679b8c63f829fc10cab113f41e58e6e",
+          "split": "train",
+          "split_sample_id": "v4:b:1",
+          "unit_id": "fixture:v4-context-b/unit-3",
+          "vector_sha256": "dacffc08edf813b731e04d1c041af343d71bf32abfc6a5a7368d98f1d8fdfacc"
+        }
+      }
+    ],
+    "ledger": {
+      "input_commitments": {
+        "candidates": "ae8444ee06a98377c39d28be4bce186b2be40bccdbeccb699e613247ecb2806f",
+        "current_index_handoff": "6aa50964ec210f0da6b10b5608859ad6f07c0414a42c9da1cdb5239970fb74be",
+        "eligibility_evidence": "4096a20f623bcf6da4986e2c7a41fdc3dc7f1c5238310245d036007cb3ebdf3c",
+        "rankings": "9541ae73d58e1e28cc8a5f21edba897ac03d116274439cce94abcb3a15e9e844",
+        "references": "2c1cd14aed963865870657713b84ad37240e6ff41b149eecc33095d69f3423d5"
+      },
+      "purpose": "evaluation",
+      "queries": [
+        {
+          "candidates": [
+            {
+              "applicability_evidence_sha256": null,
+              "formal_view_sha256": "90c289f97a2f9c493abef60a079ef4a922833e8efc9576e41f2838b7593fefb2",
+              "id": "formal:a:2",
+              "legal_applicability": null,
+              "semantic_evidence_sha256": null,
+              "semantic_relation": null
+            },
+            {
+              "applicability_evidence_sha256": null,
+              "formal_view_sha256": "ab3ac04ebfb3cf5cfd52113a38975ec13760db6fd40fc27434e1208896517214",
+              "id": "formal:b:0",
+              "legal_applicability": null,
+              "semantic_evidence_sha256": null,
+              "semantic_relation": null
+            },
+            {
+              "applicability_evidence_sha256": null,
+              "formal_view_sha256": "ddde7c7bb28c10191ff25e9291e7024c7e98a577729c149e71e7d1fc295ab79f",
+              "id": "formal:b:2",
+              "legal_applicability": null,
+              "semantic_evidence_sha256": null,
+              "semantic_relation": null
+            }
+          ],
+          "id": "query:heldout",
+          "query_binding": {
+            "source_exposure_group": "fixture:heldout-unrelated-family",
+            "source_sha256": "6b0ccf5b81f525cdd709d3a48cb253c96d3378dd816e41f95736bb8f98681aab",
+            "source_split": "holdout",
+            "split_sample_id": "sample:heldout-query"
+          }
+        }
+      ],
+      "schema": "complete-norm-retrieval-judgments/v1"
+    },
+    "reference_materials": [
+      {
+        "canonical_ir": {
+          "argument_roles": [
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "CoveredOfficer"
+            },
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "Excused"
+            },
+            {
+              "roles": [
+                "officer"
+              ],
+              "symbol": "FilesReport"
+            }
+          ],
+          "assumptions": [],
+          "cross_references": [],
+          "definition_uses": [
+            {
+              "applicability": "governing",
+              "defined_predicate": "CoveredOfficer",
+              "definition_unit_id": "fixture:v4-context-a/unit-1",
+              "evidence_refs": [
+                {
+                  "artifact_id": "fixture:reviewed-process-evidence",
+                  "sha256": "0b615d48c2dccad89db514054a793e966e582dcb7180e055f85678d9d26f5086"
+                }
+              ],
+              "interpretation_id": "fixture:v4-context-a/selected-interpretation",
+              "target_typed_paths": [
+                "/root/arguments/0/arguments/0"
+              ],
+              "use_occurrence_cid": "baguqeeradd4y4t7oimnuhvajbhsyhps46tomcdn52w3lypkp4qzy73wxu65q",
+              "use_unit_id": "fixture:v4-context-a/unit-2"
+            }
+          ],
+          "governing_context": {
+            "governing_edition": "fictional-edition-1",
+            "instrument_id": "fixture:shared-v4-governing-act",
+            "jurisdiction": "fictional-jurisdiction",
+            "legal_as_of_utc": "2026-10-15T12:03:00Z",
+            "valid_from_utc": "2026-10-01T00:00:00Z",
+            "valid_until_utc": "2026-11-01T00:00:00Z"
+          },
+          "interpretation_id": "fixture:separate-unscored-reference",
+          "profile": "authored-object-relational-deontic/v1",
+          "source_binding": {
+            "document_revision": "fixture:v4-context-a/revision-1",
+            "occurrence_cid": "baguqeeradd4y4t7oimnuhvajbhsyhps46tomcdn52w3lypkp4qzy73wxu65q",
+            "source_version_cid": "baguqeeraqgsjbteqymnl5q6otni3yko3xe7bo5o7mmrokag4opjrwofsduma"
+          },
+          "typed_expression": {
+            "content_digest": "bf1648a1fb7fab9299ebe80b200da5f61ecb515374af81d83a9b4c7503130c7d",
+            "expression_id": "fixture:expression",
+            "family": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "family",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol",
+              "version": "1.0.0"
+            },
+            "interface": "TypedExpression@1",
+            "metadata": {},
+            "profile": {
+              "interface": "LogicIdentityNamespaces@1",
+              "namespace": "profile",
+              "schema_version": "logic-identity-namespaces/v1",
+              "value": "tdfol_default",
+              "version": "1.0.0"
+            },
+            "root": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [],
+                          "binders": [],
+                          "kind": "variable",
+                          "metadata": {},
+                          "node_id": "fixture:node:2",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "atomic",
+                            "name": "Object",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": "officer"
+                        }
+                      ],
+                      "binders": [],
+                      "kind": "predicate",
+                      "metadata": {},
+                      "node_id": "fixture:node:1",
+                      "schema_version": "syntax-logic-node/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "bool",
+                        "name": "Bool",
+                        "schema_version": "syntax-logic-sort/v1"
+                      },
+                      "symbol": "CoveredOfficer"
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [
+                            {
+                              "arguments": [
+                                {
+                                  "arguments": [],
+                                  "binders": [],
+                                  "kind": "variable",
+                                  "metadata": {},
+                                  "node_id": "fixture:node:5",
+                                  "schema_version": "syntax-logic-node/v1",
+                                  "sort": {
+                                    "arguments": [],
+                                    "kind": "atomic",
+                                    "name": "Object",
+                                    "schema_version": "syntax-logic-sort/v1"
+                                  },
+                                  "symbol": "officer"
+                                }
+                              ],
+                              "binders": [],
+                              "kind": "predicate",
+                              "metadata": {},
+                              "node_id": "fixture:node:4",
+                              "schema_version": "syntax-logic-node/v1",
+                              "sort": {
+                                "arguments": [],
+                                "kind": "bool",
+                                "name": "Bool",
+                                "schema_version": "syntax-logic-sort/v1"
+                              },
+                              "symbol": "Excused"
+                            }
+                          ],
+                          "binders": [],
+                          "kind": "not",
+                          "metadata": {},
+                          "node_id": "fixture:node:3",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "bool",
+                            "name": "Bool",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": ""
+                        },
+                        {
+                          "arguments": [],
+                          "binders": [],
+                          "extension": {
+                            "children": [
+                              {
+                                "arguments": [
+                                  {
+                                    "arguments": [],
+                                    "binders": [],
+                                    "kind": "variable",
+                                    "metadata": {},
+                                    "node_id": "fixture:node:7",
+                                    "schema_version": "syntax-logic-node/v1",
+                                    "sort": {
+                                      "arguments": [],
+                                      "kind": "atomic",
+                                      "name": "Object",
+                                      "schema_version": "syntax-logic-sort/v1"
+                                    },
+                                    "symbol": "officer"
+                                  }
+                                ],
+                                "binders": [],
+                                "kind": "predicate",
+                                "metadata": {},
+                                "node_id": "fixture:node:6",
+                                "schema_version": "syntax-logic-node/v1",
+                                "sort": {
+                                  "arguments": [],
+                                  "kind": "bool",
+                                  "name": "Bool",
+                                  "schema_version": "syntax-logic-sort/v1"
+                                },
+                                "symbol": "FilesReport"
+                              }
+                            ],
+                            "family": {
+                              "interface": "LogicIdentityNamespaces@1",
+                              "namespace": "family",
+                              "schema_version": "logic-identity-namespaces/v1",
+                              "value": "tdfol",
+                              "version": "1.0.0"
+                            },
+                            "features": [
+                              "legacy.classic_letter",
+                              "legacy.obligation"
+                            ],
+                            "interface": "LogicExtensionNode@1",
+                            "metadata": {},
+                            "node_id": "fixture:node:8:ext",
+                            "payload": {
+                              "kind": "obligation",
+                              "letter": "O",
+                              "resolution": "deontic",
+                              "schema_version": "legacy.deontic/v1"
+                            },
+                            "payload_schema": "legacy.deontic/v1",
+                            "profile": {
+                              "interface": "LogicIdentityNamespaces@1",
+                              "namespace": "profile",
+                              "schema_version": "logic-identity-namespaces/v1",
+                              "value": "tdfol_default",
+                              "version": "1.0.0"
+                            },
+                            "schema_version": "syntax-logic-extension-node/v1"
+                          },
+                          "kind": "extension",
+                          "metadata": {},
+                          "node_id": "fixture:node:8",
+                          "schema_version": "syntax-logic-node/v1",
+                          "sort": {
+                            "arguments": [],
+                            "kind": "bool",
+                            "name": "Bool",
+                            "schema_version": "syntax-logic-sort/v1"
+                          },
+                          "symbol": ""
+                        }
+                      ],
+                      "binders": [],
+                      "kind": "implies",
+                      "metadata": {},
+                      "node_id": "fixture:node:9",
+                      "schema_version": "syntax-logic-node/v1",
+                      "sort": {
+                        "arguments": [],
+                        "kind": "bool",
+                        "name": "Bool",
+                        "schema_version": "syntax-logic-sort/v1"
+                      },
+                      "symbol": ""
+                    }
+                  ],
+                  "binders": [],
+                  "kind": "implies",
+                  "metadata": {},
+                  "node_id": "fixture:node:10",
+                  "schema_version": "syntax-logic-node/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "symbol": ""
+                }
+              ],
+              "binders": [
+                {
+                  "name": "officer",
+                  "schema_version": "syntax-binder/v1",
+                  "sort": {
+                    "arguments": [],
+                    "kind": "atomic",
+                    "name": "Object",
+                    "schema_version": "syntax-logic-sort/v1"
+                  }
+                }
+              ],
+              "kind": "forall",
+              "metadata": {},
+              "node_id": "fixture:node:11",
+              "schema_version": "syntax-logic-node/v1",
+              "sort": {
+                "arguments": [],
+                "kind": "bool",
+                "name": "Bool",
+                "schema_version": "syntax-logic-sort/v1"
+              },
+              "symbol": ""
+            },
+            "schema_version": "syntax-typed-expression/v1",
+            "signature": {
+              "family": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "family",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol",
+                "version": "1.0.0"
+              },
+              "features": [],
+              "interface": "LogicSignature@1",
+              "metadata": {},
+              "profile": {
+                "interface": "LogicIdentityNamespaces@1",
+                "namespace": "profile",
+                "schema_version": "logic-identity-namespaces/v1",
+                "value": "tdfol_default",
+                "version": "1.0.0"
+              },
+              "schema_version": "syntax-logic-signature/v1",
+              "signature_id": "fixture:signature",
+              "sorts": [
+                {
+                  "arguments": [],
+                  "kind": "bool",
+                  "name": "Bool",
+                  "schema_version": "syntax-logic-sort/v1"
+                },
+                {
+                  "arguments": [],
+                  "kind": "atomic",
+                  "name": "Object",
+                  "schema_version": "syntax-logic-sort/v1"
+                }
+              ],
+              "symbols": [
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "CoveredOfficer",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                },
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "Excused",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                },
+                {
+                  "domain": [
+                    {
+                      "arguments": [],
+                      "kind": "atomic",
+                      "name": "Object",
+                      "schema_version": "syntax-logic-sort/v1"
+                    }
+                  ],
+                  "kind": "predicate",
+                  "metadata": {},
+                  "name": "FilesReport",
+                  "range": {
+                    "arguments": [],
+                    "kind": "bool",
+                    "name": "Bool",
+                    "schema_version": "syntax-logic-sort/v1"
+                  },
+                  "schema_version": "syntax-symbol-declaration/v1"
+                }
+              ]
+            }
+          }
+        },
+        "id": "query:heldout",
+        "source_text": "A fictional officer files a report."
+      }
+    ],
+    "review_completed": false
+  },
+  "exclusion_basis": "retained_source_and_split_replay",
+  "frozen_producer_identities": {
+    "checkpoint_sha256": "638b641cf75fc0a2d5568f525862ccefb079de4cee38665ede187bc2b21bbcae",
+    "context_set_sha256": "8b668706f1ed038e72dcaa68bdf7b15337f199222e06517685285b9465643235",
+    "current_index_handoff_sha256": "6aa50964ec210f0da6b10b5608859ad6f07c0414a42c9da1cdb5239970fb74be",
+    "endpoint_admission_version": "v3",
+    "query_input_sha256": "0439e52fc2fab9df408ee06e857c77b709b77b6d44ecffebc449fa85b02f7ef8",
+    "query_lane_bundle_sha256": "58a33f39b890463e6497ae2fcbd03b810ceb5edbaa9b2e5a95c99a96c5645358"
+  },
+  "generator_invoked_by_scorer": false,
+  "governing_definition_meaning_verified": false,
+  "input_commitments": {
+    "candidates": "ae8444ee06a98377c39d28be4bce186b2be40bccdbeccb699e613247ecb2806f",
+    "current_index_handoff": "6aa50964ec210f0da6b10b5608859ad6f07c0414a42c9da1cdb5239970fb74be",
+    "eligibility_evidence": "4096a20f623bcf6da4986e2c7a41fdc3dc7f1c5238310245d036007cb3ebdf3c",
+    "joint_checkpoint": "638b641cf75fc0a2d5568f525862ccefb079de4cee38665ede187bc2b21bbcae",
+    "rankings": "9541ae73d58e1e28cc8a5f21edba897ac03d116274439cce94abcb3a15e9e844",
+    "references": "2c1cd14aed963865870657713b84ad37240e6ff41b149eecc33095d69f3423d5"
+  },
+  "joint_projection_replay": {
+    "eligible_pairs_recomputed": 4,
+    "history_requalified": false,
+    "optimizer_steps": 3,
+    "profile": "reviewed-v4-joint-cpu-float32/v1",
+    "queries_recomputed": 1,
+    "torch_version": "2.13.0+cu130"
+  },
+  "legal_admission_or_proof_authority": false,
+  "legal_applicability_metrics": null,
+  "lexical_ranking_replayed": true,
+  "methods": {
+    "joint": {
+      "abstention_count": 0,
+      "cases": [
+        {
+          "cutoff_matches": {
+            "1": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            },
+            "2": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            },
+            "4": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            }
+          },
+          "eligible_candidate_count": 4,
+          "id": "query:heldout",
+          "ranked_candidate_ids": [
+            "formal:b:0",
+            "formal:b:1",
+            "formal:a:2",
+            "formal:b:2"
+          ],
+          "status": "retrieved"
+        }
+      ],
+      "cutoffs": {
+        "1": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        },
+        "2": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        },
+        "4": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        }
+      },
+      "query_count": 1,
+      "retrieved_count": 1
+    },
+    "lexical": {
+      "abstention_count": 0,
+      "cases": [
+        {
+          "cutoff_matches": {
+            "1": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            },
+            "2": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            },
+            "4": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            }
+          },
+          "eligible_candidate_count": 4,
+          "id": "query:heldout",
+          "ranked_candidate_ids": [
+            "formal:b:0",
+            "formal:b:1",
+            "formal:a:2",
+            "formal:b:2"
+          ],
+          "status": "retrieved"
+        }
+      ],
+      "cutoffs": {
+        "1": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        },
+        "2": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        },
+        "4": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        }
+      },
+      "query_count": 1,
+      "retrieved_count": 1
+    },
+    "raw": {
+      "abstention_count": 0,
+      "cases": [
+        {
+          "cutoff_matches": {
+            "1": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            },
+            "2": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            },
+            "4": {
+              "assumptions_exact": 1,
+              "cross_reference_custody_exact": 1,
+              "definition_use_custody_exact": 0,
+              "definition_use_local_facets_exact": 1,
+              "full_nine_payload_exact": 0,
+              "governing_context_exact": 1,
+              "interpretation_identity_exact": 0,
+              "local_structural_payload_exact": 1,
+              "ordered_argument_roles_exact": 1,
+              "profile_exact": 1,
+              "source_binding_exact": 0,
+              "typed_expression_exact": 1
+            }
+          },
+          "eligible_candidate_count": 4,
+          "id": "query:heldout",
+          "ranked_candidate_ids": [
+            "formal:b:0",
+            "formal:b:1",
+            "formal:b:2",
+            "formal:a:2"
+          ],
+          "status": "retrieved"
+        }
+      ],
+      "cutoffs": {
+        "1": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        },
+        "2": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        },
+        "4": {
+          "candidate_bank_conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "conditional_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": null,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": null,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": null,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": null,
+            "typed_expression_exact": 1.0
+          },
+          "denominator": 1,
+          "eligible_candidate_bank_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "eligible_index_match_counts": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "metric_numerators": {
+            "assumptions_exact": 1,
+            "cross_reference_custody_exact": 1,
+            "definition_use_custody_exact": 0,
+            "definition_use_local_facets_exact": 1,
+            "full_nine_payload_exact": 0,
+            "governing_context_exact": 1,
+            "interpretation_identity_exact": 0,
+            "local_structural_payload_exact": 1,
+            "ordered_argument_roles_exact": 1,
+            "profile_exact": 1,
+            "source_binding_exact": 0,
+            "typed_expression_exact": 1
+          },
+          "population_exact_match_rates": {
+            "assumptions_exact": 1.0,
+            "cross_reference_custody_exact": 1.0,
+            "definition_use_custody_exact": 0.0,
+            "definition_use_local_facets_exact": 1.0,
+            "full_nine_payload_exact": 0.0,
+            "governing_context_exact": 1.0,
+            "interpretation_identity_exact": 0.0,
+            "local_structural_payload_exact": 1.0,
+            "ordered_argument_roles_exact": 1.0,
+            "profile_exact": 1.0,
+            "source_binding_exact": 0.0,
+            "typed_expression_exact": 1.0
+          }
+        }
+      },
+      "query_count": 1,
+      "retrieved_count": 1
+    }
+  },
+  "pair_diagnostics": [
+    {
+      "candidate_id": "formal:a:0",
+      "candidate_payload_shape_supported": true,
+      "query_id": "query:heldout",
+      "scores": {
+        "assumptions_exact": 1,
+        "cross_reference_custody_exact": 1,
+        "definition_use_custody_exact": 1,
+        "definition_use_local_facets_exact": 1,
+        "full_nine_payload_exact": 0,
+        "governing_context_exact": 1,
+        "interpretation_identity_exact": 0,
+        "local_structural_payload_exact": 1,
+        "ordered_argument_roles_exact": 1,
+        "profile_exact": 1,
+        "source_binding_exact": 1,
+        "typed_expression_exact": 1
+      }
+    },
+    {
+      "candidate_id": "formal:a:1",
+      "candidate_payload_shape_supported": true,
+      "query_id": "query:heldout",
+      "scores": {
+        "assumptions_exact": 1,
+        "cross_reference_custody_exact": 1,
+        "definition_use_custody_exact": 1,
+        "definition_use_local_facets_exact": 1,
+        "full_nine_payload_exact": 0,
+        "governing_context_exact": 1,
+        "interpretation_identity_exact": 0,
+        "local_structural_payload_exact": 1,
+        "ordered_argument_roles_exact": 1,
+        "profile_exact": 1,
+        "source_binding_exact": 1,
+        "typed_expression_exact": 1
+      }
+    },
+    {
+      "candidate_id": "formal:a:2",
+      "candidate_payload_shape_supported": true,
+      "query_id": "query:heldout",
+      "scores": {
+        "assumptions_exact": 1,
+        "cross_reference_custody_exact": 1,
+        "definition_use_custody_exact": 0,
+        "definition_use_local_facets_exact": 0,
+        "full_nine_payload_exact": 0,
+        "governing_context_exact": 1,
+        "interpretation_identity_exact": 0,
+        "local_structural_payload_exact": 0,
+        "ordered_argument_roles_exact": 0,
+        "profile_exact": 0,
+        "source_binding_exact": 0,
+        "typed_expression_exact": 0
+      }
+    },
+    {
+      "candidate_id": "formal:b:0",
+      "candidate_payload_shape_supported": true,
+      "query_id": "query:heldout",
+      "scores": {
+        "assumptions_exact": 1,
+        "cross_reference_custody_exact": 1,
+        "definition_use_custody_exact": 0,
+        "definition_use_local_facets_exact": 1,
+        "full_nine_payload_exact": 0,
+        "governing_context_exact": 1,
+        "interpretation_identity_exact": 0,
+        "local_structural_payload_exact": 1,
+        "ordered_argument_roles_exact": 1,
+        "profile_exact": 1,
+        "source_binding_exact": 0,
+        "typed_expression_exact": 1
+      }
+    },
+    {
+      "candidate_id": "formal:b:1",
+      "candidate_payload_shape_supported": true,
+      "query_id": "query:heldout",
+      "scores": {
+        "assumptions_exact": 1,
+        "cross_reference_custody_exact": 1,
+        "definition_use_custody_exact": 0,
+        "definition_use_local_facets_exact": 1,
+        "full_nine_payload_exact": 0,
+        "governing_context_exact": 1,
+        "interpretation_identity_exact": 0,
+        "local_structural_payload_exact": 1,
+        "ordered_argument_roles_exact": 1,
+        "profile_exact": 1,
+        "source_binding_exact": 0,
+        "typed_expression_exact": 1
+      }
+    },
+    {
+      "candidate_id": "formal:b:2",
+      "candidate_payload_shape_supported": true,
+      "query_id": "query:heldout",
+      "scores": {
+        "assumptions_exact": 1,
+        "cross_reference_custody_exact": 1,
+        "definition_use_custody_exact": 0,
+        "definition_use_local_facets_exact": 0,
+        "full_nine_payload_exact": 0,
+        "governing_context_exact": 1,
+        "interpretation_identity_exact": 0,
+        "local_structural_payload_exact": 0,
+        "ordered_argument_roles_exact": 0,
+        "profile_exact": 0,
+        "source_binding_exact": 0,
+        "typed_expression_exact": 0
+      }
+    }
+  ],
+  "producer_authenticity_verified": false,
+  "random_order_replayed": false,
+  "ranking_depth": 4,
+  "raw_cosine_replay": {
+    "profile": "reviewed-v4-cpu-float32-normalize-matmul/v1",
+    "queries_recomputed": 1,
+    "raw_order_replayed": true,
+    "scores_replayed": {
+      "raw": 1
+    },
+    "torch_version": "2.13.0+cu130"
+  },
+  "reference_authenticity_verified": false,
+  "reference_count": 1,
+  "schema": "complete-norm-retrieved-example-payload-diagnostics/v1",
+  "scope": "posthoc_literal_structural_and_custody_payload_comparison_only",
+  "semantic_equivalence_proved": false,
+  "semantic_relevance_metrics": null,
+  "source_fidelity_proved": false,
+  "source_or_dependency_split_verified": false,
+  "structural_usefulness_proved": false,
+  "syntax_or_logic_family_validity_verified": false,
+  "unique_candidate_payload_count": 4
+}

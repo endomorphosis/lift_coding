@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="4.165" timestamp="2026-12-20T07:08:42.119372+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.formalization.autoencoder.test_alignment_richer_embeddings" name="test_gte768_missing_roots_admitted_without_tensor_import" time="0.037" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_embedding_runtime" name="test_actual_GTE_fixed_heldout_queries_compare_lexical_raw_and_joint_without_reference_payload" time="3.439"><failure message="ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_embedding_runtime.EmbeddingRuntimeError: snapshot must identify the exact cached GTE model and revision">tmp_path = PosixPath('/home/barberb/codex-recovery/2026-12-16/native-gte-cuda-encoder-PPgyznDo/independent-test-diagnosis-ghcfd9h5/hydrated-selected-tmp/test_actual_GTE_fixed_heldout_0')
+
+    def test_actual_GTE_fixed_heldout_queries_compare_lexical_raw_and_joint_without_reference_payload(tmp_path):
+&gt;       _run_actual_GTE_fixed_heldout_case(tmp_path)
+
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py:581: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py:516: in _run_actual_GTE_fixed_heldout_case
+    case,fitted,save=_run_actual_complete_GTE_reviewed_case(tmp_path,reviewed_case=case)
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_embedding_runtime.py:413: in _run_actual_complete_GTE_reviewed_case
+    native=runtime.produce_native_embedding_receipt(children,resolver=resolver,batch_size=1)
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_embedding_runtime.py:437: in produce_native_embedding_receipt
+    snapshot, before = _snapshot_assets(snapshot_path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+snapshot_path = PosixPath('/home/barberb/.cache/huggingface/hub/models--thenlper--gte-small/snapshots/17e1f347d17fe144873b1201da91788898c639cd')
+
+    def _snapshot_assets(snapshot_path: str | Path, *, release_verified_pages: bool = False) -&gt; tuple[Path, list[dict[str, Any]]]:
+        """Verify the complete pinned snapshot; optionally advise verified file pages.
+    
+        Advice is best effort and reports no freed-memory guarantee. The opt-in holds
+        all nine descriptors until every asset passes, then advises those descriptors
+        without rereading bodies. Default callers retain the existing read behavior.
+        """
+        if type(release_verified_pages) is not bool:
+            raise EmbeddingRuntimeError("release_verified_pages must be a boolean")
+        snapshot = Path(snapshot_path).expanduser()
+        if not snapshot.is_absolute():
+            raise EmbeddingRuntimeError("snapshot must be an absolute local path")
+        if (snapshot.name != PINNED_REVISION or snapshot.parent.name != "snapshots"
+                or snapshot.parent.parent.name != "models--thenlper--gte-small"
+                or not snapshot.is_dir() or snapshot.is_symlink()):
+&gt;           raise EmbeddingRuntimeError("snapshot must identify the exact cached GTE model and revision")
+E           ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_embedding_runtime.EmbeddingRuntimeError: snapshot must identify the exact cached GTE model and revision
+
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_embedding_runtime.py:117: EmbeddingRuntimeError</failure></testcase></testsuite></testsuites>

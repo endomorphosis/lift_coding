@@ -1,0 +1,63 @@
+{
+  "both_owned_scopes_released": true,
+  "checkpoint_device": "cpu",
+  "cuda_fp32": true,
+  "encoder": "thenlper/gte-small@17e1f347d17fe144873b1201da91788898c639cd",
+  "encoder_comparison_wall_seconds": {
+    "cpu": 15.662200763821602,
+    "cuda": 7.9022608529776335
+  },
+  "encoder_receipt_sha256": "b42baf46d561c36fcac0f7f5ed3cf75fc6930dc6583672303d9b97474e12f790",
+  "fit_receipt": "6ebf2dd1d99d73da32d099214dd384545890e9fb058eecc9408c17064468f040",
+  "heldout_ft_comparison": {
+    "joint": true,
+    "lexical": true,
+    "raw": true
+  },
+  "heldout_rankings": {
+    "joint": [
+      "formal:b:0",
+      "formal:b:1",
+      "formal:a:2",
+      "formal:b:2"
+    ],
+    "lexical": [
+      "formal:b:0",
+      "formal:b:1",
+      "formal:a:2",
+      "formal:b:2"
+    ],
+    "raw": [
+      "formal:b:0",
+      "formal:b:1",
+      "formal:b:2",
+      "formal:a:2"
+    ]
+  },
+  "independent_legal_review": false,
+  "independent_relevance_labels": false,
+  "legal_admission": false,
+  "maximum_embedding_cpu_cuda_delta": 4.4517219066619873e-07,
+  "model_quality_qualified": false,
+  "native_profile_sha256": "a31498870c81e1e25ab40a70ad6a02d3e05cc94b3549b29863d29dec2e491262",
+  "output_execution_profile": "reviewed-v4-resident-cuda-fp32/v1",
+  "physical_cuda_encoder_chunks": 103,
+  "physical_cuda_optimizer_steps": 3,
+  "protected_heldout_queries": 1,
+  "qualifier": "signed fictional reviewed retrieval fixture",
+  "rank_receipt": "93282ab3f7a97141cb3fdd59d0aa5a61c411a3be95e7dc0bf1f7ba6631cf29a7",
+  "source_change_selection": "ffc58c05adeed1171b92f9919a6e2a1551525ef132ccf8c12098e88c90719593",
+  "source_commit": "6d1b80f365bc8108a760a124a6ccd7c86ae59785",
+  "train_masks": {
+    "analogy_retrieval_only_pair_count": 3,
+    "evaluation_gold_mask": 0,
+    "formal_row_count": 6,
+    "objective_permitted_negative_pair_count": 3,
+    "objective_positive_pair_count": 6,
+    "production_contrastive_mask": 0,
+    "representation_dimension": 384,
+    "source_row_count": 4,
+    "training_gold_mask": 0,
+    "unknown_pair_count": 12
+  }
+}

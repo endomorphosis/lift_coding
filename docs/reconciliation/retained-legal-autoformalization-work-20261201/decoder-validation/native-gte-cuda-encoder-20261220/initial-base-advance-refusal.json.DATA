@@ -1,0 +1,43 @@
+{
+  "job": "85a066525477e6f6eaa92cd92b58204e3c8b4cec41d42fe3d50972bcc6ad5bf2",
+  "published_receipt": null,
+  "queue_outcome": [
+    {
+      "blocker": "origin/main advanced. Reconcile the selected commit on the new base",
+      "job": "1be602892aa47df5307039c7837bd25cf9f3e244558c5ba956f16fecaacafde8",
+      "steps": []
+    },
+    {
+      "blocker": "origin/main advanced. Reconcile the selected commit on the new base",
+      "job": "0365e2bb20d1f35e91b225205cb7c260d0bc9f295eb20c299c3a7c362c33ae6f",
+      "steps": []
+    },
+    {
+      "blocker": "origin/main advanced. Reconcile the selected commit on the new base",
+      "job": "d02cb4416d0c38a2171bb64b94fc4e40427f92cee0320a4251eaf2f132e04e02",
+      "steps": []
+    },
+    {
+      "job": "9d6687af486869b03ddb2e5abe0c42377377ca454c437fbd20f3b84110f88f4c",
+      "steps": [
+        {
+          "after": "b62cbd7db25e27e2fd32f42a6fe9b870fb6cdcb7",
+          "before": "7bf1e40402575e4ec772d550c36c2bf27b2d9239",
+          "origin": "https://github.com/endomorphosis/ipfs_datasets_py.git",
+          "status": "published"
+        },
+        {
+          "after": "76935a5f22b0e29f7d7a372007bb9c168cb05435",
+          "before": "899062816d71864e2bb1b14d3978ebaaf667d773",
+          "origin": "https://github.com/endomorphosis/lift_coding.git",
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "blocker": "origin/main advanced. Reconcile the selected commit on the new base",
+      "job": "85a066525477e6f6eaa92cd92b58204e3c8b4cec41d42fe3d50972bcc6ad5bf2",
+      "steps": []
+    }
+  ]
+}
