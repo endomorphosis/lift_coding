@@ -1,0 +1,53 @@
+{
+  "authoritative_reports": {
+    "cpu": {
+      "bytes": 39544,
+      "path": "/home/barberb/codex-recovery/2026-12-16/native-gte-cuda-encoder-PPgyznDo/physical-cpu-glpcuCTf/receipt.json",
+      "sha256": "f2bd00301315fe73f6dad3bcffd652a6001bfbfb510572f0bd1498f33301ab7e"
+    },
+    "cuda": {
+      "bytes": 42841,
+      "path": "/home/barberb/codex-recovery/2026-12-16/native-gte-cuda-encoder-PPgyznDo/physical-cuda-aNc0V78Q/receipt.json",
+      "sha256": "b42baf46d561c36fcac0f7f5ed3cf75fc6930dc6583672303d9b97474e12f790"
+    }
+  },
+  "compared": {
+    "formal": {
+      "cpu_profile_sha256": "e9328c5072684f69511c047fcb49294f8251671d7a62ddc93f6ba4a7efd897a8",
+      "cpu_wall_seconds": 9.66623139497824,
+      "cuda_profile_sha256": "a31498870c81e1e25ab40a70ad6a02d3e05cc94b3549b29863d29dec2e491262",
+      "cuda_wall_seconds": 0.7160364920273423,
+      "exact_token_rows": 98,
+      "max_absolute_component_delta": 4.4517219066619873e-07,
+      "max_cosine_distance": 3.54605234065275e-12,
+      "parents": 6
+    },
+    "query": {
+      "cpu_profile_sha256": "e9328c5072684f69511c047fcb49294f8251671d7a62ddc93f6ba4a7efd897a8",
+      "cpu_wall_seconds": 0.1589041620027274,
+      "cuda_profile_sha256": "a31498870c81e1e25ab40a70ad6a02d3e05cc94b3549b29863d29dec2e491262",
+      "cuda_wall_seconds": 0.38581728911958635,
+      "exact_token_rows": 1,
+      "max_absolute_component_delta": 8.940696716308594e-08,
+      "max_cosine_distance": 9.037215420448774e-14,
+      "parents": 1
+    },
+    "source": {
+      "cpu_profile_sha256": "e9328c5072684f69511c047fcb49294f8251671d7a62ddc93f6ba4a7efd897a8",
+      "cpu_wall_seconds": 2.9665970320347697,
+      "cuda_profile_sha256": "a31498870c81e1e25ab40a70ad6a02d3e05cc94b3549b29863d29dec2e491262",
+      "cuda_wall_seconds": 3.3503203368745744,
+      "exact_token_rows": 4,
+      "max_absolute_component_delta": 9.685754776000977e-08,
+      "max_cosine_distance": 1.2023715356690445e-13,
+      "parents": 4
+    }
+  },
+  "elapsed_seconds": {
+    "cpu": 15.662200763821602,
+    "cuda": 7.9022608529776335
+  },
+  "legal_admission": false,
+  "selection": "signed fictional V4 native GTE panel, one matched CPU and CUDA run",
+  "unicode_or_source_changes": false
+}

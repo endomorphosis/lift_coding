@@ -1,0 +1,587 @@
+"""Bind fresh CUDA GTE receipts and fit/replay one signed fictional V4 panel."""
+import argparse
+from hashlib import sha1, sha256
+import gc
+import importlib.machinery
+import importlib.util
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import traceback
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "source"
+RECOVERY = Path("/home/barberb/lift_coding/workspace/power-loss-recovery-20261216")
+INPUT = RECOVERY / "phase4-actual-gte-v4-panel-ufg2mjjr/attempt-04"
+BRIDGE = RECOVERY / "phase4-v4-gte-fixture-bridge-QP9ygMWJ/bridge.py"
+BRIDGE_SHA = "498b2a293a252f7954cfae5b40fa7ca20c47744137828acf72f42ffdc432f348"
+BASE = "6d1b80f365bc8108a760a124a6ccd7c86ae59785"
+TREE_SHA = "ac715265618ea91213609a0ed82aea62103656332d722a81888d53394e9e2432"
+DEVICE = "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4"
+STATE = "/tmp/ipfs-datasets-resource-scheduler-1000.json"
+POLICY = "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661"
+MEMORY = 1024**3
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("mode", choices=("preflight", "fit", "rank"))
+parser.add_argument("output", type=Path)
+parser.add_argument("--encoder-receipt", required=True, type=Path)
+parser.add_argument("--encoder-receipt-sha256", required=True)
+parser.add_argument("--source-selection", required=True, type=Path)
+parser.add_argument("--source-selection-sha256", required=True)
+parser.add_argument("--matched-cpu", action="store_true", help="Fit a CPU projection on the same fresh CUDA vectors")
+parser.add_argument("--fit-receipt-sha256", help="Required in rank mode")
+selected = parser.parse_args()
+MODE, OUTPUT = selected.mode, selected.output.resolve(strict=True)
+ENCODER_RECEIPT = selected.encoder_receipt.resolve(strict=True)
+SELECTION = selected.source_selection.resolve(strict=True)
+assert OUTPUT.is_dir() and OUTPUT.parent == ROOT and OUTPUT != SOURCE
+assert ENCODER_RECEIPT == selected.encoder_receipt and ENCODER_RECEIPT.name == "receipt.json"
+assert ENCODER_RECEIPT.parent.parent == ROOT and ENCODER_RECEIPT.parent != OUTPUT
+assert SELECTION == selected.source_selection and SELECTION.parent == ROOT
+assert (MODE == "rank") == (selected.fit_receipt_sha256 is not None)
+assert MODE == "fit" or not selected.matched_cpu
+assert os.environ["CUDA_VISIBLE_DEVICES"] == (DEVICE if MODE == "fit" else "")
+
+
+def pin(path, data=None):
+    if data is None:
+        data = path.read_bytes()
+    return dict(path=str(path), bytes=len(data), sha256=sha256(data).hexdigest())
+
+
+def read(path, digest, size=None):
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != digest or (size is not None and len(data) != size):
+        raise ValueError(f"retained input changed: {path}")
+    return data
+
+
+def write(path, value):
+    data = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+    with path.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return pin(path, data)
+
+
+def timed(function):
+    start, cpu_start = time.monotonic(), time.process_time()
+    result = function()
+    return result, dict(wall_seconds=time.monotonic() - start, cpu_seconds=time.process_time() - cpu_start)
+
+
+def source_pin(relative):
+    path = SOURCE / relative
+    assert not Path(relative).is_absolute() and path.resolve(strict=True).is_relative_to(SOURCE)
+    body = path.read_bytes()
+    blob = sha1(b"blob " + str(len(body)).encode() + b"\0" + body, usedforsecurity=False).hexdigest()
+    assert blob == overlay.get(relative, tree.get(relative)), relative
+    return dict(git_blob=blob, bytes=len(body), sha256=sha256(body).hexdigest())
+
+
+source_selection = json.loads(read(SELECTION, selected.source_selection_sha256))
+assert set(source_selection) == {"base", "changed_blobs"} and source_selection["base"] == BASE
+overlay = source_selection["changed_blobs"]
+assert set(overlay) == {
+    "ipfs_datasets_py/logic/formalization/autoencoder/alignment_lane_bundle.py",
+    "ipfs_datasets_py/logic/formalization/autoencoder/alignment_richer_embeddings.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_embedding_production.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_embedding_runtime.py",
+}
+tree = {}
+for line in read(ROOT / "published-tree.txt", TREE_SHA).decode().splitlines():
+    descriptor, path = line.split("\t", 1)
+    _, kind, blob = descriptor.split()
+    if kind == "blob":
+        tree[path] = blob
+code_pins = {}
+original_get_code = importlib.machinery.SourceFileLoader.get_code
+
+
+def observe_get_code(loader, name):
+    path = Path(loader.path).resolve()
+    if not path.is_relative_to(SOURCE):
+        return original_get_code(loader, name)
+    relative = path.relative_to(SOURCE).as_posix()
+    body = path.read_bytes()
+    blob = sha1(b"blob " + str(len(body)).encode() + b"\0" + body, usedforsecurity=False).hexdigest()
+    if blob != overlay.get(relative, tree.get(relative)):
+        raise RuntimeError(f"Python source does not match published tree: {relative} ({blob})")
+    code_pins[relative] = dict(git_blob=blob, bytes=len(body), sha256=sha256(body).hexdigest())
+    return loader.source_to_code(body, str(path))
+
+
+sys.path.insert(0, str(SOURCE))
+importlib.machinery.SourceFileLoader.get_code = observe_get_code
+from ipfs_datasets_py.logic.formalization.autoencoder import alignment_lane_bundle as lanes
+from ipfs_datasets_py.logic.formalization.autoencoder import alignment_masked_contrastive as objective
+from ipfs_datasets_py.logic.formalization.autoencoder import alignment_richer_embeddings as numerical
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_embedding_production as codec
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import legal_ir_semantic_metrics as metrics
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import legal_joint_retrieval as retrieval
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.existing_resource_scheduler import open_existing_scheduler
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legacy_span_campaign_resources import CudaDeviceBudget
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler import ResourceLane
+import torch
+
+source_report = dict(
+    status="failed", scope=MODE, dataset_base_commit=BASE, fixture_only=True,
+    independent_legal_review=False, encoder_executed_this_phase=False,
+    actual_source_compilation=code_pins, tree_listing=pin(ROOT / "published-tree.txt"),
+    exact_source_selection=pin(SELECTION), fresh_encoder_receipt=pin(ENCODER_RECEIPT),
+)
+
+
+def role_artifact(ref, side, filename):
+    expected = ENCODER_RECEIPT.parent / (side + "-" + filename)
+    assert set(ref) == {"path", "bytes", "sha256"} and Path(ref["path"]) == expected
+    assert expected.resolve(strict=True) == expected
+    return read(expected, ref["sha256"], ref["bytes"])
+
+
+def check_encoder():
+    encoded = json.loads(read(ENCODER_RECEIPT, selected.encoder_receipt_sha256))
+    assert encoded["status"] == "passed" and encoded["mode"] == "cuda"
+    assert encoded["published_base"] == BASE and encoded["fixture_only"] is True
+    assert encoded["legal_admission"] is False and encoded["runtime_torch"] == "2.13.0+cu130"
+    assert encoded["exact_source_selection"] == source_report["exact_source_selection"]
+    assert encoded["device_budget_closed"] is encoded["lease_released"] is True
+    assert encoded["cuda_live_bytes_after_cleanup"] == 0
+    assert encoded["lease"]["requires_gpu"] is True and encoded["lease"]["gpu_memory_mb"] * 2**20 == MEMORY
+    assert encoded["lease"]["lane"] == ResourceLane.VALIDATION.value
+    forwards = encoded["physical_cuda_forward_batches"]
+    assert encoded["batch_size"] == 4 and forwards and encoded["caller_guard_checks"] > len(forwards)
+    assert all(row["device"] == "cuda:0" and row["dimension"] == 384 and 1 <= row["rows"] <= 4
+               for row in forwards)
+    assert sum(row["rows"] for row in forwards) == 103
+    producer_pins = encoded["compiled"]
+    assert set(overlay) <= producer_pins.keys()
+    for relative, entry in producer_pins.items():
+        assert source_pin(relative) == entry, relative
+    source_report["producer_source_pins"] = producer_pins
+    source_report["fresh_encoder_execution"] = dict(
+        mode=encoded["mode"], forward_batches=len(forwards), native_chunks=103,
+        token_rows_exact=sum(row["token_rows_exact"] for row in encoded["lanes"].values()),
+        lease_released=encoded["lease_released"], device_budget_closed=encoded["device_budget_closed"])
+    assert source_report["fresh_encoder_execution"]["token_rows_exact"] == 103
+    return encoded
+
+
+def bind_native_lane(side, evidence, archive, source_roots, fixture, assets, encoded):
+    native_raw = role_artifact(evidence["receipt"], side, "native-receipt.json")
+    composition_raw = role_artifact(evidence["composition"], side, "composition.json")
+    bound_raw = role_artifact(evidence["bound_lane"], side, "composed-lane.json")
+    native = codec.EmbeddingProductionReceipt(native_raw)
+    native_view = native.to_dict()
+    assert native_view["schema"] == codec.CUDA_SCHEMA
+    execution = native_view["execution"]
+    assert execution == evidence["native_execution"]
+    assert execution["kind"] == "native_cuda" and execution["device_uuid"] == DEVICE
+    assert execution["device"] == "cuda:0" and execution["dtype"] == "float32"
+    assert execution["batch_size"] == encoded["batch_size"]
+    assert native_view["model_assets"] == assets
+    runtime = "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_embedding_runtime.py"
+    assert native_view["producer"]["code_sha256"] == encoded["compiled"][runtime]["sha256"]
+    assert native_view["producer"]["runtime_versions"]["torch"] == encoded["runtime_torch"]
+
+    raw_inputs = archive[side + "-inputs.json"]
+    inputs_sha = sha256(raw_inputs).hexdigest()
+    inputs = [codec.EmbeddingInput.from_dict(item) for item in json.loads(raw_inputs)]
+    manifest = codec.prepare_native384_complete_chunks(inputs, expected_inputs_sha256=inputs_sha)
+    manifest_raw = codec._canonical(manifest)
+    assert manifest_raw == archive[side + "-chunk-manifest.json"]
+    native.validate_sources(lambda ref: source_roots[ref["sha256"]])
+    old = codec.EmbeddingProductionReceipt(archive[side + "-native-receipt.json"]).to_dict()
+    assert native_view["inputs"] == old["inputs"] == [chunk["input"] for chunk in manifest["chunks"]]
+    assert native.status_counts == {"embedded": evidence["chunks"], "missing_input": 0, "token_limit_exceeded": 0}
+    for current_row, previous_row in zip(native_view["results"], old["results"], strict=True):
+        for key in ("input_id", "status", "tokens"):
+            assert current_row[key] == previous_row[key], (side, key)
+
+    composition = numerical.compose_native384_complete_chunks(
+        manifest, native, inputs=inputs, expected_inputs_sha256=inputs_sha,
+        expected_manifest_sha256=sha256(manifest_raw).hexdigest(), expected_receipt_sha256=native.sha256)
+    assert lanes._raw(composition) == composition_raw and composition["available_count"] == len(inputs)
+    assert composition["unavailable_count"] == 0
+    assert composition["profile"]["producer"]["profile_id"] == (
+        lanes.CUDA_COMPOSITION_PROFILE_PREFIX + codec._cuda_representation_sha256(native_view))
+    requests = [{**request, "input_id": item.input_id}
+                for request, item in zip(fixture["requests"][side], inputs, strict=True)]
+    bound = lanes.prepare_native384_composed_lane_bundle(
+        composition, expected_composition_sha256=evidence["composition"]["sha256"],
+        artifact_binding=evidence["composition"], requests=requests,
+        expected_requests_sha256=lanes._digest(requests))
+    assert lanes._raw(bound) == bound_raw
+    assert bound["expected_bindings"]["profile_sha256"] == evidence["profile_sha256"]
+    source_report["selected_encoder_artifacts"].extend(
+        (evidence["receipt"], evidence["composition"], evidence["bound_lane"]))
+    return bound
+
+
+def material():
+    encoded = check_encoder()
+    historical = json.loads(read(INPUT / "frozen-v4-gte-panel.json",
+        "e6c3227296523a414fdac4b62e2946cf521cf2e0e527318a21063958ddbb0622", 1171617))
+    old_index = json.loads(read(INPUT / "independent-encoder-bundle-readback.json",
+        "6f47b552a56a07813f71825d0433e434f487fb17df9a1baf93b7a8d1bcafdac0", 8360))
+    restoration_path = Path(encoded["asset_restoration"]["path"])
+    assert restoration_path == RECOVERY / "gte-small-17e1f347-durable-restore-m4n21ido/restoration-receipt.json"
+    assert encoded["asset_restoration"]["sha256"] == "0282927db1c9e84423284d7d8c5b723ce2164155394ec599ea6cb0e71f768a9f"
+    restored = json.loads(read(restoration_path, encoded["asset_restoration"]["sha256"], 6363))
+    assert encoded["retained_cpu_panel"] == pin(INPUT / "frozen-v4-gte-panel.json")
+    assert historical["gte_executed"] is historical["fixture_only"] is True
+    assert historical["authored_embeddings"] is historical["independent_legal_review_performed"] is False
+    assert restored["complete"] is True and not restored["errors"] and restored["revision"] == codec.MODEL_REVISION
+    assets = sorted(({key: row[key] for key in ("name", "bytes", "sha256")} for row in restored["assets"]),
+                    key=lambda row: row["name"])
+    assert len(assets) == 9 and sum(row["bytes"] for row in assets) == 67691071
+
+    raw_bridge = read(BRIDGE, BRIDGE_SHA)
+    spec = importlib.util.spec_from_file_location("fresh_cuda_gte_fixture_bridge", BRIDGE)
+    bridge = importlib.util.module_from_spec(spec)
+    exec(compile(raw_bridge, str(BRIDGE), "exec"), bridge.__dict__)
+    fixture = bridge.prepare_fixture()
+    expected = {"source": (4, 4), "formal": (6, 98), "query": (1, 1)}
+    assert set(encoded["lanes"]) == set(expected)
+    for side, (parents, chunks) in expected.items():
+        row = encoded["lanes"][side]
+        assert (row["parents"], row["chunks"], row["token_rows_exact"]) == (parents, chunks, chunks)
+    assert len({row["profile_sha256"] for row in encoded["lanes"].values()}) == 1
+    source_report["composed_lane_pins"] = {
+        side: row["bound_lane"]["sha256"] for side, row in encoded["lanes"].items()}
+    source_report["selected_encoder_artifacts"] = []
+    source_report["fresh_query_lane_opened_in_this_phase"] = MODE != "fit"
+
+    # FIT opens only the fresh TRAIN producer bytes. RANK opens the separate
+    # query lane and holds references outside the retrieval request.
+    opened = ("source", "formal") if MODE == "fit" else ("source", "formal", "query")
+    archive, source_roots = {}, {}
+    for entry in old_index["retained_files"]:
+        path = Path(entry["path"])
+        assert path.parent == INPUT / "encoder-files"
+        if path.name.split("-", 1)[0] not in opened:
+            continue
+        assert path.resolve(strict=True) == path
+        archive[path.name] = read(path, entry["sha256"], entry["bytes"])
+        if path.suffix == ".txt":
+            source_roots[entry["sha256"]] = path
+    prepared = {side: bind_native_lane(side, encoded["lanes"][side], archive, source_roots, fixture, assets, encoded)
+                for side in opened}
+    fit = bridge.bind_train_composed_lanes(
+        fixture, prepared["source"], prepared["formal"],
+        expected_source_sha256=source_report["composed_lane_pins"]["source"],
+        expected_formal_sha256=source_report["composed_lane_pins"]["formal"])
+    passed = bridge.masks.reviewed_mask_compile_v4(fit["training_case"])
+    original = historical["joint_checkpoint"]["training_handoff"]
+
+    endpoint_binding_fields = {"admission_sha256", "producer_row_sha256", "vector_sha256"}
+    changed = {}
+    for side in ("source_endpoints", "formal_endpoints"):
+        changed[side] = []
+        for before, after in zip(original[side], passed[side], strict=True):
+            assert before.keys() == after.keys()
+            differing = {key for key in before if before[key] != after[key]}
+            assert differing <= endpoint_binding_fields, (side, before["id"], differing)
+            changed[side].append(dict(id=before["id"], changed_binding_fields=sorted(differing)))
+    for field in ("objective_positive_mask", "objective_permitted_negative_mask",
+                  "pair_rows", "pair_order", "context_set", "context_set_sha256", "endpoint_admission_version"):
+        assert passed[field] == original[field], field
+    assert passed["source_representation_profile"] == prepared["source"]["bundle"]["profile"]
+    assert passed["formal_representation_profile"] == prepared["formal"]["bundle"]["profile"]
+    assert passed["reviewed_objective_mask_ready"] is passed["reviewed_pair_labels_authenticated"] is True
+    assert passed["fixture_only"] is True and passed["actual_fit_authorized"] is False
+    assert passed["training_gold_mask"] == passed["evaluation_gold_mask"] == passed["production_contrastive_mask"] == 0
+    assert (passed["source_row_count"], passed["formal_row_count"], passed["representation_dimension"]) == (4, 6, 384)
+    assert (passed["objective_positive_pair_count"], passed["objective_permitted_negative_pair_count"]) == (6, 3)
+    assert (passed["unknown_pair_count"], passed["analogy_retrieval_only_pair_count"]) == (
+        original["unknown_pair_count"], original["analogy_retrieval_only_pair_count"])
+    source_report["historical_endpoint_comparison"] = changed
+    source_report["fresh_training_handoff_sha256"] = retrieval.checkpoint_digest(passed)
+    source_report["train_mask"] = {name: passed[name] for name in (
+        "source_row_count", "formal_row_count", "representation_dimension", "objective_positive_pair_count",
+        "objective_permitted_negative_pair_count", "unknown_pair_count", "analogy_retrieval_only_pair_count",
+        "training_gold_mask", "evaluation_gold_mask", "production_contrastive_mask")}
+    return historical, bridge, fixture, prepared, fit, passed
+
+def checkpoint_readback(fitted, name):
+    checkpoint, report = fitted["checkpoint"], fitted["report"]
+    path = OUTPUT / (name + "-checkpoint.json")
+    digest = retrieval.save_checkpoint(checkpoint, path)
+    restored = retrieval.load_checkpoint(path, digest)
+    assert restored == checkpoint and restored["config"]["device"] == "cpu"
+    replay = metrics.evaluate_reviewed_checkpoint_separation(
+        report, restored, expected_training_report_sha256=retrieval.checkpoint_digest(report),
+        expected_checkpoint_sha256=retrieval.checkpoint_digest(restored))
+    return dict(
+        checkpoint=pin(path),
+        fit_report=write(OUTPUT / (name + "-training.json"), report),
+        independent_cpu_replay=write(OUTPUT / (name + "-cpu-replay.json"), replay),
+        training_handoff_sha256=checkpoint["training_handoff_sha256"],
+        initial_state_sha256=checkpoint["initial_model_state_sha256"],
+        loss=report["losses"], optimizer_steps=report["optimizer_steps"],
+        changed_parameter_names=report["changed_parameter_names"],
+        source_recall_at_1=report["training_source_positive_recall_at_1"],
+        formal_recall_at_1=report["training_formal_positive_recall_at_1"],
+        execution_profile=report.get("fit_execution_profile"),
+    )
+
+
+def run_fit(bridge, fit, lease, budget):
+    args, params = bridge.masks.reviewed_mask_arguments_v2(fit["training_case"])
+    options = dict(steps=3, seed=2718, joint_dimension=8)
+    hook = objective._cuda_masked_multi_positive_contrastive_loss
+    observed = []
+
+    def guard():
+        if (lease.released or lease.cancelled or lease.owner_pid != os.getpid()
+                or not lease.requires_gpu or lease.gpu_memory_mb * 2**20 != MEMORY):
+            raise RuntimeError("CUDA trainer custody changed")
+
+    def observe_loss(source, formal, *, positive_mask, permitted_negative_mask, **kwargs):
+        tensors = (source, formal, positive_mask, permitted_negative_mask)
+        assert all(str(value.device) == "cuda:0" for value in tensors)
+        assert source.dtype == formal.dtype == torch.float32 and positive_mask.dtype == permitted_negative_mask.dtype == torch.bool
+        assert source.shape == (4, 8) and formal.shape == (6, 8) and positive_mask.shape == (4, 6)
+        loss = hook(source, formal, positive_mask=positive_mask, permitted_negative_mask=permitted_negative_mask, **kwargs)
+        assert str(loss.device) == "cuda:0" and loss.dtype == torch.float32
+        observed.append(dict(device=str(loss.device), source=list(source.shape), formal=list(formal.shape), mask=list(positive_mask.shape)))
+        return loss
+
+    objective._cuda_masked_multi_positive_contrastive_loss = observe_loss
+    try:
+        torch.cuda.reset_peak_memory_stats(0)
+        fitted, source_report["cuda_fit_time"] = timed(lambda: retrieval.train_reviewed_retriever_v4(
+            *args, **params, **options, cuda_budget=budget, cuda_device_uuid=DEVICE, execution_guard=guard))
+        assert len(observed) == 3 and fitted["report"]["optimizer_steps"] == 3
+        assert fitted["checkpoint"]["config"]["fit_execution_profile"] == retrieval.REVIEWED_V4_CUDA_FIT_PROFILE
+        assert fitted["report"]["fixture_only"] and fitted["report"]["changed_parameter_names"]
+        source_report["cuda_loss_observations"] = observed
+        source_report["cuda_peak"] = dict(allocated_bytes=torch.cuda.max_memory_allocated(0),
+                                          reserved_bytes=torch.cuda.max_memory_reserved(0))
+        source_report["cuda_fit"] = checkpoint_readback(fitted, "cuda")
+    finally:
+        objective._cuda_masked_multi_positive_contrastive_loss = hook
+    if selected.matched_cpu:
+        baseline, source_report["cpu_fit_time"] = timed(lambda: retrieval.train_reviewed_retriever_v4(
+            *args, **params, **options))
+        source_report["cpu_fit"] = checkpoint_readback(baseline, "cpu")
+        for name in ("training_handoff_sha256", "initial_state_sha256"):
+            assert source_report["cuda_fit"][name] == source_report["cpu_fit"][name]
+        source_report["max_paired_loss_delta"] = max(
+            abs(left - right)
+            for left, right in zip(source_report["cpu_fit"]["loss"], source_report["cuda_fit"]["loss"], strict=True))
+
+
+def compare_independent_training_handoffs(historical, current):
+    # The fixture generates fresh fictional authors and reviewers each time.
+    # Allow only the digest leaves that commit to the resulting signed custody.
+    admissible_digests = {
+        (name,) for name in ("body_sha256", "preparation_sha256", "ordered_endpoint_sha256", "content_sha256")
+    }
+    admissible_digests.update(
+        ("current_endpoint_assessment_sha256s", identity)
+        for identity in ("fixture:v4-admission-a", "fixture:v4-admission-b")
+    )
+    admissible_digests.update(
+        (side + "_endpoints", index, "admission_sha256")
+        for side, count in (("source", 4), ("formal", 6)) for index in range(count)
+    )
+    admissible_digests.update(
+        ("review_authority", name) for name in (
+            "assessment_sha256", "dependency_invalidation_sha256", "dependency_manifest_sha256",
+            "policy_sha256", "registry_sha256", "reviews_sha256", "subject_sha256",
+        )
+    )
+    admissible_digests.add(("review_authority", "evidence_artifact_sha256s", "fixture:two-context-v4-pairs"))
+    admissible_digests.update(
+        ("review_authority", "reviews", index, name)
+        for index in range(2) for name in ("context_declaration_sha256", "review_sha256")
+    )
+    allowed_parents = {path[:depth] for path in admissible_digests for depth in range(len(path))}
+    seen, changed = set(), []
+
+    def compare(before, after, path=()):
+        label = ".".join(map(str, path)) or "training_handoff"
+        if path in admissible_digests:
+            assert all(type(value) is str and len(value) == 64 and set(value) <= set("0123456789abcdef")
+                       for value in (before, after)), label
+            seen.add(path)
+            if before != after:
+                changed.append(label)
+        elif path in allowed_parents:
+            if type(before) is dict:
+                assert type(after) is dict and before.keys() == after.keys(), label
+                for key in before:
+                    compare(before[key], after[key], (*path, key))
+            else:
+                assert type(before) is type(after) is list and len(before) == len(after), label
+                for index, (left, right) in enumerate(zip(before, after, strict=True)):
+                    compare(left, right, (*path, index))
+        else:
+            assert retrieval._raw(before) == retrieval._raw(after), f"independent training handoffs differ at {label}"
+
+    for handoff in (historical, current):
+        assert handoff["fixture_only"] is True and handoff["provenance_kind"] == "fictional_fixture"
+        assert handoff["review_authority"]["evidence_artifact_sha256s"]["fixture:two-context-v4-pairs"] == handoff["body_sha256"]
+    compare(historical, current)
+    assert seen == admissible_digests, "independent fixture custody digest fields differ"
+    return sorted(changed)
+
+
+def run_rank(historical, bridge, fixture, prepared, fit, current_training_handoff, lease):
+    fit_path = OUTPUT / "fit-receipt.json"
+    assert fit_path.resolve(strict=True) == fit_path
+    qualified = json.loads(read(fit_path, selected.fit_receipt_sha256))
+    assert qualified["scope"] == "fit" and qualified["status"] == "passed"
+    assert qualified["lease_released"] is qualified["device_budget_closed"] is True
+    assert qualified["live_cuda_after_cleanup_bytes"] == 0
+    assert qualified["dataset_base_commit"] == BASE and qualified["fixture_only"] is True
+    assert qualified["independent_legal_review"] is False
+    for key in ("fresh_encoder_receipt", "exact_source_selection", "tree_listing", "producer_source_pins",
+                "composed_lane_pins"):
+        assert qualified[key] == source_report[key], key
+    assert len(qualified["cuda_loss_observations"]) == 3
+    assert all(row["device"] == "cuda:0" for row in qualified["cuda_loss_observations"])
+    source_report["fit_receipt"] = pin(OUTPUT / "fit-receipt.json")
+    query = bridge.bind_query_composed_lane(fixture, fit["current_case"], prepared["query"],
+        expected_query_sha256=source_report["composed_lane_pins"]["query"])
+    args, options = bridge.masks.reviewed_mask_arguments_v2(fit["current_case"])
+    index = fit["current_index_handoff"]
+    evidence = query["eligibility_evidence"]
+    references, candidates = fixture["reference_rows"], fixture["candidate_rows"]
+    source_report["runs"] = runs = {}
+    source_report["training_handoff_replay"] = handoff_replays = {}
+    source_report["current_index_handoff_sha256"] = retrieval.checkpoint_digest(index)
+    for backend in (("cpu", "cuda") if "cpu_fit" in qualified else ("cuda",)):
+        qualified_arm = qualified[backend + "_fit"]
+        entry = qualified_arm["checkpoint"]
+        path = Path(entry["path"])
+        assert path == OUTPUT / (backend + "-checkpoint.json") and path.resolve(strict=True) == path
+        read(path, entry["sha256"], entry["bytes"])
+        checkpoint = retrieval.load_checkpoint(path, entry["sha256"])
+        historical_handoff = checkpoint["training_handoff"]
+        assert retrieval.checkpoint_digest(historical_handoff) == checkpoint["training_handoff_sha256"] == (
+            qualified_arm["training_handoff_sha256"]) == qualified["fresh_training_handoff_sha256"]
+        changed_digests = compare_independent_training_handoffs(historical_handoff, current_training_handoff)
+        handoff_replays[backend] = {
+            "exact_fit_training_handoff_sha256": checkpoint["training_handoff_sha256"],
+            "recompiled_training_handoff_sha256": source_report["fresh_training_handoff_sha256"],
+            "changed_fictional_custody_digests": changed_digests,
+        }
+        assert checkpoint["progress"] == {"optimizer_steps": 3, "optimizer_state_retained": False}
+        assert checkpoint["config"].get("fit_execution_profile") == (
+            retrieval.REVIEWED_V4_CUDA_FIT_PROFILE if backend == "cuda" else None)
+        checkpoint_sha = retrieval.checkpoint_digest(checkpoint)
+        retriever = retrieval.ReviewedLegalJointRetriever(checkpoint, expected_checkpoint_sha256=checkpoint_sha)
+        assert all(parameter.device.type == "cpu" for parameter in retriever._model.parameters())
+        results = {}
+        for method in ("lexical", "raw", "joint"):
+            assert not lease.released and not lease.cancelled
+            result = retriever.retrieve(query["query_rows"], *args, **options, **query["retrieval_kwargs"], mode=method)
+            assert result["current_index_handoff_sha256"] == source_report["current_index_handoff_sha256"]
+            assert result["retrieved_count"] == 1 and result["abstention_count"] == 0
+            assert result["query_target_payload_accessed"] is result["inference_reference_content_forwarded"] is False
+            assert result["model_forward_executed"] is (method == "joint")
+            assert result["legal_applicability_verified"] is result["controlling_authority"] is False
+            row, = result["rows"]
+            assert row["eligible_rows"] == 4 and len(row["retrieved_ids"]) == 4
+            assert row["source_split"] == "holdout" and len(row["excluded_examples"]) == 2
+            results[method] = result
+        wire = metrics._complete_norm_payload_wire
+        digest = lambda value: sha256(wire(value)).hexdigest()
+        panel = metrics.evaluate_complete_norm_retrieval_rankings(
+            results, references, candidates, expected_rankings_sha256=digest(results),
+            expected_reference_rows_sha256=digest(references), expected_candidate_rows_sha256=digest(candidates),
+            ranking_depth=4, cutoffs=(1, 2, 4), current_index_handoff=index,
+            expected_current_index_handoff_sha256=digest(index), eligibility_evidence=evidence,
+            expected_eligibility_evidence_sha256=digest(evidence), joint_checkpoint=checkpoint,
+            expected_joint_checkpoint_sha256=digest(checkpoint), replay_raw_cosine=True, prepare_judgment_template=True)
+        assert panel["candidate_bank_bound_to_producer_index"] and panel["eligibility_evidence_replayed"]
+        assert panel["lexical_ranking_replayed"] and panel["raw_cosine_replay"]["raw_order_replayed"]
+        assert panel["joint_projection_replay"]["queries_recomputed"] == 1
+        assert panel["semantic_relevance_metrics"] is panel["legal_applicability_metrics"] is None
+        assert panel["evaluation_judgment_template"]["review_completed"] is False
+        runs[backend] = dict(
+            rankings=write(OUTPUT / (backend + "-rankings.json"), results),
+            independent_replay=write(OUTPUT / (backend + "-rankings-review.json"), panel),
+            ranked_ids={method: item["rows"][0]["retrieved_ids"] for method, item in results.items()},
+            historical_order={method: item["rows"][0]["retrieved_ids"] == historical["rankings"][method]["rows"][0]["retrieved_ids"]
+                              for method, item in results.items()},
+        )
+    if "cpu" in runs:
+        source_report["same_cpu_cuda_order"] = {
+            method: runs["cpu"]["ranked_ids"][method] == runs["cuda"]["ranked_ids"][method]
+            for method in ("lexical", "raw", "joint")
+        }
+    assert not torch.cuda.is_initialized()
+
+
+lease = budget = None
+start = time.monotonic()
+try:
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    torch.use_deterministic_algorithms(True)
+    torch.set_float32_matmul_precision("highest")
+    assert not torch.cuda.is_initialized()
+    historical, bridge, fixture, prepared, fit, current_training_handoff = material()
+    if MODE == "fit":
+        assert os.environ["CUBLAS_WORKSPACE_CONFIG"] == ":4096:8"
+        scheduler = open_existing_scheduler(STATE, POLICY)
+        lease = scheduler.acquire(ResourceLane.TRAINER, cpu_slots=1, memory_mb=4096,
+            gpu_memory_mb=1024, unified_memory_mb=5120, requires_gpu=True, timeout=25,
+            request_id="fresh-native-GTE-reviewed-V4-cuda-projection")
+        source_report["lease"] = lease.to_dict()
+        with CudaDeviceBudget(OUTPUT, device=0, budget_bytes=MEMORY, safety_bytes=2 * MEMORY) as budget:
+            try:
+                run_fit(bridge, fit, lease, budget)
+            except BaseException as error:
+                traceback.clear_frames(error.__traceback__)
+                raise
+            finally:
+                gc.collect()
+                torch.cuda.synchronize()
+                if hasattr(torch._C, "_cuda_clearCublasWorkspaces"):
+                    torch._C._cuda_clearCublasWorkspaces()
+                torch.cuda.empty_cache()
+                torch.cuda.synchronize()
+                source_report["live_cuda_after_cleanup_bytes"] = torch.cuda.memory_allocated(0)
+        assert source_report["live_cuda_after_cleanup_bytes"] == 0
+    elif MODE == "rank":
+        scheduler = open_existing_scheduler(STATE, POLICY)
+        lease = scheduler.acquire(ResourceLane.SNAPSHOT_EVALUATION, cpu_slots=1, memory_mb=1536, timeout=25,
+            request_id="fresh-native-GTE-reviewed-V4-heldout-ranking-replay")
+        source_report["lease"] = lease.to_dict()
+        run_rank(historical, bridge, fixture, prepared, fit, current_training_handoff, lease)
+    for relative, entry in {**source_report["producer_source_pins"], **code_pins}.items():
+        assert source_pin(relative) == entry
+    for reference in (source_report["fresh_encoder_receipt"], source_report["exact_source_selection"],
+                      source_report["tree_listing"], *source_report["selected_encoder_artifacts"]):
+        read(Path(reference["path"]), reference["sha256"], reference["bytes"])
+    outside = [
+        name for name, module in sys.modules.items() if name.startswith("ipfs_datasets_py")
+        and getattr(module, "__file__", None) and not Path(module.__file__).resolve().is_relative_to(SOURCE)
+    ]
+    assert not outside, outside
+    source_report["status"] = "passed"
+except BaseException as error:
+    source_report["error"] = dict(type=type(error).__name__, message=str(error))
+    raise
+finally:
+    source_report["device_budget_closed"] = budget is None or budget.open_token is None
+    try:
+        if lease is not None:
+            lease.release()
+            source_report["lease_released"] = lease.released
+            assert lease.released
+    except BaseException as error:
+        source_report["status"] = "failed"
+        source_report["cleanup_error"] = dict(type=type(error).__name__, message=str(error))
+        raise
+    finally:
+        source_report["elapsed_seconds"] = time.monotonic() - start
+        receipt_name = "rank-v02-receipt.json" if MODE == "rank" else MODE + "-receipt.json"
+        print(json.dumps(write(OUTPUT / receipt_name, source_report)), flush=True)
