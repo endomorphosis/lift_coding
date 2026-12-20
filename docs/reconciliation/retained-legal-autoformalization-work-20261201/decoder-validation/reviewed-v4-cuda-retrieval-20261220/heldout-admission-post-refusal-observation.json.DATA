@@ -1,0 +1,50 @@
+{
+  "active_records": [
+    {
+      "cpu_slots": 1,
+      "expires_at": 1797749076.0375748,
+      "lane": "validation",
+      "memory_mb": 2048,
+      "owner_pid": 3665376,
+      "requires_gpu": false
+    },
+    {
+      "cpu_slots": 2,
+      "expires_at": 1797749056.0701437,
+      "lane": "hammer_lean",
+      "memory_mb": 4096,
+      "owner_pid": 3665376,
+      "requires_gpu": false
+    },
+    {
+      "cpu_slots": 2,
+      "expires_at": 1797749072.5528328,
+      "lane": "hammer_lean",
+      "memory_mb": 1750,
+      "owner_pid": 3667487,
+      "requires_gpu": false
+    }
+  ],
+  "capacity": {
+    "reserved_memory_mb": 0,
+    "total_cpu_slots": 16,
+    "total_gpu_memory_mb": null,
+    "total_memory_mb": 99688,
+    "total_unified_memory_mb": null
+  },
+  "observed_utc": "2026-12-20T06:42:38.084391+00:00",
+  "per_lane": {
+    "hammer_lean": 2,
+    "validation": 1
+  },
+  "resource_totals": {
+    "child_process_slots": 5,
+    "cpu_slots": 5,
+    "gpu_memory_mb": 0,
+    "memory_mb": 7894,
+    "unified_memory_mb": 0
+  },
+  "scope": "one post-refusal observation, not an admission",
+  "state_sha256": "b31a464c07b3104d0380926efcd841e89ca08c6a2ae06717446bb86112946077",
+  "waiters": 0
+}

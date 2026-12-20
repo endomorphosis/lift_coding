@@ -1,0 +1,204 @@
+"""Exercise the existing reviewed V4 trainer on the owned fictional fixture."""
+from hashlib import sha256
+import gc
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import traceback
+
+SOURCE, CUSTODY, RECEIPT, SELECTION = map(lambda arg: Path(arg).resolve(), sys.argv[1:])
+DEVICE = "GPU-fd94473f-d6ba-bada-c1e2-5a1e9ad037e4"
+STATE = "/tmp/ipfs-datasets-resource-scheduler-1000.json"
+POLICY = "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661"
+BUDGET = 1024**3
+SAFETY = 2 * BUDGET
+assert os.environ["CUDA_VISIBLE_DEVICES"] == DEVICE
+assert os.environ["CUBLAS_WORKSPACE_CONFIG"] == ":4096:8"
+assert CUSTODY.is_dir() and not any(CUSTODY.iterdir())
+sys.path.insert(0, str(SOURCE))
+from ipfs_datasets_py.logic.formalization.autoencoder import alignment_masked_contrastive as objective
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import legal_ir_semantic_metrics as metrics
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import legal_joint_retrieval as retrieval
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.existing_resource_scheduler import open_existing_scheduler
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.legacy_span_campaign_resources import CudaDeviceBudget
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler import ResourceLane
+from tests.unit.optimizers.logic_theorem_optimizer.test_legal_joint_retrieval import _reviewed_v4_tiny_fit_plan
+import torch
+
+
+def require(condition, detail):
+    if not condition:
+        raise RuntimeError(detail)
+
+
+def pin(path):
+    data = path.read_bytes()
+    return dict(path=str(path), bytes=len(data), sha256=sha256(data).hexdigest())
+
+
+def write(path, data):
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    return pin(path)
+
+
+def inspect_checkpoint(fitted, output):
+    checkpoint, report = fitted["checkpoint"], fitted["report"]
+    file_sha = retrieval.save_checkpoint(checkpoint, CUSTODY / (output + "-checkpoint.json"))
+    loaded = retrieval.load_checkpoint(CUSTODY / (output + "-checkpoint.json"), file_sha)
+    require(loaded == checkpoint, "on-disk CPU checkpoint restore changed content")
+    evaluated = metrics.evaluate_reviewed_checkpoint_separation(
+        report, loaded, expected_training_report_sha256=retrieval.checkpoint_digest(report),
+        expected_checkpoint_sha256=retrieval.checkpoint_digest(loaded))
+    return dict(
+        checkpoint=pin(CUSTODY / (output + "-checkpoint.json")),
+        fit_report=write(CUSTODY / (output + "-training.json"), report),
+        independent_cpu_evaluation=write(CUSTODY / (output + "-cpu-replay.json"), evaluated),
+        training_handoff_sha256=checkpoint["training_handoff_sha256"],
+        initial_model_state_sha256=checkpoint["initial_model_state_sha256"],
+        state_changed=bool(report["changed_parameter_names"]),
+        losses=report["losses"],
+        source_recall_at_1=report["training_source_positive_recall_at_1"],
+        formal_recall_at_1=report["training_formal_positive_recall_at_1"],
+    )
+
+
+def measure(args, options, lease, budget, report):
+    def guard():
+        require(lease.owner_pid == os.getpid() and lease.lane == ResourceLane.TRAINER.value
+                and lease.requires_gpu and lease.gpu_memory_mb * 2**20 == BUDGET and not lease.released
+                and not lease.cancelled, "actual caller trainer lease closed or changed")
+
+    original = objective._cuda_masked_multi_positive_contrastive_loss
+    observed = []
+    def check_loss(source, formal, *, positive_mask, permitted_negative_mask, **kwargs):
+        tensors = (source, formal, positive_mask, permitted_negative_mask)
+        require(all(str(value.device) == "cuda:0" for value in tensors)
+                and source.dtype == formal.dtype == torch.float32
+                and positive_mask.dtype == permitted_negative_mask.dtype == torch.bool,
+                "fit tensor, dtype or mask unexpectedly left the selected CUDA device")
+        loss = original(source, formal, positive_mask=positive_mask,
+                        permitted_negative_mask=permitted_negative_mask, **kwargs)
+        require(str(loss.device) == "cuda:0" and loss.dtype == torch.float32, "contrastive loss left CUDA FP32")
+        observed.append(dict(source=list(source.shape), formal=list(formal.shape), mask=list(positive_mask.shape)))
+        return loss
+
+    objective._cuda_masked_multi_positive_contrastive_loss = check_loss
+    try:
+        torch.cuda.reset_peak_memory_stats(0)
+        fitted = retrieval.train_reviewed_retriever_v4(
+            *args, **options, cuda_budget=budget, cuda_device_uuid=DEVICE, execution_guard=guard)
+        require(len(observed) == fitted["report"]["optimizer_steps"] == options["steps"],
+                "expected actual CUDA contrastive optimizer updates")
+        require(fitted["checkpoint"]["config"]["device"] == "cpu"
+                and fitted["checkpoint"]["config"]["fit_execution_profile"] == retrieval.REVIEWED_V4_CUDA_FIT_PROFILE,
+                "checkpoint representation or fit identity drift")
+        report["measured_cuda_loss_operands"] = list(observed)
+        report["peak_cuda"] = dict(allocated_bytes=torch.cuda.max_memory_allocated(0),
+                                   reserved_bytes=torch.cuda.max_memory_reserved(0))
+        report["cuda_fit"] = inspect_checkpoint(fitted, "cuda")
+        require(report["cuda_fit"]["state_changed"] and fitted["report"]["fixture_only"],
+                "fixture failed to update the CUDA parameters")
+
+        # Run one forward and real backward in the same small fixture. The
+        # exact caller guard denies the update as soon as CUDA loss was seen.
+        denial = PermissionError("fixture caller denied the CUDA update after its loss")
+        stop_after = len(observed)
+        original_step = torch.optim.Adam.step
+        attempted_steps = []
+        def observe_step(optimizer, *step_args, **step_kwargs):
+            attempted_steps.append(True)
+            return original_step(optimizer, *step_args, **step_kwargs)
+        def revoking_guard():
+            guard()
+            if len(observed) > stop_after:
+                raise denial
+        torch.optim.Adam.step = observe_step
+        try:
+            try:
+                retrieval.train_reviewed_retriever_v4(*args, **{**options, "steps": 1},
+                    cuda_budget=budget, cuda_device_uuid=DEVICE, execution_guard=revoking_guard)
+            except PermissionError as error:
+                if error is not denial:
+                    raise
+                traceback.clear_frames(error.__traceback__)
+            else:
+                raise AssertionError("late caller refusal did not prevent the returned checkpoint")
+        finally:
+            torch.optim.Adam.step = original_step
+        require(len(observed) == stop_after + 1 and attempted_steps == [],
+                "caller refusal did not precede the optimizer step")
+        report["late_refusal_before_cuda_optimizer_step"] = True
+    finally:
+        objective._cuda_masked_multi_positive_contrastive_loss = original
+
+
+selection = json.loads(SELECTION.read_bytes())
+for name, offered in selection["posts"].items():
+    observed = pin(SOURCE / name)
+    require(observed["bytes"] == offered["bytes"] and observed["sha256"] == offered["sha256"],
+            f"selected candidate source differs: {name}")
+settings = dict(schema="reviewed-v4-owned-cuda-fictional-qualification/v1", status="failed",
+                source_commit=selection["commit"], frozen_source_selection=pin(SELECTION),
+                fixture_only=True, legal_admission=False, actual_gte_vectors=False, heldout_evaluation=False)
+lease = None
+budget = None
+started = time.monotonic()
+try:
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    torch.set_float32_matmul_precision("highest")
+    torch.use_deterministic_algorithms(True)
+    args, options = _reviewed_v4_tiny_fit_plan()
+    require(not torch.cuda.is_initialized(), "CUDA context initialized before resource acquisition")
+    scheduler = open_existing_scheduler(STATE, POLICY)
+    lease = scheduler.acquire(ResourceLane.TRAINER, cpu_slots=1, memory_mb=4096,
+        gpu_memory_mb=1024, unified_memory_mb=5120, requires_gpu=True, timeout=25,
+        request_id="reviewed-v4-native-cuda-fictional-projection-qualification")
+    settings["acquired_lease"] = lease.to_dict()
+    with CudaDeviceBudget(CUSTODY, device=0, budget_bytes=BUDGET, safety_bytes=SAFETY) as budget:
+        try:
+            measure(args, options, lease, budget, settings)
+            cpu = retrieval.train_reviewed_retriever_v4(*args, **options)
+            settings["cpu_fit"] = inspect_checkpoint(cpu, "cpu")
+            for key in ("training_handoff_sha256", "initial_model_state_sha256"):
+                require(settings["cpu_fit"][key] == settings["cuda_fit"][key], f"CPU and CUDA {key} diverged")
+        except BaseException as error:
+            traceback.clear_frames(error.__traceback__)
+            raise
+        finally:
+            gc.collect()
+            torch.cuda.synchronize()
+            if hasattr(torch._C, "_cuda_clearCublasWorkspaces"):
+                torch._C._cuda_clearCublasWorkspaces()
+            torch.cuda.empty_cache()
+            torch.cuda.synchronize()
+            settings["live_cuda_after_cleanup_bytes"] = torch.cuda.memory_allocated(0)
+    require(settings["live_cuda_after_cleanup_bytes"] == 0, "live CUDA allocations remain after the fixture")
+    for name, offered in selection["posts"].items():
+        observed = pin(SOURCE / name)
+        require(observed["bytes"] == offered["bytes"] and observed["sha256"] == offered["sha256"],
+                f"selected source drifted during qualification: {name}")
+    settings["status"] = "passed"
+except BaseException as error:
+    settings["error"] = dict(type=type(error).__name__, message=str(error))
+    raise
+finally:
+    settings["device_budget_closed"] = budget is None or budget.open_token is None
+    settings["elapsed_seconds"] = time.monotonic() - started
+    try:
+        if lease is not None:
+            lease.release()
+            settings["lease_released"] = lease.released
+            require(lease.released, "trainer lease did not release")
+    except BaseException as error:
+        settings["status"] = "failed"
+        settings["cleanup_error"] = dict(type=type(error).__name__, message=str(error))
+        raise
+    finally:
+        print(write(RECEIPT, settings), flush=True)

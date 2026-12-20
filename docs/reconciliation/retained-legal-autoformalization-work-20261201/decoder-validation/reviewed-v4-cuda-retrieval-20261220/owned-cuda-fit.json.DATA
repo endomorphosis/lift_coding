@@ -1,0 +1,137 @@
+{
+  "acquired_lease": {
+    "acquired_at": 1797748795.8787427,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 1024,
+    "lane": "trainer",
+    "lease_id": "2d58ddb7f377484682cf4e6657512561",
+    "memory_mb": 4096,
+    "owner_pid": 3664616,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": true,
+    "unified_memory_mb": 5120,
+    "wait_seconds": 1.152046024799347e-06
+  },
+  "actual_gte_vectors": false,
+  "cpu_fit": {
+    "checkpoint": {
+      "bytes": 190115,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retriever-cuda-t7yyZE5N/actual-v4-cuda-p3sjs9Ir/cpu-checkpoint.json",
+      "sha256": "561d8a43dc5c0d8bbb72754035de39c139d1c0739666784633c5dd177eee5cee"
+    },
+    "fit_report": {
+      "bytes": 1918,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retriever-cuda-t7yyZE5N/actual-v4-cuda-p3sjs9Ir/cpu-training.json",
+      "sha256": "a520789bd11cdc686fc6eb0058022b338d3aa7278d097bcac4d57e82fd2636e3"
+    },
+    "formal_recall_at_1": 1.0,
+    "independent_cpu_evaluation": {
+      "bytes": 2568,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retriever-cuda-t7yyZE5N/actual-v4-cuda-p3sjs9Ir/cpu-cpu-replay.json",
+      "sha256": "41ba7e8f8521a8b7a4b14639db55bbfc909fa21acafb06b1c42661a76708a49c"
+    },
+    "initial_model_state_sha256": "07ca08a73b97e527f08ef22bdca53d29e1464f5a091aaf5a92477255726e6849",
+    "losses": [
+      1.0809811353683472,
+      0.4509633183479309,
+      0.09826189279556274
+    ],
+    "source_recall_at_1": 1.0,
+    "state_changed": true,
+    "training_handoff_sha256": "146cac2151b559737bcc32ea80677e0feeb38f311da8a4b54d17a66cca387b0b"
+  },
+  "cuda_fit": {
+    "checkpoint": {
+      "bytes": 190177,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retriever-cuda-t7yyZE5N/actual-v4-cuda-p3sjs9Ir/cuda-checkpoint.json",
+      "sha256": "52b7dfeaee54d691c22535df334a9314b455d95fef6f3eac853a6e48e46b9732"
+    },
+    "fit_report": {
+      "bytes": 3036,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retriever-cuda-t7yyZE5N/actual-v4-cuda-p3sjs9Ir/cuda-training.json",
+      "sha256": "15764b573dd19ebba4bdc76cf2ed90b421d81c761e14fa5de396eb734d332305"
+    },
+    "formal_recall_at_1": 1.0,
+    "independent_cpu_evaluation": {
+      "bytes": 2568,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retriever-cuda-t7yyZE5N/actual-v4-cuda-p3sjs9Ir/cuda-cpu-replay.json",
+      "sha256": "a5fc8e9b3ea45433944c3453d9086457c1ede244921c27cee12faed2f6684a1f"
+    },
+    "initial_model_state_sha256": "07ca08a73b97e527f08ef22bdca53d29e1464f5a091aaf5a92477255726e6849",
+    "losses": [
+      1.0809813737869263,
+      0.45096346735954285,
+      0.09826190024614334
+    ],
+    "source_recall_at_1": 1.0,
+    "state_changed": true,
+    "training_handoff_sha256": "146cac2151b559737bcc32ea80677e0feeb38f311da8a4b54d17a66cca387b0b"
+  },
+  "device_budget_closed": true,
+  "elapsed_seconds": 8.469711459008977,
+  "fixture_only": true,
+  "frozen_source_selection": {
+    "bytes": 1633,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-retriever-cuda-t7yyZE5N/frozen-source-selection.json",
+    "sha256": "c5762d461618cc29bfab00a034975289f203b6e23f3063e5eb55921fb466f1a6"
+  },
+  "heldout_evaluation": false,
+  "late_refusal_before_cuda_optimizer_step": true,
+  "lease_released": true,
+  "legal_admission": false,
+  "live_cuda_after_cleanup_bytes": 0,
+  "measured_cuda_loss_operands": [
+    {
+      "formal": [
+        6,
+        8
+      ],
+      "mask": [
+        4,
+        6
+      ],
+      "source": [
+        4,
+        8
+      ]
+    },
+    {
+      "formal": [
+        6,
+        8
+      ],
+      "mask": [
+        4,
+        6
+      ],
+      "source": [
+        4,
+        8
+      ]
+    },
+    {
+      "formal": [
+        6,
+        8
+      ],
+      "mask": [
+        4,
+        6
+      ],
+      "source": [
+        4,
+        8
+      ]
+    }
+  ],
+  "peak_cuda": {
+    "allocated_bytes": 67254784,
+    "reserved_bytes": 69206016
+  },
+  "schema": "reviewed-v4-owned-cuda-fictional-qualification/v1",
+  "source_commit": "5c70e3e43868b54e72bc941d8c85ea628604be96",
+  "status": "passed"
+}

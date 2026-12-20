@@ -1,0 +1,84 @@
+{
+  "current_index_handoff_sha256": "953183e972ecf1a2463f1f3f5bdfbbdf7a322966b64a80ed62a1e2c87e604d1a",
+  "exact_cuda_fit_report_sha256": "f6a8b9825a628bee149c6683bf493fc34cd42697cb049115809e174636373d1d",
+  "fixture_only": true,
+  "independent_relevance_judgments_provided": false,
+  "learned_quality_qualified": false,
+  "lease": {
+    "acquired_at": 1797749133.2068338,
+    "cancelled": false,
+    "child_process_slots": 0,
+    "cpu_slots": 1,
+    "gpu_memory_mb": 0,
+    "lane": "snapshot_evaluation",
+    "lease_id": "896b100aa9ed44769c8b90ec092b2b02",
+    "memory_mb": 1536,
+    "owner_pid": 3674180,
+    "parent_lease_id": null,
+    "released": false,
+    "requires_gpu": false,
+    "unified_memory_mb": 0,
+    "wait_seconds": 1.4239922165870667e-06
+  },
+  "lease_released": true,
+  "modes": {
+    "joint": {
+      "cpu_fit_ranked_ids": [
+        "formal:a:0",
+        "formal:a:1",
+        "formal:b:0"
+      ],
+      "cpu_fit_result_sha256": "57b8a73170f0192256c9bfbb861dc72ad436392562ad06a8fc56b753b34f60cb",
+      "cuda_fit_ranked_ids": [
+        "formal:a:0",
+        "formal:a:1",
+        "formal:b:0"
+      ],
+      "cuda_fit_result_sha256": "a00ec179f9dc6e48f00890b08189768950f80752505789e7a54a973012dc7520",
+      "eligible_examples": 6,
+      "paired_score_delta": 0.0,
+      "query_target_access": false,
+      "same_order": true
+    },
+    "lexical": {
+      "cpu_fit_ranked_ids": [
+        "formal:a:0",
+        "formal:a:1",
+        "formal:a:2"
+      ],
+      "cpu_fit_result_sha256": "17b414a042fac6b4d1990fe590f61751ed66a4cdc01fdb35d974a3e8fb4d1cba",
+      "cuda_fit_ranked_ids": [
+        "formal:a:0",
+        "formal:a:1",
+        "formal:a:2"
+      ],
+      "cuda_fit_result_sha256": "3aa1ecac9246b2a44755303f865cf7621e1e7351ca5c15d8ea5b3afa2c78be78",
+      "eligible_examples": 6,
+      "paired_score_delta": 0.0,
+      "query_target_access": false,
+      "same_order": true
+    },
+    "raw": {
+      "cpu_fit_ranked_ids": [
+        "formal:a:0",
+        "formal:a:1",
+        "formal:b:0"
+      ],
+      "cpu_fit_result_sha256": "67b6feddf1db7361dc2a070d0c8e98e2b3d1a9c433b97cb3cf37bcf0d583cedf",
+      "cuda_fit_ranked_ids": [
+        "formal:a:0",
+        "formal:a:1",
+        "formal:b:0"
+      ],
+      "cuda_fit_result_sha256": "0ab7cc1667a872748f13b9b58e1c794a0d9b955cf7eeb927fd42f0d1e263faa0",
+      "eligible_examples": 6,
+      "paired_score_delta": 0.0,
+      "query_target_access": false,
+      "same_order": true
+    }
+  },
+  "query_input_sha256": "0624f80d64b81c2c7114e8ed65aa86f2feff2a177937a8555e8bdbfe509eeb87",
+  "query_lane_bundle_sha256": "88cd7009a529beb24cf23a0816377a6faefc1f7c5e83965db7a5b67a8f8c23ba",
+  "schema": "reviewed-v4-source-only-fictional-ranking-comparison/v1",
+  "status": "passed"
+}

@@ -1,0 +1,79 @@
+"""Compare saved CPU/CUDA projection fits on one fictional protected source query."""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parent
+source = root / "physical-qualified/source"
+sys.path.insert(0, str(source))
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer import legal_joint_retrieval as retrieval
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.existing_resource_scheduler import open_existing_scheduler
+from ipfs_datasets_py.optimizers.logic_theorem_optimizer.resource_scheduler import ResourceLane
+from tests.unit.logic.formalization.autoencoder import test_alignment_relation_mask_handoff as owner
+from tests.unit.optimizers.logic_theorem_optimizer import test_legal_joint_retrieval as controls
+import torch
+
+assert os.environ.get("CUDA_VISIBLE_DEVICES") == "" and not torch.cuda.is_initialized()
+physical = root / "actual-v4-cuda-qualified.json"
+raw = physical.read_bytes()
+fit = json.loads(raw)
+assert fit["status"] == "passed" and fit["lease_released"] and fit["fixture_only"]
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
+scheduler = open_existing_scheduler("/tmp/ipfs-datasets-resource-scheduler-1000.json",
+    "f07cb14289fcb6275e4497dcc36be0dcf8bfc3dc87531ff7a9537eb85fdcc661")
+lease = scheduler.acquire(ResourceLane.SNAPSHOT_EVALUATION, cpu_slots=1, memory_mb=1536,
+    timeout=25, request_id="reviewed-v4-fit-backend-source-only-fixture-replay")
+receipt = {"status":"failed", "schema":"reviewed-v4-source-only-fictional-ranking-comparison/v1",
+    "exact_cuda_fit_report_sha256":sha256(raw).hexdigest(), "lease":lease.to_dict(), "fixture_only":True,
+    "independent_relevance_judgments_provided":False, "learned_quality_qualified":False, "modes":{}}
+try:
+    case = owner.fixtures.reviewed_pair_fixture_v4()
+    indexed, query, lane, bindings = controls._reviewed_structural_query_fixture(owner, case, admission_version="v4")
+    runs = {}
+    for trained_device in ("cpu", "cuda"):
+        entry = fit[trained_device + "_fit"]["checkpoint"]
+        path = Path(entry["path"])
+        data = path.read_bytes()
+        assert len(data) == entry["bytes"] and sha256(data).hexdigest() == entry["sha256"]
+        checkpoint = retrieval.load_checkpoint(path, entry["sha256"])
+        restored = retrieval.ReviewedLegalJointRetriever(checkpoint,
+            expected_checkpoint_sha256=retrieval.checkpoint_digest(checkpoint))
+        assert all(parameter.device.type == "cpu" for parameter in restored._model.parameters())
+        for mode in ("lexical", "raw", "joint"):
+            assert not lease.released and not lease.cancelled
+            outcome = controls._structural_call(restored, owner, indexed, query, lane, bindings, top_k=3, mode=mode)
+            assert outcome["query_target_access"] is False and outcome["query_split_guard_verified"]
+            assert outcome["retrieved_count"] == 1 and outcome["abstention_count"] == 0
+            assert outcome["model_forward_executed"] == (mode == "joint")
+            runs[trained_device, mode] = outcome
+    for field in ("current_index_handoff_sha256", "query_input_sha256", "query_lane_bundle_sha256"):
+        values = {run[field] for run in runs.values()}
+        assert len(values) == 1
+        receipt[field] = values.pop()
+    for mode in ("lexical", "raw", "joint"):
+        cpu, cuda = (runs[key, mode]["rows"][0] for key in ("cpu","cuda"))
+        scores = [abs(a-b) for a,b in zip(cpu["scores"], cuda["scores"], strict=True)]
+        receipt["modes"][mode] = dict(cpu_fit_ranked_ids=cpu["retrieved_ids"], cuda_fit_ranked_ids=cuda["retrieved_ids"],
+            same_order=cpu["retrieved_ids"]==cuda["retrieved_ids"],
+            paired_score_delta=max(scores) if cpu["retrieved_ids"]==cuda["retrieved_ids"] else None,
+            cpu_fit_result_sha256=retrieval.checkpoint_digest(runs["cpu",mode]),
+            cuda_fit_result_sha256=retrieval.checkpoint_digest(runs["cuda",mode]),
+            eligible_examples=cuda["eligible_rows"],query_target_access=False)
+    assert not torch.cuda.is_initialized()
+    receipt["status"] = "passed"
+except BaseException as error:
+    receipt["error"] = dict(type=type(error).__name__, message=str(error))
+    raise
+finally:
+    try:
+        lease.release()
+        receipt["lease_released"] = lease.released
+        assert lease.released
+    finally:
+        with (root/"actual-v4-source-only-ranking-comparison.json").open("x") as stream:
+            json.dump(receipt,stream,sort_keys=True,indent=2,allow_nan=False)
+            stream.write("\n")
+print(json.dumps(receipt["modes"]))

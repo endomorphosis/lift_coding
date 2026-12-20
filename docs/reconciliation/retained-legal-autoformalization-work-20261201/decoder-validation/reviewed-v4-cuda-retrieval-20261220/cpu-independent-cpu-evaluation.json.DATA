@@ -1,0 +1,93 @@
+{
+  "checkpoint_sha256": "1f1e84b28197582ff1d9c3b6fb47d7798b75583246fb641f099be0eba0bd5285",
+  "directions": {
+    "formal": {
+      "joint": {
+        "anchor_count": 6,
+        "full_recall_at_1": 1.0,
+        "hits_at_1": 2,
+        "recall_at_1": 1.0,
+        "separating_anchor_count": 2,
+        "strict_losses": 0,
+        "strict_recall_at_1": 1.0,
+        "strict_wins": 2,
+        "ties": 0
+      },
+      "raw": {
+        "anchor_count": 6,
+        "full_recall_at_1": 1.0,
+        "hits_at_1": 2,
+        "recall_at_1": 1.0,
+        "separating_anchor_count": 2,
+        "strict_losses": 0,
+        "strict_recall_at_1": 1.0,
+        "strict_wins": 2,
+        "ties": 0
+      },
+      "seeded": {
+        "anchor_count": 6,
+        "full_recall_at_1": 0.6666666865348816,
+        "hits_at_1": 0,
+        "recall_at_1": 0.0,
+        "separating_anchor_count": 2,
+        "strict_losses": 2,
+        "strict_recall_at_1": 0.0,
+        "strict_wins": 0,
+        "ties": 0
+      },
+      "strict_changes_from_seed": {
+        "gains": 2,
+        "regressions": 0
+      }
+    },
+    "source": {
+      "joint": {
+        "anchor_count": 4,
+        "full_recall_at_1": 1.0,
+        "hits_at_1": 2,
+        "recall_at_1": 1.0,
+        "separating_anchor_count": 2,
+        "strict_losses": 0,
+        "strict_recall_at_1": 1.0,
+        "strict_wins": 2,
+        "ties": 0
+      },
+      "raw": {
+        "anchor_count": 4,
+        "full_recall_at_1": 1.0,
+        "hits_at_1": 2,
+        "recall_at_1": 1.0,
+        "separating_anchor_count": 2,
+        "strict_losses": 0,
+        "strict_recall_at_1": 1.0,
+        "strict_wins": 2,
+        "ties": 0
+      },
+      "seeded": {
+        "anchor_count": 4,
+        "full_recall_at_1": 0.5,
+        "hits_at_1": 0,
+        "recall_at_1": 0.0,
+        "separating_anchor_count": 2,
+        "strict_losses": 2,
+        "strict_recall_at_1": 0.0,
+        "strict_wins": 0,
+        "ties": 0
+      },
+      "strict_changes_from_seed": {
+        "gains": 2,
+        "regressions": 0
+      }
+    }
+  },
+  "heldout_evaluation_performed": false,
+  "model_executed": true,
+  "optimizer_steps_in_checkpoint": 3,
+  "review_authority_revalidated": false,
+  "schema": "reviewed-checkpoint-separation/v1",
+  "scope": "reviewed_training_grid_resubstitution_only",
+  "semantic_correctness_verified": false,
+  "training_executed": false,
+  "training_handoff_sha256": "146cac2151b559737bcc32ea80677e0feeb38f311da8a4b54d17a66cca387b0b",
+  "training_report_sha256": "0dd914987281ce6afad56c552e582ad39fa0be9e636d2de863fe990dbdb5d08e"
+}
