@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="57.644" timestamp="2026-12-19T23:40:03.128476+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_training_worker" name="test_reviewed_local_v5_compact_objective_loads_and_fits_a_separate_checkpoint_pair" time="55.357"><failure message="ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker.TrainingJobValidationError: explicit supported target codec required">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:5826: in test_reviewed_local_v5_compact_objective_loads_and_fits_a_separate_checkpoint_pair
+    fixture = _reviewed_local_v5_signed_fixture(
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:5476: in _reviewed_local_v5_signed_fixture
+    local = _reviewed_local_loader_hf_fixture(tmp_path, max_sequence_tokens=model_limit,
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py:3403: in _reviewed_local_loader_hf_fixture
+    backend = worker.TorchReviewedDecoderBackend(model, optimizer, tokenizer, architecture=architecture,
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py:3501: in __init__
+    raise TrainingJobValidationError("explicit supported target codec required")
+E   ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker.TrainingJobValidationError: explicit supported target codec required</failure></testcase></testsuite></testsuites>

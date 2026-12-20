@@ -1,0 +1,101 @@
+{
+  "attachments": {
+    "actual-fictional-compact-v5-update.json": {
+      "bytes": 2084,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/actual-fictional-compact-v5-update.json",
+      "sha256": "9cac1517ba098f0500b972a39a01e4a9e4aaffd3b9113271572bb441cb86bd1d"
+    },
+    "compact-final-legacy-load-roles.txt": {
+      "bytes": 11584,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-legacy-load-role-execution-observations.txt",
+      "sha256": "176c6ae71e4c9f400607305d56b7b8d54d2eabc878d376ab4fee47948a464989"
+    },
+    "compact-final-legacy-load.xml": {
+      "bytes": 443,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-legacy-load.xml",
+      "sha256": "31cef66c6cca70d1a502a010a27782783ecd85dad5e360567a8ab25d761ec1ec"
+    },
+    "compact-final-managed-roles.txt": {
+      "bytes": 13023,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-managed-role-execution-observations.txt",
+      "sha256": "db624e06f5682b77b9c01f045f66786bf8aa3b99a460a7978a3cb7d820221892"
+    },
+    "compact-final-managed.xml": {
+      "bytes": 446,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-managed.xml",
+      "sha256": "3f085d32ceb779e1d4000b8fe603875868c2840479fb30e6eb783989ab78e03e"
+    },
+    "compact-final-train-roles.txt": {
+      "bytes": 11665,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-train-role-execution-observations.txt",
+      "sha256": "98233f5f743a5b7bfabbfbaaef2eb877f5f932c135d8ba7699a1de9b0b82d48e"
+    },
+    "compact-final-train.xml": {
+      "bytes": 436,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-train.xml",
+      "sha256": "3ab2bda25aaf1bd4bb72d86c5c9ec48eaa414a05ebfaed91bd76aee862098736"
+    },
+    "compact-final-transport-roles.txt": {
+      "bytes": 7408,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-transport-role-execution-observations.txt",
+      "sha256": "d4100b164356b0d47ca3d175c8ab960d301f8998631d67840a5148d202e33791"
+    },
+    "compact-final-transport.xml": {
+      "bytes": 8750,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-transport.xml",
+      "sha256": "e950b3a1c0f0e88e8565de3097b61a4b9625164e66252d777840773d0765fe1e"
+    },
+    "retained-compact-generation-and-replay-red.xml": {
+      "bytes": 2028,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/rebound-6ba362825a/compact-generation-red-verified.xml",
+      "sha256": "c12a6b62f3650a9238e769e898a9bc0b9590e7534653c4303b8d6f6d7dfe2796"
+    },
+    "retained-intermediate-generation-test-construction-error.xml": {
+      "bytes": 1516,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/rebound-6ba362825a/compact-generation-red.xml",
+      "sha256": "42d550aa707895fe6ef4d4842c9309e2c59059b474f8d9b610ef14a33aa235ef"
+    },
+    "retained-intermediate-request-checkpoint-test-error.xml": {
+      "bytes": 9596,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/rebound-6ba362825a/current-compact-generate.xml",
+      "sha256": "23a2429a7ff4bea00a2fcec36ee4da5583790b2dc7e2c9672c168b29e35eab8f"
+    },
+    "retained-v5-unsupported-codec-red.xml": {
+      "bytes": 1622,
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/compact-worker-red.xml",
+      "sha256": "cb54f4f808c7fed1748a308e3b398727f4a93db1bc98a2ce2c48424e170a5578"
+    }
+  },
+  "base": "6b1779ea492ff9ffe30ee1400e2e947d6294112e",
+  "exact_changed_code_and_tests": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": "e1a4cc626ebb2246f86a57489f167b78b65d97cd",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py": "c885ef5b451a0b6beeac0482e76f8df6f4b42023",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py": "2b64438f8d8e8f118f6eb8b1ec82e1713157c960",
+    "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_training_worker.py": "7807521b57400c7937c30165f65356f0e5caa2d7"
+  },
+  "independent_statutory_admission": false,
+  "new_checkpoint_training_or_physical_statutory_replay_performed": false,
+  "qualified_source_role_counts": {
+    "Compact V5 training objective and v12 independently source-pinned output replay": 212
+  },
+  "schema": "legalir-managed-source-context-shared-decoder/v1",
+  "units": [
+    "Compact V5 training objective and v12 independently source-pinned output replay"
+  ],
+  "verified_tests": {
+    "Compact V5 training objective and v12 independently source-pinned output replay": {
+      "current_exact_cohorts": {
+        "compact-final-legacy-load": 1,
+        "compact-final-managed": 1,
+        "compact-final-train": 1,
+        "compact-final-transport": 43
+      },
+      "current_unique_passed": 46,
+      "heldout_fictional_original_parent_saved_replay": true,
+      "managed_pretrained_quality_measured": false,
+      "native_torch_fixture_optimizer_updates": 1,
+      "real_statutory_admission": false,
+      "retained_baseline_refusals": 3
+    }
+  }
+}

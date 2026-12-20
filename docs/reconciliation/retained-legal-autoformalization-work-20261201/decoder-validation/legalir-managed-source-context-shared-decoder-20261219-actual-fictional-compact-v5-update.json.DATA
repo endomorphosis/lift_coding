@@ -1,0 +1,37 @@
+{
+  "actual_worker_optimizer_updates": 1,
+  "checkpoint_manifest": {
+    "bytes": 31055,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-train-tmp/test_reviewed_local_v5_compact0/unused-worker-output/reviewed-decoder-checkpoint.json",
+    "sha256": "add7a03e5a4b0e2900a731e05122417f8d853030c4efe17fe40e0c5455aaf2ed"
+  },
+  "fictional_fixture": true,
+  "job_file_sha256": "97dc042e3a1216517d7d29928517115a045814b1f702123897db3f0087332a7e",
+  "job_spec_sha256": "97dc042e3a1216517d7d29928517115a045814b1f702123897db3f0087332a7e",
+  "model_checkpoint": {
+    "bytes": 1730517,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-train-tmp/test_reviewed_local_v5_compact0/unused-worker-output/model.checkpoint",
+    "sha256": "9d93752897630e88d4d0233125c85a04632752f5f88849e81245aa4beed861cb"
+  },
+  "optimizer_checkpoint": {
+    "bytes": 3463862,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-train-tmp/test_reviewed_local_v5_compact0/unused-worker-output/optimizer.checkpoint",
+    "sha256": "29a24c179e458178324882e828607b76b1e45df751df349556a6440024b47100"
+  },
+  "progress": {
+    "epochs_completed": 0,
+    "optimizer_steps": 1,
+    "row_cursor": 1
+  },
+  "qualification_claimed": false,
+  "receipt": {
+    "bytes": 32310,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-compact-decoder-v5-worker-PGWMJMjn/managed-source-replay-6ba362825a/compact-final-train-tmp/test_reviewed_local_v5_compact0/unused-worker-output/receipt.json",
+    "sha256": "d4f6f3754ab00448a2fd8c7e69899d77b8411012573e4634f9a82ab0e4287b94"
+  },
+  "record_count": 3,
+  "schema": "compact-v5-controlled-fit-readback/v1",
+  "source_commit": "6ba362825ae5718bb6573c3cec87976a430a948c",
+  "training_binding_sha256": "89ef7cd75a4601ffee11b46cc6d377c276cd74552a1dfcbc19f9241bde3d31b1",
+  "weights_published": false
+}
