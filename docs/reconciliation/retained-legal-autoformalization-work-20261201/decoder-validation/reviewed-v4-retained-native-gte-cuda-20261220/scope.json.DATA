@@ -1,0 +1,71 @@
+{
+  "checkpoint_device": "cpu",
+  "cuda_device": "NVIDIA GB10",
+  "cuda_fit_profile": "reviewed-v4-resident-cuda-fp32/v1",
+  "encoder_execution_this_run": false,
+  "exact_fit_receipt_sha256": "f6bb1f784f70916c179980c175ba1c4221e6ebc9755fe09cb47c3c535d34a04d",
+  "exact_protected_query_receipt_sha256": "b6f154484b14bee0113bb7dca66e28c0df78cdad36067b7b807354c42a46ad5d",
+  "heldout_candidates": 4,
+  "heldout_family_exclusions": 2,
+  "heldout_order": {
+    "joint": [
+      "formal:b:0",
+      "formal:b:1",
+      "formal:a:2",
+      "formal:b:2"
+    ],
+    "lexical": [
+      "formal:b:0",
+      "formal:b:1",
+      "formal:a:2",
+      "formal:b:2"
+    ],
+    "raw": [
+      "formal:b:0",
+      "formal:b:1",
+      "formal:b:2",
+      "formal:a:2"
+    ]
+  },
+  "heldout_queries": 1,
+  "independent_legal_review": false,
+  "independent_relevance_judgments": false,
+  "legal_admission": false,
+  "max_paired_fit_loss_delta": 3.8743019104003906e-07,
+  "optimizer_updates_per_arm": 3,
+  "paired_historical_order_matches": {
+    "joint": true,
+    "lexical": true,
+    "raw": true
+  },
+  "quality_qualified": false,
+  "retained_complete_chunk_profile_sha256": "43232b9322ecc4babaa61f3ffb1be870b7bbfce4cd74bc7c8585a9021fe5b1ea",
+  "retained_encoder_chunks": {
+    "formal": 98,
+    "query": 1,
+    "source": 4
+  },
+  "retained_encoder_input_files": 26,
+  "retained_encoder_model": "thenlper/gte-small@17e1f347d17fe144873b1201da91788898c639cd",
+  "same_cpu_cuda_order": {
+    "joint": true,
+    "lexical": true,
+    "raw": true
+  },
+  "scope_of_training": {
+    "actual_fit_authorized": false,
+    "analogy_retrieval_only_pair_count": 3,
+    "evaluation_gold_mask": 0,
+    "formal_row_count": 6,
+    "objective_permitted_negative_pair_count": 3,
+    "objective_positive_pair_count": 6,
+    "production_contrastive_mask": 0,
+    "representation_dimension": 384,
+    "reviewed_pair_labels_authenticated": true,
+    "source_row_count": 4,
+    "training_gold_mask": 0,
+    "unknown_pair_count": 12
+  },
+  "scoped_purpose": "signed fictional retrieval engineering fixture",
+  "source_commit": "52270a38f2eedb26ddeca4b554ce4492075af364"
+}
