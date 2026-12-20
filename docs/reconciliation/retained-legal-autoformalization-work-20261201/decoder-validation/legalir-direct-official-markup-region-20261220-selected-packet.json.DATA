@@ -1,0 +1,150 @@
+{
+  "schema": "private-Phase2-direct-official-region-a9ab-publication-handoff/v1",
+  "integration_tree_commit": "a9ab5490e9d601acc034d469f0ec94d037e04461",
+  "test_base": "d09e4921b9d0ca95ec71532f8c76e03a39bc8865",
+  "observed_roles_on_integration_base": {
+    "rows": 149,
+    "preimage_divergences": 0,
+    "report": {
+      "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/compiled-role-tree-pins-d09-and-a9ab.json",
+      "bytes": 62604,
+      "sha256": "81341c48ff53e4deef235d3a26249d7b39c01bdecdbed48f6d8422277c84a274",
+      "git_blob": "3f68865504206b4c04b7b5cf5d3850093a0baa78"
+    }
+  },
+  "exact_three_code_changes": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+        "bytes": 114671,
+        "sha256": "d1651233d78091ec8018790121974f97edbdac9156cb69eec84613377b998025",
+        "git_blob": "53bd95a2632ae0aa99c0d684b5f3aad8b2bc5ceb"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/source/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+        "bytes": 116079,
+        "sha256": "e7c2a4b146a1fe4a74b5afb043033c56a2ecb40495092f306d1ea198d0855a2f",
+        "git_blob": "921a0516ff1abe825b9082000ec0433d6da1f715"
+      }
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_official_document_views.py": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/ipfs_datasets_py/logic/autoformal/legal_official_document_views.py",
+        "bytes": 51449,
+        "sha256": "e43e7e19c6d58ec179224128d9ceabe6a9bf0963db6b42e0c738419a110f00cb",
+        "git_blob": "30dc4bff3a7b2dca47f185eac80b787a7475e94a"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/source/ipfs_datasets_py/logic/autoformal/legal_official_document_views.py",
+        "bytes": 52273,
+        "sha256": "65cdde91dec34b5ff74f85f51d3c2fc795a608ffd9e9dc605cb58487f0712f4c",
+        "git_blob": "ad31de8bb1e312d454cc77828facba63aba63656"
+      }
+    },
+    "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+        "bytes": 180568,
+        "sha256": "1d0a9e6b158663cf987ca464f70484f32b44c14d172352a383663048f18e3e83",
+        "git_blob": "1439162caab2c3f397b8d8fa0f6876d4581fbbb4"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/source/tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+        "bytes": 185410,
+        "sha256": "7fb828d90c02d7d86d75bcdb83516e874bf9aa6a82c88919665bd994010c8653",
+        "git_blob": "8b0d1a854d8724be803ed82d30c3740a044d32ca"
+      }
+    }
+  },
+  "code_forward_patch": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/direct-official-region.forward.v2.patch",
+    "bytes": 11921,
+    "sha256": "8a1476b864c0d24fe914ff46e6e99895a92145bf7deb96e634960296624ea806",
+    "git_blob": "0d2adac4d465d71d545245f5c9f5c2e2d1dc9356"
+  },
+  "code_inverse_patch": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/direct-official-region.inverse.v2.patch",
+    "bytes": 11921,
+    "sha256": "e5c88004bf859749f8157ee6290b802bcb0db45250b5d2f18dff94061b5f1a47",
+    "git_blob": "bf9293ae6266cf6bc694bc85adf4fd918953fcfc"
+  },
+  "append_only_docs_patch": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/docs-handoff-lir02-catalog.a9ab.patch",
+    "bytes": 3603,
+    "sha256": "ef858bc8247645fcafe1cb432fd7d6454eab04e09cec34f2ceba984c09c28bd1",
+    "git_blob": "01dc58d64641ee3f867f1de8e1f18b5fe25862f4"
+  },
+  "exact_three_docs_changes": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/current-a9ab-HANDOFF.md",
+        "bytes": 1936230,
+        "sha256": "26d532a77d73895fbe87b8ed9342006a6dc6da08dcd7a09773639ec5ea7839df",
+        "git_blob": "ffe39dbfaf5e87eca0b798c2a0ad73c0b39a2adc"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/proposed-a9ab-HANDOFF.md",
+        "bytes": 1937441,
+        "sha256": "0711f04e06e4b6522fe4ef1e66a25a41b610883fdb9f4319f33be18f4cccc70b",
+        "git_blob": "59d60abb726c063dab36706e716eef409a445876"
+      }
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/BACKLOG.json": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/current-a9ab-BACKLOG.json",
+        "bytes": 1616863,
+        "sha256": "8cd0a0545d7d692f976dfd655f80d0431fa2c4ae75d8695f722017d39d23e8f0",
+        "git_blob": "fdba6e6686e6ef44f14a2c7da94a85291b9100e0"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/proposed-a9ab-BACKLOG.json",
+        "bytes": 1617424,
+        "sha256": "3a32a0001e9015ecb882e746dcb901bd5b2d644ec9f63d7d9287235592be23a6",
+        "git_blob": "968d793cb16d77300b8ea99248bb451ac7b27fc1"
+      }
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/work_catalog.json": {
+      "before": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/current-a9ab-work_catalog.json",
+        "bytes": 2688001,
+        "sha256": "c23840e19399e89afb8cbb2093f71223e89365fa7f3df2ab589a8304e3e4b4e7",
+        "git_blob": "1853a74b7663dc6bf2aba6715137570fb8a84d7e"
+      },
+      "after": {
+        "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/proposed-a9ab-work_catalog.json",
+        "bytes": 2688675,
+        "sha256": "3eb0663ab5f7e226b94d0a3fee35c7d7e92dcfa68ba70a26be452d4da18d08da",
+        "git_blob": "9ead2fb095116ab52c459e8468c079da20fe95ba"
+      }
+    }
+  },
+  "handoff_append": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/HANDOFF-append.md",
+    "bytes": 1210,
+    "sha256": "5c1108b2e77fe50c237d83386e38a2dd6f7c4ff2cc272fe55446b8e4f0bcfaae",
+    "git_blob": "f5131a73f1041adab05c2e8512a03278d7c1e445"
+  },
+  "backlog_existing_task": "LIR-02",
+  "catalog_evidence_ordinal": 773,
+  "catalog_evidence_id": "legalir-direct-official-markup-region-20261220",
+  "closed_qualification": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/CLOSED-private-Title10-direct-official-region-d09-v2.json",
+    "bytes": 16484,
+    "sha256": "ef8d68feda630ea3cbbb03cb04b0667141351ebd2df138c6bc76d02c62f0329e",
+    "git_blob": "31927e3e28e8937d4dd4bbabae137b8175b7f765"
+  },
+  "final_junit": {
+    "path": "/home/barberb/lift_coding/workspace/power-loss-recovery-20261216/phase2-direct-official-region-d09-jvY6PU5c/green-v2.xml",
+    "bytes": 3243,
+    "sha256": "b14a8147b9dfdf26d54f8b6709e5167d995d5fa78509dad27a6abea8b07405d2",
+    "git_blob": "7ecdbe342eb618a760edb785174b6c4249bd86e4"
+  },
+  "tests": {
+    "pass": 15,
+    "failure": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "publication_performed_by_this_lane": false,
+  "no_runtime_or_legal_scope_transfer": true
+}
