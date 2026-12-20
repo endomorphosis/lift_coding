@@ -1,0 +1,602 @@
+{
+  "arms": {
+    "envelope": {
+      "full_input_frames": [
+        {
+          "frame_sha256": "f93b4a1bc19cde350211333a63dd0d81e8758584ee7cc9f10294d8e4759769ac",
+          "frame_token_count": 457,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "unit_id": "fixture:rich-mixed-q/unit-1"
+        },
+        {
+          "frame_sha256": "8e03a6e61d869b866049a87f0a1b3536c1b28f62f621be3aabe84bb4072b99f4",
+          "frame_token_count": 468,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "unit_id": "fixture:rich-mixed-q/unit-2"
+        },
+        {
+          "frame_sha256": "36f20011bc9292c682c45331fbe19da21c8a7f8f62c7cb1ef2a3ecda9e789e68",
+          "frame_token_count": 461,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "unit_id": "fixture:rich-mixed-q/unit-3"
+        }
+      ],
+      "generated_byte_and_envelope_diagnostics": [
+        {
+          "body_bytes": 335,
+          "body_sha256": "fdd31203c760e671144bbdd86e2be77aaf7e5493d0c5271fbbdbabdc677e4b0e",
+          "body_tokens_without_eos": 107,
+          "envelope_complete": false,
+          "first_complete_json_key": "argument_roles",
+          "first_envelope_refusal": null,
+          "first_json_key_is_in_envelope": true,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "immediate_eos_abstention": false,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos",
+          "source_text_query_prefix": false,
+          "terminal_eos": false
+        },
+        {
+          "body_bytes": 355,
+          "body_sha256": "6cab5c3303100ec6cf677364e24b4db8222af7a717c0b2099a3d6e21b536ea38",
+          "body_tokens_without_eos": 108,
+          "envelope_complete": false,
+          "first_complete_json_key": "argument_roles",
+          "first_envelope_refusal": null,
+          "first_json_key_is_in_envelope": true,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "immediate_eos_abstention": false,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos",
+          "source_text_query_prefix": false,
+          "terminal_eos": false
+        },
+        {
+          "body_bytes": 355,
+          "body_sha256": "6cab5c3303100ec6cf677364e24b4db8222af7a717c0b2099a3d6e21b536ea38",
+          "body_tokens_without_eos": 108,
+          "envelope_complete": false,
+          "first_complete_json_key": "argument_roles",
+          "first_envelope_refusal": null,
+          "first_json_key_is_in_envelope": true,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "immediate_eos_abstention": false,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos",
+          "source_text_query_prefix": false,
+          "terminal_eos": false
+        }
+      ],
+      "generation_profile": "builtin-llama-json-envelope-kv/v1",
+      "terminal_returncode": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/actual-managed-source-only.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "verified_metrics": {
+        "context_guard_checks": 0,
+        "emitted_tokens": 323,
+        "evaluation_process_cpu_seconds": 63.991110991999996,
+        "evaluation_wall_seconds": 66.69700851803645,
+        "forward_calls": 326,
+        "forward_returns": 326,
+        "full_nine_payload_exact": 0,
+        "outcomes": {
+          "abstained": 0,
+          "complete": 0,
+          "error": 0,
+          "incomplete": 3,
+          "invalid": 0,
+          "unsupported": 0
+        },
+        "owner_wall_seconds": 82.1367677228991,
+        "peak_sampled_rss_bytes": 2302418944,
+        "reports": {
+          "child": {
+            "bytes": 80572,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/experiment-closeout.json",
+            "sha256": "ebf3c70dbc4bb37713d88a3250d61c896212da29564acecb5edeea3377392614"
+          },
+          "evaluation": {
+            "bytes": 65210,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/source_only-evaluation.json",
+            "sha256": "30ac48109ce57e55f6cfd9d38b67e332869b03b7fe70fe1ac19fba9304503bfc"
+          },
+          "generation": {
+            "bytes": 9354,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/source_only-generation.json",
+            "sha256": "2089a4479ea9f75f690f9b26f4572c18a7b84b5b862ef26fe0b537a8f616587f"
+          },
+          "loader": {
+            "bytes": 4362,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/source_only-loader.json",
+            "sha256": "8ec6be257e99a334b873955fcdec20879e4e5002863cd04c446f138b821b287a"
+          },
+          "owner": {
+            "bytes": 38225,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/owner-closeout.json",
+            "sha256": "151f52e96a5e9bf9401890845735a7a63eec2b29d5335fcb290af1a40872e53f"
+          },
+          "request": {
+            "bytes": 74465,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/request.json",
+            "sha256": "1063c8c9bad4992c1df1a580676202c089f1e7fe4ab6d21b556503bf96373de8"
+          }
+        },
+        "row_attribution": "exact_ordered_receipt_join",
+        "row_forward_geometry": [
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "f93b4a1bc19cde350211333a63dd0d81e8758584ee7cc9f10294d8e4759769ac",
+            "frame_token_count": 457,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "physical_decode_calls": 106,
+            "physical_prefill_calls": 2
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "8e03a6e61d869b866049a87f0a1b3536c1b28f62f621be3aabe84bb4072b99f4",
+            "frame_token_count": 468,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "physical_decode_calls": 107,
+            "physical_prefill_calls": 2
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "36f20011bc9292c682c45331fbe19da21c8a7f8f62c7cb1ef2a3ecda9e789e68",
+            "frame_token_count": 461,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "physical_decode_calls": 107,
+            "physical_prefill_calls": 2
+          }
+        ],
+        "rows": [
+          {
+            "emitted_tokens": 107,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 108,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 108,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          }
+        ]
+      }
+    },
+    "typed-records": {
+      "full_input_frames": [
+        {
+          "frame_sha256": "f93b4a1bc19cde350211333a63dd0d81e8758584ee7cc9f10294d8e4759769ac",
+          "frame_token_count": 457,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "unit_id": "fixture:rich-mixed-q/unit-1"
+        },
+        {
+          "frame_sha256": "8e03a6e61d869b866049a87f0a1b3536c1b28f62f621be3aabe84bb4072b99f4",
+          "frame_token_count": 468,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "unit_id": "fixture:rich-mixed-q/unit-2"
+        },
+        {
+          "frame_sha256": "36f20011bc9292c682c45331fbe19da21c8a7f8f62c7cb1ef2a3ecda9e789e68",
+          "frame_token_count": 461,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "unit_id": "fixture:rich-mixed-q/unit-3"
+        }
+      ],
+      "generated_byte_and_envelope_diagnostics": [
+        {
+          "body_bytes": 252,
+          "body_sha256": "e2fe0cabb31012840538dc3e208431ea134a182ae34af1d4ec1f15401824473a",
+          "body_tokens_without_eos": 112,
+          "envelope_complete": false,
+          "first_complete_json_key": "argument_roles",
+          "first_envelope_refusal": null,
+          "first_json_key_is_in_envelope": true,
+          "id": "reviewed:fixture:rich-mixed-q/unit-1",
+          "immediate_eos_abstention": false,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos",
+          "source_text_query_prefix": false,
+          "terminal_eos": false
+        },
+        {
+          "body_bytes": 267,
+          "body_sha256": "c93cd865257deac5e95d37419c82776ae21d06cab84459b81018304baac0965d",
+          "body_tokens_without_eos": 119,
+          "envelope_complete": false,
+          "first_complete_json_key": "argument_roles",
+          "first_envelope_refusal": null,
+          "first_json_key_is_in_envelope": true,
+          "id": "reviewed:fixture:rich-mixed-q/unit-2",
+          "immediate_eos_abstention": false,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos",
+          "source_text_query_prefix": false,
+          "terminal_eos": false
+        },
+        {
+          "body_bytes": 265,
+          "body_sha256": "eea2315f66f4f77cc400d0db275ba588e76cf37780116c968d511c60b47ea5a1",
+          "body_tokens_without_eos": 118,
+          "envelope_complete": false,
+          "first_complete_json_key": "argument_roles",
+          "first_envelope_refusal": null,
+          "first_json_key_is_in_envelope": true,
+          "id": "reviewed:fixture:rich-mixed-q/unit-3",
+          "immediate_eos_abstention": false,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos",
+          "source_text_query_prefix": false,
+          "terminal_eos": false
+        }
+      ],
+      "generation_profile": "builtin-llama-typed-record-envelope-kv/v1",
+      "terminal_returncode": {
+        "bytes": 2,
+        "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/actual-managed-source-only.rc",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "verified_metrics": {
+        "context_guard_checks": 0,
+        "emitted_tokens": 349,
+        "evaluation_process_cpu_seconds": 63.953102624,
+        "evaluation_wall_seconds": 66.27921670302749,
+        "forward_calls": 352,
+        "forward_returns": 352,
+        "full_nine_payload_exact": 0,
+        "outcomes": {
+          "abstained": 0,
+          "complete": 0,
+          "error": 0,
+          "incomplete": 3,
+          "invalid": 0,
+          "unsupported": 0
+        },
+        "owner_wall_seconds": 81.00375828403048,
+        "peak_sampled_rss_bytes": 2299084800,
+        "reports": {
+          "child": {
+            "bytes": 83412,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/experiment-closeout.json",
+            "sha256": "89db29062d137fb43d11ca9e958addc18b565722715e606c48f37383932299f0"
+          },
+          "evaluation": {
+            "bytes": 65195,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/source_only-evaluation.json",
+            "sha256": "b4de4c730162cc18be9b2ee00a8956a3a0a719fff1f70192aaf9963fa09dbc64"
+          },
+          "generation": {
+            "bytes": 9339,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/source_only-generation.json",
+            "sha256": "ea508b93390ad638414a1de74ecaf6d3ce5280fa22a8eff179e26ff92312b1ba"
+          },
+          "loader": {
+            "bytes": 4362,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/source_only-loader.json",
+            "sha256": "8ec6be257e99a334b873955fcdec20879e4e5002863cd04c446f138b821b287a"
+          },
+          "owner": {
+            "bytes": 40804,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/owner-closeout.json",
+            "sha256": "701af720bb312fd3a9050b79dbe56dd6271b796082e304bfa3e728e096898e33"
+          },
+          "request": {
+            "bytes": 74478,
+            "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/request.json",
+            "sha256": "7aebb92d6c2016d031dcfcf05faa1238a7376de07223f418ce3a6cc9836c35a4"
+          }
+        },
+        "row_attribution": "exact_ordered_receipt_join",
+        "row_forward_geometry": [
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "f93b4a1bc19cde350211333a63dd0d81e8758584ee7cc9f10294d8e4759769ac",
+            "frame_token_count": 457,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "physical_decode_calls": 111,
+            "physical_prefill_calls": 2
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "8e03a6e61d869b866049a87f0a1b3536c1b28f62f621be3aabe84bb4072b99f4",
+            "frame_token_count": 468,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "physical_decode_calls": 118,
+            "physical_prefill_calls": 2
+          },
+          {
+            "first_prefill_position": 0,
+            "frame_sha256": "36f20011bc9292c682c45331fbe19da21c8a7f8f62c7cb1ef2a3ecda9e789e68",
+            "frame_token_count": 461,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "physical_decode_calls": 117,
+            "physical_prefill_calls": 2
+          }
+        ],
+        "rows": [
+          {
+            "emitted_tokens": 112,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 119,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          },
+          {
+            "emitted_tokens": 118,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "outcome": "incomplete",
+            "reason": "generation_time_limit_without_eos"
+          }
+        ]
+      }
+    }
+  },
+  "constrained_saved_token_admissibility_verified": true,
+  "generation_profile_is_only_selected_change": true,
+  "independent_statutory_or_heldout_quality_claim": false,
+  "matched_conditioning": "chatml-complete-legal-ir/v1",
+  "matched_full_prompt_token_vectors": true,
+  "matched_same_frozen_checkpoint_source_and_heldouts": true,
+  "prior_managed_verifier": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/llama-bounded-prefill-comparison-inert-JHNj5w/verify-closed-abc-bounded-prefill-v01.py",
+    "sha256": "44a7e3903c2c593e5aeb26604d0a472f1ba14ede149691bc055f07d01c8db384"
+  },
+  "saved_comparator": {
+    "baseline_artifact_sha256": "30ac48109ce57e55f6cfd9d38b67e332869b03b7fe70fe1ac19fba9304503bfc",
+    "cases": [
+      {
+        "baseline": {
+          "emitted_token_count": 107,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        "compared_token_count": 107,
+        "complete_token_sequences_equal": null,
+        "first_token_mismatch": {
+          "baseline_token_id": 311,
+          "typed_record_envelope_token_id": 10305,
+          "zero_based_index": 8
+        },
+        "id": "reviewed:fixture:rich-mixed-q/unit-1",
+        "matching_prefix_token_count": 8,
+        "overlapping_tokens_equal": false,
+        "typed_record_envelope": {
+          "emitted_token_count": 112,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        "unit_id": "fixture:rich-mixed-q/unit-1"
+      },
+      {
+        "baseline": {
+          "emitted_token_count": 108,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        "compared_token_count": 108,
+        "complete_token_sequences_equal": null,
+        "first_token_mismatch": {
+          "baseline_token_id": 1245,
+          "typed_record_envelope_token_id": 10305,
+          "zero_based_index": 8
+        },
+        "id": "reviewed:fixture:rich-mixed-q/unit-2",
+        "matching_prefix_token_count": 8,
+        "overlapping_tokens_equal": false,
+        "typed_record_envelope": {
+          "emitted_token_count": 119,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        "unit_id": "fixture:rich-mixed-q/unit-2"
+      },
+      {
+        "baseline": {
+          "emitted_token_count": 108,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        "compared_token_count": 108,
+        "complete_token_sequences_equal": null,
+        "first_token_mismatch": {
+          "baseline_token_id": 1245,
+          "typed_record_envelope_token_id": 10305,
+          "zero_based_index": 8
+        },
+        "id": "reviewed:fixture:rich-mixed-q/unit-3",
+        "matching_prefix_token_count": 8,
+        "overlapping_tokens_equal": false,
+        "typed_record_envelope": {
+          "emitted_token_count": 118,
+          "outcome": "incomplete",
+          "reason": "generation_time_limit_without_eos"
+        },
+        "unit_id": "fixture:rich-mixed-q/unit-3"
+      }
+    ],
+    "denominator": 3,
+    "generation_profiles": {
+      "baseline": "builtin-llama-json-envelope-kv/v1",
+      "typed_record_envelope": "builtin-llama-typed-record-envelope-kv/v1"
+    },
+    "generation_terminal_eos_observations": {
+      "arm_counts": {
+        "baseline": {
+          "eos_not_reached": 3,
+          "eos_reached": 0,
+          "trace_unavailable": 0
+        },
+        "typed_record_envelope": {
+          "eos_not_reached": 3,
+          "eos_reached": 0,
+          "trace_unavailable": 0
+        }
+      },
+      "cases": [
+        {
+          "eos_reached": {
+            "baseline": false,
+            "typed_record_envelope": false
+          },
+          "id": "reviewed:fixture:rich-mixed-q/unit-1"
+        },
+        {
+          "eos_reached": {
+            "baseline": false,
+            "typed_record_envelope": false
+          },
+          "id": "reviewed:fixture:rich-mixed-q/unit-2"
+        },
+        {
+          "eos_reached": {
+            "baseline": false,
+            "typed_record_envelope": false
+          },
+          "id": "reviewed:fixture:rich-mixed-q/unit-3"
+        }
+      ],
+      "denominator": 3,
+      "pairs": [
+        {
+          "counts": {
+            "both": 0,
+            "left_only": 0,
+            "neither": 3,
+            "right_only": 0,
+            "trace_unavailable": 0
+          },
+          "left": "baseline",
+          "right": "typed_record_envelope"
+        }
+      ],
+      "scope": "saved_terminal_eos_independent_of_payload_outcome"
+    },
+    "matched_tokenized_inputs": true,
+    "paired_trace_count": 3,
+    "proof_authority": false,
+    "reference_population_sha256": "ebd02b5385610b633ae825b8bbf5c6c427c099c0a5edb0dcd970b4dc50012743",
+    "row_phase_observations": {
+      "baseline": {
+        "rows": [
+          {
+            "deadline_phase": "decode",
+            "decode_started": true,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "prefill_tokens": 457,
+            "prompt_tokens": 457
+          },
+          {
+            "deadline_phase": "decode",
+            "decode_started": true,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "prefill_tokens": 468,
+            "prompt_tokens": 468
+          },
+          {
+            "deadline_phase": "decode",
+            "decode_started": true,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "prefill_tokens": 461,
+            "prompt_tokens": 461
+          }
+        ],
+        "schema": "reviewed-bounded-prefill-row-progress/v1"
+      },
+      "denominator": 3,
+      "scope": "saved_bounded_prefill_row_progress",
+      "typed_record_envelope": {
+        "rows": [
+          {
+            "deadline_phase": "decode",
+            "decode_started": true,
+            "id": "reviewed:fixture:rich-mixed-q/unit-1",
+            "prefill_tokens": 457,
+            "prompt_tokens": 457
+          },
+          {
+            "deadline_phase": "decode",
+            "decode_started": true,
+            "id": "reviewed:fixture:rich-mixed-q/unit-2",
+            "prefill_tokens": 468,
+            "prompt_tokens": 468
+          },
+          {
+            "deadline_phase": "decode",
+            "decode_started": true,
+            "id": "reviewed:fixture:rich-mixed-q/unit-3",
+            "prefill_tokens": 461,
+            "prompt_tokens": 461
+          }
+        ],
+        "schema": "reviewed-bounded-prefill-row-progress/v1"
+      }
+    },
+    "schema": "reviewed-llama-typed-record-envelope-token-comparison/v1",
+    "semantic_scoring_performed": false,
+    "typed_record_envelope_artifact_sha256": "b4de4c730162cc18be9b2ee00a8956a3a0a719fff1f70192aaf9963fa09dbc64"
+  },
+  "schema": "actual-matched-reviewed-llama-typed-record-envelope/v1",
+  "selection": {
+    "bytes": 2582,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/exact-matched-profile-requests.json",
+    "sha256": "1c69ad9462ef698c3b7621a60016d8e256cdeaf2b876f5ae96cb4e772d1a5009"
+  },
+  "source_epoch": {
+    "bytes": 1514,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/receiving-epoch.json",
+    "sha256": "cf098108c8a628be418fcc996f634e0fad6539fa80bb4525d9516d753ecfcbd4"
+  },
+  "tokenizer": {
+    "bytes": 2104556,
+    "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/vendor-import/tokenizer.json",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "tokenizers_version": "0.23.3",
+  "vendor_import": {
+    "checkpoint_source_commit": "9f94558fef18921b7a2371f04ed6b26d9b615c6c",
+    "forward_count_before_comparison": 0,
+    "historical_vendor_pair": {
+      "bytes": 3329,
+      "path": "/home/barberb/codex-recovery/2026-12-16/smollm-pair-81ec6fb0-data-yfbf9sjS/pair-v03-reserved/prepared-pair.json",
+      "sha256": "df55e2daa9893adbe1402679ef25dbdbc5aa9447ba44dcef25efbdd2c78c3c4e"
+    },
+    "import_observation": {
+      "bytes": 147848,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/vendor-import/child-observation.json",
+      "sha256": "5aa251dfd51e1cf76dcf962d27b5d48b580500550cab4ba7894181d733e855ad"
+    },
+    "import_owner": {
+      "bytes": 6576,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/vendor-import/owner-closeout.json",
+      "sha256": "856096fe641eaf177e2eb0977b1218c0484bf3b9aa953a25643c8ef84164bf6d"
+    },
+    "optimizer_steps": 0,
+    "pair": {
+      "bytes": 3305,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/vendor-import/prepared-pair.json",
+      "sha256": "ed836d3369180f019d84c70513403efa1f14e5ee6414fdc8430395e902d83a15"
+    },
+    "shared_vendor_receipt": {
+      "bytes": 3297,
+      "path": "/home/barberb/lift_coding/external/ipfs_datasets/workspace/test-logs/federal-corpus-audits/legal-ir-peer-revision-reconciliation-20261109-v01/legal-Smollm-assets-v01/attempt/asset-receipt.json",
+      "sha256": "330fea1cffadfcc0ab0c683695d6216211256dddcac78851b759e5f93734e036"
+    },
+    "source_role_count": 233
+  }
+}

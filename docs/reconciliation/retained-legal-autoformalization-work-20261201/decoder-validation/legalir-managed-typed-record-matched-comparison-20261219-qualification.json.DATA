@@ -1,0 +1,63 @@
+{
+  "attachments": {
+    "envelope-generated-token-rows.json": {
+      "bytes": 9354,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/source_only-generation.json",
+      "sha256": "2089a4479ea9f75f690f9b26f4572c18a7b84b5b862ef26fe0b537a8f616587f"
+    },
+    "envelope-owner-closeout.json": {
+      "bytes": 38225,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/envelope/source_only/owner-closeout.json",
+      "sha256": "151f52e96a5e9bf9401890845735a7a63eec2b29d5335fcb290af1a40872e53f"
+    },
+    "typed-records-generated-token-rows.json": {
+      "bytes": 9339,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/source_only-generation.json",
+      "sha256": "ea508b93390ad638414a1de74ecaf6d3ce5280fa22a8eff179e26ff92312b1ba"
+    },
+    "typed-records-owner-closeout.json": {
+      "bytes": 40804,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/comparison/typed-records/source_only/owner-closeout.json",
+      "sha256": "701af720bb312fd3a9050b79dbe56dd6271b796082e304bfa3e728e096898e33"
+    },
+    "verified-matched-comparison.json": {
+      "bytes": 24134,
+      "path": "/home/barberb/codex-recovery/2026-12-16/typed-record-managed-matched-zR18k6/actual-managed-typed-record-envelope-comparison.json",
+      "sha256": "57fe4935909b6ace07a14fc74b31d7597351d4041aa6ff674485e841fb185b5c"
+    }
+  },
+  "base": "d09e4921b9d0ca95ec71532f8c76e03a39bc8865",
+  "exact_changed_code_and_tests": {},
+  "independent_statutory_admission": false,
+  "new_checkpoint_training_or_physical_statutory_replay_performed": false,
+  "qualified_source_role_counts": {
+    "Matched original and typed-record envelope for three source-only fictional held-out inputs": 0
+  },
+  "schema": "legalir-managed-typed-record-matched-comparison/v1",
+  "units": [
+    "Matched original and typed-record envelope for three source-only fictional held-out inputs"
+  ],
+  "verified_tests": {
+    "Matched original and typed-record envelope for three source-only fictional held-out inputs": {
+      "equal_full_prompt_token_vectors": true,
+      "fictional_scope": true,
+      "matched_fixed_panel": {
+        "envelope": {
+          "emitted_body_tokens": 323,
+          "eos_rows": 0,
+          "evaluation_cpu_seconds": 63.991110991999996,
+          "exact_complete_payloads": 0,
+          "incomplete_rows": 3
+        },
+        "typed-records": {
+          "emitted_body_tokens": 349,
+          "eos_rows": 0,
+          "evaluation_cpu_seconds": 63.953102624,
+          "exact_complete_payloads": 0,
+          "incomplete_rows": 3
+        }
+      },
+      "trained_weights": false
+    }
+  }
+}
