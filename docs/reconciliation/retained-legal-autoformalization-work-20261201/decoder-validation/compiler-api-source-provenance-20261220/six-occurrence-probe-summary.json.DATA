@@ -1,0 +1,119 @@
+{
+  "baseline": "7f9db14dde9c62d0128e42bfdabe9445d573de4f",
+  "checked_observer": {
+    "git_blob": "5b7b27b85f675432455bcb31e5fe7a86a8c5223a",
+    "repo_path": "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py",
+    "single_parent_body_witness_consumer_line": 4902
+  },
+  "diagnostic_only_patch": {
+    "bytes": 3800,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/diagnostic-only.patch.DATA",
+    "sha256": "5e0bb9050f9a04fc857b30bf53919f3a8bde24c5f63aaa0f738dd2b6dd33007a"
+  },
+  "errors": 0,
+  "exact_role_pins": {
+    "bytes": 125554,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/exact-executed-roles-and-diagnostic-pins.json",
+    "sha256": "cd0c4000bf20b3371e2083f77543cacf8a47f58d8f7f14d7a5a0e8b2f54b7b2e"
+  },
+  "exit": {
+    "bytes": 2,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/observed-refusal/exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "failed": 1,
+  "guard": {
+    "message": "nested realization requires two distinct definitions and two distinct uses",
+    "repo_path": "ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py",
+    "selector_line": 1910
+  },
+  "junit": {
+    "bytes": 6823,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/observed-refusal/result.xml",
+    "sha256": "89ecbd03ffa75f1a2708d4eb8de903e098cd99e58625ba31642179c06ec84102"
+  },
+  "log": {
+    "bytes": 6296,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/observed-refusal/log",
+    "sha256": "de5be57afff7848d213f8cd91e12839cb61a0ff2dd8ef94c5389e43863014801"
+  },
+  "measured_path": [
+    "signed fictional V3 admission",
+    "exact signed source-bound V4 graph with two governing parents",
+    "V4 preservation of all six occurrences in declaration order",
+    "V2 realization refusal before realization project output"
+  ],
+  "model_execution": false,
+  "native_execution": false,
+  "new_public_artifact": false,
+  "original_test_prefix_exact": true,
+  "outcome": [
+    {
+      "id": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3::test_original_official_context_matches_all_typed_definition_parents[partial-governing-context]",
+      "outcome": "pass"
+    },
+    {
+      "id": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3::test_original_official_context_matches_all_typed_definition_parents[complete-governing-context]",
+      "outcome": "pass"
+    },
+    {
+      "id": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3::test_direct_official_nested_realization_binds_both_definitions",
+      "outcome": "pass"
+    },
+    {
+      "id": "tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3::test_direct_official_multiple_governing_parents_reach_realization",
+      "outcome": "failure"
+    }
+  ],
+  "owner": {
+    "executed": {
+      "bytes": 257461,
+      "git_blob": "5a42b9645be7f362804768a0452ce369730e44bd",
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/source/ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py",
+      "sha256": "7877962c4b58adc123953aaed08e10feb01ca4b3294c1b4d8f39ecc0c433ac81"
+    },
+    "mode": "100644",
+    "published": {
+      "bytes": 257461,
+      "git_blob": "5a42b9645be7f362804768a0452ce369730e44bd",
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/before/ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py",
+      "sha256": "7877962c4b58adc123953aaed08e10feb01ca4b3294c1b4d8f39ecc0c433ac81"
+    }
+  },
+  "owner_profile": "nested-multi-use-whole-norm-definition-expansion/v1",
+  "passed": 3,
+  "production_patched": false,
+  "pushed": false,
+  "schema": "reviewed-multiple-governing-parents-profile-boundary/v1",
+  "skipped": 0,
+  "source_operation": false,
+  "source_role_observations": {
+    "bytes": 8322,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/six-occurrence-realization-role-execution-observations.txt",
+    "sha256": "3d315a4b2a6c5f9fb366fe8d32857b04155bc2572fb08f0c6f690af5e2e9e7f5"
+  },
+  "status": "measured-existing-profile-refusal",
+  "successor_contract": {
+    "bytes": 2230,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/minimal-successor-contract.md",
+    "sha256": "45519ab3f734a169c331e8933806c17bf214fdc89f383c883b7d408ba653effc"
+  },
+  "terminal_returncode": 1,
+  "test": {
+    "executed": {
+      "bytes": 201860,
+      "git_blob": "62d3ef843b173b707509a6a390175b9f46d1484f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/source/tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+      "sha256": "6a2db18095966fff8de65cfc18c554f3395772cc8e5b7d6f7746d0c0b402b050"
+    },
+    "mode": "100644",
+    "published": {
+      "bytes": 198473,
+      "git_blob": "2756164144db1eae337013681c2c8c6c22e01cee",
+      "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-multiple-governing-parents-v4e4jhO9/before/tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+      "sha256": "6f831319cd85e34cf38a0976374e04ec17a75aeaa8aa4732894cf406204c473f"
+    }
+  },
+  "verified_governing_parent_edges": 2,
+  "verified_occurrences": 6
+}

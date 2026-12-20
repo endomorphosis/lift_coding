@@ -1,0 +1,11 @@
+# Source-bound realization with multiple governing parents
+
+The existing nested profile carries one `selection.governing_definition` and one `selection.governing_edge`. Its realization stage accepts two definition units and two normative units. The Lean text assembly selects one governing module and derives one expanded dependent definition. The checked-occurrence reader assigns exact definition-body declarations using two fixed names. Those fields describe the existing one-parent result and should keep their current meaning.
+
+A successor in the existing realization owner needs the following bindings.
+
+1. An explicit, versioned selection that binds the complete ordered definition dependency graph to the V4 reviewed graph and source-bound admission. Each entry carries the existing definition unit, source occurrence, typed AST and graph record identities. Each edge carries its original typed paths and reviewed source-use witness. Reject missing or duplicate edges, cycles and ambiguous governing selections before building a project.
+2. A deterministic topological application order over definition bodies, followed by the existing ordered normative applications. For each step, replay the selected paths against the correct input AST, bind its exact governing witness, retain the intermediate AST and argument-role commitments, and feed that checked intermediate result to the next step. Keep each norm tied to its original occurrence and to every original definition premise used transitively.
+3. A checked-artifact version with one exact definition-body witness for each definition occurrence. Bind theorem identities to typed unit and occurrence metadata in the existing manifest, so replay can assign every checked declaration and compiled file exactly once. Preserve conditional hypotheses and zero proof, release, and training authority at preparation and observation.
+
+The existing signed six-occurrence fixture supplies the first case for this contract. Its dependent definition uses two separately selected parent occurrences and its three normative uses each retain their original source identities. Keep the existing four-occurrence direct-source and multi-use results as unchanged compatibility controls.
