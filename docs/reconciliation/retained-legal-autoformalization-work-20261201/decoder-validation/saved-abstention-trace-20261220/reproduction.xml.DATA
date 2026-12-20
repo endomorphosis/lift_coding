@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="7" time="0.883" timestamp="2026-12-20T03:50:41.043299+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_summarize_legal_decoder_comparison" name="test_frozen_comparison_replays_abstention_reason_against_terminal_tokens[length-limit-after-eos]" time="0.049"><failure message="Failed: DID NOT RAISE ValueError">saved_comparison = PosixPath('/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red-v03-tmp/test_frozen_comparison_replays0/run')
+reason = 'generation_length_limit', trace = 'rejected_eos', accepted = False
+
+    @pytest.mark.parametrize(("reason", "trace", "accepted"), [
+        pytest.param("generation_length_limit", "rejected_eos", False, id="length-limit-after-eos"),
+        pytest.param("generation_length_limit", "interior_eos", False, id="length-limit-with-interior-eos"),
+        pytest.param("generated_ir_rejected", "unterminated", False, id="rejection-before-eos"),
+        pytest.param("generated_ir_rejected", "interior_and_terminal_eos", False, id="rejection-with-interior-eos"),
+        pytest.param("generation_length_limit", "unterminated", True, id="observed-length-limit"),
+        pytest.param("generated_ir_rejected", "rejected_eos", True, id="observed-eos-rejection"),
+        pytest.param("generated_ir_rejected", "unrecorded", True, id="hybrid-rejection-trace-unavailable"),
+    ])
+    def test_frozen_comparison_replays_abstention_reason_against_terminal_tokens(
+            saved_comparison, reason, trace, accepted):
+        name, panel = ("source_ce-13" if trace == "unrecorded" else "existing_latent"), "heldout"
+        path = saved_comparison / name / f"{panel}.json"
+        report = _read(path)
+        generation = report["generation"]
+        predictions = generation["rows"]
+        row = predictions[0]
+        if trace != "unrecorded":
+            bos, eos = legal_formula_codec.TARGET_BOS, legal_formula_codec.TARGET_EOS
+            complete = row["generated_token_ids"]
+            assert complete[-1] == eos and eos not in complete[:-1]
+            row["generated_token_ids"] = {
+                "rejected_eos": [bos, eos],
+                "interior_eos": [bos, eos, complete[1]],
+                "interior_and_terminal_eos": [bos, eos, complete[1], eos],
+                "unterminated": complete[:-1],
+            }[trace]
+        else:
+            assert "generated_token_ids" not in row
+        row.update(status="abstained", canonical_ir=None, reason=reason)
+        generation["reports"][0].update(rows=deepcopy(predictions), status="abstained", decoded_count=0)
+        corpus = _read(saved_comparison.parent / "prepared/corpus.json")["splits"][panel]
+        report["metrics"] = producer.score(predictions, corpus, corpus)
+        _write(path, report)
+        summary_path = saved_comparison / "summary.json"
+        summary = _read(summary_path)
+        entry = next(entry for entry in summary["runs"] if entry["name"] == name)
+        entry["scores"][panel] = {key: value for key, value in report["metrics"].items() if key != "rows"}
+        _write(summary_path, summary)
+    
+        # Historical rows with an unavailable terminal contract remain readable.
+        comparison._validate_saved_token_traces([row], codec=None, require_decoded_tokens=False)
+        if not accepted:
+&gt;           with pytest.raises(ValueError, match="saved abstention reason differs from terminal tokens"):
+E           Failed: DID NOT RAISE ValueError
+
+tests/unit/optimizers/logic_theorem_optimizer/test_summarize_legal_decoder_comparison.py:1316: Failed</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_summarize_legal_decoder_comparison" name="test_frozen_comparison_replays_abstention_reason_against_terminal_tokens[length-limit-with-interior-eos]" time="0.055"><failure message="Failed: DID NOT RAISE ValueError">saved_comparison = PosixPath('/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red-v03-tmp/test_frozen_comparison_replays1/run')
+reason = 'generation_length_limit', trace = 'interior_eos', accepted = False
+
+    @pytest.mark.parametrize(("reason", "trace", "accepted"), [
+        pytest.param("generation_length_limit", "rejected_eos", False, id="length-limit-after-eos"),
+        pytest.param("generation_length_limit", "interior_eos", False, id="length-limit-with-interior-eos"),
+        pytest.param("generated_ir_rejected", "unterminated", False, id="rejection-before-eos"),
+        pytest.param("generated_ir_rejected", "interior_and_terminal_eos", False, id="rejection-with-interior-eos"),
+        pytest.param("generation_length_limit", "unterminated", True, id="observed-length-limit"),
+        pytest.param("generated_ir_rejected", "rejected_eos", True, id="observed-eos-rejection"),
+        pytest.param("generated_ir_rejected", "unrecorded", True, id="hybrid-rejection-trace-unavailable"),
+    ])
+    def test_frozen_comparison_replays_abstention_reason_against_terminal_tokens(
+            saved_comparison, reason, trace, accepted):
+        name, panel = ("source_ce-13" if trace == "unrecorded" else "existing_latent"), "heldout"
+        path = saved_comparison / name / f"{panel}.json"
+        report = _read(path)
+        generation = report["generation"]
+        predictions = generation["rows"]
+        row = predictions[0]
+        if trace != "unrecorded":
+            bos, eos = legal_formula_codec.TARGET_BOS, legal_formula_codec.TARGET_EOS
+            complete = row["generated_token_ids"]
+            assert complete[-1] == eos and eos not in complete[:-1]
+            row["generated_token_ids"] = {
+                "rejected_eos": [bos, eos],
+                "interior_eos": [bos, eos, complete[1]],
+                "interior_and_terminal_eos": [bos, eos, complete[1], eos],
+                "unterminated": complete[:-1],
+            }[trace]
+        else:
+            assert "generated_token_ids" not in row
+        row.update(status="abstained", canonical_ir=None, reason=reason)
+        generation["reports"][0].update(rows=deepcopy(predictions), status="abstained", decoded_count=0)
+        corpus = _read(saved_comparison.parent / "prepared/corpus.json")["splits"][panel]
+        report["metrics"] = producer.score(predictions, corpus, corpus)
+        _write(path, report)
+        summary_path = saved_comparison / "summary.json"
+        summary = _read(summary_path)
+        entry = next(entry for entry in summary["runs"] if entry["name"] == name)
+        entry["scores"][panel] = {key: value for key, value in report["metrics"].items() if key != "rows"}
+        _write(summary_path, summary)
+    
+        # Historical rows with an unavailable terminal contract remain readable.
+        comparison._validate_saved_token_traces([row], codec=None, require_decoded_tokens=False)
+        if not accepted:
+&gt;           with pytest.raises(ValueError, match="saved abstention reason differs from terminal tokens"):
+E           Failed: DID NOT RAISE ValueError
+
+tests/unit/optimizers/logic_theorem_optimizer/test_summarize_legal_decoder_comparison.py:1316: Failed</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_summarize_legal_decoder_comparison" name="test_frozen_comparison_replays_abstention_reason_against_terminal_tokens[rejection-before-eos]" time="0.045"><failure message="Failed: DID NOT RAISE ValueError">saved_comparison = PosixPath('/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red-v03-tmp/test_frozen_comparison_replays2/run')
+reason = 'generated_ir_rejected', trace = 'unterminated', accepted = False
+
+    @pytest.mark.parametrize(("reason", "trace", "accepted"), [
+        pytest.param("generation_length_limit", "rejected_eos", False, id="length-limit-after-eos"),
+        pytest.param("generation_length_limit", "interior_eos", False, id="length-limit-with-interior-eos"),
+        pytest.param("generated_ir_rejected", "unterminated", False, id="rejection-before-eos"),
+        pytest.param("generated_ir_rejected", "interior_and_terminal_eos", False, id="rejection-with-interior-eos"),
+        pytest.param("generation_length_limit", "unterminated", True, id="observed-length-limit"),
+        pytest.param("generated_ir_rejected", "rejected_eos", True, id="observed-eos-rejection"),
+        pytest.param("generated_ir_rejected", "unrecorded", True, id="hybrid-rejection-trace-unavailable"),
+    ])
+    def test_frozen_comparison_replays_abstention_reason_against_terminal_tokens(
+            saved_comparison, reason, trace, accepted):
+        name, panel = ("source_ce-13" if trace == "unrecorded" else "existing_latent"), "heldout"
+        path = saved_comparison / name / f"{panel}.json"
+        report = _read(path)
+        generation = report["generation"]
+        predictions = generation["rows"]
+        row = predictions[0]
+        if trace != "unrecorded":
+            bos, eos = legal_formula_codec.TARGET_BOS, legal_formula_codec.TARGET_EOS
+            complete = row["generated_token_ids"]
+            assert complete[-1] == eos and eos not in complete[:-1]
+            row["generated_token_ids"] = {
+                "rejected_eos": [bos, eos],
+                "interior_eos": [bos, eos, complete[1]],
+                "interior_and_terminal_eos": [bos, eos, complete[1], eos],
+                "unterminated": complete[:-1],
+            }[trace]
+        else:
+            assert "generated_token_ids" not in row
+        row.update(status="abstained", canonical_ir=None, reason=reason)
+        generation["reports"][0].update(rows=deepcopy(predictions), status="abstained", decoded_count=0)
+        corpus = _read(saved_comparison.parent / "prepared/corpus.json")["splits"][panel]
+        report["metrics"] = producer.score(predictions, corpus, corpus)
+        _write(path, report)
+        summary_path = saved_comparison / "summary.json"
+        summary = _read(summary_path)
+        entry = next(entry for entry in summary["runs"] if entry["name"] == name)
+        entry["scores"][panel] = {key: value for key, value in report["metrics"].items() if key != "rows"}
+        _write(summary_path, summary)
+    
+        # Historical rows with an unavailable terminal contract remain readable.
+        comparison._validate_saved_token_traces([row], codec=None, require_decoded_tokens=False)
+        if not accepted:
+&gt;           with pytest.raises(ValueError, match="saved abstention reason differs from terminal tokens"):
+E           Failed: DID NOT RAISE ValueError
+
+tests/unit/optimizers/logic_theorem_optimizer/test_summarize_legal_decoder_comparison.py:1316: Failed</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_summarize_legal_decoder_comparison" name="test_frozen_comparison_replays_abstention_reason_against_terminal_tokens[rejection-with-interior-eos]" time="0.045"><failure message="Failed: DID NOT RAISE ValueError">saved_comparison = PosixPath('/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red-v03-tmp/test_frozen_comparison_replays3/run')
+reason = 'generated_ir_rejected', trace = 'interior_and_terminal_eos'
+accepted = False
+
+    @pytest.mark.parametrize(("reason", "trace", "accepted"), [
+        pytest.param("generation_length_limit", "rejected_eos", False, id="length-limit-after-eos"),
+        pytest.param("generation_length_limit", "interior_eos", False, id="length-limit-with-interior-eos"),
+        pytest.param("generated_ir_rejected", "unterminated", False, id="rejection-before-eos"),
+        pytest.param("generated_ir_rejected", "interior_and_terminal_eos", False, id="rejection-with-interior-eos"),
+        pytest.param("generation_length_limit", "unterminated", True, id="observed-length-limit"),
+        pytest.param("generated_ir_rejected", "rejected_eos", True, id="observed-eos-rejection"),
+        pytest.param("generated_ir_rejected", "unrecorded", True, id="hybrid-rejection-trace-unavailable"),
+    ])
+    def test_frozen_comparison_replays_abstention_reason_against_terminal_tokens(
+            saved_comparison, reason, trace, accepted):
+        name, panel = ("source_ce-13" if trace == "unrecorded" else "existing_latent"), "heldout"
+        path = saved_comparison / name / f"{panel}.json"
+        report = _read(path)
+        generation = report["generation"]
+        predictions = generation["rows"]
+        row = predictions[0]
+        if trace != "unrecorded":
+            bos, eos = legal_formula_codec.TARGET_BOS, legal_formula_codec.TARGET_EOS
+            complete = row["generated_token_ids"]
+            assert complete[-1] == eos and eos not in complete[:-1]
+            row["generated_token_ids"] = {
+                "rejected_eos": [bos, eos],
+                "interior_eos": [bos, eos, complete[1]],
+                "interior_and_terminal_eos": [bos, eos, complete[1], eos],
+                "unterminated": complete[:-1],
+            }[trace]
+        else:
+            assert "generated_token_ids" not in row
+        row.update(status="abstained", canonical_ir=None, reason=reason)
+        generation["reports"][0].update(rows=deepcopy(predictions), status="abstained", decoded_count=0)
+        corpus = _read(saved_comparison.parent / "prepared/corpus.json")["splits"][panel]
+        report["metrics"] = producer.score(predictions, corpus, corpus)
+        _write(path, report)
+        summary_path = saved_comparison / "summary.json"
+        summary = _read(summary_path)
+        entry = next(entry for entry in summary["runs"] if entry["name"] == name)
+        entry["scores"][panel] = {key: value for key, value in report["metrics"].items() if key != "rows"}
+        _write(summary_path, summary)
+    
+        # Historical rows with an unavailable terminal contract remain readable.
+        comparison._validate_saved_token_traces([row], codec=None, require_decoded_tokens=False)
+        if not accepted:
+&gt;           with pytest.raises(ValueError, match="saved abstention reason differs from terminal tokens"):
+E           Failed: DID NOT RAISE ValueError
+
+tests/unit/optimizers/logic_theorem_optimizer/test_summarize_legal_decoder_comparison.py:1316: Failed</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_summarize_legal_decoder_comparison" name="test_frozen_comparison_replays_abstention_reason_against_terminal_tokens[observed-length-limit]" time="0.046" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_summarize_legal_decoder_comparison" name="test_frozen_comparison_replays_abstention_reason_against_terminal_tokens[observed-eos-rejection]" time="0.046" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_summarize_legal_decoder_comparison" name="test_frozen_comparison_replays_abstention_reason_against_terminal_tokens[hybrid-rejection-trace-unavailable]" time="0.046" /></testsuite></testsuites>

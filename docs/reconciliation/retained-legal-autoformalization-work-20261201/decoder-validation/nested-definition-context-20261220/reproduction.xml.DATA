@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="16.289" timestamp="2026-12-20T03:52:09.592422+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3" name="test_official_nested_definition_resolution_matches_typed_parent[exact-parent]" time="8.115" /><testcase classname="tests.unit.logic.autoformal.test_legal_reviewed_norm_admission_v3" name="test_official_nested_definition_resolution_matches_typed_parent[unrelated-occurrence]" time="7.438"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">sibling = &lt;module 'ipfs_datasets_py.logic.autoformal.legal_reviewed_norm_admission_v3' from '/home/barberb/codex-recovery/2026-1...-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_reviewed_norm_admission_v3.py'&gt;
+mixed_case = {'declaration': {'assumptions': [], 'component_id': 'fixture:reviewed-mixed-act-v1', 'cross_references': [], 'declared...', 'fixture:mixed-act-v1/unit-2:source': 'aa6365f8406e370fb8ec1aac0534dfd20d29576f4b4a9b1627a7ebe0689740b3', ...}, ...}
+matching = False
+
+    @pytest.mark.parametrize("matching", [True, False], ids=["exact-parent", "unrelated-occurrence"])
+    def test_official_nested_definition_resolution_matches_typed_parent(sibling, mixed_case, matching):
+        from ipfs_datasets_py.logic.autoformal import corpus_source_bindings as bindings
+    
+        dependent, parent = _official_two_governing_definitions(sibling, mixed_case)
+        parent_cid = parent["occurrence"]["record_cid"]
+        unrelated = next(unit for unit in mixed_case["declaration"]["units"] if unit["kind"] == "norm")
+        resolved_cid = parent_cid if matching else unrelated["occurrence"]["record_cid"]
+        inputs = _build_official_bound_mixed_case(
+            mixed_case, include_all_definition_context=True, nested_definition_occurrence=resolved_cid,
+        )
+        source_group = inputs["binding_report"]["records"][0]
+        assert source_group["structured_source_binding_declared_under_selected_profile"] is True
+        assert source_group["binding_declaration_record"]["choice"]["resolved_context_ref"]["record_cid"] == (
+            inputs["unit_bindings"][0]["context_declaration"]["record_cid"])
+        assert_signatures_valid(mixed_case)
+        admission = assess(sibling, mixed_case)
+        assert admission["semantic_use_eligible"] is admission["fixture_only"] is True
+        assert admission["training_mask"] == admission["evaluation_gold_mask"] == 0
+        definition = next(unit for unit in admission["units"] if unit["unit_id"] == dependent["unit_id"])
+        typed_parents = {use["definition_unit_id"] for use in definition["canonical_ir"]["definition_uses"]
+                         if use["use_unit_id"] == dependent["unit_id"]}
+        assert typed_parents == {parent["unit_id"]}
+    
+        if not matching:
+&gt;           with pytest.raises(ValueError, match="governing definition context differs from selected typed definition occurrences"):
+E           Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py:3229: Failed</failure></testcase></testsuite></testsuites>

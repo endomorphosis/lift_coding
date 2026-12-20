@@ -1,0 +1,42 @@
+{
+  "authority": "existing live scheduler and CUDA budget",
+  "fixture_and_code_comparison_sha256": "d42d8d913b9cd8ffa4e88d980eb6bfd737ac3645f905f99894bcb76b3905563d",
+  "host_headroom_is_advisory": true,
+  "observed_utc": "2026-12-20T03:53:41.002520+00:00",
+  "passed": true,
+  "samples": [
+    {
+      "free_kib": 5367020,
+      "second": 1215993.032492181
+    },
+    {
+      "free_kib": 5380848,
+      "second": 1215994.032823673
+    },
+    {
+      "free_kib": 5421608,
+      "second": 1215995.03360082
+    },
+    {
+      "free_kib": 5379748,
+      "second": 1215996.033837394
+    },
+    {
+      "free_kib": 5387292,
+      "second": 1215997.034164399
+    },
+    {
+      "free_kib": 5392588,
+      "second": 1215998.034997907
+    },
+    {
+      "free_kib": 5361296,
+      "second": 1215999.035471998
+    },
+    {
+      "free_kib": 5378632,
+      "second": 1216000.036348574
+    }
+  ],
+  "threshold_kib": 5242880
+}

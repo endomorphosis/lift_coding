@@ -1,0 +1,25 @@
+reviewed evaluation worker failed: TrainingJobValidationError: reviewed decoder exact-resume identities differ
+Traceback (most recent call last):
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py", line 645, in <module>
+    reviewed_exit = _reviewed_evaluation_main(sys.argv[2:])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py", line 634, in _reviewed_evaluation_main
+    _execute_reviewed_evaluation_request(reference, parent_client=client, cuda_budget=budget,
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py", line 2696, in _execute_reviewed_evaluation_request
+    return _execute_bound_evaluation_request(reference, request_raw, request,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py", line 2990, in _execute_bound_evaluation_request
+    runtime, load_receipt = worker.load_local_reviewed_source_bound_decoder_runtime_v5(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py", line 6303, in load_local_reviewed_source_bound_decoder_runtime_v5
+    return _load_local_reviewed_decoder_runtime(registry=registry, current_admission_provider=current_admission_provider,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py", line 6776, in _load_local_reviewed_decoder_runtime
+    prepared_sha256, prepared, progress, _ = replay_source_bound(tokenizer)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py", line 6704, in replay_source_bound
+    progress = _reviewed_exact_resume_parent(_source_bound_job, parent, binding,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_training_worker.py", line 1280, in _reviewed_exact_resume_parent
+    raise TrainingJobValidationError("reviewed decoder exact-resume identities differ")
+ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_training_worker.TrainingJobValidationError: reviewed decoder exact-resume identities differ

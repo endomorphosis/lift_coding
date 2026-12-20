@@ -1,0 +1,42 @@
+{
+  "after_lifecycle_roles": {
+    "ipfs_datasets_py/logic/autoformal/paired_span_census.py": "d6d14e652a79140f81156d0cbfbf3644441dc9780d3e2407e08905403f555bdb",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py": "6e2df07039fc5781bb5d1e58ba4c238faf8bc59eb4d95b34cccb09b42ebc4197",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py": "d0ce00c5a54ad73828a862a13b27d708fd18321e796f3788ca87bbcdf9da3b55",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_invocation_worker.py": "ccf8c9b0390a8f0179a63f95260682d9fcbcd1b0b0e174a40d0260f28677e3bb",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_resources.py": "4c08864b82ac8d0d9d55db1fbabe5da9db494562b5b4ba07222d469e2fe06720",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": "f355471d523cff7f998b139b000d31844e80249595624396e4ef3d51fb9649e9",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/existing_resource_scheduler.py": "b2b8022a1d1a10676fd809862ff1db069387c0619cadcb6731e37345e0a20114",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": "80b92151509d2c6a123266ec5f6dc4e4a690115c210c4fdf28659e0b0ff804d7",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": "f3bf63cc4523c2791adfb85edd61d66febaf922d7c5a861c9e8266354c1f140c",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py": "7a0dac2d13b4be7775e278054e1a57808f5629d3c58952164b91514e6e2ae2d3",
+    "scripts/ops/legal_ir/run_incremental_autoencoders.py": "3f991e0d3788a784faa06d8db01fd4611366d37d2d27f07c7c8fe06408c267bb"
+  },
+  "before_lifecycle_roles": {
+    "ipfs_datasets_py/logic/autoformal/paired_span_census.py": "d6d14e652a79140f81156d0cbfbf3644441dc9780d3e2407e08905403f555bdb",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py": "1ee679cbe91cb273d7bb56ee1e3593f9222c8842d0b77d3b505678fa4b8e991d",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py": "d0ce00c5a54ad73828a862a13b27d708fd18321e796f3788ca87bbcdf9da3b55",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_invocation_worker.py": "ccf8c9b0390a8f0179a63f95260682d9fcbcd1b0b0e174a40d0260f28677e3bb",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_resources.py": "4c08864b82ac8d0d9d55db1fbabe5da9db494562b5b4ba07222d469e2fe06720",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py": "334f786ff9f6b476b83b2e64b501da1ef48aa22b16276454073c3170b0a88750",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/existing_resource_scheduler.py": "b2b8022a1d1a10676fd809862ff1db069387c0619cadcb6731e37345e0a20114",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py": "80b92151509d2c6a123266ec5f6dc4e4a690115c210c4fdf28659e0b0ff804d7",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py": "f3bf63cc4523c2791adfb85edd61d66febaf922d7c5a861c9e8266354c1f140c",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py": "7a0dac2d13b4be7775e278054e1a57808f5629d3c58952164b91514e6e2ae2d3",
+    "scripts/ops/legal_ir/run_incremental_autoencoders.py": "3f991e0d3788a784faa06d8db01fd4611366d37d2d27f07c7c8fe06408c267bb"
+  },
+  "current_main_worker_hardware_qualification": false,
+  "fit": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/qualified-fit-portable-v2/actual-v5-cuda-worker.json",
+  "previous_exact_request": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/actual-cuda-aIymSS5x/reviewed-evaluation-request.json",
+  "previous_terminal_summary_sha256": "e9d2431a7dc2a2d8a29e25c8c2b7edfabc8a4d35dd878fcbf92febef8261fa63",
+  "qualification_source_epoch": "frozen-3ca3-worker",
+  "resource_limits_same": true,
+  "run_selected": false,
+  "runner": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/run_compact_v12_packed_capacity_pinned.py",
+  "selected_code_delta": [
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py",
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_inference.py"
+  ],
+  "target_capacity": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/full-typed-target-token-capacity.json",
+  "train_heldout_join": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/exact-current-train-independent-query/current-fitted-train-and-heldout.json"
+}

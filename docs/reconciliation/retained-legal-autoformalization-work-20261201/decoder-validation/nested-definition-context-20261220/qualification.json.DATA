@@ -1,0 +1,1081 @@
+{
+  "base": {
+    "commit": "66d1a8d0a80a17cf202639c9254e10e702c15c8e",
+    "tree": "7e191414c6ae3812b2b0b2c367a29e759a4f14d6"
+  },
+  "baseline": {
+    "cases": [
+      {
+        "case": "test_official_nested_definition_resolution_matches_typed_parent[exact-parent]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_nested_definition_resolution_matches_typed_parent[unrelated-occurrence]",
+        "message": "Failed: DID NOT RAISE <class 'ValueError'>",
+        "outcome": "failure"
+      }
+    ],
+    "command": {
+      "bytes": 1427,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/baseline-command.json",
+      "sha256": "b5d75ae5e88af1b0fde68bf9db5e8aa43d7d93ecf80ea5f7848081028e36ea50"
+    },
+    "junit": {
+      "bytes": 3283,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/baseline.xml",
+      "sha256": "6637013c525652c8c7195367f34323b4d574f44123c23f2b7a9fb1b38bc453a3"
+    },
+    "stderr_import_trace": {
+      "bytes": 496342,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/baseline.stderr-imports.log",
+      "sha256": "3ba267d97364f0733e5dee72ae0690669a5e70dbc6e272f71502c18af0648e84"
+    },
+    "stdout": {
+      "bytes": 3159,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/baseline.stdout.log",
+      "sha256": "ca8d81b1380208cafc62598ae749d67323adfa49ec198fa57be1edd8a66855cd"
+    },
+    "terminal": {
+      "elapsed_seconds": 16.51666519185528,
+      "reaped": true,
+      "returncode": 1
+    },
+    "terminal_file": {
+      "bytes": 72,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/baseline-terminal.json",
+      "sha256": "e534d7ac85cb2b1edd21305c6967e43b94fa2e39254b9f8c78b081adb64ba945"
+    }
+  },
+  "before_and_after": {
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": {
+      "after": {
+        "bytes": 116374,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/corpus-source-bindings.qualified.py.DATA",
+        "sha256": "2bb57931fad3d56e0ac351abcb19d71df6a0c44d5e80aad86a65147141ec46ce"
+      },
+      "after_git_blob": "62245954a5aaa6c7d2f3be1ee1bd0286998b6750",
+      "before": {
+        "bytes": 116194,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source-bindings.before.py.DATA",
+        "sha256": "9b6601cadddf9975586c1a1bebb3c76162ef2138c9c30afd51c1abc088035c06"
+      },
+      "before_git_blob": "004484cd1c2f78581f45d0617561b6ce95d672bf"
+    },
+    "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py": {
+      "after": {
+        "bytes": 191215,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/official-nested-tests.qualified.py.DATA",
+        "sha256": "df2da22d09366fa92cedda9e42c5c4aa80f3c562fa6b0035330ceb2c39bada11"
+      },
+      "after_git_blob": "d2ff87b54157344e79a584f5744ebb4ad3a5eef7",
+      "before": {
+        "bytes": 188094,
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/owning-test.before.py.DATA",
+        "sha256": "12a11c8b3edb4ba57439136a970b2a5ddbcc2f4bef2d535eb6b513b0e1b558b4"
+      },
+      "before_git_blob": "8aa76badb52de044de43538e745ecd3682608ada"
+    }
+  },
+  "canonical_source_write": false,
+  "exact_patch_round_trip": true,
+  "foreign_product_sources": [],
+  "forward": {
+    "bytes": 9044,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/nested-definition-context-forward.patch",
+    "sha256": "e8af080032fa24a2fc80d96eecebbeeec596958f6df5d3604a53edde63f2eb7f"
+  },
+  "inverse": {
+    "bytes": 9044,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/nested-definition-context-inverse.patch",
+    "sha256": "eb7c49b67886c1c639c8a74d309b2c6e118a8a04a48a449015410d00a5a6aafb"
+  },
+  "legal_authority_established": false,
+  "migration": "A newly supplied official definition resolution for a body with a typed governing parent must identify the exact replayed occurrence. Stable background context, independent definition bodies and legacy aligned contexts keep their current contract.",
+  "model_executed": false,
+  "native_executed": false,
+  "observed_execution_roles": {
+    "__init__.py": {
+      "bytes": 478,
+      "git_blob": "f193dac78f8856b9144978fe4ba0f07ffc6fe19c",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/__init__.py",
+      "sha256": "bd518ec0f37a0a5c4c0b35e7cf36504716a1fe4dbe4f0a803629a965a9fdeeb1"
+    },
+    "ipfs_datasets_py/__init__.py": {
+      "bytes": 56829,
+      "git_blob": "7d8b29b674206355ec12a84f69920a819338e43c",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/__init__.py",
+      "sha256": "f258f8eada774251feacd8e2ee2048efe56c89a8ee88efd50e4271ea41d43dc9"
+    },
+    "ipfs_datasets_py/logic/CEC/__init__.py": {
+      "bytes": 3407,
+      "git_blob": "1efd5b02c02fdbcbd90d0fc80ba6bfd21cf5844b",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/__init__.py",
+      "sha256": "8f4f1468b80c29eb7f6af4c02907adccc6bad5df1c7f22de5be7731a52b04b6b"
+    },
+    "ipfs_datasets_py/logic/CEC/native/__init__.py": {
+      "bytes": 14271,
+      "git_blob": "6679d43b271c3c39023dff53bc8b4517e3631132",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/native/__init__.py",
+      "sha256": "ba830d1ab93bea301ead1b31a827878478c89d6c428dba4d0063ca4c6e69e947"
+    },
+    "ipfs_datasets_py/logic/CEC/native/dcec_cleaning.py": {
+      "bytes": 9131,
+      "git_blob": "95c482f2af3067181559c1eb5af733f5a85e8f0e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/native/dcec_cleaning.py",
+      "sha256": "06517ecd30e4889d2a54db6732279e61a53945906860ef66378b5d707cca04b0"
+    },
+    "ipfs_datasets_py/logic/CEC/native/dcec_core.py": {
+      "bytes": 57189,
+      "git_blob": "baa0353e9da94dc1542a5fadb4296710e55f6ec5",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/native/dcec_core.py",
+      "sha256": "bb977f411605fc1f0715ed23c988102d55fa012029053c21c8fc5b14aea17e14"
+    },
+    "ipfs_datasets_py/logic/CEC/native/dcec_integration.py": {
+      "bytes": 21678,
+      "git_blob": "af13429d1041bf282ae87a710607aafbe6b4f0df",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/native/dcec_integration.py",
+      "sha256": "0df81e564c8a8b0b8ce2730bcc45a70abd3894a7671ba8d103923a9ee5c227cb"
+    },
+    "ipfs_datasets_py/logic/CEC/native/dcec_parsing.py": {
+      "bytes": 14204,
+      "git_blob": "0feb2b0a0e86f6ad8885ebe08f9ef4636427e8e2",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/native/dcec_parsing.py",
+      "sha256": "2756e3c94acf902579bfc54d469e01ddd25b72f53d177b88921829d71df7da70"
+    },
+    "ipfs_datasets_py/logic/CEC/native/dcec_prototypes.py": {
+      "bytes": 15038,
+      "git_blob": "607e722ed7af91b4ff832142eb38acf2d057f6e7",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/native/dcec_prototypes.py",
+      "sha256": "0e0b231ed68c39054cfd2fd674780cb736fd258cde7570881cb3a41cb5d2680e"
+    },
+    "ipfs_datasets_py/logic/CEC/native/exceptions.py": {
+      "bytes": 10095,
+      "git_blob": "7d4d894fd23aaf15b8ab0948ee0d8c552fd061c7",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/CEC/native/exceptions.py",
+      "sha256": "cbbbafacf70d1c7355d7c930f48c5f71fc711765aa4789a817e5c229c8e60622"
+    },
+    "ipfs_datasets_py/logic/TDFOL/__init__.py": {
+      "bytes": 11004,
+      "git_blob": "3c3a1cd0b7c9fcd5d4c3cb6b30b44169125c1e87",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/TDFOL/__init__.py",
+      "sha256": "42c252ba4fb85301b649bc3afe497a2799d27460b9556e57c7398b5441ba13e8"
+    },
+    "ipfs_datasets_py/logic/TDFOL/compiler_repairs.py": {
+      "bytes": 14770,
+      "git_blob": "05b69cc862dcaba1e39613190ca85e209d6e7d0f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/TDFOL/compiler_repairs.py",
+      "sha256": "fcbbf2eb58b3a3944df5117c6ff8c0cda352ad6120e626e77ade50deccafb9fa"
+    },
+    "ipfs_datasets_py/logic/TDFOL/tdfol_core.py": {
+      "bytes": 28721,
+      "git_blob": "c89b513ad59ba3e8c124be78ac2a93355f88a829",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/TDFOL/tdfol_core.py",
+      "sha256": "67be350d1fb0422a64ab040349b2d51c4008fbeeb8b59a99b8901d681d7d71c7"
+    },
+    "ipfs_datasets_py/logic/TDFOL/tdfol_parser.py": {
+      "bytes": 29788,
+      "git_blob": "6fab7228536c780d1b38704c946532fd9c27cb2f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/TDFOL/tdfol_parser.py",
+      "sha256": "8e1f8885be6dc2a7d692ecdf0364ccc4d01692c38c81137775d9d222d8b8d9d3"
+    },
+    "ipfs_datasets_py/logic/__init__.py": {
+      "bytes": 4434,
+      "git_blob": "950f95b6c859021bbd76326adcf602bdd4d19482",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/__init__.py",
+      "sha256": "f25a9702ddc282092dbae1bc1731afdcc35576c10745487dccedaa531ccc9e79"
+    },
+    "ipfs_datasets_py/logic/autoformal/__init__.py": {
+      "bytes": 68146,
+      "git_blob": "40281ace81f313d211bf488308ccb692f6f9b20f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/__init__.py",
+      "sha256": "80b53f4d689028427af9802e50c7300306b53a766dda4dc03893d8932878cbd6"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_contracts.py": {
+      "bytes": 28595,
+      "git_blob": "67edc944316fc2192023404492513d512ef405d2",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_contracts.py",
+      "sha256": "93744561d2c9b0afc64e9e754e2899ce6fb092da5ed1476672c964db9d92a205"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_definition_norm_adapter.py": {
+      "bytes": 20947,
+      "git_blob": "bf9b0a0f481dfda83a695041726298771577a6fa",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_definition_norm_adapter.py",
+      "sha256": "82fc3590e7c606905cf0cf8d4984e779309c5f9620380e061910eb014b523af0"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_definition_use_review_v2.py": {
+      "bytes": 36028,
+      "git_blob": "89977d014ca3f8f696ec0161f7a67ffcabe84542",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_definition_use_review_v2.py",
+      "sha256": "f8a8e36454555e27fe082504914db39d8924cea794802a41c4616ccc63081503"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_definition_use_v2.py": {
+      "bytes": 39651,
+      "git_blob": "53a158f007c322b006a5d7762be1a5823216311d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_definition_use_v2.py",
+      "sha256": "c8963dd77ec9e80df964e0e425c7940383ebf7b9ef16dcd5122c801a11051907"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_graph.py": {
+      "bytes": 20583,
+      "git_blob": "3839b30bb3dab26e252d47ace30b8022c3daa692",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_graph.py",
+      "sha256": "8a1dc03ee39962baf784ac780ed2c8286b8e2e3998ec6677db281e81adc04409"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py": {
+      "bytes": 89262,
+      "git_blob": "e50e58ab3002b14c8f856df67482f3a3bd70e991",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_norm_definition_adapter.py",
+      "sha256": "9f7497aca3bc80dc0a02f86dc8942c84c4b676781e647d3deac263e52007ee26"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_parent_alignment_adapter.py": {
+      "bytes": 41444,
+      "git_blob": "cb63143e28549b8f8941f235216128704b83b228",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_parent_alignment_adapter.py",
+      "sha256": "3e7cf199af8ed11e5dc2d5867b2ffabaddaa584e02d885838dbdfe907c5b8257"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_parent_occurrence_adapter.py": {
+      "bytes": 37915,
+      "git_blob": "826d33dd0ccf0fc9b1c7c79d76123c907e5f97c3",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_parent_occurrence_adapter.py",
+      "sha256": "2ef234b7d1c4a703e179c97a6f82174f632f9e8e0d80c0b7ad270ea0cf47c083"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source.py": {
+      "bytes": 17663,
+      "git_blob": "300c1a0dc5b80feea9b77d3ac2e64ca07a8d32de",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_source.py",
+      "sha256": "24d6e2d6b3db0dc0f71fb4ef450e2ef68a167783cdc2846f890bb29cddc91923"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source_adjudication.py": {
+      "bytes": 36520,
+      "git_blob": "954450dbc27306086995488334bc4115efee7b48",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_source_adjudication.py",
+      "sha256": "88e6aa8203556c2d72e9a481580e745acdf9883581aeae70ec38bcc163577a75"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source_application.py": {
+      "bytes": 35677,
+      "git_blob": "371fbbac2fd7c7d73c5e26264708c516c9ae7251",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_source_application.py",
+      "sha256": "d8212c25584ea24a002c76d644a01598944aa1cb7f507a8019721c7861168981"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py": {
+      "bytes": 116374,
+      "git_blob": "62245954a5aaa6c7d2f3be1ee1bd0286998b6750",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_source_bindings.py",
+      "sha256": "2bb57931fad3d56e0ac351abcb19d71df6a0c44d5e80aad86a65147141ec46ce"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source_history.py": {
+      "bytes": 47667,
+      "git_blob": "0b6097aff9a7f2d14b428df18b8efb2726d89eee",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_source_history.py",
+      "sha256": "d2a1e62570bcd481408801d572ae0174ce80b439611125347f1cb3274243c277"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source_review.py": {
+      "bytes": 88594,
+      "git_blob": "1af39169268b5041daf57735b14ca34a0c2fd385",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_source_review.py",
+      "sha256": "38a32b244e4594b5ea97b62f395407fb6068ca584ebd392833cfd8c9ab89f501"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source_review_responses.py": {
+      "bytes": 34619,
+      "git_blob": "117d055a1244328c5adc1e98369da7af16c8f0d6",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/corpus_source_review_responses.py",
+      "sha256": "2a323b546340b6316bf82e3c9a2b95297e537fb95d32fbe542e29b18796bf8b2"
+    },
+    "ipfs_datasets_py/logic/autoformal/family_qualification.py": {
+      "bytes": 39565,
+      "git_blob": "85049b5583bd891c813ad7140500d8e7a2e6a084",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/family_qualification.py",
+      "sha256": "4fa27fd05ead8837e23b4753dd85ec0f7223dd6b768d2512644f04113fb2bbb6"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_cache_parent_occurrences.py": {
+      "bytes": 15054,
+      "git_blob": "5f861f17b1d0ba81512169b0756afb29b9987fa2",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_cache_parent_occurrences.py",
+      "sha256": "6f032fdfd2b29f0f79bd1900efef44ddb4aff83b867da249a1e5606e13d9240b"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_candidate_context_inventory.py": {
+      "bytes": 26814,
+      "git_blob": "e90a3f478edf616a517c496737e54f3e2bee5457",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_candidate_context_inventory.py",
+      "sha256": "201de15034bc334ff7dfc402bbe68ed9f01d3e3794b1790c1e49cbc9785bf395"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_canonical_calendar.py": {
+      "bytes": 43933,
+      "git_blob": "b167074558acf17c7aa3658cbe5c0d554b69a234",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_canonical_calendar.py",
+      "sha256": "29e14003405a256fbdc13a74d91135f0cf341bc2b85e6a44425111b45839a5e5"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_canonical_qualified.py": {
+      "bytes": 20418,
+      "git_blob": "62b50517caf85c39d0f82f6b919879b04df81f6f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_canonical_qualified.py",
+      "sha256": "6b8636ade7ecba526f3e3e5fc28026648be0ab7268a174d890a3ec9edac644e9"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_context_obligations.py": {
+      "bytes": 4026,
+      "git_blob": "f87baf4b3bbf1b36e42a8a3fff7714a195e88c29",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_context_obligations.py",
+      "sha256": "8b637a6c1947c152abefef3396b86b95739e214dde80e17739ad3f483e2c0482"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_lake_v2.py": {
+      "bytes": 95493,
+      "git_blob": "49866be7a2b6e62aec204ed7d856b26fd9d126e9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_corpus_definition_use_lake_v2.py",
+      "sha256": "5c98152db328b75583f6c0cd181e2724ca5f7392870ec0faf1e4d870cbb76b32"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_lake.py": {
+      "bytes": 24543,
+      "git_blob": "e1c1189ec794fefa8dd21e33e870323a87fd5848",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_corpus_lake.py",
+      "sha256": "69a1c7105a2db6e53465dd1f0420bc74a7dcd9d2e5b677569b01c8ba3d8d253f"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py": {
+      "bytes": 257461,
+      "git_blob": "5a42b9645be7f362804768a0452ce369730e44bd",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_corpus_shared_lake.py",
+      "sha256": "7877962c4b58adc123953aaed08e10feb01ca4b3294c1b4d8f39ecc0c433ac81"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_family_routes.py": {
+      "bytes": 10165,
+      "git_blob": "2bc68ae402221d1f4239ff6782c3992c402019b3",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_family_routes.py",
+      "sha256": "6c37adb3f1859a44ce8713eb6fb77e798b3c159cfdebffa73ac32dc8cdf9a8d9"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py": {
+      "bytes": 20766,
+      "git_blob": "44f09d46e8f17f4a87ff101a4ffbe5da59bc70aa",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_graph_dependencies.py",
+      "sha256": "d096b38285e28817a418515ee7ae93f25a88156f7d60d6bc76a292eae19ecbad"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_graph_review.py": {
+      "bytes": 35504,
+      "git_blob": "b380b7e4d91e2bcc40e91ffaa73a3567a1a092e9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_graph_review.py",
+      "sha256": "6184e03a9e09f5eade33cb4f05116112881f61a4eb091e078c6f4c1365891fec"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation.py": {
+      "bytes": 229523,
+      "git_blob": "69a1ea13df194803dc8bebb1f62c84a489cc3fca",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation.py",
+      "sha256": "f079eb72f66fe04b1adc8beccebbfd3f873fe25c0be881a9bd7eae85b59422f4"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_adjudication_v1.py": {
+      "bytes": 112884,
+      "git_blob": "b21f318df8b1e11042fd283a0b52bd19f883dd2e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_norm_content_adjudication_v1.py",
+      "sha256": "ab3b930d08d738181b6245c9b0cdfcb006cd062fa109d933d11d65d6c449c0d6"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_content_responses_v1.py": {
+      "bytes": 99880,
+      "git_blob": "8adf57e83c65f09aba2552ffbe5552ea5979eb5b",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_norm_content_responses_v1.py",
+      "sha256": "2129cc160ca920482afc41c6de63d4644975a66424289e90bd497c9e45bf6da6"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_definition_evidence_v1.py": {
+      "bytes": 50615,
+      "git_blob": "81be6490acd636b732427df10aedf630616f2a6d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_norm_definition_evidence_v1.py",
+      "sha256": "f83919d11c18ee01759022de39c992486c5b06eb940b1135709e1344c9f793d1"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py": {
+      "bytes": 65998,
+      "git_blob": "de230a2166c5970d56b2fee74e5ae607cd9a69ca",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_norm_interpretation_review_v1.py",
+      "sha256": "8703bd8823bfe83c2688cb7f4a3bac5dbf3d12978b6a0658932c520c693e3bad"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py": {
+      "bytes": 44591,
+      "git_blob": "3894c4f0bff1f21d4bb0e42ba3b13a0b78350fb7",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_norm_scope_correspondence_v1.py",
+      "sha256": "27a72349aba0745edd83214e26ec597c2cfdbbdb7eed6ff7d2895289f633c4a4"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_official_document_views.py": {
+      "bytes": 52273,
+      "git_blob": "ad31de8bb1e312d454cc77828facba63aba63656",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_official_document_views.py",
+      "sha256": "65cdde91dec34b5ff74f85f51d3c2fc795a608ffd9e9dc605cb58487f0712f4c"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_official_source_custody.py": {
+      "bytes": 19956,
+      "git_blob": "38a4589f9d9d15fc458f4c4d2cc52f9e1f9ea2c9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_official_source_custody.py",
+      "sha256": "876bb6618fd76f6be33b995e9597796e4a5b4d95fa6689129beb3fb918b796e7"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_paired_manifest_inventory_v1.py": {
+      "bytes": 17742,
+      "git_blob": "01f3d75db8a355057aba398ba73fcc18ea56282b",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_paired_manifest_inventory_v1.py",
+      "sha256": "f5778bbb6f2fef41a45057ce45ca2f409f0f27647c39e538b21909dd38a1990b"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_parent_parquet_pages.py": {
+      "bytes": 72070,
+      "git_blob": "5965ccb4b0c6d07b22f7d79cd74795ed9ba1b718",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_parent_parquet_pages.py",
+      "sha256": "114698dacbf0535c9ea3ef7f24568ad059ff5699f57fab1f88a752e3c27b0984"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_parent_sentence_candidates.py": {
+      "bytes": 16451,
+      "git_blob": "14f1acd5441beccdcbfa725c71ddfdb0dab79a51",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_parent_sentence_candidates.py",
+      "sha256": "3ba32854f639f0abb78d1ca2abdabdd56007d1c4fcc3862382383887b60c590a"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_parent_source_alignment.py": {
+      "bytes": 21241,
+      "git_blob": "c41330f4f404f3b1cf3fcf57524e8e0a00a1639d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_parent_source_alignment.py",
+      "sha256": "8ed1ebc653ae3ed12fdfb69e744dc5622ef47e194fa9cc7e006792cea5405741"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_parent_text_views.py": {
+      "bytes": 14276,
+      "git_blob": "6d07ead38c78fe5f8123ed42f8a7dc5947afe15d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_parent_text_views.py",
+      "sha256": "ddb4e221bc720c38f6484dd40819e40ca30c8d293f5f4f88553347b5978883a6"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_producer_lineage.py": {
+      "bytes": 40149,
+      "git_blob": "e07e8fc0dc9e12d70cda87f770a2293254190dfd",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_producer_lineage.py",
+      "sha256": "f139235a9d1f7b20a2d37c2904e5656d80f3503f02e71d6a615f8fd662d98cda"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_producer_page_lineage.py": {
+      "bytes": 5723,
+      "git_blob": "b628b8185479c87972d08dba028689a2a84dd3c5",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_producer_page_lineage.py",
+      "sha256": "b47702f6bf21fed209ed7e1581875fb4121a906c15c8c65456ba52f91e85f656"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_relational_norm_v1.py": {
+      "bytes": 61755,
+      "git_blob": "bcf2bf714ba072866b4ca47b9fa9d683dfa7efa9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_relational_norm_v1.py",
+      "sha256": "252514e50112de51858fbfe09d0f1d16faace8e6dd7ae15442d4c7ac1c23968a"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_relational_report_transport.py": {
+      "bytes": 4564,
+      "git_blob": "9138b4d55871c82507b0ca19642db60f535921ad",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_relational_report_transport.py",
+      "sha256": "2a3cfaa6d51b9bf37125d2a936a1c50ae54f1e9b058cedbb426a73daebccd7de"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_reviewed_norm_admission_v3.py": {
+      "bytes": 34933,
+      "git_blob": "52b98e8001763a55f8233346e8883d932cfd488c",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_reviewed_norm_admission_v3.py",
+      "sha256": "4bf11c90b4075a5cd24e3c7632751498344806ffcb8cec9c2dad14363374c920"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_semantic_graph.py": {
+      "bytes": 50752,
+      "git_blob": "550457f35ddd750fc823a5ab5b6eea989b164b90",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_semantic_graph.py",
+      "sha256": "e4893ac4f20c1cc324e7b3045781f7e3680ef205534ea70a0adb066880af4201"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_source_norm_scope_v1.py": {
+      "bytes": 40912,
+      "git_blob": "2a68b3a5e195a499452353500c19f96c1c58d43a",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_source_norm_scope_v1.py",
+      "sha256": "dc646c3915b0bfe22aa8fb551b7f5221f7dc30ddccf520d4eccd10df70f0ed78"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_source_review_handoff.py": {
+      "bytes": 13095,
+      "git_blob": "7f6a6f982f9e68b6586da4423e5cfd71e0a4c38f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_source_review_handoff.py",
+      "sha256": "d34365610687da54d0a2d9b76e8140d9ad1d2462b48dd0d74979ec985cda741d"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_source_sampling.py": {
+      "bytes": 13827,
+      "git_blob": "cbb1a2bca8a626645ac18c4241d0bc10a2acbddf",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_source_sampling.py",
+      "sha256": "bdf8a76c13e5e3dd67e5cd2b18230726063d65a97c6db5a018c26dcadefc2489"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_source_sampling_review.py": {
+      "bytes": 37589,
+      "git_blob": "12e93a94aedcb3ae1b67cb9c7a2be4551bf318e4",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_source_sampling_review.py",
+      "sha256": "0434ee6773f68365598394a02d4130d89f18d5c822ea521fcfd5d381e2375e46"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_source_sampling_review_context.py": {
+      "bytes": 18433,
+      "git_blob": "571130ce21a9e73084c867869bb3aec548b1c0ac",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_source_sampling_review_context.py",
+      "sha256": "d5422415f3311451259818f89928d62e69f0bbd9df70648290dbe4a84d4e0645"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_source_view_inventory.py": {
+      "bytes": 13550,
+      "git_blob": "3231c58c13b1fd6410093533ae0fe1a0bf643eaf",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_source_view_inventory.py",
+      "sha256": "584b8c90444a0b579e9cea890ffebc5645fe37c4b41a251641ba68aa51c02c6e"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_span_cache_intake.py": {
+      "bytes": 79061,
+      "git_blob": "a394060e02c1f40c301fc8dba9a3fd4b271f6e39",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_span_cache_intake.py",
+      "sha256": "e37cefaf27608856b94bac44135fdcc522f179b2d119dfef7fc7666f982f7743"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_span_provenance.py": {
+      "bytes": 13828,
+      "git_blob": "496ffae890acb0fa11451edbb1d116e621a6b48e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_span_provenance.py",
+      "sha256": "9bf7226c76e7865ca46431f13bc6a0100ca8a99874a1cf8b58637d2b5016ac5c"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_span_section_bridge.py": {
+      "bytes": 15321,
+      "git_blob": "79e3e8876fded1a20a2c71d53e10db677aab5894",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_span_section_bridge.py",
+      "sha256": "fe6cada852d5049131930e989b6b865097dcf87004c00f890d5fe8bb9638a959"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_statutory_context.py": {
+      "bytes": 25999,
+      "git_blob": "38b5299431c32f50acced2cf2fd06cc8abad4e0d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_statutory_context.py",
+      "sha256": "96bfd59e00771c77cfc045b9594f284a1ce95e968805764eb613a5b35ce065da"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_statutory_context_v2.py": {
+      "bytes": 20005,
+      "git_blob": "12ea11aca96e6addceadb4029b135f66247eec1e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/legal_statutory_context_v2.py",
+      "sha256": "2f4e2895e29d6a7fcefdb240c73b732b8e0504b918af62994a04964bc572a13e"
+    },
+    "ipfs_datasets_py/logic/autoformal/span_agreement.py": {
+      "bytes": 28550,
+      "git_blob": "a4a67ad4d926a7de2146e38108a20c93a1b9c79b",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/span_agreement.py",
+      "sha256": "a023ac241d361073b8bcb6f3ed963bdb07134f3995dd2da536eba00f5e4d9f09"
+    },
+    "ipfs_datasets_py/logic/autoformal/span_cache.py": {
+      "bytes": 111073,
+      "git_blob": "1d23bec42f4909dcb5e798c33d6277a16a50b0dc",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/span_cache.py",
+      "sha256": "90a06170a90269311360ef26203663e250d9b796aaf323a403f72262424c3d69"
+    },
+    "ipfs_datasets_py/logic/autoformal/supervisor_queue.py": {
+      "bytes": 26967,
+      "git_blob": "10fb25ff4ca298137c333e8bc5a73030f72218c4",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/supervisor_queue.py",
+      "sha256": "337d0be3871d671d162d93a45260ac1e4f1ad7d98aa6dae495a114a2e9100b11"
+    },
+    "ipfs_datasets_py/logic/autoformal/supervisor_todo.py": {
+      "bytes": 29499,
+      "git_blob": "b4044d123cf92c218d4f442dab898b731589a365",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/supervisor_todo.py",
+      "sha256": "6c8947222de36c9ad9533cf2989e8ff92bf0cb57661dbd249849c11d2fe9c4f5"
+    },
+    "ipfs_datasets_py/logic/autoformal/tree_pin.py": {
+      "bytes": 2052,
+      "git_blob": "91611948e2cd7ec3f4b8e4f8c99c70eb501b9261",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/autoformal/tree_pin.py",
+      "sha256": "ec43fd9379f3c9198451e8d62d98db53826dcf115e6858039a73c3da7d72a1c2"
+    },
+    "ipfs_datasets_py/logic/families/namespaces.py": {
+      "bytes": 34262,
+      "git_blob": "2ff6102d93759b4bfd30e2d0054353db733e6e2b",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/families/namespaces.py",
+      "sha256": "ba097e653158a812d66ead978d6405d61adaa293521305333579b19bd69a432d"
+    },
+    "ipfs_datasets_py/logic/formalization/__init__.py": {
+      "bytes": 2073,
+      "git_blob": "59375db940cfdcfb95cff7548630628821ac4bae",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/formalization/__init__.py",
+      "sha256": "91c60c1dfbf9038b8271ae6b1495dbbaf0be8d6ce438524c33f4f7a586f17266"
+    },
+    "ipfs_datasets_py/logic/formalization/autoencoder/__init__.py": {
+      "bytes": 97,
+      "git_blob": "94864ddd315dab1b20d0d5ae0f5824be1b4fb95e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/formalization/autoencoder/__init__.py",
+      "sha256": "82206d6ca08b8626b2afd37534679ac3ea001005f934ed211aa0f1f4eb81f073"
+    },
+    "ipfs_datasets_py/logic/formalization/autoencoder/native_family_lean_emitters.py": {
+      "bytes": 40555,
+      "git_blob": "16e1d03c09bd251708ef20fbcd41289717f100f5",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/formalization/autoencoder/native_family_lean_emitters.py",
+      "sha256": "b05e3ce3fcc0d130cc1f358abafb68eb5f9da4c023925d34135838b369bf0c30"
+    },
+    "ipfs_datasets_py/logic/formalization/autoencoder/native_legal_qualified_lean.py": {
+      "bytes": 16858,
+      "git_blob": "669c7d3a7d8df39e094cb84fad39fd4ce164fa71",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/formalization/autoencoder/native_legal_qualified_lean.py",
+      "sha256": "5407ba7299b002048ff8f45dbea7295d3b210f41904f28a98684042d055d0b2a"
+    },
+    "ipfs_datasets_py/logic/formalization/autoencoder/native_qualified_lean.py": {
+      "bytes": 18936,
+      "git_blob": "3dc4abe1c79b854b612cdcd42167643b7cfe57c9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/formalization/autoencoder/native_qualified_lean.py",
+      "sha256": "645d38508004833092cd5fd9870f29fdae34aa0e262471888973cb3203121408"
+    },
+    "ipfs_datasets_py/logic/intent_ir/__init__.py": {
+      "bytes": 2386,
+      "git_blob": "fb934206096eacd6d65e388dee3c0d1fb769ee9d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/intent_ir/__init__.py",
+      "sha256": "acf68a7215af95b4a7d4e4dc883cb7577e2129e7bbadf49c1fc2c404848bc641"
+    },
+    "ipfs_datasets_py/logic/intent_ir/autoencoder.py": {
+      "bytes": 1006,
+      "git_blob": "14cdf673b44e46f7263daca506813ad5f836aa68",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/intent_ir/autoencoder.py",
+      "sha256": "ff944970bd24db83b6851fe4b84db62fe00128ed6ee0019c17cd941f2feb2e91"
+    },
+    "ipfs_datasets_py/logic/intent_ir/canonicalize.py": {
+      "bytes": 1495,
+      "git_blob": "7dd0eb278d8fed99b9868c1bf9760e41278e196d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/intent_ir/canonicalize.py",
+      "sha256": "3609047cc8c99437d77461b4f7ea0e05d193a31bf0d20a7e80b7b0c10a8cff87"
+    },
+    "ipfs_datasets_py/logic/intent_ir/decoder.py": {
+      "bytes": 24220,
+      "git_blob": "8b217953c0a6b9f8411df52f6d70953d7ce4246e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/intent_ir/decoder.py",
+      "sha256": "7bab5781c07e00b54b0283d3a2962926f75935caedc80eceb23264cb388be257"
+    },
+    "ipfs_datasets_py/logic/intent_ir/formalize/modal_projections.py": {
+      "bytes": 22238,
+      "git_blob": "ed043a96be267fb18f78f7f454f320e08ab0fe8a",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/intent_ir/formalize/modal_projections.py",
+      "sha256": "7337b9266ed4f171ec7ee763828f8b637bf57930d8b89fa0d47139650996a14d"
+    },
+    "ipfs_datasets_py/logic/intent_ir/protocols.py": {
+      "bytes": 1693,
+      "git_blob": "f7fa6b469b26602bbc6d82dbadfe840a2b97d4e8",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/intent_ir/protocols.py",
+      "sha256": "adb0ae8eaf2e55bf587ac76baa90d8303b61e0df246c03c30b56cb31a9643780"
+    },
+    "ipfs_datasets_py/logic/intent_ir/schema.py": {
+      "bytes": 27163,
+      "git_blob": "e4a46f49464c84015d96f6a97d87a1a5bfa2af65",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/intent_ir/schema.py",
+      "sha256": "93d38e4724c5f34aab7f39f050742e98ef0c8d80e2ff70459d2401541505fc56"
+    },
+    "ipfs_datasets_py/logic/ir_core/__init__.py": {
+      "bytes": 6942,
+      "git_blob": "71c13cae5d6ffc38d9b1ec4bee8ee90b255b3d0a",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/ir_core/__init__.py",
+      "sha256": "4c0070482e009dd7cb9875e91124d48683da37d53f691cccb306ec50f23c946c"
+    },
+    "ipfs_datasets_py/logic/ir_core/canonical.py": {
+      "bytes": 14556,
+      "git_blob": "fc571f9e738411d29ac560904010f09eff45c114",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/ir_core/canonical.py",
+      "sha256": "66131c919a7d720e1d7d41dfd6272f27f91ba17bd67e11f5d372011fd216bf7f"
+    },
+    "ipfs_datasets_py/logic/ir_core/provenance.py": {
+      "bytes": 31891,
+      "git_blob": "9f2e8425894c8287ae0046153ac081734cb77d8d",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/ir_core/provenance.py",
+      "sha256": "16eaf7c258550e5625bc19e6e7468c94133aedd1e85e64075f057ab4e52c3efe"
+    },
+    "ipfs_datasets_py/logic/ir_core/schema_registry.py": {
+      "bytes": 31823,
+      "git_blob": "bd4c90c1b470c944b8953f64379232f8752f65e0",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/ir_core/schema_registry.py",
+      "sha256": "1b214ea190a41c6a451377a03bc71ea84f6703314293ef78c5f269082eee4fbe"
+    },
+    "ipfs_datasets_py/logic/legal_ir/__init__.py": {
+      "bytes": 2708,
+      "git_blob": "049082bd3528682a395698fea6ae778421ddf156",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/legal_ir/__init__.py",
+      "sha256": "53ce51e56a292ea3210010fa17b352e9d40eb5b59cf15c5e732147000b40fee1"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_contracts.py": {
+      "bytes": 112371,
+      "git_blob": "58f0069f0569a57cccecabfde8e1e188974bd43e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/legal_ir/canonical_contracts.py",
+      "sha256": "7815dcbc4411d25ed3663e8a84c2e3955017a0951f435aa97308e10d05ccf69d"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_statement_scope.py": {
+      "bytes": 29993,
+      "git_blob": "18783070b45c280067552f110bc48748a210e53e",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/legal_ir/canonical_statement_scope.py",
+      "sha256": "5b90021bffd9a29327490788e9a9eee9ba1788679c5adae6a02e84be9a718c6a"
+    },
+    "ipfs_datasets_py/logic/legal_ir/canonical_statement_scope_bridge.py": {
+      "bytes": 4214,
+      "git_blob": "fcd144ab4dea928a260634e6a513945db2b53799",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/legal_ir/canonical_statement_scope_bridge.py",
+      "sha256": "7e74f5ea2230549165fd0cb0230b2b8baaa0016cc2352d5a422c70c20f5e4da8"
+    },
+    "ipfs_datasets_py/logic/parsers/__init__.py": {
+      "bytes": 8980,
+      "git_blob": "c7a25d447dbb1f70d660529f0c15f8a92ca47876",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/parsers/__init__.py",
+      "sha256": "e75f0c2ffea0f0706a3d1768a794849e6c013b6647dc59ba331f44797c233386"
+    },
+    "ipfs_datasets_py/logic/parsers/event_calculus.py": {
+      "bytes": 59003,
+      "git_blob": "7c1ce10a60d0153ebfc5e4e9f9d7efcd7188c6fa",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/parsers/event_calculus.py",
+      "sha256": "8bd7217febef6daf86f76bae7e03ab0cbf7eb22a1b64f3040fd26a3d2ebfc390"
+    },
+    "ipfs_datasets_py/logic/parsers/legacy_modal.py": {
+      "bytes": 71642,
+      "git_blob": "47caa0ac2246ed222d297a392c39647b79a6c57f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/parsers/legacy_modal.py",
+      "sha256": "7b18812ea6fcba8b65ed7dc5c3407e0ad06ac9760c5c66441e9677463f9eb66e"
+    },
+    "ipfs_datasets_py/logic/parsers/modal.py": {
+      "bytes": 99829,
+      "git_blob": "e952b112c50c7a63eb65a0a8f2fd8f9510320ac9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/parsers/modal.py",
+      "sha256": "3131ff1dd516ebdf52071215c2c7983f9cf317d86bb138ff9437faae9b227942"
+    },
+    "ipfs_datasets_py/logic/profile_g.py": {
+      "bytes": 54035,
+      "git_blob": "b57e2496b3848523f0ac7f644291883d887d9df9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/profile_g.py",
+      "sha256": "4ca5dcc601f30c723467f425a6a03a7c5b1f644c2239a0f4a489705f1b715f03"
+    },
+    "ipfs_datasets_py/logic/syntax_core/__init__.py": {
+      "bytes": 8285,
+      "git_blob": "9d0f887ec3d4d8b559d7cd546b39f4c6c6de3ee7",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/__init__.py",
+      "sha256": "20dd418d90360cdb42c64ba8b87bedcdb640228b460ef6c6ae60312365130e81"
+    },
+    "ipfs_datasets_py/logic/syntax_core/algebra.py": {
+      "bytes": 48214,
+      "git_blob": "3e75958d1874c54ad40e6a99e3344db246f04a71",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/algebra.py",
+      "sha256": "f5900782583d01dfc48d66f846637560dd7449e4191f2661f8d77ff0066f0d40"
+    },
+    "ipfs_datasets_py/logic/syntax_core/ast.py": {
+      "bytes": 57357,
+      "git_blob": "a504866da2b07bd2bd1b572f645a195710ebbfef",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/ast.py",
+      "sha256": "ebb07747287f03f88e0dbaef689e4f2610e7f012637e2ef2c266a471b23a0cd9"
+    },
+    "ipfs_datasets_py/logic/syntax_core/contracts.py": {
+      "bytes": 75291,
+      "git_blob": "09d79a0e6ae23d8e71f31fbba9bbebfdb84f4546",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/contracts.py",
+      "sha256": "ce6d49e05ca2b09a84a3125ed6ad4c4aae4adf2c5943d3a4fd4eeeb057b444a8"
+    },
+    "ipfs_datasets_py/logic/syntax_core/diagnostics.py": {
+      "bytes": 10752,
+      "git_blob": "4b436f9aa0346ede2ef01a0f5a2400bc63abe0d5",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/diagnostics.py",
+      "sha256": "a291db3c2cea04ae8dd9221a5e5ddbebd419679c02a5a008034e3755e7650d8f"
+    },
+    "ipfs_datasets_py/logic/syntax_core/lexer.py": {
+      "bytes": 27534,
+      "git_blob": "dbb9e3f995404a0283fe6bcf5dc83f2d2d145eb4",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/lexer.py",
+      "sha256": "f666e9759323508f4e90964c0d71164645af9ce1de60bed778e5f64f7f4a3aea"
+    },
+    "ipfs_datasets_py/logic/syntax_core/registry.py": {
+      "bytes": 27560,
+      "git_blob": "a909ce3a3ea1712f9d2aa35ba2c5d2e4eb097f56",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/registry.py",
+      "sha256": "eff5ca12d748eff1e9463b737a8243c97d89cac51e1b604fe2c765aed885cb44"
+    },
+    "ipfs_datasets_py/logic/syntax_core/signatures.py": {
+      "bytes": 30488,
+      "git_blob": "ce8eb3447fdb9ed57c348e0cb16fe60528d440b6",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/logic/syntax_core/signatures.py",
+      "sha256": "49dd4fb0096661a05a15f056eb57248349e2b4e0b02e83239f36db36788c75bf"
+    },
+    "ipfs_datasets_py/optimizers/__init__.py": {
+      "bytes": 957,
+      "git_blob": "7ba70fc5215c797c6b3be4f27ca0c74c6d705491",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/optimizers/__init__.py",
+      "sha256": "a12bab3724da07be67b447719ace42fc1f480cb5635581f320a99a372f02f450"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/__init__.py": {
+      "bytes": 69336,
+      "git_blob": "ba048421b90e32e87300c10b13e199da350b6207",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/__init__.py",
+      "sha256": "9d693fa576f00dc36899faad75ef3044c437e2bfec5c62306f7031236725bb0e"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_resource_safety.py": {
+      "bytes": 15543,
+      "git_blob": "ab690a0e50ac4fd66037d3281eb4a859af4806ff",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_resource_safety.py",
+      "sha256": "3655923785cb99409171caaba8c523354f03dbe8d82b6deb45a7b46db8394633"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py": {
+      "bytes": 151350,
+      "git_blob": "54dc1effc87deb3fba782f1b9df4db460ffb4f1a",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/resource_scheduler.py",
+      "sha256": "7a0dac2d13b4be7775e278054e1a57808f5629d3c58952164b91514e6e2ae2d3"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/runtime_telemetry.py": {
+      "bytes": 53075,
+      "git_blob": "f9f476b8af6dafab5606c349cfb30546c0ba7a29",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/optimizers/logic_theorem_optimizer/runtime_telemetry.py",
+      "sha256": "542f705867b93fcb138a117e1f5c97a144ad6635dc92c37bc5034eee5065ef63"
+    },
+    "ipfs_datasets_py/processors/__init__.py": {
+      "bytes": 13495,
+      "git_blob": "6b668b4a4c597eface1cdfb4cf1dcd2b77300dc2",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/__init__.py",
+      "sha256": "ad900d235b175e021f0fb679ede5ce5f810dbdca29bc488a2f10bc06b0a17047"
+    },
+    "ipfs_datasets_py/processors/core/__init__.py": {
+      "bytes": 1660,
+      "git_blob": "a6f08bf6181cb4edf199c85e0465e873fc4b67d8",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/core/__init__.py",
+      "sha256": "35a86c358c1b2acdf5390a864df857978cd82eedde7ca096c293d417939aa6d5"
+    },
+    "ipfs_datasets_py/processors/core/input_detector.py": {
+      "bytes": 14806,
+      "git_blob": "2ce1949fde937f8b78c306de54e48e000bbb9960",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/core/input_detector.py",
+      "sha256": "80a5cecad4308023febcda895d6cd3ac984fb7167f942281db5425547e090746"
+    },
+    "ipfs_datasets_py/processors/core/protocol.py": {
+      "bytes": 13576,
+      "git_blob": "844acfa4a8f7f89c94faa537a105b5eefc215011",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/core/protocol.py",
+      "sha256": "ad0198f49eb31a5d764cbf828c74080070ade6ed16d202ac6dd735bc423cc7c8"
+    },
+    "ipfs_datasets_py/processors/core/registry.py": {
+      "bytes": 22036,
+      "git_blob": "c0af062071c8b3b4de327a83e627f34aeb7d7e13",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/core/registry.py",
+      "sha256": "cc89d69c1886b762867d3dc991a2129d5fadfb0663bff7dda933c4591be59be0"
+    },
+    "ipfs_datasets_py/processors/core/universal_processor.py": {
+      "bytes": 18503,
+      "git_blob": "90997ed3f55d692ee2ad4a23cb00b461d7685a32",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/core/universal_processor.py",
+      "sha256": "450e0926c6596b11e24d0ae5181bdfa1bd45f575f26de30eab0acf83027914b8"
+    },
+    "ipfs_datasets_py/processors/infrastructure/__init__.py": {
+      "bytes": 934,
+      "git_blob": "cf2a9d8dc2092dd131914b4e9b74a12c09aeb2af",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/infrastructure/__init__.py",
+      "sha256": "e73c6dbd4706b81daad0648b6d16b3184ea5db8c57c6fc1ee5362cff604f7b70"
+    },
+    "ipfs_datasets_py/processors/infrastructure/caching.py": {
+      "bytes": 10731,
+      "git_blob": "e8fc027cc9ee54f801fd9c24ddfd383d81791eff",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/infrastructure/caching.py",
+      "sha256": "49b8586a3c4921bf72d7d46e34d94af1a039deedaa3be95e94e1ac20984c5ae7"
+    },
+    "ipfs_datasets_py/processors/infrastructure/error_handling.py": {
+      "bytes": 12161,
+      "git_blob": "21c571f31243cd1b0020e4a7b507a0974adcc8ec",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/infrastructure/error_handling.py",
+      "sha256": "3b223f9943f16f6312ae4712999818c21c3cadcfa88085936236e8ac56b340dd"
+    },
+    "ipfs_datasets_py/processors/infrastructure/monitoring.py": {
+      "bytes": 19076,
+      "git_blob": "785b7031b3318e443558f748ca2dedd2a1fcb434",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/infrastructure/monitoring.py",
+      "sha256": "ec3502a6c677cc46d2d5942f3ef5c5345d32a7e23febe1203d6d71a1b16bd1a7"
+    },
+    "ipfs_datasets_py/processors/input_detection.py": {
+      "bytes": 15062,
+      "git_blob": "f63833961107ed34032017e2d93751f7b91a219b",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/input_detection.py",
+      "sha256": "08cd2e1ec4033eb82b40380e93f80e85e08593981296ed7b0a5eed9d3caac727"
+    },
+    "ipfs_datasets_py/processors/legal_data/__init__.py": {
+      "bytes": 42578,
+      "git_blob": "65113c9f78378e3812ff4e23d4fe2d6155345783",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/legal_data/__init__.py",
+      "sha256": "c591d799ad6e2468fd3d211bc3028b135dc45f48f21c4f0f01f10fe9069f251f"
+    },
+    "ipfs_datasets_py/processors/legal_data/uscode_identity.py": {
+      "bytes": 48148,
+      "git_blob": "71f100d36e964fa8040af46dd145ad7ac4d823b2",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/legal_data/uscode_identity.py",
+      "sha256": "eb342362ead2d043a3728aa999170078448599bbad611e3ea046cb736ac1bd1c"
+    },
+    "ipfs_datasets_py/processors/protocol.py": {
+      "bytes": 16179,
+      "git_blob": "64c68a30556a1d10afcb488085819dd002d5145f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/protocol.py",
+      "sha256": "18293ad803f137d5aea1498528eac5f43dcb67481739f1f46027053257b3bdde"
+    },
+    "ipfs_datasets_py/processors/retrieval.py": {
+      "bytes": 21686,
+      "git_blob": "778b9591894ac45c6e4268b2a649e4ccfb79d817",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/retrieval.py",
+      "sha256": "3111cd77eb800c5534b42e765c971577f7b8ea4bc720ec938222b273cc90ac82"
+    },
+    "ipfs_datasets_py/processors/universal_processor.py": {
+      "bytes": 25111,
+      "git_blob": "e993686c973a8ed6fa2593af30d0551b9baffc83",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/processors/universal_processor.py",
+      "sha256": "5da3068aa1733eeea1b948da98323b9ed6834eb8efeceb66d26c80a03e3cb3f5"
+    },
+    "ipfs_datasets_py/router_deps.py": {
+      "bytes": 5845,
+      "git_blob": "906a415bac365db7ba03b2be71f1086edb0fd926",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/router_deps.py",
+      "sha256": "56f66dfff183d9d0ee7977a314c49adbaa181e6fe0087c8f1c581a7d2973bf4c"
+    },
+    "ipfs_datasets_py/utils/__init__.py": {
+      "bytes": 175,
+      "git_blob": "dd98bbea10f2938d6f040b8aa5c4377bbb14beb9",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/utils/__init__.py",
+      "sha256": "78f4cd7f8e14b4fff482c0c91ada5c49f8b9edf707bffd9cd58840b5503e66c2"
+    },
+    "ipfs_datasets_py/utils/cid_utils.py": {
+      "bytes": 6818,
+      "git_blob": "435da51f7b32e39aa0e54b86050ac4f7fd7e1a9c",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/ipfs_datasets_py/utils/cid_utils.py",
+      "sha256": "65107d5699b6db346896f68168d5906fd134bbe70f77ee13ad33dc46ef20a60e"
+    },
+    "tests/__init__.py": {
+      "bytes": 20,
+      "git_blob": "ae78246ec23f342d440481a9b77b868c14d26463",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/__init__.py",
+      "sha256": "89588b0c2be9d872060e78aa68ccf95f94ca27ea6bcb79a43509d66c296c73ce"
+    },
+    "tests/unit/__init__.py": {
+      "bytes": 26,
+      "git_blob": "ea3f8b923c2804f646990530711c8d6fe09d129b",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/__init__.py",
+      "sha256": "9d566025eaa21543b52722147774afc45981154f677dcc38078a2632e5b52947"
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_adjudication.py": {
+      "bytes": 92067,
+      "git_blob": "b70b76c15752be8495cd2ee31f6848d70899e76f",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/logic/autoformal/test_corpus_source_adjudication.py",
+      "sha256": "ace426bbc278333c1ad91fae72c6011dbf4d99a2d762dd06ca4860808e5cd4c4"
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_application.py": {
+      "bytes": 91408,
+      "git_blob": "65583701f61e69b0c40c12478a2166e1f3a97029",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/logic/autoformal/test_corpus_source_application.py",
+      "sha256": "26f1349932743543fcc2c55a228df3d2c910f7134a951f75684f879625068205"
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_history.py": {
+      "bytes": 77466,
+      "git_blob": "ecf45c6302bcf68ac0e5c54c9e0b434469edc3f4",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/logic/autoformal/test_corpus_source_history.py",
+      "sha256": "f912135c08b4f40e26f4c83aa2ac85cf5dbe6317cbad3ae9d55062aa07c32d6b"
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_review.py": {
+      "bytes": 82970,
+      "git_blob": "a24549cb85e203c22a85b71d3a70e3806e9a37d5",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/logic/autoformal/test_corpus_source_review.py",
+      "sha256": "57c4df889103bea190016a150820da39eaced41f4174b8457a8cc1e5b6204f13"
+    },
+    "tests/unit/logic/autoformal/test_corpus_source_review_responses.py": {
+      "bytes": 106558,
+      "git_blob": "6245fd368207ad06983081f5a663ca617489accd",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/logic/autoformal/test_corpus_source_review_responses.py",
+      "sha256": "8b0e5446175e7da6f5e26951def4ed6043e092deacebe25207b9ae56d28312c2"
+    },
+    "tests/unit/logic/autoformal/test_legal_relational_norm_v1.py": {
+      "bytes": 92757,
+      "git_blob": "ca4679c6aa611c5ec9a51128730d66992300f9db",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/logic/autoformal/test_legal_relational_norm_v1.py",
+      "sha256": "a599b2a6d194e69e0bfae68d22c8d84803dc8e55ecb727d454dea7790cf34930"
+    },
+    "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py": {
+      "bytes": 191215,
+      "git_blob": "d2ff87b54157344e79a584f5744ebb4ad3a5eef7",
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source/tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py",
+      "sha256": "df2da22d09366fa92cedda9e42c5c4aa80f3c562fa6b0035330ceb2c39bada11"
+    }
+  },
+  "other_current_roles_unchanged": 808,
+  "published": false,
+  "qualification": {
+    "cases": [
+      {
+        "case": "test_signed_governing_definition_context_must_match_selected_definition[governing definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_signed_governing_definition_context_must_match_selected_definition[definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_definition_requirement_accepts_the_selected_typed_occurrence[definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_definition_requirement_accepts_the_selected_typed_occurrence[with-retained-context]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_resolved_definition_context_covers_every_selected_use[missing-second-definition-definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_resolved_definition_context_covers_every_selected_use[missing-second-definition-governing definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_resolved_definition_context_covers_every_selected_use[complete-definition-set-definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_resolved_definition_context_covers_every_selected_use[complete-definition-set-governing definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_original_official_governing_context_covers_selected_typed_uses[missing-explicit-governing-definition]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_original_official_governing_context_covers_selected_typed_uses[complete-explicit-governing-definitions]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_original_official_governing_context_covers_selected_typed_uses[generic-definition-background]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_nested_definition_resolution_matches_typed_parent[exact-parent]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_official_nested_definition_resolution_matches_typed_parent[unrelated-occurrence]",
+        "message": null,
+        "outcome": "passed"
+      },
+      {
+        "case": "test_direct_official_nested_realization_binds_both_definitions",
+        "message": null,
+        "outcome": "passed"
+      }
+    ],
+    "command": {
+      "bytes": 1779,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/fixed-command.json",
+      "sha256": "f1d69efeba35dcf9663306add9c118510842df4b4f825bb830fabf927bfba248"
+    },
+    "junit": {
+      "bytes": 3115,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/fixed.xml",
+      "sha256": "a4a4eef9dc8c62b393c05aa4c0a3e03ead16f9b37ffdf09566e27860e79962f4"
+    },
+    "stderr_import_trace": {
+      "bytes": 801508,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/fixed.stderr-imports.log",
+      "sha256": "6f6a7965f7ac6df9b67fd798a995a7e03656870c7bda3ca60058f633b54741a9"
+    },
+    "stdout": {
+      "bytes": 183,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/fixed.stdout.log",
+      "sha256": "323582a9a63b082c2b022b7d5a2291ca400c71218befc4f8c19cd020a0ab273c"
+    },
+    "terminal": {
+      "elapsed_seconds": 116.1148893260397,
+      "reaped": true,
+      "returncode": 0
+    },
+    "terminal_file": {
+      "bytes": 72,
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/fixed-terminal.json",
+      "sha256": "d5f222517d200c9766244349c580ed1c855008e48ce00d798f38d13483e4cd3f"
+    }
+  },
+  "schema": "phase2-official-nested-definition-context-private-qualification/v1",
+  "source_66d1_role_readback": {
+    "bytes": 272260,
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase2-66d1-nested-definition-context-iRq6ANQp/source-66d1-role-readback.json",
+    "sha256": "7d78110f066a73c0fac24f05d8d269b0f065e5559e1de7df014bce1891a8c67a"
+  }
+}

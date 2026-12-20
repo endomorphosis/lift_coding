@@ -1,0 +1,148 @@
+{
+  "scope": "Saved decoder comparison receipt abstention reasons reconciled against observed terminal tokens.",
+  "base": "66d1a8d0a80a17cf202639c9254e10e702c15c8e",
+  "local_origin_main_at_close": "66d1a8d0a80a17cf202639c9254e10e702c15c8e",
+  "observed_or_fixture_drift": [],
+  "roles": {
+    "scripts/ops/legal_ir/summarize_legal_decoder_comparison.py": {
+      "before": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/owner.before.py.DATA",
+        "bytes": 52695,
+        "sha256": "3e517ab2abe9909dddf76573a811079ee342c2c97b4454191537682f1854f124",
+        "git_blob": "454c54d5e0fb9bf5f208a9b8eb58894efaea07e9"
+      },
+      "after": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/owner.after.py.DATA",
+        "bytes": 53353,
+        "sha256": "83c0f57fdb6826038c1f63596c768cccdfa66b16010f7125d1a99ac089e5a085",
+        "git_blob": "f69e275474895bd897672860c4306642fb0d0aaa"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_summarize_legal_decoder_comparison.py": {
+      "before": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/owning-test.before.py.DATA",
+        "bytes": 64748,
+        "sha256": "fc6404edec96477f3d637299c3d6ed21fcf7c3f2642b9598b4be06f9a836d7c3",
+        "git_blob": "89b8aa1275459fe2044767b584ad7665bfce007e"
+      },
+      "after": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/owning-test.after.py.DATA",
+        "bytes": 67684,
+        "sha256": "78f400457d0fe243fa407dffa60dc28c97f420ebb4d7a4bbfd45abe6af1d9e09",
+        "git_blob": "00ada76aa80b615b09f721f9762b3be1ba0827a3"
+      }
+    }
+  },
+  "patches": {
+    "forward": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/exact-two-file-forward.patch",
+      "bytes": 6119,
+      "sha256": "fb4828d70d518d09fae762d073886bcc2902b63b8e81cc49f5f89d92f555c84f"
+    },
+    "inverse": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/exact-two-file-inverse.patch",
+      "bytes": 6119,
+      "sha256": "394a2018310b27598077c1f2615623a73d9610fbe2532d371e7f96400c383e82"
+    }
+  },
+  "exact_round_trip": true,
+  "old_owning_test_prefix_exact": true,
+  "red": {
+    "returncode": 1,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red-v03.log",
+      "bytes": 14412,
+      "sha256": "3ba771c6c4dac5acb61f336c8c9fcf8d9a9e0ff6abb59bf84b943d3bd667a9b8"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red-v03.xml",
+      "bytes": 15069,
+      "sha256": "4f6bc41bb417545e6dc58a183f89aed87d5a1edbfcf416c00f95014ccdd3c30b"
+    },
+    "cases": 7,
+    "passed": 3,
+    "failure": 4,
+    "error": 0,
+    "skipped": 0
+  },
+  "owning": {
+    "returncode": 0,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/final.log",
+      "bytes": 260,
+      "sha256": "a043624cdfffd669085a5f3c11b74496b292b2ed94ae093fdb400b73ead985da"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/final.xml",
+      "bytes": 36130,
+      "sha256": "47cea6b6286e941989b166b06e5fd219d61f9578e6a77429510a3ec5f0c98f55"
+    },
+    "cases": 158,
+    "passed": 158,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "downstream": {
+    "returncode": 0,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/downstream-v02.log",
+      "bytes": 99,
+      "sha256": "efde546eb3a5f0032818ff56cb040ffc19dafe81ada53d2546e1a709eaed9c83"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/downstream-v02.xml",
+      "bytes": 11101,
+      "sha256": "184a606c651556a43ca683912ccaa20eaf50e36f3806259dca3ef67f19959524"
+    },
+    "cases": 58,
+    "passed": 58,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "total_unique_passed": 216,
+  "all_seven_added_cases_passed": true,
+  "all_four_preimage_failures_pass_in_final": true,
+  "executed_and_fixture_roles": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/executed-and-fixture-role-pins.json",
+    "bytes": 42758,
+    "sha256": "07f5e429e2d2a32cb10b5592d571aec18a55dc78c0ecdaba58c5129078768982"
+  },
+  "executed_and_fixture_role_count": 89,
+  "initial_collection_refusals": {
+    "red": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red.log",
+      "bytes": 1216,
+      "sha256": "fa970eec8bf7ecfd231f21454665b87742d01c593731c82705a566626d4bfff9"
+    },
+    "red-v02": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/red-v02.log",
+      "bytes": 1572,
+      "sha256": "c82df4bbdc99dd8c0e1c502eccb13459bb62bd12251c2c15514743777d793c15"
+    }
+  },
+  "initial_downstream_missing_fixture": {
+    "returncode": 1,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/downstream.log",
+      "bytes": 41345,
+      "sha256": "2605270703cfd45518ca02197234e8fcd34e59dbe3275299967ea52b01fd2f2c"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-saved-decoder-abstention-trace-66d1-TApBih8L/downstream.xml",
+      "bytes": 52710,
+      "sha256": "d138cbdc738a3f6a908f030dbf16916b8abce3f82440230c5f772386c66ac8b6"
+    },
+    "cases": 58,
+    "passed": 42,
+    "failure": 16,
+    "error": 0,
+    "skipped": 0
+  },
+  "current_traces_with_no_eos_can_record_length_limit": true,
+  "current_recorded_codec_rejection_requires_first_eos_at_final_token": true,
+  "unrecorded_traces_and_precontract_historical_paths_remain_readable": true,
+  "model_native_legal_or_source_executed": false,
+  "publication": false
+}

@@ -1,0 +1,47 @@
+{
+  "attempt_terminal_returncode": 1,
+  "child_cause": "TrainingJobValidationError: reviewed decoder exact-resume identities differ",
+  "child_log": {
+    "bytes": 3549,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/actual-cuda-hnMVOKxN/attempt/reviewed-worker.log",
+    "sha256": "c0b8290f64882f1be4e38fb2ee885114ae20c4d3fd126c043eaf7b097d5d6099"
+  },
+  "child_terminal": {
+    "bytes": 435,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/actual-cuda-hnMVOKxN/attempt/reviewed-failure.json",
+    "sha256": "6b5718e3297a53c8746cec51ecbb58edcbea9839a9b84dbfa7939c713faf720b"
+  },
+  "cuda_observed_before_termination": true,
+  "current_main_hardware_qualification": false,
+  "entry_and_resource_admission_completed": true,
+  "headroom_preflight": {
+    "bytes": 916,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/actual-cuda-hnMVOKxN/advisory-headroom-window.json",
+    "sha256": "5e39f185700eacfed643da876fba66f96ddd2e1dc70169d1e9dad1de237eeeeb"
+  },
+  "launcher_exit": {
+    "bytes": 2,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/actual-cuda-hnMVOKxN/launcher.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "no_retained_generation_or_scored_rows": true,
+  "original_child_waited": true,
+  "original_lease_released": true,
+  "parent_terminal": {
+    "bytes": 5348,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/actual-cuda-hnMVOKxN/actual-managed-v12-cuda.json",
+    "sha256": "aba41531aa14c6311bb6f69baa2cd39cf5e423ecccabc1023d882b8ae42ac491"
+  },
+  "request": {
+    "bytes": 32257,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/managed-v12-portable/actual-cuda-hnMVOKxN/reviewed-evaluation-request.json",
+    "sha256": "5bacc6428ee64c21d76ba5a0eb61eda6f5bba022fffd9b6d61e191566acefd3a"
+  },
+  "schema": "v12-frozen-cuda-parent-guard-overlay-attempt/v1",
+  "scope": "fictional source-only fixture with original checkpoint producer frozen; inference and parent callback changes only",
+  "verified_source_and_role_comparison": {
+    "bytes": 4957,
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-parent-single-guard-z12dYbpN/portable-cuda-comparison-kx020nuD/exact-two-role-frozen-cuda-comparison-inputs.json",
+    "sha256": "d42d8d913b9cd8ffa4e88d980eb6bfd737ac3645f905f99894bcb76b3905563d"
+  }
+}

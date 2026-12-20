@@ -1,0 +1,660 @@
+{
+  "driver_sha256": "d78ff95d1b2bc4c74810dcff8a99bac25851c848bed18b34d5901577f75d26a0",
+  "gpu_or_model_run": false,
+  "matched_operations_and_acknowledgements": true,
+  "median": {
+    "guard_only": {
+      "baseline": {
+        "cpu_seconds": 0.366784288,
+        "physical_reads": 0.0,
+        "rchar": 705964450.0,
+        "read_calls": 11234.0,
+        "source_passes": 192.0,
+        "wall_seconds": 0.3668032545
+      },
+      "candidate": {
+        "cpu_seconds": 0.18331030399999998,
+        "physical_reads": 0.0,
+        "rchar": 353007490.0,
+        "read_calls": 5666.0,
+        "source_passes": 96.0,
+        "wall_seconds": 0.1833092555
+      },
+      "cpu_reduction_pct": 50.022312842364734,
+      "read_bytes_reduction_pct": 49.996421207895104
+    },
+    "mixed": {
+      "baseline": {
+        "cpu_seconds": 1.5685300400000002,
+        "physical_reads": 0.0,
+        "rchar": 3044489980.0,
+        "read_calls": 48440.0,
+        "source_passes": 828.0,
+        "wall_seconds": 1.568605582
+      },
+      "candidate": {
+        "cpu_seconds": 1.3653073359999999,
+        "physical_reads": 0.0,
+        "rchar": 2632780547.0,
+        "read_calls": 41944.0,
+        "source_passes": 716.0,
+        "wall_seconds": 1.3653683475
+      },
+      "cpu_reduction_pct": 12.956251956768405,
+      "read_bytes_reduction_pct": 13.523100279673116
+    }
+  },
+  "observations": [
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.371647616,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.371708473
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.612701664,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.612930187
+      },
+      "pair": 0,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.187263504,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.187298511
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.3958192,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.396463333
+      },
+      "pair": 0,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.187772352,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.187801591
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.393277728,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.393484036
+      },
+      "pair": 1,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.379483088,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.387960664
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.625045392,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.625173479
+      },
+      "pair": 1,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.368176384,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.368186556
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.564633024,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.564690233
+      },
+      "pair": 2,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.18188416,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.181883443
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.356371552,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.357819456
+      },
+      "pair": 2,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.189280544,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.189319232
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.411710032,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.411985955
+      },
+      "pair": 3,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.365392192,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.365419953
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.566818784,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.566904952
+      },
+      "pair": 3,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.368188768,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.368218084
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.608722384,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.608884223
+      },
+      "pair": 4,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.183331152,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.183330522
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.36820056,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.368275927
+      },
+      "pair": 4,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.182786336,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.182785263
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.362414112,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.362460768
+      },
+      "pair": 5,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.360920768,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.360924083
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.570241296,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.570306212
+      },
+      "pair": 5,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.36322112,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.36322422
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.55954,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.559602622
+      },
+      "pair": 6,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.183289456,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.183287989
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.354282432,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.354364687
+      },
+      "pair": 6,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "candidate",
+      "campaign_owner_sha256": "a0aad31158586ac2d2f51a995ecdd1172924c94838a9e2fe492edc41758ef5b2",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.18201712,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 353007490,
+        "read_calls": 5666,
+        "source_passes": 96,
+        "wall_seconds": 0.182024348
+      },
+      "inference_owner_sha256": "6073f54bb091fb9910a9f2cbabeb6c58432686a8883c9af30e49acceaff01099",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.351808768,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 2632780547,
+        "read_calls": 41944,
+        "source_passes": 716,
+        "wall_seconds": 1.351900777
+      },
+      "pair": 7,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    },
+    {
+      "arm": "baseline",
+      "campaign_owner_sha256": "bb51812636d5b71a5778a3c4e5b4cb54831ad8f80430b2fad0eb43aa986b105f",
+      "guard_only": {
+        "acknowledged": 48,
+        "cpu_seconds": 0.361670128,
+        "operations": {
+          "ADMISSION": 0,
+          "ASSET": 0,
+          "FINISH": 0,
+          "GUARD": 48
+        },
+        "physical_reads": 0,
+        "rchar": 705964450,
+        "read_calls": 11234,
+        "source_passes": 192,
+        "wall_seconds": 0.361707449
+      },
+      "inference_owner_sha256": "8a3e16de982bc6de1f0f9c85bb2f3683e92ab635e2955be3eb85649deb24cbb1",
+      "lifecycle_roles": 11,
+      "mixed": {
+        "acknowledged": 207,
+        "cpu_seconds": 1.556552576,
+        "operations": {
+          "ADMISSION": 102,
+          "ASSET": 48,
+          "FINISH": 1,
+          "GUARD": 56
+        },
+        "physical_reads": 0,
+        "rchar": 3044489980,
+        "read_calls": 48440,
+        "source_passes": 828,
+        "wall_seconds": 1.556595274
+      },
+      "pair": 7,
+      "scope": "fake CUDA owner, real callback socket and checked current source bytes; CPU only"
+    }
+  ],
+  "paired_trials": 8,
+  "same_11_lifecycle_roles": true,
+  "source_guard_includes_exact_worker_producer_map": true
+}
