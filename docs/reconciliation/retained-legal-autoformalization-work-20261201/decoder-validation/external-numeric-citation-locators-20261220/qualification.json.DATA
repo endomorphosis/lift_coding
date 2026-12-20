@@ -1,0 +1,102 @@
+{
+  "scope": "Keep printed numeric separators in opaque external-benchmark citation locators and preserve coherent historical repeated-label replay.",
+  "base": "3917cee9b48483693cbfdcb7ef65f33012730e2f",
+  "local_origin_main_at_close": "3917cee9b48483693cbfdcb7ef65f33012730e2f",
+  "observed_or_fixture_drift": [],
+  "roles": {
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_external_benchmark.py": {
+      "before": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/owner.before.py.DATA",
+        "bytes": 76288,
+        "sha256": "f3184c874fc894966c0cebf0274b3c3a9ff3289424f1aded056234385254d50e",
+        "git_blob": "d55dc89a5c8b4c8ad2157b366825683e09a77eb4"
+      },
+      "after": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/owner.after.py.DATA",
+        "bytes": 77020,
+        "sha256": "7fcc9941e39b691a03aaced93cec51a039ff1158de9b87f7142db44656939e64",
+        "git_blob": "75d8ba50ccd0966aaa269175b6120f93a80c3eb9"
+      }
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_external_benchmark.py": {
+      "before": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/owning-test.before.py.DATA",
+        "bytes": 109783,
+        "sha256": "65f090e8ed78d10eb40e1776180f7d420038452a68fca47e3d92f58a354fee9a",
+        "git_blob": "3c74e04aa720155d731d12a1d5c7cd62cd2ccede"
+      },
+      "after": {
+        "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/owning-test.after.py.DATA",
+        "bytes": 113036,
+        "sha256": "30d32270ce140a8429059b2ee59a3375a8b876e10e1532a06b4531eb5c8c0f3f",
+        "git_blob": "a2d0fe11c07d5cdca76fec47c8dab065078e2d7f"
+      }
+    }
+  },
+  "patches": {
+    "forward": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/exact-two-file-forward.patch",
+      "bytes": 5995,
+      "sha256": "b1b9dc683c5a2a940cf8e9ce2958d4f2922fbd0a44f85a96e7846d6631affa15"
+    },
+    "inverse": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/exact-two-file-inverse.patch",
+      "bytes": 5995,
+      "sha256": "bf72d61bd24901ad0568d7522afb575ae96a84c2b07914d2e319dbbf0d3f4cd5"
+    }
+  },
+  "exact_round_trip": true,
+  "old_owning_test_prefix_exact": true,
+  "red": {
+    "returncode": 1,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/red.log",
+      "bytes": 6495,
+      "sha256": "9718509c111202f6700b8bd8b8950b33f5eac1fd14e456d237c809abb7a4652e"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/red.xml",
+      "bytes": 7798,
+      "sha256": "1ac7befed9fa4a07a91321696d0483194303bdfb4347389d81ec08ac915921a0"
+    },
+    "cases": 6,
+    "passed": 2,
+    "failure": 4,
+    "error": 0,
+    "skipped": 0
+  },
+  "green": {
+    "returncode": 0,
+    "log": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/final.log",
+      "bytes": 660,
+      "sha256": "95ee2cf8d6bcedec1bcd8f7de260a1c323a38333d7da852a117b73e97a8b9105"
+    },
+    "junit": {
+      "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/final.xml",
+      "bytes": 113910,
+      "sha256": "a38708b1edf5056f13bdf9cb9ebfe4f962502c7dc0d8e776d263aae8e8001b19"
+    },
+    "cases": 532,
+    "passed": 532,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "final_tests_by_owner": {
+    "test_legal_ir_external_benchmark": 349,
+    "test_external_validity_promotion_gate": 183
+  },
+  "all_six_added_cases_in_final": true,
+  "all_four_preimage_failures_pass_in_final": true,
+  "executed_and_fixture_roles": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/phase8-opaque-citation-locator-boundary-eadb-MphprLIl/executed-and-fixture-role-pins.json",
+    "bytes": 39487,
+    "sha256": "a00bb0c603f617dd154e5a63b785950fbc4da9f66889a97db3dae6cffa608b14"
+  },
+  "executed_and_fixture_role_count": 96,
+  "legacy_ascii_abbreviations_and_consistent_old_anchor_keys_preserved": true,
+  "grouping_cluster_changed": false,
+  "legal_interpretation_or_native_or_model_executed": false,
+  "publication": false
+}

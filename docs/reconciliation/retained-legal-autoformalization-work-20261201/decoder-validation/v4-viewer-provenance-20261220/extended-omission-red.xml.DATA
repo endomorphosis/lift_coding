@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="12.194" timestamp="2026-12-20T03:38:11.812937+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_verified_corpus_row_projection_uses_only_exact_selected_package_rows[None]" time="0.555" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_physical_v4_checks_unselected_published_viewer_rows[missing-schema-and-verification-invalid published row shape or identity]" time="5.916"><failure message="Failed: DID NOT RAISE &lt;class 'ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1.ReleaseCoordinatorError'&gt;">physical_closure_material_v3 = {'capture': {'documents': [{'canonical_citation': 'fictional:1', 'entry_cid': 'fixture:physical-crosswalk/unit-1', 'le...cedao/uscode-autoformal-entity-cache', 'revision': 'cccccccccccccccccccccccccccccccccccccccc', 'role': 'entity'}], ...}
+variant = 'missing-schema-and-verification'
+message = 'invalid published row shape or identity'
+
+    @pytest.mark.parametrize(("variant", "message"), [
+        ("complete", None),
+        ("missing-admission", "invalid published row"),
+        ("wrong-release", "release point differs"),
+        ("wrong-identity", "published row legal identity"),
+        ("unverified", "published row source verification is not verified"),
+        ("missing-schema", None),
+        ("unverified-missing-schema", "published row source verification is not verified"),
+        ("missing-schema-and-verification", "invalid published row shape or identity"),
+        ("missing-schema-and-checksum", "invalid published row shape or identity"),
+        ("foreign-schema", "published row schema version"),
+        ("null-schema", "published row schema version"),
+    ])
+    def test_physical_v4_checks_unselected_published_viewer_rows(physical_closure_material_v3, variant, message):
+        from ipfs_datasets_py.logic.autoformal import legal_release_coordinator_v1 as release
+    
+        request = reviewed_physical_whole_norm_control_v2(physical_closure_material_v3,
+            packaged_corpus_variant="unselected-published-" + variant, derive_realization=False)
+        raw, pin = request["physical_request_raw"], request["physical_request_sha256"]
+        if message is not None:
+&gt;           with pytest.raises(release.ReleaseCoordinatorError, match=message):
+E           Failed: DID NOT RAISE &lt;class 'ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1.ReleaseCoordinatorError'&gt;
+
+tests/unit/logic/autoformal/test_corpus_release_cli.py:7246: Failed</failure></testcase><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_physical_v4_checks_unselected_published_viewer_rows[missing-schema-and-checksum-invalid published row shape or identity]" time="4.547"><failure message="Failed: DID NOT RAISE &lt;class 'ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1.ReleaseCoordinatorError'&gt;">physical_closure_material_v3 = {'capture': {'documents': [{'canonical_citation': 'fictional:1', 'entry_cid': 'fixture:physical-crosswalk/unit-1', 'le...cedao/uscode-autoformal-entity-cache', 'revision': 'cccccccccccccccccccccccccccccccccccccccc', 'role': 'entity'}], ...}
+variant = 'missing-schema-and-checksum'
+message = 'invalid published row shape or identity'
+
+    @pytest.mark.parametrize(("variant", "message"), [
+        ("complete", None),
+        ("missing-admission", "invalid published row"),
+        ("wrong-release", "release point differs"),
+        ("wrong-identity", "published row legal identity"),
+        ("unverified", "published row source verification is not verified"),
+        ("missing-schema", None),
+        ("unverified-missing-schema", "published row source verification is not verified"),
+        ("missing-schema-and-verification", "invalid published row shape or identity"),
+        ("missing-schema-and-checksum", "invalid published row shape or identity"),
+        ("foreign-schema", "published row schema version"),
+        ("null-schema", "published row schema version"),
+    ])
+    def test_physical_v4_checks_unselected_published_viewer_rows(physical_closure_material_v3, variant, message):
+        from ipfs_datasets_py.logic.autoformal import legal_release_coordinator_v1 as release
+    
+        request = reviewed_physical_whole_norm_control_v2(physical_closure_material_v3,
+            packaged_corpus_variant="unselected-published-" + variant, derive_realization=False)
+        raw, pin = request["physical_request_raw"], request["physical_request_sha256"]
+        if message is not None:
+&gt;           with pytest.raises(release.ReleaseCoordinatorError, match=message):
+E           Failed: DID NOT RAISE &lt;class 'ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1.ReleaseCoordinatorError'&gt;
+
+tests/unit/logic/autoformal/test_corpus_release_cli.py:7246: Failed</failure></testcase></testsuite></testsuites>

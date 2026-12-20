@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="11" time="9.326" timestamp="2026-12-20T03:39:14.403207+00:00" hostname="spark-b271"><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_dependency_prefix_uses_only_parent_environment_and_preserves_legacy_discovery" time="0.006"><failure message="Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py:1133: in test_reviewed_dependency_prefix_uses_only_parent_environment_and_preserves_legacy_discovery
+    with pytest.raises(RuntimeError, match="interpreter site directories first"):
+E   Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cuda_callback_reports_headroom_as_a_terminal_failure[explicit]" time="0.013"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'reviewed CUDA child reported memory headroom pressure'&#10; Input: 'closed reviewed callback request binding/sequence differs'">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py:1535: in test_reviewed_cuda_callback_reports_headroom_as_a_terminal_failure
+    channel.server.poll()
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py:704: in poll
+    _require(type(frame) is dict and set(frame) == {"schema", "request_sha256", "sequence",
+ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py:48: in _require
+    raise CampaignProcessError(message)
+E   ipfs_datasets_py.optimizers.logic_theorem_optimizer.autoencoder_campaign_process.CampaignProcessError: closed reviewed callback request binding/sequence differs
+
+During handling of the above exception, another exception occurred:
+tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py:1534: in test_reviewed_cuda_callback_reports_headroom_as_a_terminal_failure
+    with pytest.raises(RuntimeError, match="reviewed CUDA child reported memory headroom pressure") as error:
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'reviewed CUDA child reported memory headroom pressure'
+E    Input: 'closed reviewed callback request binding/sequence differs'</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cpu_callback_refuses_a_cuda_headroom_frame" time="0.001" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cuda_headroom_rejects_unbound_failure_evidence[payload-explicit]" time="0.000" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cuda_headroom_rejects_unbound_failure_evidence[request_identity-explicit]" time="0.000" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cuda_headroom_rejects_unbound_failure_evidence[stale_lease-explicit]" time="0.000" /><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cuda_bootstrap_reports_headroom_after_releasing_budget[budget-enter]" time="0.006"><failure message="AssertionError: assert ['budget-ente...llback-close'] == ['report-cuda...llback-close']&#10;  &#10;  At index 0 diff: 'budget-enter' != 'report-cuda-headroom'&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py:1765: in test_reviewed_cuda_bootstrap_reports_headroom_after_releasing_budget
+    assert fixture.events[-2:] == ["report-cuda-headroom", "callback-close"]
+E   AssertionError: assert ['budget-ente...llback-close'] == ['report-cuda...llback-close']
+E     
+E     At index 0 diff: 'budget-enter' != 'report-cuda-headroom'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cuda_bootstrap_reports_headroom_after_releasing_budget[evaluate]" time="0.005"><failure message="AssertionError: assert ['budget-exit...llback-close'] == ['report-cuda...llback-close']&#10;  &#10;  At index 0 diff: 'budget-exit' != 'report-cuda-headroom'&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py:1765: in test_reviewed_cuda_bootstrap_reports_headroom_after_releasing_budget
+    assert fixture.events[-2:] == ["report-cuda-headroom", "callback-close"]
+E   AssertionError: assert ['budget-exit...llback-close'] == ['report-cuda...llback-close']
+E     
+E     At index 0 diff: 'budget-exit' != 'report-cuda-headroom'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_campaign_process" name="test_reviewed_cuda_bootstrap_reports_headroom_after_releasing_budget[unacknowledged]" time="0.005"><failure message="AssertionError: assert ['budget-exit...llback-close'] == ['report-cuda...llback-close']&#10;  &#10;  At index 0 diff: 'budget-exit' != 'report-cuda-headroom'&#10;  Use -v to get more diff">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py:1765: in test_reviewed_cuda_bootstrap_reports_headroom_after_releasing_budget
+    assert fixture.events[-2:] == ["report-cuda-headroom", "callback-close"]
+E   AssertionError: assert ['budget-exit...llback-close'] == ['report-cuda...llback-close']
+E     
+E     At index 0 diff: 'budget-exit' != 'report-cuda-headroom'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_reviewed_inference_retains_typed_cuda_pressure_after_reaping[True]" time="4.555"><failure message="AssertionError: assert 'error' == 'cuda_headroom_pressure'&#10;  &#10;  - cuda_headroom_pressure&#10;  + error">tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_inference.py:1326: in test_reviewed_inference_retains_typed_cuda_pressure_after_reaping
+    assert failure["failure_kind"] == ("cuda_headroom_pressure" if observed else "error")
+E   AssertionError: assert 'error' == 'cuda_headroom_pressure'
+E     
+E     - cuda_headroom_pressure
+E     + error</failure></testcase><testcase classname="tests.unit.optimizers.logic_theorem_optimizer.test_autoencoder_inference" name="test_reviewed_inference_retains_typed_cuda_pressure_after_reaping[False]" time="0.812" /></testsuite></testsuites>

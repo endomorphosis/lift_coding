@@ -1,0 +1,53 @@
+{
+  "actual_admission_decision": "existing live scheduler and CUDA device budget",
+  "advisory_window_passed": true,
+  "memfree_threshold_kib": 5242880,
+  "observed_utc": "2026-12-20T03:31:25.213329+00:00",
+  "pins": {
+    "../qualified-fit-portable-v2/actual-v5-cuda-worker.json": "7d5b792fd335671e8ab77a50399b55de0af1e35a3e060874baccd2e4ce0edefd",
+    "exact-current-train-independent-query/current-fitted-train-and-heldout.json": "704a0be19d6b9a542e54d37fbd9fad311ef4412578560be40a06cf9415c0bc7d",
+    "full-typed-target-token-capacity.json": "027361a93ea87170ae5101bf5b9b5fe5716fcec7c3a49f5593155961e12da123",
+    "run_compact_v12_packed_capacity_pinned.py": "d16dd03f498a390809eea9509b63de4d8489666b1c990168ca6747449c8c85ad",
+    "select-portable-packed-cuda.sh": "b3feda1833ac87abc71ff637726b890c2d369eb0bb0cb7a3c00bfd096d6a8221"
+  },
+  "previous_failure": {
+    "path": "/home/barberb/codex-recovery/2026-12-16/reviewed-v12-bound-transport-compression-YD6QKDMk/current-3ca3-source-gWsG9pph/managed-v12-portable/actual-cuda-5BKEQSDz/CLOSED-portable-CUDA-hardware-and-publication.json",
+    "sha256": "3a1bb555a161e4691b9639ce0ebf35a57e50327004539b622f9fba64a01e267e"
+  },
+  "same_frozen_source_and_fixture": true,
+  "samples": [
+    {
+      "free_kib": 21573444,
+      "monotonic": 1214657.244977895
+    },
+    {
+      "free_kib": 21377084,
+      "monotonic": 1214658.245188197
+    },
+    {
+      "free_kib": 21063624,
+      "monotonic": 1214659.24549471
+    },
+    {
+      "free_kib": 22584260,
+      "monotonic": 1214660.245781845
+    },
+    {
+      "free_kib": 22229148,
+      "monotonic": 1214661.246086005
+    },
+    {
+      "free_kib": 23790276,
+      "monotonic": 1214662.246290897
+    },
+    {
+      "free_kib": 22733096,
+      "monotonic": 1214663.246948493
+    },
+    {
+      "free_kib": 22177552,
+      "monotonic": 1214664.247157913
+    }
+  ],
+  "source_path_pins": 11
+}

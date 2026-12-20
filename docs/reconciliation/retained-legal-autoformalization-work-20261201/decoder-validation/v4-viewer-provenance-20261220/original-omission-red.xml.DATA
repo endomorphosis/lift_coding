@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="59.838" timestamp="2026-12-20T03:34:01.969967+00:00" hostname="spark-b271"><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_physical_v4_viewer_corpus_may_include_unselected_sources[unselected-addition]" time="23.635" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_physical_v4_viewer_corpus_may_include_unselected_sources[unselected-admitted]" time="22.942" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_physical_v4_checks_unselected_published_viewer_rows[complete-None]" time="4.575" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_physical_v4_checks_unselected_published_viewer_rows[unverified-published row source verification is not verified]" time="3.096" /><testcase classname="tests.unit.logic.autoformal.test_corpus_release_cli" name="test_physical_v4_checks_unselected_published_viewer_rows[unverified-missing-schema-published row]" time="4.589"><failure message="Failed: DID NOT RAISE &lt;class 'ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1.ReleaseCoordinatorError'&gt;">physical_closure_material_v3 = {'capture': {'documents': [{'canonical_citation': 'fictional:1', 'entry_cid': 'fixture:physical-crosswalk/unit-1', 'le...cedao/uscode-autoformal-entity-cache', 'revision': 'cccccccccccccccccccccccccccccccccccccccc', 'role': 'entity'}], ...}
+variant = 'unverified-missing-schema', message = 'published row'
+
+    @pytest.mark.parametrize(("variant", "message"), [
+        ("complete", None),
+        ("missing-admission", "invalid published row"),
+        ("wrong-release", "release point differs"),
+        ("wrong-identity", "published row legal identity"),
+        ("unverified", "published row source verification is not verified"),
+        ("unverified-missing-schema", "published row"),
+        ("foreign-schema", "published row schema version"),
+    ])
+    def test_physical_v4_checks_unselected_published_viewer_rows(physical_closure_material_v3, variant, message):
+        from ipfs_datasets_py.logic.autoformal import legal_release_coordinator_v1 as release
+    
+        request = reviewed_physical_whole_norm_control_v2(physical_closure_material_v3,
+            packaged_corpus_variant="unselected-published-" + variant, derive_realization=False)
+        raw, pin = request["physical_request_raw"], request["physical_request_sha256"]
+        if message is not None:
+&gt;           with pytest.raises(release.ReleaseCoordinatorError, match=message):
+E           Failed: DID NOT RAISE &lt;class 'ipfs_datasets_py.logic.autoformal.legal_release_coordinator_v1.ReleaseCoordinatorError'&gt;
+
+tests/unit/logic/autoformal/test_corpus_release_cli.py:7231: Failed</failure></testcase></testsuite></testsuites>
