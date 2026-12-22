@@ -213,9 +213,59 @@ class Versions:
             write(path, data)
         return identity
 
+    def _unpack_snapshot(self, identity):
+        """Read one delta and its ordinary, uncompressed v1 anchor. Never follow chains."""
+        require(isinstance(identity, str) and HASH.fullmatch(identity), "invalid version ID")
+        root = self.root / "packed-snapshots-v1"
+        path = root / identity
+        require(root.resolve() == root and not path.is_symlink(), "indirect snapshot delta")
+        _identity(path)
+        data = path.read_bytes()
+        part = parse(data)
+        require(
+            part.keys() == {"anchor", "fields", "changed", "schema"}
+            and part["schema"] == "autoformalization-snapshot-delta/v1"
+            and encode(part) == data,
+            "invalid snapshot delta",
+        )
+        base = part["anchor"]
+        require(
+            isinstance(base, str) and HASH.fullmatch(base) and base != identity, "invalid anchor"
+        )
+        anchor = self.objects / base
+        _identity(anchor)
+        data = anchor.read_bytes()
+        require(sha(data) == base, "snapshot anchor damaged")
+        old = parse(data)
+        require(
+            old["schema"] == SCHEMA and old["type"] == "snapshot" and type(old["heads"]) is dict,
+            "invalid anchor type",
+        )
+        fields = part["fields"]
+        changed = part["changed"]
+        require(
+            type(fields) is dict
+            and fields.keys() == old.keys() - {"heads"}
+            and fields["schema"] == SCHEMA
+            and fields["type"] == "snapshot"
+            and type(changed) is dict
+            and all(old["heads"].get(n) != v for n, v in changed.items()),
+            "invalid snapshot patch",
+        )
+        old["heads"].update(changed)
+        original = encode(dict(fields, heads=old["heads"]))
+        require(sha(original) == identity, f"damaged packed snapshot {identity}")
+        return original
+
     def _read(self, identity, kind):
         require(isinstance(identity, str) and HASH.fullmatch(identity), "invalid version ID")
-        data = (self.objects / identity).read_bytes()
+        path = self.objects / identity
+        try:
+            data = path.read_bytes()
+        except FileNotFoundError:
+            if kind != "snapshot" or path.is_symlink():
+                raise
+            data = self._unpack_snapshot(identity)
         require(sha(data) == identity, f"object damaged {identity}")
         obj = parse(data)
         require(obj["schema"] == SCHEMA and obj["type"] == kind, "wrong object type")
