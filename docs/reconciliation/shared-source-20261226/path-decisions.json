@@ -1,0 +1,2442 @@
+{
+ "base": "d30cc18f1d26ec93d389651e52393a7cb6fd605c",
+ "historical": "a8cd9e0f78058a7a7ca24d5154fac3f65f3ff11a",
+ "historical_commits": [
+  "a5a3ae79f1dddddb874d58da5a3ec97727d4375a",
+  "36a2647314d04bf5956996c53e31374613291468",
+  "03dbf0c2356453dce14a2d4e0e69596c9a893ee7",
+  "5820f1feeacd9a58e4baed328cd673f13611e95c",
+  "4a29f394daede77f10ff524e26e850541d31c6ce",
+  "43987da70ac2da2be824aa23c516594f05aecb4d",
+  "74cbaf0064863ed995485a79d5d5f39bca451e10",
+  "eb2427da21d2b4252515a1378d23e65c636d3de9",
+  "a75971884dc97016827da64a4cfef39069cf0e50",
+  "faafc1378604a6e8b5451002e2d0b87796e287ec",
+  "62fd31f7d1444ba2842b71f436c1c57663722e82",
+  "7eccf1a265efc950e27f16bef27f26dfa80327fe",
+  "b062c33dfacb5b3d75a2de38af2dc869fc6d20d5",
+  "111dcf04a3572c2c7131f4bf03f89e996f2636bd",
+  "b6a336c653939e5a363b3a6606990a7faf9a2295",
+  "306233ea688e504f4b30ecab0d9e2d9554c67312",
+  "5b35b967cab845c7578e054599a490020c8b6c96",
+  "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+  "98b3f0df3cd548d59710f3e84d585288691d3d4a",
+  "c07ad361c243093c262e8daff399dac2d283b2b6",
+  "5444a7d1a95c834b3a1384446d377b02f24935f8",
+  "82e9a249e656c51fd1745906a5350c9d7fc45c0b",
+  "3970c0a1c2113031e8fbb0cb6d06450d01514882",
+  "c55c624c29b859fde661b2df863c2d7310027804",
+  "22ee3c85046bade322d82f15b33e559d8475ad15",
+  "2b20a72123c659e0325904d999d0e62353759ab7",
+  "c71584e01ac4e3a749d4de8e54d202320bfa0a51",
+  "8008898ef2e255b094b330a3141323adebcf5809",
+  "c0177c4997267e04d5fa3350883315ef6807ea7a",
+  "4699a4bbe68a15e837e833304ba883154248a42a",
+  "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+  "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+  "ecb77e642b4007b95807a4952f1fa94c572949bb",
+  "15f93671e3b74dfc2892d4469b9517fae457ab70",
+  "8e170a5c90eddab207885c887f8336c82d7d6cef",
+  "d17b064b7f73d80d860652a23b343ee4b562d045",
+  "b292069d6acd8d90d2acdc89ab9244ac366a7a47",
+  "bf78a3bd5c355f9b790abab2c549b7c19e3f530a",
+  "91674ea63270d4472779677fda619fbbea63e8b7",
+  "39ab39c201e1c1d49342066643dcf0449f499624",
+  "139ac5897e6e577dec9c9bf46327d915aa75f41e",
+  "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+  "ef953e96897f9d089feaaf68dde82488640df72e",
+  "e537e560ec7b5ecf222655383e977e8378a76859",
+  "53ff3fa1404b19c1670969c8d1fa909d48fb95fa",
+  "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+  "791fbf211dadd6aa056044b0ef2abb6273492cfd",
+  "8eec4f614ad05826da932e3f00f4dcd86c43c70e",
+  "d6e60782245b5b4a684c2abc39fb748db46e6361",
+  "d6061bd772ce8e8ba84d1a3dadf336fd391c7725",
+  "d27c4c58f6cec93134fd47326d5549d59c30cae8",
+  "299c2e8eed6da2cbda5c6c2e851c66f1246faae0",
+  "c25b7745711a0e67c51e8a9622b6e2182235a94f",
+  "8b84b6db0ae97f185c2d135cebd027f36921312b",
+  "aced8fb0d03d0663fdfea7a66dfa888749a836fe",
+  "7e30678cf474a5348f2712594b6eaf1c6cfc4472",
+  "79fd15c482470f2f18d48738d92c1ff634c45025",
+  "1bc9e8542b80e5adb1a40326eaf2aea0f6dad51a",
+  "5f9b0634ce85a26e1ab45754033d7cbaa8ac1282",
+  "b7dbf1bd05787260e138094bb2f077511f1e422b",
+  "a5c873068302dc30a1e47b4296239ca9f1833c5a",
+  "8cea3f1c9c173402d3a0ee648b587dc6d0a1f2cf",
+  "105db83fcd79527687c4772a6f4b68963e369690",
+  "fddea35add2edfd6aa4565f35fc3dc31572b2350",
+  "6a093415337367a3cf432acfd28276373fc2cd10",
+  "2b64941972ad599e5f8f9092a1f2729e5884b141",
+  "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa",
+  "7d2e8a7379c2134a231d65dd5e880c4c226a813e",
+  "a883e8730b535557f43835a36da3affb58398f06",
+  "c2b208187cecf85f3a9fe2c6a9c6136a546ec5c7",
+  "63c4d6b59636a70eb3959938cd9be7e4937803e8",
+  "de1d59787b03b28d8260f090b6e43f08b7f404e7",
+  "0a97399d2b1f40a186c25ca37ccf9bedabbf181a",
+  "51b38947cf0dcb7490e86a7460794523c6bfe55c",
+  "72e1bbebbcb50df67035cff6e24e2216b279f65b",
+  "9f25c842e0506b74620f7c2bf9eb83550d7c4bc5",
+  "581b5616a3d37b936c0e23208f76f403656fb8e5",
+  "dafceb3925758a4d034c803d86b9dd2afa74fa35",
+  "a42e646bb229fc2f81c304dd611ddf8d23b43213",
+  "37b55d34cc0e456850bb1359b0142fa1e528b48b",
+  "b4bfdda9d75893c3d5ece5cb52071a92d173ade6",
+  "de2becade194fcb0ccc280073b720969134d38a6",
+  "8c7006c52a7d271470734d004274441842cf24be",
+  "515ae7b9ad03bf04434b632699b29c7f0f86baef",
+  "eb096eae828cd48192b725c7e0ce468e50b4d771",
+  "e0b1fba37ec7f1ed1faae9356e2d4be63fde7567",
+  "1e9ee8c596b8337530e3aa1148578bdcd3478e5d",
+  "44fcf55ebce1d746db282a51415c3e9c4ae63282",
+  "e1e490f9b2a721431d9446cd1c81265491ce76b6",
+  "e61981da7ddc50ac8bbd97661eeb1c8d1a4f6bd7",
+  "df5e4ccf8e31902cecb8359962b11d7fd7128772",
+  "2000395794c6cccbbe9d76ceb470f145cce86552",
+  "42b7627138ada88eb2da3d8f65eb3145af7c15fa",
+  "8319e361f2e7438cf31872f0eb9ede2f4ca68a56",
+  "866fc892168cef5b0da1064481ee230cae7a2628",
+  "a01da6136252965c2a79d7940fadf05c06b9f8af",
+  "25045eb59328b788cb4b0275cfb690361833683d",
+  "00c24c69e4889779eb1a42f70f5c57d418d267bb",
+  "4c1dabd971181d9dc79d19ff22a2b14069b8e7e4",
+  "b92d0905da0fc31e504a681a739030472bd690e4",
+  "2325eb9d410214b4f9e6eb2c8a003d9fd6762dcb",
+  "2d1882a0ec7587bd332c9eb89e27da0442ac9408",
+  "51940eff89c6710bec098829d8a256975273b999",
+  "0fa59fdc2f97a36cc224cfb5fc4ef8206ff0491a",
+  "ebd835785962661dfb09e87ee81ae1df51e4a0c1",
+  "bffb6359a5e2acb968f394cee0263846a1c630f8",
+  "02232bd0363981dd060b03d58fd48c0b67a33ae3",
+  "a8cd9e0f78058a7a7ca24d5154fac3f65f3ff11a"
+ ],
+ "integrations": [
+  {
+   "hallucinate": "dad1793b0dee7982ad7fffa096417a6ca7d22779",
+   "qualification_sha256": "d75eb63c083899922cd2c6effec10ce2fe72e36668beb9a2e5a9ac7bed84f481",
+   "root": "4670d432d5ebc0d170064a8ae96f557242f93456",
+   "tip": "b6337eaf1afbfbade2b6b9b2e87780c5546f80dd",
+   "tree": "68712b2d9556d7397b757683f1491a34536fa72d",
+   "verified_at": "2026-12-26T05:47:20.085717+00:00",
+   "verified_sha256": "00070f8151835aed40dbbcbb2bb5f84334e9e24b2cbac7e50f98c325ac0de6e9"
+  },
+  {
+   "hallucinate": "80f7e9cf23e3e20f36685d0839063c9688f82ff6",
+   "qualification_sha256": "5599f9a35e6e150770a1169691844ec7b9857c14a5883fcbb836b5c075e6483c",
+   "root": "f33673b86ffb03bb619b26cb9634b17d8926e9b1",
+   "tip": "055bcfdacd9838f0726302730dec01c16845b36f",
+   "tree": "27a49a3bd0fe71ddb1889d16663b4b1912b5f709",
+   "verified_at": "2026-12-26T06:15:55.378187+00:00",
+   "verified_sha256": "95ffc2df237b7654df61c42065cb2a4ea3bde33f9fc2a26ac23245399b03596a"
+  },
+  {
+   "hallucinate": "3d05afa62ebe5ca1cc8c349f6d04571cfd409755",
+   "qualification_sha256": "2dfbccfb7fe3d5d4ffe8b0b21c40429d10f78df0fa3564adb72cf6339a348e69",
+   "root": "4adecdf89cddc4e0198018753e527a48448d81e3",
+   "tip": "e4d23e4f4b43404659eef5074c6d337b62679259",
+   "tree": "e0eff89530a41c63decbdfc37e5b177786a97053",
+   "verified_at": "2026-12-26T07:21:10.385335+00:00",
+   "verified_sha256": "789d778c07fc8a5a3c1d1f2df306ff82ca496eba1b356f71a16b9ccd001363e1"
+  },
+  {
+   "hallucinate": "051b1c8d439a386cd55116d4ea95d9df43f64ad0",
+   "qualification_sha256": "7603f2dc90fd4ec817b5743efe838d4ed906caed0ee2498803a833a442ea15ad",
+   "root": "fbff181667290cedd326c2748ba334010f5e93a6",
+   "tip": "83872f9af03a73a1e62f8ca73caa3128c20a61d3",
+   "tree": "e2ce14905acddf9fc4fb4b9e39466c301fc535ad",
+   "verified_at": "2026-12-26T05:28:51.979129+00:00",
+   "verified_sha256": "cce92f0c9d9f33759df4864b35198460e70111e4c81e65fb9addacd3bf585fa3"
+  },
+  {
+   "hallucinate": "e61f87d4e42686af5b44d7a321419950700f909c",
+   "qualification_sha256": "ca7fef90b0de7183c070ba12a301fcec5952f110005167ccc6204b70e9c18171",
+   "root": "afd86b32f22a7b3bae2b316cfd833f4c5a1cadfe",
+   "tip": "ba2ff815e8787f7e918a4e5513848d376e945ea6",
+   "tree": "c6461268c3b38a3bb277c9fe62c1158f5c1ebc09",
+   "verified_at": "2026-12-26T05:16:07.731797+00:00",
+   "verified_sha256": "a289ce3c54cc5e233b7a52fcf8f673ef19f43f11e31f39d7c15d770adb978d08"
+  },
+  {
+   "hallucinate": "4d0f8e9395a6e3aed7795576c1842dce9d392915",
+   "qualification_sha256": "7d3947307da05eb5704c7987914561c59c539d81ce80a5c213bbac711ead495e",
+   "root": "48c0443bc0607b8b1dd19ea489ce7676488128cd",
+   "tip": "8a5f17a2138b3dff7101ab13a53dad6a8a422838",
+   "tree": "91bb0e88f2d28b7fe996010599c7323fbaaa7402",
+   "verified_at": "2026-12-26T04:50:48.686555+00:00",
+   "verified_sha256": "4ebbd92cc13004dcff8058267536c649afc262c1664b3bcee828fb03e96067fe"
+  },
+  {
+   "hallucinate": "614773c8c1d16290fe7e163a060c8bcc139fea86",
+   "qualification_sha256": "fbe09c9ecc07227d84319dea97715729af02ed019ebf4d853abd58524eeca34d",
+   "root": "c2783835ada898a27c72fd07eb5ffc0354c2c5aa",
+   "tip": "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c",
+   "tree": "14f1faef68620a570c977ec365a8a8fd4ea82229",
+   "verified_at": "2026-12-26T05:05:26.912724+00:00",
+   "verified_sha256": "def9464a4ba20c3196bd9725f89e0a6360824513077f0498e0fb3fde8b33b33c"
+  }
+ ],
+ "paths": [
+  {
+   "basis": "Local checks cover the recovered calendar and string cases. The workflow keeps later local test selections.",
+   "changes": [
+    "306233ea688e504f4b30ecab0d9e2d9554c67312",
+    "5b35b967cab845c7578e054599a490020c8b6c96",
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+    "98b3f0df3cd548d59710f3e84d585288691d3d4a",
+    "4c1dabd971181d9dc79d19ff22a2b14069b8e7e4"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "a160eb964b3cc3d90db4bb9094c49453dd713811",
+   "id": 0,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "9ff97fc85fac6a9687b6698faf0a83a7b503d1b5",
+   "observed_blob": "9ff97fc85fac6a9687b6698faf0a83a7b503d1b5",
+   "observed_mode": "100644",
+   "path": ".github/workflows/legal-v2-reasoner-ci.yml"
+  },
+  {
+   "basis": "The guides link the recovered source census and training studies to their checked archives and record their limits.",
+   "changes": [
+    "7eccf1a265efc950e27f16bef27f26dfa80327fe",
+    "4699a4bbe68a15e837e833304ba883154248a42a",
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "39ab39c201e1c1d49342066643dcf0449f499624",
+    "ef953e96897f9d089feaaf68dde82488640df72e",
+    "e537e560ec7b5ecf222655383e977e8378a76859",
+    "53ff3fa1404b19c1670969c8d1fa909d48fb95fa",
+    "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+    "8eec4f614ad05826da932e3f00f4dcd86c43c70e",
+    "d6e60782245b5b4a684c2abc39fb748db46e6361"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "2c37a651ca757776f2b63a912c1b34f6c5de019b",
+   "id": 1,
+   "integration_commits": [
+    "e4d23e4f4b43404659eef5074c6d337b62679259"
+   ],
+   "main_blob": "c839d02740937471abaa79671658c43c11f09b18",
+   "observed_blob": "c839d02740937471abaa79671658c43c11f09b18",
+   "observed_mode": "100644",
+   "path": "docs/autoencoders/uscode_source_census.md"
+  },
+  {
+   "basis": "The guides link the recovered source census and training studies to their checked archives and record their limits.",
+   "changes": [
+    "a5a3ae79f1dddddb874d58da5a3ec97727d4375a",
+    "5444a7d1a95c834b3a1384446d377b02f24935f8"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "8bff5036d3f2c6f28eed35bb5075ae082d6fcfad",
+   "id": 2,
+   "integration_commits": [
+    "e4d23e4f4b43404659eef5074c6d337b62679259"
+   ],
+   "main_blob": "18ff927370242902450f14c05965fa6f0ec9026e",
+   "observed_blob": "18ff927370242902450f14c05965fa6f0ec9026e",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/README.md"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "a5a3ae79f1dddddb874d58da5a3ec97727d4375a",
+    "5444a7d1a95c834b3a1384446d377b02f24935f8",
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "c0177c4997267e04d5fa3350883315ef6807ea7a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "1ab403652a9b6f6a979bed403a41ac8571ca77ca",
+   "id": 3,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "a25cf20b486bb49e5fb0782911fecd1cac8bee4d",
+   "observed_blob": "a25cf20b486bb49e5fb0782911fecd1cac8bee4d",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/_legal_calendar_readback.py"
+  },
+  {
+   "basis": "Use the signed Official V2 history and response path. Keep its later checks of the selected population and signer status, and the recovery regressions.",
+   "changes": [
+    "02232bd0363981dd060b03d58fd48c0b67a33ae3"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "1b1f744be62b8f0865e2f02c2af8091e991c4a10",
+   "id": 4,
+   "integration_commits": [],
+   "main_blob": "b1a1054f42361790abd1f0e0f37f5ccac28c536c",
+   "observed_blob": "b1a1054f42361790abd1f0e0f37f5ccac28c536c",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/corpus_source_history.py"
+  },
+  {
+   "basis": "Use the signed Official V2 history and response path. Keep its later checks of the selected population and signer status, and the recovery regressions.",
+   "changes": [
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+    "8e170a5c90eddab207885c887f8336c82d7d6cef",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "ef953e96897f9d089feaaf68dde82488640df72e",
+    "e537e560ec7b5ecf222655383e977e8378a76859",
+    "8eec4f614ad05826da932e3f00f4dcd86c43c70e",
+    "d6e60782245b5b4a684c2abc39fb748db46e6361"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "ba63a25929ba316618d2157d3f2e0c1ea34a9c96",
+   "id": 5,
+   "integration_commits": [],
+   "main_blob": "c2ff42f1a96b0936c6aaf30c43b640da950e6b04",
+   "observed_blob": "c2ff42f1a96b0936c6aaf30c43b640da950e6b04",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/corpus_source_review.py"
+  },
+  {
+   "basis": "Preserve the running integration history and the verification limits recorded with each update.",
+   "changes": [
+    "b062c33dfacb5b3d75a2de38af2dc869fc6d20d5",
+    "91674ea63270d4472779677fda619fbbea63e8b7",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+    "791fbf211dadd6aa056044b0ef2abb6273492cfd",
+    "7e30678cf474a5348f2712594b6eaf1c6cfc4472",
+    "79fd15c482470f2f18d48738d92c1ff634c45025",
+    "9f25c842e0506b74620f7c2bf9eb83550d7c4bc5",
+    "581b5616a3d37b936c0e23208f76f403656fb8e5"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "459596ca55ae83e1127512b6b7372a8f54a174f0",
+   "id": 6,
+   "integration_commits": [
+    "b6337eaf1afbfbade2b6b9b2e87780c5546f80dd",
+    "055bcfdacd9838f0726302730dec01c16845b36f",
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3",
+    "ba2ff815e8787f7e918a4e5513848d376e945ea6",
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838",
+    "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c"
+   ],
+   "main_blob": "0748c7648a0d816f6e7e73112b041d8f27110bf8",
+   "observed_blob": "34e118250c40d5214c25eb4b7aaa9d74a615b6dd",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md",
+   "supplement": "Additional entries precede the recovered publication history."
+  },
+  {
+   "basis": "Preserve the running integration history and the verification limits recorded with each update.",
+   "changes": [
+    "a5a3ae79f1dddddb874d58da5a3ec97727d4375a",
+    "5820f1feeacd9a58e4baed328cd673f13611e95c",
+    "4a29f394daede77f10ff524e26e850541d31c6ce",
+    "43987da70ac2da2be824aa23c516594f05aecb4d",
+    "74cbaf0064863ed995485a79d5d5f39bca451e10",
+    "eb2427da21d2b4252515a1378d23e65c636d3de9",
+    "a75971884dc97016827da64a4cfef39069cf0e50",
+    "faafc1378604a6e8b5451002e2d0b87796e287ec",
+    "62fd31f7d1444ba2842b71f436c1c57663722e82",
+    "7eccf1a265efc950e27f16bef27f26dfa80327fe",
+    "b062c33dfacb5b3d75a2de38af2dc869fc6d20d5",
+    "111dcf04a3572c2c7131f4bf03f89e996f2636bd",
+    "b6a336c653939e5a363b3a6606990a7faf9a2295",
+    "306233ea688e504f4b30ecab0d9e2d9554c67312",
+    "5b35b967cab845c7578e054599a490020c8b6c96",
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+    "98b3f0df3cd548d59710f3e84d585288691d3d4a",
+    "c07ad361c243093c262e8daff399dac2d283b2b6",
+    "5444a7d1a95c834b3a1384446d377b02f24935f8",
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b",
+    "3970c0a1c2113031e8fbb0cb6d06450d01514882",
+    "c55c624c29b859fde661b2df863c2d7310027804",
+    "22ee3c85046bade322d82f15b33e559d8475ad15",
+    "2b20a72123c659e0325904d999d0e62353759ab7",
+    "c71584e01ac4e3a749d4de8e54d202320bfa0a51",
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "c0177c4997267e04d5fa3350883315ef6807ea7a",
+    "4699a4bbe68a15e837e833304ba883154248a42a",
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "ecb77e642b4007b95807a4952f1fa94c572949bb",
+    "15f93671e3b74dfc2892d4469b9517fae457ab70",
+    "8e170a5c90eddab207885c887f8336c82d7d6cef",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "b292069d6acd8d90d2acdc89ab9244ac366a7a47",
+    "bf78a3bd5c355f9b790abab2c549b7c19e3f530a",
+    "91674ea63270d4472779677fda619fbbea63e8b7",
+    "39ab39c201e1c1d49342066643dcf0449f499624",
+    "139ac5897e6e577dec9c9bf46327d915aa75f41e",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+    "ef953e96897f9d089feaaf68dde82488640df72e",
+    "e537e560ec7b5ecf222655383e977e8378a76859",
+    "53ff3fa1404b19c1670969c8d1fa909d48fb95fa",
+    "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+    "791fbf211dadd6aa056044b0ef2abb6273492cfd",
+    "8eec4f614ad05826da932e3f00f4dcd86c43c70e",
+    "d6e60782245b5b4a684c2abc39fb748db46e6361",
+    "d6061bd772ce8e8ba84d1a3dadf336fd391c7725",
+    "d27c4c58f6cec93134fd47326d5549d59c30cae8",
+    "299c2e8eed6da2cbda5c6c2e851c66f1246faae0",
+    "c25b7745711a0e67c51e8a9622b6e2182235a94f",
+    "8b84b6db0ae97f185c2d135cebd027f36921312b",
+    "aced8fb0d03d0663fdfea7a66dfa888749a836fe",
+    "7e30678cf474a5348f2712594b6eaf1c6cfc4472",
+    "79fd15c482470f2f18d48738d92c1ff634c45025",
+    "1bc9e8542b80e5adb1a40326eaf2aea0f6dad51a",
+    "5f9b0634ce85a26e1ab45754033d7cbaa8ac1282",
+    "a5c873068302dc30a1e47b4296239ca9f1833c5a",
+    "8cea3f1c9c173402d3a0ee648b587dc6d0a1f2cf",
+    "105db83fcd79527687c4772a6f4b68963e369690",
+    "fddea35add2edfd6aa4565f35fc3dc31572b2350",
+    "6a093415337367a3cf432acfd28276373fc2cd10",
+    "2b64941972ad599e5f8f9092a1f2729e5884b141",
+    "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa",
+    "7d2e8a7379c2134a231d65dd5e880c4c226a813e",
+    "a883e8730b535557f43835a36da3affb58398f06",
+    "63c4d6b59636a70eb3959938cd9be7e4937803e8",
+    "de1d59787b03b28d8260f090b6e43f08b7f404e7",
+    "0a97399d2b1f40a186c25ca37ccf9bedabbf181a",
+    "51b38947cf0dcb7490e86a7460794523c6bfe55c",
+    "72e1bbebbcb50df67035cff6e24e2216b279f65b",
+    "9f25c842e0506b74620f7c2bf9eb83550d7c4bc5",
+    "581b5616a3d37b936c0e23208f76f403656fb8e5",
+    "dafceb3925758a4d034c803d86b9dd2afa74fa35",
+    "a42e646bb229fc2f81c304dd611ddf8d23b43213",
+    "37b55d34cc0e456850bb1359b0142fa1e528b48b",
+    "b4bfdda9d75893c3d5ece5cb52071a92d173ade6",
+    "de2becade194fcb0ccc280073b720969134d38a6",
+    "8c7006c52a7d271470734d004274441842cf24be",
+    "515ae7b9ad03bf04434b632699b29c7f0f86baef",
+    "eb096eae828cd48192b725c7e0ce468e50b4d771",
+    "e0b1fba37ec7f1ed1faae9356e2d4be63fde7567",
+    "1e9ee8c596b8337530e3aa1148578bdcd3478e5d",
+    "e1e490f9b2a721431d9446cd1c81265491ce76b6",
+    "e61981da7ddc50ac8bbd97661eeb1c8d1a4f6bd7",
+    "df5e4ccf8e31902cecb8359962b11d7fd7128772",
+    "2000395794c6cccbbe9d76ceb470f145cce86552",
+    "8319e361f2e7438cf31872f0eb9ede2f4ca68a56",
+    "866fc892168cef5b0da1064481ee230cae7a2628",
+    "a01da6136252965c2a79d7940fadf05c06b9f8af",
+    "25045eb59328b788cb4b0275cfb690361833683d",
+    "00c24c69e4889779eb1a42f70f5c57d418d267bb",
+    "4c1dabd971181d9dc79d19ff22a2b14069b8e7e4",
+    "b92d0905da0fc31e504a681a739030472bd690e4",
+    "2325eb9d410214b4f9e6eb2c8a003d9fd6762dcb",
+    "2d1882a0ec7587bd332c9eb89e27da0442ac9408",
+    "51940eff89c6710bec098829d8a256975273b999",
+    "0fa59fdc2f97a36cc224cfb5fc4ef8206ff0491a",
+    "bffb6359a5e2acb968f394cee0263846a1c630f8",
+    "02232bd0363981dd060b03d58fd48c0b67a33ae3",
+    "a8cd9e0f78058a7a7ca24d5154fac3f65f3ff11a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "674464ac5b02cc6205711a700d38cc9aa5088322",
+   "id": 7,
+   "integration_commits": [
+    "b6337eaf1afbfbade2b6b9b2e87780c5546f80dd",
+    "055bcfdacd9838f0726302730dec01c16845b36f",
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3",
+    "ba2ff815e8787f7e918a4e5513848d376e945ea6",
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838",
+    "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c"
+   ],
+   "main_blob": "99747ed6d25cf75977f00dba0857e02eb9520d89",
+   "observed_blob": "d706795f03ac1ce338fc10cb675b8d39bf0adafb",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+   "supplement": "Additional entries precede the recovered publication history."
+  },
+  {
+   "basis": "The guides link the recovered source census and training studies to their checked archives and record their limits.",
+   "changes": [
+    "36a2647314d04bf5956996c53e31374613291468",
+    "03dbf0c2356453dce14a2d4e0e69596c9a893ee7",
+    "4a29f394daede77f10ff524e26e850541d31c6ce",
+    "43987da70ac2da2be824aa23c516594f05aecb4d",
+    "eb2427da21d2b4252515a1378d23e65c636d3de9",
+    "a75971884dc97016827da64a4cfef39069cf0e50",
+    "b062c33dfacb5b3d75a2de38af2dc869fc6d20d5",
+    "111dcf04a3572c2c7131f4bf03f89e996f2636bd",
+    "b6a336c653939e5a363b3a6606990a7faf9a2295",
+    "306233ea688e504f4b30ecab0d9e2d9554c67312",
+    "5b35b967cab845c7578e054599a490020c8b6c96",
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+    "98b3f0df3cd548d59710f3e84d585288691d3d4a",
+    "c07ad361c243093c262e8daff399dac2d283b2b6",
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b",
+    "3970c0a1c2113031e8fbb0cb6d06450d01514882",
+    "c55c624c29b859fde661b2df863c2d7310027804",
+    "22ee3c85046bade322d82f15b33e559d8475ad15",
+    "2b20a72123c659e0325904d999d0e62353759ab7",
+    "c71584e01ac4e3a749d4de8e54d202320bfa0a51",
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "c0177c4997267e04d5fa3350883315ef6807ea7a",
+    "b292069d6acd8d90d2acdc89ab9244ac366a7a47",
+    "bf78a3bd5c355f9b790abab2c549b7c19e3f530a",
+    "139ac5897e6e577dec9c9bf46327d915aa75f41e",
+    "791fbf211dadd6aa056044b0ef2abb6273492cfd",
+    "d6e60782245b5b4a684c2abc39fb748db46e6361",
+    "d6061bd772ce8e8ba84d1a3dadf336fd391c7725",
+    "d27c4c58f6cec93134fd47326d5549d59c30cae8",
+    "299c2e8eed6da2cbda5c6c2e851c66f1246faae0",
+    "8b84b6db0ae97f185c2d135cebd027f36921312b",
+    "aced8fb0d03d0663fdfea7a66dfa888749a836fe",
+    "6a093415337367a3cf432acfd28276373fc2cd10",
+    "2b64941972ad599e5f8f9092a1f2729e5884b141",
+    "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa",
+    "7d2e8a7379c2134a231d65dd5e880c4c226a813e",
+    "c2b208187cecf85f3a9fe2c6a9c6136a546ec5c7",
+    "de1d59787b03b28d8260f090b6e43f08b7f404e7",
+    "0a97399d2b1f40a186c25ca37ccf9bedabbf181a",
+    "51b38947cf0dcb7490e86a7460794523c6bfe55c",
+    "e0b1fba37ec7f1ed1faae9356e2d4be63fde7567",
+    "e1e490f9b2a721431d9446cd1c81265491ce76b6",
+    "e61981da7ddc50ac8bbd97661eeb1c8d1a4f6bd7",
+    "2000395794c6cccbbe9d76ceb470f145cce86552",
+    "866fc892168cef5b0da1064481ee230cae7a2628",
+    "25045eb59328b788cb4b0275cfb690361833683d",
+    "ebd835785962661dfb09e87ee81ae1df51e4a0c1"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "2c9f6a0e1f5c69666f64a18873f9b1c83948604e",
+   "id": 8,
+   "integration_commits": [
+    "e4d23e4f4b43404659eef5074c6d337b62679259"
+   ],
+   "main_blob": "fe6458b7db69b9d0b0af41fafc46a932d57cb92a",
+   "observed_blob": "fe6458b7db69b9d0b0af41fafc46a932d57cb92a",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md"
+  },
+  {
+   "basis": "Use the signed Official V2 history and response path. Keep its later checks of the selected population and signer status, and the recovery regressions.",
+   "changes": [
+    "02232bd0363981dd060b03d58fd48c0b67a33ae3"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "60e6b599c3067a7bf70971719122fba4c10c0326",
+   "id": 9,
+   "integration_commits": [],
+   "main_blob": "7f75e18e90de002437e7667551d18f3c7421f9a0",
+   "observed_blob": "7f75e18e90de002437e7667551d18f3c7421f9a0",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/guides/corpus_source_review_responses.md"
+  },
+  {
+   "basis": "The current guides cover the compiled literal, preservation and typed norm paths.",
+   "changes": [
+    "515ae7b9ad03bf04434b632699b29c7f0f86baef",
+    "eb096eae828cd48192b725c7e0ce468e50b4d771"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "5f26bff77d27ebfc629164305d62497e4af3b2c2",
+   "id": 10,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "b3f912792ba7f0102369d032cb36d28a5c3f380b",
+   "observed_blob": "b3f912792ba7f0102369d032cb36d28a5c3f380b",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_native_ast_preservation.md"
+  },
+  {
+   "basis": "The current guides cover the compiled literal, preservation and typed norm paths.",
+   "changes": [
+    "e0b1fba37ec7f1ed1faae9356e2d4be63fde7567",
+    "866fc892168cef5b0da1064481ee230cae7a2628"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "b210c1e8203222de836a7b3ee7728a721c3a062c",
+   "id": 11,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "e29e1b0f138cf44f80d5613192e59593e8edfb70",
+   "observed_blob": "e29e1b0f138cf44f80d5613192e59593e8edfb70",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_relational_batch_evaluation_v1.md"
+  },
+  {
+   "basis": "The current guides cover the compiled literal, preservation and typed norm paths.",
+   "changes": [
+    "8c7006c52a7d271470734d004274441842cf24be",
+    "1e9ee8c596b8337530e3aa1148578bdcd3478e5d",
+    "e1e490f9b2a721431d9446cd1c81265491ce76b6",
+    "df5e4ccf8e31902cecb8359962b11d7fd7128772",
+    "8319e361f2e7438cf31872f0eb9ede2f4ca68a56",
+    "a01da6136252965c2a79d7940fadf05c06b9f8af"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "57c7ab496bb248e7a9e2f7afc6b30cd5daf5b909",
+   "id": 12,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "55574e4dd80b2322f9cb56bab74edfc4c265636b",
+   "observed_blob": "55574e4dd80b2322f9cb56bab74edfc4c265636b",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_relational_norm_v1.md"
+  },
+  {
+   "basis": "The current guides cover the compiled literal, preservation and typed norm paths.",
+   "changes": [
+    "2325eb9d410214b4f9e6eb2c8a003d9fd6762dcb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "180de8625ed7e740927be55979f0d40de6d45a9f",
+   "id": 13,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "180de8625ed7e740927be55979f0d40de6d45a9f",
+   "observed_blob": "180de8625ed7e740927be55979f0d40de6d45a9f",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/guides/legal_source_typed_norm_join_v1.md"
+  },
+  {
+   "basis": "Keep the later source-coordinate guide. The census guide separately records how the two versions count whole texts and selected clips.",
+   "changes": [
+    "dafceb3925758a4d034c803d86b9dd2afa74fa35"
+   ],
+   "decision": "moved",
+   "destination": "docs/autoencoders/uscode_source_census.md",
+   "destination_commits": [
+    "e4d23e4f4b43404659eef5074c6d337b62679259"
+   ],
+   "equal_at_observation": false,
+   "historical_blob": "c33a7bdb62cef7e44cbb1eff455d563585813b40",
+   "id": 14,
+   "integration_commits": [],
+   "main_blob": "28ea4012d2a1ad73c53ceda54768779f4235b3fa",
+   "observed_blob": "28ea4012d2a1ad73c53ceda54768779f4235b3fa",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "a5a3ae79f1dddddb874d58da5a3ec97727d4375a",
+    "faafc1378604a6e8b5451002e2d0b87796e287ec",
+    "5444a7d1a95c834b3a1384446d377b02f24935f8",
+    "3970c0a1c2113031e8fbb0cb6d06450d01514882",
+    "8008898ef2e255b094b330a3141323adebcf5809"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "870464e893d3732c34cc601a0ea573419dc82caa",
+   "id": 15,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "67ea573a3f887c1266cb54988a1fa93106854e11",
+   "observed_blob": "67ea573a3f887c1266cb54988a1fa93106854e11",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_calendar_lake.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "74cbaf0064863ed995485a79d5d5f39bca451e10",
+    "306233ea688e504f4b30ecab0d9e2d9554c67312",
+    "3970c0a1c2113031e8fbb0cb6d06450d01514882",
+    "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "034703e90ce195c8a1c91fb070c6ea8168a78c76",
+   "id": 16,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "349de729e49de7fcc959a22483f9e06897d1e586",
+   "observed_blob": "349de729e49de7fcc959a22483f9e06897d1e586",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_canonical_calendar.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "74cbaf0064863ed995485a79d5d5f39bca451e10"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "25c8c6a6ea8154901568710942c410263eedf7b9",
+   "id": 17,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "25c8c6a6ea8154901568710942c410263eedf7b9",
+   "observed_blob": "25c8c6a6ea8154901568710942c410263eedf7b9",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_canonical_qualified.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+    "3970c0a1c2113031e8fbb0cb6d06450d01514882",
+    "22ee3c85046bade322d82f15b33e559d8475ad15",
+    "c71584e01ac4e3a749d4de8e54d202320bfa0a51",
+    "b292069d6acd8d90d2acdc89ab9244ac366a7a47",
+    "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "49d11236bfa31ad2e218fa8b654655d862505441",
+   "id": 18,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "739c34e9e98439b3cf5e7edb4b288653b1d34bd7",
+   "observed_blob": "739c34e9e98439b3cf5e7edb4b288653b1d34bd7",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_checked_flat_composition_v3.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "bffb6359a5e2acb968f394cee0263846a1c630f8"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "6439274f946091a80536d087257b5eb7521bbefe",
+   "id": 19,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "6439274f946091a80536d087257b5eb7521bbefe",
+   "observed_blob": "6439274f946091a80536d087257b5eb7521bbefe",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_compiled_string_conditional_premise_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "e0b1fba37ec7f1ed1faae9356e2d4be63fde7567",
+    "866fc892168cef5b0da1064481ee230cae7a2628"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "0e306200f0b89a1f234365dee2e5a90907c98ded",
+   "id": 20,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "0e306200f0b89a1f234365dee2e5a90907c98ded",
+   "observed_blob": "0e306200f0b89a1f234365dee2e5a90907c98ded",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_compiled_string_evaluation_v1.py"
+  },
+  {
+   "basis": "Check compiler completion and artifact boundaries before publishing the incremental cache.",
+   "changes": [
+    "2d1882a0ec7587bd332c9eb89e27da0442ac9408"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "246268ca1365cda6dd1742734098b3e926e4c94d",
+   "id": 21,
+   "integration_commits": [
+    "b6337eaf1afbfbade2b6b9b2e87780c5546f80dd"
+   ],
+   "main_blob": "274adca42398a2f832cef526ec6717e805042c60",
+   "observed_blob": "274adca42398a2f832cef526ec6717e805042c60",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_corpus_incremental.py"
+  },
+  {
+   "basis": "Retain counted strong NEXT and its controlled prose. Keep the later compiled readback checks and tests.",
+   "changes": [
+    "79fd15c482470f2f18d48738d92c1ff634c45025"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "384ae1b9bcb7d8e2d07d443b25b5b86e9efe73fc",
+   "id": 22,
+   "integration_commits": [],
+   "main_blob": "aeb235a94a4724bcb8fc82f343bbdedd5be96a73",
+   "observed_blob": "aeb235a94a4724bcb8fc82f343bbdedd5be96a73",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_counted_relation_trace_readback_v1.py"
+  },
+  {
+   "basis": "Retain counted strong NEXT and its controlled prose. Keep the later compiled readback checks and tests.",
+   "changes": [
+    "7e30678cf474a5348f2712594b6eaf1c6cfc4472"
+   ],
+   "decision": "identical",
+   "equal_at_observation": true,
+   "historical_blob": "580d424d062c539216d4517559b48390402a95fa",
+   "id": 23,
+   "integration_commits": [],
+   "main_blob": "580d424d062c539216d4517559b48390402a95fa",
+   "observed_blob": "580d424d062c539216d4517559b48390402a95fa",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_counted_relation_trace_v1.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+    "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa",
+    "b4bfdda9d75893c3d5ece5cb52071a92d173ade6"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "25d7f98e246a50cff63b3c205003071fafdfc12c",
+   "id": 24,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "25d7f98e246a50cff63b3c205003071fafdfc12c",
+   "observed_blob": "25d7f98e246a50cff63b3c205003071fafdfc12c",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_flat_scope_dependencies_v3.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "515ae7b9ad03bf04434b632699b29c7f0f86baef"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "c80fd39851049c8f98978695f0cd834d5dbae760",
+   "id": 25,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "044a6bd7dbdcddccb95601e2f2d8cca93099e8c2",
+   "observed_blob": "044a6bd7dbdcddccb95601e2f2d8cca93099e8c2",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "515ae7b9ad03bf04434b632699b29c7f0f86baef",
+    "eb096eae828cd48192b725c7e0ce468e50b4d771"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "70445313131a392629601d895d2b062cb892e6c7",
+   "id": 26,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "04301a27767fac8da5007e81edd3c390d67d5243",
+   "observed_blob": "04301a27767fac8da5007e81edd3c390d67d5243",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation_native.py"
+  },
+  {
+   "basis": "Retain the expanded review-input classification and the current signed admission tests.",
+   "changes": [
+    "62fd31f7d1444ba2842b71f436c1c57663722e82",
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "d17b064b7f73d80d860652a23b343ee4b562d045"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "5a2a190544cd4a8abb932b4dad5165e1971f2c67",
+   "id": 27,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "37e3e35d8648d4cbe14c83b3d4075020888956c5",
+   "observed_blob": "37e3e35d8648d4cbe14c83b3d4075020888956c5",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_norm_content_adjudication_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "1e9ee8c596b8337530e3aa1148578bdcd3478e5d",
+    "df5e4ccf8e31902cecb8359962b11d7fd7128772",
+    "a01da6136252965c2a79d7940fadf05c06b9f8af"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "530f132eb892bcf14aea92a7fdc1a7760d1b0921",
+   "id": 28,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "530f132eb892bcf14aea92a7fdc1a7760d1b0921",
+   "observed_blob": "530f132eb892bcf14aea92a7fdc1a7760d1b0921",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_quoted_relational_source_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "8c7006c52a7d271470734d004274441842cf24be"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "d9a8199977bb0e59f74ecda2c368166e305c6a9a",
+   "id": 29,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "d9a8199977bb0e59f74ecda2c368166e305c6a9a",
+   "observed_blob": "d9a8199977bb0e59f74ecda2c368166e305c6a9a",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_relational_string_literals_v1.py"
+  },
+  {
+   "basis": "Preserve the pinned OLRC archive and operative source ranges, independent viewer checks, and the closing archive checks. The five prior XML tests retain their function bodies.",
+   "changes": [
+    "8e170a5c90eddab207885c887f8336c82d7d6cef",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "8eec4f614ad05826da932e3f00f4dcd86c43c70e"
+   ],
+   "decision": "xml_successor",
+   "equal_at_observation": false,
+   "historical_blob": "f3446691ef1322a6041f1bc7aed68598fc6e23b3",
+   "id": 30,
+   "integration_commits": [
+    "464e3f89e80bcf4f9d62481959659f3a2ad4387d"
+   ],
+   "main_blob": "0e5e75a4302a6b2bfc1441bef8b8951845a75d09",
+   "observed_blob": "c3726e5ea4aa92af71109c244bcc7ac68b323a39",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_release_coordinator_v1.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "5b35b967cab845c7578e054599a490020c8b6c96",
+    "3970c0a1c2113031e8fbb0cb6d06450d01514882"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "a48d7cd8fad2b0fb362ff89cf9800d1710b6edbd",
+   "id": 31,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "0aa4d71a5ce27213c34e30b25bc2d5f2f82c313e",
+   "observed_blob": "0aa4d71a5ce27213c34e30b25bc2d5f2f82c313e",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_rule_list_composition.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "2325eb9d410214b4f9e6eb2c8a003d9fd6762dcb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "55b469e7424de400ecdb8a9fe3130836f60e1181",
+   "id": 32,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "55b469e7424de400ecdb8a9fe3130836f60e1181",
+   "observed_blob": "55b469e7424de400ecdb8a9fe3130836f60e1181",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_source_typed_norm_join_linked_string_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "515ae7b9ad03bf04434b632699b29c7f0f86baef"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "204ed5f72e474e81b3827134d46b090ee0b0d1a1",
+   "id": 33,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "fe32dbe64e8a7f3a0be4337d8ac8602cca9115c5",
+   "observed_blob": "fe32dbe64e8a7f3a0be4337d8ac8602cca9115c5",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/legal_string_literal_preservation_semantics.py"
+  },
+  {
+   "basis": "Keep the published coordinate and catalog work and subsequent checks for provenance, physical identity and partitioned census inputs.",
+   "changes": [
+    "d17b064b7f73d80d860652a23b343ee4b562d045"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "1307f61f35f009a5637cce230f4b7eb8f380136b",
+   "id": 34,
+   "integration_commits": [],
+   "main_blob": "4a25ab1344ffe64db9cf7a7ab1651bf2d9e69dee",
+   "observed_blob": "4a25ab1344ffe64db9cf7a7ab1651bf2d9e69dee",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/span_cache.py"
+  },
+  {
+   "basis": "Keep the published coordinate and catalog work and subsequent checks for provenance, physical identity and partitioned census inputs.",
+   "changes": [
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+    "dafceb3925758a4d034c803d86b9dd2afa74fa35"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "0db1a5e7c03b2eb19a7a4f18699b8bfd30b50012",
+   "id": 35,
+   "integration_commits": [],
+   "main_blob": "4f0c4feb0543b1fdb8da747d80f56fb8d5642621",
+   "observed_blob": "4f0c4feb0543b1fdb8da747d80f56fb8d5642621",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/autoformal/uscode_ingest.py"
+  },
+  {
+   "basis": "The current lookup rechecks the live entry after a flight completes, preserving invalidation and replacement behavior.",
+   "changes": [
+    "fddea35add2edfd6aa4565f35fc3dc31572b2350"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "84cb9e5e9ef049f4e7d90fb1501e073d75e88648",
+   "id": 36,
+   "integration_commits": [],
+   "main_blob": "d191b5a5f3e38c2f226e2e6cc4b1b5c17326e2a8",
+   "observed_blob": "d191b5a5f3e38c2f226e2e6cc4b1b5c17326e2a8",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/backends/cache_protocol.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+    "00c24c69e4889779eb1a42f70f5c57d418d267bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "8ae6273330f6d51fb65ef758dc926c9796001323",
+   "id": 37,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "bf6640f3d72b64f9093f56f933cbc59256be8984",
+   "observed_blob": "bf6640f3d72b64f9093f56f933cbc59256be8984",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/backends/kernel/lean.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "00c24c69e4889779eb1a42f70f5c57d418d267bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "fd986c95c1489781312f7fc42228fcc3a07c10a7",
+   "id": 38,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "b614d045e739b673751f7fab1be67236bb8c26c4",
+   "observed_blob": "b614d045e739b673751f7fab1be67236bb8c26c4",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/backends/resource_admission.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "e1e490f9b2a721431d9446cd1c81265491ce76b6",
+    "8319e361f2e7438cf31872f0eb9ede2f4ca68a56"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "6939c34561dcc773792c25ab178e1fb00e3c17a2",
+   "id": 39,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "6939c34561dcc773792c25ab178e1fb00e3c17a2",
+   "observed_blob": "6939c34561dcc773792c25ab178e1fb00e3c17a2",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/formalization/autoencoder/legal_quoted_relational_decoder_output_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "44fcf55ebce1d746db282a51415c3e9c4ae63282"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "aae1b61c27adf42710335ff8ae5af97a58ef3920",
+   "id": 40,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "aae1b61c27adf42710335ff8ae5af97a58ef3920",
+   "observed_blob": "aae1b61c27adf42710335ff8ae5af97a58ef3920",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/formalization/autoencoder/legal_relational_target_codec_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "8c7006c52a7d271470734d004274441842cf24be"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "4ccbd0a68351fe734d2be9a6493e17e2a40dd2b3",
+   "id": 41,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "cd812504e7a2cc793a1f27bbd289fade28f26e8e",
+   "observed_blob": "cd812504e7a2cc793a1f27bbd289fade28f26e8e",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/formalization/autoencoder/native_family_lean_emitters.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "74cbaf0064863ed995485a79d5d5f39bca451e10",
+    "306233ea688e504f4b30ecab0d9e2d9554c67312"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "4510c9548d613fce6f248cc1aa520b79db262665",
+   "id": 42,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "4510c9548d613fce6f248cc1aa520b79db262665",
+   "observed_blob": "4510c9548d613fce6f248cc1aa520b79db262665",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/formalization/autoencoder/native_legal_qualified_lean.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "74cbaf0064863ed995485a79d5d5f39bca451e10"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "567f48bba2dba54865bc57645cdc23e817d20d21",
+   "id": 43,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "567f48bba2dba54865bc57645cdc23e817d20d21",
+   "observed_blob": "567f48bba2dba54865bc57645cdc23e817d20d21",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/formalization/autoencoder/native_qualified_lean.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "98b3f0df3cd548d59710f3e84d585288691d3d4a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "27374eb8ccaea7f9543eede4ec8a8a4410c82ff0",
+   "id": 44,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "27374eb8ccaea7f9543eede4ec8a8a4410c82ff0",
+   "observed_blob": "27374eb8ccaea7f9543eede4ec8a8a4410c82ff0",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/formalization/autoencoder/retained_span_score_capture.py"
+  },
+  {
+   "basis": "Keep the matched feedback controls and optional normalized citation grouping with physical overlap checks.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "5530a4899a0de1df5892fe63dd171d6101bf1b9b",
+   "id": 45,
+   "integration_commits": [
+    "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c"
+   ],
+   "main_blob": "1227c8c653aee962be166902176d401bfd63a944",
+   "observed_blob": "1227c8c653aee962be166902176d401bfd63a944",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/integration/reasoning/legal_ir_learned_guidance.py"
+  },
+  {
+   "basis": "Preserve group split checks, selected cache records and the newer verification and store versions.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "1b0490ccf91cadd999635b8029d1f1df249ca3d1",
+   "id": 46,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "2eda66b7cdcf1ab8dfc4fc192013dd8d4e4cbd8a",
+   "observed_blob": "2eda66b7cdcf1ab8dfc4fc192013dd8d4e4cbd8a",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/integration/reasoning/legal_ir_proof_feedback.py"
+  },
+  {
+   "basis": "Retain counted strong NEXT and its controlled prose. Keep the later compiled readback checks and tests.",
+   "changes": [
+    "79fd15c482470f2f18d48738d92c1ff634c45025"
+   ],
+   "decision": "identical",
+   "equal_at_observation": true,
+   "historical_blob": "47876761d25ed20d17fb432817bc9e02f0622ce5",
+   "id": 47,
+   "integration_commits": [],
+   "main_blob": "47876761d25ed20d17fb432817bc9e02f0622ce5",
+   "observed_blob": "47876761d25ed20d17fb432817bc9e02f0622ce5",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/legal_ir/counted_trace_prose.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "8c7006c52a7d271470734d004274441842cf24be"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "1326680a1588e710710ae29c2f0ee00bd3efd18f",
+   "id": 48,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "e358bd9cd8c30250a466d2a60990651e609c019d",
+   "observed_blob": "e358bd9cd8c30250a466d2a60990651e609c019d",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/legal_ir/extended_compiler.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "8c7006c52a7d271470734d004274441842cf24be"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "094921ac38a32b763cf888f6c1436bf424d6bd92",
+   "id": 49,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "75a40b298e4b5171886100d2b474b641632da671",
+   "observed_blob": "75a40b298e4b5171886100d2b474b641632da671",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/legal_ir/extended_decompiler.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b",
+    "22ee3c85046bade322d82f15b33e559d8475ad15",
+    "c71584e01ac4e3a749d4de8e54d202320bfa0a51",
+    "b292069d6acd8d90d2acdc89ab9244ac366a7a47",
+    "aced8fb0d03d0663fdfea7a66dfa888749a836fe"
+   ],
+   "decision": "moved",
+   "destination": "ipfs_datasets_py/logic/autoformal/legal_checked_flat_composition_v3.py",
+   "destination_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "equal_at_observation": false,
+   "historical_blob": "fd6400eed6f240623ddeac5c71a9ccd3d147c1fb",
+   "id": 50,
+   "integration_commits": [],
+   "main_blob": "7b2e23b540f01ee952ff94057d7987257c33cdeb",
+   "observed_blob": "7b2e23b540f01ee952ff94057d7987257c33cdeb",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/legal_ir/joint_span_selection.py"
+  },
+  {
+   "basis": "Preserve group split checks, selected cache records and the newer verification and store versions.",
+   "changes": [
+    "62fd31f7d1444ba2842b71f436c1c57663722e82"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "98d5cd6c0982ee4e6bac0e6fa40139710fdb4b35",
+   "id": 51,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "bd3c8a6fa2059e5dd165aa7ae1ff2470b8ba1c89",
+   "observed_blob": "bd3c8a6fa2059e5dd165aa7ae1ff2470b8ba1c89",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/legal_ir/proof_cache.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "91674ea63270d4472779677fda619fbbea63e8b7",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "c82d4eafc9584b4927a6903f85f6372e10493d35",
+   "id": 52,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "c82d4eafc9584b4927a6903f85f6372e10493d35",
+   "observed_blob": "c82d4eafc9584b4927a6903f85f6372e10493d35",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/modal/__init__.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "91674ea63270d4472779677fda619fbbea63e8b7",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+    "791fbf211dadd6aa056044b0ef2abb6273492cfd",
+    "5f9b0634ce85a26e1ab45754033d7cbaa8ac1282",
+    "9f25c842e0506b74620f7c2bf9eb83550d7c4bc5"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "aa6b0c9ab4609bc029c0732c08f43fc5303e779a",
+   "id": 53,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "ae7f5183e255a393ee9c995e8454486208cb35ea",
+   "observed_blob": "ae7f5183e255a393ee9c995e8454486208cb35ea",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/modal/leanstral.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+    "791fbf211dadd6aa056044b0ef2abb6273492cfd",
+    "581b5616a3d37b936c0e23208f76f403656fb8e5"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "acee05344eaaa630b1240adb41ce4cb7a9aa6cec",
+   "id": 54,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "beb3c2cf4d33a6ccd9bf0f7e8be43385905ddbbc",
+   "observed_blob": "beb3c2cf4d33a6ccd9bf0f7e8be43385905ddbbc",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/logic/modal/leanstral_theorems.py"
+  },
+  {
+   "basis": "Bind census progress to its source generation and retain the historical origin breakdown separately from reviewed legal content.",
+   "changes": [
+    "4699a4bbe68a15e837e833304ba883154248a42a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "6add7c8fc31ac4fc1da99b3f5b2bfd60aed3560e",
+   "id": 55,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "6add7c8fc31ac4fc1da99b3f5b2bfd60aed3560e",
+   "observed_blob": "6add7c8fc31ac4fc1da99b3f5b2bfd60aed3560e",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legacy_span_intake.py"
+  },
+  {
+   "basis": "Retain detached training state and independent weight checks in the formula checkpoint.",
+   "changes": [
+    "42b7627138ada88eb2da3d8f65eb3145af7c15fa"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "3644f6680c659742460e5fe05220689a4901b682",
+   "id": 56,
+   "integration_commits": [
+    "b6337eaf1afbfbade2b6b9b2e87780c5546f80dd"
+   ],
+   "main_blob": "3644f6680c659742460e5fe05220689a4901b682",
+   "observed_blob": "3644f6680c659742460e5fe05220689a4901b682",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_formula_learning.py"
+  },
+  {
+   "basis": "Keep the matched feedback controls and optional normalized citation grouping with physical overlap checks.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "fdb6adf9e7a9ed4a164eec2ddca062d87c9f094d",
+   "id": 57,
+   "integration_commits": [
+    "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c"
+   ],
+   "main_blob": "97c4f2be62f25f7022bb414e283769dbd89c281d",
+   "observed_blob": "97c4f2be62f25f7022bb414e283769dbd89c281d",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py"
+  },
+  {
+   "basis": "The later feedback adapter and tests check both attached route receipt IDs and current route status.",
+   "changes": [
+    "b062c33dfacb5b3d75a2de38af2dc869fc6d20d5"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "beda302d38d085ca881191e3094f72f8e939e303",
+   "id": 58,
+   "integration_commits": [],
+   "main_blob": "0df8d05775cb34b8c0cc9b2da42b390da17141ad",
+   "observed_blob": "0df8d05775cb34b8c0cc9b2da42b390da17141ad",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_proof_feedback_replay.py"
+  },
+  {
+   "basis": "Keep the matched feedback controls and optional normalized citation grouping with physical overlap checks.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb",
+    "15f93671e3b74dfc2892d4469b9517fae457ab70"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "78db1e2b34bf018dc83b5ef640f1c470549ebb2f",
+   "id": 59,
+   "integration_commits": [
+    "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c"
+   ],
+   "main_blob": "f9da369e1d765bfaa3d37a23f9a0aecb2d176fea",
+   "observed_blob": "f9da369e1d765bfaa3d37a23f9a0aecb2d176fea",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/proof_feedback_ablation.py"
+  },
+  {
+   "basis": "The current trainer checks typed targets, exact sample identities and matched control inputs before any learning.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb",
+    "15f93671e3b74dfc2892d4469b9517fae457ab70"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "11cfcaea4199bb5b2a4139355e131233a4419a77",
+   "id": 60,
+   "integration_commits": [],
+   "main_blob": "82d0195585eb9aa3b38792acde3ce9acfa0b84e4",
+   "observed_blob": "82d0195585eb9aa3b38792acde3ce9acfa0b84e4",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/trusted_feedback_trainer.py"
+  },
+  {
+   "basis": "Bind census progress to its source generation and retain the historical origin breakdown separately from reviewed legal content.",
+   "changes": [
+    "7eccf1a265efc950e27f16bef27f26dfa80327fe",
+    "4699a4bbe68a15e837e833304ba883154248a42a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "71fc01dd35f6b034b4d29eaed9ab349a67f81ec7",
+   "id": 61,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "71fc01dd35f6b034b4d29eaed9ab349a67f81ec7",
+   "observed_blob": "71fc01dd35f6b034b4d29eaed9ab349a67f81ec7",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/uscode_source_census.py"
+  },
+  {
+   "basis": "Preserve the pinned OLRC archive and operative source ranges, independent viewer checks, and the closing archive checks. The five prior XML tests retain their function bodies.",
+   "changes": [
+    "4699a4bbe68a15e837e833304ba883154248a42a",
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+    "8e170a5c90eddab207885c887f8336c82d7d6cef",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "39ab39c201e1c1d49342066643dcf0449f499624",
+    "ef953e96897f9d089feaaf68dde82488640df72e",
+    "e537e560ec7b5ecf222655383e977e8378a76859",
+    "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+    "d6e60782245b5b4a684c2abc39fb748db46e6361",
+    "b7dbf1bd05787260e138094bb2f077511f1e422b",
+    "a883e8730b535557f43835a36da3affb58398f06",
+    "0a97399d2b1f40a186c25ca37ccf9bedabbf181a",
+    "72e1bbebbcb50df67035cff6e24e2216b279f65b",
+    "37b55d34cc0e456850bb1359b0142fa1e528b48b",
+    "0fa59fdc2f97a36cc224cfb5fc4ef8206ff0491a"
+   ],
+   "decision": "xml_successor",
+   "equal_at_observation": true,
+   "historical_blob": "e265da6187602a0797a1074fe0dc910282adc04f",
+   "id": 62,
+   "integration_commits": [
+    "464e3f89e80bcf4f9d62481959659f3a2ad4387d"
+   ],
+   "main_blob": "04ec824311f0126964253408a2176ed7c3401cd7",
+   "observed_blob": "e265da6187602a0797a1074fe0dc910282adc04f",
+   "observed_mode": "100644",
+   "path": "ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py"
+  },
+  {
+   "basis": "Keep the scheduler and the newer backup owner with local-only CI, shared locking, exact tip checks and child repository verification.",
+   "changes": [
+    "51940eff89c6710bec098829d8a256975273b999"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "e319556650249742a22be77afe0650a7eaf8cb31",
+   "id": 63,
+   "integration_commits": [],
+   "main_blob": "8464a33816880f6e17091065a862315067ead437",
+   "observed_blob": "8464a33816880f6e17091065a862315067ead437",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/autoformalization-progress-backup.service"
+  },
+  {
+   "basis": "Keep the scheduler and the newer backup owner with local-only CI, shared locking, exact tip checks and child repository verification.",
+   "changes": [
+    "51940eff89c6710bec098829d8a256975273b999"
+   ],
+   "decision": "identical",
+   "equal_at_observation": true,
+   "historical_blob": "399dafac37009e16f55f82db273807d3752c092a",
+   "id": 64,
+   "integration_commits": [],
+   "main_blob": "399dafac37009e16f55f82db273807d3752c092a",
+   "observed_blob": "399dafac37009e16f55f82db273807d3752c092a",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/autoformalization-progress-backup.timer"
+  },
+  {
+   "basis": "Keep the scheduler and the newer backup owner with local-only CI, shared locking, exact tip checks and child repository verification.",
+   "changes": [
+    "51940eff89c6710bec098829d8a256975273b999"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "5a0ae0315eaf3557fd6c638a3f980b22dd14dcab",
+   "id": 65,
+   "integration_commits": [],
+   "main_blob": "befceca8bc42a443a5a07ba5dc76b07bcc317a2f",
+   "observed_blob": "befceca8bc42a443a5a07ba5dc76b07bcc317a2f",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/backup_autoformalization_progress.py"
+  },
+  {
+   "basis": "Keep the published coordinate and catalog work and subsequent checks for provenance, physical identity and partitioned census inputs.",
+   "changes": [
+    "4699a4bbe68a15e837e833304ba883154248a42a",
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "39ab39c201e1c1d49342066643dcf0449f499624",
+    "ef953e96897f9d089feaaf68dde82488640df72e",
+    "e537e560ec7b5ecf222655383e977e8378a76859",
+    "53ff3fa1404b19c1670969c8d1fa909d48fb95fa",
+    "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+    "8eec4f614ad05826da932e3f00f4dcd86c43c70e",
+    "d6e60782245b5b4a684c2abc39fb748db46e6361",
+    "dafceb3925758a4d034c803d86b9dd2afa74fa35"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "91bb0aa475f5c2baad6c411ec85760c3ff132f22",
+   "id": 66,
+   "integration_commits": [],
+   "main_blob": "b8621900f8c7e2e2e8917eeae3a584e185002b6e",
+   "observed_blob": "b8621900f8c7e2e2e8917eeae3a584e185002b6e",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/census_uscode_sources.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "4fd79305f9be1ba7e76cfd2469e1e597d0f2104d",
+   "id": 67,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "4fd79305f9be1ba7e76cfd2469e1e597d0f2104d",
+   "observed_blob": "4fd79305f9be1ba7e76cfd2469e1e597d0f2104d",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/evaluate_legal_flat_scope_dependencies_v3.py"
+  },
+  {
+   "basis": "Bind census progress to its source generation and retain the historical origin breakdown separately from reviewed legal content.",
+   "changes": [
+    "4699a4bbe68a15e837e833304ba883154248a42a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "c3415d488ec878639bb0e1dd1915ed881ed157c7",
+   "id": 68,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "c3415d488ec878639bb0e1dd1915ed881ed157c7",
+   "observed_blob": "c3415d488ec878639bb0e1dd1915ed881ed157c7",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/inventory_pinned_uscode_sources.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b",
+    "2b20a72123c659e0325904d999d0e62353759ab7",
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "c0177c4997267e04d5fa3350883315ef6807ea7a",
+    "a5c873068302dc30a1e47b4296239ca9f1833c5a",
+    "105db83fcd79527687c4772a6f4b68963e369690"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "993344e641932b29623303388f318d0fd66e192c",
+   "id": 69,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "5f3bbee08282ee258feeaf65ca0eee1906fc39e4",
+   "observed_blob": "5f3bbee08282ee258feeaf65ca0eee1906fc39e4",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/summarize_legal_calendar_decoder_outputs.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "25c3023e54754746a1250a718392b3100ef99dcd",
+   "id": 70,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "aa8095db2d8a41a654e516f3395a5222d4f60de9",
+   "observed_blob": "aa8095db2d8a41a654e516f3395a5222d4f60de9",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/summarize_legal_qualified_decoder_outputs.py"
+  },
+  {
+   "basis": "Preserve the pinned OLRC archive and operative source ranges, independent viewer checks, and the closing archive checks. The five prior XML tests retain their function bodies.",
+   "changes": [
+    "8e170a5c90eddab207885c887f8336c82d7d6cef"
+   ],
+   "decision": "xml_successor",
+   "equal_at_observation": false,
+   "historical_blob": "46704d0aa71a24ecff4f22b1c07e8f25059b9a49",
+   "id": 71,
+   "integration_commits": [
+    "464e3f89e80bcf4f9d62481959659f3a2ad4387d"
+   ],
+   "main_blob": "bdd00582f505c21ad23c890ae32112da423bf148",
+   "observed_blob": "180dd036bc9970d95d2982bc3e884516ff4f8531",
+   "observed_mode": "100644",
+   "path": "scripts/ops/legal_ir/validate_uscode_corpus_release.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "c0177c4997267e04d5fa3350883315ef6807ea7a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "ce8ce39ef24083b89927ead2b3d292602831e291",
+   "id": 72,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "ce8ce39ef24083b89927ead2b3d292602831e291",
+   "observed_blob": "ce8ce39ef24083b89927ead2b3d292602831e291",
+   "observed_mode": "100644",
+   "path": "tests/fixtures/logic/FlatScenarioAudit.lean"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "b062c33dfacb5b3d75a2de38af2dc869fc6d20d5",
+    "91674ea63270d4472779677fda619fbbea63e8b7",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+    "791fbf211dadd6aa056044b0ef2abb6273492cfd"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "f9be89da429aa0ce27380c93de51acb87ac1504a",
+   "id": 73,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3",
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "8f3125b49db919bcb3da9f2a90e3cce484043f48",
+   "observed_blob": "8f3125b49db919bcb3da9f2a90e3cce484043f48",
+   "observed_mode": "100644",
+   "path": "tests/integration/logic/backends/test_kernel_backends.py"
+  },
+  {
+   "basis": "Keep the scheduler and the newer backup owner with local-only CI, shared locking, exact tip checks and child repository verification.",
+   "changes": [
+    "51940eff89c6710bec098829d8a256975273b999"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "344e6b0e90bcca329460ed050cfa9d6ae710c587",
+   "id": 74,
+   "integration_commits": [],
+   "main_blob": "717d985a9ef4ff70e434eff9a15d91655924f63c",
+   "observed_blob": "717d985a9ef4ff70e434eff9a15d91655924f63c",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_backup_autoformalization_progress.py"
+  },
+  {
+   "basis": "Preserve the pinned OLRC archive and operative source ranges, independent viewer checks, and the closing archive checks. The five prior XML tests retain their function bodies.",
+   "changes": [
+    "8e170a5c90eddab207885c887f8336c82d7d6cef",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "ef953e96897f9d089feaaf68dde82488640df72e",
+    "8eec4f614ad05826da932e3f00f4dcd86c43c70e"
+   ],
+   "decision": "xml_successor",
+   "equal_at_observation": false,
+   "historical_blob": "97c4d0f3562b1bba950a5e5939111e6a144e32dd",
+   "id": 75,
+   "integration_commits": [
+    "464e3f89e80bcf4f9d62481959659f3a2ad4387d"
+   ],
+   "main_blob": "f364e9d801ea4a1a87261590813d00973cf8c70b",
+   "observed_blob": "e4e7b37ab17758245d6c2d3822a77f49a83d1a3f",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_corpus_release_cli.py"
+  },
+  {
+   "basis": "Retain the expanded review-input classification and the current signed admission tests.",
+   "changes": [
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "5e2cec712aa9fd2ed34acdff3bf3ac1f60e33ea6",
+   "id": 76,
+   "integration_commits": [],
+   "main_blob": "2b0bf03c3ddc7b2aa3e1ccc171c5bf7b8e415674",
+   "observed_blob": "2b0bf03c3ddc7b2aa3e1ccc171c5bf7b8e415674",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_corpus_source_bindings.py"
+  },
+  {
+   "basis": "Use the signed Official V2 history and response path. Keep its later checks of the selected population and signer status, and the recovery regressions.",
+   "changes": [
+    "02232bd0363981dd060b03d58fd48c0b67a33ae3"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "4594ea81ef5af6fc082fc1c2dce1942dd7b09920",
+   "id": 77,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "d0defa8529067c95625a016ebdd2ccd1b77b1b2f",
+   "observed_blob": "d0defa8529067c95625a016ebdd2ccd1b77b1b2f",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_corpus_source_history.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "a5a3ae79f1dddddb874d58da5a3ec97727d4375a",
+    "74cbaf0064863ed995485a79d5d5f39bca451e10",
+    "faafc1378604a6e8b5451002e2d0b87796e287ec",
+    "306233ea688e504f4b30ecab0d9e2d9554c67312",
+    "5444a7d1a95c834b3a1384446d377b02f24935f8",
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "c0177c4997267e04d5fa3350883315ef6807ea7a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "1564b878af8cb56942f5ac58847292539c0d90fe",
+   "id": 78,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "90b686e050e5a9953363f1c3b94562c2a714997f",
+   "observed_blob": "90b686e050e5a9953363f1c3b94562c2a714997f",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_canonical_calendar.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+    "3970c0a1c2113031e8fbb0cb6d06450d01514882",
+    "22ee3c85046bade322d82f15b33e559d8475ad15",
+    "c71584e01ac4e3a749d4de8e54d202320bfa0a51",
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "b292069d6acd8d90d2acdc89ab9244ac366a7a47",
+    "aced8fb0d03d0663fdfea7a66dfa888749a836fe",
+    "105db83fcd79527687c4772a6f4b68963e369690",
+    "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa",
+    "b4bfdda9d75893c3d5ece5cb52071a92d173ade6"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "a679794c713270161eb9d5643d024f1ea2f2bf40",
+   "id": 79,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "a82c879e9edccf952d1091b5db4b17bc8c9878d4",
+   "observed_blob": "a82c879e9edccf952d1091b5db4b17bc8c9878d4",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_checked_flat_composition_v3.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "bffb6359a5e2acb968f394cee0263846a1c630f8"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "3d7178de1c65345e2aa25db4c2534af5086dc465",
+   "id": 80,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "3d7178de1c65345e2aa25db4c2534af5086dc465",
+   "observed_blob": "3d7178de1c65345e2aa25db4c2534af5086dc465",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_compiled_string_conditional_premise_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "e0b1fba37ec7f1ed1faae9356e2d4be63fde7567",
+    "866fc892168cef5b0da1064481ee230cae7a2628"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "00d2fe1be5b5d06e657daf1b56a0c7be7df949bb",
+   "id": 81,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "9af9fcbe0a8a0be957023cd83a832c110380ab9d",
+   "observed_blob": "9af9fcbe0a8a0be957023cd83a832c110380ab9d",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_compiled_string_evaluation_v1.py"
+  },
+  {
+   "basis": "Check compiler completion and artifact boundaries before publishing the incremental cache.",
+   "changes": [
+    "2d1882a0ec7587bd332c9eb89e27da0442ac9408"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "ae069321c6ca8d8e6dfb6d0d8f20f80e0e493740",
+   "id": 82,
+   "integration_commits": [
+    "b6337eaf1afbfbade2b6b9b2e87780c5546f80dd"
+   ],
+   "main_blob": "e9df239e1fc47ac668e5252c34e64588189b0364",
+   "observed_blob": "e9df239e1fc47ac668e5252c34e64588189b0364",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_corpus_incremental.py"
+  },
+  {
+   "basis": "Retain counted strong NEXT and its controlled prose. Keep the later compiled readback checks and tests.",
+   "changes": [
+    "7e30678cf474a5348f2712594b6eaf1c6cfc4472",
+    "79fd15c482470f2f18d48738d92c1ff634c45025"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "81ad1ed55dee670123f0cfa2c2f3e39c47001ec4",
+   "id": 83,
+   "integration_commits": [],
+   "main_blob": "69ee85b02b911cf655b6249178bb514b8aa61467",
+   "observed_blob": "69ee85b02b911cf655b6249178bb514b8aa61467",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_counted_frame_v1.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff",
+    "7d03f1bce2b5aced3b422f33ae65335bcb85fcaa"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "69fc0f3128916009bbd8739c1b04af25de420fba",
+   "id": 84,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "69fc0f3128916009bbd8739c1b04af25de420fba",
+   "observed_blob": "69fc0f3128916009bbd8739c1b04af25de420fba",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_flat_scope_dependencies_v3.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "515ae7b9ad03bf04434b632699b29c7f0f86baef"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "18dd5077254d008497a94a77d76e5ca9c39e27ab",
+   "id": 85,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "08787ba7d418324b75209305f9a0abb035f22efa",
+   "observed_blob": "08787ba7d418324b75209305f9a0abb035f22efa",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_native_ast_preservation.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "515ae7b9ad03bf04434b632699b29c7f0f86baef",
+    "eb096eae828cd48192b725c7e0ce468e50b4d771"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "cc74a56a3bb0ec41c996e68367fc48cf06345145",
+   "id": 86,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "8061ca08523264c74384d433b45880320003d022",
+   "observed_blob": "8061ca08523264c74384d433b45880320003d022",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_native_ast_preservation_native.py"
+  },
+  {
+   "basis": "Retain the expanded review-input classification and the current signed admission tests.",
+   "changes": [
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "95a9b374c3335606e74cd7d3efe12c538860888c",
+   "id": 87,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "7479d2d59dc28340c0f3be9ea0caf09f04500602",
+   "observed_blob": "7479d2d59dc28340c0f3be9ea0caf09f04500602",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_norm_content_adjudication_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "1e9ee8c596b8337530e3aa1148578bdcd3478e5d",
+    "df5e4ccf8e31902cecb8359962b11d7fd7128772",
+    "a01da6136252965c2a79d7940fadf05c06b9f8af"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "e45ea2ab6b9949576794f64d8431e45b10fb7742",
+   "id": 88,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "e45ea2ab6b9949576794f64d8431e45b10fb7742",
+   "observed_blob": "e45ea2ab6b9949576794f64d8431e45b10fb7742",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_quoted_relational_source_v1.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "8c7006c52a7d271470734d004274441842cf24be"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "029d7e67739af8e397b4d8602e699809930edcc5",
+   "id": 89,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "517770334f33407e58561514fc2e377a443ec8eb",
+   "observed_blob": "517770334f33407e58561514fc2e377a443ec8eb",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_relational_norm_v1.py"
+  },
+  {
+   "basis": "Retain the expanded review-input classification and the current signed admission tests.",
+   "changes": [
+    "62fd31f7d1444ba2842b71f436c1c57663722e82"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "719e3625b4e157560637f48862e2ecc2f6b9695a",
+   "id": 90,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "1d33cd7c6db7bfa65a64cd1afdcaba349d9c5cea",
+   "observed_blob": "1d33cd7c6db7bfa65a64cd1afdcaba349d9c5cea",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_reviewed_norm_admission_v3.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "5b35b967cab845c7578e054599a490020c8b6c96"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "679bc5556d5ed1c22977b04f770554e3e6805b17",
+   "id": 91,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "7c1121a28259d2d9ec68a0adacfdb534846fa308",
+   "observed_blob": "7c1121a28259d2d9ec68a0adacfdb534846fa308",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_rule_list_composition.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "2325eb9d410214b4f9e6eb2c8a003d9fd6762dcb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "b9cd531595affcd847c79f82eb40d63bca506049",
+   "id": 92,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "b9cd531595affcd847c79f82eb40d63bca506049",
+   "observed_blob": "b9cd531595affcd847c79f82eb40d63bca506049",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_legal_source_typed_norm_join_linked_string_v1.py"
+  },
+  {
+   "basis": "Keep the published coordinate and catalog work and subsequent checks for provenance, physical identity and partitioned census inputs.",
+   "changes": [
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "dafceb3925758a4d034c803d86b9dd2afa74fa35"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "a17fd1644865adaac183b002dac46510e90b2d08",
+   "id": 93,
+   "integration_commits": [],
+   "main_blob": "4f1f8874d4e5f0b82d585e6fea1600119a612ab9",
+   "observed_blob": "4f1f8874d4e5f0b82d585e6fea1600119a612ab9",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/autoformal/test_uscode_source_coordinates.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "00c24c69e4889779eb1a42f70f5c57d418d267bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "b3705efef83843d4628da93ecbcd74fcbb734231",
+   "id": 94,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "8996a3999142a55ac401005018189ac91c5f2003",
+   "observed_blob": "8996a3999142a55ac401005018189ac91c5f2003",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/backends/test_resource_admission.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "e1e490f9b2a721431d9446cd1c81265491ce76b6",
+    "8319e361f2e7438cf31872f0eb9ede2f4ca68a56"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "8608abdb3d2381205d8ecb211db1ca5a3a526c4c",
+   "id": 95,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "8608abdb3d2381205d8ecb211db1ca5a3a526c4c",
+   "observed_blob": "8608abdb3d2381205d8ecb211db1ca5a3a526c4c",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/formalization/autoencoder/test_legal_quoted_relational_decoder_output_v1.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "98b3f0df3cd548d59710f3e84d585288691d3d4a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "cdbbf61db137a0910fbb7ae64cfb0840994bda06",
+   "id": 96,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "cdbbf61db137a0910fbb7ae64cfb0840994bda06",
+   "observed_blob": "cdbbf61db137a0910fbb7ae64cfb0840994bda06",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/formalization/autoencoder/test_retained_span_score_capture.py"
+  },
+  {
+   "basis": "Preserve group split checks, selected cache records and the newer verification and store versions.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "2b4bba3eb99c3cadcee35781762754717cfd7c78",
+   "id": 97,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "fcc211e86262f6d68d89ba7770ac8136ce8b5374",
+   "observed_blob": "fcc211e86262f6d68d89ba7770ac8136ce8b5374",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/integration/test_legal_ir_proof_feedback.py"
+  },
+  {
+   "basis": "Retain counted strong NEXT and its controlled prose. Keep the later compiled readback checks and tests.",
+   "changes": [
+    "79fd15c482470f2f18d48738d92c1ff634c45025"
+   ],
+   "decision": "identical",
+   "equal_at_observation": true,
+   "historical_blob": "bc7a70ace0d97ca8c64c2aea0c97cbcf1b35d6fa",
+   "id": 98,
+   "integration_commits": [],
+   "main_blob": "bc7a70ace0d97ca8c64c2aea0c97cbcf1b35d6fa",
+   "observed_blob": "bc7a70ace0d97ca8c64c2aea0c97cbcf1b35d6fa",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/legal_ir/test_counted_trace_prose.py"
+  },
+  {
+   "basis": "Retain the typed literal and quoted source checks, compiled witness path and their current refusal and readback tests.",
+   "changes": [
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "8c7006c52a7d271470734d004274441842cf24be"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "99b6ec103fa8e37f603a2087dd9383a0ffd8f7dd",
+   "id": 99,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "02c2460830e90f794866fca40eef0bbb4b0cbed2",
+   "observed_blob": "02c2460830e90f794866fca40eef0bbb4b0cbed2",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/legal_ir/test_extended_decompiler.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b",
+    "22ee3c85046bade322d82f15b33e559d8475ad15",
+    "c71584e01ac4e3a749d4de8e54d202320bfa0a51"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "15943c2567eaeb42d731bae6f530b1a46beb9103",
+   "id": 100,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "3659a2a1d4a72d7c23774a6f52dc9a8a1121ab25",
+   "observed_blob": "3659a2a1d4a72d7c23774a6f52dc9a8a1121ab25",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/legal_ir/test_joint_span_selection.py"
+  },
+  {
+   "basis": "Preserve group split checks, selected cache records and the newer verification and store versions.",
+   "changes": [
+    "62fd31f7d1444ba2842b71f436c1c57663722e82"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "984b04c719796f0b8cbae97c8b39dc6a25c6d966",
+   "id": 101,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "ae6d8de7a5e0f501f9daaa6700130739f98e8b40",
+   "observed_blob": "ae6d8de7a5e0f501f9daaa6700130739f98e8b40",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/legal_ir/test_proof_cache.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "91674ea63270d4472779677fda619fbbea63e8b7",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0",
+    "791fbf211dadd6aa056044b0ef2abb6273492cfd",
+    "5f9b0634ce85a26e1ab45754033d7cbaa8ac1282",
+    "9f25c842e0506b74620f7c2bf9eb83550d7c4bc5",
+    "581b5616a3d37b936c0e23208f76f403656fb8e5"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "99576272ed863afc1617a62ac06b65705792149f",
+   "id": 102,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "3673cc717371b9ee0727f4891fa996f7a92c3f65",
+   "observed_blob": "3673cc717371b9ee0727f4891fa996f7a92c3f65",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/modal/test_leanstral_hammer_candidate_schema.py"
+  },
+  {
+   "basis": "Retain the ranked proof path, held-out scorer, exact runner and child accounting, and newer Lean verification policy.",
+   "changes": [
+    "91674ea63270d4472779677fda619fbbea63e8b7",
+    "05ad28466fb495a33e0e99668aa0764ec4a23bc0"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "fa89410b410dfa21ec271b4e41ecd15044e7a234",
+   "id": 103,
+   "integration_commits": [
+    "83872f9af03a73a1e62f8ca73caa3128c20a61d3"
+   ],
+   "main_blob": "fa89410b410dfa21ec271b4e41ecd15044e7a234",
+   "observed_blob": "fa89410b410dfa21ec271b4e41ecd15044e7a234",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/modal/test_modal_lazy_exports.py"
+  },
+  {
+   "basis": "Preserve group split checks, selected cache records and the newer verification and store versions.",
+   "changes": [
+    "fddea35add2edfd6aa4565f35fc3dc31572b2350"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "c930dae7334b2622f9a0b9011ea3bdf54b33e33d",
+   "id": 104,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "bce6d26f96a8d9144e9e621649ca6ccba7f2c307",
+   "observed_blob": "bce6d26f96a8d9144e9e621649ca6ccba7f2c307",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/test_duckdb_proof_store.py"
+  },
+  {
+   "basis": "Place the bounded roster and conditioned alternatives in the checked composition owner, with the selector and its existing F18 digest unchanged.",
+   "changes": [
+    "848dd6bb52b56c8fe9a72f4543489cda243bc7ff"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "fe854a9df0a913aa3d8cb3c1dbf0fe5713b5f3c8",
+   "id": 105,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "fe854a9df0a913aa3d8cb3c1dbf0fe5713b5f3c8",
+   "observed_blob": "fe854a9df0a913aa3d8cb3c1dbf0fe5713b5f3c8",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/test_evaluate_legal_flat_scope_dependencies_v3.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b",
+    "2b20a72123c659e0325904d999d0e62353759ab7",
+    "8008898ef2e255b094b330a3141323adebcf5809",
+    "c0177c4997267e04d5fa3350883315ef6807ea7a",
+    "a5c873068302dc30a1e47b4296239ca9f1833c5a",
+    "105db83fcd79527687c4772a6f4b68963e369690"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "ca870b6c3441d1c745d28c183864ad00bd571d09",
+   "id": 106,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "43a35f1bf853ebc80c410ba4006db7b176f68a20",
+   "observed_blob": "43a35f1bf853ebc80c410ba4006db7b176f68a20",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/test_legal_calendar_decoder_summary.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "82e9a249e656c51fd1745906a5350c9d7fc45c0b"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "fba904ed77ef2dd10a6d19dd616997837072d010",
+   "id": 107,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "772ce48a8aec0abb5b7a4d1f2e2889c168328e40",
+   "observed_blob": "772ce48a8aec0abb5b7a4d1f2e2889c168328e40",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/test_legal_qualified_decoder_summary.py"
+  },
+  {
+   "basis": "Preserve the pinned OLRC archive and operative source ranges, independent viewer checks, and the closing archive checks. The five prior XML tests retain their function bodies.",
+   "changes": [
+    "4699a4bbe68a15e837e833304ba883154248a42a",
+    "60087c6c2db7294b86ddcae10bfbea5f9cb33297",
+    "8ce35b13243bb5e8923ee1a56a1a9cddae94c586",
+    "8e170a5c90eddab207885c887f8336c82d7d6cef",
+    "d17b064b7f73d80d860652a23b343ee4b562d045",
+    "39ab39c201e1c1d49342066643dcf0449f499624",
+    "ef953e96897f9d089feaaf68dde82488640df72e",
+    "e537e560ec7b5ecf222655383e977e8378a76859",
+    "53ff3fa1404b19c1670969c8d1fa909d48fb95fa",
+    "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+    "8eec4f614ad05826da932e3f00f4dcd86c43c70e",
+    "d6e60782245b5b4a684c2abc39fb748db46e6361",
+    "b7dbf1bd05787260e138094bb2f077511f1e422b",
+    "a883e8730b535557f43835a36da3affb58398f06",
+    "0a97399d2b1f40a186c25ca37ccf9bedabbf181a",
+    "72e1bbebbcb50df67035cff6e24e2216b279f65b",
+    "dafceb3925758a4d034c803d86b9dd2afa74fa35",
+    "37b55d34cc0e456850bb1359b0142fa1e528b48b",
+    "0fa59fdc2f97a36cc224cfb5fc4ef8206ff0491a"
+   ],
+   "decision": "xml_successor",
+   "equal_at_observation": false,
+   "historical_blob": "5858f50a9d71c55894c9311a9b760f2d1058db02",
+   "id": 108,
+   "integration_commits": [
+    "464e3f89e80bcf4f9d62481959659f3a2ad4387d"
+   ],
+   "main_blob": "f84d6e0bfcd7a5c5b518958a673c5c30226d87c9",
+   "observed_blob": "f780fdc75d257d04b6a05702c7b89e695fecbf39",
+   "observed_mode": "100644",
+   "path": "tests/unit/logic/test_uscode_official_xml_archive_inventory.py"
+  },
+  {
+   "basis": "Retain detached training state and independent weight checks in the formula checkpoint.",
+   "changes": [
+    "42b7627138ada88eb2da3d8f65eb3145af7c15fa"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "9bca979e586ffc2e81ddeab766fec718f3d4e2b8",
+   "id": 109,
+   "integration_commits": [
+    "b6337eaf1afbfbade2b6b9b2e87780c5546f80dd"
+   ],
+   "main_blob": "9bca979e586ffc2e81ddeab766fec718f3d4e2b8",
+   "observed_blob": "9bca979e586ffc2e81ddeab766fec718f3d4e2b8",
+   "observed_mode": "100644",
+   "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_formula_learning.py"
+  },
+  {
+   "basis": "Keep the matched feedback controls and optional normalized citation grouping with physical overlap checks.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "f21b79bbcabd58507a711ad00450baccfe4db590",
+   "id": 110,
+   "integration_commits": [
+    "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c"
+   ],
+   "main_blob": "7509a6823ea5631dcf5b18720073c04dd17c3144",
+   "observed_blob": "7509a6823ea5631dcf5b18720073c04dd17c3144",
+   "observed_mode": "100644",
+   "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_eval_splits.py"
+  },
+  {
+   "basis": "The later feedback adapter and tests check both attached route receipt IDs and current route status.",
+   "changes": [
+    "b062c33dfacb5b3d75a2de38af2dc869fc6d20d5"
+   ],
+   "decision": "current",
+   "equal_at_observation": false,
+   "historical_blob": "f3b753042ffbe2035a61d09f19a17dd135ef4e70",
+   "id": 111,
+   "integration_commits": [],
+   "main_blob": "f4933d22f71caa2fd87729c843e36c25fd674ccc",
+   "observed_blob": "f4933d22f71caa2fd87729c843e36c25fd674ccc",
+   "observed_mode": "100644",
+   "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_proof_feedback_replay.py"
+  },
+  {
+   "basis": "Keep the calendar rule reader, compiled observation checks, comparison against source spans and summaries under current owner and binary pins.",
+   "changes": [
+    "74cbaf0064863ed995485a79d5d5f39bca451e10"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "f7bde1c7c8ea83508a9e149b088b2e4b73f6c92e",
+   "id": 112,
+   "integration_commits": [
+    "055bcfdacd9838f0726302730dec01c16845b36f"
+   ],
+   "main_blob": "f7bde1c7c8ea83508a9e149b088b2e4b73f6c92e",
+   "observed_blob": "f7bde1c7c8ea83508a9e149b088b2e4b73f6c92e",
+   "observed_mode": "100644",
+   "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_effective_event.py"
+  },
+  {
+   "basis": "Keep the matched feedback controls and optional normalized citation grouping with physical overlap checks.",
+   "changes": [
+    "ecb77e642b4007b95807a4952f1fa94c572949bb",
+    "15f93671e3b74dfc2892d4469b9517fae457ab70"
+   ],
+   "decision": "ported",
+   "equal_at_observation": false,
+   "historical_blob": "a223bc4544764e34a30048cf906e9e4c64aa070d",
+   "id": 113,
+   "integration_commits": [
+    "a5a45f90e4f195b51dd8915c99b90ea0b8b0f37c"
+   ],
+   "main_blob": "f5c98fd4058224bf963228195feb97667d1deaf3",
+   "observed_blob": "f5c98fd4058224bf963228195feb97667d1deaf3",
+   "observed_mode": "100644",
+   "path": "tests/unit/optimizers/logic_theorem_optimizer/test_proof_feedback_ablation.py"
+  },
+  {
+   "basis": "Bind census progress to its source generation and retain the historical origin breakdown separately from reviewed legal content.",
+   "changes": [
+    "7eccf1a265efc950e27f16bef27f26dfa80327fe",
+    "4699a4bbe68a15e837e833304ba883154248a42a"
+   ],
+   "decision": "ported",
+   "equal_at_observation": true,
+   "historical_blob": "680e91a38beb3b49f38ce0bb7931deeb297e48c4",
+   "id": 114,
+   "integration_commits": [
+    "8a5f17a2138b3dff7101ab13a53dad6a8a422838"
+   ],
+   "main_blob": "680e91a38beb3b49f38ce0bb7931deeb297e48c4",
+   "observed_blob": "680e91a38beb3b49f38ce0bb7931deeb297e48c4",
+   "observed_mode": "100644",
+   "path": "tests/unit/optimizers/logic_theorem_optimizer/test_uscode_source_census.py"
+  }
+ ],
+ "public_before_merge": "464e3f89e80bcf4f9d62481959659f3a2ad4387d",
+ "snapshot": "e4d23e4f4b43404659eef5074c6d337b62679259",
+ "source_proof_sha256": "8564cb9d9501bed4528b0449bcc7422832145f5940a70de0d88eea049f4b18d7",
+ "xml_calculation": "f709c294b744fb959fe4197b1c03ce93406ad7cad29bba3f29da094ec8183029",
+ "xml_commit": "464e3f89e80bcf4f9d62481959659f3a2ad4387d"
+}

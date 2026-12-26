@@ -1,0 +1,189 @@
+"""Recompute the published checkout accounting and historical path comparison offline."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+HEX = re.compile(r"[0-9a-f]{40}")
+HISTORY = "a8cd9e0f78058a7a7ca24d5154fac3f65f3ff11a"
+EXPERIMENT = "1a5008b275bc8a028d1878f2d58c1d51e6b0c688"
+ROOT = "d30cc18f1d26ec93d389651e52393a7cb6fd605c"
+COUNTS = {"datasets": 829, "accelerate": 6, "parent": 36}
+
+
+def require(value, detail):
+    if not value:
+        raise ValueError(detail)
+
+
+def unique(items):
+    data = dict(items)
+    require(len(data) == len(items), "Repeated JSON member")
+    return data
+
+
+def read(name):
+    data = (HERE / name).read_bytes()
+    return json.loads(data, object_pairs_hook=unique), sha256(data).hexdigest()
+
+
+def oid(value):
+    require(HEX.fullmatch(value), "Invalid Git object ID")
+    return value
+
+
+def git(repo, *args):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_ALLOW_PROTOCOL="", GIT_NO_REPLACE_OBJECTS="1",
+               GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
+    return subprocess.check_output(
+        ["git", "-C", str(repo), "--no-pager", *args], env=env,
+        stdin=subprocess.DEVNULL, timeout=120).decode("utf-8").strip()
+
+
+def records(repo, head):
+    lines = git(repo, "rev-list", "--no-commit-header", "--format=%H %T",
+                oid(head)).splitlines()
+    return dict(line.split() for line in lines)
+
+
+def paths(repo, commit):
+    return set(git(repo, "diff-tree", "--no-commit-id", "-r", "--name-only",
+                   "--no-renames", oid(commit) + "^", commit).splitlines())
+
+
+def blobs(repo, commit, files):
+    out = {}
+    for entry in git(repo, "ls-tree", "-rz", oid(commit), "--", *sorted(files)).split("\0"):
+        if not entry:
+            continue
+        meta, name = entry.split("\t", 1)
+        mode, kind, obj = meta.split()
+        require(kind == "blob" and name not in out, name)
+        out[name] = (mode, obj)
+    require(set(out) == set(files), "Missing file")
+    return out
+
+
+def verify_history(repo, shell, plan, checksum):
+    head = oid(shell["head"])
+    prior = oid(plan["public_before_merge"])
+    snapshot = oid(plan["snapshot"])
+    require(plan["base"] == ROOT and plan["historical"] == HISTORY, HISTORY)
+    study_join = git(repo, "rev-parse", head + "^")
+    main_join = git(repo, "rev-parse", study_join + "^")
+    require(git(repo, "show", "-s", "--format=%P", head) == study_join, head)
+    for step, before, extra in ((main_join, prior, HISTORY), (study_join, main_join, EXPERIMENT)):
+        require(git(repo, "show", "-s", "--format=%P", step).split() == [before, extra], step)
+    require("Resolution SHA256 " + checksum + "." in git(repo, "show", "-s", "--format=%B", main_join),
+            "The merge does not identify this comparison")
+    for step in (head, study_join, main_join, prior):
+        require(git(repo, "rev-parse", step + "^{tree}") == shell["tree"], step)
+    chain = git(repo, "rev-list", "--reverse", HISTORY, "^" + ROOT).splitlines()
+    require(len(chain) == 108 and chain == plan["historical_commits"], "Recovered series")
+    changes = {}
+    for step in chain:
+        for name in paths(repo, step):
+            changes.setdefault(name, []).append(step)
+    require(len(changes) == len(plan["paths"]) == 115 and
+            sum(map(len, changes.values())) == 441, "Series totals")
+    incoming = set(git(repo, "rev-list", head, "^" + prior).splitlines())
+    require(incoming == set(chain) | {head, study_join, main_join, EXPERIMENT}, "Ancestry")
+    require(len(paths(repo, EXPERIMENT)) == 2, EXPERIMENT)
+    earlier = records(repo, prior)
+    require(snapshot in earlier and ROOT in earlier, "Missing common base")
+    published = {}
+    for part in plan["integrations"]:
+        key = oid(part["tip"])
+        require(earlier[key] == part["tree"], key)
+        published[key] = paths(repo, key)
+    require(len(published) == 7, "Expected seven port revisions")
+    xml = oid(plan["xml_commit"])
+    require(xml in earlier and xml not in published, "Physical XML revision")
+    published[xml] = paths(repo, xml)
+    old, seen, new = (blobs(repo, c, changes) for c in (HISTORY, snapshot, prior))
+    require({x["path"] for x in plan["paths"]} == set(changes), "Path inventory")
+    for i, row in enumerate(plan["paths"]):
+        name = row["path"]
+        require(row["id"] == i and changes[name] == row["changes"], name)
+        require(old[name][1] == row["historical_blob"], name)
+        require(seen[name] == (row["observed_mode"], row["observed_blob"]), name)
+        require(new[name] == (row["observed_mode"], row["main_blob"]), name)
+        require(row["equal_at_observation"] is (old[name] == seen[name]), name)
+        candidates = {k for k, files in published.items() if name in files}
+        if i in (6, 7):
+            # The physical release adds guide entries after the seven previously indexed ports.
+            candidates.discard(xml)
+        require(candidates == set(row["integration_commits"]), name)
+        if row["decision"] == "identical":
+            require(old[name] == new[name], name)
+        if row["decision"] == "moved":
+            require({k for k, files in published.items() if row["destination"] in files} ==
+                    set(row["destination_commits"]), name)
+        if row["decision"] == "xml_successor":
+            require(name in published[xml], name)
+    require(Counter(r["decision"] for r in plan["paths"]) ==
+            {"ported": 87, "moved": 2, "identical": 4, "current": 17, "xml_successor": 5},
+            "Resolution counts")
+    return {"historical_changes": 441, "resolved_paths": 115, "incoming_prior_commits": 109,
+            "datasets_tree": shell["tree"], "comparison_sha256": checksum}
+
+
+def verify_repo(repo, key, shell):
+    head = oid(shell["head"])
+    history = records(repo, head)
+    require(history[head] == shell["tree"], key)
+    branches = set(git(repo, "for-each-ref", "--format=%(refname)",
+                       "refs/heads/main", "refs/remotes/origin/main").splitlines())
+    known = branches & {"refs/heads/main", "refs/remotes/origin/main"}
+    require(known and head in set(git(repo, "rev-list", *sorted(known)).splitlines()),
+            "Fetch the published main branch for " + key)
+    total = 0
+    for commit, data in shell["retired_heads"].items():
+        require(history[oid(commit)] == data["tree"], commit)
+        count = data["checkouts"]
+        require(type(count) is int and count > 0, commit)
+        total += count
+    require(total == COUNTS.get(key, 0), key)
+    for tip, tree in shell["branch_tips"].items():
+        require(history[oid(tip)] == tree, tip)
+    for tip, tree in shell["bundle_tips"].items():
+        require(history[oid(tip)] == tree, tip)
+    for step in shell["publications"]:
+        require(history[oid(step["tip"])] == step["tree"], step["tip"])
+        for path, target in step["gitlinks"].items():
+            line = git(repo, "ls-tree", step["tip"], "--", path)
+            require(line == "160000 commit " + oid(target) + "\t" + path, path)
+    return {"checkouts": total, "unique_heads": len(shell["retired_heads"]),
+            "ref_targets": len(shell["branch_tips"]), "bundle_tips": len(shell["bundle_tips"])}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("datasets", type=Path)
+    for key in ("parent", "accelerate", "hallucinate"):
+        parser.add_argument("--" + key, type=Path)
+    args = parser.parse_args()
+    manifest, _ = read("integration.json")
+    plan, checksum = read("path-decisions.json")
+    require(manifest["comparison_sha256"] == checksum, "Path description hash")
+    repos = manifest["origins"]
+    require(set(repos) == {"datasets", "parent", "accelerate", "hallucinate"}, "Origins")
+    output = verify_history(args.datasets, repos["datasets"], plan, checksum)
+    output["checked"] = checked = {}
+    for key, repo in vars(args).items():
+        if repo:
+            checked[key] = verify_repo(repo, key, repos[key])
+    if set(checked) == set(repos):
+        for key, target in (("checkouts", 871), ("ref_targets", 658), ("bundle_tips", 360)):
+            require(sum(row[key] for row in checked.values()) == target, key)
+    print(json.dumps(output, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
