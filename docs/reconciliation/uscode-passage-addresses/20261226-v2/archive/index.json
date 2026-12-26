@@ -1,0 +1,108 @@
+{
+  "documentation": {
+    "bytes": 2688,
+    "path": "USAGE.md",
+    "sha256": "5eef07e8a8b74b88bedd9f9d579321cd0520e6d611f0162973b790f724326414",
+    "stored_bytes": 2688,
+    "stored_sha256": "5eef07e8a8b74b88bedd9f9d579321cd0520e6d611f0162973b790f724326414"
+  },
+  "files": {
+    "InspectPassageCoverage.lean": {
+      "bytes": 6297,
+      "path": "InspectPassageCoverage.lean",
+      "sha256": "24b1a2b1e2806b3eeb17db4805391e4c884d55359dfb46792ef27e79ea2af904",
+      "stored_bytes": 6297,
+      "stored_sha256": "24b1a2b1e2806b3eeb17db4805391e4c884d55359dfb46792ef27e79ea2af904"
+    },
+    "PassageCoverageCases.lean": {
+      "bytes": 3499,
+      "path": "PassageCoverageCases.lean",
+      "sha256": "478c09d506187f994f84c0b1e83263e28f3c094fadc816d6597d11f8da9444b9",
+      "stored_bytes": 3499,
+      "stored_sha256": "478c09d506187f994f84c0b1e83263e28f3c094fadc816d6597d11f8da9444b9"
+    },
+    "corrected-axioms.txt": {
+      "bytes": 845,
+      "path": "corrected-axioms.txt",
+      "sha256": "14659f223dc2d290379662ced8d23edd48b6675559133f4c222972106a039bd3",
+      "stored_bytes": 845,
+      "stored_sha256": "14659f223dc2d290379662ced8d23edd48b6675559133f4c222972106a039bd3"
+    },
+    "rejected-axioms.txt": {
+      "bytes": 844,
+      "path": "rejected-axioms.txt",
+      "sha256": "f1dd51795c8a11e96f8dbd007c81e7da7e9d2cc7a350a8356fb20206f44f5e58",
+      "stored_bytes": 844,
+      "stored_sha256": "f1dd51795c8a11e96f8dbd007c81e7da7e9d2cc7a350a8356fb20206f44f5e58"
+    },
+    "verify.py.txt": {
+      "bytes": 7031,
+      "path": "verify.py.txt",
+      "sha256": "b2347713b3b7d008ccd8177d52e1841e1ba1a07577684a182c94186a9f370881",
+      "stored_bytes": 7031,
+      "stored_sha256": "b2347713b3b7d008ccd8177d52e1841e1ba1a07577684a182c94186a9f370881"
+    }
+  },
+  "history": [
+    {
+      "client": "InspectPassageCoverage.lean",
+      "native_result_claimed": false,
+      "status": "preflight_only"
+    },
+    {
+      "child_exit": 1,
+      "client": "PassageCoverageCases.lean",
+      "closeout_sha256": "21fb460efcd6de13ae63a8df6248ccc4353159dee7b4737c6c6244e7b9e0749e",
+      "error": "axiom dependencies",
+      "lean_exit": 0,
+      "observed": "rejected-axioms.txt",
+      "receipt_sha256": "85a8c65fe9fde1de1695f617f37b2578860843a3bd9205106d3bb9e18101ca2a",
+      "reported_dependency": "propext",
+      "status": "rejected"
+    },
+    {
+      "client": "Tests/PassageCoverageCases.lean",
+      "closeout_sha256": "7760a057a7647a0ae9d770bdbc81ece90d495a9e8ad66db99e3bc4163cc4e072",
+      "launched": false,
+      "status": "lease_timeout"
+    },
+    {
+      "client": "Tests/PassageCoverageCases.lean",
+      "empty_axiom_reports": 11,
+      "lean_exit": 0,
+      "observed": "corrected-axioms.txt",
+      "receipt_sha256": "068c51614865a3f413ae337638e0084016b324cdc7953f743b205c007276c696",
+      "result_sha256": "7d8b522dd76caeb2cbbba638fc9c3e4a2eacff5d1e1f9907ad9c54f9e5520551",
+      "statement_changed": true,
+      "status": "corrected_run"
+    }
+  ],
+  "linked": {
+    "clients": {
+      "Tests/PassageCoverageCases.lean": "26ddaeea90c0082e3ded44ed2b6156001fb32be67d456ed836d567d64d0c0f8b",
+      "Tools/InspectPassageCoverage.lean": "bbe1bb51c73b08bc1161c0b23eb39cd260b72775d287401447188348e3afde18"
+    },
+    "dataset": "Publicus/autoformalization-artifacts",
+    "datasets_commit": "435cc49818f15d372ea8495a0230ad3344462e54",
+    "datasets_prefix": "ipfs_datasets_py/logic/autoformal/lean/",
+    "earlier_github": "701e0716d152303087a2c6a3ba0484103c146789",
+    "earlier_hub": "fb6e5b8d95ad6334d537f8a710bd32d906b0dfbb",
+    "generated": {
+      "ProofList.lean": "42b52f7b22d89ecf19cf90ddfe6504ee52e6ef25d58a83ef2838e9a3700f816e",
+      "RuleChecks.lean": "4e8f4e7a4d6b044e7eb41ea62b04fed4ff8a7c9e5e92f664374598ff8f787740",
+      "refusals/RejectCoverage.lean": "31be5d995036104e4bed886c37b8f50867545e4f0f9cc987beca38e4ccaafd58",
+      "refusals/RejectProvisions.lean": "9eb563a175918082aeba6ec6b22b8e89bb91a2b56822603a60c30b566a12175f"
+    },
+    "index_sha256": "d7de8c954b38e1d47a6d65815f965d81692664d4edbd611b9f27213de0e744a8",
+    "prefix": "experiments/20261226-ipfs-uscode-logic-library-v30",
+    "revision": "f3c21522bfb1df7416dbafe3202f29abad4634f5"
+  },
+  "policy": {
+    "evidence_of_corpus_completion": false,
+    "historical_only": true,
+    "legal_authority": false,
+    "model_execution": false,
+    "training_authorized": false
+  },
+  "schema": "ipfs-uscode-passage-client-history/v2"
+}

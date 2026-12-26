@@ -1,0 +1,144 @@
+"""Check the passage client archive using the standard library. No Lean or network."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import stat
+
+
+# Fixed relative names. The reader never opens a path supplied by the index.
+A = "InspectPassageCoverage.lean"
+B = "PassageCoverageCases.lean"
+OLD = "rejected-axioms.txt"
+NEW = "corrected-axioms.txt"
+READER = "verify.py.txt"
+CHECKS = {
+    A: "24b1a2b1e2806b3eeb17db4805391e4c884d55359dfb46792ef27e79ea2af904",
+    B: "478c09d506187f994f84c0b1e83263e28f3c094fadc816d6597d11f8da9444b9",
+    OLD: "f1dd51795c8a11e96f8dbd007c81e7da7e9d2cc7a350a8356fb20206f44f5e58",
+    NEW: "14659f223dc2d290379662ced8d23edd48b6675559133f4c222972106a039bd3",
+    READER: None,
+}
+GENERATED = {
+    "ProofList.lean": "42b52f7b22d89ecf19cf90ddfe6504ee52e6ef25d58a83ef2838e9a3700f816e",
+    "RuleChecks.lean": "4e8f4e7a4d6b044e7eb41ea62b04fed4ff8a7c9e5e92f664374598ff8f787740",
+    "refusals/RejectCoverage.lean": "31be5d995036104e4bed886c37b8f50867545e4f0f9cc987beca38e4ccaafd58",
+    "refusals/RejectProvisions.lean": "9eb563a175918082aeba6ec6b22b8e89bb91a2b56822603a60c30b566a12175f",
+}
+CLIENTS = {
+    "Tools/" + A: "bbe1bb51c73b08bc1161c0b23eb39cd260b72775d287401447188348e3afde18",
+    "Tests/" + B: "26ddaeea90c0082e3ded44ed2b6156001fb32be67d456ed836d567d64d0c0f8b",
+}
+CACHE = "d7de8c954b38e1d47a6d65815f965d81692664d4edbd611b9f27213de0e744a8"
+NAMES = "byte_widths canonical complete one_owner all_padding reject_packet reject_partial reject_duplicate reject_binding reject_rewrite all_or_none".split()
+QUERIES = ["IPFSLogic.Tests.PassageCoverage." + n for n in NAMES]
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def read(path, expected=None):
+    path = path.absolute()
+    require(path.resolve(strict=True) == path, "indirect path")
+    info = path.lstat()
+    require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= 1048576, "file type or size")
+    with path.open("rb") as stream:
+        data = stream.read(info.st_size + 1)
+    require(len(data) == info.st_size, "file changed")
+    if expected is not None:
+        require(sha(data) == expected, "digest mismatch for " + path.name)
+    return data
+
+
+def link(name, data):
+    return dict(path=name, sha256=sha(data), bytes=len(data),
+                stored_sha256=sha(data), stored_bytes=len(data))
+
+
+def metadata(files):
+    return {
+        "schema": "ipfs-uscode-passage-client-history/v2",
+        "policy": dict(historical_only=True, legal_authority=False, model_execution=False,
+                       training_authorized=False, evidence_of_corpus_completion=False),
+        "history": [
+            dict(client=A, status="preflight_only", native_result_claimed=False),
+            dict(client=B, status="rejected", observed=OLD, lean_exit=0, child_exit=1,
+                 error="axiom dependencies", reported_dependency="propext",
+                 closeout_sha256="21fb460efcd6de13ae63a8df6248ccc4353159dee7b4737c6c6244e7b9e0749e",
+                 receipt_sha256="85a8c65fe9fde1de1695f617f37b2578860843a3bd9205106d3bb9e18101ca2a"),
+            dict(client="Tests/" + B, status="lease_timeout", launched=False,
+                 closeout_sha256="7760a057a7647a0ae9d770bdbc81ece90d495a9e8ad66db99e3bc4163cc4e072"),
+            dict(client="Tests/" + B, status="corrected_run", observed=NEW,
+                 lean_exit=0, empty_axiom_reports=11, statement_changed=True,
+                 receipt_sha256="068c51614865a3f413ae337638e0084016b324cdc7953f743b205c007276c696",
+                 result_sha256="7d8b522dd76caeb2cbbba638fc9c3e4a2eacff5d1e1f9907ad9c54f9e5520551"),
+        ],
+        "linked": dict(
+            dataset="Publicus/autoformalization-artifacts",
+            revision="f3c21522bfb1df7416dbafe3202f29abad4634f5",
+            prefix="experiments/20261226-ipfs-uscode-logic-library-v30",
+            index_sha256=CACHE, generated=GENERATED, clients=CLIENTS,
+            datasets_commit="435cc49818f15d372ea8495a0230ad3344462e54",
+            datasets_prefix="ipfs_datasets_py/logic/autoformal/lean/",
+            earlier_github="701e0716d152303087a2c6a3ba0484103c146789",
+            earlier_hub="fb6e5b8d95ad6334d537f8a710bd32d906b0dfbb"),
+        "files": {name: link(name, files[name]) for name in CHECKS},
+    }
+
+
+def check_queries(script):
+    lines = script.decode("utf-8").splitlines()
+    require([line for line in lines if line.lstrip().startswith("#print")] ==
+            ["#print axioms " + name for name in QUERIES], "query order")
+
+
+def verify(folder, pin, proof_cache=None, generated=None):
+    require(isinstance(pin, str) and re.fullmatch("[a-f0-9]{64}", pin), "index pin required")
+    index = read(folder / "index.json", pin)
+    require({p.name for p in folder.iterdir()} == set(CHECKS) | {"index.json", "USAGE.md"},
+            "unexpected archive layout")
+    files = {n: read(folder / n, h) for n, h in CHECKS.items()}
+    require(files[READER] == read(Path(__file__)), "reader mismatch")
+    expected = metadata(files)
+    expected["documentation"] = link("USAGE.md", read(folder / "USAGE.md"))
+    require(index == (json.dumps(expected, indent=2, sort_keys=True) + "\n").encode(),
+            "manifest or history mismatch")
+    check_queries(files[B])
+    empty = [f"'{name}' does not depend on any axioms" for name in QUERIES]
+    failed = empty[:-1] + [f"'{QUERIES[-1]}' depends on axioms: [propext]"]
+    require(files[OLD].decode().splitlines() == failed, "rejection reports")
+    require(files[NEW].decode().splitlines() == empty, "corrected reports")
+    if generated is not None:
+        for name, digest in GENERATED.items():
+            read(generated / name, digest)
+    if proof_cache is not None:
+        proof_index = json.loads(read(proof_cache / "index.json", CACHE))
+        for name, digest in {**GENERATED, **CLIENTS}.items():
+            blob = read(proof_cache / name, digest)
+            require(proof_index["files"][name] == link(name, blob), "proof cache link")
+        check_queries(read(proof_cache / "Tests" / B, CLIENTS["Tests/" + B]))
+    return dict(drafts=2, rejected_dependencies=1, corrected_empty_reports=len(empty),
+                generated_checked=0 if generated is None else len(GENERATED),
+                cache_sources_checked=0 if proof_cache is None else len(GENERATED) + len(CLIENTS),
+                lean_executed=False, legal_authority=False, training_authorized=False)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("folder", type=Path)
+    cli.add_argument("index_sha256")
+    cli.add_argument("--proof-cache", type=Path)
+    cli.add_argument("--generated", type=Path)
+    args = cli.parse_args()
+    try:
+        print(json.dumps(verify(args.folder, args.index_sha256, args.proof_cache,
+                                args.generated), sort_keys=True))
+    except (OSError, ValueError, RuntimeError, KeyError) as exc:
+        cli.exit(1, "refused: " + str(exc) + "\n")
