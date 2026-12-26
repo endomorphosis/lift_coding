@@ -2,12 +2,13 @@
 
 Start from a trusted Git checkout of this repository. The Python 3 commands below use the standard library on Linux. They need neither a running scheduler nor credentials. Use a private destination on a persistent disk so another agent cannot change its directories during a download.
 
-For IPFSLogic 0.24–0.26, saved Lean runs, the compact Constitution checkpoints and definition and stopping studies, start with [Recover the 18 related releases](autoformalization-exchange.md). The [earlier 14-release bundle](autoformalization-bundle.md) retains its original selection. The [coverage replay](autoformalization-coverage.md) accounts for every U.S. Code passage and gap. Preview all three selections offline.
+The [coverage replay](autoformalization-coverage.md) reconstructs U.S. Code passage boundaries. The [occurrence replay](autoformalization-occurrences.md) traces the same passages to candidate House XML sections. For IPFSLogic 0.24–0.26, saved Lean runs, the compact Constitution checkpoints and definition and stopping studies, see [the 18 related releases](autoformalization-exchange.md). The [earlier 14-release bundle](autoformalization-bundle.md) retains its original selection. Preview all four selections offline.
 
 ```sh
 python3 -BIS scripts/autoformalization_exchange.py
 python3 -BIS scripts/autoformalization_bundle.py
 python3 -BIS scripts/autoformalization_coverage.py
+python3 -BIS scripts/autoformalization_occurrences.py
 ```
 
 ## Find an immutable release
@@ -20,6 +21,27 @@ python3 -BIS scripts/autoformalization_catalog.py list hub/model/
 The columns give the registry name, file count, byte count and Hugging Face link at the recorded commit. The catalog in `docs/autoformalization-hub.json` records public readbacks from `Publicus/autoformalization-artifacts` and `Publicus/legal-ir-autoencoder`. It omits credentials, local paths and releases without public byte verification. The JSON and its companion digest travel together. Your trusted checkout or a separately trusted digest provides the reference for verification.
 
 ## Current pinned recovery snapshot
+
+Snapshot `c1de3b13abf5f62d1666b2bc57147c9e9f0c7ca28f1f67e26dd7c789a881a29c` contains **381 releases** across 268 datasets and 113 model archives. Its 34,966 physical file records total 11,505,256,560 bytes across revisions. The catalog SHA-256 is `b2b3e720ae0aab71e09d3e803ba3c03e4243b63b028172ce1ac9d49310dccd13`.
+
+All 336 previous entries are unchanged. The 45 additions include IPFSLogic 0.27–0.30, historical U.S. Code and Constitution drafts, and checkpoint studies. A fresh, anonymous recovery of these additions verified 6,337 files totaling 1,751,263,348 bytes. Downloading 2,714 distinct files and reusing matching bytes for the remaining 3,623 saved 295,718,585 bytes of transfer. File counts refer to archive paths. Members inside a ZIP count separately when unpacked.
+
+| Selected release at this cutoff | Files | Bytes | Scope |
+| --- | ---: | ---: | --- |
+| [IPFSLogic 0.30](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/f3c21522bfb1df7416dbafe3202f29abad4634f5/experiments/20261226-ipfs-uscode-logic-library-v30) | 912 | 85,344,651 | [Lean sources](https://github.com/endomorphosis/ipfs_datasets_py/tree/435cc49818f15d372ea8495a0230ad3344462e54/ipfs_datasets_py/logic/autoformal/lean), proof reports and controls |
+| [Whole-norm preservation](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/b2d308b5f32714529b711ea109efa48d24d15096/experiments/20261226-native-lean-preservation-whole-norm-870b1a28-v1) | 4 | 41,132,105 | 46 cases and a separate earlier partial run |
+| [Pointwise role witnesses](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/413742aa210b1081152b422f3003dfc1f76cb4c0/experiments/20261226-native-lean-pointwise-role-witness-db961b28-v1) | 4 | 28,780,237 | 46 cases and a separate partial run |
+| [Reviewed fixture states](https://huggingface.co/Publicus/legal-ir-autoencoder/tree/326e26067795939fe60626a7c827794285c456af/experiments/20261226-legal-ir-reviewed-fixture-states-db961b28-v1) | 1 | 5,316,960 | Historical tests with 69 snapshots and paired fixtures |
+
+To check a specific release locally, select its full name from the list above. For example, this command verifies all 912 files of the 0.30 cache after recovery.
+
+```sh
+python3 -BIS scripts/autoformalization_catalog.py fetch hub/dataset/ipfs-uscode-logic-library-v30 ./recovered-files --verify-only
+```
+
+A verified archive establishes the identity of the recovered files. It grants no legal approval or training eligibility. Keep the earlier partial runs separate from the completed cases. The two sets of 46 must not be added together as evidence of 92 distinct cases. Private backups and releases after the recorded snapshot are outside this count.
+
+### Previous 336-release snapshot
 
 Snapshot `685740b9bc7d4a332b1f0aec15ca36edc73a84a79ee721ff696a8171f3de08eb` contains **336 releases** across 228 datasets and 108 model archives. The 28,629 physical file records total 9,753,993,212 bytes across revisions. The catalog SHA-256 is `ac26bc144930c2ae106186ed2dc0cb32d359e23728a9deb75bd2840d5a85d1fc`.
 
