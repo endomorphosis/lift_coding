@@ -1,0 +1,446 @@
+{
+  "completed": true,
+  "negative": 51,
+  "scope": "Local reader controls on the pinned historical sample. No backend, legal or training qualification.",
+  "sha256": "be4034d4b0c12db49ef6eb8352e9fbfd532ffff666ac9365b24783c1a11803e8",
+  "tests": [
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "all release totals",
+      "output_sha256": "1e6e654560f22a17d39593494e2e21eb7fb93088892d86c78b528fc649a41372",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "all retained paths and hashes",
+      "output_sha256": "6b4457f59f1bf05757eacc40908ad77074a412f758a637634056544dc98705e9",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "one version listed",
+      "output_sha256": "d8b205626ad2f513f04eda40c4d3b8239e2a4161134a7c994ec5ebffeb862f29",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "sample source and parent files",
+      "output_sha256": "4f015d5d129c7b942a4c7f58cd5bf503cda2dd2ba967628776070d95c635038c",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "original manifests only",
+      "output_sha256": "80889cd2158ac9451ea86d3ba54f532383420b87caf038bacdc4b284981a78d3",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "all 92 packs",
+      "output_sha256": "8bd598b055dc832291d366fedfc89c2f2dd96f8aa1a271a3e7ab78a5adc528e3",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "sample requires seven packs",
+      "output_sha256": "b155aa580a98aa74eff3b326c77db5d0eca19054693b78389a87aa3854d1c66d",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 0",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 1",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 2",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 3",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 4",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 5",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 6",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 7",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 8",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "d3ed2d5fd636efe420db12e9e991d16b461b05f813275367558ba070ec7c3d2d",
+      "label": "reject unsafe or missing path 9",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "d3ed2d5fd636efe420db12e9e991d16b461b05f813275367558ba070ec7c3d2d",
+      "label": "reject unsafe or missing path 10",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "4c5baa6e1940a178fd05e765f98188fe7ddf60635de6a5d42c54c6c0c3f3296e",
+      "label": "reject unsafe or missing path 11",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "no pack required for empty title",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "empty title in all 15 versions",
+      "output_sha256": "e5bd00ec4fe93be813afc8a527586a45f3367823e0d17d514a5923b4b143d4f6",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "independent zero byte records",
+      "output_sha256": "2f5426872c7421285b2b11569f61ffdb2685f28cc96142952e00a9fe40a67b94",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "f1910055607e0160272fd25fb591e4910e572fdfea04ffb28ab2f6fc2f3a864f",
+      "label": "refuse existing restore destination",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "bae65e2c9b8c7381d20a49cb2cbfa6d48e7d0f0a0ee37da69aea2f8bd928f179",
+      "label": "reject unfinished restore",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "8ba4f3539a5e7ee4abddb7f7168cdd6fd320a58755e843a991b16f70e0b6e771",
+      "label": "refuse nonempty substitution",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "f6a0b22e726b06714e323f639c4932e03df17129f06fef2935945559b71db23e",
+      "label": "reject restored aliases through symlinks",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "d838e07285b71e6810f92b0447a09a7075b6e37c5af741647a16f3c7c04fea58",
+      "label": "refuse symlink parent",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "f1910055607e0160272fd25fb591e4910e572fdfea04ffb28ab2f6fc2f3a864f",
+      "label": "reject dangling destination",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "3843d56ad44089ee7e8dfe6e7d2935d615cd62584d3e417922016bad37bfb0c5",
+      "label": "missing index",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "f6a0b22e726b06714e323f639c4932e03df17129f06fef2935945559b71db23e",
+      "label": "linked index",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "a1d91a4a214045f84ef8f0ab55b5722d5e9c391addad8457cb1396e717973463",
+      "label": "equal size index edit",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "963807bdc043d5ab473dae812cf5536f70e4c7b1f4c8c6994e76f0b4534a8144",
+      "label": "trailing index data",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "select all editions of one book",
+      "output_sha256": "023b8007901aacd4ad3bc300267baea7ec66eb22ea94df780709fd0cba922083",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "verify empty title in isolation",
+      "output_sha256": "e5bd00ec4fe93be813afc8a527586a45f3367823e0d17d514a5923b4b143d4f6",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "82acbca985739c79e07b06d34e5810e85c35e9c80be6d98d68f490c38b5c59c5",
+      "label": "missing compressed data",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "f6a0b22e726b06714e323f639c4932e03df17129f06fef2935945559b71db23e",
+      "label": "symbolic part",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "5db9ce1bd1cc6643b11dfd55f477eae2abb8528df178e1a70e990dff53e2da19",
+      "label": "nonregular part",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "16ad9a8548a04b1f5cc18e4bb6e94501592d516bd290b0dced0608ee5be65b0b",
+      "label": "truncated part",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "16ad9a8548a04b1f5cc18e4bb6e94501592d516bd290b0dced0608ee5be65b0b",
+      "label": "concatenated archive",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "b9e4b183997570f8b801316d8fdd4726242c19fbf4968f74b13da3ed284e743c",
+      "label": "same length corruption",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "f1910055607e0160272fd25fb591e4910e572fdfea04ffb28ab2f6fc2f3a864f",
+      "label": "no overwriting previous failure",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "one title verified with one part",
+      "output_sha256": "0956c96e5c84758da2bc90e9bb97bf237a964bbd94d317dc60c423b6ee94c0b5",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "one title with seven variants",
+      "output_sha256": "0956c96e5c84758da2bc90e9bb97bf237a964bbd94d317dc60c423b6ee94c0b5",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "compare scoped title",
+      "output_sha256": "2f5426872c7421285b2b11569f61ffdb2685f28cc96142952e00a9fe40a67b94",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "compare one file inside larger selection",
+      "output_sha256": "a94650c480d52c5b408177d17b3aed194213d6a4eba4010db406e60186290867",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "25d0e754344776f33f2197aa919a9dd6470806ed357500f0de35ab34c86393d9",
+      "label": "reject same size shuffled data",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "exact restoration recovers identity",
+      "output_sha256": "a94650c480d52c5b408177d17b3aed194213d6a4eba4010db406e60186290867",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "b57a81fe18b26e0375219e9338365030a8d7f5d8437da6a6f07b9c4de5856aa0",
+      "label": "refuse unknown or invalid block 0",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "b57a81fe18b26e0375219e9338365030a8d7f5d8437da6a6f07b9c4de5856aa0",
+      "label": "refuse unknown or invalid block 1",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "1203c1349374f36439f4971fa7c45a93936bf652b9f7c9ccb4f310ad093a4db8",
+      "label": "refuse unknown or invalid block 2",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "f5ba8f2b8ecf3dcb375adb402f30f2990b4b6fbea699f3c91d8f5a176d7a4578",
+      "label": "refuse unknown or invalid block 3",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "1203c1349374f36439f4971fa7c45a93936bf652b9f7c9ccb4f310ad093a4db8",
+      "label": "refuse unknown or invalid block 4",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "acf0b134209346626fc7e2720f1b6ca9ce2f3fffd087c1757ce62537ed35f19e",
+      "label": "refuse unknown or invalid block 5",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "acf0b134209346626fc7e2720f1b6ca9ce2f3fffd087c1757ce62537ed35f19e",
+      "label": "refuse unknown or invalid block 6",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "acf0b134209346626fc7e2720f1b6ca9ce2f3fffd087c1757ce62537ed35f19e",
+      "label": "refuse unknown or invalid block 7",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "distinguish omitted blank from absent text",
+      "output_sha256": "d675b2a8b486f7a9b53557dfc6a1c508f70043ad40a63b74e5857cc53f25a1c8",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "no invention of a parent for blanks",
+      "output_sha256": "fd4715a8bf7b42effeb99c1f4737377eca2960fc99d8b7deb7f897b501e83444",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "preserve text absence",
+      "output_sha256": "77917ae9b4b86da3a7a86395da3f9f6eaf656524670ec1127a7c73c119e6130f",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "795e84db099ce120b45fc708684acc6b3b7b25f95b4c8ef6a89e69c61186fb5c",
+      "label": "parent pack is required if referenced",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "joins preserve the original entry identities",
+      "output_sha256": "6cedb13af96164e31e89aa87af99836c5b07b4d431ff0ffe0f06356cf83a45e3",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "f5e7b82f3df83f0b4f0be0aa9ef2357a7171cb4ce77e41b98c9610d4a631bb62",
+      "label": "missing title-10-us-pl-119-102-unsigned-review.zip",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "a6e0feaa80035026974b9109d7d92626657b2e10affeed30cfb76864294eba27",
+      "label": "substitution title-10-us-pl-119-102-unsigned-review.zip",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "6f3ee4f521c849bef424dd0c62cd98e48a8e8c98dc8b85ef2b8f5fb0aea6d409",
+      "label": "missing books.json",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "647a2009304d7020c5e1d91721b527a8e19c3f8638d2744e7afbc70dd6472309",
+      "label": "substitution books.json",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "92fe0c638389c19b2fc5547402d4470a9ba850d477e23ed1f99777b06e7d9e71",
+      "label": "missing T10-sample.tsv",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "53593a6e05c335b72765f17ca3ceaa865d5b6f10be2d16647b40fdb176fe86dc",
+      "label": "substitution T10-sample.tsv",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "unsigned templates and exact title evidence",
+      "output_sha256": "7f4b69e5c2d2daf703eba932d3a2669383f164c4f52810ae30477c2e79f52305",
+      "returncode": 0
+    },
+    {
+      "error_sha256": "dc3c3bfa71994b9896e2a57d6094d0552fbac1cec257140e0a0b7cf3978bd67b",
+      "label": "modal edit in sample",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "53593a6e05c335b72765f17ca3ceaa865d5b6f10be2d16647b40fdb176fe86dc",
+      "label": "same size negation in sample",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "a112e7b570c4a4e50835d89c70ef26647e155e163e594a26750842e3c6c51d91",
+      "label": "replacement packet with approval claim",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "dc96d25ad1ef8bda5e56a8344e6b51bb79ad51502175b928b60f1ce328fe71a6",
+      "label": "missing book library",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "f6a0b22e726b06714e323f639c4932e03df17129f06fef2935945559b71db23e",
+      "label": "linked source table",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    },
+    {
+      "error_sha256": "ce53c18624407038f43b633a5360b326f00a6d9afb3e0cfe5ca2124252d7cd9d",
+      "label": "changed table data",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 2
+    }
+  ]
+}
