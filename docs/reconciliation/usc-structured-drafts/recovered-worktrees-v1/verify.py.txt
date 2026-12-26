@@ -1,0 +1,128 @@
+"""Verify archived source without executing any of the historical implementations."""
+import argparse
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+VERSION = "b6670d3772131101da437c51d494f18323ddd4cef2cd48ed144b6f6d4449ef2f"
+BOOK = "8a5f17a2138b3dff7101ab13a53dad6a8a422838:ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+BOOK_SHA = "2e9ca965fc21b25018f13ebf9d0c98910170f379c2a677908e971f76cb2e1ed4"
+PREFIX = "bf925a4bb1a80f84d34e7268ce0dcd1d13d55582e4dfc81dcdee7e9850e16cc2"
+
+def require(value, detail="source version mismatch"):
+    if not value:
+        raise ValueError(detail)
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+def git(directory, *args, data=None):
+    env = dict(PATH=os.defpath, LC_ALL="C", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_CEILING_DIRECTORIES=str(directory.parent), GIT_ALLOW_PROTOCOL="file",
+               GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    return subprocess.run(["git","-c","core.hooksPath="+os.devnull,"-c","gc.auto=0",*args],
+                          input=data, cwd=directory, env=env, stdout=subprocess.PIPE,
+                          check=True, timeout=30).stdout
+
+def names(repo):
+    if repo:
+        public = git(repo.resolve(strict=True),"cat-file","blob",BOOK)
+        require(sha(public)==BOOK_SHA, "public reference changed")
+        candidates = re.findall(rb"/" + rb"home/[A-Za-z0-9_.-]+/",public)
+    else:
+        candidates = [os.fsencode(str(Path.home())+"/")]
+    chosen = {p for p in candidates if sha(p)==PREFIX}
+    require(len(chosen)==1, "supply --datasets with the pinned public reference available locally")
+    prefix, = chosen
+    return [
+        *[b"/"+p+b"/" for p in (b"home", b"Users", b"dev/shm", b"tmp", b"root")],
+        b".cache"+b"/", b"codex-"+b"recovery/", b"file:"+b"///", prefix, b"PRIVATE"+b" KEY",
+    ]
+
+def read_file(root, name, cap):
+    file = root/name
+    require(file.resolve(strict=True) == file and file.is_file() and file.stat().st_size <= cap)
+    with file.open("rb") as stream:
+        b = stream.read(cap+1)
+    require(len(b)<=cap)
+    return b
+
+def retrieve(root, row):
+    s = row["stored"]
+    p = s["file"]
+    require(re.fullmatch(r"(?:lean|guides|bodies)/[0-9a-f]{20}(?:/[A-Za-z0-9_.-]+|[.]patch[.]DATA|[.]md[.]DATA)",p) and ".." not in p)
+    if p.endswith(".DATA"):
+        file = root/(p+".gz")
+        require(file.is_file() and file.resolve(strict=True)==file and file.stat().st_size<=8<<20)
+        with gzip.open(file,"rb") as f:
+            data = f.read(s["bytes"]+1)
+    else:
+        require(p.endswith(".lean"))
+        data = read_file(root,p,8<<20)
+    require(len(data)==s["bytes"] and sha(data)==s["sha256"],"stored member differs")
+    return data
+
+def change(body, delta):
+    require(delta.startswith(b"diff --git a/version b/version\nindex "))
+    require(delta.count(b"\ndiff --git ")==0 and b"\n--- a/version\n+++ b/version\n@@" in delta)
+    with tempfile.TemporaryDirectory() as temp:
+        folder=Path(temp).resolve()
+        file=folder/"version"
+        file.write_bytes(body)
+        git(folder,"apply","--whitespace=nowarn","-",data=delta)
+        after=read_file(folder,"version",8<<20)
+        git(folder,"apply","--whitespace=nowarn","--reverse","-",data=delta)
+        require(list(folder.iterdir())==[file] and read_file(folder,"version",8<<20)==body)
+    return after
+
+def verify(root, repo=None, restore=None):
+    wire=read_file(root,"versions.json",1<<20)
+    require(sha(wire)==VERSION)
+    doc=json.loads(wire)
+    require(doc["production"] is False and doc["reviewed_legal_readings"]==0)
+    require(len(doc["variants"])==doc["selected"]==405 and len(doc["matched_elsewhere"])==15)
+    slots=names(repo)
+    if restore:
+        require(restore.is_absolute() and restore.parent.resolve(strict=True)==restore.parent)
+        restore.mkdir(mode=0o700,exist_ok=False)
+    size=observations=lean=patches=0
+    for key,row in doc["variants"].items():
+        body=retrieve(root,row)
+        if "relative_to" in row:
+            parent=doc["variants"][row["relative_to"]]
+            require(parent["path"]==row["path"] and "relative_to" not in parent)
+            body=change(retrieve(root,parent),body)
+            patches+=1
+        for i,prefix in enumerate(slots):
+            body=body.replace(("@@EXAMPLE-%d@@"%i).encode(),prefix)
+        require(len(body)==row["bytes"] and sha(body)==row["sha256"]==key)
+        require(hashlib.sha1(b"blob %d\0"%len(body)+body).hexdigest()==row["git"])
+        size+=len(body)
+        observations+=len(row["observations"])
+        lean+=row["path"].endswith(".lean")
+        if restore:
+            folder=restore/key
+            folder.mkdir(mode=0o700)
+            target=folder/Path(row["path"]).name
+            with target.open("xb") as f:
+                f.write(body)
+            require(read_file(folder,target.name,8<<20)==body)
+    require(size==doc["source_bytes"]==230994783 and observations==doc["observations"]==610)
+    require(lean==doc["lean"]==36 and patches==87)
+    return dict(files=405, observations=observations, bytes=size, lean=lean, bidirectional=patches,
+                prior_matches=15, statutory_approvals=0)
+
+if __name__ == "__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--datasets",type=Path,help="Local public Datasets repository with the reference revision")
+    p.add_argument("--restore",type=Path,help="New directory for private copies grouped by source SHA-256")
+    args=p.parse_args()
+    os.umask(0o077)
+    print(json.dumps(verify(Path(__file__).resolve().parent,args.datasets,
+                            args.restore.absolute() if args.restore else None), sort_keys=True))
+
