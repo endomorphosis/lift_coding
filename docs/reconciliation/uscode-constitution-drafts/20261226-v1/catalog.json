@@ -1,0 +1,4020 @@
+{
+  "archive": {
+    "bytes": 7558591,
+    "sha256": "a81c60d61b3d96aeafe0118699718b172faf36309410bad7ad0a70645e199659"
+  },
+  "assemblies": {
+    "actslate": {
+      "added": [
+        "Conditions",
+        "Provision",
+        "Constitution.Clauses",
+        "Constitution.Form",
+        "Constitution.Legislation",
+        "Constitution.Powers",
+        "Constitution.President"
+      ],
+      "distinct_added": 2,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 16,
+      "parent": "charter",
+      "record_sha256": "60954085c45f4e6693b2977b1dff564b59af4ab33b6799ea360d435f7731705c",
+      "tree_files": 18,
+      "tree_sha256": "67b7cd15bfd7bfcc68bd48df87f59478f51f8057fd80500bd86847fce9ba4fc2"
+    },
+    "afterward": {
+      "added": [
+        "Constitution.Outline",
+        "Constitution.Ratification",
+        "Constitution.Repeal"
+      ],
+      "distinct_added": 3,
+      "files": 16,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 14,
+      "parent": "logicsteps",
+      "record_sha256": "eb5812602a673a2f3eee9449017099bd42f9505e1bc36fefe99f3f778d95374d",
+      "tree_files": 16,
+      "tree_sha256": "80b5a32ed33f6af76cee939dc4c4b49340da59589b119592fd8d0c27c63ce8af"
+    },
+    "afterwardb": {
+      "added": [
+        "Constitution.Outline",
+        "Constitution.Ratification",
+        "Constitution.Repeal"
+      ],
+      "distinct_added": 2,
+      "files": 16,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 14,
+      "parent": "logicsteps",
+      "record_sha256": "c2b899f463f1fc0e122b56736c8d07ef503f307c91c967cf2400fc3fe2f8e9c7",
+      "tree_files": 16,
+      "tree_sha256": "4c3a06845914a2c987d65febb223610ab6d57d6ccc7ae94e90176485afa12ade"
+    },
+    "allpatha": {
+      "added": [
+        "USCode.Reference",
+        "USCode.ReferencePaths"
+      ],
+      "distinct_added": 3,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 8,
+      "parent": "codexrights",
+      "record_sha256": "9c5f29db6daa097a51b338c373a79fd585fd53c1a7c3c264e89d534ea04b5a7f",
+      "tree_files": 10,
+      "tree_sha256": "ab963092cb8a1e8f5fb5222c1ec75393c20c3059ba9a36944f2ff9c65f95be8e"
+    },
+    "allpathb": {
+      "added": [
+        "USCode.Reference",
+        "USCode.ReferencePaths"
+      ],
+      "distinct_added": 2,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 8,
+      "parent": "codexrights",
+      "record_sha256": "597b505db352e0a67690290e50add5a840c7ec03b2f8349326985b8aba720f6d",
+      "tree_files": 10,
+      "tree_sha256": "7a1474090947266d21486a71905e621fe8f6e1f8acf93f52548c6bd0c4675e6f"
+    },
+    "arityproof": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.RouteFeatures"
+      ],
+      "distinct_added": 2,
+      "files": 49,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 47,
+      "parent": "corpusreader",
+      "record_sha256": "94af83e5574b9e2783a135a882f2505d3d367ab482d49dfc969e94fbe9d088e8",
+      "tree_files": 49,
+      "tree_sha256": "f69f0aceb047cb05f40e28568aa0cddea4f3d1cdef392fa349f6daa167c8759f"
+    },
+    "ballots": {
+      "added": [
+        "Constitution.Outline",
+        "Constitution.Ratification"
+      ],
+      "distinct_added": 3,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 8,
+      "parent": "logicsteps",
+      "record_sha256": "ea0a38b1c4f5084a9a727265f14da638714b3039a1db6e4563359e7d13d3fa42",
+      "tree_files": 10,
+      "tree_sha256": "f4f3bd19145a3454559b7a64e496e4cb78df51bffeca39612945fb11e155ee25"
+    },
+    "ballotsb": {
+      "added": [
+        "Constitution.Outline",
+        "Constitution.Ratification"
+      ],
+      "distinct_added": 2,
+      "files": 11,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 9,
+      "parent": "logicsteps",
+      "record_sha256": "cfc89292335a00f3c3de98b7eae0bf9bdb77d4bc9adf68c558bb1b3add5e6f5c",
+      "tree_files": 11,
+      "tree_sha256": "ab892d6a19bd91c44f1498f42390e7e75f227dd59b1fe0f71a78fed3633cdd57"
+    },
+    "bilata": {
+      "added": [
+        "USCode.Bilateral"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "644f36f9f8651144243f069a89c4cfee091ba960cc264056454b2906a8556f5f",
+      "tree_files": 20,
+      "tree_sha256": "789a1a33de786933b17bbf90f4d7217302d991f647ee32af75fffc1c3d56eb35"
+    },
+    "bilatb": {
+      "added": [
+        "USCode.Bilateral"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "cf5faf655245091e49811e5748579426c5fc2cb11c953ac4d5e85189287673ac",
+      "tree_files": 20,
+      "tree_sha256": "51dd9798bac92a4576630beec4b247afd9b8dd37f4e21b08d3463cbab54739c9"
+    },
+    "bilatc": {
+      "added": [
+        "USCode.Bilateral"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "54ae7bc32d8cb9d407dd22b3257d42be0d5d1d861a5617422957906a02f2643d",
+      "tree_files": 20,
+      "tree_sha256": "c77266ff4c0eee02588ba0b5071c85940b57df617952771e25cc75e131a4f753"
+    },
+    "bilatd": {
+      "added": [
+        "USCode.Bilateral"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "73749c2e869caef03fe3dbe372c8c11012426e71ab4d592dfcba51057a237b2e",
+      "tree_files": 20,
+      "tree_sha256": "b44fb6505c6b7dc3c2defce12fab174db16bcc05c1f9784f91c06cd42b83fdf2"
+    },
+    "bilate": {
+      "added": [
+        "USCode.Bilateral"
+      ],
+      "distinct_added": 2,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "5efb6525839daac6651fd1217ed73fa630365de302ef55f9651805b5cdb57f02",
+      "tree_files": 20,
+      "tree_sha256": "a470b52c566a25e0439e517c542f4cf6c62a0ad705f3de86282c4abc92d00824"
+    },
+    "bookfrags": {
+      "added": [
+        "FirstOrder",
+        "CEC",
+        "ProvisionFragments",
+        "Constitution.FragmentBook"
+      ],
+      "distinct_added": 2,
+      "files": 38,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 36,
+      "parent": "wholeproofs",
+      "record_sha256": "ba7a367bacf26162ea6cabafd8e7524f8867ba2643668217b891897463aacb16",
+      "tree_files": 38,
+      "tree_sha256": "2e24daf0e070695c56e039dc2edf065f50ec9b1332bf754b5b9442b52d6469b0"
+    },
+    "byteowner": {
+      "added": [
+        "SourcePartition"
+      ],
+      "distinct_added": 2,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.11.0",
+      "modules": 3,
+      "parent": "statutejoint",
+      "record_sha256": "98bd95f0cf89ada5167b126270766f61dc5d447ece669f9efe47434677da56b8",
+      "tree_files": 5,
+      "tree_sha256": "c54f408c381cea86ba4a30d4e813083fff75af9a7988854e53ee40d04a6a0b6f"
+    },
+    "candidatepass": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage"
+      ],
+      "distinct_added": 2,
+      "files": 48,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 46,
+      "parent": "corpusreader",
+      "record_sha256": "bb16fd78bd70dcfe2ab38bd3b47e91174615e5e16163bea9678c6aff3b26454f",
+      "tree_files": 48,
+      "tree_sha256": "1c920966b87b55878aa53d8ff31fcc446113c7a83aca6a3ddbaca199db424a87"
+    },
+    "cecboth": {
+      "added": [
+        "FirstOrder",
+        "CEC"
+      ],
+      "distinct_added": 4,
+      "files": 11,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 9,
+      "parent": "wholeproofs",
+      "record_sha256": "e13cecc98c17b06c06c019a5bfd91990ee8b3005c2592f8a97678809ef296930",
+      "tree_files": 11,
+      "tree_sha256": "2c340b124f5b692f046914d77d2fbc97287c3e907710c614d2f1018701aaefab"
+    },
+    "cecexplicit": {
+      "added": [
+        "FirstOrder",
+        "CEC",
+        "ProvisionFragments"
+      ],
+      "distinct_added": 2,
+      "files": 14,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 12,
+      "parent": "wholeproofs",
+      "record_sha256": "ab5ee6ec948df4610ff870a918707f3167f4f0fbfba82616cbe41f244d0232c3",
+      "tree_files": 14,
+      "tree_sha256": "d111859327307a5f00d55d265009970497964bd36d30220415a255046ede3da8"
+    },
+    "cecprobe": {
+      "added": [
+        "FirstOrder",
+        "CEC",
+        "FragmentChecks"
+      ],
+      "distinct_added": 4,
+      "files": 12,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 10,
+      "parent": "wholeproofs",
+      "record_sha256": "acb64ae8879127866a31efcdc34d04af846d31bb16cbe3ea7dd7b178e94d771b",
+      "tree_files": 12,
+      "tree_sha256": "77352f7392c95793715e010b9fa6d8300482c3d256a285fd77e1871c53c46494"
+    },
+    "chainbrands": {
+      "distinct_added": 2,
+      "files": 56,
+      "kind": "unrecorded",
+      "lake_version": "0.12.0",
+      "modules": null,
+      "record_sha256": null,
+      "tree_files": 56,
+      "tree_sha256": "c6f4a413df3421f96f953c79a4778a9809567fa6859af0c27bf09ad51031966e"
+    },
+    "chainedlaw": {
+      "added": [
+        "USCode.ChainAgenda"
+      ],
+      "distinct_added": 3,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.11.0",
+      "modules": 51,
+      "parent": "statutejoint",
+      "record_sha256": "c8d579c421bf7d514faa1e2eb5049745ad10e0836b7945337216e302e2c8c62e",
+      "tree_files": 53,
+      "tree_sha256": "0d06569e3f9270789e2a0c73e8408b1e03050455dfdc1377dba24a730ca4dc13"
+    },
+    "chainedlawb": {
+      "added": [
+        "USCode.ChainAgenda"
+      ],
+      "distinct_added": 2,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.11.0",
+      "modules": 51,
+      "parent": "statutejoint",
+      "record_sha256": "73b0621d71a9cda7bba296c4e216529f634592827f96af57c3ee84ada562a9e2",
+      "tree_files": 53,
+      "tree_sha256": "33ff14425eeda05140fc9efb4233291949207ef0cae0039ad1cd63500c2a2dc6"
+    },
+    "chainfrags": {
+      "added": [
+        "FirstOrder",
+        "CEC",
+        "ProvisionFragments",
+        "USCode.ChainFragments"
+      ],
+      "distinct_added": 2,
+      "files": 57,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 55,
+      "parent": "wholeproofs",
+      "record_sha256": "23ae6fecc0f092934e74f860c2f26e03f57ca1ec8a623831a2da764ae79d2c6b",
+      "tree_files": 57,
+      "tree_sha256": "8322b16509b05460a89879a925c7f7acd14acb9d8cbb92c84a6450cf22215d39"
+    },
+    "chainrewards": {
+      "added": [
+        "USCode.ChainAgenda",
+        "USCode.ChainEdits"
+      ],
+      "distinct_added": 2,
+      "files": 55,
+      "kind": "slice",
+      "lake_version": "0.11.0",
+      "modules": 53,
+      "parent": "statutejoint",
+      "record_sha256": "06c0e803106f18f32aec769fd72a3e0df8c204cace4699648e49513d6ee9123b",
+      "tree_files": 55,
+      "tree_sha256": "5a1e02550316932db3b68895abafba0a2cc1a35245b3085c3bd64d24f8d1d7ce"
+    },
+    "chapterjoint": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.SectionLabel",
+        "USCode.ItemList",
+        "USCode.ItemScope"
+      ],
+      "distinct_added": 2,
+      "files": 52,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 50,
+      "parent": "corpusreader",
+      "record_sha256": "1be79aa81c6abab85870ab1f87a7f5ce78202eb8cc16415a11a683a4c2d6041a",
+      "tree_files": 52,
+      "tree_sha256": "e41acb3ba2240124212c8a037fd823a342e07f72f76a304110aece6bfc2f9a4a"
+    },
+    "chapterterms": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.SectionLabel",
+        "USCode.ItemList",
+        "USCode.ItemScope"
+      ],
+      "distinct_added": 3,
+      "files": 52,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 50,
+      "parent": "corpusreader",
+      "record_sha256": "58aaf636844ce91bfff60cb3550e316196a1c2b9e89b883625f404dd197f8a55",
+      "tree_files": 52,
+      "tree_sha256": "07cb3a57780041c18f62f452a9d6712fac2c99dab59db0a610e5a6f9aa31958f"
+    },
+    "charcl": {
+      "added": [
+        "Conditions",
+        "Provision",
+        "Constitution.Clauses"
+      ],
+      "distinct_added": 2,
+      "files": 14,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 12,
+      "parent": "charter",
+      "record_sha256": "b8a33958e1f0903b9d77423df2733f65f58360771c9d097194b69355044dcc23",
+      "tree_files": 14,
+      "tree_sha256": "eb93fb2f47d17de9715bed7a6ead8b51d88654c88a87784dafbd4e6cfe484009"
+    },
+    "charconditions": {
+      "added": [
+        "Conditions"
+      ],
+      "distinct_added": 2,
+      "files": 8,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 6,
+      "parent": "charter",
+      "record_sha256": "80c351b63aff41ffe369fbbc10f5c06e7ab33db2a49ab72ecc7b0a31f6d28ec6",
+      "tree_files": 8,
+      "tree_sha256": "812e38845bbe87a6100b8c3862fdf43a23ab67884ffd2393ae452dc2068b57ed"
+    },
+    "charprov": {
+      "added": [
+        "Conditions",
+        "Provision"
+      ],
+      "distinct_added": 2,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 8,
+      "parent": "charter",
+      "record_sha256": "e3a4b9b858713a0c5e1f47698d9d9d4c0fe5c6912696e8ed7d699a220c54ad97",
+      "tree_files": 10,
+      "tree_sha256": "225f2b9e8320a44c741cda9902c719458eeaf5c09506f7c61653d67f75f1e30a"
+    },
+    "charreg": {
+      "added": [
+        "Conditions",
+        "Provision",
+        "Constitution.Clauses",
+        "Constitution.Form",
+        "Constitution.Register",
+        "Constitution.Congress",
+        "Constitution.Legislation",
+        "Constitution.Powers",
+        "Constitution.President",
+        "Constitution.Federal",
+        "Constitution.Liberties",
+        "Constitution.Reconstruction",
+        "Constitution.Reform",
+        "Constitution.Succession"
+      ],
+      "distinct_added": 4,
+      "files": 25,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 23,
+      "parent": "charter",
+      "record_sha256": "cffbebe5e8ac16d13521d44f6e6bf3b7ddd39f59223cfcbdea18d4d555af4d91",
+      "tree_files": 25,
+      "tree_sha256": "2a61091937f1ddd432c5103667d16f78bc2cb7ed977f8d5ffda016c9652e4d29"
+    },
+    "charter": {
+      "distinct_added": 3,
+      "files": 132,
+      "kind": "package",
+      "lake_version": "0.7.0",
+      "modules": 80,
+      "record_sha256": "1784b9ea7cfc4c4ab64b46a3a75ae79f6b55f7b8c35addaefd79afab2f128c6b",
+      "tree_files": 130,
+      "tree_sha256": "5e14ef22f43b2ebe48c17765fda70956c27ce126ded3252203fe7268c86c632e",
+      "version": "0.7.0"
+    },
+    "charterindex": {
+      "added": [
+        "ReadingIndex",
+        "ReviewTrace",
+        "Constitution.CharterIndex"
+      ],
+      "distinct_added": 2,
+      "files": 32,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 30,
+      "parent": "corpusreader",
+      "record_sha256": "7e63a1b8906040f935b1094a576f9b9e0857e1d11110f7f1d0fc1a81ff75cca7",
+      "tree_files": 32,
+      "tree_sha256": "955d08cf0c3c17fc7c422c76e84c4211762580118e5e6f228b2f52391789238c"
+    },
+    "charterprogram": {
+      "added": [
+        "USCode.CheckedPolicy",
+        "Constitution.ClauseDecoder",
+        "Constitution.ClausePolicy"
+      ],
+      "distinct_added": 3,
+      "files": 48,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 46,
+      "parent": "codexrules",
+      "record_sha256": "92dda28cfdfd96790e7a8438091b2a44425a46aee67f0c3e12d7c85980abcfc3",
+      "tree_files": 48,
+      "tree_sha256": "a9161cb6b4f147188039c8fc7171fef1821f19e3797462d1b8c1e79df94b6dee"
+    },
+    "charterprogramb": {
+      "added": [
+        "USCode.CheckedPolicy",
+        "Constitution.ClauseDecoder",
+        "Constitution.ClausePolicy"
+      ],
+      "distinct_added": 2,
+      "files": 48,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 46,
+      "parent": "codexrules",
+      "record_sha256": "d10eecaff1301d4937ea89ee210a9baf0b8b56c2c0e9715e583bdfb03c18a8b1",
+      "tree_files": 48,
+      "tree_sha256": "06fe1cc2aae2a356cb6db668b8a30dab7f64f323e50febb35c0edcba3f6401b1"
+    },
+    "clausebook": {
+      "distinct_added": 3,
+      "files": 319,
+      "kind": "package",
+      "lake_version": "0.16.0",
+      "modules": 192,
+      "record_sha256": "12d3329507fc6d9e439071d5abe25e1b1f44ba4a4657a6f6208cf8b05b72051c",
+      "tree_files": 317,
+      "tree_sha256": "b6e736471c97e04ab7f5d822acd2c343fe016942f994481a6c1b7be0b2be4610",
+      "version": "0.16.0"
+    },
+    "clausedecode": {
+      "added": [
+        "Constitution.ClauseDecoder"
+      ],
+      "distinct_added": 3,
+      "files": 27,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 25,
+      "parent": "codexrules",
+      "record_sha256": "ec7a073c78f35f758dff7047757d39c7f53010d8f01775f4f1e81279a817a45e",
+      "tree_files": 27,
+      "tree_sha256": "8ba2a49d0b9a8e39926da8666ffb6237145168f8105cbc132e520216c9f69001"
+    },
+    "clausedecodeb": {
+      "added": [
+        "Constitution.ClauseDecoder"
+      ],
+      "distinct_added": 2,
+      "files": 27,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 25,
+      "parent": "codexrules",
+      "record_sha256": "28eaba90f4db0413930ba209cb6eac9133f852571a70bcad1c57e72ff6c6a190",
+      "tree_files": 27,
+      "tree_sha256": "c721e2a1f8d53cc1614a4c2387e382affbe711fc84d47cde7b308f28ff373252"
+    },
+    "clausekernel": {
+      "added": [
+        "USCode.ClauseTape",
+        "USCode.ClauseSites",
+        "USCode.ClauseScope",
+        "USCode.ClauseRules",
+        "USCode.ClauseAuthority",
+        "USCode.ClauseEvents",
+        "USCode.ClauseCredit",
+        "USCode.ClauseDeck"
+      ],
+      "distinct_added": 2,
+      "files": 70,
+      "kind": "slice",
+      "lake_version": "0.14.0",
+      "modules": 68,
+      "parent": "logicproofs",
+      "record_sha256": "c7a812fdad18fb115a6a1e97cafdbcbff91e418f36aa52273451bbe522cef0e5",
+      "tree_files": 70,
+      "tree_sha256": "91030a7bd82c27afbc2723f7975b7d36f91b38a9bff2a1ed0738b1e26521e5ed"
+    },
+    "clauseproofs": {
+      "distinct_added": 7,
+      "files": 315,
+      "kind": "package",
+      "lake_version": "0.16.0",
+      "modules": 188,
+      "record_sha256": "d1af7203b63015ce589012b00a90caa056c2dc1b44f6061faf9e51449687057a",
+      "tree_files": 313,
+      "tree_sha256": "dc8dd9bb2d15bc822df8fe56d995f95d3c68024728603a04a86b59a633947c08",
+      "version": "0.16.0"
+    },
+    "clockinfo": {
+      "added": [
+        "Constitution.Presentment"
+      ],
+      "distinct_added": 3,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 16,
+      "parent": "codexrights",
+      "record_sha256": "d10be1cecad32eaecfebf7ac517fc5090964be8a7b39a56455124998c8813697",
+      "tree_files": 18,
+      "tree_sha256": "ec381ab58b684db27d5313a48e69bf79f500a42200437cf83eeecef6628be4d6"
+    },
+    "clockinfox": {
+      "added": [
+        "Constitution.Presentment"
+      ],
+      "distinct_added": 3,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 16,
+      "parent": "codexrights",
+      "record_sha256": "457e3958a480949abc04b7df0e4e1253edad2c20b94623ab4b49d623949714e0",
+      "tree_files": 18,
+      "tree_sha256": "457764749771b522f4fbbbdbac183b9d39c8f056bb3ca45202fa7ee3230180ae"
+    },
+    "clockkernel": {
+      "added": [
+        "TimeBand",
+        "USCode.Durations",
+        "USCode.Deadline"
+      ],
+      "distinct_added": 2,
+      "files": 66,
+      "kind": "slice",
+      "lake_version": "0.16.0",
+      "modules": 64,
+      "parent": "clausebook",
+      "record_sha256": "e378aeed784d65e3a2374831132898e968f77d58762974ae1a818dfb693c5e3c",
+      "tree_files": 66,
+      "tree_sha256": "e88c97c12238704b61e3e9d1f8e808a99601e4f65769bbfe16e56ae58dedf5fa"
+    },
+    "clocks": {
+      "added": [
+        "Constitution.Presentment"
+      ],
+      "distinct_added": 3,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 16,
+      "parent": "codexrights",
+      "record_sha256": "6908944a1de6cf7f1f7e6759d97ead58578205f8b8f91cd8e4b6e3697da1b37c",
+      "tree_files": 18,
+      "tree_sha256": "34bc9f9c9564a7307d3a100f5fe90383661f9019d1ce38bae844bb6537e1ef6a"
+    },
+    "clocksb": {
+      "added": [
+        "Constitution.Presentment"
+      ],
+      "distinct_added": 3,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 16,
+      "parent": "codexrights",
+      "record_sha256": "e4788a8a8aed8da21c929c25d10d0468aef0aa93875d06bc5ef4f52e056abe06",
+      "tree_files": 18,
+      "tree_sha256": "fbad599cf128b6e201f32d9203c55b3d2c68d30680a2150ddffe004f3293d6e1"
+    },
+    "clocksc": {
+      "added": [
+        "Constitution.Presentment"
+      ],
+      "distinct_added": 3,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 16,
+      "parent": "codexrights",
+      "record_sha256": "7f82645127b37c3d77902a68804b727de25b5a79e7dfb41941e08ae6d3e8acf7",
+      "tree_files": 18,
+      "tree_sha256": "bfb890a86f348ff4abaa464c2ebcaa531dfb119aff6ee326afd5f93d944c5873"
+    },
+    "clocksd": {
+      "added": [
+        "Constitution.Presentment"
+      ],
+      "distinct_added": 3,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 16,
+      "parent": "codexrights",
+      "record_sha256": "8c502985c48f44a690d70824b89ec0969e64f5669c8fce0b9e2f02a73ce7244e",
+      "tree_files": 18,
+      "tree_sha256": "029752f49c3b1df638508bac6705eba74af75fab759f53d6c001852a768984b0"
+    },
+    "clockse": {
+      "added": [
+        "Constitution.Presentment"
+      ],
+      "distinct_added": 2,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 16,
+      "parent": "codexrights",
+      "record_sha256": "05f322d8dcdf42726bd17a88ccf99cd6d9438cd75b1da5941d186414c31922bb",
+      "tree_files": 18,
+      "tree_sha256": "6df117a633b64bc304bcc368c794cab6f6196473bb51258895a29214ea4e3176"
+    },
+    "codexbridge": {
+      "distinct_added": 5,
+      "files": 185,
+      "kind": "package",
+      "lake_version": "0.9.0",
+      "modules": 111,
+      "record_sha256": "52a4768bae8c63a5bfa0a32d37398a50c9646fe94eb7d4304980d239caf6f7bb",
+      "tree_files": 183,
+      "tree_sha256": "54a613cebb34e2891edd2b7208d8df78cff4c311bd1be77b99fa51f96dbf8699",
+      "version": "0.9.0"
+    },
+    "codexlaw": {
+      "distinct_added": 6,
+      "files": 160,
+      "kind": "package",
+      "lake_version": "0.8.0",
+      "modules": 98,
+      "record_sha256": "0d20ad1276b274f60d5ee4a724c8f57416e263f4c04a2d110cefbe6cceedac37",
+      "tree_files": 158,
+      "tree_sha256": "7010da8deea9f0a1ff790ac57d84a79652b5d8dc4bdc95c2135e3187d6528bca",
+      "version": "0.8.0"
+    },
+    "codexlinks": {
+      "distinct_added": 6,
+      "files": 183,
+      "kind": "package",
+      "lake_version": "0.9.0",
+      "modules": 110,
+      "record_sha256": "b65766929fe62f3d42d765deffa3e5d283aaa46b50c2f53818446ba7d69d08bf",
+      "tree_files": 181,
+      "tree_sha256": "d40e618082bd6bbc0b086098254ce6a9987a8027bdd61f5dd44a2df94bfeeb20",
+      "version": "0.9.0"
+    },
+    "codexmerge": {
+      "distinct_added": 8,
+      "files": 160,
+      "kind": "package",
+      "lake_version": "0.8.0",
+      "modules": 98,
+      "record_sha256": "68d0547240b04f4e948e6b16a329ce59cdc7bee03cb0e0641e29cb1ec8beff4d",
+      "tree_files": 158,
+      "tree_sha256": "29b957a216a830a3b56f37ef59480c8ceefbbd858823bc28cba2569e0edba1b1",
+      "version": "0.8.0"
+    },
+    "codexpointers": {
+      "distinct_added": 6,
+      "files": 185,
+      "kind": "package",
+      "lake_version": "0.9.0",
+      "modules": 111,
+      "record_sha256": "d55047974566a05e858824abd0b07657debff4929beceaf2574cd7d777a97935",
+      "tree_files": 183,
+      "tree_sha256": "db77dbc5442988cce91c9f007d7e05fc954ff4bfcee1dad91c9f13f7e5391ee3",
+      "version": "0.9.0"
+    },
+    "codexrights": {
+      "distinct_added": 3,
+      "files": 161,
+      "kind": "package",
+      "lake_version": "0.8.0",
+      "modules": 99,
+      "record_sha256": "8cd8ebe58cb7aaea19958da72c56e76397f480c0ac77457905eb1df213ea59f6",
+      "tree_files": 159,
+      "tree_sha256": "5a429e5668dfe3f27333022917309d4de84996ddbc54d24f7a807faec04d5921",
+      "version": "0.8.0"
+    },
+    "codexrules": {
+      "distinct_added": 3,
+      "files": 187,
+      "kind": "package",
+      "lake_version": "0.9.0",
+      "modules": 112,
+      "record_sha256": "9da19f61910da26d2a1e4ce77c8a92c4f1ee56cc42e2b1997a1f0720e1ec139e",
+      "tree_files": 185,
+      "tree_sha256": "dacb4e2b2f266b9387b9939f497f1d37648c254d5fae381726d3ea7d0689e061",
+      "version": "0.9.0"
+    },
+    "codexunion": {
+      "distinct_added": 6,
+      "files": 160,
+      "kind": "package",
+      "lake_version": "0.8.0",
+      "modules": 98,
+      "record_sha256": "0316850cd2166fe35e82411c222fef8bd38acffcfa32e8a0b9e03191c9c9c9fa",
+      "tree_files": 158,
+      "tree_sha256": "56e72d1acbe96a0b3f619f45a7417823db4cf3d646cd01e34891488a9a90a946",
+      "version": "0.8.0"
+    },
+    "collecta": {
+      "added": [
+        "Collective"
+      ],
+      "distinct_added": 3,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 8,
+      "parent": "together",
+      "record_sha256": "db964124632e0b1214f80fc5e5b641a79c59673ca8a198bd8c310d4714ce7260",
+      "tree_files": 10,
+      "tree_sha256": "812d27b743183035d11585d855b27b899b9ccda2ac3c03f50d0ac619357c6e3c"
+    },
+    "collectb": {
+      "added": [
+        "Collective"
+      ],
+      "distinct_added": 2,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 8,
+      "parent": "together",
+      "record_sha256": "adbc65add5b064b0b86a62f36bf473ffa369d8a49b84c7a99eb417e8a29035fd",
+      "tree_files": 10,
+      "tree_sha256": "0c8156c00e3b6c073bb63b190fd736e167494a120762f9f8f865bfa4fc5531fa"
+    },
+    "compose": {
+      "distinct_added": 7,
+      "files": 80,
+      "kind": "package",
+      "lake_version": "0.4.0",
+      "modules": 54,
+      "record_sha256": "07fc0585d8fcce006c3977b5dae979d6075a6bfa8242da7e556cb6ba5d7cd3a9",
+      "tree_files": 78,
+      "tree_sha256": "fe16f0fdc961b4a7a2c9908d63d721f583ce4173f902d3b6816cb3d5e2938c1a",
+      "version": "0.4.0"
+    },
+    "concord": {
+      "added": [
+        "Constitution.Outline",
+        "Constitution.Concordance"
+      ],
+      "distinct_added": 2,
+      "files": 8,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 6,
+      "parent": "logicsteps",
+      "record_sha256": "12b4d262c84c2004453e76a9f4b507bf2e0afbdc459b79b3b2bdbf9d0195c682",
+      "tree_files": 8,
+      "tree_sha256": "af58148254c9cd4660c008f8eb92b4583ef9311ca073a86057e32efdf0abc29e"
+    },
+    "congressfirst": {
+      "added": [
+        "Conditions",
+        "Provision",
+        "Constitution.Clauses",
+        "Constitution.Form",
+        "Constitution.Congress"
+      ],
+      "distinct_added": 2,
+      "files": 16,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 14,
+      "parent": "charter",
+      "record_sha256": "6f4a0ce347449f25ee83090cef4e08abee6a85d2631bd553689fb7473bce3c30",
+      "tree_files": 16,
+      "tree_sha256": "e6c3da89c433ef8e8fb32940e1198360ce69ac0b68db23a9af32d10c78d6d99c"
+    },
+    "connexa": {
+      "added": [
+        "USCode.Coordination",
+        "USCode.CoordinationMeaning"
+      ],
+      "distinct_added": 3,
+      "files": 28,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 26,
+      "parent": "codexrights",
+      "record_sha256": "60135d3df24a35cacf5764622a6c6c058cfd1adbb69cbb18ac5f178437f9f90d",
+      "tree_files": 28,
+      "tree_sha256": "4d962aaaaa4e789b89d3ed01db686e6e161222ed441319ac36bf1934c4ce7b54"
+    },
+    "connexb": {
+      "added": [
+        "USCode.Coordination",
+        "USCode.CoordinationMeaning"
+      ],
+      "distinct_added": 3,
+      "files": 28,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 26,
+      "parent": "codexrights",
+      "record_sha256": "d663c9bfa8c442fc5678a68f6c0af5c462dbad28c0caf2bbe630e7e9339773e7",
+      "tree_files": 28,
+      "tree_sha256": "49b173f168869a9a90e657d3f63f0a1366059011e055189e21a07fdb175fe214"
+    },
+    "connexc": {
+      "added": [
+        "USCode.Coordination",
+        "USCode.CoordinationMeaning"
+      ],
+      "distinct_added": 3,
+      "files": 28,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 26,
+      "parent": "codexrights",
+      "record_sha256": "83a8035e69394914cc4cc67c40d881b600baa0ccbda9684c781113c2e8250047",
+      "tree_files": 28,
+      "tree_sha256": "ce5714b60ff25fb72abd8f329d866359822961752486b4667f77f818716a8b87"
+    },
+    "coordinationa": {
+      "added": [
+        "USCode.Coordination"
+      ],
+      "distinct_added": 3,
+      "files": 19,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 17,
+      "parent": "codexrights",
+      "record_sha256": "b830fceebcc8c5b1e07e56aab132ed7b34ca3426fdd867c6b26a9105557a1288",
+      "tree_files": 19,
+      "tree_sha256": "bee8126121fcfa35b73580e57f0d12ea0d3a64111a6bc1528802dd26f0e48b73"
+    },
+    "coordinationb": {
+      "added": [
+        "USCode.Coordination"
+      ],
+      "distinct_added": 2,
+      "files": 19,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 17,
+      "parent": "codexrights",
+      "record_sha256": "62049b2e1ec8a66604c8d2c89935f51f5dc2b7216679bf81f74667cf6fdb97a0",
+      "tree_files": 19,
+      "tree_sha256": "ef5f8f0c12648a53ebcaf0ff45c7d3edbe046ed9f4fdb0a2c29d3b71a5987841"
+    },
+    "corpusreader": {
+      "distinct_added": 3,
+      "files": 209,
+      "kind": "package",
+      "lake_version": "0.10.0",
+      "modules": 122,
+      "record_sha256": "ad96188fc8489863d76da7646adb012f1bf20f28d17f3d160ce88fd1096c4e0a",
+      "tree_files": 207,
+      "tree_sha256": "e1fbfa4557df16abe0962512728d8a25b034867693b32d099609a57095fd1e2a",
+      "version": "0.10.0"
+    },
+    "corpuswords": {
+      "distinct_added": 5,
+      "files": 207,
+      "kind": "package",
+      "lake_version": "0.10.0",
+      "modules": 121,
+      "record_sha256": "6f8a5e6272631100986de0d0a0b989c16ffc6f7b9f17998876c73090e6bd84cb",
+      "tree_files": 205,
+      "tree_sha256": "75fb9630f41ea1ac3264057aa064a14ac316eb0c8ad8ee060c4c7b5e9c4a4b63",
+      "version": "0.10.0"
+    },
+    "dequery": {
+      "added": [
+        "Strata",
+        "DefaultQuery"
+      ],
+      "distinct_added": 3,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 8,
+      "parent": "entwine",
+      "record_sha256": "0a0358564cc6bab6e4f0466ef9746a05d0884a79e6dc16b26c59aabf98bd74d2",
+      "tree_files": 10,
+      "tree_sha256": "caccaf2d4a8bcc44f331982b214d4bbff396634033864da1aea57c9f5cd3ca9f"
+    },
+    "dequeryb": {
+      "added": [
+        "Strata",
+        "DefaultQuery"
+      ],
+      "distinct_added": 2,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 8,
+      "parent": "entwine",
+      "record_sha256": "03dc25a4c1eef122f28efa313e55577ca4e7ebc488103cb514263fbcb54a2b92",
+      "tree_files": 10,
+      "tree_sha256": "16bfefb9464dac132ac77e639730ec53ac116e75ab4a6d70b3e255ab0b2d484a"
+    },
+    "docket": {
+      "distinct_added": 8,
+      "files": 334,
+      "kind": "package",
+      "lake_version": "0.17.0",
+      "modules": 203,
+      "record_sha256": "c13fc1dcfef961330093eeed1bf2fbe992e9dec4981803ef47eb31e17ebe46aa",
+      "tree_files": 332,
+      "tree_sha256": "08493c0dad487b0458c35fe5287b3f932f8758a8427838e098e163beb5a33867",
+      "version": "0.17.0"
+    },
+    "docketclock": {
+      "added": [
+        "TimeBand",
+        "USCode.Durations",
+        "USCode.Deadline",
+        "USCode.TimedNotice",
+        "USCode.Disapproval"
+      ],
+      "distinct_added": 2,
+      "files": 69,
+      "kind": "slice",
+      "lake_version": "0.16.0",
+      "modules": 67,
+      "parent": "clausebook",
+      "record_sha256": "f9d2f6cec093874b59f0408f5d398b53ae50130fb07f5107c494c438f86dde2a",
+      "tree_files": 69,
+      "tree_sha256": "5d0d4fb4d18e741cfe52cbff056958c6f381575c3c4127a0439d6a4b6ad7e4a0"
+    },
+    "durationcore": {
+      "added": [
+        "USCode.Cardinals",
+        "USCode.WordDurations",
+        "Constitution.ClockBindings",
+        "ProbeFocus",
+        "Constitution.DurationIndex",
+        "Constitution.DurationTable"
+      ],
+      "distinct_added": 2,
+      "files": 92,
+      "kind": "slice",
+      "lake_version": "0.17.0",
+      "modules": 90,
+      "parent": "mosaic",
+      "record_sha256": "93225f84dda66a5826c3d51b2db273562fc3e0d883fc97dc0b5678f94fb7fe81",
+      "tree_files": 92,
+      "tree_sha256": "115092ef4ce272be6d0770ad174dbe4f4fffc1a502383343eb31809b8814c849"
+    },
+    "editsites": {
+      "added": [
+        "USCode.SeparatorWeights"
+      ],
+      "distinct_added": 3,
+      "files": 30,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 28,
+      "parent": "codexmerge",
+      "record_sha256": "741ea3d2c93bec3876aa11fda8f79d8d8ef387b4b8a3caa31dd830fd1a039cb9",
+      "tree_files": 30,
+      "tree_sha256": "ce3bdb50f6c8da0e5cb55bc2bbbd8f5b12592186951dba50b6381d167eba35b2"
+    },
+    "editsparse": {
+      "added": [
+        "USCode.SeparatorWeights"
+      ],
+      "distinct_added": 3,
+      "files": 30,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 28,
+      "parent": "codexmerge",
+      "record_sha256": "62934472d67482a061fb14f34676ecba0ae7b29ed0657729fa2017b6aaba2ec6",
+      "tree_files": 30,
+      "tree_sha256": "2202e0a41e6698aee329c71ca2c8aaf9c995245a8f81cbc090b85701a66791ac"
+    },
+    "editsparseb": {
+      "added": [
+        "USCode.SeparatorWeights"
+      ],
+      "distinct_added": 3,
+      "files": 30,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 28,
+      "parent": "codexmerge",
+      "record_sha256": "0fcc3d2efa428cc71cd42228e607757c7ddee48f13f9f2f8d5b517121e1798f0",
+      "tree_files": 30,
+      "tree_sha256": "62ba9466520857d343a48e1ad6e3ac7c12aed839c8b2e725e8b9b455a1258765"
+    },
+    "editsparsec": {
+      "added": [
+        "USCode.SeparatorWeights"
+      ],
+      "distinct_added": 3,
+      "files": 30,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 28,
+      "parent": "codexmerge",
+      "record_sha256": "72d9f5dc1793feb5e521b62fca5b8a5d38e41c0c4885c32e82eb7b7e11b85733",
+      "tree_files": 30,
+      "tree_sha256": "bb53a1a71840b76118ae4d950ae7f515bd14d12478db26cccaa4773d16cc1793"
+    },
+    "editsparsed": {
+      "added": [
+        "USCode.SeparatorWeights"
+      ],
+      "distinct_added": 2,
+      "files": 30,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 28,
+      "parent": "codexmerge",
+      "record_sha256": "996c5baa5e9847ac7465edb2b7023749335623e5769ddb2f3e71450e2c562ead",
+      "tree_files": 30,
+      "tree_sha256": "1572bc3bb04f89ea1c29723ce76415e89f8919a4a6eb8cc3c872d97287df8f34"
+    },
+    "editwords": {
+      "added": [
+        "USCode.Wording",
+        "USCode.CheckedPolicy",
+        "USCode.WordingPolicy"
+      ],
+      "distinct_added": 4,
+      "files": 30,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 28,
+      "parent": "codexrules",
+      "record_sha256": "15f40dbdeacafac0af293955c4f35dac1c3f07d6d3233078bac13c6052c0772b",
+      "tree_files": 30,
+      "tree_sha256": "b43d804ebf554fb01d495c2c8d7d47e621c05fe0f42e1ed909e5fad4be3972eb"
+    },
+    "editwordspair": {
+      "added": [
+        "USCode.Wording",
+        "USCode.CheckedPolicy",
+        "USCode.WordingPolicy"
+      ],
+      "distinct_added": 2,
+      "files": 30,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 28,
+      "parent": "codexrules",
+      "record_sha256": "ce54439a0fcc41479c4effaf869210e5d3a134b929c02a821e5764ea146c4e0d",
+      "tree_files": 30,
+      "tree_sha256": "94bc5ae5669863d1fad4079ff6a01398eea10f2f0b5798b62451461839e308af"
+    },
+    "entwine": {
+      "distinct_added": 5,
+      "files": 99,
+      "kind": "package",
+      "lake_version": "0.5.0",
+      "modules": 64,
+      "record_sha256": "64a6ffb12dbf3c5fff359a3c2968956ea51f8d698715f05dcbd03097af93f58c",
+      "tree_files": 97,
+      "tree_sha256": "8615424b5af3f48f7c1e1a03bd30aceeedf992fda64935d180ebc8bedb8f73eb",
+      "version": "0.5.0"
+    },
+    "fairness": {
+      "added": [
+        "Fairness"
+      ],
+      "distinct_added": 2,
+      "files": 6,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 4,
+      "parent": "entwine",
+      "record_sha256": "5cba75f7edda69652388dbb6a08b5d872711a1b5694751a5c08f5edb076b289e",
+      "tree_files": 6,
+      "tree_sha256": "b81041d2819e35420e6f7006601939dd614dfd1d244650bdf3ab22ace362b6fc"
+    },
+    "frameproofs": {
+      "distinct_added": 4,
+      "files": 288,
+      "kind": "package",
+      "lake_version": "0.13.0",
+      "modules": 166,
+      "record_sha256": "6a915c0ba59c13e77b43fca199b4e9b3a254ca1b3a9f7dbb19bf020ffbe7adf8",
+      "tree_files": 286,
+      "tree_sha256": "66b53785c209d9c4c2f5cceb8e848b48b3fa382d7c308f71435ab2ab6b5e9a05",
+      "version": "0.13.0"
+    },
+    "frames": {
+      "added": [
+        "FrameProgram"
+      ],
+      "distinct_added": 3,
+      "files": 6,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 4,
+      "parent": "entwine",
+      "record_sha256": "b9b44a708fe3e98729af6016c9a08275fd2c8f5e3e8346616e4a2159b0090476",
+      "tree_files": 6,
+      "tree_sha256": "388546bbde7548aca8494501702f7f9af3e257b5711397090256a49d084571ef"
+    },
+    "framesb": {
+      "added": [
+        "FrameProgram"
+      ],
+      "distinct_added": 2,
+      "files": 6,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 4,
+      "parent": "entwine",
+      "record_sha256": "16fafc61cf91c31fcf54520d32fde13106b0bacc7a20276237229991ffee7213",
+      "tree_files": 6,
+      "tree_sha256": "5b492f9572cb4742e8ad37ca872f15385ba1249c5e6c7ba0afae36dfc13c81ef"
+    },
+    "incapa": {
+      "added": [
+        "Constitution.Presentment",
+        "Constitution.Inability"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 18,
+      "parent": "codexrights",
+      "record_sha256": "2184e1b240aaf05c5e27fbc09990e053096681cb3663868957eebdc91334826d",
+      "tree_files": 20,
+      "tree_sha256": "f371f311aaa30c95bef167825a2ab636996d8c9e7f850c1c8b095b5352bdd148"
+    },
+    "incapb": {
+      "added": [
+        "Constitution.Presentment",
+        "Constitution.Inability"
+      ],
+      "distinct_added": 2,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 18,
+      "parent": "codexrights",
+      "record_sha256": "f0ed90b6758ee19098b5bca6c7c2d0e83c3c1e6d5f692f46828ecd202e236dfd",
+      "tree_files": 20,
+      "tree_sha256": "5bf7eaaca3a9eee5cc94615863e172234bb65cf9571e7e5e5a68287b37d12d3d"
+    },
+    "intervene": {
+      "added": [
+        "USCode.Intervention"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "1b75dbfd17b80d124c2e35813cf3b29d43a1c5aaa7659f1f1cfdca9403353a93",
+      "tree_files": 20,
+      "tree_sha256": "4a3f50ac62e0fc2ac38e300a81aafbf85c0e841b7c5c47999c23b3b3a0805016"
+    },
+    "interveneb": {
+      "added": [
+        "USCode.Intervention"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "aa395efa68ea0815949a5f8257589d48d81c3f6accf6cc89fd97c7510ee19774",
+      "tree_files": 20,
+      "tree_sha256": "0e893787747ee28a4570411779779176672a43cf7f1d503d7ee883835004fca4"
+    },
+    "intervenec": {
+      "added": [
+        "USCode.Intervention"
+      ],
+      "distinct_added": 3,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "10e8978bd26a6cd1a415f3a96af8b6f3af9c858ec9526cb5991fae635ab500df",
+      "tree_files": 20,
+      "tree_sha256": "387910efeeade0c9013514af8e3c8d75dc2e9610c273185d88081054053b9e7a"
+    },
+    "intervened": {
+      "added": [
+        "USCode.Intervention"
+      ],
+      "distinct_added": 2,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "together",
+      "record_sha256": "1a4dd521875d86889c7e228a1b3b013e2bd404d614e52619cff0d6679bd9e452",
+      "tree_files": 20,
+      "tree_sha256": "39f6006a47f438e521040071f0cd1c8199418df1913d333082084ce545d3e866"
+    },
+    "itemcompiler": {
+      "added": [
+        "USCode.ItemCompiler"
+      ],
+      "distinct_added": 4,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 51,
+      "parent": "chapterterms",
+      "record_sha256": "ebf81f4edad4a46c874e2b2956d3673c08156102d0ea77451c8e4b63e63be7ab",
+      "tree_files": 53,
+      "tree_sha256": "8d11b25910624bd583c09299a9460437b02d28a954c0372e517df5e66c2c3afd"
+    },
+    "lexweights": {
+      "added": [
+        "USCode.Wording",
+        "USCode.CheckedPolicy",
+        "USCode.WordingPolicy",
+        "USCode.LexicalWeights"
+      ],
+      "distinct_added": 3,
+      "files": 31,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 29,
+      "parent": "codexrules",
+      "record_sha256": "d47f8fa2348ffdefd59fe3f50f9b952bf6da0aac3d6a130476bd0b27e9001591",
+      "tree_files": 31,
+      "tree_sha256": "5787fdf7ff5d69a10eefcbc675687b848d2348f786281707639cff456ec0b56e"
+    },
+    "lexweightsb": {
+      "added": [
+        "USCode.Wording",
+        "USCode.CheckedPolicy",
+        "USCode.WordingPolicy",
+        "USCode.LexicalWeights"
+      ],
+      "distinct_added": 3,
+      "files": 31,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 29,
+      "parent": "codexrules",
+      "record_sha256": "c9f9235aebf43a500bef0e54e6f41ff7e49bc7fd927f733eb5127084f71ad846",
+      "tree_files": 31,
+      "tree_sha256": "0b0a9df23748140777a5a9fcb25e1b5e6972841ad3d6402fdc51e85af54dde5e"
+    },
+    "lexweightsc": {
+      "added": [
+        "USCode.Wording",
+        "USCode.CheckedPolicy",
+        "USCode.WordingPolicy",
+        "USCode.LexicalWeights"
+      ],
+      "distinct_added": 2,
+      "files": 36,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 34,
+      "parent": "codexrules",
+      "record_sha256": "9dc940baea494aff5618a97cbcd21a658a623ea0ed1bed841efa91f3c661e22b",
+      "tree_files": 36,
+      "tree_sha256": "5fcf356ffbc06d887c3726180115df3bd6007c8db99574a2ea6c540a35d879bd"
+    },
+    "listencoder": {
+      "added": [
+        "USCode.ItemCompiler"
+      ],
+      "distinct_added": 3,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 51,
+      "parent": "chapterjoint",
+      "record_sha256": "85e9af79f14947791c5b486ee1612d43514a3ad244d22863b2ae142ef3bcaea9",
+      "tree_files": 53,
+      "tree_sha256": "31ca6fdf7a220dde27d9e68de91083794eea144230b3ad550296773d99abaa0c"
+    },
+    "listencoderb": {
+      "added": [
+        "USCode.ItemCompiler"
+      ],
+      "distinct_added": 3,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 51,
+      "parent": "chapterjoint",
+      "record_sha256": "e92f5dc0e8fc79488a16e4104134508f50a2ea00cf6966f6f9aa55135232eed0",
+      "tree_files": 53,
+      "tree_sha256": "9c6d7d7ad14f6d1e294952ec9d56b27fc04d3aab69eff674c069868ceb8b9292"
+    },
+    "listencoderc": {
+      "added": [
+        "USCode.ItemCompiler"
+      ],
+      "distinct_added": 3,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 51,
+      "parent": "chapterjoint",
+      "record_sha256": "46c3a9041bc4ad62352e6593dbb29a086c412ba402875b3552ef52477d001e6c",
+      "tree_files": 53,
+      "tree_sha256": "dfb19c22fb53509bd172cee4122b949cf72d031e2e1a77f0963d7c80978f2c44"
+    },
+    "listencoderd": {
+      "added": [
+        "USCode.ItemCompiler"
+      ],
+      "distinct_added": 2,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 51,
+      "parent": "chapterjoint",
+      "record_sha256": "506ed606123e5871c7bb4a2ec3a66e1930b7a3ca35e825c3307d11f99d0844ec",
+      "tree_files": 53,
+      "tree_sha256": "4de6fcce4b717dc7267a9d75cc0d353951cf6a45f9b13ac99faf056e464a5fad"
+    },
+    "logicproofs": {
+      "distinct_added": 3,
+      "files": 292,
+      "kind": "package",
+      "lake_version": "0.14.0",
+      "modules": 170,
+      "record_sha256": "b63fec8569c9e84f838c27643da443dd13787949e13ec712046ef7109f32c79a",
+      "tree_files": 290,
+      "tree_sha256": "6dd0ca026ed1745fd6dc42a0333e7619099eaf18cadaf2750ab3d0120047013a",
+      "version": "0.14.0"
+    },
+    "logicsteps": {
+      "distinct_added": 3,
+      "files": 117,
+      "kind": "package",
+      "lake_version": "0.6.0",
+      "modules": 73,
+      "record_sha256": "5bb6fcf0c89132359307eb8918e3305b2c1c7a0b2eefbcf5419819d0a77dc04b",
+      "tree_files": 115,
+      "tree_sha256": "ef7c79a89be95e7333ce764940abe5360878abb4673f860afd772bc3f26969e8",
+      "version": "0.6.0"
+    },
+    "modal": {
+      "distinct_added": 7,
+      "files": 72,
+      "kind": "package",
+      "lake_version": "0.4.0",
+      "modules": 51,
+      "record_sha256": "7191b459079999de553c88ff1e88d122f9438d0888b65263c44eaeedd371afef",
+      "tree_files": 70,
+      "tree_sha256": "9b072a2207c6a40c1789165bd6d03e4eeaa4fcbacbf9c883bc526a09cd79b0dd",
+      "version": "0.4.0"
+    },
+    "mosaic": {
+      "distinct_added": 3,
+      "files": 336,
+      "kind": "package",
+      "lake_version": "0.17.0",
+      "modules": 205,
+      "record_sha256": "a90e9ed0e8a56804682ba851e641ad69381061e52dbb1798f7a2ae7c37fa3398",
+      "tree_files": 334,
+      "tree_sha256": "9e4c33fb72dc25124090807f949a130c6d210027eec93b690f6a0ddcb9602588",
+      "version": "0.17.0"
+    },
+    "motiveb": {
+      "added": [
+        "Motivation"
+      ],
+      "distinct_added": 2,
+      "files": 8,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 6,
+      "parent": "entwine",
+      "record_sha256": "c94cec50f6f0e7cd7cf0174d3ea0ec30772385aeae0547f613d7a95f97cf98ae",
+      "tree_files": 8,
+      "tree_sha256": "72321837b116946e49a8a04240e9c8f286a9d5ab5685ea00f441e4385fee3033"
+    },
+    "motives": {
+      "added": [
+        "Motivation"
+      ],
+      "distinct_added": 3,
+      "files": 8,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 6,
+      "parent": "entwine",
+      "record_sha256": "7325d3eccecda29889dd14994add5e41c53f94a7b85299f12d968993a70151dd",
+      "tree_files": 8,
+      "tree_sha256": "093fd2100aeee75a3fe402ff2fb40ca8f821b69bd7a171653947296ee914ab00"
+    },
+    "mrules": {
+      "added": [
+        "Motivation",
+        "ModalRules"
+      ],
+      "distinct_added": 3,
+      "files": 9,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 7,
+      "parent": "entwine",
+      "record_sha256": "8b3cf45fb77f2fb24cf6bf55c25cdefcbcf342093425f42a8a56bed2f8660b67",
+      "tree_files": 9,
+      "tree_sha256": "9e407e672e49bf839a9e51d42d909538caec9dafca6eaf79498e2d02fc995af1"
+    },
+    "mrulesb": {
+      "added": [
+        "Motivation",
+        "ModalRules"
+      ],
+      "distinct_added": 2,
+      "files": 9,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 7,
+      "parent": "entwine",
+      "record_sha256": "608b9d7854f2e603c53f42af418fa18dcc1e6770ebbd93c571d9780bbdfc3c29",
+      "tree_files": 9,
+      "tree_sha256": "f92ad903b5e339ab601dd24ac46701faae1ee9a0c839f1e00c50e2722ae400a2"
+    },
+    "multicue": {
+      "added": [
+        "USCode.ModalChain"
+      ],
+      "distinct_added": 2,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 8,
+      "parent": "logicsteps",
+      "record_sha256": "5853442cc27a96cfc29376100eabfe8a5b5f490e7b9403ad3f71d99a097e2abb",
+      "tree_files": 10,
+      "tree_sha256": "1ee25915a2413e0d345b7647c6fe1a5df8bdbe15fd03100873f633201c2ad6d5"
+    },
+    "operands": {
+      "added": [
+        "FirstOrder",
+        "CEC",
+        "USCode.ChainFragments",
+        "USCode.OperatorChain"
+      ],
+      "distinct_added": 2,
+      "files": 59,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 57,
+      "parent": "wholeproofs",
+      "record_sha256": "fb30807b0a5e9c81a61663484d1982d30f8d53e4169d5dac3028648a991ac41a",
+      "tree_files": 59,
+      "tree_sha256": "3f1f6aa0d61c24821a6b8c48bdb75b1d5be3c3ba55286fcf0e3cff43f0dfbf3b"
+    },
+    "opwire": {
+      "added": [
+        "FirstOrder",
+        "CEC",
+        "USCode.ChainFragments",
+        "USCode.OperatorChain"
+      ],
+      "distinct_added": 3,
+      "files": 59,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 57,
+      "parent": "wholeproofs",
+      "record_sha256": "8f78e8c9eb59fcd141b5c6e618d3cfcfa5dc9660585d5c752392366a030771ed",
+      "tree_files": 59,
+      "tree_sha256": "c631786d9661edf4c9995eef63002385f5fb9340357e9d172bd63aa18ea3fef1"
+    },
+    "outline": {
+      "added": [
+        "Constitution.Outline"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 3,
+      "parent": "logicsteps",
+      "record_sha256": "4d4b8a871246c5a55810916d61fc2e3d68de6a29e6e933fd6a7a22c8758261ee",
+      "tree_files": 5,
+      "tree_sha256": "231c4e7111d03b9eba2e52495ca0cb839810d1e2d55e412fae575ea4891fa61e"
+    },
+    "outlineb": {
+      "added": [
+        "Constitution.Outline"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 3,
+      "parent": "logicsteps",
+      "record_sha256": "892a328e611e9a0124d1f63d24763a5adc5269ccc8d6cb0085712638ccc21e37",
+      "tree_files": 5,
+      "tree_sha256": "9f3969b6b55a318a5e7b4d1f4da9f74495ded5a6d281ea0db76b8e268152a3ab"
+    },
+    "outlinec": {
+      "added": [
+        "Constitution.Outline"
+      ],
+      "distinct_added": 3,
+      "files": 7,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 5,
+      "parent": "logicsteps",
+      "record_sha256": "809d9e99ea3753c039cfe8b6412c98ab4683071c970dd4965a9bfd871b70f0d9",
+      "tree_files": 7,
+      "tree_sha256": "dad6bd93ad011213abfc97fd7d031e6195417602056fd1253fe9ebba731f52d3"
+    },
+    "outlined": {
+      "added": [
+        "Constitution.Outline"
+      ],
+      "distinct_added": 2,
+      "files": 7,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 5,
+      "parent": "logicsteps",
+      "record_sha256": "cbeeae6f49d4de325bb76433db878ce1134c0106a79cb9f31aa182bc4cb88162",
+      "tree_files": 7,
+      "tree_sha256": "3fc772680f08ccdbb3c719c87ef432169562e270d2d567696e18d1aaf0dcb4ce"
+    },
+    "outlinetrace": {
+      "added": [
+        "Constitution.Outline"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 3,
+      "parent": "logicsteps",
+      "record_sha256": "f6dbe3cc8f2b3b891dfc3ae7fc85c2ff513ca25b7d65c1332faabcef6e20cfb0",
+      "tree_files": 5,
+      "tree_sha256": "b3a74ff1f05275cb80818d7748f219d6d2bca44caa9d690026434d49c55f1ef5"
+    },
+    "outlinetracec": {
+      "added": [
+        "Constitution.Outline"
+      ],
+      "distinct_added": 3,
+      "files": 7,
+      "kind": "slice",
+      "lake_version": "0.6.0",
+      "modules": 5,
+      "parent": "logicsteps",
+      "record_sha256": "3da802f5039f460fd2f1ef319e4feb1dd2a7b6fe9ad097c89c72e360bce0124c",
+      "tree_files": 7,
+      "tree_sha256": "da1180deb56f6eddac6356f193158bd57c3c52212a7a50a32d5528728fac32ce"
+    },
+    "pairsolver": {
+      "added": [
+        "Assignment",
+        "AssignmentAudit"
+      ],
+      "distinct_added": 4,
+      "files": 4,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 2,
+      "parent": "widejoint",
+      "record_sha256": "04c7c925011301ce2f4b6378eba65f1a8be246122b6fba0ed590c8238c64484f",
+      "tree_files": 4,
+      "tree_sha256": "20d6013da79db5c49d1c06c379d0d66b3cae0bc6a5e8525f6435609923bce1af"
+    },
+    "passagebank": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.PassageBank"
+      ],
+      "distinct_added": 3,
+      "files": 49,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 47,
+      "parent": "corpusreader",
+      "record_sha256": "856896921b0ffe097117be95dca82e225e7ba0af13af8d0295663af454d8f13b",
+      "tree_files": 49,
+      "tree_sha256": "cb5f6ed2e54619a3f69eb8ced1f88e0b38914d3337041628118d0f044e8387ab"
+    },
+    "passagebankb": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.PassageBank"
+      ],
+      "distinct_added": 3,
+      "files": 49,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 47,
+      "parent": "corpusreader",
+      "record_sha256": "e35397118b8db3b96561b71cda47e1ef6a98bd468035b424f2fad17547315632",
+      "tree_files": 49,
+      "tree_sha256": "7ecda5f5a3d340c64b34c944afbc712dda8d4ab1ef50343a68e2a61baea77cd6"
+    },
+    "passagebankc": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.PassageBank"
+      ],
+      "distinct_added": 3,
+      "files": 49,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 47,
+      "parent": "corpusreader",
+      "record_sha256": "418b9f68a36b1fdad5b7d8b3c30069d69ef024e0a8f8b995ff8a890317338ca9",
+      "tree_files": 49,
+      "tree_sha256": "bd20c4b974f29419da053b86d05b42e7ab96a05bbc746781a65295624acada19"
+    },
+    "passagebanke": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.PassageBank"
+      ],
+      "distinct_added": 2,
+      "files": 49,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 47,
+      "parent": "corpusreader",
+      "record_sha256": "3ad8d4d6d99909cdacfacd0f5767d411a90a9e07eef93b7888f9229a42ebe895",
+      "tree_files": 49,
+      "tree_sha256": "ae4debadbd2780946bc13dda475d3d61a1753bb7209d549aa9c19bcacccd47d3"
+    },
+    "payments": {
+      "added": [
+        "Fairness",
+        "USCode.FairWorkflow"
+      ],
+      "distinct_added": 2,
+      "files": 15,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 13,
+      "parent": "entwine",
+      "record_sha256": "3a7c7b8f084e8ca5938d19eba29a14873e6617c48774bfabbb85310804b07b46",
+      "tree_files": 15,
+      "tree_sha256": "b60496cdf7f6b2fe6a0f39ca5f30fa03791b3635239fa3af51a808c34e4be19e"
+    },
+    "periods": {
+      "distinct_added": 3,
+      "files": 348,
+      "kind": "package",
+      "lake_version": "0.18.0",
+      "modules": 213,
+      "record_sha256": "22f390d171a1a0913a9b0db4cfadd8ad45eb3227be26ed787661864eb8939046",
+      "tree_files": 346,
+      "tree_sha256": "565315fa2182300f1c6a8023f9a7c9a98b59cf4ae57d6482f3755b93be2e95d8",
+      "version": "0.18.0"
+    },
+    "placea": {
+      "added": [
+        "USCode.Reference"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 3,
+      "parent": "codexrights",
+      "record_sha256": "cffc887c5296c31e14496f735444a7a92cdc355368f33f8ba47a62ec9a3dee14",
+      "tree_files": 5,
+      "tree_sha256": "91b3717cd4c270a497bd876a76d65203342b5b001a19715d074c89643637e619"
+    },
+    "placeb": {
+      "added": [
+        "USCode.Reference"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 3,
+      "parent": "codexrights",
+      "record_sha256": "c8042b895a2ee6b3a1a90fe2aed6ba4f263bb278453c0345ca636542beefc58a",
+      "tree_files": 5,
+      "tree_sha256": "b493fdc550134a3c1b525ca0ebe54ae66e124e35ebf154df5c6ff2b5932d6890"
+    },
+    "placec": {
+      "added": [
+        "USCode.Reference"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 3,
+      "parent": "codexrights",
+      "record_sha256": "16ed41e81c6b10bfee87e05bd4b148074e2efa148125ed2c6091db053728d8b3",
+      "tree_files": 5,
+      "tree_sha256": "9a83cfdbdec3e8c422055ecae8b928d3650c8f5a98cffe5e0290b7f0ad942cfa"
+    },
+    "placed": {
+      "added": [
+        "USCode.Reference"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 3,
+      "parent": "codexrights",
+      "record_sha256": "1303c3c0f96533e2a3e1208af05b660103f0638445a23b2dbc3a3d335ee06db3",
+      "tree_files": 5,
+      "tree_sha256": "a19bee29744ba328b958a5dc899e9431c265545cded9e6bf366b5af244ee7aea"
+    },
+    "placee": {
+      "added": [
+        "USCode.Reference"
+      ],
+      "distinct_added": 2,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.8.0",
+      "modules": 3,
+      "parent": "codexrights",
+      "record_sha256": "898fff8a20955107d0258d799e3900bd35a4c279e19e1dd7b92db784ca069656",
+      "tree_files": 5,
+      "tree_sha256": "016f083251aa7200a21fda68376954b196dde64ed3f7225d6a58d0f2c5d016ab"
+    },
+    "pointa": {
+      "added": [
+        "USCode.Pointer"
+      ],
+      "distinct_added": 3,
+      "files": 19,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 17,
+      "parent": "rollout",
+      "record_sha256": "1e4edf492d1790a683dc7c5d9dc82404e565c6ebbcc0805bdc86780d05cc3901",
+      "tree_files": 19,
+      "tree_sha256": "9eace6a9782a805d00fe3c26f37464f906dfaea2b0081b1ed64eff23bebf22ab"
+    },
+    "pointb": {
+      "added": [
+        "USCode.Pointer"
+      ],
+      "distinct_added": 3,
+      "files": 19,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 17,
+      "parent": "rollout",
+      "record_sha256": "42827d5b8ea1465bb4a6c3038ae55a811f375182666536cd0a9043f4b6d319f8",
+      "tree_files": 19,
+      "tree_sha256": "ee7108b99d5ea63f6c23881946b083aab45ecca255d8d3696f5e11545130c913"
+    },
+    "pointc": {
+      "added": [
+        "USCode.Pointer"
+      ],
+      "distinct_added": 3,
+      "files": 19,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 17,
+      "parent": "rollout",
+      "record_sha256": "6e86dfa7db4997bff230fae375477e2c01161ec206af9411401008500bc75367",
+      "tree_files": 19,
+      "tree_sha256": "b2beffbd161e1d005c2e259ba405329ff45e63bea4c45ccf4294e0bc5b605676"
+    },
+    "pointd": {
+      "added": [
+        "USCode.Pointer"
+      ],
+      "distinct_added": 3,
+      "files": 19,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 17,
+      "parent": "rollout",
+      "record_sha256": "6e86dfa7db4997bff230fae375477e2c01161ec206af9411401008500bc75367",
+      "tree_files": 19,
+      "tree_sha256": "b2beffbd161e1d005c2e259ba405329ff45e63bea4c45ccf4294e0bc5b605676"
+    },
+    "pointe": {
+      "added": [
+        "USCode.Pointer"
+      ],
+      "distinct_added": 2,
+      "files": 19,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 17,
+      "parent": "rollout",
+      "record_sha256": "8d2295a95020f90968348900ff1763ac999b6c1cce4dcf6cdf4467fe699c6fd3",
+      "tree_files": 19,
+      "tree_sha256": "f32facd15ff81eed0d7fd4b621a4255ecd15e4e06cc54c2a3cb2036bf880628a"
+    },
+    "proofrouter": {
+      "added": [
+        "ReadingIndex",
+        "USCode.Passage",
+        "USCode.ProofRouter"
+      ],
+      "distinct_added": 2,
+      "files": 49,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 47,
+      "parent": "corpusreader",
+      "record_sha256": "03c76791f02ac941c6634e08f7c376e68e8533652af9c50e2da6f427f513ff1e",
+      "tree_files": 49,
+      "tree_sha256": "7f1f9ce8058985499236175e08a43417036357dc0618ab84314df7afc98e586d"
+    },
+    "registrymatch": {
+      "added": [
+        "Conditions",
+        "Provision",
+        "Constitution.Clauses",
+        "Constitution.Form",
+        "Constitution.Register",
+        "Constitution.Congress",
+        "Constitution.Legislation",
+        "Constitution.Powers",
+        "Constitution.President",
+        "Constitution.Federal",
+        "Constitution.Liberties",
+        "Constitution.Reconstruction",
+        "Constitution.Reform",
+        "Constitution.Succession",
+        "ProvisionTape",
+        "Constitution.Archives",
+        "Constitution.Matched"
+      ],
+      "distinct_added": 2,
+      "files": 33,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 31,
+      "parent": "charter",
+      "record_sha256": "51b497a2d2930836afe20d2d86b18282e45bee7b13de72faf6806eb4ec1895f9",
+      "tree_files": 33,
+      "tree_sha256": "f2edc3fed90aa6cb8345ddbdc5bb7f5098066759464887d81665075f6741a43b"
+    },
+    "regtape": {
+      "added": [
+        "Conditions",
+        "Provision",
+        "Constitution.Clauses",
+        "Constitution.Form",
+        "Constitution.Register",
+        "Constitution.Congress",
+        "Constitution.Legislation",
+        "Constitution.Powers",
+        "Constitution.President",
+        "Constitution.Federal",
+        "Constitution.Liberties",
+        "Constitution.Reconstruction",
+        "Constitution.Reform",
+        "Constitution.Succession",
+        "ProvisionTape"
+      ],
+      "distinct_added": 4,
+      "files": 26,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 24,
+      "parent": "charter",
+      "record_sha256": "e6979fc33614dd33a14d9186859c98aba8a2c0c9ada2ad772ebd847b989840aa",
+      "tree_files": 26,
+      "tree_sha256": "711c6f3d35d915b5378cd0fa132b09b5b6f29ffaa376e9184f41a9d8b038cab0"
+    },
+    "reviewtrace": {
+      "distinct_added": 4,
+      "files": 16,
+      "kind": "unrecorded",
+      "lake_version": "0.10.0",
+      "modules": null,
+      "record_sha256": null,
+      "tree_files": 16,
+      "tree_sha256": "a95a49874c718e39751939a20b0f38cb6ff18f48443086ed9cb79d884017e43e"
+    },
+    "reviewtraceb": {
+      "added": [
+        "ReadingIndex",
+        "ReviewTrace"
+      ],
+      "distinct_added": 4,
+      "files": 16,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 14,
+      "parent": "corpusreader",
+      "record_sha256": "b7364ce4e5fefe2db010bd598661869804e7cce6542bb8faaf82ba63f4ca0afe",
+      "tree_files": 16,
+      "tree_sha256": "a95a49874c718e39751939a20b0f38cb6ff18f48443086ed9cb79d884017e43e"
+    },
+    "reviewtracec": {
+      "added": [
+        "ReadingIndex",
+        "ReviewTrace"
+      ],
+      "distinct_added": 2,
+      "files": 16,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 14,
+      "parent": "corpusreader",
+      "record_sha256": "5ac3240a2addd7b72534348638d41d594d1160b4406db4679e5c6ff861291ed0",
+      "tree_files": 16,
+      "tree_sha256": "82762e903bcdf42c876a9aa4d3a8acee91990bf41d8f20050674ac59d8f2c199"
+    },
+    "rightscope": {
+      "added": [
+        "Conditions",
+        "Provision",
+        "Constitution.Clauses",
+        "Constitution.Form",
+        "Constitution.Federal",
+        "Constitution.Liberties",
+        "Constitution.Reconstruction"
+      ],
+      "distinct_added": 3,
+      "files": 18,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 16,
+      "parent": "charter",
+      "record_sha256": "b4aef7ed30fac959b1696015ccfaa1c1b2db2919e9a5e8b33e9786ea0abab4c5",
+      "tree_files": 18,
+      "tree_sha256": "75d153f207a3fa91d10c0b092211eb24c2d70872afd516941433614a2704d381"
+    },
+    "rollout": {
+      "distinct_added": 6,
+      "files": 74,
+      "kind": "package",
+      "lake_version": "0.4.0",
+      "modules": 52,
+      "record_sha256": "fd4a39110cb7d10d3b571dc57da9b1557b89e4c0fb9cfb49fed35fba874ca938",
+      "tree_files": 72,
+      "tree_sha256": "a0d7c78f3a498795d095713832ed64cc9ed2d9d61afffbe7ff3b0df04c3fff98",
+      "version": "0.4.0"
+    },
+    "separators": {
+      "added": [
+        "USCode.Separator"
+      ],
+      "distinct_added": 3,
+      "files": 29,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 27,
+      "parent": "charter",
+      "record_sha256": "5101502f56396d65b7e237ed5fc02ff0687a1e2e965636f5a691dfc414576d01",
+      "tree_files": 29,
+      "tree_sha256": "6a549555140cecb27353f491243e0ac9bf198a9d83314898716d53205f3e1f4b"
+    },
+    "separatorsb": {
+      "added": [
+        "USCode.Separator"
+      ],
+      "distinct_added": 3,
+      "files": 29,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 27,
+      "parent": "charter",
+      "record_sha256": "4b79d4314e4658f251e1424a6267dc1630e6219cbefbc84cbe04d5606af96973",
+      "tree_files": 29,
+      "tree_sha256": "76db6a0ecab4f985ab0f743d7a9b3cc04de92036e64e464daa9946c1e4d7d6a0"
+    },
+    "separatorsc": {
+      "added": [
+        "USCode.Separator"
+      ],
+      "distinct_added": 2,
+      "files": 29,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 27,
+      "parent": "charter",
+      "record_sha256": "ecefc35efbbf58d472adc804dfdd075d9327bf7ab591de9bd5285c5db92c65b9",
+      "tree_files": 29,
+      "tree_sha256": "ef7ad918a2fd6855066194d9c801fcc0e57dc35ed39d36df6b336778eaa6757a"
+    },
+    "sepcheck": {
+      "added": [
+        "USCode.Separator"
+      ],
+      "distinct_added": 3,
+      "files": 29,
+      "kind": "slice",
+      "lake_version": "0.7.0",
+      "modules": 27,
+      "parent": "charter",
+      "record_sha256": "d5927c6ba33dc204006f9cc451fe602bd3829e194c64d95fbc0505960f3c583c",
+      "tree_files": 29,
+      "tree_sha256": "bb08670a6fa16c98b58fcbcf12ffcda44b9485b671f93a6cdb103c8cb9f1aed4"
+    },
+    "slicesexact": {
+      "added": [
+        "FirstOrder"
+      ],
+      "distinct_added": 3,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 8,
+      "parent": "wholeproofs",
+      "record_sha256": "0ed01ff81c79ae2c5a79e9555760cc1ac57b8fc7e882e5a0890928ae40a2da44",
+      "tree_files": 10,
+      "tree_sha256": "38ef6d7857db5854b003a3df756167a58738019590e8edea604caee43dfde3cc"
+    },
+    "slicesext": {
+      "added": [
+        "FirstOrder"
+      ],
+      "distinct_added": 3,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 8,
+      "parent": "wholeproofs",
+      "record_sha256": "b385423aa63df39fd0c7f181b3e64560189a3e13ede9deb1dc614ac40c432fdd",
+      "tree_files": 10,
+      "tree_sha256": "fe22a8b854bc0a21f376cdd71916d2ab0c96082109f44194ecaa4629665c4cc6"
+    },
+    "slicesfirst": {
+      "added": [
+        "FirstOrder"
+      ],
+      "distinct_added": 3,
+      "files": 9,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 7,
+      "parent": "wholeproofs",
+      "record_sha256": "18118d2c478dd63fe7c195ed07baca9d0d63e563ea9aa26af1d0a8479ac78464",
+      "tree_files": 9,
+      "tree_sha256": "8367bcc4a282741b5fc97389bf6cac8be8ef24b0c5775a483fffb52a763f66be"
+    },
+    "slicesscope": {
+      "added": [
+        "FirstOrder"
+      ],
+      "distinct_added": 3,
+      "files": 10,
+      "kind": "slice",
+      "lake_version": "0.12.0",
+      "modules": 8,
+      "parent": "wholeproofs",
+      "record_sha256": "47fca1474d9881e007b991975ac1de1123ed3783726e99859c1f6d5daaccb0cb",
+      "tree_files": 10,
+      "tree_sha256": "632fdc7905843feca6c4fe28458ac2f43e333f8b5b2702fba4ab34fed66678b9"
+    },
+    "statuteindex": {
+      "added": [
+        "ReadingIndex",
+        "ReviewTrace",
+        "USCode.Passage",
+        "USCode.PassageBank",
+        "USCode.StatuteIndex"
+      ],
+      "distinct_added": 3,
+      "files": 54,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 52,
+      "parent": "corpusreader",
+      "record_sha256": "c4e902882fd693c46b2075342366761c54a43b16961df6614683d6b1ddf82fc8",
+      "tree_files": 54,
+      "tree_sha256": "0ced0637dfd121d3b4a80a53abb30abb37b52ca0f37a84dfcefeda1948670e7d"
+    },
+    "statuteindexb": {
+      "added": [
+        "ReadingIndex",
+        "ReviewTrace",
+        "USCode.Passage",
+        "USCode.PassageBank",
+        "USCode.StatuteIndex"
+      ],
+      "distinct_added": 2,
+      "files": 54,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 52,
+      "parent": "corpusreader",
+      "record_sha256": "27e420640eee78d9cce737190c7dc4338d0287a54e295d6e3bcc4d663a228afa",
+      "tree_files": 54,
+      "tree_sha256": "f81d69421fbf516fb7e186496022c21859abdf565d8ca33cd182dc94bca6da0d"
+    },
+    "statutejoint": {
+      "distinct_added": 3,
+      "files": 259,
+      "kind": "package",
+      "lake_version": "0.11.0",
+      "modules": 151,
+      "record_sha256": "e873b4fd18c98c0bbf0a6b2f5513b625fcc3ed23db1c8073c637a3a811678527",
+      "tree_files": 257,
+      "tree_sha256": "71267ba7ee85ad15f2688e487dee7aaef4fbdd9f903080f589b8fdc19e169add",
+      "version": "0.11.0"
+    },
+    "statutescope": {
+      "distinct_added": 7,
+      "files": 257,
+      "kind": "package",
+      "lake_version": "0.11.0",
+      "modules": 149,
+      "record_sha256": "82b87853f638907ae189d8b532faeb5b171dedfab5ee82bd7b63783ac5f8932f",
+      "tree_files": 255,
+      "tree_sha256": "9adfc46d7580472acd8fe7cf7d0304db81e3e1e412fed335be1cee933c6bb3bd",
+      "version": "0.11.0"
+    },
+    "strata": {
+      "added": [
+        "Strata"
+      ],
+      "distinct_added": 2,
+      "files": 9,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 7,
+      "parent": "entwine",
+      "record_sha256": "25a89312d558ee1f9b11221005a5bd0691722aae3fa6f253141d1c996d172f88",
+      "tree_files": 9,
+      "tree_sha256": "695d6f6dd1763dba376e70f7fb18ea9a81de078f98b5e456302b479f16b50d18"
+    },
+    "supportgate": {
+      "added": [
+        "USCode.SupportGate"
+      ],
+      "distinct_added": 3,
+      "files": 37,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 35,
+      "parent": "corpusreader",
+      "record_sha256": "cf722d69a1006388faaf060388a4bc7887d27cf0cef47dbed88754e62b6ed56d",
+      "tree_files": 37,
+      "tree_sha256": "05ac2018364ee69a3060f61333aec2f74664b64f24179cd6fa33f24857f97090"
+    },
+    "supportgateb": {
+      "added": [
+        "USCode.SupportGate"
+      ],
+      "distinct_added": 2,
+      "files": 37,
+      "kind": "slice",
+      "lake_version": "0.10.0",
+      "modules": 35,
+      "parent": "corpusreader",
+      "record_sha256": "e6fc59128715ec5cb02fb2627b4c61068af9868061b4e7f6528f9c3b3acbcf62",
+      "tree_files": 37,
+      "tree_sha256": "d58a9f6866b8d57893441b42877fc09dedac39187b7c37a7b7c4ee251d87a465"
+    },
+    "tapelensa": {
+      "added": [
+        "USCode.ClauseTape"
+      ],
+      "distinct_added": 3,
+      "files": 60,
+      "kind": "slice",
+      "lake_version": "0.14.0",
+      "modules": 58,
+      "parent": "logicproofs",
+      "record_sha256": "3455e5e01b4bc7e6eb244fc603993b4dc833d9b423b9a955941575605181e14b",
+      "tree_files": 60,
+      "tree_sha256": "950a51128119ca660007745d01f247f01abfd29ebc927d0d4b47db6c58b74fba"
+    },
+    "tapelensb": {
+      "added": [
+        "USCode.ClauseTape"
+      ],
+      "distinct_added": 3,
+      "files": 63,
+      "kind": "slice",
+      "lake_version": "0.14.0",
+      "modules": 61,
+      "parent": "logicproofs",
+      "record_sha256": "3bc3b8fad359fb89581a34e46462abfed12e72d7cbbd2b73f4916f2a0ab8eb45",
+      "tree_files": 63,
+      "tree_sha256": "35ecae5e99c96e5cccf5750ef79702978b9afd51ca2b34d932b76786558244fb"
+    },
+    "tapelensc": {
+      "added": [
+        "USCode.ClauseTape"
+      ],
+      "distinct_added": 2,
+      "files": 63,
+      "kind": "slice",
+      "lake_version": "0.14.0",
+      "modules": 61,
+      "parent": "logicproofs",
+      "record_sha256": "35b9acb7c69b4361b8d0391802391c0929d3f23f04b7d341c79b14ea476ff349",
+      "tree_files": 63,
+      "tree_sha256": "55c844beed0a36a62a497f47aba162953ca8a395b229107a4b251a4180113cb7"
+    },
+    "timedkernel": {
+      "added": [
+        "EventWindow",
+        "USCode.WindowForce",
+        "USCode.WindowClause",
+        "USCode.BandOrder",
+        "USCode.PeriodSite",
+        "USCode.WindowReading",
+        "USCode.TimedTape",
+        "USCode.TimedJoin",
+        "USCode.TimedCredit"
+      ],
+      "distinct_added": 6,
+      "files": 88,
+      "kind": "slice",
+      "lake_version": "0.18.0",
+      "modules": 86,
+      "parent": "periods",
+      "record_sha256": "86cbd8ee22948df49f879f2a53984408f96d29e5bef02d01916b4587a88124b3",
+      "tree_files": 88,
+      "tree_sha256": "15f0b490d26598da0a6cd70f71292749d614d88e45f577ffcff4a219aa6f4fab"
+    },
+    "tnorma": {
+      "added": [
+        "TemporalNorm"
+      ],
+      "distinct_added": 2,
+      "files": 8,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 6,
+      "parent": "together",
+      "record_sha256": "d35680a3864e14a6b025b34d5b0528ceb5922fa660e477bf1c6b4145e7c3ad61",
+      "tree_files": 8,
+      "tree_sha256": "83a5ec284251c277655107458811dd3c389556e4af143f374c97510130f6343a"
+    },
+    "together": {
+      "distinct_added": 6,
+      "files": 81,
+      "kind": "package",
+      "lake_version": "0.4.0",
+      "modules": 55,
+      "record_sha256": "5300341332db8a532f568f3287fe30abb03cec57c65dfa11c742b0afd8ba6ba3",
+      "tree_files": 79,
+      "tree_sha256": "ad3bf92851e7ac4d735ad83b7f6979b15c09def45c3ad9a4b240da43a8740836",
+      "version": "0.4.0"
+    },
+    "traceptr": {
+      "added": [
+        "USCode.Pointer",
+        "USCode.Trace"
+      ],
+      "distinct_added": 4,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.4.0",
+      "modules": 18,
+      "parent": "rollout",
+      "record_sha256": "adc9bb47ab55da8785c891bab6bf18c69ff3e7c51bf3e7ea628dd907e35a9aae",
+      "tree_files": 20,
+      "tree_sha256": "10d3874e52770deb64528007921e1d6f76fa327e77f3997a7c865f8922c06e74"
+    },
+    "trules": {
+      "added": [
+        "TemporalRules"
+      ],
+      "distinct_added": 3,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 3,
+      "parent": "entwine",
+      "record_sha256": "3a3ea4e1f8f4a166d36d16a2526e37db2999dc20471d453926602ec7f62b2e82",
+      "tree_files": 5,
+      "tree_sha256": "c6a47814d653ae1b9e077c2fa88a4d11be2764035d7320e5f89982c33b0f4276"
+    },
+    "trulesb": {
+      "added": [
+        "TemporalRules"
+      ],
+      "distinct_added": 2,
+      "files": 5,
+      "kind": "slice",
+      "lake_version": "0.5.0",
+      "modules": 3,
+      "parent": "entwine",
+      "record_sha256": "aea0bd940bf541839eae2f975237d8753ee749a33a6a0db36e7cae18b8b9a092",
+      "tree_files": 5,
+      "tree_sha256": "c565aba616f33e2c3c267258d3a4f6aa57d69f95e61ffd9a7aa92d485116ad48"
+    },
+    "united": {
+      "distinct_added": 5,
+      "files": 98,
+      "kind": "package",
+      "lake_version": "0.5.0",
+      "modules": 63,
+      "record_sha256": "cc2a5e6cc03551ea180cccbd11b0536e7b85f3a861106874be98f414efc79f52",
+      "tree_files": 96,
+      "tree_sha256": "3eefcb3dbfb21b2d4d870b16a4e4b93e15d0e5a866cbeb4020c2ea86c9a3d649",
+      "version": "0.5.0"
+    },
+    "weavekernel": {
+      "added": [
+        "USCode.ReferenceTape",
+        "Constitution.Senate",
+        "USCode.SenateCalendar",
+        "USCode.SenateCredentials",
+        "USCode.ReferenceWeave"
+      ],
+      "distinct_added": 2,
+      "files": 74,
+      "kind": "slice",
+      "lake_version": "0.16.0",
+      "modules": 72,
+      "parent": "clausebook",
+      "record_sha256": "38586ed4bfb2e8c9feb7753f1d97c114deb3c3c77a7dbe1f2704499cb14d5e81",
+      "tree_files": 74,
+      "tree_sha256": "c760e1bb32a871d37931d8a69f3c2d172da55db63e534d5d5186eed4be5b3757"
+    },
+    "wholeproofs": {
+      "distinct_added": 3,
+      "files": 275,
+      "kind": "package",
+      "lake_version": "0.12.0",
+      "modules": 160,
+      "record_sha256": "778b2b71c89c9a4a1e01ea85782f38610b649591df2c34224b403aad15851451",
+      "tree_files": 273,
+      "tree_sha256": "a92753788a5fa793e2c51dfa4c6bced53aa376e2d99c119a70c5c18fe4653440",
+      "version": "0.12.0"
+    },
+    "wideaccord": {
+      "distinct_added": 3,
+      "files": 400,
+      "kind": "package",
+      "lake_version": "0.21.0",
+      "modules": 245,
+      "record_sha256": "a71a6aed23f4675b8c92b4f635c004c5197d48e39f32cf8f31fc8fb89b0440dc",
+      "tree_files": 398,
+      "tree_sha256": "d3f8e82b3b2bd21cb48e4a7950e625e247d912652a76d65e9ffffef19f686457",
+      "version": "0.21.0"
+    },
+    "wideaccordance": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment"
+      ],
+      "distinct_added": 9,
+      "files": 128,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 126,
+      "parent": "wideoath",
+      "record_sha256": "4707cdfa2b80aba9a6998ae195cd74513c1e69efcda0be6c48c98a08d17f23fe",
+      "tree_files": 128,
+      "tree_sha256": "a07f98d08f323e5521ccf717017ae41a720d451db2b2525cbf32b5d0f6b560b0"
+    },
+    "wideaccordanceb": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment"
+      ],
+      "distinct_added": 9,
+      "files": 128,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 126,
+      "parent": "wideoath",
+      "record_sha256": "37bd68720583f6d923bf41bf576e0dc953a0219a5a7b5aa6d9b34bebdf794fd5",
+      "tree_files": 128,
+      "tree_sha256": "0679e50138b72d066d3563193d38743fd55f7fa25ced8d9a273040da72d415b2"
+    },
+    "wideaccordancec": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment"
+      ],
+      "distinct_added": 7,
+      "files": 128,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 126,
+      "parent": "wideoath",
+      "record_sha256": "a707640ecfeb7add34bf6ff0f0d626ce66535798669a9f6784bab9aa1fa0ca66",
+      "tree_files": 128,
+      "tree_sha256": "2aa9af296c9066c213a6c561bbf1db2a502f1eb04935b2ed0d2b09827ee14741"
+    },
+    "wideaccordanced": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment"
+      ],
+      "distinct_added": 7,
+      "files": 128,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 126,
+      "parent": "wideoath",
+      "record_sha256": "0c9105c73c1c3feb7423364576b92272d392b80d54b9bc423a3d20a878b8a569",
+      "tree_files": 128,
+      "tree_sha256": "dfb25c497f68dcb0730184aede5c3063edc3a2357c8afa0d2d3ca896484c5fef"
+    },
+    "wideaccordancee": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment"
+      ],
+      "distinct_added": 4,
+      "files": 128,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 126,
+      "parent": "wideoath",
+      "record_sha256": "ee404408621eaf01d52ee2777138389ec207257fd26b24811bf2173d18b8c8ff",
+      "tree_files": 128,
+      "tree_sha256": "72388119375f059a3a23ff7c56566310335b45cac5de7b74bc4f48327b427583"
+    },
+    "wideaccordancef": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment",
+        "ReportTable",
+        "USCode.ClauseTotal"
+      ],
+      "distinct_added": 3,
+      "files": 130,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 128,
+      "parent": "wideoath",
+      "record_sha256": "7bacc11919a1c61a3fd5573155f58a6f5bb2d82c7fc7a222cb3b8d8e26453913",
+      "tree_files": 130,
+      "tree_sha256": "a1a105e08e42de17865b25acd8c1d2f93452f1b34bfca9fcd76774c9e6b54d29"
+    },
+    "wideaccordanceg": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment",
+        "ReportTable",
+        "USCode.ClauseTotal"
+      ],
+      "distinct_added": 3,
+      "files": 130,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 128,
+      "parent": "wideoath",
+      "record_sha256": "bcc7c6aa0faabb924baca453b522beaf1a71dfaf29817470b6e33ab4be8e5316",
+      "tree_files": 130,
+      "tree_sha256": "c78047f172d7671939dcf2b2db7068b8afad9c26568412d8c56758c131a0f214"
+    },
+    "wideaccordanceh": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment",
+        "ReportTable",
+        "USCode.ClauseTotal"
+      ],
+      "distinct_added": 3,
+      "files": 130,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 128,
+      "parent": "wideoath",
+      "record_sha256": "4b8bd0082a467128648371917c54388a4ab215c38b02f75ce1c6b0768ae35ad3",
+      "tree_files": 130,
+      "tree_sha256": "16f3472b2c21bed5192f2bbfabf61f05ae141bd38641fe2e5d0fe1f3e0824d97"
+    },
+    "wideaccordancei": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu",
+        "GateExtent",
+        "GatePriority",
+        "GateAdaptive",
+        "GateRepair",
+        "ReportChain",
+        "ReportProjection",
+        "ReportConcord",
+        "ReportDecision",
+        "ReportSize",
+        "USCode.ClausePaths",
+        "USCode.ClausePay",
+        "USCode.ClauseJudgment",
+        "ReportTable",
+        "USCode.ClauseTotal"
+      ],
+      "distinct_added": 2,
+      "files": 130,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 128,
+      "parent": "wideoath",
+      "record_sha256": "92f11c4bc7fdc262fe8b50cbecd6e1fa999be9393011ae52e93376db5c5e0771",
+      "tree_files": 130,
+      "tree_sha256": "f0bd843a7f388be702ce369d4cfb74cff5d5c3165a7c5b8e2982102ae77c0f1b"
+    },
+    "widearms": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard",
+        "USCode.LegislativeBlock",
+        "USCode.LegislativeChoices"
+      ],
+      "distinct_added": 4,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 51,
+      "parent": "wideunion",
+      "record_sha256": "74e155939b3e584042901b19493625753c9a0e552df5cff436b40e2cf4205f76",
+      "tree_files": 53,
+      "tree_sha256": "eab6e3487d18ababf1b54792f2a01fc22c64d8b21f74b26863ea8e86a62e0cd2"
+    },
+    "widearmsb": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard",
+        "USCode.LegislativeBlock",
+        "USCode.LegislativeChoices"
+      ],
+      "distinct_added": 3,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 51,
+      "parent": "wideunion",
+      "record_sha256": "580f99b456d52ff78273beae2d8c23d6e8b5b0d7efede08ff3bc7abfddcc3c1f",
+      "tree_files": 53,
+      "tree_sha256": "28ea54b027967d6fb76a7a5966ca2511831abeb8d2d909745a591110c039c2ad"
+    },
+    "widearmsc": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard",
+        "USCode.LegislativeBlock",
+        "USCode.LegislativeChoices"
+      ],
+      "distinct_added": 3,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 51,
+      "parent": "wideunion",
+      "record_sha256": "551c94ef8c76f7ddd2a245a9ac1e0364890af4663802c8b70c6d1dd73c6c8c0f",
+      "tree_files": 53,
+      "tree_sha256": "70a7e35f21ec3785668ba569d37f11c9d73c746b8686895cc0693f34a6cfe7dc"
+    },
+    "widearmsd": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard",
+        "USCode.LegislativeBlock",
+        "USCode.LegislativeChoices"
+      ],
+      "distinct_added": 2,
+      "files": 53,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 51,
+      "parent": "wideunion",
+      "record_sha256": "88a5c5a75062baef646719f80ece014e852c6faa4f0960b28b4223280c411be8",
+      "tree_files": 53,
+      "tree_sha256": "8772e3b107e853070ce43521b8d5c5d1977e7392d4fa4962008be97ae9aa74ac"
+    },
+    "wideaudits": {
+      "added": [
+        "SignedEvidence",
+        "SignedAudit"
+      ],
+      "distinct_added": 2,
+      "files": 15,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 13,
+      "parent": "wideaccord",
+      "record_sha256": "650a01217a1655afc77f37f85b250f09554f94da133af3f2724e8deabe09f9a0",
+      "tree_files": 15,
+      "tree_sha256": "689e5469aa95d2244ec9f6a9983ecd219144848d9eabebaa9bec379550079497"
+    },
+    "wideaward": {
+      "added": [
+        "ExclusiveReview",
+        "USCode.TimedWeave",
+        "USCode.NegationUse",
+        "USCode.WindowAllocation",
+        "USCode.AllocatedRule",
+        "USCode.AllocationDeck",
+        "USCode.AllocationCredit"
+      ],
+      "distinct_added": 5,
+      "files": 94,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 92,
+      "parent": "widejoint",
+      "record_sha256": "5edd17234b3a12e89a6de3a7d02da6228e45e0193b06c12bd2e33fdfab703d04",
+      "tree_files": 94,
+      "tree_sha256": "ccffc0b08cb33db595a301b25179507dc2fc72a026d748519a54bb2ec9546150"
+    },
+    "wideballot": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu"
+      ],
+      "distinct_added": 7,
+      "files": 74,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 72,
+      "parent": "wideoath",
+      "record_sha256": "6566f904b8bc15ace47765c12517dbc16efd59eaa842aaf136f541726a67775b",
+      "tree_files": 74,
+      "tree_sha256": "d8e8c86b93f10c04dc55d30208e74d7e7285056dae2bc65622d5e39dc3660f65"
+    },
+    "wideballotb": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu"
+      ],
+      "distinct_added": 6,
+      "files": 74,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 72,
+      "parent": "wideoath",
+      "record_sha256": "eeb323334f762f728c7692ceec6097517962e637b7b6e7203bec07811ade7ce2",
+      "tree_files": 74,
+      "tree_sha256": "70912500b9fe80e6bb3006d6bb0afecddc5869504bdaab789111edd2698504a9"
+    },
+    "wideballotc": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu"
+      ],
+      "distinct_added": 4,
+      "files": 74,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 72,
+      "parent": "wideoath",
+      "record_sha256": "1700f10ac48e32f0fab96f67d3478161e4ad79a81a61c62016dd83e0085c1099",
+      "tree_files": 74,
+      "tree_sha256": "8f410d2ff817b021a3b504350e5cef5dd4f150155fa8dd70f43e88322cb2ff60"
+    },
+    "wideballotd": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu"
+      ],
+      "distinct_added": 3,
+      "files": 74,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 72,
+      "parent": "wideoath",
+      "record_sha256": "3768d16b89fcf4915d32605681df3db9fd69fa9842cdb2b48b8d33c11af524f9",
+      "tree_files": 74,
+      "tree_sha256": "1224c7869cff17ec789f6523d3624ef76e3c3214b35df446955bf5f92ebe726d"
+    },
+    "wideballote": {
+      "added": [
+        "GatePenalty",
+        "GateBallot",
+        "GateChampion",
+        "GateDecision",
+        "GateDispatch",
+        "Constitution.CaseBallot",
+        "GateMenu"
+      ],
+      "distinct_added": 2,
+      "files": 74,
+      "kind": "slice",
+      "lake_version": "0.22.0",
+      "modules": 72,
+      "parent": "wideoath",
+      "record_sha256": "cf876175c7caf849a61a8306a2c2b700b31bbca6d135e323ef37a0360b9bb98f",
+      "tree_files": 74,
+      "tree_sha256": "a145d6fbf39d2f3d576c84c8d07ec909e834a5544e78ac8e85c658f98d459860"
+    },
+    "widechrono": {
+      "distinct_added": 6,
+      "files": 360,
+      "kind": "package",
+      "lake_version": "0.19.0",
+      "modules": 223,
+      "record_sha256": "d1fcae52c1a456ff7211987e60e431178bc34ea0eb21a73a9d636e6c14dab334",
+      "tree_files": 358,
+      "tree_sha256": "1adbb213954f397957374ceda356491c463fc56dcd99ddb1c5beeea6791b6f9e",
+      "version": "0.19.0"
+    },
+    "widecross": {
+      "added": [
+        "USCode.TimedWeave",
+        "USCode.ComparisonWeights"
+      ],
+      "distinct_added": 4,
+      "files": 87,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 85,
+      "parent": "widejoint",
+      "record_sha256": "3ad0285b978723bc02ff02ecc5f1ec0626181f3e653723e1939177d915200cab",
+      "tree_files": 87,
+      "tree_sha256": "8a56c7a0598f4db0887b6c5ae576be037db0eb2632217503631f3f5a892fd4b3"
+    },
+    "widecrossb": {
+      "added": [
+        "USCode.TimedWeave",
+        "USCode.ComparisonWeights"
+      ],
+      "distinct_added": 4,
+      "files": 87,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 85,
+      "parent": "widejoint",
+      "record_sha256": "8eb88c97d7379cbc650763cb2a2c0dcfe6c7075533ed0d7a9f506cb6e60eaea4",
+      "tree_files": 87,
+      "tree_sha256": "5bb30b13a6ab501ad0b3f3232d5214abb7637fdabb622bb97e3ccbe9145f023e"
+    },
+    "widecrossc": {
+      "added": [
+        "USCode.TimedWeave",
+        "USCode.ComparisonWeights"
+      ],
+      "distinct_added": 2,
+      "files": 87,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 85,
+      "parent": "widejoint",
+      "record_sha256": "b5b21386d2cfaed5eda1fdd1fa3cd1eb57cf0a38e08929bb8e175aea1cad116d",
+      "tree_files": 87,
+      "tree_sha256": "405331ddb7c80e52064f3b0bbf2e0a765a39ef5ecc43e88b962ecd8e25ea5c5e"
+    },
+    "widedefinitionfeea": {
+      "added": [
+        "USCode.DefinitionSite",
+        "USCode.DefinitionAnchor",
+        "USCode.DefinitionLink",
+        "USCode.DefinitionCycle",
+        "USCode.DefinitionMemory",
+        "USCode.DefinitionList",
+        "USCode.DefinitionAssembly",
+        "USCode.DefinitionUnfold",
+        "USCode.DefinitionBook",
+        "ReportAny",
+        "USCode.DefinitionBody",
+        "USCode.DefinitionCase",
+        "USCode.DefinitionWire",
+        "USCode.DefinitionTicket",
+        "USCode.DefinitionAssurance"
+      ],
+      "distinct_added": 2,
+      "files": 98,
+      "kind": "slice",
+      "lake_version": "0.23.0",
+      "modules": 96,
+      "parent": "widewrit",
+      "record_sha256": "feefb407b84cc5c670ee617a906979d08ca5b0a10bab13e8f6e2c672da873a1c",
+      "tree_files": 98,
+      "tree_sha256": "af86e7db2acc84e4b871279f6cdb8dc4c8cb8b8267b60276e64c979c3179a935"
+    },
+    "widedefinitionframea": {
+      "added": [
+        "USCode.DefinitionSite",
+        "USCode.DefinitionAnchor",
+        "USCode.DefinitionLink",
+        "USCode.DefinitionCycle",
+        "USCode.DefinitionMemory",
+        "USCode.DefinitionList",
+        "USCode.DefinitionAssembly",
+        "USCode.DefinitionUnfold"
+      ],
+      "distinct_added": 9,
+      "files": 79,
+      "kind": "slice",
+      "lake_version": "0.23.0",
+      "modules": 77,
+      "parent": "wideruling",
+      "record_sha256": "ae58595b5fd3f5594bcdfd64ee3ddad7764d62b42d61e7e5c584820b46806a2c",
+      "tree_files": 79,
+      "tree_sha256": "209a8c0c4d22c349c780ff1c4716196a65f4886d327eec48aef6c2713245ea41"
+    },
+    "widedefinitionframeb": {
+      "added": [
+        "USCode.DefinitionSite",
+        "USCode.DefinitionAnchor",
+        "USCode.DefinitionLink",
+        "USCode.DefinitionCycle",
+        "USCode.DefinitionMemory",
+        "USCode.DefinitionList",
+        "USCode.DefinitionAssembly",
+        "USCode.DefinitionUnfold",
+        "USCode.DefinitionBook"
+      ],
+      "distinct_added": 2,
+      "files": 80,
+      "kind": "slice",
+      "lake_version": "0.23.0",
+      "modules": 78,
+      "parent": "widewrit",
+      "record_sha256": "14ebb6f95a606eb966eeace78a728fb0ca86e5492321fa1c47df46776ff5e716",
+      "tree_files": 80,
+      "tree_sha256": "9869cdd945d72d2d76430666e4bffa51602d7595215723ca1e79b3be50b0e8cf"
+    },
+    "wideedition": {
+      "distinct_added": 6,
+      "files": 384,
+      "kind": "package",
+      "lake_version": "0.20.0",
+      "modules": 236,
+      "record_sha256": "4940fed157f0bf36e5f421aba9c65f412cd8d81cbc90942849b0d3bef7d01603",
+      "tree_files": 382,
+      "tree_sha256": "c5c09f232d8774915533299e9332b3779e3be0a56f18480c46a5875f95c15531",
+      "version": "0.20.0"
+    },
+    "wideexchange": {
+      "distinct_added": 2,
+      "files": 504,
+      "kind": "package",
+      "lake_version": "0.26.0",
+      "modules": 329,
+      "record_sha256": "e7ff8483a027983638622843f25853b103e111e401742c8138d80045d352fb5d",
+      "tree_files": 502,
+      "tree_sha256": "f4076d592e26ffe1a0bfef4e9f7c82f237a8fed9868190d14c05e415144140b8",
+      "version": "0.26.0"
+    },
+    "widefacts": {
+      "added": [
+        "SignedEvidence"
+      ],
+      "distinct_added": 2,
+      "files": 12,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 10,
+      "parent": "wideaccord",
+      "record_sha256": "83d01b5e45f86008aa0c83b7d5b109534d029c0e2de145ffdb8c38ed8e7affcb",
+      "tree_files": 12,
+      "tree_sha256": "221b57ea706c4b24a65b5b4fb86dc83e584cbfb4ee6330f9d3257cc349d03e39"
+    },
+    "widefolio": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment"
+      ],
+      "distinct_added": 4,
+      "files": 20,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 18,
+      "parent": "wideunion",
+      "record_sha256": "a69f76ce2f07a7ba9a3da82ad858c0e9e1901b96c7b550bbd3d043e36131ea95",
+      "tree_files": 20,
+      "tree_sha256": "1542cb7b7e2e47e1ed6db68bf7eb10ef58020f624ebb00870bf4e9dad1abadd7"
+    },
+    "widegates": {
+      "added": [
+        "GateProof",
+        "GateMinimum"
+      ],
+      "distinct_added": 3,
+      "files": 16,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 14,
+      "parent": "wideaccord",
+      "record_sha256": "4cf419ba6c3ffa8e7d2c60c065d177f2ed35565567aeb259730f8fede7a8a515",
+      "tree_files": 16,
+      "tree_sha256": "cd445a02fed3e26f74c8d266290295b7898bce38cbfd38753169f7e507e7be38"
+    },
+    "widegatesb": {
+      "added": [
+        "GateProof",
+        "GateMinimum",
+        "SignedEvidence",
+        "SignedAudit",
+        "PremiseReport",
+        "GateReports"
+      ],
+      "distinct_added": 2,
+      "files": 23,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 21,
+      "parent": "wideaccord",
+      "record_sha256": "7edec18e07c9ec23834d82161205143cdf4e7ba5e943e873899ab6ce02a9d877",
+      "tree_files": 23,
+      "tree_sha256": "aabfd22335f6b602d8224a0397968964c4dcec5e4f9c172b46429fba820c42b8"
+    },
+    "widejoint": {
+      "distinct_added": 3,
+      "files": 361,
+      "kind": "package",
+      "lake_version": "0.19.0",
+      "modules": 224,
+      "record_sha256": "6f3b964da91a3851aecfe6290225266252326def9c9eec1055838e233321c4e5",
+      "tree_files": 359,
+      "tree_sha256": "2a6940cf1c2e50853e8ee0efedbdd33b96050edc643664c82ed2eda6da854c0b",
+      "version": "0.19.0"
+    },
+    "widelaw": {
+      "distinct_added": 3,
+      "files": 439,
+      "kind": "package",
+      "lake_version": "0.23.0",
+      "modules": 276,
+      "record_sha256": "f7cc9334d7715232ca3e89274bd2e862d97736d24f0ace1a786532bc9340f01a",
+      "tree_files": 437,
+      "tree_sha256": "693bfb1a671085fb6a2dc59b4368ed85dc4ce4eff5b24a5cd4e5e0fcfc4938b6",
+      "version": "0.23.0"
+    },
+    "widelease": {
+      "added": [
+        "ExclusiveReview",
+        "USCode.NegationUse",
+        "USCode.WindowAllocation",
+        "USCode.AllocatedRule"
+      ],
+      "distinct_added": 6,
+      "files": 90,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 88,
+      "parent": "widecrossc",
+      "record_sha256": "228f53f9521c24fd49944047be9b66c521b7620a112349574bcbf0a1ce3709e0",
+      "tree_files": 90,
+      "tree_sha256": "5ec5ad04929fd63a539fab4937c2871e50da1f97a52f96c0a28604c8c47cea23"
+    },
+    "wideleaseb": {
+      "added": [
+        "ExclusiveReview",
+        "USCode.NegationUse",
+        "USCode.WindowAllocation",
+        "USCode.AllocatedRule"
+      ],
+      "distinct_added": 6,
+      "files": 90,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 88,
+      "parent": "widecrossc",
+      "record_sha256": "593279e71797e87d590cef91458d49c1ac17ef348fb564e3f070b0873c3d0926",
+      "tree_files": 90,
+      "tree_sha256": "b50e1eb13037d167e6203955c5be9f00c71be89bc3056b273606f225ff9d73dc"
+    },
+    "wideleasec": {
+      "added": [
+        "ExclusiveReview",
+        "USCode.NegationUse",
+        "USCode.WindowAllocation",
+        "USCode.AllocatedRule",
+        "USCode.AllocationDeck"
+      ],
+      "distinct_added": 5,
+      "files": 91,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 89,
+      "parent": "widecrossc",
+      "record_sha256": "cedc6d4455d03d1f4216574d2cab9d0ebd9faef078802138df6f5a13bc42065b",
+      "tree_files": 91,
+      "tree_sha256": "467961982e0e764472c80fa37f78bbc5b668f9ec6560cd93a6656eff13fe4a66"
+    },
+    "wideledger": {
+      "distinct_added": 6,
+      "files": 400,
+      "kind": "package",
+      "lake_version": "0.21.0",
+      "modules": 245,
+      "record_sha256": "3bda5897578fc6aecb674c5120099c8b81bb40a610ddaba7aeb7f59177507490",
+      "tree_files": 398,
+      "tree_sha256": "9700d0d34c72f8961f269b95d258372d3a452e65127dda9d04d46c729fc6440c",
+      "version": "0.21.0"
+    },
+    "widelex": {
+      "distinct_added": 8,
+      "files": 458,
+      "kind": "package",
+      "lake_version": "0.24.0",
+      "modules": 291,
+      "record_sha256": "e5306b6cf9c086674c96b4903ebe51a6cf2e91e78f5d9722035820ffd9aed558",
+      "tree_files": 456,
+      "tree_sha256": "3105581d8829fda54c12cc0986c162891698b2b1aa86ca6c88a91da974ba7f81",
+      "version": "0.24.0"
+    },
+    "widelexb": {
+      "distinct_added": 6,
+      "files": 458,
+      "kind": "package",
+      "lake_version": "0.24.0",
+      "modules": 291,
+      "record_sha256": "a7bb2468559b239abe8a4741b6f0d41910f7a338d5a33fae872f78153839f308",
+      "tree_files": 456,
+      "tree_sha256": "98128cce23e9048632314c283f2bdb1064d960ac3e95bc1d305b924aa023d680",
+      "version": "0.24.0"
+    },
+    "widelexc": {
+      "distinct_added": 3,
+      "files": 458,
+      "kind": "package",
+      "lake_version": "0.24.0",
+      "modules": 291,
+      "record_sha256": "0f087c1b53bd300d8eefe8ae27c140fcde0a5b4a86ff28b2a0ece2d9d98133e3",
+      "tree_files": 456,
+      "tree_sha256": "77eb2d0a3e671632eae496e2b69fbd19489a17af572575754f048f461986fdd1",
+      "version": "0.24.0"
+    },
+    "wideoath": {
+      "distinct_added": 3,
+      "files": 413,
+      "kind": "package",
+      "lake_version": "0.22.0",
+      "modules": 255,
+      "record_sha256": "f7e7ba36cded4c893c12486ce8c61f861143ac63253a5dc867bbb1384370d976",
+      "tree_files": 411,
+      "tree_sha256": "05b07ce7780662c630df22974faf98e3d5bc81e18755930eda63049f46af7d29",
+      "version": "0.22.0"
+    },
+    "widepairb": {
+      "added": [
+        "Assignment",
+        "AssignmentAudit"
+      ],
+      "distinct_added": 4,
+      "files": 4,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 2,
+      "parent": "widejoint",
+      "record_sha256": "6d784f997fa418dc114b9e3116aa602ba63bde83c2fb876cdc3a74dc1c349d67",
+      "tree_files": 4,
+      "tree_sha256": "5d80b1b024c8b5dc8b9aaa11383a3c9455eb608df7ca63905ceed28dae9e7f77"
+    },
+    "widepairc": {
+      "added": [
+        "Assignment",
+        "AssignmentAudit"
+      ],
+      "distinct_added": 3,
+      "files": 4,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 2,
+      "parent": "widejoint",
+      "record_sha256": "b0305eb287f92a49d3fa3edefc96f9f2358f156a13d058f95eee1224e4449f79",
+      "tree_files": 4,
+      "tree_sha256": "63cedacf12918ec0f149b0dac65c577a2b6a6a0ab16159cb0bed24984d79d19c"
+    },
+    "widepaird": {
+      "added": [
+        "Assignment",
+        "AssignmentAudit"
+      ],
+      "distinct_added": 3,
+      "files": 4,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 2,
+      "parent": "widejoint",
+      "record_sha256": "be946f495bdfaf7ce6634e5a169aa3f600f342d438d697268ba30fba227263c6",
+      "tree_files": 4,
+      "tree_sha256": "a365c498f1d2513d0616b11084bde3d7234224995c355296c40637fedf9941c0"
+    },
+    "widepaire": {
+      "added": [
+        "Assignment",
+        "AssignmentAudit"
+      ],
+      "distinct_added": 2,
+      "files": 4,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 2,
+      "parent": "widejoint",
+      "record_sha256": "fe5a2ca44413814ea65650d1d0022afcdd9aa481ef05637f365be729f83c2076",
+      "tree_files": 4,
+      "tree_sha256": "87092f5b0dd1870a29ce8de1020e97d38e51d95414a4903c838358c0283cb097"
+    },
+    "wideplane": {
+      "added": [
+        "USCode.ComparisonWeights",
+        "USCode.AllocationWeights",
+        "USCode.AllocationAlphabet"
+      ],
+      "distinct_added": 3,
+      "files": 90,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 88,
+      "parent": "wideaward",
+      "record_sha256": "54d3ab3df51e94f6fb1e75458b35c0cf0da79af5eee6e1425b6aff16422cfdf5",
+      "tree_files": 90,
+      "tree_sha256": "8f5a3e47f815ddda9a81a4ba3e3158ef6ff721053c9b8e47e7e2c6502c36f43a"
+    },
+    "wideplaneb": {
+      "added": [
+        "USCode.ComparisonWeights",
+        "USCode.AllocationWeights",
+        "USCode.AllocationAlphabet"
+      ],
+      "distinct_added": 3,
+      "files": 90,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 88,
+      "parent": "wideaward",
+      "record_sha256": "2e36e5207ddfe11b98ddcf7f766fbdeb1972529a58913df8f95b1a44633847fd",
+      "tree_files": 90,
+      "tree_sha256": "c4fde382005bcc190d590203a1aedb2568896155ff563be35af748171eb45bbd"
+    },
+    "wideplanec": {
+      "added": [
+        "USCode.ComparisonWeights",
+        "USCode.AllocationWeights",
+        "USCode.AllocationAlphabet"
+      ],
+      "distinct_added": 3,
+      "files": 90,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 88,
+      "parent": "wideaward",
+      "record_sha256": "f93822ec486c9bfc18bc251bc6c5f4db6ccce63be5e779fdaf4b0612a06c18ec",
+      "tree_files": 90,
+      "tree_sha256": "75990c2f2a8d2d53175527b501598e965240a57309d969f1358d29f2556357ff"
+    },
+    "wideplaned": {
+      "added": [
+        "USCode.ComparisonWeights",
+        "USCode.AllocationWeights",
+        "USCode.AllocationAlphabet"
+      ],
+      "distinct_added": 2,
+      "files": 90,
+      "kind": "slice",
+      "lake_version": "0.19.0",
+      "modules": 88,
+      "parent": "wideaward",
+      "record_sha256": "5c404c109cbe2a54682dd768e8b0b9bb9a98f97aafaccc355281047e705cf725",
+      "tree_files": 90,
+      "tree_sha256": "346a6ed3ef49fa08e14926a0074a4f3918dadd38fe0240c4e7a4ff121a32ed07"
+    },
+    "widepledge": {
+      "distinct_added": 6,
+      "files": 413,
+      "kind": "package",
+      "lake_version": "0.22.0",
+      "modules": 255,
+      "record_sha256": "36380bc25089a5de5321a78977f12563a118fddb6a41b6646df0c12bba8e5cd9",
+      "tree_files": 411,
+      "tree_sha256": "a0061e174e33e9d935c15dcdaa3bc71850c32e38e63c05059bb328c5b96d4a68",
+      "version": "0.22.0"
+    },
+    "widepoola": {
+      "added": [
+        "USCode.DefinitionRoster",
+        "USCode.DefinitionReturns",
+        "USCode.DefinitionDispatch",
+        "USCode.DefinitionReview",
+        "USCode.DefinitionReward"
+      ],
+      "distinct_added": 8,
+      "files": 105,
+      "kind": "slice",
+      "lake_version": "0.24.0",
+      "modules": 103,
+      "parent": "widerefera",
+      "record_sha256": "8790df0895084fcdac86110b415192dca8b2c73aee6c3844c6baad3d77827347",
+      "tree_files": 105,
+      "tree_sha256": "b442a27a1306706369ae1e832346de87572e37b39db309b2b7b41f3608ed0fac"
+    },
+    "wideprice": {
+      "added": [
+        "GateProof",
+        "GateMinimum",
+        "SignedEvidence",
+        "SignedAudit",
+        "PremiseReport",
+        "GateReports",
+        "GateReplay",
+        "GateCredit"
+      ],
+      "distinct_added": 3,
+      "files": 32,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 30,
+      "parent": "wideaccord",
+      "record_sha256": "f78398906777539e4a12b8793682bd0434f4c9988757fe1fa331391bee95d5ae",
+      "tree_files": 32,
+      "tree_sha256": "3982a761ce16aae7d508e90ec82909f1d35f46d7f2f6a3e1c54bd8daf14448b1"
+    },
+    "widepriceb": {
+      "added": [
+        "GateProof",
+        "GateMinimum",
+        "SignedEvidence",
+        "SignedAudit",
+        "PremiseReport",
+        "GateReports",
+        "GateReplay",
+        "GateCredit",
+        "Constitution.CaseReview"
+      ],
+      "distinct_added": 2,
+      "files": 67,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 65,
+      "parent": "wideaccord",
+      "record_sha256": "a492aacc4bd1d1a86af09b475410771142819c81fa08aba59cb3f664b7437e1e",
+      "tree_files": 67,
+      "tree_sha256": "ff425f4a088cd47062bdd22f4bab100ba76b4809af5aa87d914104c9314fb4ab"
+    },
+    "wideprogram": {
+      "added": [
+        "USCode.WordActionWeights",
+        "USCode.WordActionDecision"
+      ],
+      "distinct_added": 4,
+      "files": 38,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 36,
+      "parent": "wideunion",
+      "record_sha256": "01d6e2b631f9f8c00de60a1c61ea0426cb9a96c117f337fb8ae5805af20fb896",
+      "tree_files": 38,
+      "tree_sha256": "4a91a728182e709df17c9c7346c099552f61600440180627e863fa56dd36ef5d"
+    },
+    "wideprogramb": {
+      "added": [
+        "USCode.WordActionWeights",
+        "USCode.WordActionDecision",
+        "USCode.WordActionProgram"
+      ],
+      "distinct_added": 4,
+      "files": 73,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 71,
+      "parent": "wideunion",
+      "record_sha256": "4601276e51864e93738f8908c772668120b215b6a14c2092cbc12c8753132699",
+      "tree_files": 73,
+      "tree_sha256": "8a9e1b43629b89adc01ed62cc18330e3719017677b69facfbe3ff9d0fda405ec"
+    },
+    "wideprogramc": {
+      "added": [
+        "USCode.WordActionWeights",
+        "USCode.WordActionDecision",
+        "USCode.WordActionProgram"
+      ],
+      "distinct_added": 3,
+      "files": 73,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 71,
+      "parent": "wideunion",
+      "record_sha256": "a9da8d03774537abd487b0890c7a81dc9b1ab0f887c3978dc6e87a5b79bd3c2d",
+      "tree_files": 73,
+      "tree_sha256": "3fbf16b4c30cc0eff4eca2f5a686b23e249667c7173443a83f811e4cec1852a2"
+    },
+    "wideprogramd": {
+      "added": [
+        "USCode.WordActionWeights",
+        "USCode.WordActionDecision",
+        "USCode.WordActionProgram"
+      ],
+      "distinct_added": 2,
+      "files": 73,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 71,
+      "parent": "wideunion",
+      "record_sha256": "a5f7f27da53d5a159109b5a5cb636717fdd254539f57b02902b8086906287fb3",
+      "tree_files": 73,
+      "tree_sha256": "b6932bc114a2097a62f3b05179e01581fb28235ef73a053668d3742ceba43a49"
+    },
+    "widequestion": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard"
+      ],
+      "distinct_added": 5,
+      "files": 50,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 48,
+      "parent": "wideunion",
+      "record_sha256": "e71d18ab8ac78b40a0840443b2c22f4b5b9762cfc5398c934c5461d3e5fcca0d",
+      "tree_files": 50,
+      "tree_sha256": "a29f67328af95e3cf90503ff7594eea25401265ee26951de8140d4ae9d53ae48"
+    },
+    "widequestionb": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard"
+      ],
+      "distinct_added": 5,
+      "files": 50,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 48,
+      "parent": "wideunion",
+      "record_sha256": "77764165142576360ef750bb3d8ead6491ae4b6b5266e8b78719986466265126",
+      "tree_files": 50,
+      "tree_sha256": "06001030b52d8705277481550b438d1c7359efd72976d28738ef78b6d72baa99"
+    },
+    "widequestionc": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard"
+      ],
+      "distinct_added": 5,
+      "files": 50,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 48,
+      "parent": "wideunion",
+      "record_sha256": "1a14269601d20581f120ef4a2f48cf10e1da4c5dab5a432c641c6bb6c7dae1d7",
+      "tree_files": 50,
+      "tree_sha256": "1c37bb91218164ca1b69177d6f27478977623cc965ed4cb2fe8beb7cdd1badb4"
+    },
+    "widequestiond": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard"
+      ],
+      "distinct_added": 4,
+      "files": 50,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 48,
+      "parent": "wideunion",
+      "record_sha256": "5937b421d26b90230f3a1e524796d9aa99acc68d9930ac3eb1fe8a5a01c56a56",
+      "tree_files": 50,
+      "tree_sha256": "a96cfc9350c518493c5e7d9c1e35d1db9d84964f02c7cf5d952c2a2113ddfae5"
+    },
+    "widequestione": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard"
+      ],
+      "distinct_added": 3,
+      "files": 50,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 48,
+      "parent": "wideunion",
+      "record_sha256": "37d23b0fad16568fa071d468257094a3a06cd0a8aec5bf3839ac05f582308d18",
+      "tree_files": 50,
+      "tree_sha256": "01f10066f9e9267cee065eef4ae2574b7b52de5424ab474fb1c8091a4845f3ac"
+    },
+    "widequestionf": {
+      "added": [
+        "USCode.LegislativeFrame",
+        "USCode.LegislativeStack",
+        "USCode.LegislativeAttachment",
+        "USCode.LegislativeGuard"
+      ],
+      "distinct_added": 2,
+      "files": 51,
+      "kind": "slice",
+      "lake_version": "0.20.0",
+      "modules": 49,
+      "parent": "wideunion",
+      "record_sha256": "72274ff1675ca8c1578fc7f80f37528e621964eadb89de4b92f8b51c3733ed09",
+      "tree_files": 51,
+      "tree_sha256": "f82484f9adae8d1572220af3319da6561c1cd765aca003d18d4704e2f705363c"
+    },
+    "widerefera": {
+      "added": [
+        "USCode.DefinitionMatch",
+        "USCode.DefinitionMention",
+        "USCode.DefinitionReference",
+        "USCode.DefinitionRanges",
+        "USCode.DefinitionConsensus",
+        "USCode.DefinitionCoverage"
+      ],
+      "distinct_added": 8,
+      "files": 100,
+      "kind": "slice",
+      "lake_version": "0.24.0",
+      "modules": 98,
+      "parent": "widelexc",
+      "record_sha256": "bf6d0ec1e7ca412db8616174bcf0f6833d8043f1be09b359e94dd6a12e7c247b",
+      "tree_files": 100,
+      "tree_sha256": "3f82dbe59ac9ee3aeb15e174d22087fd59e2210347dbd3c6c5d6c6ba16e07bf2"
+    },
+    "wideruling": {
+      "distinct_added": 8,
+      "files": 439,
+      "kind": "package",
+      "lake_version": "0.23.0",
+      "modules": 276,
+      "record_sha256": "2c61947c0bfbfa3495be708d47e4c5f2db5d8a8105fee1681bb1b2d412efc981",
+      "tree_files": 437,
+      "tree_sha256": "fcd38caf5e12b9e767b6efc3603617732622e4d1ae3b3db630ae7289dc1fefc5",
+      "version": "0.23.0"
+    },
+    "widesigned": {
+      "added": [
+        "SignedEvidence",
+        "SignedAudit",
+        "PremiseReport",
+        "USCode.ClauseEvidence"
+      ],
+      "distinct_added": 3,
+      "files": 76,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 74,
+      "parent": "wideaccord",
+      "record_sha256": "d10c06667195f23083872c5ab615fadb61f832eff4d12ff94b9c75248914d362",
+      "tree_files": 76,
+      "tree_sha256": "12d7dc70a5723b5383e597516457330e3e200c88e821c7c6d875e09d5150ee6c"
+    },
+    "widesignedb": {
+      "added": [
+        "SignedEvidence",
+        "SignedAudit",
+        "PremiseReport",
+        "USCode.ClauseEvidence",
+        "GateProof"
+      ],
+      "distinct_added": 2,
+      "files": 78,
+      "kind": "slice",
+      "lake_version": "0.21.0",
+      "modules": 76,
+      "parent": "wideaccord",
+      "record_sha256": "2bf9d113d47b6d34293a68a2ca8596eb549f8701b42626f157661c084a847031",
+      "tree_files": 78,
+      "tree_sha256": "216294d2621dce1ae6f9c6a9380f98417bff057a5c67fac89621a7f85a07fa29"
+    },
+    "wideunion": {
+      "distinct_added": 3,
+      "files": 384,
+      "kind": "package",
+      "lake_version": "0.20.0",
+      "modules": 236,
+      "record_sha256": "d4a0c517b1474961bb215601a9ac893dbca44874cd8e493996aee982d7c1758a",
+      "tree_files": 382,
+      "tree_sha256": "4c74a03fa4c3e0fbbe3956e72a21d2559946ae5f6eae44894b2c21db2b137eba",
+      "version": "0.20.0"
+    },
+    "widevenuea": {
+      "added": [
+        "USCode.DefinitionScope",
+        "USCode.DefinitionScopeSite",
+        "USCode.DefinitionScopePair",
+        "USCode.DefinitionScopeRegion",
+        "USCode.DefinitionScopeDocket",
+        "USCode.DefinitionScopeEvidence",
+        "USCode.DefinitionScopeFrame",
+        "USCode.DefinitionScopeProgram",
+        "USCode.DefinitionScopeAccounting",
+        "USCode.DefinitionScopeReward"
+      ],
+      "distinct_added": 11,
+      "files": 114,
+      "kind": "slice",
+      "lake_version": "0.26.0",
+      "modules": 112,
+      "parent": "wideexchange",
+      "record_sha256": "2eed3d23742ece477847441d052fb8db2517cc76f9562fc3c0f54f9fac98e56a",
+      "tree_files": 114,
+      "tree_sha256": "89a9d702e71bb0d3822e17942cda87c7ca10e5e0e561f32ef17fc5e4792ca010"
+    },
+    "wideverdict": {
+      "distinct_added": 9,
+      "files": 439,
+      "kind": "package",
+      "lake_version": "0.23.0",
+      "modules": 276,
+      "record_sha256": "84f4a10a826566f54678c1d5414b99900fe5503bebb44377179beca009140539",
+      "tree_files": 437,
+      "tree_sha256": "92842962313e43e3c5d6222d937556b07cce45785248c019dbb6949dbe682fa5",
+      "version": "0.23.0"
+    },
+    "widewrit": {
+      "distinct_added": 3,
+      "files": 439,
+      "kind": "package",
+      "lake_version": "0.23.0",
+      "modules": 276,
+      "record_sha256": "1a6e7e739e9de90399b9526a9efea2829ed49cc4fe5dd1b95c37109343b3a839",
+      "tree_files": 437,
+      "tree_sha256": "08398963617156921676e09b6e169848f112e8ca173411ff46b58bb6b94e4fd3",
+      "version": "0.23.0"
+    },
+    "wordsalpha": {
+      "added": [
+        "USCode.Wording"
+      ],
+      "distinct_added": 3,
+      "files": 8,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 6,
+      "parent": "codexrules",
+      "record_sha256": "999470ae14dc5c7417c9fb364e02329212e9d449a307f969537dc2332e743716",
+      "tree_files": 8,
+      "tree_sha256": "fd77476976290f9af55e11ec242320bff8a00bddfd2ca79ab5accd358f587214"
+    },
+    "wordsbeta": {
+      "added": [
+        "USCode.Wording"
+      ],
+      "distinct_added": 2,
+      "files": 8,
+      "kind": "slice",
+      "lake_version": "0.9.0",
+      "modules": 6,
+      "parent": "codexrules",
+      "record_sha256": "9b883b0d204972b9b20d1bec63cfd284ce48dbb802989547634f287d536dcd79",
+      "tree_files": 8,
+      "tree_sha256": "520e3b90ae6079d447adb6812f83d347953f1992e2419b1a29c6188eedda9f9a"
+    },
+    "writtenkernel": {
+      "added": [
+        "USCode.Cardinals",
+        "USCode.WordDurations",
+        "Constitution.ClockBindings"
+      ],
+      "distinct_added": 2,
+      "files": 84,
+      "kind": "slice",
+      "lake_version": "0.17.0",
+      "modules": 82,
+      "parent": "mosaic",
+      "record_sha256": "be353a2f854ee2da10117fed8bd259072297462d44428aa0d742b58bb42b107e",
+      "tree_files": 84,
+      "tree_sha256": "71a285da87dc619826b2a3b46238df89255b472c367ec72191917dcd10e46a42"
+    }
+  },
+  "books": {
+    "bytes": 181500848,
+    "index_path": "releases/uslm-119-102-files-v1/corpus/books.json",
+    "index_revision": "b67cdfdac96effd75ec0c4461230c48ebf53bb58",
+    "index_sha256": "5651b162f2224418e13606c9aa02955c583ae2958e105c6876174057acaf2986",
+    "library_files": 121
+  },
+  "compile_claim": false,
+  "format": "us-law-draft-sources-v1",
+  "groups": {
+    "assemblies": {
+      "added_distinct": 290,
+      "bytes": 167425236,
+      "distinct": 902,
+      "map_sha256": "e03aca1cbd255770683b67f194b615ebf4c46efac110d422c71ebabcb5686b0d",
+      "paths": 20383
+    },
+    "drafts": {
+      "added_distinct": 52,
+      "bytes": 1925272,
+      "distinct": 347,
+      "map_sha256": "be404f4c87e47eab0792038fd126a73307b356f0fc2dc402fd5eac34bac8abf1",
+      "paths": 360
+    },
+    "examples": {
+      "added_distinct": 75,
+      "bytes": 1457439,
+      "distinct": 84,
+      "map_sha256": "16cbb97a8868e36adb4a3150f070fac33b30c437a65854459e4bb78f76bf943d",
+      "paths": 94
+    },
+    "family-library": {
+      "added_distinct": 12,
+      "bytes": 484133,
+      "distinct": 86,
+      "map_sha256": "d17ee40268644dda7b7e34c5d10ad1898e17f96fd990b3cee36b191ecaf8ea45",
+      "paths": 86
+    },
+    "trials": {
+      "added_distinct": 743,
+      "bytes": 207777404,
+      "distinct": 1341,
+      "map_sha256": "1a69cd624dde37c6a883256c16cb4e5912300639a379168392a628e409e2e73c",
+      "paths": 22795
+    }
+  },
+  "legal_approval": false,
+  "metadata": {
+    "assembly-order.json": {
+      "bytes": 356044,
+      "sha256": "3128a4aa20682535bba4ac84f812a8c96cfa1f1537072177f3842022236602c7"
+    },
+    "books.json": {
+      "bytes": 30006,
+      "sha256": "f58d09d268b45ee34acda20e2adf09f58469d8b346452744c7e3e542d1988db3"
+    },
+    "editable.json": {
+      "bytes": 62283,
+      "sha256": "77691fd956dc1483e2ff4e5ad2d0f8d0b133f9d5cb2f0aa2bef37696a73d75cd"
+    },
+    "mapping.json": {
+      "bytes": 5557972,
+      "sha256": "15a9e4fe94dd18fb1e1915419f9963d17255517befbcc99eb9f575f55511ba89"
+    }
+  },
+  "package_versions": {
+    "0.10.0": [
+      "corpusreader",
+      "corpuswords"
+    ],
+    "0.11.0": [
+      "statutejoint",
+      "statutescope"
+    ],
+    "0.12.0": [
+      "wholeproofs"
+    ],
+    "0.13.0": [
+      "frameproofs"
+    ],
+    "0.14.0": [
+      "logicproofs"
+    ],
+    "0.16.0": [
+      "clausebook",
+      "clauseproofs"
+    ],
+    "0.17.0": [
+      "docket",
+      "mosaic"
+    ],
+    "0.18.0": [
+      "periods"
+    ],
+    "0.19.0": [
+      "widechrono",
+      "widejoint"
+    ],
+    "0.20.0": [
+      "wideedition",
+      "wideunion"
+    ],
+    "0.21.0": [
+      "wideaccord",
+      "wideledger"
+    ],
+    "0.22.0": [
+      "wideoath",
+      "widepledge"
+    ],
+    "0.23.0": [
+      "widelaw",
+      "wideruling",
+      "wideverdict",
+      "widewrit"
+    ],
+    "0.24.0": [
+      "widelex",
+      "widelexb",
+      "widelexc"
+    ],
+    "0.26.0": [
+      "wideexchange"
+    ],
+    "0.4.0": [
+      "compose",
+      "modal",
+      "rollout",
+      "together"
+    ],
+    "0.5.0": [
+      "entwine",
+      "united"
+    ],
+    "0.6.0": [
+      "logicsteps"
+    ],
+    "0.7.0": [
+      "charter"
+    ],
+    "0.8.0": [
+      "codexlaw",
+      "codexmerge",
+      "codexrights",
+      "codexunion"
+    ],
+    "0.9.0": [
+      "codexbridge",
+      "codexlinks",
+      "codexpointers",
+      "codexrules"
+    ]
+  },
+  "release_names": {
+    "0161098aa5831c163a5a9d2f107429271a494a1f": "20261222-ipfs-uscode-logic-library-v20",
+    "12d75be88dce3de47e7403c4b3cfb5a6e29721c1": "20261226-ipfs-uscode-logic-scope-credit-v1",
+    "1567d32f3023d7a964cd7438024f42d33cfffcac": "20261222-ipfs-uscode-logic-library-v21",
+    "29be819661a0b5c906878a2e4e4074aa6737600e": "20261221-ipfs-uscode-logic-library-v11",
+    "44452eb4dfebff03e1a66dadbfbec8cfd23399f0": "20261222-ipfs-uscode-logic-library-v23",
+    "457c6bedaf932aa1537a2223b620213ce98ef037": "20261220-ipfs-uscode-logic-library-7-reader-v1",
+    "489c1d83e3eb54fd3234ffc4dc8a6b3aaf036f98": "20261220-ipfs-uscode-logic-library-v8",
+    "4aefecfbdb898b64775a6e90d07c013014410912": "20261226-ipfs-uscode-definition-scope-v1",
+    "5c908a7999c593e8df7d81cc17bb7fa2308423f6": "20261221-ipfs-uscode-logic-library-v18",
+    "6816e3c6df3db16abec35efcf102b43ea66af054": "20261221-ipfs-uscode-logic-library-v14",
+    "7401857237485e84a06448278cc029d3b9fca13b": "20261220-ipfs-uscode-logic-library-v6",
+    "74fde38342fa64793bf55236f5e4c67d59d55d8b": "20261223-ipfs-uscode-logic-library-v24",
+    "b05bec4638ac266b146161e8fbc64dfbeabee899": "20261221-ipfs-uscode-logic-library-v17",
+    "b20922aa0906f7cecdc1809440c9d1caa06b2604": "20261221-ipfs-uscode-logic-library-v19",
+    "b625475163854f5814250a34b9626a6a72e56e46": "20261221-ipfs-uscode-logic-library-v12",
+    "b6b055af25e61a2efd1e2e38891e672a04002b7b": "20261226-ipfs-uscode-logic-library-v25",
+    "b74849198f5616fb081af8cec8058ff8af60e688": "20261220-ipfs-uscode-logic-library-v2",
+    "b91fb078040314587e63dbef6ac8fc2c2fee75bb": "20261220-ipfs-uscode-logic-library-v1",
+    "c7feac84898431fece6eaf7578217ceecaabeec9": "20261221-ipfs-uscode-logic-library-v16",
+    "c9cd321e595db67b1c6da83ffa269ff4a4f8cb4d": "20261220-ipfs-uscode-logic-library-v3",
+    "ce46891e5e3e854cf2816fbc4bfe16f6b23bdc14": "20261220-ipfs-uscode-logic-library-v9",
+    "ed152bcb274c2f89ce43f8767098c3e655b47202": "20261222-ipfs-uscode-logic-library-v22",
+    "f3debca59c3b186763162a467c227dc093db7b3e": "20261221-ipfs-uscode-logic-library-v10",
+    "f4aadb89a1ab42bfaab4cfe1fd16a5f846341d33": "20261226-ipfs-uscode-logic-library-v27",
+    "fc33bda58588e01b746a31d1d6055dd70b6f21eb": "20261226-ipfs-uscode-logic-library-v26"
+  },
+  "repository": "Publicus/autoformalization-artifacts",
+  "snapshot": "2026-12-26",
+  "status": "Historical research drafts. Includes intermediate and unvalidated files.",
+  "summary": {
+    "distinct": 1517,
+    "embedded": 852,
+    "embedded_bytes": 38281491,
+    "linked": 665,
+    "linked_bytes": 15971799,
+    "map_sha256": "99894cc80aac7fec56888bb0c1a5644c6d29f55fa32fd58dce8109a070803f6e",
+    "path_bytes": 379069484,
+    "paths": 43718
+  },
+  "tracked_lean": {
+    "paths": 499,
+    "repository": "endomorphosis/ipfs_datasets_py",
+    "revision": "59b2915e353cd6036dce787101276181e4cbf9b2"
+  },
+  "training_labels": false
+}

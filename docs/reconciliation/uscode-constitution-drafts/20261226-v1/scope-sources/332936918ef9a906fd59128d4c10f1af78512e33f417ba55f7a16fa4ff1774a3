@@ -1,0 +1,79 @@
+import IPFSLogic.USCode.DefinitionScope
+import IPFSLogic.USCode.DefinitionScopeSite
+import IPFSLogic.USCode.DefinitionScopePair
+import IPFSLogic.USCode.DefinitionScopeRegion
+import IPFSLogic.USCode.DefinitionScopeDocket
+import IPFSLogic.USCode.DefinitionScopeEvidence
+import IPFSLogic.USCode.DefinitionScopeFrame
+import IPFSLogic.USCode.DefinitionScopeProgram
+import IPFSLogic.USCode.DefinitionScopeAccounting
+import IPFSLogic.USCode.DefinitionScopeReward
+
+#print axioms IPFSLogic.USCode.DefinitionScope.preambleText
+#print axioms IPFSLogic.USCode.DefinitionScope.leadCode
+#print axioms IPFSLogic.USCode.DefinitionScope.readOpening
+#print axioms IPFSLogic.USCode.DefinitionScope.leadList
+#print axioms IPFSLogic.USCode.DefinitionScope.levelText
+#print axioms IPFSLogic.USCode.DefinitionScope.levelCode
+#print axioms IPFSLogic.USCode.DefinitionScope.readLevel
+#print axioms IPFSLogic.USCode.DefinitionScope.levelList
+#print axioms IPFSLogic.USCode.DefinitionScope.separatorText
+#print axioms IPFSLogic.USCode.DefinitionScope.endingCode
+#print axioms IPFSLogic.USCode.DefinitionScope.readSeparator
+#print axioms IPFSLogic.USCode.DefinitionScope.endingList
+#print axioms IPFSLogic.USCode.DefinitionScope.spell
+#print axioms IPFSLogic.USCode.DefinitionScope.encode
+#print axioms IPFSLogic.USCode.DefinitionScope.decode
+#print axioms IPFSLogic.USCode.DefinitionScope.unroll
+#print axioms IPFSLogic.USCode.DefinitionScope.pick
+#print axioms IPFSLogic.USCode.DefinitionScope.propose
+#print axioms IPFSLogic.USCode.DefinitionScope.recognize
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.afterLF
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.starts
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.point
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.scan
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.stop
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.absolute
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.slice
+#print axioms IPFSLogic.USCode.DefinitionScopeSite.readAt
+#print axioms IPFSLogic.USCode.DefinitionScopePair.joinText
+#print axioms IPFSLogic.USCode.DefinitionScopePair.joinCode
+#print axioms IPFSLogic.USCode.DefinitionScopePair.readJoin
+#print axioms IPFSLogic.USCode.DefinitionScopePair.words
+#print axioms IPFSLogic.USCode.DefinitionScopePair.fragment
+#print axioms IPFSLogic.USCode.DefinitionScopePair.Fits
+#print axioms IPFSLogic.USCode.DefinitionScopePair.consider
+#print axioms IPFSLogic.USCode.DefinitionScopePair.entries
+#print axioms IPFSLogic.USCode.DefinitionScopePair.all
+#print axioms IPFSLogic.USCode.DefinitionScopePair.code
+#print axioms IPFSLogic.USCode.DefinitionScopePair.reconstruct
+#print axioms IPFSLogic.USCode.DefinitionScopePair.inverse
+#print axioms IPFSLogic.USCode.DefinitionScopeRegion.enclosing
+#print axioms IPFSLogic.USCode.DefinitionScopeRegion.Bounds
+#print axioms IPFSLogic.USCode.DefinitionScopeRegion.Separate
+#print axioms IPFSLogic.USCode.DefinitionScopeRegion.compareUnits
+#print axioms IPFSLogic.USCode.DefinitionScopeDocket.Bound
+#print axioms IPFSLogic.USCode.DefinitionScopeDocket.judge
+#print axioms IPFSLogic.USCode.DefinitionScopeDocket.Checked
+#print axioms IPFSLogic.USCode.DefinitionScopeEvidence.solve
+#print axioms IPFSLogic.USCode.DefinitionScopeFrame.docket
+#print axioms IPFSLogic.USCode.DefinitionScopeFrame.visible
+#print axioms IPFSLogic.USCode.DefinitionScopeFrame.book
+#print axioms IPFSLogic.USCode.DefinitionScopeFrame.Derivable
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.header
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.direct
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.read
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.candidates
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.line
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.rows
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.action
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.labels
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.unparsed
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.inverse
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.assemble
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.check
+#print axioms IPFSLogic.USCode.DefinitionScopeProgram.build
+#print axioms IPFSLogic.USCode.DefinitionScopeAccounting.represented
+#print axioms IPFSLogic.USCode.DefinitionScopeReward.session
+#print axioms IPFSLogic.USCode.DefinitionScopeReward.passage
+#print axioms IPFSLogic.USCode.DefinitionScopeReward.score
