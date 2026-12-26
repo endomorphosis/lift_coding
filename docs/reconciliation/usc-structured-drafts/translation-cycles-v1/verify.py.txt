@@ -1,0 +1,63 @@
+"""Run with python3 -BI verify.py.txt DATASETS_REPOSITORY after verifying the archive."""
+import hashlib, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+
+def require(ok):
+    if not ok:
+        raise ValueError("inconsistent source manifest or file content")
+
+def digest(b):
+    return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+
+def check(raw, meta):
+    require(meta == {**digest(raw),"git":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()})
+
+def run(repo, *args, payload=b""):
+    clean={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+    clean.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_ALLOW_PROTOCOL="file",
+                 GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    return subprocess.run(["git","-C",str(repo),"-c","core.hooksPath="+os.devnull,
+        "-c","gc.auto=0",*args],input=payload,stdout=subprocess.PIPE,env=clean,check=True).stdout
+
+def main(repo, root):
+    doc=json.loads((root/"drafts.json").read_bytes())
+    require(doc["schema"]=="legalir-source-drafts/v1" and doc["production"] is False)
+    require(len(doc["series"])==9 and doc["accepted_legal_readings"]==0)
+    paths=[]; lean=set()
+    for snap in doc["series"]:
+        base,delta=snap["base"],snap["delta"]
+        require(re.fullmatch("[0-9a-f]{40}",base) and re.fullmatch("changes/[a-z-]+[.]patch[.]DATA",delta))
+        patch=(root/delta).read_bytes()
+        require(digest(patch)==snap["patch"])
+        with tempfile.TemporaryDirectory() as scratch:
+            run(scratch,"init","--bare","--quiet")
+            entries={}
+            for row in snap["files"]:
+                name=row["path"]
+                require(re.fullmatch(r"(?:ipfs_datasets_py|tests)/[A-Za-z0-9_/.-]+", name) and
+                        ".." not in name and name not in entries and row["mode"]=="100644")
+                entries[name]=row
+                original=run(repo,"cat-file","blob",base+":"+name)
+                check(original,row["before"])
+                obj=run(scratch,"hash-object","-w","--stdin",payload=original).decode().strip()
+                run(scratch,"update-index","--add","--cacheinfo","100644",obj,name)
+                paths.append((name,row["after"]["sha256"]))
+            for reverse,stage in ((False,"after"),(True,"before")):
+                run(scratch,"apply","--cached","--whitespace=nowarn",*(["-R"]if reverse else []),"-",payload=patch)
+                observed=run(scratch,"ls-files","--stage").decode().splitlines()
+                require(len(observed)==len(entries))
+                for line in observed:
+                    prefix,name=line.split("\t")
+                    mode,obj,n=prefix.split()
+                    require(mode=="100644"and n=="0")
+                    raw=run(scratch,"cat-file","blob",obj)
+                    check(raw,entries[name][stage])
+                    if not reverse and name.endswith(".lean"):
+                        key=digest(raw)["sha256"]
+                        require(raw==(root/"lean"/(key+".lean.DATA")).read_bytes())
+                        lean.add(key)
+    require(len(paths)==43 and len(set(paths))==36 and len(lean)==8)
+    print("Verified 9 reversible patches, 36 distinct file versions and 8 Lean sources.")
+
+if __name__=="__main__":
+    main(Path(sys.argv[1]).resolve(),Path(__file__).resolve().parent)

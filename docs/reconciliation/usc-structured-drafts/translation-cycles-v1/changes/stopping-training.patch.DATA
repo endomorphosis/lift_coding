@@ -1,0 +1,975 @@
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md b/ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md
+index 323cd35b0a3f68537d667118feef5b17788e159f..423832ada63e7a32e651d2022fc361dc95ba2449 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md
+@@ -1,5 +1,24 @@
+ # Architecture and owner map
+ 
++## Inference from stopping-time repair checkpoints
++
++The [paired CLI](guides/uscode_source_coordinates.md#replay-the-stopping-repairs)
++in `uscode_roundtrip.py` authenticates the step-192 donor, continuation,
++proof and reward identifiers, and output-row edits. It verifies the
++limited readout against both rows of the complete projected model.
++The `priced` branch stores a separate presentation policy. Loading
++its decoder does not issue a proof or execute that policy.
++
++`autoencoder_paired_search.infer_with_pair_readout` is the CPU
++inference operation. It follows ordinary greedy decoding from BOS.
++After a matching generated prefix, the donor must itself choose
++one of the two configured tokens. A conflicting readout may exchange
++their generator probabilities only when neither carries copy mass.
++A tied score leaves the choice unchanged. The ordinary close-margin
++scalar replay restarts that same decision from BOS. This operation
++has no target input, model hooks or shared state changes. The reverse
++pass receives only the proposed program and uses the parent weights.
++
+ ## Shared proof and training snapshots
+ 
+ [USLM recovery](guides/uscode_source_coordinates.md#restoring-the-us-code-proof-and-model-snapshots)
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+index b05cc6e8b40ad5abf91649c2c86365f73c73a79d..b17ca40ce80719c28b2449b7bc9551517621d9b5 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md
+@@ -1,5 +1,35 @@
+ # Current handoff
+ 
++### Compare bounded stopping repairs with their unedited parents
++
++[LIR-19, LIR-21 and LIR-23](guides/uscode_source_coordinates.md#replay-the-stopping-repairs)
++now have a CPU reader for 11 named branches. The two restricted readouts
++on the replay and proof-priced continuations each recovered 384/384 new
++authored cases, compared with 368/384 for the corresponding parents.
++All four reversed the slots exactly. They differed on which readings
++the forward program preserved. These results give no reason to prefer
++the cost-trained decoder to the cheaper control on this task.
++
++Keep the 24 unsupported and 42 wrong cases in the earlier 312-row
++conditional panel. The next experiment needs independent TRAIN
++examples for those distinctions, tests on new sources, and the same
++controls on stopping clauses. Do not tune on the scored panel.
++[Training and replay details](TRAINING_HISTORY.md#stopping-clauses-and-the-cost-of-a-proof).
++
++### Report the source of each paired fit window
++
++The CPU fit command used to report that it had read no holdout data
++even for arbitrary JSONL files. It now reports unknown access for either
++unverified window. Both pinned TRAIN readers must succeed to report
++exclusion. The overlap checks still run for every pair of windows.
++
++A one-step CPU fit reproduced the incorrect report. Its trained tensors
++matched after repair. The focused tests also cover mixed inputs and
++tampering. The round-trip suite passed 732 software cases and its six
++installed Lean cases separately. The latter exercise saved classification
++receipts on an authored fixture. They give no evidence about the split
++of a caller's private data.
++
+ ### Check the source before signing a review and the premises before reusing a proof
+ 
+ For LIR-06, run the [typed response recorder](guides/corpus_source_review_responses.md)
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md b/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md
+index 08dc7ad687062500452354afe7047fd8ca3cad25..b72e497c8cc686ef7341a0a22c1504b0bfb3cb5a 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md
+@@ -1,5 +1,65 @@
+ # Training and experiment history
+ 
++## Stopping clauses and the cost of a proof
++
++One failure survived perfect slot reconstruction. In “Such sums shall
++remain available until expended”, the decoder could omit the possible
++state of availability. Its inverse still reproduced the nine slots.
++We scored preservation of the ordered readings and their Lean inverse
++separately from recovery of the slots.
++
++We restored the 20,230-parameter [mapped CPU checkpoint](https://huggingface.co/Publicus/legal-ir-autoencoder/tree/ce2fa7ffe60b0bb20783fca7ef98b017269fc7cf/releases/20261223-ipfslogic-stopping-model-438fcba5)
++at step 192 with its Adam state. Four 96-update continuations shared
++the TRAIN replay order in both directions. The replay control used
++cross-entropy alone. The focused arm added 24 positive TRAIN examples.
++For each of those cases the supported arm computed expected reward
++over three complete token paths including EOS. A scope error and a
++wrong permission earned zero. The priced arm also optimized a policy
++over four proof and clause presentations, separately for initial
++checking and reuse. It used the same proof target and inverse. The
++Lean checks charge verbose presentations and the work to obtain a
++premise on the first use. The cheapest checked presentation used
++an inline proof when cold and a reused premise when warm.
++
++None of the four continuations improved on the parent's 192/256
++complete matches on the first authored panel. A direct projection
++raised that to 232 but kept just 174/312 earlier conditionals. We
++therefore tried to narrow the effect of the weight edit before
++increasing capacity.
++
++The second experiment fitted the difference of two output rows,
++including bias, on 376 TRAIN decisions. It used a ridge coefficient
++of 0.01 and a penalty of 0.00001 on drift at 41,472 earlier TRAIN
++prefixes. We divided the change equally between the two rows and
++compared installing them everywhere with consulting them only
++at the matching forward decision. Only the 384 new cases, grouped
++as 192 pairs, were fresh for this experiment.
++
++| Complete ordered reading and inverse | Replay or priced parent | Replay or priced limited |
++| --- | ---: | ---: |
++| New authored examples | 368/384 | 384/384 |
++| First authored panel | 192/256 | 256/256 |
++| Earlier stopping examples | 396/432 | 432/432 |
++| Phrase variants | 36/36 | 36/36 |
++| Previously inspected USLM slots | 316/349 | 349/349 |
++| Earlier conditionals | 246/312 | 246/312 |
++
++Each restricted continuation corrected 149 rows without losing a
++previous match on these panels. The USLM rows include duplicate
++wordings. The frozen model with its own restricted readout reached
++380/384 on the new examples. The two continuation results tie.
++Proof pricing changed the choice of presentation, with no observed
++advantage over supervised replay on the new reading comparisons.
++
++The [checkpoint and optimizer archive](https://huggingface.co/Publicus/legal-ir-autoencoder/tree/2357abc89e3a106efcbbe66b83f6077e7ba9cffd/releases/20261226-ipfslogic-stopping-feedback-52440992) and
++[Lean inputs, proof cache and scored outputs](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/d34ed727209a45f77470e5a0b9bd099055f19f31/releases/20261226-ipfslogic-stopping-feedback-52440992) use the same
++release identifier. Offline replay from the downloaded files produced
++identical forward records, reverse inputs and reverse records for all
++16 combinations of panel and model. The reverse pass received the
++generated programs only. These grammar comparisons confer no legal
++approval. The 24 unsupported conditionals and 42 further failures
++remain in the denominator.
++
+ ## Repairing conditional programs with proof feedback
+ 
+ A model can return every slot in order and still encode the wrong duty.
+diff --git a/ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md b/ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md
+index 95a54707d65318c0ccb9c3e36ba4de013d469ec5..20aca67ff6af4172d89f45d7fa6d34de7bca4186 100644
+--- a/ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md
++++ b/ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md
+@@ -2057,6 +2057,41 @@ All 129 rejected programs with correct wording missed the scope token.
+ A separate mechanical inverse of a proposed reading cannot establish
+ whether the model kept every interpretation of the original text.
+ 
++### Replay the stopping repairs
++
++Use the [original model release](https://huggingface.co/Publicus/legal-ir-autoencoder/tree/ce2fa7ffe60b0bb20783fca7ef98b017269fc7cf/releases/20261223-ipfslogic-stopping-model-438fcba5) as `$MODEL` and the
++[repair release](https://huggingface.co/Publicus/legal-ir-autoencoder/tree/2357abc89e3a106efcbbe66b83f6077e7ba9cffd/releases/20261226-ipfslogic-stopping-feedback-52440992) as `$REPAIRS`. Both roots contain
++`stopping/`. The commands below reuse the `model` array above. Run
++`files` before downloading. Its first path is relative to `$MODEL`.
++All remaining paths are relative to `$REPAIRS` and appear in load order.
++
++```bash
++edited=("${model[@]}" --repair-dir "$REPAIRS" --stopping-repair priced-limited)
++"${edited[@]}" files
++"${edited[@]}" roundtrip --input '_ bare _Such_sums shall positive _remain_available joined until _expended'
++```
++
++The example now emits `rulerequired_conductrequired_stateavailable`.
++Both versions recover the same nine slots. Read the forward term too.
++Only the second output retains the availability interpretation. The
++independent source and Lean checks described below still apply.
++
++Select `replay`, `focused`, `supported`, `priced` or `projection` for
++an individual experiment. For the later two-row edits, choose
++`frozen`, `replay` or `priced` followed by `-dense` or `-limited`.
++Use only `mapped-192` with these choices. The dense edit affects the
++generator in both directions. The limited readout uses the two
++projected rows at a single forward decision. It preserves the parent's
++reverse model. The `checkpoint` field identifies the final file.
++For a limited readout, `repair.model_sha256` identifies the unchanged
++underlying network and `repair.files` includes the projection used
++to check the small readout. Inspect this file map by name.
++
++See the [retained inputs, proofs and predictions](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/d34ed727209a45f77470e5a0b9bd099055f19f31/releases/20261226-ipfslogic-stopping-feedback-52440992)
++for the exact experiments. They use segmented slots, a closed grammar
++and conditional proofs. No selection of the legally controlling
++reading follows from reproducing them.
++
+ ### Check an “until” program in both directions
+ 
+ `ConditionNames.lean` defines `stopping` alongside `family`. Both fit
+@@ -6859,6 +6894,19 @@ Keep the scope unchanged on resume. Use only the training split to update
+ parameters. Validation can inform development decisions. The fitting
+ window is bounded and does not claim a full evaluation or proof reward.
+ 
++When reading a fit report, check `split_evidence` for both inputs.
++A `local_declaration` is a role supplied by the file. The reader still
++checks the type, row identity, reconstruction and cross-window overlap.
++It cannot tell which source partition produced a local copy. If either
++file is local, `holdout_read` is JSON `null`, even if the filename and
++all declared digests look like a published release. Only the pinned
++`train` and `development` readers for finite, citation and negative
++pairs record `pinned_train` and `pinned_train_development` together.
++In that case the two windows are inside TRAIN and `holdout_read` is
++`false`. This evidence covers the current windows. It says nothing
++about the history of the parent weights or a previous overlay.
++`validation_used_for_gradients` describes the update itself.
++
+ The public downloader lives in
+ `logic/formalization/autoencoder/checkpoint_hub.py`. Neural inference
+ and the data grammars live in `uscode_roundtrip.py`. To add all profiles,
+diff --git a/ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py b/ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py
+index e6fcab5150385bdb85b07672170e4893e58d081e..0396af85f580f2b7e695f8107ea167693ac8f9b4 100644
+--- a/ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py
++++ b/ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py
+@@ -19207,7 +19207,13 @@ def _negative_window_row(row, split):
+ 
+ 
+ def read_paired_examples(path, profile, *, split, limit, offset=0, marked=None):
+-    """Read a bounded JSONL window, without test enrollment or label substitution."""
++    """Read windowed examples with the requested role, without authenticating arbitrary local labels."""
++    examples, _ = _read_paired_window(path, profile, split=split, limit=limit, offset=offset, marked=marked)
++    return examples
++
++
++def _read_paired_window(path, profile, *, split, limit, offset, marked=None):
++    """Return the existing row/pair tuple and the evidence from the reader that opened it."""
+     from ...optimizers.logic_theorem_optimizer import autoencoder_paired_copy as pointer
+ 
+     require(split in ("train", "validation") and type(limit) is int and 1 <= limit <= 4096,
+@@ -19250,7 +19256,10 @@ def read_paired_examples(path, profile, *, split, limit, offset=0, marked=None):
+             examples.extend(_release_pair(row,profile,marked=profile=="collection" if marked is None else marked))
+     require(rows, "no paired examples")
+     pointer.legacy._pairs(examples)
+-    return rows, examples
++    evidence = "local_declaration"
++    if compact or site:
++        evidence = "pinned_train" if split == "train" else "pinned_train_development"
++    return (rows, examples), evidence
+ 
+ 
+ def _check_paired_splits(train, validation):
+@@ -19338,10 +19347,13 @@ def train_paired_release(directory, profile, *, train_file, validation_file, out
+     """Fit a fresh overlay and replay validation without passing targets to inference."""
+     from ...optimizers.logic_theorem_optimizer import autoencoder_paired_copy_adapter as adapter
+ 
+-    train = read_paired_examples(train_file, profile, split="train", limit=train_limit, offset=train_offset)
+-    validation = read_paired_examples(validation_file, profile, split="validation",
+-                                      limit=validation_limit, offset=validation_offset)
++    train, train_evidence = _read_paired_window(
++        train_file, profile, split="train", limit=train_limit, offset=train_offset)
++    validation, validation_evidence = _read_paired_window(
++        validation_file, profile, split="validation", limit=validation_limit, offset=validation_offset)
+     _check_paired_splits(train, validation)
++    # Disjoint windows alone do not tell us where either file came from.
++    training_only = train_evidence == "pinned_train" and validation_evidence == "pinned_train_development"
+     parent = (load_paired_release(directory, profile) if feedback_arm is None else
+               load_paired_release(directory, profile, feedback_arm=feedback_arm))
+     start = parent if previous is None else adapter.load(parent, **previous, profile=profile)
+@@ -19358,7 +19370,9 @@ def train_paired_release(directory, profile, *, train_file, validation_file, out
+     after = evaluate(loaded)
+     return dict(profile=profile, overlay=child, training=loaded["training"], train_rows=len(train[0]),
+                 training_rows_sha256=sha(wire(train[0])), validation_before=before, validation_after=after,
+-                holdout_read=False, model_promoted=False, **_LIMITS)
++                split_evidence=dict(train=train_evidence, validation=validation_evidence),
++                validation_used_for_gradients=False, holdout_read=False if training_only else None,
++                model_promoted=False, **_LIMITS)
+ 
+ 
+ def _collection_frame(line):
+@@ -20059,11 +20073,16 @@ def _conditional_repair_files(method):
+ 
+ def _check_conditional_transfer(donor, edited):
+     """The frozen projection changes only five class rows and their biases."""
+-    import torch
+ 
+     expected = {"applicability", "ruleforbidden_rulerequiredOmission",
+                 "ruleforbidden_rulerequiredOmission_rulenoDuty", "rulerequired",
+                 "rulerequiredOmission_rulenoDuty"}
++    _check_output_rows(donor, edited, expected)
++
++
++def _check_output_rows(donor, edited, expected):
++    import torch
++
+     vocab = donor["config"]["vocabulary"]
+     current = edited.state_dict()
+     for key, before in donor["model"].state_dict().items():
+@@ -20114,6 +20133,130 @@ def _load_conditional_repair(directory, method, donor):
+                         training_allowed=False)
+ 
+ 
++# These experimental CPU branches share the original mapped step-192 donor.
++# File identities are for inference. The continuation policies are never run here.
++_STOPPING_DONOR_ID = "94b4f51fbc4573c1428d0997f79772cc9720a5aa4e4d862a9308e5d9d6809b02"
++_STOPPING_REPAIR_DESIGN = "86863137e87a8d2d43eb6c09ba7a5ee0d0aa7c182a6e63d5cde39abe806bc7a6"
++_STOPPING_PROOFS = "7860e4aa367cd184a5ecaa375acd65bb564629ab239563d4d9e6cfd8487c1665"
++_STOPPING_PRICES = "2fb65c82c5d2357cd53ba4e3d81e4eb855a289f94f8e2ce000fedce270a6597f"
++_STOPPING_PAIR_DESIGN = "7afc14abba8b2307b8ac70551b288dffaf85d21e9ece98958707704551b018e9"
++_STOPPING_PAIR = ("rulerequired_conductrequired", "rulerequired_conductrequired_stateavailable")
++_STOPPING_REPAIRS = {
++    "replay": dict(bytes=411667, sha256="6a5c5fad95aaf26861e432faaa6bd791351667ddf145d324dcc0b0269cecb8a2"),
++    "focused": dict(bytes=411551, sha256="51494f3d9660ecb78465d225d8afdcb31568716f05f40afcf2b9223e2a4f88f1"),
++    "supported": dict(bytes=411618, sha256="0f7f99c1c7d42a4fef0bb93bcc75acebdd6fd352690dc1b894a4c83e7845e3c7"),
++    "priced": dict(bytes=411718, sha256="f65bc880a3d5f5e5dc64c27523d64137f50c4ee3a57c3fe5057ae44a5486f935"),
++    "projection": dict(bytes=411709, sha256="781fc14acc3ad8ef49b3f818863f0065053cb65afe2609974a836abdcf20db9a"),
++    "frozen-dense": dict(bytes=411741, sha256="789119abca7d9405d701887b9578712509655cccd410a8bc2980e98e650f81fd"),
++    "frozen-limited": dict(bytes=3063, sha256="3a1ae6b938a0c605ae2303e030eb236019cd4113c213db5067367142fced8f2d"),
++    "replay-dense": dict(bytes=411592, sha256="48281f72278148cc152f7b8510db560e7f5eaca611f26b44922ac10380470081"),
++    "replay-limited": dict(bytes=3061, sha256="7a26394bbe6449e5a3cb65b2ed7e81e3501bb88b3062952ca15333e9d04e0404"),
++    "priced-dense": dict(bytes=411648, sha256="a164dfbb05eba02152fa602cdef8d48e77ac0189e4d59c0c8be5578cb1aa1c79"),
++    "priced-limited": dict(bytes=3065, sha256="f36cd50775951c8c69c150ad627b171442ca357478ea4166b7ac9986a6a55d74"),
++}
++
++
++def _stopping_repair_files(name):
++    require(name in _STOPPING_REPAIRS, "unknown stopping repair")
++    parent, _, edit = name.partition("-")
++    root = f"stopping/repair/{parent}/"
++    files = {}
++    if parent != "frozen":
++        files[root + "model.json"] = dict(_STOPPING_REPAIRS[parent])
++    if edit:
++        files[root + "dense.json"] = dict(_STOPPING_REPAIRS[parent + "-dense"])
++    if edit == "limited":
++        files[root + "limited.json"] = dict(_STOPPING_REPAIRS[name])
++    return files
++
++
++def _load_stopping_repair(directory, name, donor):
++    """Reconstruct the named branch, verifying both sides of a limited readout."""
++    import math
++    from copy import deepcopy
++    import torch
++    from ...optimizers.logic_theorem_optimizer import autoencoder_paired_copy_cuda as paired
++
++    files = _stopping_repair_files(name)
++    parent, _, edit = name.partition("-")
++    require("stopping_readout" not in donor and "cuda_inference" not in donor
++            and not donor["model"].training and paired.fb._identity(donor["model"]) == _STOPPING_DONOR_ID,
++            "stopping repair donor mismatch")
++    origin = _STOPPING_CHECKPOINTS["mapped-192"]
++    parent_sha = origin["sha256"]
++    vocab = donor["config"]["vocabulary"]
++    require(all(t in vocab for t in _STOPPING_PAIR), "missing stopping decision")
++    rows = [vocab.index(t) for t in _STOPPING_PAIR]
++
++    def read(leaf):
++        path = f"stopping/repair/{parent}/{leaf}.json"
++        return json.loads(source._snapshot_read(directory, path, files[path]))
++
++    def restore(state, base, *, projection):
++        result = dict(base, model=deepcopy(base["model"]))
++        _restore_conditional_tensors(result, dict(state, model_sha256=state["identity"]))
++        if projection:
++            _check_output_rows(base, result["model"], set(_STOPPING_PAIR))
++        return result
++
++    context = None
++    loaded = donor
++    step = 192
++    if parent != "frozen":
++        state = read("model")
++        trained = parent != "projection"
++        step += 96 if trained else 0
++        require(state["schema"] == "conditional-stopping-repair-branch/v1" and state["method"] == parent
++                and state["prior"] == parent_sha and state["design"] == _STOPPING_REPAIR_DESIGN
++                and state["checked"] == _STOPPING_PROOFS and state["rewards"] == _STOPPING_PRICES
++                and state["authority"] is False and state["split"] == "TRAIN"
++                and state["optimizer_restore"] is trained and type(state["step"]) is int
++                and state["step"] == step and type(state["additional"]) is int
++                and state["additional"] == step - 192, "stopping repair lineage mismatch")
++        context = state["context"]
++        if trained:
++            require(type(context) is list and len(context) == 2 and all(
++                type(row) is list and len(row) == 4 and all(type(v) is float and math.isfinite(v)
++                and (parent == "priced" or v == 0) for v in row) for row in context),
++                "stopping repair policy mismatch")
++        else:
++            require(context is None, "unexpected stopping projection policy")
++        loaded = restore(state, donor, projection=not trained)
++        parent_sha = _STOPPING_REPAIRS[parent]["sha256"]
++
++    if edit:
++        identity = paired.fb._identity(loaded["model"])
++
++        def check_edit(data, schema):
++            require(data["schema"] == schema and data["design"] == _STOPPING_PAIR_DESIGN
++                    and data["origin"] == parent_sha and data["parent"] == parent
++                    and data["source"] == identity and data["decision"] == list(_STOPPING_PAIR)
++                    and data["rows"] == rows and all(type(i) is int for i in data["rows"])
++                    and data["admitted"] is False and data["authority"] is False
++                    and data["optimizer_restore"] is False, "stopping edit lineage mismatch")
++
++        dense = read("dense")
++        check_edit(dense, "ipfslogic-stop-pair-projection/v1")
++        require(dense["split"] == "TRAIN" and wire(dense["context"]) == wire(context),
++                "stopping projection scope or policy mismatch")
++        projected = restore(dense, loaded, projection=True)
++        if edit == "dense":
++            loaded = projected
++        else:
++            limited = read("limited")
++            check_edit(limited, "ipfslogic-stop-pair-swap/v1")
++            head = projected["model"].output
++            wanted = torch.cat((head.weight[rows], head.bias[rows, None]), dim=1).detach()
++            require(limited["training"] is False
++                    and limited["readout"] == _STOPPING_REPAIRS[parent + "-dense"]["sha256"]
++                    and wire(limited["layers"]) == wire(wanted.tolist()) and bool(wanted.isfinite().all()),
++                    "stopping readout does not match the projected rows")
++            loaded = dict(loaded, stopping_readout=wanted)
++    return loaded, dict(method=name, step=step, origin=origin, files=files,
++                        checkpoint=_STOPPING_REPAIRS[name], model_sha256=paired.fb._identity(loaded["model"]),
++                        forward_only=edit == "limited", training_allowed=False)
++
++
+ def _conditional_frame(value, *, program, stopping=False):
+     """Check the transport envelope only. Lean owns interpretation and canonical spelling."""
+     if type(value) is not str or not 0 < len(value) <= 4096 or not value.isascii():
+@@ -20259,18 +20402,23 @@ def _conditional_cli(args):
+     kind = args.conditional_selector
+     attempts = args.conditional_attempts
+     method = args.conditional_repair
+-    require((method is None) == (args.repair_dir is None) and (
+-        method is None or (arm == "explicit" and args.action in ("files", "encode", "decode", "roundtrip")
+-                           and (kind is None or (kind == "reward" and
+-                                (args.action == "files" or attempts == 2))))),
+-        "conditional repair requires explicit CPU inference and a repair directory, optionally two reward attempts")
++    stop_method = args.stopping_repair
++    if stop_method is not None:
++        require(stopping and arm == "mapped-192" and method is None and args.repair_dir is not None
++                and kind is None and attempts is None, "stopping repair requires mapped-192 and a repair directory")
++    else:
++        require((method is None) == (args.repair_dir is None) and (
++            method is None or (arm == "explicit" and args.action in ("files", "encode", "decode", "roundtrip")
++                               and (kind is None or (kind == "reward" and
++                                    (args.action == "files" or attempts == 2))))),
++            "conditional repair requires explicit CPU inference and a repair directory, optionally two reward attempts")
+     require(attempts is None or (kind is not None and args.action == "roundtrip"),
+             "conditional attempts require a selector and roundtrip")
+     require((kind is None) == (args.selector_dir is None) and
+             (kind is None or (arm == "explicit" and args.action in ("files", "encode", "roundtrip"))),
+             "conditional selector and directory require explicit CPU source input or files")
+     permitted = {"profile", "model_dir", "conditional_arm", "stopping_model", "device", "cuda_lock_dir", "action", "input",
+-                 "conditional_selector", "selector_dir", "conditional_attempts", "conditional_repair", "repair_dir"}
++                 "conditional_selector", "selector_dir", "conditional_attempts", "conditional_repair", "stopping_repair", "repair_dir"}
+     require(args.action in ("files", "encode", "decode", "roundtrip") and args.device != "cuda"
+             and all(k in permitted or v is None or v is False for k, v in vars(args).items()),
+             "conditional inference supports CPU, one --input, and no overlays or exports")
+@@ -20278,6 +20426,8 @@ def _conditional_cli(args):
+         print(_stopping_path(arm) if stopping else _conditional_path(arm))
+         if method is not None:
+             print(*_conditional_repair_files(method), sep="\n")
++        if stop_method is not None:
++            print(*_stopping_repair_files(stop_method), sep="\n")
+         if kind is not None:
+             print(*_conditional_selector_files(kind), sep="\n")
+         return 0
+@@ -20292,7 +20442,16 @@ def _conditional_cli(args):
+     selector = _load_conditional_selector(args.selector_dir, kind, loaded) if kind is not None else None
+     if method is not None:
+         loaded, repair = _load_conditional_repair(args.repair_dir, method, loaded)
+-    if selector is None:
++    if stop_method is not None:
++        loaded, repair = _load_stopping_repair(args.repair_dir, stop_method, loaded)
++    if stop_method is not None and repair["forward_only"] and not decode:
++        from ...optimizers.logic_theorem_optimizer import autoencoder_paired_search as search
++
++        row, = search.infer_with_pair_readout(loaded, [args.input], prefix=("stopping", '"'),
++                                              choices=_STOPPING_PAIR, readout=loaded["stopping_readout"],
++                                              max_new_tokens=64)
++        result = _conditional_result(row, "encode", stopping=True)
++    elif selector is None:
+         result = _conditional_step(loaded, args.input, "decode" if decode else "encode", stopping=stopping)
+     elif attempts is not None:
+         result = _conditional_proposals(loaded, args.input, selector, attempts)
+@@ -20301,6 +20460,9 @@ def _conditional_cli(args):
+     checkpoint = (_STOPPING_CHECKPOINTS if stopping else _CONDITIONAL_CHECKPOINTS)[arm]
+     if stopping:
+         result["requires_lean_check"] = True
++    if stop_method is not None:
++        result["repair"] = repair
++        checkpoint = repair["checkpoint"]
+     if method is not None:
+         result["repair"] = dict(repair, selector_on_original=selector is not None)
+         checkpoint = repair["checkpoint"]
+@@ -20345,7 +20507,9 @@ def _paired_cli(argv=None):
+                         help="roundtrip only. Emit ordered conditional proposal pairs for Lean family-select")
+     parser.add_argument("--conditional-repair", choices=tuple(_CONDITIONAL_REPAIRS),
+                         help="replay a frozen continuation or five-row edit from the explicit arm")
+-    parser.add_argument("--repair-dir", type=Path, help="separate root containing repairs/")
++    parser.add_argument("--stopping-repair", choices=tuple(_STOPPING_REPAIRS),
++                        help="replay a mapped-192 continuation or two-row edit on CPU")
++    parser.add_argument("--repair-dir", type=Path, help="separate root containing repairs/ or stopping/repair/")
+     parser.add_argument("--conditional-selector", choices=_CONDITIONAL_SELECTORS,
+                         help="experimental two-slot transfer for the explicit conditional arm")
+     parser.add_argument("--selector-dir", type=Path, help="separate root of the conditional policy release")
+@@ -20436,8 +20600,8 @@ def _paired_cli(argv=None):
+                 "choose a stopping model exactly for --profile stopping")
+         if profile in ("conditional", "stopping"):
+             return _conditional_cli(args)
+-        require(args.conditional_repair is None and args.repair_dir is None,
+-                "conditional repair options require the conditional profile")
++        require(args.conditional_repair is None and args.stopping_repair is None and args.repair_dir is None,
++                "conditional repair or stopping repair options require their corresponding profile")
+         require(args.conditional_selector is None and args.selector_dir is None and args.conditional_attempts is None,
+                 "selector options require the conditional profile")
+         require((args.overlay is None) == (args.overlay_sha256 is None), "supply both overlay and SHA256")
+diff --git a/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_paired_search.py b/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_paired_search.py
+index c6928b12782c729dafcce3142b2e5f1a87e4a30d..e0ef3d486bc5d5c9a5cf29f768ff4d6b77b79cec 100644
+--- a/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_paired_search.py
++++ b/ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_paired_search.py
+@@ -544,6 +544,79 @@ def infer_paired_copy_batch(loaded, sources, direction, *, max_new_tokens):
+     return rows
+ 
+ 
++def infer_with_pair_readout(loaded, sources, *, prefix, choices, readout, max_new_tokens):
++    """Reorder two generator probabilities once, after a freely emitted prefix.
++
++    This CPU view is private to one call. It never edits the donor or installs
++    hooks on it. The scalar close-decision check replays the same rule from BOS.
++    No copy mass, other tokens, or reverse trajectories may be edited.
++    """
++    import torch
++
++    check, net = shared._require, loaded["model"]
++    vocab = loaded["config"]["vocabulary"]
++    check(loaded.get("cuda_inference") is None and not net.training
++          and all(t.device.type == "cpu" for t in net.state_dict().values()),
++          "expected a CPU evaluation model")
++    check(type(prefix) in (list, tuple) and 1 <= len(prefix) <= shared.MAX_TOKENS - 2
++          and type(choices) in (list, tuple) and len(choices) == 2
++          and all(type(t) is str and t in vocab and t not in shared.SPECIAL
++                  for t in (*prefix, *choices)) and choices[0] != choices[1],
++          "expected a bounded vocabulary prefix and two distinct generator tokens")
++    check(isinstance(readout, torch.Tensor) and readout.device.type == "cpu"
++          and readout.dtype == net.output.weight.dtype and readout.layout == torch.strided
++          and readout.shape == (2, net.output.in_features + 1), "invalid paired readout")
++    layer = readout.detach().clone()
++    check(bool(layer.isfinite().all()), "nonfinite paired readout")
++    required = (1, *(vocab.index(t) for t in prefix))
++    a, b = (vocab.index(t) for t in choices)
++
++    class View:
++        def eval(self):
++            return self
++
++        def encode(self, ids, lengths):
++            self.step = 0
++            self.matches = torch.ones(len(ids), dtype=torch.bool)
++            return net.encode(ids, lengths)
++
++        def decode(self, ids, hidden, encoded, mask, copied, width, **options):
++            outputs = net.decode(ids, hidden, encoded, mask, copied, width, **options)
++            if self.step >= len(required):
++                return outputs
++            self.matches &= ids[:, 0] == required[self.step]
++            self.step += 1
++            if self.step < len(required) or not bool(self.matches.any()):
++                return outputs
++            p, hidden, generated, copy, attention, gate = outputs
++            winner = p[:, 0].argmax(-1)
++            active = self.matches & ((winner == a) | (winner == b))
++            if not bool(active.any()):
++                return outputs
++            check(bool((copy[active, 0][:, [a, b]] == 0).all()), "paired readout would edit a copy")
++            # At one GRU step the last hidden state is the output used by the generator.
++            check(ids.shape[1] == hidden.shape[0] == 1, "expected a single-step paired decoder")
++            features = torch.cat((hidden[0], torch.bmm(attention, encoded)[:, 0]), dim=-1)
++            scores = torch.nn.functional.linear(features, layer[:, :-1], layer[:, -1])
++            check(bool(scores.isfinite().all()), "nonfinite paired decision")
++            left, right = scores.unbind(1)
++            swap = (active & (p[:, 0, a] != p[:, 0, b])
++                    & (((winner == a) & (right > left)) | ((winner == b) & (left > right))))
++            if not bool(swap.any()):
++                return outputs
++            new_p, new_gen = p.clone(), generated.clone()
++            for old, new in ((p, new_p), (generated, new_gen)):
++                new[swap, 0, a] = old[swap, 0, b]
++                new[swap, 0, b] = old[swap, 0, a]
++            check(torch.equal(new_p, new_gen + copy)
++                  and torch.equal(new_p[swap, 0].argmax(-1), a + b - winner[swap]),
++                  "ambiguous paired decision")
++            return new_p, hidden, new_gen, copy, attention, gate
++
++    return infer_paired_copy_batch(dict(loaded, model=View()), sources, "encode",
++                                   max_new_tokens=max_new_tokens)
++
++
+ def _slot_features(value):
+     """Lexical features of a delimited source slot in the fixed two-slot policy."""
+     shared._require(type(value) is str and 2 <= len(value) <= 4096 and value.startswith("_")
+diff --git a/tests/unit/logic/autoformal/test_uscode_roundtrip.py b/tests/unit/logic/autoformal/test_uscode_roundtrip.py
+index fd9733ff2eba25c5beaa35074ec710ed6a5d4ca0..7ee41b06c4422c7ddaddf8ca3b0ece43cfeed7e7 100644
+--- a/tests/unit/logic/autoformal/test_uscode_roundtrip.py
++++ b/tests/unit/logic/autoformal/test_uscode_roundtrip.py
+@@ -1401,6 +1401,84 @@ def test_group_replay_retains_skips_and_refusals_in_order(monkeypatch):
+             list(p.predict_published_groups(None,state,"list",strata=strata))
+ 
+ 
++def test_local_fit_does_not_certify_unobserved_holdout_exclusion(tmp_path, monkeypatch, capsys):
++    import json
++    pytest.importorskip("torch")
++
++    train = _hub_ground()
++    valid = _hub_ground(text="The Board may retain the minutes.", split="validation", name="y")
++    # A declaration is all a local row has, even if presented under a release-like filename.
++    root = tmp_path / "pairs"
++    root.mkdir()
++    train_file = root / "train.jsonl"
++    validation_file = root / "development.jsonl"
++    train_file.write_bytes(p.wire(train))
++    validation_file.write_bytes(p.wire(valid))
++    desc = pointer.train_paired_copy(
++        p._release_pair(train, "ground"), p._release_pair(valid, "ground"),
++        output_dir=tmp_path / "parent", epochs=1, embedding_dim=8, hidden_size=8, max_seconds=20,
++    )
++    monkeypatch.setattr(p, "load_paired_release", lambda root, profile: dict(pointer.load_paired_copy(desc), profile=profile))
++    output = tmp_path / "overlay.json"
++    opts = ["--model-dir", str(tmp_path), "--profile", "ground", "--device", "cpu", "fit",
++            "--train", str(train_file), "--validation", str(validation_file), "--output", str(output)]
++    assert p._paired_cli(opts) == 0
++    report = json.loads(capsys.readouterr().out)
++    assert report["training"]["steps"] == 1 and report["overlay"]["sha256"] == p.file_sha(output)
++    assert report["holdout_read"] is None
++    assert report["split_evidence"] == {"train": "local_declaration", "validation": "local_declaration"}
++    assert report["validation_used_for_gradients"] is False and not report["model_promoted"]
++
++
++@pytest.mark.parametrize("local", [None, "train", "validation"])
++def test_paired_fit_reports_only_pinned_split_evidence(tmp_path, monkeypatch, local):
++    from ipfs_datasets_py.logic.formalization.autoencoder import checkpoint_hub as hub
++    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_paired_copy_adapter as adapter
++
++    files, sites, entries = {}, {}, {}
++    for role, text in (("train", "There may not be a hearing."), ("validation", "There shall be a review.")):
++        label = "train" if role == "train" else "development"
++        row = dict(id="usc01.xml:" + label, wording=text, normalized=text, term=p.finite_rule(text),
++                   site=dict(id=label), split="train", parents=[dict(result="unique_literal")], member="usc01.xml")
++        sites[label] = row
++        record = dict(row, cluster=label)
++        if role == local:
++            row = dict(profile="finite", split=role, id=row["id"], cluster=label, text=text, lean=row["term"],
++                       reconstruction=text, reading=None, source_member=row["member"],
++                       record_sha256=p.sha(p.wire(record)), cohort_sha256=hub._FINITE_PAIRS)
++            path = tmp_path / "unverified" / "pairs" / (label + ".jsonl")
++        else:
++            path = tmp_path / hub._FINITE_BASE / "pairs" / (label + ".jsonl")
++            row = record
++        path.parent.mkdir(parents=True, exist_ok=True)
++        raw = p.wire(row)
++        path.write_bytes(raw)
++        files[role] = path
++        entries[label] = dict(sha256=p.sha(raw), rows=1, bytes=len(raw))
++    # Model only the published manifest, source resolver and numerical calls.
++    manifest = dict(cohort="fixture", training_only=True, meaning_selected=False, profile="finite", files=entries)
++    monkeypatch.setattr(hub, "_finite_manifest", lambda *a: manifest)
++    monkeypatch.setattr(hub, "_finite_index", lambda root: dict(cohort="fixture"))
++    monkeypatch.setattr(p, "_scope_pair_record", lambda site, finite: sites[site["id"]])
++    monkeypatch.setattr(p, "load_paired_release", lambda *a: {})
++    monkeypatch.setattr(p, "score_paired", lambda *a: {})
++    monkeypatch.setattr(adapter, "fit", lambda *a, **kw: {})
++    monkeypatch.setattr(adapter, "load", lambda *a, **kw: dict(training={}))
++    def fit():
++        return p.train_paired_release(tmp_path, "finite", train_file=files["train"],
++                                      validation_file=files["validation"], output=tmp_path / "child")
++    report = fit()
++    assert report["holdout_read"] is (False if local is None else None)
++    assert report["split_evidence"] == {
++        "train": "local_declaration" if local == "train" else "pinned_train",
++        "validation": "local_declaration" if local == "validation" else "pinned_train_development",
++    }
++    pinned = files["train" if local == "validation" else "validation"]
++    pinned.write_bytes(pinned.read_bytes() * 2)
++    with pytest.raises(ValueError):
++        fit()
++
++
+ def test_paired_table_slices_and_partition_checks(tmp_path):
+     a = _hub_ground()
+     b = _hub_ground(text="The Board may retain the minutes.", name="y")
+@@ -5794,6 +5872,205 @@ def _stopping_options(path):
+     return ["--model-dir", str(path), "--profile", "stopping", "--stopping-model", "mapped-192"]
+ 
+ 
++_STOP_BRANCHES = ("replay", "focused", "supported", "priced", "projection")
++_STOP_ARMS = (*_STOP_BRANCHES, *(a + "-" + b for a in ("frozen", "replay", "priced")
++                                for b in ("dense", "limited")))
++
++
++@pytest.mark.parametrize("name", _STOP_ARMS)
++def test_stopping_repair_lists_the_exact_ordered_inputs(tmp_path, capsys, monkeypatch, name):
++    monkeypatch.setattr(p.source, "_snapshot_read", lambda *a: pytest.fail("opened a checkpoint"))
++    args = _stopping_options(tmp_path) + ["--stopping-repair", name, "--repair-dir", "elsewhere", "files"]
++    assert p._paired_cli(args) == 0
++    base, _, edit = name.partition("-")
++    expected = ["stopping/mapped/192/model.json"]
++    if base != "frozen":
++        expected.append(f"stopping/repair/{base}/model.json")
++    if edit:
++        expected.append(f"stopping/repair/{base}/dense.json")
++    if edit == "limited":
++        expected.append(f"stopping/repair/{base}/limited.json")
++    assert capsys.readouterr().out.splitlines() == expected
++    assert set(_STOP_ARMS) == set(p._STOPPING_REPAIRS)
++    assert len({v["sha256"] for v in p._STOPPING_REPAIRS.values()}) == len(_STOP_ARMS)
++
++
++@pytest.mark.parametrize("bad", ["plain", "step", "cuda", "conditional", "other", "no-dir", "both",
++                                "selector", "attempts", "fit"])
++def test_stopping_repair_refuses_mixed_recipes_before_open(tmp_path, capsys, monkeypatch, bad):
++    monkeypatch.setattr(p.source, "_snapshot_read", lambda *a: pytest.fail("opened a checkpoint"))
++    args = _stopping_options(tmp_path)
++    if bad in ("plain", "step"):
++        args[-1] = "plain-192" if bad == "plain" else "mapped-96"
++    if bad == "conditional":
++        args[3:] = ["conditional", "--conditional-arm", "explicit"]
++    if bad == "other":
++        args[3:] = ["negative"]
++    args += ["--stopping-repair", "frozen-limited"]
++    if bad != "no-dir":
++        args += ["--repair-dir", str(tmp_path)]
++    args += {"both": ["--conditional-repair", "focused"], "cuda": ["--device", "cuda"],
++             "selector": ["--conditional-selector", "reward", "--selector-dir", str(tmp_path)],
++             "attempts": ["--conditional-attempts", "2"]}.get(bad, [])
++    with pytest.raises(SystemExit) as exc:
++        p._paired_cli(args + (["retrain", "--output", "unused"] if bad == "fit" else ["files"]))
++    assert exc.value.code == 2 and "unrecognized arguments" not in capsys.readouterr().err
++
++
++def _stopping_fixture(tmp_path, monkeypatch, name, fault=""):
++    from copy import deepcopy
++    torch = pytest.importorskip("torch")
++    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_paired_copy_cuda as paired
++
++    settings = dict(initial_seed=1729, hidden_size=32, embedding_dim=32, copy_dropout=0.2,
++                    alignment_objective={"alignment_weight": 0.1, "coverage_weight": 0.05})
++    labels = ["rulerequired_conductrequired", "rulerequired_conductrequired_stateavailable"]
++    vocab = [*pointer.SPECIAL, '"', "_fixed", *labels, "stopping"]
++    donor = paired._from_vocabulary(torch, vocab, settings)
++    donor["model"].eval()
++    net = deepcopy(donor["model"])
++    initial = paired.fb._identity(net)
++    monkeypatch.setattr(p, "_STOPPING_DONOR_ID", initial)
++    base, _, edit = name.partition("-")
++    origin = p._STOPPING_CHECKPOINTS["mapped-192"]["sha256"]
++    rows = [vocab.index(x) for x in labels]
++
++    def store(key, leaf, state):
++        path = tmp_path / "stopping" / "repair" / base / leaf
++        path.parent.mkdir(parents=True, exist_ok=True)
++        raw = p.wire(state)
++        path.write_bytes(raw)
++        monkeypatch.setitem(p._STOPPING_REPAIRS, key, dict(bytes=len(raw), sha256=p.sha(raw)))
++        return p.sha(raw)
++
++    def shift():
++        with torch.no_grad():
++            net.output.weight[rows, 0] += 1
++            net.output.bias[rows] -= 0.5
++            if fault == "other-row":
++                net.output.weight[-1, 1] += 1
++            if fault == "trunk":
++                net.encoder.weight_ih_l0[0, 1] += 0.25
++
++    def state():
++        return dict(model_config=donor["config"], identity=paired.fb._identity(net),
++                    weights=paired.fb._weights(net), split="TRAIN")
++
++    context = None
++    if base != "frozen":
++        transfer = base == "projection"
++        if transfer:
++            shift()
++        else:
++            context = [[0.0] * 4 for _ in range(2)]
++            if base == "priced":
++                context[0][0] = 1.0
++            with torch.no_grad():
++                net.embedding.weight[1, 0] += 1
++        branch = dict(state(), schema="conditional-stopping-repair-branch/v1", method=base, prior=origin,
++                      checked=p._STOPPING_PROOFS, rewards=p._STOPPING_PRICES, design=p._STOPPING_REPAIR_DESIGN,
++                      authority=False, optimizer_restore=not transfer, additional=0 if transfer else 96,
++                      step=192 if transfer else 288, context=context)
++        if fault == "policy":
++            branch["context"][0][1] = 1.0
++        branch.update({"parent": dict(prior="a" * 64), "arm": dict(method="supported"),
++                       "proofs": dict(checked="b" * 64), "prices": dict(rewards=None),
++                       "step": dict(step=192), "scope": dict(split="TEST"),
++                       "approval": dict(authority=0), "updates": dict(additional=False),
++                       "optimizer": dict(optimizer_restore=False)}.get(fault, {}))
++        origin = store(base, "model.json", branch)
++    parent = paired.fb._identity(net)
++    if not edit:
++        return donor, parent
++    shared = dict(parent=base, origin=origin, decision=labels, rows=rows, admitted=False, authority=False,
++                  design=p._STOPPING_PAIR_DESIGN, source=parent, optimizer_restore=False)
++    shift()
++    dense = dict(state(), **shared, schema="ipfslogic-stop-pair-projection/v1", context=context)
++    dense.update({"dense-parent": dict(origin="c" * 64), "dense-source": dict(source="d" * 64),
++                  "dense-rows": dict(rows=rows[::-1]), "dense-context": dict(context=None),
++                  "dense-design": dict(design="e" * 64), "dense-split": dict(split="development")}.get(fault, {}))
++    readout = store(base + "-dense", "dense.json", dense)
++    if edit == "dense":
++        return donor, paired.fb._identity(net)
++    output = net.output
++    layers = torch.cat((output.weight[rows], output.bias[rows, None]), dim=1).tolist()
++    limited = dict(shared, schema="ipfslogic-stop-pair-swap/v1", training=False, readout=readout, layers=layers)
++    if fault == "layer":
++        layers[1][0] += 0.5
++    limited.update({"pair": dict(decision=labels[::-1]), "train": dict(training=True),
++                    "readout": dict(readout="f" * 64), "admission": dict(admitted=True),
++                    "chain": dict(source=initial)}.get(fault, {}))
++    store(name, "limited.json", limited)
++    return donor, parent
++
++
++@pytest.mark.parametrize("name", _STOP_ARMS)
++def test_stopping_repair_restores_its_branch_without_editing_donor(tmp_path, monkeypatch, name):
++    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_paired_copy_cuda as paired
++
++    donor, expected = _stopping_fixture(tmp_path, monkeypatch, name)
++    original = paired.fb._identity(donor["model"])
++    loaded, info = p._load_stopping_repair(tmp_path, name, donor)
++    assert paired.fb._identity(donor["model"]) == original
++    assert paired.fb._identity(loaded["model"]) == info["model_sha256"] == expected
++    assert info["checkpoint"] == p._STOPPING_REPAIRS[name]
++    assert info["method"] == name and info["training_allowed"] is False
++    assert ("stopping_readout" in loaded) == name.endswith("-limited")
++    if name != "frozen-limited":
++        with pytest.raises(ValueError, match="donor"):
++            p._load_stopping_repair(tmp_path, name, loaded)
++    final = tmp_path / list(info["files"])[-1]
++    final.write_bytes(b" " + final.read_bytes()[1:])
++    with pytest.raises(ValueError, match="SHA256"):
++        p._load_stopping_repair(tmp_path, name, donor)
++
++
++@pytest.mark.parametrize("fault", ["parent", "arm", "proofs", "prices", "step", "scope", "approval",
++                                  "updates", "optimizer", "policy", "other-row", "trunk", "dense-parent",
++                                  "dense-source", "dense-rows", "dense-context", "dense-design", "dense-split",
++                                  "pair", "train", "readout", "admission", "chain", "layer"])
++def test_stopping_repair_refuses_resealed_branch_and_readout(tmp_path, monkeypatch, fault):
++    name = "replay-limited"
++    donor, _ = _stopping_fixture(tmp_path, monkeypatch, name, fault)
++    with pytest.raises(ValueError):
++        p._load_stopping_repair(tmp_path, name, donor)
++
++
++def test_stopping_repair_forward_only_receives_sources_and_reverse_only_receives_predictions(
++        tmp_path, monkeypatch, capsys):
++    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_paired_search as search
++
++    name = "priced-limited"
++    donor, expected = _stopping_fixture(tmp_path, monkeypatch, name)
++    monkeypatch.setattr(p, "_load_stopping", lambda *a: donor)
++    predicted = _STOP_TERM.replace("_stateavailable", "")
++    calls = []
++
++    def generated(text):
++        return [dict(tokens=text.split(), status="generated", ended=True, teacher_forcing=False, target_access=False)]
++
++    def edited(model, sources, *, prefix, choices, readout, max_new_tokens):
++        assert sources == [_STOP_INPUT] and prefix == ("stopping", '"') and max_new_tokens == 64
++        assert tuple(choices) == p._STOPPING_PAIR and readout.shape == (2, 65)
++        calls.append(("encode", model["model"]))
++        return generated(predicted)
++
++    def plain(model, sources, direction, *, max_new_tokens):
++        assert sources == [predicted] and direction == "decode" and max_new_tokens == 64
++        calls.append((direction, model["model"]))
++        return generated(_STOP_INPUT)
++
++    monkeypatch.setattr(search, "infer_with_pair_readout", edited)
++    monkeypatch.setattr(search, "infer_paired_copy_batch", plain)
++    args = _stopping_options(tmp_path) + ["--stopping-repair", name, "--repair-dir", str(tmp_path)]
++    assert p._paired_cli(args + ["roundtrip", "--input", _STOP_INPUT]) == 0
++    result = p.json.loads(capsys.readouterr().out)
++    assert result["slots_exact"] and result["value"] == predicted != _STOP_TERM
++    assert result["requires_lean_check"] and result["repair"]["model_sha256"] == expected
++    assert not result["proof_authority"] and not result["training_allowed"] and not result["meaning_selected"]
++    assert [d for d, _ in calls] == ["encode", "decode"] and calls[0][1] is calls[1][1]
++
++
+ @pytest.mark.parametrize("arm", ["mapped", "plain"])
+ @pytest.mark.parametrize("step", [0, 96, 192])
+ def test_stopping_cli_pins_one_snapshot_and_never_opens_it_for_files(tmp_path, capsys, arm, step):
+diff --git a/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_paired_copy.py b/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_paired_copy.py
+index ba30aa72588f10df7a7987ad5b53841ef5b826f5..46eb695ad4d3bd25177d35c7c448869cea38d49b 100644
+--- a/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_paired_copy.py
++++ b/tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_paired_copy.py
+@@ -461,3 +461,89 @@ def test_slot_transfer_refuses_invalid_routes_before_generation(monkeypatch, fai
+         positions = {"duplicate": (0, 0), "outside": (0, 2)}.get(failure, (0, 1))
+         search.infer_with_slot_transfer(loaded, "_a _b", positions=positions, shifts=shifts,
+                                         choice=True if failure == "boolean" else 3, max_new_tokens=8)
++
++
++def _two_row_readout(torch, *, tight=False):
++    loaded = _tiny_transfer_net(torch)
++    model = loaded["model"]
++    with torch.no_grad():
++        for weight in model.parameters():
++            weight.zero_()
++        model.copy_gate.bias.fill_(10)
++        model.output.bias[-3] = 5
++        model.output.bias[-2] = 4.99998 if tight else 1
++    layer = torch.zeros(2, model.output.in_features + 1)
++    layer[1, -1] = 7
++    return loaded, dict(prefix=("_anchor", "_anchor"), choices=("_anchor", "_other"),
++                        readout=layer, max_new_tokens=5)
++
++
++@pytest.mark.parametrize("tight", [False, True])
++def test_pair_readout_changes_only_one_step_and_survives_scalar_recheck(tight):
++    torch = pytest.importorskip("torch")
++    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_paired_search as search
++
++    loaded, settings = _two_row_readout(torch, tight=tight)
++    model = loaded["model"]
++    saved = {k: v.clone() for k, v in model.state_dict().items()}
++    sources = ["_unseen", "_else _fixed"]
++    def unmodified():
++        return search.infer_paired_copy_batch(loaded, sources, "encode", max_new_tokens=5)
++    baseline = unmodified()
++    assert all(r["tokens"] == ["_anchor"] * 5 for r in baseline)
++    rows = search.infer_with_pair_readout(loaded, sources, **settings)
++    for row in rows:
++        assert row["tokens"] == ["_anchor", "_anchor", "_other", "_anchor", "_anchor"]
++        assert row["scalar_recheck"] is tight and row["scalar_changed"] is False
++        assert row["teacher_forcing"] is row["target_access"] is row["ended"] is False
++    assert unmodified() == baseline
++    assert all(torch.equal(v, saved[k]) for k, v in model.state_dict().items())
++
++
++@pytest.mark.parametrize("case", ["prefix", "outsider", "tied_layer", "short"])
++def test_pair_readout_cannot_supply_an_unselected_token(case):
++    torch = pytest.importorskip("torch")
++    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_paired_search as search
++
++    loaded, settings = _two_row_readout(torch)
++    if case == "prefix":
++        settings["prefix"] = ("_anchor", "_other")
++    if case == "outsider":
++        settings["choices"] = ("_other", "_fixed")
++    if case == "tied_layer":
++        settings["readout"].zero_()
++    if case == "short":
++        settings["max_new_tokens"] = 2
++    sources = ["_new"]
++    plain = search.infer_paired_copy_batch(loaded, sources, "encode", max_new_tokens=settings["max_new_tokens"])
++    assert search.infer_with_pair_readout(loaded, sources, **settings) == plain
++
++
++@pytest.mark.parametrize("case", ["duplicate", "missing", "reserved", "unbounded", "copy", "shape",
++                                  "nonfinite", "dtype", "training", "cuda"])
++def test_pair_readout_requires_distinct_known_scores_and_no_copy_mass(case):
++    torch = pytest.importorskip("torch")
++    from ipfs_datasets_py.optimizers.logic_theorem_optimizer import autoencoder_paired_search as search
++
++    loaded, settings = _two_row_readout(torch)
++    text = "_anchor" if case == "copy" else "_new"
++    if case == "duplicate":
++        settings["choices"] = ("_anchor", "_anchor")
++    if case == "missing":
++        settings["choices"] = ("_other", "_new")
++    if case == "reserved":
++        settings["prefix"] = ("_anchor", copy.SPECIAL[2])
++    if case == "unbounded":
++        settings["prefix"] = ("_anchor",) * copy.MAX_TOKENS
++    if case == "shape":
++        settings["readout"] = settings["readout"][:, :-1]
++    if case == "nonfinite":
++        settings["readout"][0, 0] = float("nan")
++    if case == "dtype":
++        settings["readout"] = settings["readout"].double()
++    if case == "training":
++        loaded["model"].train()
++    if case == "cuda":
++        loaded["cuda_inference"] = object()
++    with pytest.raises(ValueError):
++        search.infer_with_pair_readout(loaded, [text], **settings)

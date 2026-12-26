@@ -1,0 +1,721 @@
+{
+  "accepted_legal_readings": 0,
+  "production": false,
+  "provision_draft": "8d53a42db88c696e4017e8eb61f72201e00151c4",
+  "release": "20261226-uscode-constitution-translation-drafts-v1",
+  "repository": "https://github.com/endomorphosis/ipfs_datasets_py",
+  "schema": "legalir-source-drafts/v1",
+  "scope": "Historical source recovery only. Each variant is relative to its own public base.",
+  "series": [
+    {
+      "base": "6dc3e832f48cae1b68236b3e814757a8db123a5b",
+      "delta": "changes/kernel-verifier.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 399007,
+            "git": "3c57dbd6bdae92bd403875adb4999c36e7c26ae6",
+            "sha256": "b93d0cdf22f928f6ec14d7f8990def080bf17fda98ebf798855be26d9e635207"
+          },
+          "before": {
+            "bytes": 397519,
+            "git": "e8c174e9c48c7ef7ebe8bec5bb2cef181a06e517",
+            "sha256": "edd496cbf68fd82f9d59da67b7da94fc867f9d1eeef82915126597f5792172d8"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md"
+        },
+        {
+          "after": {
+            "bytes": 2429156,
+            "git": "5ef8db5f3a327da1e77c3b00ad479aa0f48f52a0",
+            "sha256": "1b88fd29d75830090755a0dfc3468ceb381318ba6ddc1aa98aa38e67c3a20a8b"
+          },
+          "before": {
+            "bytes": 2428538,
+            "git": "875b1fed79ed3f5d2a74d39b69db209d71a9706c",
+            "sha256": "1535591315999ccd3041036def2a657378c037426f834e20bd4c23fa00546024"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+        },
+        {
+          "after": {
+            "bytes": 55059,
+            "git": "efb0302d35467499362f2929ea81c13128b8f5e0",
+            "sha256": "dcbd18a462b97d1c64d00d023966a2a0a1bd6c2b5e692fbe7fcd1bc9a280b750"
+          },
+          "before": {
+            "bytes": 51647,
+            "git": "8439c259fded7d02ebe0b63224ea2fe9b6f1c924",
+            "sha256": "556679f70d65bfc570e18d226bdc49e3f3656de76ba1dd31ed4e2f94c09aa3d9"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/integration/reasoning/hammer.py"
+        },
+        {
+          "after": {
+            "bytes": 13681,
+            "git": "cbaf0749304a95e333651b41e142f75e0dc6d5d2",
+            "sha256": "7aaa2338238cef965d1dde0da16980424e590761b45dd7e286f3fd9db0a3dbaa"
+          },
+          "before": {
+            "bytes": 2932,
+            "git": "e01200f610e842b2a6c51de772f0e75e0443279c",
+            "sha256": "85a646fd3040bb8245d35433df4db87c0b31695007039104485b2dde68be96c9"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/integration/test_bound_lean_kernel_verifier.py"
+        }
+      ],
+      "id": "kernel-verifier",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 28376,
+        "sha256": "46e9d1894be2bc02e61ff473f0d61686c4561ccd377434cf94147ea5d2a94e18"
+      }
+    },
+    {
+      "base": "418cd497d9ac82b9147104eae9a5246d37ac19fc",
+      "delta": "changes/independent-provision.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 932647,
+            "git": "00e9cb0e69fb6b418464eb1868f1532885d2c9ed",
+            "sha256": "b9f3bb21f4e4dcacab7657eb9f8db02cc342e5267b3d420906f035b277521e7a"
+          },
+          "before": {
+            "bytes": 930935,
+            "git": "20aca67ff6af4172d89f45d7fa6d34de7bca4186",
+            "sha256": "06f851f3ed23f576b1a08e3d7b7185fcf76b0721f7cf51fac5c119fce241cbba"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md"
+        },
+        {
+          "after": {
+            "bytes": 15097,
+            "git": "5b7640c53a6fe25ecad3be54fb6382bf4e953f57",
+            "sha256": "b684eba44febde2800b4e598e5a87731f15a40b6d1a23f6b1c0cc94ef87dde3e"
+          },
+          "before": {
+            "bytes": 10288,
+            "git": "ca3bed90d1bd8fd14f941daba7fc477cd2f4a6f0",
+            "sha256": "fe5277393ad82b756cc381984c4ed6f4adf3dafbed11e24cd702efddc4dd06a6"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/IPFSLogic/ProvisionProse.lean"
+        },
+        {
+          "after": {
+            "bytes": 8271,
+            "git": "549125ea667b8e87aa1b54a493a0dba10e7839a9",
+            "sha256": "d9413fc27d90a84ee129ae06bcabcf4f01bcae4491d5a87a591cd59d8c8c8b88"
+          },
+          "before": {
+            "bytes": 5537,
+            "git": "25993e8a33dac7faa34aa516e350450d15800b43",
+            "sha256": "87e8f2c5ee8f5cf03c258c76a46832076819271102496d7b915a9566fa380e22"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/IPFSLogic/ProvisionTape.lean"
+        },
+        {
+          "after": {
+            "bytes": 404107,
+            "git": "4a577b1bc597ccb68bbf1e74e6f294958b54af7d",
+            "sha256": "31529c2d5e07563910a18d8b9a84cfcb4f77464a5452bd03f6b82987e54cc9dc"
+          },
+          "before": {
+            "bytes": 403510,
+            "git": "c119cbbd1ecc71d41746486e16eadb6e856eb328",
+            "sha256": "181fc40f0a3d185f213d351d8105a1fc981478f83699b3d705caa23b128fc2cb"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/Tests/Axioms.lean"
+        },
+        {
+          "after": {
+            "bytes": 970,
+            "git": "f3e3f76df5e881f2721a90d3a984e5d3b9c2d60e",
+            "sha256": "111477666d2037ed9d971f4a96d534e5069620413ec089df93c211f245719d04"
+          },
+          "before": {
+            "bytes": 940,
+            "git": "0200828a202da06ba237fd93b586032f3eb3eecc",
+            "sha256": "365257dc79a884ac7269df2e1e89f9bcb8ac3164c37e95d665a8b14e36bbfb56"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/Tools/ReadProvisionProse.lean"
+        },
+        {
+          "after": {
+            "bytes": 289276,
+            "git": "f1304e0bb70eebe00fde5db1aecb4ec228aea3de",
+            "sha256": "ed30ea35ffcd7ffd03c754f9e9051cc3b562ecb44850da084d49d14dc9bbe4df"
+          },
+          "before": {
+            "bytes": 289276,
+            "git": "2ba41715f5720f49bc133a2d1939f120d54d546b",
+            "sha256": "e2b232d79cf48b174f12538ccda145ade7c73bda58eb2a09f82207c1c4893f9f"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/legal_source_family_lake.py"
+        },
+        {
+          "after": {
+            "bytes": 395265,
+            "git": "d75ccd9b584b9637f5bd62eb679184de72cb6459",
+            "sha256": "44f82308c5e84a484a29072180d21c25ad5ec6baafde854ae701ec5d841b9cd0"
+          },
+          "before": {
+            "bytes": 394732,
+            "git": "3578a6cb36ef1717900b378491c1d4298c49467c",
+            "sha256": "5ec773e08f49f8a15213351a1f9563675235457fdbb303a3f608e94f2c198596"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/autoformal/test_legal_source_family_lake.py"
+        }
+      ],
+      "id": "independent-provision",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 20169,
+        "sha256": "daf2c8db00201de13c31391b0e9027360f8b1b5151c524eede5a1b06fd48c9d7"
+      }
+    },
+    {
+      "base": "5f5e92f47385d4d0cc93351b2702c3002264fc86",
+      "delta": "changes/review-roles.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 384812,
+            "git": "1d72c66a5cadcde00e0c3a8bd38cacdc520cbba4",
+            "sha256": "b6bd3ebb0864af57631195224ede00431945640a3794f5b3c5605f04fd5e27eb"
+          },
+          "before": {
+            "bytes": 384531,
+            "git": "3d529da1321b617a873a94da717112582131195a",
+            "sha256": "6f411d23c23924d5ede0902ff92196abdeb8471c2518e5bd91214eaa3ecce4ec"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/autoformal/test_legal_source_family_lake.py"
+        }
+      ],
+      "id": "review-roles",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 1739,
+        "sha256": "6fbc2f78082ec995e4a67b92082fc04c6e905868fcafe6520695acf3b5fe6794"
+      }
+    },
+    {
+      "base": "5f5e92f47385d4d0cc93351b2702c3002264fc86",
+      "delta": "changes/earlier-stopping-guide.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 910885,
+            "git": "e02e82726c472fcfb74f53b877695904580c6328",
+            "sha256": "d5c2e4773f9f9c42affb33d84cae94a54e90139a1c9eb59d090ded0ac8dff527"
+          },
+          "before": {
+            "bytes": 910132,
+            "git": "a01fee696f629e1862e7e90ec127f02e23aa5b4e",
+            "sha256": "983fb5b34b884da3fcc772896eb576eb96219a232399455b5a8bca5b8e824b85"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md"
+        }
+      ],
+      "id": "earlier-stopping-guide",
+      "kind": "earlier documentation blob",
+      "patch": {
+        "bytes": 1697,
+        "sha256": "6f39487a66d5224219992230e2661c96ae0df178daa8c213583074b839d58b45"
+      }
+    },
+    {
+      "base": "36f9a5dccb96bda44867f234605a27091a8ea9d2",
+      "delta": "changes/priced-stopping.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 76703,
+            "git": "5251d1b01120ad3ad7c78070ddee5ba9ae1cd48e",
+            "sha256": "160fc213b84960060d45d6091951ac50490c2f3969223ba6d53be8b0aa425b73"
+          },
+          "before": {
+            "bytes": 72430,
+            "git": "bcd96d9c75191b7ad47b0092a84feb5adccee553",
+            "sha256": "2e6cf2abe433ead3e676d18bc4e45fd8d4a7b70325c4066085316734f3dd4f6a"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/IPFSLogic/USCode/ConditionNames.lean"
+        },
+        {
+          "after": {
+            "bytes": 372426,
+            "git": "42da1ab597fefa98f4da52ac62629013b573e147",
+            "sha256": "f95fab2c0c9c02666101df6d034901b2128a808168b8984e16ee7a06f7d59441"
+          },
+          "before": {
+            "bytes": 371995,
+            "git": "910a55d783405a628ffb52fd02936a7707d16702",
+            "sha256": "fb39e9aaa6f10ce38e60a4ec7ba8da6c414d157a2ddbff6f8592715a27019b61"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/Tests/Axioms.lean"
+        },
+        {
+          "after": {
+            "bytes": 64522,
+            "git": "27c5251d37b1bf0e15ecf0d473555717938f1b27",
+            "sha256": "9512b4db63aad0f336d1b9e5658f154559380817d765556b5d702164c76ec6ae"
+          },
+          "before": {
+            "bytes": 63267,
+            "git": "aa1967e7378db4ba33158d7affbf8ace51c3812d",
+            "sha256": "74604015172e10e204902d165dc23cb42dec30ac9666da7de645795c532a7910"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/Tests/Modal.lean"
+        },
+        {
+          "after": {
+            "bytes": 30315,
+            "git": "dfe9a02a2d8a428e22c6005dac30648511ed66ec",
+            "sha256": "ab6c01a45668166822aaa0c6d767b6b979a87cceb774449ae9c8b6e8a89850d6"
+          },
+          "before": {
+            "bytes": 30145,
+            "git": "e91e829686080f9158293c525d9c9141d4ad7782",
+            "sha256": "81063a7884ee62f72b8d0b1720db342b3a88f5a142737bbf8e52043e61641df6"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/lean/Tools/InspectModal.lean"
+        },
+        {
+          "after": {
+            "bytes": 284704,
+            "git": "1ea1b4e8c0467a086ca6cf02144538a60f8d2b3f",
+            "sha256": "b4989e7524361ace3f7459720cfa77aa3425cdffcbd18d8309eea3fe66ad97de"
+          },
+          "before": {
+            "bytes": 284704,
+            "git": "3cf7a2480c2bd68239defde5a8a86b69fad099eb",
+            "sha256": "e62d2543c307ce6b53b2a3a3c2ba72e68c36dd2de262cb07e43381dfda63d471"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/legal_source_family_lake.py"
+        },
+        {
+          "after": {
+            "bytes": 385654,
+            "git": "98770b0d98597bed51ec195b4506fc74e7515499",
+            "sha256": "002044b01afcc80e51275c1496df0b2816803799c5efca4d94b890b2c91e91af"
+          },
+          "before": {
+            "bytes": 384531,
+            "git": "3d529da1321b617a873a94da717112582131195a",
+            "sha256": "6f411d23c23924d5ede0902ff92196abdeb8471c2518e5bd91214eaa3ecce4ec"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/autoformal/test_legal_source_family_lake.py"
+        }
+      ],
+      "id": "priced-stopping",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 18528,
+        "sha256": "05569ff8baa2261b6985f718966af2afedc9d13939c4dacb4877f9e5fbd00d25"
+      }
+    },
+    {
+      "base": "8519ff580366ee034690a20073757f5568f74ed1",
+      "delta": "changes/stopping-score.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 1108239,
+            "git": "da09820f9a67a63ce2ddc3dc91f0fce93b1ea007",
+            "sha256": "5393536c24526e65783f7ec199fc5e6bfba1f9febd51399df169cc3b7d207bd8"
+          },
+          "before": {
+            "bytes": 1099815,
+            "git": "e6fcab5150385bdb85b07672170e4893e58d081e",
+            "sha256": "c5a9da195d4f0d2b9ca1454e05c97adabd26b129bf169fc56be5f5d0c061e3f6"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py"
+        },
+        {
+          "after": {
+            "bytes": 38178,
+            "git": "e0ef3d486bc5d5c9a5cf29f768ff4d6b77b79cec",
+            "sha256": "ac9ef9caa5671d0a32fd22285366f35aace0a78e75a8475f313c2f80fd209e45"
+          },
+          "before": {
+            "bytes": 34266,
+            "git": "c6928b12782c729dafcce3142b2e5f1a87e4a30d",
+            "sha256": "03c2526c2ea45cc3e5d12ac069d276b8addc9b4d560c3a74377f7a53f2bff412"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_paired_search.py"
+        },
+        {
+          "after": {
+            "bytes": 328344,
+            "git": "ca463a6f953f7ba4a30bbe9b09d3db7b9fd306c8",
+            "sha256": "e72487c7a1e0b6131559f2efa9ff022bb406780fca77a6e0d8c3e9d11af9553c"
+          },
+          "before": {
+            "bytes": 317725,
+            "git": "fd9733ff2eba25c5beaa35074ec710ed6a5d4ca0",
+            "sha256": "c4fae92e68c0c1f7fb33e28edf205e5e3e5ba559467e81b65396c78167e2fe5c"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/autoformal/test_uscode_roundtrip.py"
+        },
+        {
+          "after": {
+            "bytes": 28118,
+            "git": "638cc638141057b4f10e038b8a2edb2fa41d5978",
+            "sha256": "f2d1015795743d0a8483c21781a413791f4d4c25a1cb6a81eae373ee127b0d1c"
+          },
+          "before": {
+            "bytes": 24353,
+            "git": "ba30aa72588f10df7a7987ad5b53841ef5b826f5",
+            "sha256": "11df6eeb3af48920f2d423590cc999f9c109b62cdf987b8eb06eed58ed9d0553"
+          },
+          "mode": "100644",
+          "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_paired_copy.py"
+        }
+      ],
+      "id": "stopping-score",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 36211,
+        "sha256": "bea9c89212aede76f4af6124d069fb3ee27a6414483b1661419d8a44f6275b72"
+      }
+    },
+    {
+      "base": "8519ff580366ee034690a20073757f5568f74ed1",
+      "delta": "changes/temporal-training.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 2436170,
+            "git": "b1274608d910874de6673adc342336369c1c2b2d",
+            "sha256": "8bfee0cbc810bba63a19939033d3b7709da3f623c5e4a51240a5ac6834182d44"
+          },
+          "before": {
+            "bytes": 2435460,
+            "git": "1ee4ee2812a6751248072e11eaf7e1c75e81a94f",
+            "sha256": "f19e3382232762b02c6e3cd7f3c1f004fe4ddf06dab5e0fd6bcf1b4a911504ad"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+        },
+        {
+          "after": {
+            "bytes": 923253,
+            "git": "78271fa09f7a908636a686ef70b3dc02c64fce9f",
+            "sha256": "48475d64bb3012a420ab846a6c148f0abbf5639c7c38e98bf011d20da4808626"
+          },
+          "before": {
+            "bytes": 922436,
+            "git": "8577db94b9f13dc033151487125d0cb550a59421",
+            "sha256": "f5f3b91291a0db467f1a93722d22bca93370bf0d7bc3bd17bb15e54e95351a7f"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md"
+        },
+        {
+          "after": {
+            "bytes": 1100660,
+            "git": "e9ce63ec509da04205718e04d7325ced580f187e",
+            "sha256": "bbd148e6fbcb5acf108741154f86f908f99b417f31c53139802b68a9e76c378e"
+          },
+          "before": {
+            "bytes": 1099815,
+            "git": "e6fcab5150385bdb85b07672170e4893e58d081e",
+            "sha256": "c5a9da195d4f0d2b9ca1454e05c97adabd26b129bf169fc56be5f5d0c061e3f6"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py"
+        },
+        {
+          "after": {
+            "bytes": 322264,
+            "git": "81cb342ed219bfcfca3087b36dc7c138a4dfb07b",
+            "sha256": "0f15e35a5425f6776bf05b9c7c0e7205cc352057a9da41e7bee5741559063eed"
+          },
+          "before": {
+            "bytes": 317725,
+            "git": "fd9733ff2eba25c5beaa35074ec710ed6a5d4ca0",
+            "sha256": "c4fae92e68c0c1f7fb33e28edf205e5e3e5ba559467e81b65396c78167e2fe5c"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/autoformal/test_uscode_roundtrip.py"
+        }
+      ],
+      "id": "temporal-training",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 11986,
+        "sha256": "77965b118367378e00f7028f41998aaa06fe754dc3bebd8c12eae6e4f84c4738"
+      }
+    },
+    {
+      "base": "8cb2bff087bc48466c3ded2a3ed78292e32a7e43",
+      "delta": "changes/training-evidence.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 403129,
+            "git": "f0be6a06fe2fcfe2aeaa3e9fe71aafa800e79891",
+            "sha256": "ff0e06ee530a7a87dcbf23a47f1244fce65c16513bb475b8bcbdb88596c75284"
+          },
+          "before": {
+            "bytes": 402055,
+            "git": "a291b795acee16af0b68ac1829c1fffcdbcdc96a",
+            "sha256": "6b964b7c2439e11fd32300b8ad6843f848863d138b363a2d1badb7cd66232b6c"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md"
+        },
+        {
+          "after": {
+            "bytes": 2440529,
+            "git": "de4136a68737a4776288fccb46b7db72a7a9610d",
+            "sha256": "ad272d1a63a0694f736b4bf421b0c63402759cb9bb894ee272753053cd8fa2e7"
+          },
+          "before": {
+            "bytes": 2438890,
+            "git": "fe594f20cf96c46c416d4ec59ac7566f5376ee7c",
+            "sha256": "90dc6ac813ce6752840e2b40d6820f603abf90d0197ac4cfb01acf695014b023"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+        },
+        {
+          "after": {
+            "bytes": 1129421,
+            "git": "b72e497c8cc686ef7341a0a22c1504b0bfb3cb5a",
+            "sha256": "1748aaf3b052fac87e7e63625d8ecdb763154f2ff10cff637a241e67fdcf6810"
+          },
+          "before": {
+            "bytes": 1125812,
+            "git": "08dc7ad687062500452354afe7047fd8ca3cad25",
+            "sha256": "28affba0585d86a358d84c03e213afedbbc33bae80a28b7dd50e5a06e20db13a"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md"
+        },
+        {
+          "after": {
+            "bytes": 930935,
+            "git": "20aca67ff6af4172d89f45d7fa6d34de7bca4186",
+            "sha256": "06f851f3ed23f576b1a08e3d7b7185fcf76b0721f7cf51fac5c119fce241cbba"
+          },
+          "before": {
+            "bytes": 927911,
+            "git": "95a54707d65318c0ccb9c3e36ba4de013d469ec5",
+            "sha256": "b5e6f8fc42b271ac7d0a2c238fea94fc343c3c0b5006f80991be84e37e9a159f"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md"
+        },
+        {
+          "after": {
+            "bytes": 1109282,
+            "git": "0396af85f580f2b7e695f8107ea167693ac8f9b4",
+            "sha256": "f31ba2c92ef8b09ba9bff8fa31a2663b474545118ad0bb9f14f12cb82cdf0a9a"
+          },
+          "before": {
+            "bytes": 1099815,
+            "git": "e6fcab5150385bdb85b07672170e4893e58d081e",
+            "sha256": "c5a9da195d4f0d2b9ca1454e05c97adabd26b129bf169fc56be5f5d0c061e3f6"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py"
+        },
+        {
+          "after": {
+            "bytes": 38178,
+            "git": "e0ef3d486bc5d5c9a5cf29f768ff4d6b77b79cec",
+            "sha256": "ac9ef9caa5671d0a32fd22285366f35aace0a78e75a8475f313c2f80fd209e45"
+          },
+          "before": {
+            "bytes": 34266,
+            "git": "c6928b12782c729dafcce3142b2e5f1a87e4a30d",
+            "sha256": "03c2526c2ea45cc3e5d12ac069d276b8addc9b4d560c3a74377f7a53f2bff412"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_paired_search.py"
+        },
+        {
+          "after": {
+            "bytes": 332883,
+            "git": "7ee41b06c4422c7ddaddf8ca3b0ece43cfeed7e7",
+            "sha256": "552c6a9bae2277d675919cf9acaac6fd3b0c0f2b63d1aa90c31d9789c0acfd01"
+          },
+          "before": {
+            "bytes": 317725,
+            "git": "fd9733ff2eba25c5beaa35074ec710ed6a5d4ca0",
+            "sha256": "c4fae92e68c0c1f7fb33e28edf205e5e3e5ba559467e81b65396c78167e2fe5c"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/autoformal/test_uscode_roundtrip.py"
+        },
+        {
+          "after": {
+            "bytes": 28190,
+            "git": "46eb695ad4d3bd25177d35c7c448869cea38d49b",
+            "sha256": "04febbc1c1fe0d3857a2f8b122976943ef2504f697ea21ae02b3733080781ce7"
+          },
+          "before": {
+            "bytes": 24353,
+            "git": "ba30aa72588f10df7a7987ad5b53841ef5b826f5",
+            "sha256": "11df6eeb3af48920f2d423590cc999f9c109b62cdf987b8eb06eed58ed9d0553"
+          },
+          "mode": "100644",
+          "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_paired_copy.py"
+        }
+      ],
+      "id": "training-evidence",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 56788,
+        "sha256": "2238c90c726969188f42aed8c90ee8225bb86ec72c220544220f76eb0fe3bb60"
+      }
+    },
+    {
+      "base": "af258ad48f1864c46b942f064b052104fd7a42ea",
+      "delta": "changes/stopping-training.patch.DATA",
+      "files": [
+        {
+          "after": {
+            "bytes": 403542,
+            "git": "423832ada63e7a32e651d2022fc361dc95ba2449",
+            "sha256": "920b8b4b2d1caa2124061c375aa038d8d1e202cf878253dd8cf00a20c6ef3704"
+          },
+          "before": {
+            "bytes": 402468,
+            "git": "323cd35b0a3f68537d667118feef5b17788e159f",
+            "sha256": "d1e1dec3fed1ba76abfd4623176efd697ce2fef504afc2a2e11e1307b6b4ecc2"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/ARCHITECTURE.md"
+        },
+        {
+          "after": {
+            "bytes": 2441663,
+            "git": "b17ca40ce80719c28b2449b7bc9551517621d9b5",
+            "sha256": "e589bdbe595d3cca3e78153af2309f8c0bccaa60a8b1705ffdcf809152ab164e"
+          },
+          "before": {
+            "bytes": 2440024,
+            "git": "b05cc6e8b40ad5abf91649c2c86365f73c73a79d",
+            "sha256": "c84bb376b738395f394ce40428730c0dfa47961d3de5eb8fa42cc23d48dce387"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+        },
+        {
+          "after": {
+            "bytes": 1129421,
+            "git": "b72e497c8cc686ef7341a0a22c1504b0bfb3cb5a",
+            "sha256": "1748aaf3b052fac87e7e63625d8ecdb763154f2ff10cff637a241e67fdcf6810"
+          },
+          "before": {
+            "bytes": 1125812,
+            "git": "08dc7ad687062500452354afe7047fd8ca3cad25",
+            "sha256": "28affba0585d86a358d84c03e213afedbbc33bae80a28b7dd50e5a06e20db13a"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md"
+        },
+        {
+          "after": {
+            "bytes": 930935,
+            "git": "20aca67ff6af4172d89f45d7fa6d34de7bca4186",
+            "sha256": "06f851f3ed23f576b1a08e3d7b7185fcf76b0721f7cf51fac5c119fce241cbba"
+          },
+          "before": {
+            "bytes": 927911,
+            "git": "95a54707d65318c0ccb9c3e36ba4de013d469ec5",
+            "sha256": "b5e6f8fc42b271ac7d0a2c238fea94fc343c3c0b5006f80991be84e37e9a159f"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/docs/guides/uscode_source_coordinates.md"
+        },
+        {
+          "after": {
+            "bytes": 1109282,
+            "git": "0396af85f580f2b7e695f8107ea167693ac8f9b4",
+            "sha256": "f31ba2c92ef8b09ba9bff8fa31a2663b474545118ad0bb9f14f12cb82cdf0a9a"
+          },
+          "before": {
+            "bytes": 1099815,
+            "git": "e6fcab5150385bdb85b07672170e4893e58d081e",
+            "sha256": "c5a9da195d4f0d2b9ca1454e05c97adabd26b129bf169fc56be5f5d0c061e3f6"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/logic/autoformal/uscode_roundtrip.py"
+        },
+        {
+          "after": {
+            "bytes": 38178,
+            "git": "e0ef3d486bc5d5c9a5cf29f768ff4d6b77b79cec",
+            "sha256": "ac9ef9caa5671d0a32fd22285366f35aace0a78e75a8475f313c2f80fd209e45"
+          },
+          "before": {
+            "bytes": 34266,
+            "git": "c6928b12782c729dafcce3142b2e5f1a87e4a30d",
+            "sha256": "03c2526c2ea45cc3e5d12ac069d276b8addc9b4d560c3a74377f7a53f2bff412"
+          },
+          "mode": "100644",
+          "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_paired_search.py"
+        },
+        {
+          "after": {
+            "bytes": 332883,
+            "git": "7ee41b06c4422c7ddaddf8ca3b0ece43cfeed7e7",
+            "sha256": "552c6a9bae2277d675919cf9acaac6fd3b0c0f2b63d1aa90c31d9789c0acfd01"
+          },
+          "before": {
+            "bytes": 317725,
+            "git": "fd9733ff2eba25c5beaa35074ec710ed6a5d4ca0",
+            "sha256": "c4fae92e68c0c1f7fb33e28edf205e5e3e5ba559467e81b65396c78167e2fe5c"
+          },
+          "mode": "100644",
+          "path": "tests/unit/logic/autoformal/test_uscode_roundtrip.py"
+        },
+        {
+          "after": {
+            "bytes": 28190,
+            "git": "46eb695ad4d3bd25177d35c7c448869cea38d49b",
+            "sha256": "04febbc1c1fe0d3857a2f8b122976943ef2504f697ea21ae02b3733080781ce7"
+          },
+          "before": {
+            "bytes": 24353,
+            "git": "ba30aa72588f10df7a7987ad5b53841ef5b826f5",
+            "sha256": "11df6eeb3af48920f2d423590cc999f9c109b62cdf987b8eb06eed58ed9d0553"
+          },
+          "mode": "100644",
+          "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_paired_copy.py"
+        }
+      ],
+      "id": "stopping-training",
+      "kind": "historical working files",
+      "patch": {
+        "bytes": 56835,
+        "sha256": "803bcbe1081f3d3cac3416ddc82d662e853f004acea4df3289649b51868818e6"
+      }
+    }
+  ]
+}

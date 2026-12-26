@@ -1,0 +1,279 @@
+diff --git a/ipfs_datasets_py/logic/autoformal/lean/IPFSLogic/USCode/ConditionNames.lean b/ipfs_datasets_py/logic/autoformal/lean/IPFSLogic/USCode/ConditionNames.lean
+index bcd96d9c75191b7ad47b0092a84feb5adccee553..5251d1b01120ad3ad7c78070ddee5ba9ae1cd48e 100644
+--- a/ipfs_datasets_py/logic/autoformal/lean/IPFSLogic/USCode/ConditionNames.lean
++++ b/ipfs_datasets_py/logic/autoformal/lean/IPFSLogic/USCode/ConditionNames.lean
+@@ -781,7 +781,10 @@ def best (method : Reduction) (warm : Bool) (t : Text) : Cost :=
+ def prices (method : Reduction) (warm : Bool) (t : Text) :=
+   (method.spellings t).map fun v => compact (method.best warm t) (method.cost warm v)
+ 
+-def award (method : Reduction) (training : Bool) (fixed observed : Cycle) (cache : Option Cycle)
++-- Keep the verifier fixed at each public entry point. The evidence contract
++-- and the four UTF-8 costs are shared by both reversible grammars.
++private def awardWith {α : Type} (check : Text → Text → Text → Text → Option α)
++    (method : Reduction) (training : Bool) (fixed observed : Cycle) (cache : Option Cycle)
+     (seen : List Submission) : Option (List Fraction) :=
+   if training = true ∧ fixed.binding ≠ [] ∧ fixed.derivation = method.helper ∧ fixed = observed ∧
+       (cache = none ∨ cache = some fixed) ∧
+@@ -793,13 +796,14 @@ def award (method : Reduction) (training : Bool) (fixed observed : Cycle) (cache
+ variable {method : Reduction} {training : Bool} {x y : Cycle} {cache : Option Cycle}
+   {seen : List Submission} {rs : List Fraction}
+ 
+-theorem paid (h : method.award training x y cache seen = some rs) :
++private theorem paidWith {α : Type} (check : Text → Text → Text → Text → Option α)
++    (h : awardWith check method training x y cache seen = some rs) :
+     training = true ∧ x.binding ≠ [] ∧ x.derivation = method.helper ∧ x = y ∧
+     (cache = none ∨ cache = some x) ∧
+     0 < x.program.length ∧ seen = method.spellings x.program ∧
+     (∃ c, check x.source x.input x.program x.returned = some c) ∧
+     rs = method.prices cache.isSome x.program := by
+-  unfold award at h
++  unfold awardWith at h
+   split at h
+   · rename_i ok
+     obtain ⟨a,b,c,d,e,f,j,g⟩ := ok
+@@ -809,6 +813,18 @@ theorem paid (h : method.award training x y cache seen = some rs) :
+     | some _ => exact ⟨_,rfl⟩
+   · contradiction
+ 
++def award (method : Reduction) (training : Bool) (fixed observed : Cycle) (cache : Option Cycle)
++    (seen : List Submission) : Option (List Fraction) :=
++  awardWith check method training fixed observed cache seen
++
++theorem paid (h : method.award training x y cache seen = some rs) :
++    training = true ∧ x.binding ≠ [] ∧ x.derivation = method.helper ∧ x = y ∧
++    (cache = none ∨ cache = some x) ∧
++    0 < x.program.length ∧ seen = method.spellings x.program ∧
++    (∃ c, check x.source x.input x.program x.returned = some c) ∧
++    rs = method.prices cache.isSome x.program :=
++  paidWith check h
++
+ theorem correspondence (h : method.award training x y cache seen = some rs) :
+     y.input = y.returned ∧ lexical x.source = some y.input ∧
+     target x.source = some y.program ∧ inverse y.program = some x.source ∧
+@@ -1650,5 +1666,73 @@ theorem exact_term {arg : String} (h : check s x (application (w arg)) z = some
+   have r : stopping arg = some (translation p) := by rw [stopping,a]; rfl
+   exact ⟨r,by rw [r]; exact (reparse a).trans (congrArg some b)⟩
+ 
++/-- A negative check rules out exact joint reconstruction, even when both
++    strings are individually well formed. -/
++theorem agreement :
++    (∃ c, check s x y z = some c) ↔
++      expand x = some s ∧ inverse y = some s ∧ expand z = some s := by
++  constructor
++  · rintro ⟨c,h⟩
++    obtain ⟨_,a,_,_,b,d,_⟩ := checked h
++    exact ⟨lexical_iff.mp a,d,b⟩
++  · rintro ⟨i,m,j⟩
++    unfold inverse at m
++    cases a : analyze y with
++    | none => rw [a] at m; contradiction
++    | some c =>
++      rw [a] at m
++      have b : Until.render c = s := Option.some.inj ((reparse a).symm.trans m)
++      have f : Until.parse s = some c := b ▸ (from_program a).2
++      have identify : ∀ {v}, expand v = some s → readSlots v = some c := by
++        intro v h
++        change (readSlots v).map Until.render = some s at h
++        cases r : readSlots v with
++        | none => rw [r] at h; contradiction
++        | some d =>
++          rw [r] at h
++          have k : Until.render d = s := Option.some.inj h
++          have p : Until.parse s = some d := k ▸ (Partial.text source (Partial.term source r).2.2).1
++          exact p.symm.trans f
++      exact ⟨c,Surface.accept a ⟨b,identify i,identify j⟩⟩
++
++open _root_.IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Feedback
++
++/-- Only compiled kernel reductions of the stopping grammar are eligible.
++    The host binds the scripts to compiled declarations and supplies the
++    independently selected TRAIN status. -/
++def award (training : Bool) (fixed observed : Cycle) (cache : Option Cycle)
++    (seen : List Submission) : Option (List Reward.Fraction) :=
++  Reduction.awardWith check .kernel training fixed observed cache seen
++
++variable {training : Bool} {fixed observed : Cycle} {cache : Option Cycle}
++  {seen : List Submission} {rs : List Reward.Fraction}
++
++theorem paid (h : award training fixed observed cache seen = some rs) :
++    training = true ∧ fixed.binding ≠ [] ∧ fixed.derivation = Reduction.kernel.helper ∧
++    fixed = observed ∧ (cache = none ∨ cache = some fixed) ∧
++    0 < fixed.program.length ∧ seen = Reduction.kernel.spellings fixed.program ∧
++    (∃ p, check fixed.source fixed.input fixed.program fixed.returned = some p) ∧
++    rs = Reduction.kernel.prices cache.isSome fixed.program :=
++  Reduction.paidWith check (method := .kernel) h
++
++theorem correspondence (h : award training fixed observed cache seen = some rs) :
++    observed.input = observed.returned ∧ lexical fixed.source = some observed.input ∧
++    target fixed.source = some observed.program ∧ inverse observed.program = some fixed.source ∧
++    expand observed.returned = some fixed.source := by
++  obtain ⟨_,_,_,same,_,_,_,⟨_,ok⟩,_⟩ := paid h
++  cases same
++  obtain ⟨_,a,b,c,d,e,_⟩ := checked ok
++  exact ⟨c,a,b,e,d⟩
++
++/-- No saving on either proof or clause can offset a different translation. -/
++theorem veto (bad : target fixed.source ≠ some observed.program ∨
++    inverse observed.program ≠ some fixed.source ∨ expand observed.returned ≠ some fixed.source) :
++    award training fixed observed cache seen = none := by
++  cases h : award training fixed observed cache seen with
++  | none => rfl
++  | some _ =>
++    obtain ⟨_,_,a,b,c⟩ := correspondence h
++    exact False.elim (bad.elim (· a) (fun k => k.elim (· b) (· c)))
++
+ end Stop
+ end IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family
+diff --git a/ipfs_datasets_py/logic/autoformal/lean/Tests/Axioms.lean b/ipfs_datasets_py/logic/autoformal/lean/Tests/Axioms.lean
+index 910a55d783405a628ffb52fd02936a7707d16702..42da1ab597fefa98f4da52ac62629013b573e147 100644
+--- a/ipfs_datasets_py/logic/autoformal/lean/Tests/Axioms.lean
++++ b/ipfs_datasets_py/logic/autoformal/lean/Tests/Axioms.lean
+@@ -6533,6 +6533,11 @@ end ReaderChecks
+ #print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.reparse
+ #print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.program_iff
+ #print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.checked
++#print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.agreement
++#print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.award
++#print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.paid
++#print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.correspondence
++#print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.veto
+ #print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.exact_term
+ #print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop.period_in_result
+ #print axioms IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.stopping
+diff --git a/ipfs_datasets_py/logic/autoformal/lean/Tests/Modal.lean b/ipfs_datasets_py/logic/autoformal/lean/Tests/Modal.lean
+index aa1967e7378db4ba33158d7affbf8ace51c3812d..27c5251d37b1bf0e15ecf0d473555717938f1b27 100644
+--- a/ipfs_datasets_py/logic/autoformal/lean/Tests/Modal.lean
++++ b/ipfs_datasets_py/logic/autoformal/lean/Tests/Modal.lean
+@@ -1142,6 +1142,26 @@ private def attempt (a b : String) := Stop.application (w (arg a b))
+ #guard (Stop.check duty (Stop.slots {stop with stem := {stop.stem with negative := false}})
+   (Stop.term stop) (Stop.slots stop)).isNone
+ 
++-- Authored training fixture for the length objective, with a fictitious binding.
++private def paidRow : Feedback.Cycle :=
++  ⟨w "probe", funds, wordsIn, attempt full four, wordsIn, Feedback.Reduction.kernel.helper⟩
++
++private def quotes (row : Feedback.Cycle) := Feedback.Reduction.kernel.spellings row.program
++
++private def missingScope : Feedback.Cycle :=
++  { paidRow with program := attempt "rulerequired_conductrequired" four }
++
++#guard Stop.award true paidRow paidRow none (quotes paidRow) ==
++  some (Feedback.Reduction.kernel.prices false paidRow.program)
++#guard Stop.award true paidRow paidRow (some paidRow) (quotes paidRow) ==
++  some (Feedback.Reduction.kernel.prices true paidRow.program)
++#guard (Stop.award false paidRow paidRow none (quotes paidRow)).isNone
++#guard (Stop.award true paidRow paidRow (some { paidRow with binding := w "other" }) (quotes paidRow)).isNone
++#guard (Stop.award true paidRow { paidRow with returned := Stop.slots ref } none (quotes paidRow)).isNone
++#guard (Stop.award true paidRow paidRow none (quotes paidRow).reverse).isNone
++#guard (Stop.award true missingScope missingScope (some missingScope) (quotes missingScope)).isNone
++#guard (Feedback.Reduction.kernel.award true paidRow paidRow none (quotes paidRow)).isNone
++
+ private def cashTerms := (Stop.translation cash).1
+ private def changedKey := (Stop.translation {cash with comma := true}).1
+ #guard (Stop.recover (cashTerms.drop 1, spelling cash)).isNone
+diff --git a/ipfs_datasets_py/logic/autoformal/lean/Tools/InspectModal.lean b/ipfs_datasets_py/logic/autoformal/lean/Tools/InspectModal.lean
+index e91e829686080f9158293c525d9c9141d4ad7782..dfe9a02a2d8a428e22c6005dac30648511ed66ec 100644
+--- a/ipfs_datasets_py/logic/autoformal/lean/Tools/InspectModal.lean
++++ b/ipfs_datasets_py/logic/autoformal/lean/Tools/InspectModal.lean
+@@ -304,7 +304,7 @@ def modes := ["until","until-analysis","until-inverse","until-check",
+               "condition-cycle-prices","condition-cycle-trials",
+               "family-subject","family-subject-check","family-subject-inverse",
+               "script-layer","family-raised","family-raised-check","family-raised-inverse",
+-              "family-slots","family-expand","family-term","family-inverse","family-check","family-select","family-prices","family-kernel-prices",
++              "family-slots","family-expand","family-term","family-inverse","family-check","family-select","family-prices","family-kernel-prices","until-kernel-prices",
+               "name-prose","name-program","expand-prose","expand-program","name-check",
+               "condition-profile","condition-style","profile-text","profile-original",
+               "profiles-text","profiles-original","profiles-check"]
+@@ -381,7 +381,7 @@ private def cycleItem (fields : List String) : IO (Nat × Names.Family.Feedback.
+   unless n > 0 && rank == toString n do throw (IO.userError "rank")
+   return (n,⟨w (rank ++ ":" ++ digest), w s, w x, w y, w z, w h⟩)
+ 
+-private def familyPrice (kernel : Bool) (line : String) : IO (Nat × Text × Text) := do
++private def familyPrice (mode : String) (line : String) : IO (Nat × Text × Text) := do
+   let fields := line.splitOn "\t"
+   let (n,x) ← cycleItem (fields.take 9)
+   let (_,y) ← cycleItem ((fields.drop 9).take 9)
+@@ -396,8 +396,11 @@ private def familyPrice (kernel : Bool) (line : String) : IO (Nat × Text × Tex
+     | throw (IO.userError "expected four family comparisons")
+   let seen : List Names.Family.Feedback.Submission :=
+     [⟨w a,w p⟩,⟨w b,w q⟩,⟨w c,w r⟩,⟨w d,w t⟩]
+-  let result := if kernel then Names.Family.Feedback.Reduction.award .kernel true x y cache seen
+-    else Names.Family.Feedback.award true x y cache seen
++  let result := match mode with
++    | "until-kernel-prices" => Names.Family.Stop.award true x y cache seen
++    | "family-kernel-prices" => Names.Family.Feedback.Reduction.award .kernel true x y cache seen
++    | "family-prices" => Names.Family.Feedback.award true x y cache seen
++    | _ => none
+   let some values := result
+     | throw (IO.userError "unmatched family cycle or comparison")
+   let costs := values.map fun f => toString f.numerator ++ "/" ++ toString f.denominator
+@@ -528,8 +531,7 @@ def batch (mode path dest : String) : IO Unit := do
+   let lines := s.splitOn "\x00"
+   let cycle := mode == "condition-cycle-prices" || mode == "condition-cycle-trials"
+   let costsOnly := mode == "condition-prices" || mode == "condition-cycle-prices"
+-  let kernel := mode == "family-kernel-prices"
+-  let familyCosts := mode == "family-prices" || kernel
++  let familyCosts := mode == "family-prices" || mode == "family-kernel-prices" || mode == "until-kernel-prices"
+   let prices := cycle || costsOnly || mode == "condition-trials" || familyCosts
+   unless lines.length ≤ (if prices then 256 else 8192) do throw (IO.userError "too many inputs")
+   let mut previous := 0
+@@ -554,7 +556,7 @@ def batch (mode path dest : String) : IO Unit := do
+   for line in lines do
+     unless !line.isEmpty && line.utf8ByteSize ≤ bound do throw (IO.userError "record")
+     let value ← if prices then do
+-      let (n,x,t) ← if familyCosts then familyPrice kernel line else price line costsOnly cycle
++      let (n,x,t) ← if familyCosts then familyPrice mode line else price line costsOnly cycle
+       unless n > previous && !sources.contains x do throw (IO.userError "order or duplicate")
+       previous := n
+       sources := x :: sources
+diff --git a/ipfs_datasets_py/logic/autoformal/legal_source_family_lake.py b/ipfs_datasets_py/logic/autoformal/legal_source_family_lake.py
+index 3cf7a2480c2bd68239defde5a8a86b69fad099eb..1ea1b4e8c0467a086ca6cf02144538a60f8d2b3f 100644
+--- a/ipfs_datasets_py/logic/autoformal/legal_source_family_lake.py
++++ b/ipfs_datasets_py/logic/autoformal/legal_source_family_lake.py
+@@ -4913,7 +4913,7 @@ _LEAN_LOGIC_SOURCES = (
+     ("IPFSLogic/USCode/ConditionIndex.lean", 18905, "5704461f94b8ff3c6237c033e7fe218383416a3f8ae62ceb93b8598bac984623"),
+     ("IPFSLogic/USCode/ConditionInverse.lean", 5499, "cdfcee4f07097d1caafb1730d36ec018d7d1dd34cc2c0e1213dda501ed64e77d"),
+     ("IPFSLogic/USCode/ConditionMeaning.lean", 23219, "d074fa91cf4103ac22d99e1b875b920ffe0a92e1d08d770e14f245428f54c4ea"),
+-    ("IPFSLogic/USCode/ConditionNames.lean", 72430, "2e6cf2abe433ead3e676d18bc4e45fd8d4a7b70325c4066085316734f3dd4f6a"),
++    ("IPFSLogic/USCode/ConditionNames.lean", 76703, "160fc213b84960060d45d6091951ac50490c2f3969223ba6d53be8b0aa425b73"),
+     ("IPFSLogic/USCode/ConditionRecovery.lean", 49491, "974552d772190bbf48573573b32fba0f4cac647248ec132a6e52d32dbc01406e"),
+     ("IPFSLogic/USCode/ConditionReferences.lean", 5888, "ba97572b439a26d1cf924df1c246ec14776fff9c066b606b205fd4bde8c416b9"),
+     ("IPFSLogic/USCode/ConditionScope.lean", 8736, "d438cbcb99689890e98c75479417fa7f7070c05692be83a8af44696bd2a665d3"),
+@@ -5043,7 +5043,7 @@ _LEAN_LOGIC_SOURCES = (
+     ("IPFSLogic/USCode/Wording.lean", 7682, "0d0ce5d1024dd2ed03c8cfc193ac7d375a1285702f67367bdb8aeb78a5e98174"),
+     ("IPFSLogic/USCode/WordingPolicy.lean", 6083, "bfe3949b90492302c2480b890b9336ef2f1dd3016ae6333e9e0d9f35d7c5abfe"),
+     ("IPFSLogic/USCode/Workflow.lean", 4334, "26a30824bead108d28f63d305242ee60c3cf3a85284f97ad8275c6801bd776f8"),
+-    ("Tests/Axioms.lean", 371995, "fb39e9aaa6f10ce38e60a4ec7ba8da6c414d157a2ddbff6f8592715a27019b61"),
++    ("Tests/Axioms.lean", 372426, "f95fab2c0c9c02666101df6d034901b2128a808168b8984e16ee7a06f7d59441"),
+     ("Tests/Objects.lean", 8299, "38ba4d5ea65239442173a86350d50123044eb6381e708409f216ba04992a56e5"),
+     ("lakefile.toml", 102, "6016dc6bdf10f4ad3e3f24a172da4cab3f49d9d91e9d672923446be04979d27f"),
+     ("lean-toolchain", 25, "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"),
+diff --git a/tests/unit/logic/autoformal/test_legal_source_family_lake.py b/tests/unit/logic/autoformal/test_legal_source_family_lake.py
+index 3d529da1321b617a873a94da717112582131195a..98770b0d98597bed51ec195b4506fc74e7515499 100644
+--- a/tests/unit/logic/autoformal/test_legal_source_family_lake.py
++++ b/tests/unit/logic/autoformal/test_legal_source_family_lake.py
+@@ -5738,6 +5738,24 @@ def test_negative_subject_reader_compares_the_proposed_span_and_keeps_the_invers
+     assert "#print axioms IPFSLogic.Tests.NegativeBoundaries.recoverBound" in exercise
+ 
+ 
++def test_lean_logic_stopping_prices_require_the_returned_temporal_program():
++    files = gate.lean_logic_sources()
++    code = files["IPFSLogic/USCode/ConditionNames.lean"]
++    root = Path(gate.__file__).parent / "lean"
++    reader = (root / "Tools/InspectModal.lean").read_text(encoding="utf-8")
++    controls = (root / "Tests/Modal.lean").read_text(encoding="utf-8")
++    assert '"until-kernel-prices" => Names.Family.Stop.award true x y cache seen' in reader
++    assert "Reduction.awardWith check .kernel training fixed observed cache seen" in code
++    assert "target fixed.source ≠ some observed.program" in code
++    assert "Stop.award true missingScope missingScope (some missingScope)" in controls
++    assert "Stop.award false paidRow paidRow none" in controls
++    assert "Feedback.Reduction.kernel.award true paidRow paidRow none" in controls
++    scope = "IPFSLogic.USCode.TrailingCondition.Controlled.Names.Family.Stop"
++    queries = files["Tests/Axioms.lean"].splitlines()
++    for name in ("agreement", "award", "paid", "correspondence", "veto"):
++        assert queries.count(f"#print axioms {scope}.{name}") == 1
++
++
+ def test_lean_logic_prices_bind_kernel_reduction_and_cache_cost():
+     files = gate.lean_logic_sources()
+     code = files["IPFSLogic/USCode/ConditionNames.lean"]

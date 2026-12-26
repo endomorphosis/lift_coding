@@ -1,0 +1,23 @@
+diff --git a/tests/unit/logic/autoformal/test_legal_source_family_lake.py b/tests/unit/logic/autoformal/test_legal_source_family_lake.py
+index 3d529da1321b617a873a94da717112582131195a..1d72c66a5cadcde00e0c3a8bd38cacdc520cbba4 100644
+--- a/tests/unit/logic/autoformal/test_legal_source_family_lake.py
++++ b/tests/unit/logic/autoformal/test_legal_source_family_lake.py
+@@ -3647,6 +3647,7 @@ def _view_requests(force, obj):
+ 
+ @pytest.mark.parametrize("extended", [False, True])
+ def test_distinct_report_views_emit_the_native_separation_and_relational_policies(extended):
++    from ipfs_datasets_py.logic.families.registry import build_default_registry
+     from ipfs_datasets_py.logic.formalization.autoencoder import native_security_lean as emitter
+     from ipfs_datasets_py.logic.software_verification.hyperproperties import HyperpropertyIR
+     from ipfs_datasets_py.logic.software_verification.separation import SeparationLogicIR
+@@ -3684,7 +3685,9 @@ def test_distinct_report_views_emit_the_native_separation_and_relational_policie
+     assert policy["high_input_fields"] == ["schedule"]
+     assert policy["observation_fields"] == ["support", "against", "flag"]
+     assert [row["pair"] for row in view["checks"]] == r["concurrent_reports"]["pairs"]
+-    assert len(r["family_roles"]) == 35
++    assert set(r["family_roles"]) == {entry.family_id for entry in build_default_registry()}
++    for family in ("agency", "epistemic_temporal", "linear_logic", "process_calculus"):
++        assert r["family_roles"][family] == "not_projected"
+     assert sum(v != "not_projected" for v in r["family_roles"].values()) == (23 if extended else 16)
+     for i, row in enumerate(view["checks"]):
+         for c, entry in enumerate(row["views"]):
