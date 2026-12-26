@@ -1,0 +1,671 @@
+{
+  "by_location": {
+    "existing_archive": 19,
+    "included_receipt": 1,
+    "main_ancestor": 16,
+    "main_tree": 14
+  },
+  "bytes": 6085384,
+  "date": "2026-12-26",
+  "entries": [
+    {
+      "bytes": 3392683,
+      "git_blob": "217c9f1518af59bd62f40fc8aeef8cb1cad5bc1b",
+      "path": "ipfs_accelerate_py/agent_supervisor/todo_daemon/implementation_daemon.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "existing_archive",
+      "sha256": "36b6aa3725d5c55621d35809bc747f1901c0aed04d855a6e56e1049cfc105fd9",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_accelerate_py/36b6aa3725d5c55621d35809bc747f1901c0aed04d855a6e56e1049cfc105fd9.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 34289,
+      "git_blob": "581a7a9ecc28f675ac2f3e0079d0113e5964452d",
+      "path": "ipfs_accelerate_py/agent_supervisor/todo_daemon/native_metadata_execution.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_tree",
+      "sha256": "5ac9298643e8d24a5b159b528879fe1f26b3e2ed5263edff3985d899c6e41f5c",
+      "source": {
+        "commit": "546c1f49ee62585f773f2f39671c0d1a8f6a61c6",
+        "path": "ipfs_accelerate_py/agent_supervisor/todo_daemon/native_metadata_execution.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 20135,
+      "git_blob": "2dcd3869fb56bdc31c3dc7c2a9a6c090febd8c05",
+      "path": "ipfs_accelerate_py/agent_supervisor/todo_daemon/native_metadata_parent_io.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_tree",
+      "sha256": "2b064603c325798f68903f68d39163d6d2b3d64bcad894abc841bbf5cd7ef80c",
+      "source": {
+        "commit": "546c1f49ee62585f773f2f39671c0d1a8f6a61c6",
+        "path": "ipfs_accelerate_py/agent_supervisor/todo_daemon/native_metadata_parent_io.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 22073,
+      "git_blob": "dd09ae1db82558555ebc9a0c2e275bbc2882ecc8",
+      "path": "ipfs_accelerate_py/agent_supervisor/todo_daemon/native_metadata_parent_resources.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_tree",
+      "sha256": "4de3193a60f1d3067bf2bef1a41ae9f84c5d010b3b6c4d8e243bd69081347907",
+      "source": {
+        "commit": "546c1f49ee62585f773f2f39671c0d1a8f6a61c6",
+        "path": "ipfs_accelerate_py/agent_supervisor/todo_daemon/native_metadata_parent_resources.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 336931,
+      "git_blob": "81c580d3e5194a4c0a369488bee043c1a74f2230",
+      "path": "ipfs_accelerate_py/agent_supervisor/validation/validation_scheduler.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_tree",
+      "sha256": "10ca99256647e8bbf5f62e9b8a30a5f38533a1030735894799805da775714629",
+      "source": {
+        "commit": "546c1f49ee62585f773f2f39671c0d1a8f6a61c6",
+        "path": "ipfs_accelerate_py/agent_supervisor/validation/validation_scheduler.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 71323,
+      "git_blob": "2b9f0b4ef2cb03bd2aa9a1f35562fb32f7351200",
+      "path": "test/api/test_agent_supervisor_execution_packet_admission.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "existing_archive",
+      "sha256": "117ec9862a819e3cd55604c24e935b31a367e149383422c61aa7a584a5b76ab2",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_accelerate_py/117ec9862a819e3cd55604c24e935b31a367e149383422c61aa7a584a5b76ab2.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 19138,
+      "git_blob": "cc12ac063f561e8a508cc3c2fc2e498706896a71",
+      "path": "tests/unit/agent_supervisor/test_validation_scheduler_prepared_admission.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_tree",
+      "sha256": "fb3b41818358619cbaf989b97f8cf1e36c4fa3cc19484c40942de99d8ee068a2",
+      "source": {
+        "commit": "546c1f49ee62585f773f2f39671c0d1a8f6a61c6",
+        "path": "tests/unit/agent_supervisor/test_validation_scheduler_prepared_admission.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 72579,
+      "git_blob": "7ef39dd1f46dcf23f880d1ba5fd70dfd3ae4ee0c",
+      "path": "ipfs_accelerate_py/agent_supervisor/rescue/native_executor_health.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "existing_archive",
+      "sha256": "efff5138bbe90b8f9b867728f657728b6d91b5294a2aec7f0a648a69c5bc81d1",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_accelerate_py/efff5138bbe90b8f9b867728f657728b6d91b5294a2aec7f0a648a69c5bc81d1.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 109012,
+      "git_blob": "7eae29c0e2fe52958bd3dd112a749bb717eff7f8",
+      "path": "ipfs_accelerate_py/agent_supervisor/rescue/scientific_executor.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "existing_archive",
+      "sha256": "84e743fc76af6dbe34fb48f59801a1f02aea7e945008653cf767e8696d2fb10a",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_accelerate_py/84e743fc76af6dbe34fb48f59801a1f02aea7e945008653cf767e8696d2fb10a.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 19180,
+      "git_blob": "74b56a6e6e7012818420c2078c4f9a8278e90b66",
+      "path": "test/api/test_agent_supervisor_scientific_source_lease_recovery.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_tree",
+      "sha256": "ff6871419840ad0f56a38d322ad2a60815871564739766fa61f94b3c89b3aac1",
+      "source": {
+        "commit": "546c1f49ee62585f773f2f39671c0d1a8f6a61c6",
+        "path": "test/api/test_agent_supervisor_scientific_source_lease_recovery.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 25082,
+      "git_blob": "a47d83d0988e3f491f82404035992e5a1f3861fb",
+      "path": "ipfs_accelerate_py/agent_supervisor/rescue/board_service_fleet_monitor.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_ancestor",
+      "sha256": "1e4447c88a5b069449539fa43c0b20f4c71141db5f8ab31cf9b58c8c02b6b28b",
+      "source": {
+        "commit": "d965474493c68d7c3312f7a2cc516ab67ef01f9f",
+        "path": "ipfs_accelerate_py/agent_supervisor/rescue/board_service_fleet_monitor.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 57671,
+      "git_blob": "e55427538d019e3edf70c31d544f7ad3db7f1eb1",
+      "path": "ipfs_accelerate_py/agent_supervisor/rescue/board_service_monitor.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_ancestor",
+      "sha256": "dd2c23dc3aad33cb190544557d1d419da7e48e2e3a22d7279667d753eb167b93",
+      "source": {
+        "commit": "d965474493c68d7c3312f7a2cc516ab67ef01f9f",
+        "path": "ipfs_accelerate_py/agent_supervisor/rescue/board_service_monitor.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 44020,
+      "git_blob": "d8d62785a2cfb30d59ff5d6c3002117628f5f42c",
+      "path": "test/api/test_board_service_fleet_monitor.py",
+      "repository": "ipfs_accelerate_py",
+      "retention": "main_ancestor",
+      "sha256": "7dac716829d1637e2d948d3d9bbd60049f2b725e631a5f98cd839280da2177da",
+      "source": {
+        "commit": "d965474493c68d7c3312f7a2cc516ab67ef01f9f",
+        "path": "test/api/test_board_service_fleet_monitor.py",
+        "repo": "ipfs_accelerate_py"
+      }
+    },
+    {
+      "bytes": 266112,
+      "git_blob": "25d66e08184767e5be0620c1aee9c65037b699a8",
+      "path": "ipfs_datasets_py/logic/autoformal/supervisor_loop.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "dab26687633b2591535f05a59581ab79ea8f3d4e5c0758f942ebb42c6508785c",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/retained-legal-autoformalization-work-20261127/tmp-work/P2-V4-CLI-ordinary33-isolated-Guide571-LzSFO07f/datasets/ipfs_datasets_py/logic/autoformal/supervisor_loop.py.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 90333,
+      "git_blob": "3ccca27746e1157e660445ac4e037f5afe28bf4f",
+      "path": "scripts/ops/legal_ir/run_autoformal_supervisor.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "430ef4fa773766c785efb5c26f48e10f6705025f80cbe11d8fc278bbdd95acbc",
+      "source": {
+        "commit": "c8e1e676e4c8dd7761568b24c6d23674d08aa8bc",
+        "path": "scripts/ops/legal_ir/run_autoformal_supervisor.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 14063,
+      "git_blob": "7a479fff21d3c68084081957543e045770881ca8",
+      "path": "tests/unit/logic/test_supervisor_job_packet_index.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "8fa4591cbf8edcfe81d5470bfb4fdf54d8495f8fe75663b8f3272a3f3fd7cc64",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "tests/unit/logic/test_supervisor_job_packet_index.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 17900,
+      "git_blob": "e4258791c27ac911e9560e591edaaa242ef3a2e3",
+      "path": "tests/unit/logic/test_supervisor_job_packet_index_cli.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "f9f7a0400ee96692562f46a9a5ccc4129b7de6a895d4f741a807bd94af1bb430",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "tests/unit/logic/test_supervisor_job_packet_index_cli.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 66699,
+      "git_blob": "e70fdbf9bb8f2cfe28f1547f490dff39d268d643",
+      "path": "tests/unit/logic/test_supervisor_loop.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "b41b7a6e3ebba056f438cbefa4a6d47f945f2b9023eb9f1101a3d247a3a72900",
+      "source": {
+        "commit": "e82ad971f521458ba1832b5eed53f7f06d48cad9",
+        "path": "tests/unit/logic/test_supervisor_loop.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 91336,
+      "git_blob": "2f2b46876c378541b7c69226d151897246986b85",
+      "path": "ipfs_datasets_py/logic/autoformal/WORLD-OBJECTIVE-GRAPH.json",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "3afbe40fd23dbc6f18633d06b589c662270b30661c1880c0cac068048a57efb9",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "ipfs_datasets_py/logic/autoformal/WORLD-OBJECTIVE-GRAPH.json",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 143415,
+      "git_blob": "1015cd3415c6acf70f627e566f6775dbeff3423d",
+      "path": "ipfs_datasets_py/logic/autoformal/WORLD-OBJECTIVE-HEAP.md",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "9770bf56bee5037a49c9e37bf1c7df340a9523901488ed088ac0f37785f69e59",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/9770bf56bee5037a49c9e37bf1c7df340a9523901488ed088ac0f37785f69e59.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 34898,
+      "git_blob": "d28ed79c70c0ba233172b0b22244fa9dee30533b",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_f18_conditions_v1.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "8aaabd783ed0374f9f92abef8e1d289e6cb43a54e41faad9605baf49412f9208",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/8aaabd783ed0374f9f92abef8e1d289e6cb43a54e41faad9605baf49412f9208.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 45170,
+      "git_blob": "f53e9e4342bd8866a7e0d413550afc6730219dd8",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_owned_execution.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "53e5c221e6d76793d1c6d2c4e90d885571dd16c60ded449b8a3d886bc342c2c4",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_owned_execution.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 36473,
+      "git_blob": "73fbbaca7a5df40edda9fafcc226b1a51c1daa04",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_owned_training.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "339e08d64660df9d39a2ffea570d9f68e5d709ed8566f500e91f212f6adda55d",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_owned_training.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 19572,
+      "git_blob": "c7ce2e02a3bd9598242886faea000784dc366aeb",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "61c9f26d9cbb2a1f9fe1e4fc4491f1b21556b55f6790d3e61fd4c2099af29c4c",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/61c9f26d9cbb2a1f9fe1e4fc4491f1b21556b55f6790d3e61fd4c2099af29c4c.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 9253,
+      "git_blob": "dbb977549c723bc1dc33cd42196695363297a642",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_campaign_process_worker.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "21d5f8de6b1b60b9357d266d2bab8870b67e0e93244720141effe19bfc13f099",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/21d5f8de6b1b60b9357d266d2bab8870b67e0e93244720141effe19bfc13f099.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 41756,
+      "git_blob": "ca497b8f86b8449827dd96bbfc65a5d751f4e380",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/autoencoder_daemon_resources.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "0a2ee6f66c0b7613dc4b44966c9b991fbda9faf1fbc7eb3aa00c3ac5be9c8238",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/0a2ee6f66c0b7613dc4b44966c9b991fbda9faf1fbc7eb3aa00c3ac5be9c8238.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 15228,
+      "git_blob": "ebeb7a292f0c28fa8b8f05b5aeae40821c1f9b9b",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_f18_conditions_v1.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "d5cdb5d3618d00716907dbf2cf19249be5c7436ed69d2093def1ac8b4e8bad44",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/d5cdb5d3618d00716907dbf2cf19249be5c7436ed69d2093def1ac8b4e8bad44.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 47496,
+      "git_blob": "a0a84da0d2a3c64ad7bd556fd89f7217b2c91ceb",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_owned_execution.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "e90732ca1551a1bc8a3fdf68de04672dbafc7cd8e23ceec8958da35dc4addaf1",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_owned_execution.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 42122,
+      "git_blob": "3cd5ec77505f2a9a17eb5eec73ab1da97889bb67",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_owned_training.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "4807e2194e54e45285a5d32df2c3000e3b6197b0ce7950455ed100b623b42783",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_owned_training.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 35381,
+      "git_blob": "6e75c21190a5c8dc7aa6060b21f899e985fcd26e",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_campaign_process.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "40454ec995d9cea82907b52d8767c3403044113149ee93149ddd66215122a4bc",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/40454ec995d9cea82907b52d8767c3403044113149ee93149ddd66215122a4bc.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 42182,
+      "git_blob": "24843fd0d45e0c725fc992873ec55f794d7dfb83",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_autoencoder_daemon_resources.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "6c72a6d5fee89a5d24cd672c77ae3a2cc7289f5bfeba1a7ccdd33886b146e60e",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/6c72a6d5fee89a5d24cd672c77ae3a2cc7289f5bfeba1a7ccdd33886b146e60e.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 28878,
+      "git_blob": "d8aa7f6fdc5797e38e4811dcce9540f06f91a727",
+      "path": "ipfs_datasets_py/logic/formalization/autoencoder/alignment_relation_declarations.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "fe3f0b9f90e189f00a97b111949e4b825110ae9c8883aea3dad3b75ff4888f5f",
+      "source": {
+        "commit": "e24d2455f452580d22ac2aa267c936943d55caca",
+        "path": "ipfs_datasets_py/logic/formalization/autoencoder/alignment_relation_declarations.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 36177,
+      "git_blob": "64402d036cfba65950d9c5695f043eff40eec080",
+      "path": "ipfs_datasets_py/logic/formalization/autoencoder/alignment_relation_mask_handoff.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "8f67306567dc431fec871bdb4234e1959c83a191b153f9ba8d96d1a66552fe68",
+      "source": {
+        "commit": "e24d2455f452580d22ac2aa267c936943d55caca",
+        "path": "ipfs_datasets_py/logic/formalization/autoencoder/alignment_relation_mask_handoff.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 69652,
+      "git_blob": "3ded47724f2bdc7e9e93507b0e004a0714f22992",
+      "path": "ipfs_datasets_py/logic/formalization/proposal_advisors.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "96a5cf85352a70199938f2994b04a2d9d3b92b78c0af31dcc7329af62039d800",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/renewed-all-work-20261129/retained-historical-source/objects/3ded47724f2bdc7e9e93507b0e004a0714f22992.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 58133,
+      "git_blob": "ad21acae2a3420e8c560fd26006504fcfb6849df",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "7963ebcb291c0476f0cccc4123e28a519187970f02dbd9059fce78e661287c3c",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/retained-legal-autoformalization-work-20261127-renewed/coordination/Phase5-existing-split-producer-portable-owner-private-v01-dqg82u94/before/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_eval_splits.py.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 74749,
+      "git_blob": "ff43e444d902e976c24e000746e33aa5def8dbd6",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "80ec0e6cb99dd8cbb6660f5576e85c8e3f38c4f9e64b875797e0c47b7b7340f7",
+      "source": {
+        "commit": "c8e1e676e4c8dd7761568b24c6d23674d08aa8bc",
+        "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_evaluation_artifacts.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 85453,
+      "git_blob": "b4775af7b93595c8c0a027e730ced7e2305d5ca9",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "4a05f005e1a485f851170a42d6ee17f7f7009b12710002a3bc8dd01a62edb1a0",
+      "source": {
+        "commit": "c8e1e676e4c8dd7761568b24c6d23674d08aa8bc",
+        "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_ir_semantic_metrics.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 60963,
+      "git_blob": "8b8ea3cdc5e924a9a6338808cb336b75ede55df3",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_joint_retrieval.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "eed4fc3258301c76df9e108194b5c073398e032ab06d82a029b9ce3f5acea114",
+      "source": {
+        "commit": "e24d2455f452580d22ac2aa267c936943d55caca",
+        "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_joint_retrieval.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 43398,
+      "git_blob": "cc2590c8710c344560c24f8d11ea91bf0b1f4b34",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "b0b9111131d854d26c116d4139ddb96981706c918855dbff16d98d0c69068cad",
+      "source": {
+        "commit": "c8e1e676e4c8dd7761568b24c6d23674d08aa8bc",
+        "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_span_consumer_binding.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 32538,
+      "git_blob": "21f2abf6d92ae010bd4c2ca564c1e2f4fc80a794",
+      "path": "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legal_structured_retrieval.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "f642a381a1db43a3ff6f4e616eafe18bedc2ce97b37db829b1ff420f36eebba2",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/f642a381a1db43a3ff6f4e616eafe18bedc2ce97b37db829b1ff420f36eebba2.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 20198,
+      "git_blob": "63039a5e660e403ecd5b5ebe0c3e675032295a5f",
+      "path": "tests/fixtures/legal_ir/joint_retrieval/legacy_source_577698.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_tree",
+      "sha256": "577698c99d0cdd2209bdaaee01b40778f46251e9e1256d7537312d6655cdcb9d",
+      "source": {
+        "commit": "af258ad48f1864c46b942f064b052104fd7a42ea",
+        "path": "tests/fixtures/legal_ir/joint_retrieval/legacy_source_577698.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 33846,
+      "git_blob": "d3ffd49fbb9bc1295f99a292f421524950399d6a",
+      "path": "tests/unit/logic/formalization/autoencoder/test_alignment_relation_declarations.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "2462660a7726191d15910312cad4e65958541ea9d34251b1987ed09fd0b2b014",
+      "source": {
+        "commit": "e24d2455f452580d22ac2aa267c936943d55caca",
+        "path": "tests/unit/logic/formalization/autoencoder/test_alignment_relation_declarations.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 42113,
+      "git_blob": "3b8344b9c1cd1b09298a32151d3539ec7e24f9df",
+      "path": "tests/unit/logic/formalization/autoencoder/test_alignment_relation_mask_handoff.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "226c95187e6c49b65148e7c813bc800470e73c8d2f9719953fcd477b05dd090a",
+      "source": {
+        "commit": "e24d2455f452580d22ac2aa267c936943d55caca",
+        "path": "tests/unit/logic/formalization/autoencoder/test_alignment_relation_mask_handoff.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 27619,
+      "git_blob": "0fd5b1129bb701799b896d13845010de7fd7e790",
+      "path": "tests/unit/logic/formalization/test_typed_expression_bridge.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "78b36d95761aa2a63ed710c572f3e0c3aec0d8900c09f25122ad636162c6f618",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/renewed-all-work-20261129/retained-historical-source/objects/0fd5b1129bb701799b896d13845010de7fd7e790.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 36986,
+      "git_blob": "8ce745f489576a0aa252067b42b492036d6cb7a4",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "5b76e860a3032f782345339ff0ffa5e4605df4b936da71750ef11f1ad30f0a93",
+      "source": {
+        "commit": "c8e1e676e4c8dd7761568b24c6d23674d08aa8bc",
+        "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_evaluation_artifacts.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 17052,
+      "git_blob": "d4f5d7ce4fe4dab5e6eff5ee175d2b409df9e523",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "83d472b1c95e0197ec1a4f6452b2d8cbba2110cc8e603acde2a3653dd651af03",
+      "source": {
+        "commit": "c8e1e676e4c8dd7761568b24c6d23674d08aa8bc",
+        "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_ir_semantic_metrics.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 39886,
+      "git_blob": "ca3015103f18208345b728010ad6f3089faef4e7",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_joint_retrieval.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "413ac0faf6174317da90d13ab8273b534080e528f54433ab40db3194dfa939b2",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/413ac0faf6174317da90d13ab8273b534080e528f54433ab40db3194dfa939b2.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 53138,
+      "git_blob": "46ceca507e1485b82a5f2965b1894e22e4049a60",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_consumer_binding.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "main_ancestor",
+      "sha256": "aac53b0c5076791ab278a29d1899782203298df44ea3a022f3d86e255e38b30b",
+      "source": {
+        "commit": "c8e1e676e4c8dd7761568b24c6d23674d08aa8bc",
+        "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_span_consumer_binding.py",
+        "repo": "ipfs_datasets_py"
+      }
+    },
+    {
+      "bytes": 31397,
+      "git_blob": "41b5845ce06f7f448145e7b827b3314ffb149bd4",
+      "path": "tests/unit/optimizers/logic_theorem_optimizer/test_legal_structured_retrieval.py",
+      "repository": "ipfs_datasets_py",
+      "retention": "existing_archive",
+      "sha256": "134119f2a57181dd0cc5178a934120a32ec711be48939ba78fc0ca44b1b11dad",
+      "source": {
+        "commit": "a63d9c8a81802e7df77eb77406890bae01a0cca4",
+        "path": "docs/reconciliation/worktree-main-reconciliation-20261127/additional-worktree-sources/retained/ipfs_datasets_py/134119f2a57181dd0cc5178a934120a32ec711be48939ba78fc0ca44b1b11dad.DATA",
+        "repo": "lift_coding"
+      }
+    },
+    {
+      "bytes": 9703,
+      "git_blob": "b9dfd43cb1647b4527242528b6ec7d05265dc6c7",
+      "path": "data/agent_supervisor/ipfs_datasets_logic_family_parser/refill/fixed_point_receipt.json",
+      "repository": "ipfs_datasets_py",
+      "retention": "included_receipt",
+      "sha256": "df389198f2f1a5982ede95ce775c468ad7a85abf8447f4d0cc51f8b6f5eddc2c",
+      "source": {
+        "path": "docs/reconciliation/retained-legal-autoformalization-work-20261201/periodic-publication/fixed-point-receipt-20261226.json.DATA",
+        "repo": "lift_coding"
+      }
+    }
+  ],
+  "files": 50,
+  "receipt_scope": "The temporary parser receipt records two empty scans. It grants no authority to mutate, mark work complete or approve a legal interpretation.",
+  "restoration": "Use the repository under github.com/endomorphosis identified in each source. Read the exact path at its recorded commit or, for the included receipt, at this archive revision. Check the byte count, Git blob and SHA-256 before restoring to a separate directory. Preserve newer production code.",
+  "schema": "legalir-worktree-restoration-index/v1",
+  "scope": "50 files saved from seven LegalIR worktrees and one temporary parser checkout. Other worktrees were outside this selection. Ignored files remain private.",
+  "verified_main_bases": {
+    "ipfs_accelerate_py": "546c1f49ee62585f773f2f39671c0d1a8f6a61c6",
+    "ipfs_datasets_py": "af258ad48f1864c46b942f064b052104fd7a42ea",
+    "lift_coding": "a63d9c8a81802e7df77eb77406890bae01a0cca4"
+  }
+}
