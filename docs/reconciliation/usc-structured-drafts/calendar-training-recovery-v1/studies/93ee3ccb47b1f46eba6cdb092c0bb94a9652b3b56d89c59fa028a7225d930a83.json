@@ -1,0 +1,831 @@
+{
+  "candidate_promotion": false,
+  "closed_fit_and_inference": {
+    "width48-1729": {
+      "fit": {
+        "bytes": 4857,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1729-fit/terminal.json",
+        "sha256": "a8b82cc2509e34eaaa315795a182894ac7f3ed62488617ac4958ebcbf7111de4"
+      },
+      "overlay": {
+        "bytes": 52521,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1729-fit/qualifier-overlays.json",
+        "sha256": "9a42f4e27652c992b588b824b142ee883c9c6fa0f3d5bae382d71a83a4bd3488"
+      },
+      "predict": {
+        "bytes": 4550,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1729-predict/terminal.json",
+        "sha256": "fed784de528aff9c72209a6e6d85e7fea39569f7fdaa8b32a75837da472a4160"
+      },
+      "prediction": {
+        "bytes": 1168145,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1729-predict/predictions.json",
+        "sha256": "cd8a1ce203408e45aa5af6b4483701da09fdcc0ba6dbf2c151bfb7ec03fbb051"
+      }
+    },
+    "width48-1733": {
+      "fit": {
+        "bytes": 4867,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1733-fit/terminal.json",
+        "sha256": "c9374c7386fc45e62e92beaa6a093aedd79cf608168f182d808445e2e2210943"
+      },
+      "overlay": {
+        "bytes": 52408,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1733-fit/qualifier-overlays.json",
+        "sha256": "631a86955abf6680d9aa1f836131af69adb27c7bce291323f6b8c23b48694296"
+      },
+      "predict": {
+        "bytes": 4550,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1733-predict/terminal.json",
+        "sha256": "7967d90702359b7abc0d99dd0e79eb3c914a7fc368a938134b2dbc68fa01d329"
+      },
+      "prediction": {
+        "bytes": 1132799,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/width48-1733-predict/predictions.json",
+        "sha256": "22fa5a988396d36ccf35153fd64182773023f95b8cd99ffc006252e539c8cae8"
+      }
+    }
+  },
+  "closed_scheduler_refs": {
+    "fit-scheduler.json": {
+      "bytes": 1326,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/fit-scheduler.json",
+      "sha256": "b19a59290a5d4cad83f5116c55fda3efdd987f807063475bb9d04f0e29bd8e1b"
+    },
+    "lean-scheduler.json": {
+      "bytes": 1931,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-scheduler.json",
+      "sha256": "2f7612828e022bd7fbb1a4d16a149596ce50dc62130781d844a3f5fbe3804441"
+    },
+    "native-ci-scheduler.json": {
+      "bytes": 2291,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/native-ci-scheduler.json",
+      "sha256": "8e48e0e5b507248eebb42b253c9197189a0836b7468161f4840d6b495b1e7b73"
+    },
+    "predict-scheduler.json": {
+      "bytes": 1331,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/predict-scheduler.json",
+      "sha256": "32c5d52fc57a287992f31957c1e95464b8768d2379ea07dbfb2a6700b6f654a7"
+    }
+  },
+  "fresh_scoring_manifest": {
+    "bytes": 6177,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/qualifier-fresh-panel-MUYprqQu/heldout-panel.json",
+    "sha256": "be843f11a2f71225c6ff5a7df2c87135de236b23e47cd4a793f8bf407699f59d"
+  },
+  "full_result": {
+    "bytes": 535247,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/CLOSED-detached-calendar-qualifiers.json",
+    "sha256": "dbc3a12036367c1ddb3dd961cef083278995f4cfa51642a7346e0e93029802fe"
+  },
+  "measurements": {
+    "fresh": {
+      "width48-1729/frozen": {
+        "all_attempt_normalized_edit_loss": 0.8199509014481124,
+        "all_roles_exact": 39,
+        "by_qualifier_presence": {
+          "both": 0,
+          "condition_only": 0,
+          "exception_only": 0,
+          "neither": 10
+        },
+        "complete_layouts": 0,
+        "denominator": 48,
+        "lean_verified_exact": 10,
+        "modality_correct": 43,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 37,
+          "exceptions": 42
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 24,
+          "exceptions": 18
+        },
+        "role_exact": {
+          "action": 48,
+          "actor": 44,
+          "object": 43
+        },
+        "wording_exact": 6
+      },
+      "width48-1729/ordinary_replay": {
+        "all_attempt_normalized_edit_loss": 0.8199509014481124,
+        "all_roles_exact": 39,
+        "by_qualifier_presence": {
+          "both": 0,
+          "condition_only": 0,
+          "exception_only": 0,
+          "neither": 10
+        },
+        "complete_layouts": 0,
+        "denominator": 48,
+        "lean_verified_exact": 10,
+        "modality_correct": 43,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 42
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 24,
+          "exceptions": 18
+        },
+        "role_exact": {
+          "action": 48,
+          "actor": 44,
+          "object": 43
+        },
+        "wording_exact": 6
+      },
+      "width48-1729/qualifier_mix": {
+        "all_attempt_normalized_edit_loss": 0.6335000659163945,
+        "all_roles_exact": 39,
+        "by_qualifier_presence": {
+          "both": 1,
+          "condition_only": 3,
+          "exception_only": 6,
+          "neither": 10
+        },
+        "complete_layouts": 0,
+        "denominator": 48,
+        "lean_verified_exact": 20,
+        "modality_correct": 43,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 45,
+          "exceptions": 35
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 42,
+          "exceptions": 26
+        },
+        "role_exact": {
+          "action": 48,
+          "actor": 44,
+          "object": 43
+        },
+        "wording_exact": 12
+      },
+      "width48-1733/frozen": {
+        "all_attempt_normalized_edit_loss": 0.8604099406276315,
+        "all_roles_exact": 43,
+        "by_qualifier_presence": {
+          "both": 0,
+          "condition_only": 0,
+          "exception_only": 0,
+          "neither": 8
+        },
+        "complete_layouts": 0,
+        "denominator": 48,
+        "lean_verified_exact": 8,
+        "modality_correct": 32,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 47,
+          "exceptions": 38
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 24,
+          "exceptions": 14
+        },
+        "role_exact": {
+          "action": 44,
+          "actor": 48,
+          "object": 47
+        },
+        "wording_exact": 4
+      },
+      "width48-1733/ordinary_replay": {
+        "all_attempt_normalized_edit_loss": 0.8604099406276315,
+        "all_roles_exact": 43,
+        "by_qualifier_presence": {
+          "both": 0,
+          "condition_only": 0,
+          "exception_only": 0,
+          "neither": 8
+        },
+        "complete_layouts": 0,
+        "denominator": 48,
+        "lean_verified_exact": 8,
+        "modality_correct": 32,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 47,
+          "exceptions": 38
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 24,
+          "exceptions": 14
+        },
+        "role_exact": {
+          "action": 44,
+          "actor": 48,
+          "object": 47
+        },
+        "wording_exact": 4
+      },
+      "width48-1733/qualifier_mix": {
+        "all_attempt_normalized_edit_loss": 0.563809329451434,
+        "all_roles_exact": 43,
+        "by_qualifier_presence": {
+          "both": 4,
+          "condition_only": 5,
+          "exception_only": 7,
+          "neither": 8
+        },
+        "complete_layouts": 4,
+        "denominator": 48,
+        "lean_verified_exact": 24,
+        "modality_correct": 32,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 48,
+          "exceptions": 45
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 43,
+          "exceptions": 40
+        },
+        "role_exact": {
+          "action": 44,
+          "actor": 48,
+          "object": 47
+        },
+        "wording_exact": 13
+      }
+    },
+    "prior_qualifiers": {
+      "width48-1729/frozen": {
+        "all_attempt_normalized_edit_loss": 0.8849175362468129,
+        "all_roles_exact": 32,
+        "complete_layouts": 2,
+        "denominator": 36,
+        "lean_verified_exact": 6,
+        "modality_correct": 32,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 24,
+          "exceptions": 29
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 18,
+          "exceptions": 20
+        },
+        "role_exact": {
+          "action": 36,
+          "actor": 34,
+          "object": 34
+        },
+        "wording_exact": 0
+      },
+      "width48-1729/ordinary_replay": {
+        "all_attempt_normalized_edit_loss": 0.8849175362468129,
+        "all_roles_exact": 32,
+        "complete_layouts": 2,
+        "denominator": 36,
+        "lean_verified_exact": 6,
+        "modality_correct": 32,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 23,
+          "exceptions": 29
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 17,
+          "exceptions": 20
+        },
+        "role_exact": {
+          "action": 36,
+          "actor": 34,
+          "object": 34
+        },
+        "wording_exact": 0
+      },
+      "width48-1729/qualifier_mix": {
+        "all_attempt_normalized_edit_loss": 0.4749773269792494,
+        "all_roles_exact": 32,
+        "complete_layouts": 4,
+        "denominator": 36,
+        "lean_verified_exact": 21,
+        "modality_correct": 32,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 29
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 33,
+          "exceptions": 26
+        },
+        "role_exact": {
+          "action": 36,
+          "actor": 34,
+          "object": 34
+        },
+        "wording_exact": 14
+      },
+      "width48-1733/frozen": {
+        "all_attempt_normalized_edit_loss": 0.9231320513399406,
+        "all_roles_exact": 35,
+        "complete_layouts": 0,
+        "denominator": 36,
+        "lean_verified_exact": 4,
+        "modality_correct": 26,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 24
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 18,
+          "exceptions": 12
+        },
+        "role_exact": {
+          "action": 35,
+          "actor": 36,
+          "object": 36
+        },
+        "wording_exact": 0
+      },
+      "width48-1733/ordinary_replay": {
+        "all_attempt_normalized_edit_loss": 0.9231320513399406,
+        "all_roles_exact": 35,
+        "complete_layouts": 0,
+        "denominator": 36,
+        "lean_verified_exact": 4,
+        "modality_correct": 26,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 24
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 18,
+          "exceptions": 12
+        },
+        "role_exact": {
+          "action": 35,
+          "actor": 36,
+          "object": 36
+        },
+        "wording_exact": 0
+      },
+      "width48-1733/qualifier_mix": {
+        "all_attempt_normalized_edit_loss": 0.6294318594887996,
+        "all_roles_exact": 35,
+        "complete_layouts": 1,
+        "denominator": 36,
+        "lean_verified_exact": 16,
+        "modality_correct": 26,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 29
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 36,
+          "exceptions": 22
+        },
+        "role_exact": {
+          "action": 35,
+          "actor": 36,
+          "object": 36
+        },
+        "wording_exact": 6
+      }
+    },
+    "prior_width": {
+      "width48-1729/frozen": {
+        "all_attempt_normalized_edit_loss": 0.2873551692928013,
+        "all_roles_exact": 32,
+        "complete_layouts": 9,
+        "denominator": 36,
+        "lean_verified_exact": 31,
+        "modality_correct": 35,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 36
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 36,
+          "exceptions": 36
+        },
+        "role_exact": {
+          "action": 36,
+          "actor": 33,
+          "object": 34
+        },
+        "wording_exact": 13
+      },
+      "width48-1729/ordinary_replay": {
+        "all_attempt_normalized_edit_loss": 0.2873551692928013,
+        "all_roles_exact": 32,
+        "complete_layouts": 9,
+        "denominator": 36,
+        "lean_verified_exact": 31,
+        "modality_correct": 35,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 36
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 36,
+          "exceptions": 36
+        },
+        "role_exact": {
+          "action": 36,
+          "actor": 33,
+          "object": 34
+        },
+        "wording_exact": 13
+      },
+      "width48-1729/qualifier_mix": {
+        "all_attempt_normalized_edit_loss": 0.2873551692928013,
+        "all_roles_exact": 32,
+        "complete_layouts": 9,
+        "denominator": 36,
+        "lean_verified_exact": 31,
+        "modality_correct": 35,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 36,
+          "exceptions": 36
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 36,
+          "exceptions": 36
+        },
+        "role_exact": {
+          "action": 36,
+          "actor": 33,
+          "object": 34
+        },
+        "wording_exact": 13
+      },
+      "width48-1733/frozen": {
+        "all_attempt_normalized_edit_loss": 0.4647164685744699,
+        "all_roles_exact": 30,
+        "complete_layouts": 2,
+        "denominator": 36,
+        "lean_verified_exact": 22,
+        "modality_correct": 26,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 31,
+          "exceptions": 30
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 31,
+          "exceptions": 30
+        },
+        "role_exact": {
+          "action": 30,
+          "actor": 36,
+          "object": 32
+        },
+        "wording_exact": 12
+      },
+      "width48-1733/ordinary_replay": {
+        "all_attempt_normalized_edit_loss": 0.4647164685744699,
+        "all_roles_exact": 30,
+        "complete_layouts": 2,
+        "denominator": 36,
+        "lean_verified_exact": 22,
+        "modality_correct": 26,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 31,
+          "exceptions": 30
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 31,
+          "exceptions": 30
+        },
+        "role_exact": {
+          "action": 30,
+          "actor": 36,
+          "object": 32
+        },
+        "wording_exact": 12
+      },
+      "width48-1733/qualifier_mix": {
+        "all_attempt_normalized_edit_loss": 0.4647164685744699,
+        "all_roles_exact": 30,
+        "complete_layouts": 2,
+        "denominator": 36,
+        "lean_verified_exact": 22,
+        "modality_correct": 26,
+        "qualifier_count_of_exact_presence": {
+          "conditions": 31,
+          "exceptions": 30
+        },
+        "qualifier_count_of_exact_span_or_absence": {
+          "conditions": 31,
+          "exceptions": 30
+        },
+        "role_exact": {
+          "action": 30,
+          "actor": 36,
+          "object": 32
+        },
+        "wording_exact": 12
+      }
+    }
+  },
+  "native_receipts": {
+    "fresh": [
+      {
+        "compiled_only_reverse": {
+          "bytes": 26860,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-00/compiled-readback.json",
+          "sha256": "3d63a88cd11f1991eaf07a3cd8c742508068f3f74734151c2ddc063b49c4f7c8"
+        },
+        "counts": {
+          "direct": 14,
+          "negative": 2
+        },
+        "roster": {
+          "bytes": 3401,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-00/verification-roster.json",
+          "sha256": "4be20f49ebab769c344502014df2c26a02d36a71385f9b667b3b50c7dce810ae"
+        },
+        "terminal": {
+          "bytes": 15949,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-00/terminal.json",
+          "sha256": "00918eb456384117df055736749b19f18a11a64acf0867b66eb68ea35d51e68d"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 27414,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-01/compiled-readback.json",
+          "sha256": "494c31dca5e2623d2a2f299694a9bc72b8cc8932806f3057164e275d8ad0885d"
+        },
+        "counts": {
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 2879,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-01/verification-roster.json",
+          "sha256": "c7f907a4304b62dc5b073de6e8c8b60d78971e3445b700a661ab3f6f94f04b68"
+        },
+        "terminal": {
+          "bytes": 14432,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-01/terminal.json",
+          "sha256": "43adaa616c8bee9977aa9ed868d39e10ff80739c1f49c4055171935ea11d74fc"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 13832,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-02/compiled-readback.json",
+          "sha256": "24934eb2eb766a151e68abf89a7e5aa66b1fd0ba39c593422ceb9a07cd3c9762"
+        },
+        "counts": {
+          "direct": 5
+        },
+        "roster": {
+          "bytes": 1042,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-02/verification-roster.json",
+          "sha256": "a74f1967313ab7e3eb3f963d6a0447388c2747e0af2319cd7789a1bda8d5d3c7"
+        },
+        "terminal": {
+          "bytes": 9080,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-fresh-02/terminal.json",
+          "sha256": "a6b1669de2b1fc212d16ca08b7be633b445ae69ca20ab9589166c3e113e0f3bf"
+        }
+      }
+    ],
+    "prior_qualifiers": [
+      {
+        "compiled_only_reverse": {
+          "bytes": 27160,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-00/compiled-readback.json",
+          "sha256": "24d0b172ab594fe282dbd131af8c1b0d1f5b471492de043f7b9054b37bf9bd6a"
+        },
+        "counts": {
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 2831,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-00/verification-roster.json",
+          "sha256": "dfeeeb99b8eeedf36b85a15835102c2462902dd1027b8bc5a811fd48552cc4d1"
+        },
+        "terminal": {
+          "bytes": 14434,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-00/terminal.json",
+          "sha256": "4298365492b94813e4ae2b07cff6c816ef4e795da032fbd083a58975f9091252"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 27775,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-01/compiled-readback.json",
+          "sha256": "a724a98e6599f848b865b058fde34a6c63c2c5af93ea606b1cacaa03f61f467c"
+        },
+        "counts": {
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 2831,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-01/verification-roster.json",
+          "sha256": "74cbbb381d50313cd4049a44c3c08e0199f69dfe504bb459d0e0c66e0fade521"
+        },
+        "terminal": {
+          "bytes": 14432,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-01/terminal.json",
+          "sha256": "ce5c55d54f2c92552750ab1ab46538a93eda58bedf98fc7169534b3f2b852058"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 9440,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-02/compiled-readback.json",
+          "sha256": "ff8a0dc035559a0d00e2ad51fb62d31d56d3d7709a533f8616d94d04b7bdea87"
+        },
+        "counts": {
+          "direct": 2
+        },
+        "roster": {
+          "bytes": 407,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-02/verification-roster.json",
+          "sha256": "defb90f90a0785cddb04c4259b1bca12939b9560c4034ce13ab52a54e8ca2082"
+        },
+        "terminal": {
+          "bytes": 7295,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_qualifiers-02/terminal.json",
+          "sha256": "d3af8846d5ddfe078c4beed0e6802ce7b523e6694c6e2bc2a1bc4ddb3d82fce5"
+        }
+      }
+    ],
+    "prior_width": [
+      {
+        "compiled_only_reverse": {
+          "bytes": 27211,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-00/compiled-readback.json",
+          "sha256": "c44eb51379714344bca53d46338575b84192d221addbe6f4f2b1bacde27a504b"
+        },
+        "counts": {
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 2873,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-00/verification-roster.json",
+          "sha256": "e51b978dd3f09e3ef47b7e927a6d951364e28433bbbaeee6657c022d2de706ca"
+        },
+        "terminal": {
+          "bytes": 14432,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-00/terminal.json",
+          "sha256": "1720e6ad79c92f4e0afce641d6f79ff5f6586593078b8523522c4d9b53c0a954"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 27088,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-01/compiled-readback.json",
+          "sha256": "1fa0ff505f22efe1b4ae67c18e747734e9fd7eb0838bbb0151c7e402eb564eea"
+        },
+        "counts": {
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 2873,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-01/verification-roster.json",
+          "sha256": "46ea74630561c5e5f636f72538a30a7f19250776e42edd63b211f42434daac79"
+        },
+        "terminal": {
+          "bytes": 14434,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-01/terminal.json",
+          "sha256": "9da2ef824095783bcdb2138b0f62deefe60ff0493c23fd931b22d322234de066"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 15255,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-02/compiled-readback.json",
+          "sha256": "5b6b0b924052833aa082c79b1f54d7c5ecb777f16d27e206842e03c31cb38ac4"
+        },
+        "counts": {
+          "direct": 6
+        },
+        "roster": {
+          "bytes": 1233,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-02/verification-roster.json",
+          "sha256": "e083485572dc6b185db13e0bd3a2b3508e0a045e74c64453bfbf5bacfb32346b"
+        },
+        "terminal": {
+          "bytes": 9671,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/lean-prior_width-02/terminal.json",
+          "sha256": "37d1952777971d1315dcf827318bbedc326401efbf9c4bb0ee211e607ab1e036"
+        }
+      }
+    ]
+  },
+  "native_workflow_ci_scope": "Exact selected workflow command and JUnit gate on installed local Lean 4.34.1",
+  "native_workflow_log": {
+    "bytes": 1976,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/native-ci.log",
+    "sha256": "f4eb374919e28d73584ac802af14f5e3e511681944d1e279d83610cd101d9639"
+  },
+  "native_workflow_run": {
+    "focused_qualifier_cases": 1,
+    "junit": {
+      "bytes": 1710,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/native-lean-v3-junit.xml",
+      "sha256": "6661d0d93f71788232a65a93bcbe4fb0000045dd2e51202dee56bb13b2777f22"
+    },
+    "passed": 9,
+    "skipped": 0
+  },
+  "prior_engineering_refusals": {
+    "bytes": 37455,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/DISPOSITION-native-prepared-refusals-v01.json",
+    "sha256": "04dbaedbda39598231e2e59a9c083eac880e35713aa920feb2d4e764a754a5ab"
+  },
+  "product_test_workflow_pins": [
+    {
+      "bytes": 42454,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/legal_canonical_calendar.py",
+      "sha256": "92304ac4a8358cef8e489984ca13eda99239c5f42fa824d8fe5f1344a03b4233"
+    },
+    {
+      "bytes": 23569,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/formalization/autoencoder/native_legal_qualified_lean.py",
+      "sha256": "c43a37c3eadc3219ceff2f6a1be9ccfa6596d53b25ca9d4fa14549ce35653781"
+    },
+    {
+      "bytes": 78563,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/autoformal/test_legal_canonical_calendar.py",
+      "sha256": "993fffb3fcbce6d55aa9b9261a1fd1eaede7c681b916911cfbe825ed3893b26f"
+    },
+    {
+      "bytes": 97707,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/.github/workflows/legal-v2-reasoner-ci.yml",
+      "sha256": "62612f4c606f8f36b84d212bbce19b530eefe3271c2f859881a09ea033ee11ea"
+    }
+  ],
+  "protocol": {
+    "bytes": 7858,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/protocol.json",
+    "sha256": "aa1eb9b922ba1a1f01abbc6555f8205abd4dd75e9c1ffb37d922f0b02251b7a6"
+  },
+  "qualified_native_counts": {
+    "fresh": {
+      "proof_checks": {
+        "direct": 33,
+        "negative": 2
+      },
+      "typed_rules": 33
+    },
+    "prior_qualifiers": {
+      "proof_checks": {
+        "direct": 30
+      },
+      "typed_rules": 30
+    },
+    "prior_width": {
+      "proof_checks": {
+        "direct": 34
+      },
+      "typed_rules": 34
+    }
+  },
+  "retained_setup_failures": [
+    {
+      "bytes": 518,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/freeze-retained-pin-failed.log",
+      "sha256": "36db06e57b8720af70496d744fdc462cd2808df3e35ea5ec80f465ad88d642b1"
+    },
+    {
+      "bytes": 509,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/freeze-fit-receipt-failed.log",
+      "sha256": "3abab4a35b5330f463e49ba36fb954295e4be31bc3d0a09f5a374987750f2255"
+    },
+    {
+      "bytes": 931,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/prepare-atomic-qualifier-refused.log",
+      "sha256": "554e799013a05913c8d3af4814bc16393f11b0451a2551d44df433fe7b643b18"
+    }
+  ],
+  "same_candidates_recovered_by_phrase_lowering": 45,
+  "scoring_manifests": {
+    "fresh": {
+      "bytes": 6177,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/qualifier-fresh-panel-MUYprqQu/heldout-panel.json",
+      "sha256": "be843f11a2f71225c6ff5a7df2c87135de236b23e47cd4a793f8bf407699f59d"
+    },
+    "prior_qualifiers": {
+      "bytes": 5238,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-reward-fresh-panel-FO53VrhJ/heldout-panel.json",
+      "sha256": "cf065ecfe91064151b64a0bb455eda801d90290257118cc10d66bc4cbe9e74a9"
+    },
+    "prior_width": {
+      "bytes": 3858,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/width-transfer-fresh-panel-11bnxUw5/heldout-panel.json",
+      "sha256": "7b9fc9a1e3d46a0b387e15de322174ae5b0a623dfe881de9208c368b434f9e94"
+    }
+  },
+  "software": {
+    "focused_qualifier_cases": 13,
+    "junit": {
+      "bytes": 74463,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/software-final.xml",
+      "sha256": "6c3e236d32e9835050e9321f456ca1e768711bdae482a2782591ebdc366791b2"
+    },
+    "passed": 338,
+    "skipped": 16
+  },
+  "source_baseline_commit": "b6a336c653939e5a363b3a6606990a7faf9a2295",
+  "source_only_freeze": {
+    "bytes": 3228,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/detached-calendar-qualifiers-gFqgofnN/frozen-before-reference.json",
+    "sha256": "b825fd646cb50fd817e32d2ec489c14c42694f01def33d0549a34d27ed9ba8ad"
+  },
+  "statutory_admission": false
+}

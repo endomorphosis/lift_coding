@@ -1,0 +1,73 @@
+{
+  "classification": "one matched-seed fictional grammar data-coverage experiment",
+  "completed_comparison": {
+    "bytes": 15968,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/scored-challenge-v04/CLOSED-quoted-compositional-learning.json",
+    "sha256": "8344759851127b9cb407ffae5b27ec7de40359c4f03df2353aebd3a28ac48992"
+  },
+  "fit_count_per_arm": 1,
+  "fit_owner": {
+    "bytes": 1470,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/actual-fit-v01/CLOSED-local-numerical-owner.json",
+    "sha256": "66f4c452a0267fd70d39919ee9915b7cd2ce088c076b98f7ae302f5194d38e02"
+  },
+  "fit_supervisor": {
+    "bytes": 4452,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/run-bounded-fit.py",
+    "sha256": "66d2e29d2eb9fd5432322fc109205eaf806bdc9fc0bb5a786c51210224ec20a8"
+  },
+  "fit_terminal": {
+    "bytes": 1025658,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/actual-fit-v01/terminal.json",
+    "sha256": "09cf3974d5ab456cf15ac46da05718a07ac5b8b387e1a5a61b534151658e0860"
+  },
+  "fit_worker": {
+    "bytes": 10138,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/fit-and-freeze-predictions.py",
+    "sha256": "990f229a787152fc581ef68c463f806f1397f50123640d28f52975ad021d3392"
+  },
+  "learned_candidates_reached_lean": 0,
+  "number_of_native_control_cases": 8,
+  "original_holdout_opened": false,
+  "qualifying_scorer": {
+    "bytes": 15501,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/score-frozen-actions.py",
+    "sha256": "6f445f83657acdb8d22b645a4d77156a1d1986833aa9b5cbd0ecfad8843531e2"
+  },
+  "recipe": {
+    "bytes": 2049,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/actual-fit-v01/recipe.json",
+    "sha256": "e478c43cad33e38210ec22725f304e9e0451205e42f5bc8c29276885963f06f1"
+  },
+  "scoring_failures_retained": [
+    {
+      "disposition": "Outer receipt field absent; corrected scoring to use the digest from the sealed worker recipe.",
+      "evidence": {
+        "bytes": 371,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/scored-challenge-v01/setup-failure.json",
+        "sha256": "bf885cf3842ca3224c3b7ff5a9b807e30e99f06fea2c5e5e63070de7d726ca80"
+      },
+      "stage": "score-v01"
+    },
+    {
+      "disposition": "Invocation lacked the required lake argument. No author judgments read and no Lean invocation.",
+      "evidence": {
+        "bytes": 370,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/scored-challenge-v02.stderr",
+        "sha256": "5af846843ff7150d51881f72944e074773835ee7ecab94cf891b02127b017900"
+      },
+      "stage": "score-v02"
+    },
+    {
+      "disposition": "The Elan default shim resolved a different installed Lean toolchain. Native build was not admitted.",
+      "evidence": {
+        "bytes": 1847,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/scored-challenge-v03.stderr",
+        "sha256": "a78d99045e07e95114b9d3fb2efb5cad518526db3831f52c8804359377f65f2d"
+      },
+      "stage": "score-v03"
+    }
+  ],
+  "statutory_review_or_admission": false,
+  "worktree_head": "e1e490f9b2"
+}

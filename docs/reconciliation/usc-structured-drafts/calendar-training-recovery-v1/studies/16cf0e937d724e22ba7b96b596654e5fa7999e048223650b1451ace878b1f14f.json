@@ -1,0 +1,204 @@
+{
+  "documentary": {
+    "added": {
+      "documents": 4410,
+      "requests": 14566,
+      "spans": 31368
+    },
+    "completed_batches": 1024,
+    "member_parses": {
+      "bytes": 254,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-grouped-member-replay-W6oBcUPW/remaining-resume1024.parses.json",
+      "sha256": "b6bd83eccdbe82cea00aa68431db84067490973e21b0d4c1e7697a84d3f8a18a"
+    },
+    "planned_batches": 4993,
+    "readback": {
+      "bytes": 297422,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-remaining-prefix1024-readback-miIDuF7P/verified-grouped-remaining-prefix-1024.json",
+      "sha256": "b775fa37ba410b8a4644f40bb624488b1c9f848b65b7bb51b8ae76d4241ad3cc"
+    },
+    "stdout": {
+      "bytes": 380,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-grouped-member-replay-W6oBcUPW/remaining-resume1024.stdout",
+      "sha256": "4b66709ddf36f5dd5c37e5d8f85ecc7cd0f4442c93f9781b92bac65fa85c6cc4"
+    },
+    "timing": {
+      "bytes": 1960,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-grouped-member-replay-W6oBcUPW/remaining-resume1024.time-and-stderr",
+      "sha256": "17107dbaa6d1afbe2b0d14ff9bb29d6e55aad011eed96e917717c453db2798c4"
+    },
+    "total": {
+      "documents": 15583,
+      "requests": 55431,
+      "spans": 124177
+    }
+  },
+  "fictional_proof_learning": {
+    "checked_feedback_fit": {
+      "bytes": 11939,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/CLOSED-offline-checked-feedback-router.json",
+      "sha256": "926433bb03ea871a46d13f37147413f0c5618f6e2561289e21f20649a8fdcc75"
+    },
+    "direct_and_supervised_fit": {
+      "bytes": 31243,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-train-private-weight-space-router-2j5_efvo/actual-complete-native-train-router-comparison.json",
+      "sha256": "4941d25e8829cb7ec58e5a4a3da1c379107ee60190a66439952d5bd46e369ee3"
+    },
+    "first_setup_failures": [
+      {
+        "bytes": 1606,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/matrix.time-and-stderr",
+        "sha256": "3fec87eabfe2567f1e2fdb5b4d12df186cfb1f918d00297cb7f5fc164feca7d1"
+      },
+      {
+        "bytes": 2210,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/matrix-v02.time-and-stderr",
+        "sha256": "3603d6c2f7a29c096ca44850ee6d9b2cdec6a5982d980e45e424f9fd0335cea1"
+      }
+    ],
+    "frozen_predictions": {
+      "bytes": 13186,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/frozen-blind-router-selections.json",
+      "sha256": "14d7b4fb269690673c7b44cbe86939248e29ff661822d7ce1d4602a30bc62fa4"
+    },
+    "heldout_arm_summary": {
+      "checked_feedback": {
+        "accepted": 3,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": 113.0,
+        "mean_checked_reward": 0.22515391380826735,
+        "statuses": {
+          "error": 9,
+          "proved": 3
+        }
+      },
+      "explicit_constructive": {
+        "accepted": 3,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": 113.0,
+        "mean_checked_reward": 0.22515391380826735,
+        "statuses": {
+          "error": 9,
+          "proved": 3
+        }
+      },
+      "explicit_elementary": {
+        "accepted": 2,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": 42.0,
+        "mean_checked_reward": 0.16010006253908693,
+        "statuses": {
+          "error": 10,
+          "proved": 2
+        }
+      },
+      "explicit_shortest": {
+        "accepted": 0,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": null,
+        "mean_checked_reward": 0.0,
+        "statuses": {
+          "error": 12
+        }
+      },
+      "explicit_structural": {
+        "accepted": 3,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": 113.0,
+        "mean_checked_reward": 0.22515391380826735,
+        "statuses": {
+          "error": 9,
+          "proved": 3
+        }
+      },
+      "programmed_weights": {
+        "accepted": 3,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": 113.0,
+        "mean_checked_reward": 0.22515391380826735,
+        "statuses": {
+          "error": 9,
+          "proved": 3
+        }
+      },
+      "supervised_fit": {
+        "accepted": 3,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": 113.0,
+        "mean_checked_reward": 0.22515391380826735,
+        "statuses": {
+          "error": 9,
+          "proved": 3
+        }
+      },
+      "unedited_same_router": {
+        "accepted": 3,
+        "goals": 12,
+        "mean_accepted_utf8_bytes": 113.0,
+        "mean_checked_reward": 0.22515391380826735,
+        "statuses": {
+          "error": 9,
+          "proved": 3
+        }
+      }
+    },
+    "heldout_protocol": {
+      "bytes": 4770,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/frozen-router-holdout-protocol-v02.json",
+      "sha256": "b1cab9bd77e4cb8be2a0a6f7b101b240fdbb999abb05761693975c60ec06b481"
+    },
+    "heldout_routing_feature_counts": {
+      "generic": 12
+    },
+    "holdout": {
+      "bytes": 74620,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/CLOSED-exact-blind-native-proof-router.json",
+      "sha256": "0c17f7a0535108017b380c8928fec3fcf9c9287a03de6438e418b241feaf07d0"
+    },
+    "holdout_terminal": {
+      "bytes": 1045,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/blind-router-verify.time-and-stderr",
+      "sha256": "232f55afa5816d21b3a272690ede90fb4ad129a5fcd431d65f23897335ad5b19"
+    },
+    "matrix": {
+      "bytes": 157159,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/CLOSED-exact-native-train-recipe-matrix.json",
+      "sha256": "37926eba4e1de570f948e8c42bbf581622c3ba17442a5408cc357cb5ea416d5d"
+    },
+    "matrix_terminal": {
+      "bytes": 957,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/local-proof-train-matrix-1k7eQrUY/matrix-v03.time-and-stderr",
+      "sha256": "3fcede24ea4977831d9776c463097572600f11b80f4c32bd1b47e51459987470"
+    }
+  },
+  "full_autoformalization_complete": false,
+  "native_7213": {
+    "compiled_modules": 9,
+    "empty_axiom_theorem_observations": 25,
+    "receipt": {
+      "bytes": 9519,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/title10-7213-roundtrip-preservation-4x1An1P1/native-attempt-01/TERMINAL-7213-approval-original-to-prose-inverse-preservation.json",
+      "sha256": "40ce1214b83c8f63479d78b093ec541df80e856e3cf7972d6ad84b50b83a7550"
+    }
+  },
+  "review": {
+    "closeout": {
+      "bytes": 2232,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/title10-2024-independent-review-handoff-ve6vTDXG/CLOSED-title10-govinfo-reviewer-handoff.json",
+      "sha256": "a8960ffcaadfdd1314fc92930afd17130b0101f72f99b8a5304f410159910db6"
+    },
+    "ordered_input_index": {
+      "bytes": 25396,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/title10-2024-independent-review-handoff-ve6vTDXG/reviewer-handoff-index.json",
+      "sha256": "be05d221c568aba94218d63e30107e31d6b8af640eebc60f92989ed26abe3fd5"
+    },
+    "pending": 6,
+    "reviewer_guide": {
+      "bytes": 4513,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/title10-2024-independent-review-handoff-ve6vTDXG/reviewer-handoff.md",
+      "sha256": "d2776a63d7e632dc91d2c1b973c08edd8b065c71afa4a743c2c8303905c7999a"
+    },
+    "signed": 0
+  },
+  "statutory_admission": false
+}

@@ -1,0 +1,1 @@
+-- Authored coordinator fixture; no Lean execution.

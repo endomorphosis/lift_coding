@@ -1,0 +1,5 @@
+import LegalCalendar.Prelude
+namespace LegalCalendar.Candidate0001
+def qualifiedLegalFormula_0 {Entity Agent : Type} (i : Interpretation Entity Agent) : Nat → Prop := (fun t => (((fun t => i.atom "declared_qualifier" [i.constant "the permit is active"] t) t)) → (i.modal "deontic:F" [] (some "explicit-clock:instantaneous") (fun t => i.atom "mark the roster" [i.constant "Falnwick Schedule Clerk"] t)) t)
+def originalFormulaProvenance_0 : String := "{\"citation\":null,\"end_char\":81,\"source_id\":\"ranktrain-norm-5497b5cba85716accc8e0f34\",\"start_char\":0}"
+end LegalCalendar.Candidate0001

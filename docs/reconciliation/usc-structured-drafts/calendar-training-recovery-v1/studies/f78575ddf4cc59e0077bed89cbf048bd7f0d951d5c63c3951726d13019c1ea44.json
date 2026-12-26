@@ -1,0 +1,265 @@
+{
+  "archive_and_inventory": {
+    "bytes": 1164,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/archive-roster-corrected.stdout",
+    "sha256": "2b9936029f6d6fbd5d387b8ef5e61a4d076845e93c197b033b49d586cb132fd8"
+  },
+  "changed_files": {
+    "docs/autoencoders/uscode_source_census.md": {
+      "bytes": 13424,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/docs/autoencoders/uscode_source_census.md",
+      "sha256": "59c04059774920899580673ab568e3795f9567c84cd98a561e79a87f3999183a"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1396818,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "a306978e26a2486f3b7296e5d62185aeb6cd86c23d1056f2af743fad76bb81bb"
+    },
+    "ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py": {
+      "bytes": 117445,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py",
+      "sha256": "0e8b53f9149f940345932d70a7bfc379dd1ccb8d27119a452d5aace12b0de2b5"
+    },
+    "scripts/ops/legal_ir/census_uscode_sources.py": {
+      "bytes": 16728,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/census_uscode_sources.py",
+      "sha256": "0985e9c935e94b0d4971b136e236fde912c217c72034c7746ac5b5cd6cf2b2c6"
+    },
+    "tests/unit/logic/test_uscode_official_xml_archive_inventory.py": {
+      "bytes": 36890,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/test_uscode_official_xml_archive_inventory.py",
+      "sha256": "6e549639d10c6be944601c87a5fea803f80c5913a35156ba263e01a5cce69829"
+    }
+  },
+  "commit": "39ab39c201e1c1d49342066643dcf0449f499624",
+  "earlier_attempts": {
+    "archive-roster.time-and-stderr": {
+      "bytes": 3757,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/archive-roster.time-and-stderr",
+      "sha256": "29e00197cb4da3dff4ee51b1d3d1f13a8a05234921600d17495b6bd82ec102f3"
+    },
+    "red.log": {
+      "bytes": 6849,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/red.log",
+      "sha256": "b6600728f5e1128c058c89dba2b6a59b1a9f5a0f359dd121225c4f4b3d7a26c9"
+    },
+    "red.xml": {
+      "bytes": 4585,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/red.xml",
+      "sha256": "cf4e7f539ec24de9e4a336c5f55b2f4532b15a527e10cab5a8d7032bb4634d82"
+    },
+    "retained-physical-cli-corrected.log": {
+      "bytes": 1520,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/retained-physical-cli-corrected.log",
+      "sha256": "bf6fd99bc35d9c946641592e4ba5b68b42ed2ce47abba644164c71edf14b6d57"
+    },
+    "retained-physical-cli-corrected.xml": {
+      "bytes": 3087,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/retained-physical-cli-corrected.xml",
+      "sha256": "a1adc4f8b05133d355e58406496726a1ff3bac6b5ba24567ebf334b59b3b8383"
+    },
+    "retained-physical-cli.log": {
+      "bytes": 1149,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/retained-physical-cli.log",
+      "sha256": "3903d007d7584d04382e7e4b9d90a137ce6f6892affe57cea2f3c4cb2f9d5ac0"
+    },
+    "roster-and-materializer.log": {
+      "bytes": 2641,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/roster-and-materializer.log",
+      "sha256": "b2c6fb54a699ca84d12f0952f2b4e03c5abdbe1f214ee2ec4b299eaf46ece0dc"
+    }
+  },
+  "formalized": false,
+  "inventory": {
+    "bytes": 169705394,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-release-roster/inventory.json",
+    "sha256": "4a468afd724c1259c6e15a043935dcf2992a012bc8785d535134fe9ccc24c320"
+  },
+  "legal_review_completed": false,
+  "model_training": false,
+  "native_proof_execution": false,
+  "published": false,
+  "release": "us/pl/119/102",
+  "retained_sample": {
+    "blank_review_guides": 8,
+    "packet": {
+      "bytes": 231837,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-review-packets/review-packets.json",
+      "sha256": "1d9e46e3db66baf087edf3109ed5b46be21543edf2ac817a30229d63e708e547"
+    },
+    "physical_preparation": {
+      "bytes": 7023,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/physical-source-inputs.json",
+      "sha256": "50270c06ac237e04b76e5ccc3e5980c941c2f0ddf0d099b06f2d4f8063d17abb"
+    },
+    "physical_preparation_files": {
+      "document-000.xml": {
+        "bytes": 567,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-000.xml",
+        "sha256": "e2204cc49c8cd6017236fb7674cdd2a5e5778d67528eae6ba320a9b5f8f1142e"
+      },
+      "document-001.xml": {
+        "bytes": 554,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-001.xml",
+        "sha256": "fd3305326d060d874e34faa7c4ae94f5d87ab861de52228f4ea354b89037c450"
+      },
+      "document-002.xml": {
+        "bytes": 605,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-002.xml",
+        "sha256": "0d748f6f45742ba9253d1a7ea2e2692cdf94a0eedc348318512fec7940143acd"
+      },
+      "document-003.xml": {
+        "bytes": 635,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-003.xml",
+        "sha256": "9848dec1fdee0a807c0f7900c1368f083a9ccbe125fdcbfe1fbf36da599daf76"
+      },
+      "document-004.xml": {
+        "bytes": 655,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-004.xml",
+        "sha256": "aa521826c9d022456f2fe987a2f2e7e88fc8111f055f222092477507293d878a"
+      },
+      "document-005.xml": {
+        "bytes": 504,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-005.xml",
+        "sha256": "371933525f9d53edc99ed20671f4769f1dba1b09e2d1b571f45835a7458fb2a3"
+      },
+      "document-006.xml": {
+        "bytes": 584,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-006.xml",
+        "sha256": "a5594943d7244e13189e26723757bb0e4fe94f6dbb30ef0dbf40271ab0447244"
+      },
+      "document-007.xml": {
+        "bytes": 657,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/document-007.xml",
+        "sha256": "2fae231aad273bb5393c9b3365fe5d9cd13b6a7ad25c7c64a3d7e3c7534f9523"
+      },
+      "paired/artifacts-306b704d5257f2a2b0f7dca91b62c4423427121f4fdb522e66b1a0a131151100-57ccd3409a345ee4ec37c8d855a606344235bb08575efe6fa0caab76eb403ba6.parquet": {
+        "bytes": 15228,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/paired/artifacts-306b704d5257f2a2b0f7dca91b62c4423427121f4fdb522e66b1a0a131151100-57ccd3409a345ee4ec37c8d855a606344235bb08575efe6fa0caab76eb403ba6.parquet",
+        "sha256": "57ccd3409a345ee4ec37c8d855a606344235bb08575efe6fa0caab76eb403ba6"
+      },
+      "paired/goals-306b704d5257f2a2b0f7dca91b62c4423427121f4fdb522e66b1a0a131151100-35dce3d9f6ac2dc192268df0c23643de1e39f45695d8c356f703a72a511fe5ed.parquet": {
+        "bytes": 3977,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/paired/goals-306b704d5257f2a2b0f7dca91b62c4423427121f4fdb522e66b1a0a131151100-35dce3d9f6ac2dc192268df0c23643de1e39f45695d8c356f703a72a511fe5ed.parquet",
+        "sha256": "35dce3d9f6ac2dc192268df0c23643de1e39f45695d8c356f703a72a511fe5ed"
+      },
+      "paired/manifest-c06d7e0b54d57b8c229492948a8861473f0178f8d26ca5c9bc4e2d07d3982ea8.json": {
+        "bytes": 2382,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/paired/manifest-c06d7e0b54d57b8c229492948a8861473f0178f8d26ca5c9bc4e2d07d3982ea8.json",
+        "sha256": "529567777b693173019cccbe26c43fdfbddd1ea4b251c05bdb8e361e5d683c65"
+      },
+      "paired/paired_spans-306b704d5257f2a2b0f7dca91b62c4423427121f4fdb522e66b1a0a131151100-a622924b200ac15bdd2f8a34a54366555cecaf08f74b57024292479bf078a7b5.parquet": {
+        "bytes": 29869,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/paired/paired_spans-306b704d5257f2a2b0f7dca91b62c4423427121f4fdb522e66b1a0a131151100-a622924b200ac15bdd2f8a34a54366555cecaf08f74b57024292479bf078a7b5.parquet",
+        "sha256": "a622924b200ac15bdd2f8a34a54366555cecaf08f74b57024292479bf078a7b5"
+      },
+      "physical-source-inputs.json": {
+        "bytes": 7023,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/physical-source-inputs.json",
+        "sha256": "50270c06ac237e04b76e5ccc3e5980c941c2f0ddf0d099b06f2d4f8063d17abb"
+      },
+      "review-inputs.json": {
+        "bytes": 33446,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/review-inputs.json",
+        "sha256": "51a9d9fea065d87cade37783db4ecac130fe000da832528a1f0a9d2b0ae87f99"
+      },
+      "review-preparation.json": {
+        "bytes": 451642,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/review-preparation.json",
+        "sha256": "4bd4222582ff2de3022e2be88a88925e33742ea5cbeab92b639ac978dec52700"
+      },
+      "selectors.json": {
+        "bytes": 2078,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/selectors.json",
+        "sha256": "8537ea8d0a82a4bd00d888e09b81bc2acccd7fdbe7eb3815cbe2c604d846a99a"
+      },
+      "source-custody.json": {
+        "bytes": 15442,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/source-custody.json",
+        "sha256": "b827724b22ffc394dbb7df8a7ef97ae3f9181423d6b87df3edc498e30ef0d667"
+      },
+      "source-documents.parquet": {
+        "bytes": 6361,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-cross-title-physical-preparation/source-documents.parquet",
+        "sha256": "a632d8a05137b71f943ed1bddcd33f99d87e06b15c572b12660dd5b197cc3adf"
+      }
+    },
+    "queued_goals": 0,
+    "recorded_reviews": 0,
+    "sections": [
+      "/us/usc/t1/s104",
+      "/us/usc/t2/s138",
+      "/us/usc/t5/s805",
+      "/us/usc/t10/s2200d",
+      "/us/usc/t18/s3173",
+      "/us/usc/t26/s3233",
+      "/us/usc/t42/s14331",
+      "/us/usc/t54/s101933"
+    ],
+    "source_only_cache_spans": 8
+  },
+  "roster_summary": {
+    "body_regions": 181301,
+    "complete_body_selections": 43956,
+    "legal_admission": false,
+    "main_sections": 60444,
+    "region_blockers": {
+      "documentary_descendant": 8345,
+      "status_marked_body_region": 55,
+      "status_marked_descendant": 35
+    },
+    "schema": "uscode-official-xml-operative-roster/v1",
+    "section_blockers": {
+      "nested_main_section": 1,
+      "no_body_regions": 9548,
+      "repeated_section_identifier": 14,
+      "status_marked_ancestry": 310,
+      "status_marked_section": 9480,
+      "unclassified_section_child": 3
+    },
+    "section_statuses": {
+      "omitted": 2036,
+      "renumbered": 368,
+      "repealed": 5131,
+      "reserved": 16,
+      "transferred": 1911,
+      "unknown": 1,
+      "vacant": 17
+    },
+    "sections_requiring_scope_resolution": 16488,
+    "sections_without_status_attribute": 50964
+  },
+  "schema": "local-olrc-operative-roster-qualification/v1",
+  "tests": {
+    "retained_signed_physical": {
+      "bytes": 1972,
+      "cases": 10,
+      "errors": 0,
+      "failed": 0,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/retained-physical-cli-focused.xml",
+      "sha256": "cdcc537a8f76b9a7d1085c0a7b1c86cc5737869be876d4331ec6db7f3359930a",
+      "skipped": 0,
+      "unique": 10
+    },
+    "roster_and_materializer": {
+      "bytes": 8153,
+      "cases": 40,
+      "errors": 0,
+      "failed": 0,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/roster-and-materializer-corrected.xml",
+      "sha256": "cec39e7866e9d0f0090cd71e566abb4800312ef3b0368fe5a6f5c3974f30bef9",
+      "skipped": 0,
+      "unique": 40
+    }
+  },
+  "verification_helper": {
+    "bytes": 16684,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/verify_official_section_roster.py",
+    "sha256": "35b496cdb6f3ce1a6c6096d1df9e95d77b1f6bd1471a2389880b3503c563754a"
+  },
+  "whole_anchor_verification": {
+    "bytes": 28105,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-section-review-roster-5JQOf5AT/actual-roster-verification/verification.json",
+    "sha256": "10bc264cde717dc25e3a18e468621ee1514b9cc2e65554c201e6e368634fdd9d"
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "actual_prefix": {
+    "actual": {
+      "documents": 2378,
+      "paired_spans": 16813,
+      "requests": 8258
+    },
+    "admitted": false,
+    "all_observed_clip_counts_equal_inventory": true,
+    "by_member": {
+      "usc01.xml": 39,
+      "usc02.xml": 1014,
+      "usc03.xml": 58,
+      "usc04.xml": 47,
+      "usc05.xml": 1109,
+      "usc06.xml": 111
+    },
+    "completed_batches": 256,
+    "distinct_occurrences": 2378,
+    "enqueued": false,
+    "first_prefix_pin": {
+      "bytes": 14848,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-first-prefix-completions.sha256",
+      "sha256": "2005a1e76c4953df773f3249bb4d072fc685ba797dd8c36671012c60468583ed"
+    },
+    "first_prefix_unchanged": 64,
+    "formalized": false,
+    "goals_created": 0,
+    "legal_review_completed": false,
+    "peak_paired_spans": 128,
+    "planned_batches": 5186,
+    "run_pin": {
+      "bytes": 8523,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/actual-measured-release-prefix/batch-run.json",
+      "sha256": "58dee898e314e33e3c520b658276420b8dee2df244d1be8f3f6b549cd44188db"
+    }
+  },
+  "actual_prefix_replay": {
+    "bytes": 78045,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/completed-measured-release-prefix-verification.json",
+    "sha256": "216ac35d4b5b9731f2c011c599bb61f0b2c980db2e3fca29e404e724604deb31"
+  },
+  "baseline_closeout": {
+    "bytes": 19651,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/CLOSED-official-release-plan-and-prepared-prefix.json",
+    "sha256": "76021648e493b295a4b31a67a0c6c01f8bc233a5781c1daf9f58e7caf583d9f5"
+  },
+  "baseline_independent_first32": {
+    "bytes": 23634,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/independent-retained-first32-physical-source-coordinate-verification.json",
+    "sha256": "edd20fcbe05ad520a5b22648352cf724272da5c21bd800d3dd9cfb33f1ed77c7"
+  },
+  "changed_files": [
+    {
+      "bytes": 19363,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/docs/autoencoders/uscode_source_census.md",
+      "sha256": "b99e17ee4e2722ab5cc5a524afcf0b3fed7056f4ae0d0fdf702dd7860f18f0de"
+    },
+    {
+      "bytes": 1403295,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "c1b67abb477be774fb4d238fc39af74109f9783d19d4660ffe701cfdbc4d2e3a"
+    },
+    {
+      "bytes": 33334,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/uscode_ingest.py",
+      "sha256": "ae2a5e7eb802b23392c28ab3048e0e45cef5e15bc6968881cd5a5c4dc89cfea2"
+    },
+    {
+      "bytes": 133441,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py",
+      "sha256": "2babca4b20fd7e2a6eb7f36dfc68416ebda19682d2115c29dff533cb35ae6ef4"
+    },
+    {
+      "bytes": 51194,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/census_uscode_sources.py",
+      "sha256": "55ba7ce686a25e73b69d619f93f25d66f1d8613a39113e28a0a5ad3446046250"
+    },
+    {
+      "bytes": 72632,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/test_uscode_official_xml_archive_inventory.py",
+      "sha256": "50c139e8c52ca68c73dd7f50913ee66d72dd2acb393d11e7da21030c2b252cab"
+    }
+  ],
+  "enqueued": false,
+  "executions": {
+    "final-measured-roster": {
+      "returncode": 0,
+      "stdout": {
+        "bytes": 1635,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-measured-roster.stdout",
+        "sha256": "da855e4dd883b749f5bc75099009fd4dbb4e1e3108aaed834dc014ff6034eede"
+      },
+      "summary": {
+        "archive_matches_index": false,
+        "archive_members_without_individual_link": [
+          "50a"
+        ],
+        "court_rule_elements": 544,
+        "court_rule_elements_by_context": {
+          "appendix": 544
+        },
+        "legal_admission": false,
+        "listed_without_archive_member": [
+          "53"
+        ],
+        "operative_roster": {
+          "additional_complete_body_selections": 6360,
+          "body_regions": 181301,
+          "body_regions_with_footnote_segments": 7853,
+          "complete_body_selections": 43956,
+          "complete_body_selections_with_footnote_segments": 50316,
+          "footnote_segments": 16360,
+          "legal_admission": false,
+          "main_sections": 60444,
+          "physical_span_count_profile": {
+            "coordinate_profile": "source_regions_sentence_inventory/v1",
+            "producer_sha256": {
+              "constitution_inventory": "8e6222dd04dc6fdca39c083979d9c05ada8fc075f61d99266dccc18ed7a4a884",
+              "uscode_ingest": "ae2a5e7eb802b23392c28ab3048e0e45cef5e15bc6968881cd5a5c4dc89cfea2"
+            }
+          },
+          "region_blockers": {
+            "documentary_descendant": 8345,
+            "status_marked_body_region": 55,
+            "status_marked_descendant": 35
+          },
+          "schema": "uscode-official-xml-operative-roster/v3",
+          "section_blockers": {
+            "nested_main_section": 1,
+            "no_body_regions": 9548,
+            "repeated_section_identifier": 14,
+            "status_marked_ancestry": 310,
+            "status_marked_section": 9480,
+            "unclassified_section_child": 3
+          },
+          "section_statuses": {
+            "omitted": 2036,
+            "renumbered": 368,
+            "repealed": 5131,
+            "reserved": 16,
+            "transferred": 1911,
+            "unknown": 1,
+            "vacant": 17
+          },
+          "sections_requiring_scope_resolution": 16488,
+          "sections_without_status_attribute": 50964
+        },
+        "release_point": "us/pl/119/102",
+        "schema": "uscode-official-xml-archive-inventory/v1",
+        "section_elements": 65709,
+        "section_elements_by_context": {
+          "appendix": 46,
+          "main": 60444,
+          "quoted": 5219
+        }
+      },
+      "terminal": {
+        "bytes": 1616,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-measured-roster.time-and-stderr",
+        "sha256": "2f50ae98709376ef47b0066cbbbef0463dd5de7ee10732ee2fae4d19e2de850f"
+      }
+    },
+    "final-review-plan": {
+      "returncode": 0,
+      "stdout": {
+        "bytes": 1037,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-review-plan.stdout",
+        "sha256": "45b6b208eccecfa3d0aa9ee848d75c3a46399ede0edc5ac979613c5727d0c4a0"
+      },
+      "summary": {
+        "archive": {
+          "bytes": 108610077,
+          "sha256": "55c8d19543c4a972a33e33532b592ac3984c83fdcb04de9f5a64ef1f8483d300"
+        },
+        "batch_count": 5186,
+        "batch_plan": {
+          "bytes": 35108976,
+          "sha256": "ad00daa6051c20243747a4666b49b1b32ed6dfe79775f08204882ab78ccda06e"
+        },
+        "inventory": {
+          "bytes": 187051963,
+          "sha256": "44a580a83ca0dff4ef43d4fe264682a28615a249b638adf87c05023e004e5097"
+        },
+        "legal_admission": false,
+        "main_sections": 60444,
+        "physical_span_count_profile": {
+          "coordinate_profile": "source_regions_sentence_inventory/v1",
+          "producer_sha256": {
+            "constitution_inventory": "8e6222dd04dc6fdca39c083979d9c05ada8fc075f61d99266dccc18ed7a4a884",
+            "uscode_ingest": "ae2a5e7eb802b23392c28ab3048e0e45cef5e15bc6968881cd5a5c4dc89cfea2"
+          }
+        },
+        "planned_clipped_spans": 383646,
+        "planned_full_sentences": 2891279,
+        "planned_sections": 46004,
+        "planned_selectors": 167899,
+        "preparation_limits_require_replay": true,
+        "release_point": "us/pl/119/102",
+        "schema": "legal-olrc-uslm-source-review-planning-report/v1",
+        "structurally_complete_sections": 50316,
+        "unplanned_sections": 14440
+      },
+      "terminal": {
+        "bytes": 1361,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-review-plan.time-and-stderr",
+        "sha256": "bc3254b3b1d8daa96cf653334a2f11d4e2be8204cc224a9a3636d380ad2e24e4"
+      }
+    },
+    "measured-prepare-prefix-first": {
+      "returncode": 0,
+      "stdout": {
+        "bytes": 351,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-prepare-prefix-first.stdout",
+        "sha256": "118a3adc22c9ed161898308d919f400ce3b3831dcf0f60b0ecb97c5054acd598"
+      },
+      "summary": {
+        "completed_batches": 64,
+        "legal_admission": false,
+        "plan_sha256": "ad00daa6051c20243747a4666b49b1b32ed6dfe79775f08204882ab78ccda06e",
+        "planned_batches": 5186,
+        "release_point": "us/pl/119/102",
+        "reused_batches": 0,
+        "run_complete": false,
+        "schema": "legal-olrc-uslm-source-review-batch-state/v1",
+        "source_review_requests": 1831,
+        "written_batches": 64
+      },
+      "terminal": {
+        "bytes": 1674,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-prepare-prefix-first.time-and-stderr",
+        "sha256": "c11835abc61d3655c01abe59b0db5c7c6b74beb534b626381583e778e9dd1ba6"
+      }
+    },
+    "measured-prepare-prefix-resume": {
+      "returncode": 0,
+      "stdout": {
+        "bytes": 354,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-prepare-prefix-resume.stdout",
+        "sha256": "97133a47eaa1953b2cab3fbf112a9fa4c1222c8000fae08e063bcfece25b21a0"
+      },
+      "summary": {
+        "completed_batches": 256,
+        "legal_admission": false,
+        "plan_sha256": "ad00daa6051c20243747a4666b49b1b32ed6dfe79775f08204882ab78ccda06e",
+        "planned_batches": 5186,
+        "release_point": "us/pl/119/102",
+        "reused_batches": 64,
+        "run_complete": false,
+        "schema": "legal-olrc-uslm-source-review-batch-state/v1",
+        "source_review_requests": 8258,
+        "written_batches": 192
+      },
+      "terminal": {
+        "bytes": 1678,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-prepare-prefix-resume.time-and-stderr",
+        "sha256": "ea0566ff7eb6da5319bdc80ba723cac54025718c3fabfc1b4cf3ebaca0280e30"
+      }
+    }
+  },
+  "implementation_commit": "f7fb9b3b4c866c7f2ccd8357a345c326a9d2261b",
+  "independent_complete_plan_check": {
+    "bytes": 6970,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/independent-final-measured-plan-static-readback.json",
+    "sha256": "9d7516174fba1f997e81ec76539c383e88909e09e6fa85a6bb2958d5873d398f"
+  },
+  "intermediate_measured_roster_pin": {
+    "bytes": 187051962,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-roster/inventory.json",
+    "sha256": "434812cd9c8f3133d43bc2ecd4fc06aa1e69951411b8df671d21deb9ed0d70db"
+  },
+  "lean_proofs_executed": 0,
+  "legal_admission": false,
+  "legal_review_complete": false,
+  "measured_roster": {
+    "bytes": 187051963,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-measured-roster/inventory.json",
+    "sha256": "44a580a83ca0dff4ef43d4fe264682a28615a249b638adf87c05023e004e5097"
+  },
+  "model_training_updates": 0,
+  "overlapping_unplanned_reasons": {
+    "ambiguous_physical_section_identifier": 14,
+    "document_clipped_span_count_exceeds_paired_bound": 134,
+    "document_sentence_count_exceeds_coordinate_bound": 1,
+    "documentary_descendant": 488,
+    "incomplete_body_selection": 10128,
+    "nested_main_section": 1,
+    "no_body_regions": 9548,
+    "repeated_section_identifier": 14,
+    "status_marked_ancestry": 310,
+    "status_marked_body_region": 52,
+    "status_marked_descendant": 34,
+    "status_marked_section": 9480,
+    "unclassified_section_child": 3,
+    "unsupported_physical_section_identifier": 7666
+  },
+  "plan": {
+    "bytes": 35108976,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-measured-plan/batch-plan.json",
+    "sha256": "ad00daa6051c20243747a4666b49b1b32ed6dfe79775f08204882ab78ccda06e"
+  },
+  "plan_totals": {
+    "batch_count": 5186,
+    "legal_admission": false,
+    "main_sections": 60444,
+    "planned_clipped_spans": 383646,
+    "planned_full_sentences": 2891279,
+    "planned_sections": 46004,
+    "planned_selectors": 167899,
+    "preparation_limits_require_replay": true,
+    "structurally_complete_sections": 50316,
+    "unplanned_sections": 14440
+  },
+  "planning_report": {
+    "bytes": 4343469,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-measured-plan/planning-report.json",
+    "sha256": "9cec84f09aa0ab5343f257f6d5cf2dc5fec55e5b3b2b617ab00a13c79a61d1c3"
+  },
+  "recovered_old_batch_36": {
+    "bytes": 3013,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/verified-old-batch-36-source-through-current-paired-bundles.json",
+    "sha256": "0e519dfad710e5488f575771ef30cdee8c498f4aa68d562c5d7f637d32d72e60"
+  },
+  "release_point": "us/pl/119/102",
+  "run_complete": false,
+  "schema": "local-olrc-span-aware-release-plan-and-prepared-prefix/v1",
+  "tests": {
+    "final-owner-and-coordinate": {
+      "junit": {
+        "bytes": 20338,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-owner-and-coordinate.junit.xml",
+        "sha256": "865a73254ba95e292bd8ea594005c1b730d9f72f416755403950c190f4d5ab65"
+      },
+      "log": {
+        "bytes": 1404,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-owner-and-coordinate.pytest.log",
+        "sha256": "f10b3eb0b378742c6a5460625b4da275d01ae100bf948f76d7bc02311e8fd977"
+      },
+      "passed": 103
+    },
+    "final-signed-physical": {
+      "junit": {
+        "bytes": 1272,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-signed-physical.junit.xml",
+        "sha256": "cef10c6812f81e0653933e83e49151bdb6b9abbb509a65227c33acf5ff09030f"
+      },
+      "log": {
+        "bytes": 1189,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/final-signed-physical.pytest.log",
+        "sha256": "fbb942e065ea35ac5ef3d48b36aed6bc04376214c89105ac9c5a87af22b2ca29"
+      },
+      "passed": 6
+    }
+  },
+  "verifier": {
+    "bytes": 4315,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/verify_completed_prefix.py",
+    "sha256": "826b52e146305df468f1d87dece69f1d068193c5b36f7324ed667135be40a60b"
+  },
+  "worktree": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets"
+}

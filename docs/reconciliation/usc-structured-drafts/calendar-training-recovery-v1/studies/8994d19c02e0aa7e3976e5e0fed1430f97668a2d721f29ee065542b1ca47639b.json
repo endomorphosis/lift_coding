@@ -1,0 +1,265 @@
+{
+  "actual_operations": {
+    "checker_native": 8,
+    "new_free_native": 0,
+    "ranked_native": 78,
+    "shared_exact_goal_body": 82
+  },
+  "evidence": {
+    "authored_source_independence_audit": {
+      "bytes": 12801,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-fictional-bounded-proof-search-blind-g109oype/source-panel-audit.json",
+      "sha256": "5c336057c5a37142fba6758eefb6a25ff91870ac2dbc6fcbcb94053d70dfe6d1"
+    },
+    "evaluation_operator": {
+      "bytes": 14808,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/frozen-checked-proof-search-k4-0BoPGOWt/evaluate_frozen_search.py",
+      "sha256": "a31b0e06e67b87953d28a3e9e1e5c2007aa3a3733337ddbfe50cd1300187e284"
+    },
+    "evaluation_protocol": {
+      "bytes": 8118,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/frozen-checked-proof-search-k4-0BoPGOWt/frozen-evaluation-protocol.json",
+      "sha256": "e27b95c7e83b596b5221ef2b720c74353dd36a2139b318cd92591c62c75f0c06"
+    },
+    "frozen_predictions": {
+      "bytes": 128155,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/frozen-checked-proof-search-k4-0BoPGOWt/frozen-predictions.json",
+      "sha256": "5edaf1f47d28440882019028b27da5af6790b3f782c52f9d10b810fab526347c"
+    },
+    "inference_terminal": {
+      "bytes": 1004,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/frozen-checked-proof-search-k4-0BoPGOWt/infer.time-and-stderr",
+      "sha256": "fd9a82904585ed324c47ebb00ae259a1cf3d0fb25b1dbe0a3a53fa437d858c93"
+    },
+    "matched_checkpoints": {
+      "bytes": 20377,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-width16-rejected-rollout-bfTp6AxG/CLOSED-rejected-rollout-matched-train-only-continuation.json",
+      "sha256": "f192048e33dae58ba91b096e8c884db925e93207241971d8e244cbda655805e6"
+    },
+    "native_results": {
+      "bytes": 200646,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/frozen-checked-proof-search-k4-0BoPGOWt/native-verification/comparison.json",
+      "sha256": "31e0cb146f5b6651ed4d19b26df6196c605cf40d9120f11be1a0e433ac717d70"
+    },
+    "native_terminal": {
+      "bytes": 1074,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/frozen-checked-proof-search-k4-0BoPGOWt/verify.time-and-stderr",
+      "sha256": "fad92de48a88530812069ecaa6217be83c833f634d4f47fd6c0df06f7f32586d"
+    }
+  },
+  "fixture_only": true,
+  "free": {
+    "matched_four_checked_recipes": {
+      "accepted": 0,
+      "denominator": 8,
+      "statuses": [
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap"
+      ]
+    },
+    "two_native_train_rejections": {
+      "accepted": 0,
+      "denominator": 8,
+      "statuses": [
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap",
+        "no_eos_within_cap"
+      ]
+    }
+  },
+  "learned_four_orders_identical_goal_count": 1,
+  "new_model_updates": 0,
+  "proof_witnesses_verified": 8,
+  "ranked": {
+    "constructive_fixed": {
+      "first_verified": {
+        "accepted": 5,
+        "accepted_proof_bytes": [
+          113,
+          113,
+          113,
+          113,
+          7
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 91.8,
+        "unconditional_checked_reward": 0.5744591370248762
+      },
+      "first_verified_attempts": 20,
+      "full_budget_attempts": 32,
+      "shortest_verified": {
+        "accepted": 5,
+        "accepted_proof_bytes": [
+          7,
+          3,
+          113,
+          113,
+          7
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 48.6,
+        "unconditional_checked_reward": 0.5980913914370243
+      },
+      "top_one": {
+        "accepted": 4,
+        "accepted_proof_bytes": [
+          113,
+          113,
+          113,
+          113
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 113.0,
+        "unconditional_checked_reward": 0.45030782761653476
+      }
+    },
+    "fixed_tactics_first": {
+      "first_verified": {
+        "accepted": 3,
+        "accepted_proof_bytes": [
+          42,
+          42,
+          7
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 30.333333333333332,
+        "unconditional_checked_reward": 0.3643014032169718
+      },
+      "first_verified_attempts": 25,
+      "full_budget_attempts": 32,
+      "shortest_verified": {
+        "accepted": 3,
+        "accepted_proof_bytes": [
+          7,
+          3,
+          7
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 5.666666666666667,
+        "unconditional_checked_reward": 0.37293747762875684
+      },
+      "top_one": {
+        "accepted": 2,
+        "accepted_proof_bytes": [
+          42,
+          42
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 42.0,
+        "unconditional_checked_reward": 0.2401500938086304
+      }
+    },
+    "matched_four_checked_recipes": {
+      "first_verified": {
+        "accepted": 1,
+        "accepted_proof_bytes": [
+          11
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 11.0,
+        "unconditional_checked_reward": 0.12367149758454106
+      },
+      "first_verified_attempts": 31,
+      "full_budget_attempts": 32,
+      "shortest_verified": {
+        "accepted": 1,
+        "accepted_proof_bytes": [
+          11
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 11.0,
+        "unconditional_checked_reward": 0.12367149758454106
+      },
+      "top_one": {
+        "accepted": 0,
+        "accepted_proof_bytes": [],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": null,
+        "unconditional_checked_reward": 0.0
+      }
+    },
+    "shortest_first": {
+      "first_verified": {
+        "accepted": 3,
+        "accepted_proof_bytes": [
+          7,
+          3,
+          7
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 5.666666666666667,
+        "unconditional_checked_reward": 0.37293747762875684
+      },
+      "first_verified_attempts": 25,
+      "full_budget_attempts": 32,
+      "shortest_verified": {
+        "accepted": 3,
+        "accepted_proof_bytes": [
+          7,
+          3,
+          7
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 5.666666666666667,
+        "unconditional_checked_reward": 0.37293747762875684
+      },
+      "top_one": {
+        "accepted": 1,
+        "accepted_proof_bytes": [
+          3
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 3.0,
+        "unconditional_checked_reward": 0.124634858812074
+      }
+    },
+    "two_native_train_rejections": {
+      "first_verified": {
+        "accepted": 1,
+        "accepted_proof_bytes": [
+          11
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 11.0,
+        "unconditional_checked_reward": 0.12367149758454106
+      },
+      "first_verified_attempts": 31,
+      "full_budget_attempts": 32,
+      "shortest_verified": {
+        "accepted": 1,
+        "accepted_proof_bytes": [
+          11
+        ],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": 11.0,
+        "unconditional_checked_reward": 0.12367149758454106
+      },
+      "top_one": {
+        "accepted": 0,
+        "accepted_proof_bytes": [],
+        "denominator": 8,
+        "mean_accepted_proof_bytes": null,
+        "unconditional_checked_reward": 0.0
+      }
+    }
+  },
+  "same_constructive_solved_set_with_shortest_proof": [
+    "h261218-lark-cairveth-tile-cap",
+    "h261218-lark-darunell-selector-codes",
+    "h261218-lark-iravik-switch-result",
+    "h261218-lark-ostarti-release-absence",
+    "h261218-lark-tessavik-permit-record"
+  ],
+  "statutory_admission_or_model_promotion": false
+}

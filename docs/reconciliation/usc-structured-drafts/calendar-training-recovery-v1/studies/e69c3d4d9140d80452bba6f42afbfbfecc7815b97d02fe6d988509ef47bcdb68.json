@@ -1,0 +1,223 @@
+{
+  "capture_index": {
+    "bytes": 758,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/capture-index.json",
+    "sha256": "4bb890bccfda79bdd265586589776955a19f9e596f73dea238f4100b64f62715"
+  },
+  "cleaned_owned_scratch_directories": [
+    "@RAM-PATH@/legalir-cue-lean-GOyTjtf6",
+    "@RAM-PATH@/legalir-cues-test-MQ1LijHh",
+    "@RAM-PATH@/legalir-cue-retest-UMqL1ogy",
+    "@RAM-PATH@/legalir-cues-test-05rVgNPN",
+    "@RAM-PATH@/legalir-cues-test-noLF58hh",
+    "@RAM-PATH@/legalir-cue-retention-iJ3SxVHt"
+  ],
+  "comparisons": {
+    "earlier_retrospective": {
+      "report": {
+        "bytes": 8132,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/earlier-fictional-retention/actual-source-conditioned-compiled-heldout-comparison.json",
+        "sha256": "bb1cce93258a06623f5079b984e29384aa0c4a402ff1ae36e6190d22bfc25265"
+      },
+      "totals": {
+        "conditioned": {
+          "any_checked_exact": 12,
+          "first_checked_exact": 10,
+          "supported": 24,
+          "supported_with_checked": 13
+        },
+        "unconditioned": {
+          "any_checked_exact": 8,
+          "first_checked_exact": 4,
+          "supported": 24,
+          "supported_with_checked": 8
+        }
+      }
+    },
+    "fresh_after_reference_exposure": {
+      "report": {
+        "bytes": 11718,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/authority-cue-retest/actual-source-conditioned-compiled-heldout-comparison.json",
+        "sha256": "b6bf2d5611b83fddce264582a31a38861878d745ae20598308eb13e08940cf87"
+      },
+      "totals": {
+        "conditioned": {
+          "any_checked_exact": 10,
+          "first_checked_exact": 3,
+          "supported": 24,
+          "supported_with_checked": 16,
+          "unsupported": 12,
+          "unsupported_with_checked": 0
+        },
+        "unconditioned": {
+          "any_checked_exact": 5,
+          "first_checked_exact": 1,
+          "supported": 24,
+          "supported_with_checked": 9,
+          "unsupported": 12,
+          "unsupported_with_checked": 1
+        }
+      }
+    },
+    "fresh_initial": {
+      "report": {
+        "bytes": 11696,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/actual-source-conditioned-compiled-heldout-comparison.json",
+        "sha256": "f70854b2208ad3040db06919c2bdbb13d5cd712e2792c9614d80eca30feee207"
+      },
+      "totals": {
+        "conditioned": {
+          "any_checked_exact": 10,
+          "first_checked_exact": 3,
+          "supported": 24,
+          "supported_with_checked": 16,
+          "unsupported": 12,
+          "unsupported_with_checked": 1
+        },
+        "unconditioned": {
+          "any_checked_exact": 5,
+          "first_checked_exact": 1,
+          "supported": 24,
+          "supported_with_checked": 9,
+          "unsupported": 12,
+          "unsupported_with_checked": 1
+        }
+      }
+    }
+  },
+  "compiled_entries_without_reconstruction": {
+    "earlier_retrospective": [],
+    "fresh_after_reference_exposure": [
+      {
+        "key": "ceacf2ff30e9d72c100aba107bcfb07fcd33dc9d244e562408ba16a0d51b9472",
+        "reason": "canonical qualifier atom contains a structural delimiter"
+      }
+    ],
+    "fresh_initial": [
+      {
+        "key": "ceacf2ff30e9d72c100aba107bcfb07fcd33dc9d244e562408ba16a0d51b9472",
+        "reason": "canonical qualifier atom contains a structural delimiter"
+      }
+    ]
+  },
+  "corpus_admission_performed": false,
+  "early_attempts": {
+    "authority-cue-red.log": {
+      "bytes": 3168,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/authority-cue-red.log",
+      "sha256": "27d9f630901d726aaa5d8076fa171869981dbef9c2ca86578dc9226416117c71"
+    },
+    "authority-cue-red.xml": {
+      "bytes": 3095,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/authority-cue-red.xml",
+      "sha256": "58a0bb192876bd078d90e3935243ee6fca333f0f8a87350badac4b89f55a81ee"
+    },
+    "focused.xml": {
+      "bytes": 4454,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/focused.xml",
+      "sha256": "e88201a963391511ef9a9eeb7aa1c0b2b6daa6d190d24113230037e2532c2b5f"
+    },
+    "pytest.log": {
+      "bytes": 127,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/pytest.log",
+      "sha256": "0ed42611fc26daa627d2c9d7e1d66e6f70847ee00867990b205ad461d398eb62"
+    }
+  },
+  "fresh_corrected_supported_pairs": {
+    "action_phrase_extent": {
+      "conditioned": {
+        "any_both": 1,
+        "first_both": 1,
+        "pairs": 3
+      },
+      "unconditioned": {
+        "any_both": 0,
+        "first_both": 0,
+        "pairs": 3
+      }
+    },
+    "actor_object_reversal": {
+      "conditioned": {
+        "any_both": 2,
+        "first_both": 0,
+        "pairs": 3
+      },
+      "unconditioned": {
+        "any_both": 1,
+        "first_both": 0,
+        "pairs": 3
+      }
+    },
+    "local_condition_presence": {
+      "conditioned": {
+        "any_both": 0,
+        "first_both": 0,
+        "pairs": 3
+      },
+      "unconditioned": {
+        "any_both": 0,
+        "first_both": 0,
+        "pairs": 3
+      }
+    },
+    "local_exception_presence": {
+      "conditioned": {
+        "any_both": 0,
+        "first_both": 0,
+        "pairs": 3
+      },
+      "unconditioned": {
+        "any_both": 0,
+        "first_both": 0,
+        "pairs": 3
+      }
+    }
+  },
+  "pair_manifest": {
+    "bytes": 3917,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-cue-conditioned-fresh-test-hTmX7wFt/groups.json",
+    "sha256": "0c03bcc80fc7d3c62a923ff42b2adad4c85da258c0fb21708875be6b54139deb"
+  },
+  "proof_length_reward_applied": false,
+  "schema": "legal-source-conditioned-roster-experiment-closeout/v1",
+  "source": {
+    "ipfs_datasets_py/logic/autoformal/legal_checked_flat_composition_v3.py": {
+      "bytes": 16899,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/legal_checked_flat_composition_v3.py",
+      "sha256": "be1805b433e93224aa2db869d646b6ecfc656fcf56e13112622284c2181d61b1"
+    },
+    "ipfs_datasets_py/logic/legal_ir/joint_span_selection.py": {
+      "bytes": 23293,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/legal_ir/joint_span_selection.py",
+      "sha256": "ea89a069801ccdac14c36a5b500dc65d124dbe198bbe9e03027654771bf2b963"
+    },
+    "tests/unit/logic/autoformal/test_legal_checked_flat_composition_v3.py": {
+      "bytes": 34228,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/autoformal/test_legal_checked_flat_composition_v3.py",
+      "sha256": "6320574b61d78e7e0c8089e7be70535f32113db15796b5f39dbb0eb6343f89e8"
+    },
+    "tests/unit/logic/legal_ir/test_joint_span_selection.py": {
+      "bytes": 30852,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/legal_ir/test_joint_span_selection.py",
+      "sha256": "82a33d972f0573d48ec4818855cca5f3b31636e9a012ebf15cdb20ef4068b1b0"
+    }
+  },
+  "statutory_interpretation_reviewed": false,
+  "test_counts": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 404,
+    "skipped": 0
+  },
+  "test_log": {
+    "bytes": 501,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/authority-cue-retest/pytest-complete.log",
+    "sha256": "e7cbd52f54af156e1d2335795e622ceaf63be16e31a60ed37ff3f6ab68b3de40"
+  },
+  "test_report": {
+    "bytes": 98018,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-conditioned-compiled-comparison-wbxth6zq/authority-cue-retest/final-complete.xml",
+    "sha256": "0a3edfcf66ed6704babddf6d81ed1cdfc1a02f839fee4f6597ff5e7388b26f80"
+  },
+  "weights_updated": false
+}

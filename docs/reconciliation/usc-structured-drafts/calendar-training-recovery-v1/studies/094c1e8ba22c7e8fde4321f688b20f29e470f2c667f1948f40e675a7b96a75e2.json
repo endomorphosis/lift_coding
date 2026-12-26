@@ -1,0 +1,227 @@
+{
+  "before_target_access": {
+    "bytes": 317,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/verified-builds-before-reference.json",
+    "sha256": "4429c852e1a4a20ea315d2322685fd0bcc5166e0d155a7c3fb1d819792b337e0"
+  },
+  "checkpoints_and_predictions": {
+    "calendar-replay": {
+      "bytes": 1374,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/calendar-replay/frozen.json",
+      "sha256": "2cca1f4bfceea867cbdc8c5d45e276b1e83cadb8bdde2771e4613a3ab53a5212"
+    },
+    "frozen": {
+      "bytes": 1345,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/frozen/frozen.json",
+      "sha256": "d2f61d3382a9b5f2964c5d389e909f9f0df7ef494737fa6a4f0210cc34776b32"
+    },
+    "natural-mix": {
+      "bytes": 1344,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/natural-mix/frozen.json",
+      "sha256": "427f14e0ec18aa2cc51ab37957edd67212b7e249b091c0e586f5235f85646099"
+    }
+  },
+  "deployment_or_checkpoint_promotion": false,
+  "fresh_panel_independent_author_and_scoring": {
+    "bytes": 1394,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-prose-semantic-holdout-xyiE2Cry/heldout-panel.json",
+    "sha256": "66cffe0aba5371418ba822aa0e967eef2b79eb0847f40e0661b3d0580e7d177e"
+  },
+  "implementation": [
+    {
+      "bytes": 98716,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/.github/workflows/legal-v2-reasoner-ci.yml",
+      "sha256": "e7afe3b4f8c48a090d2e315f1c2e33c3f6b942c2ac55f184664ddfd3b4d424d1"
+    },
+    {
+      "bytes": 22141,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/formalization/autoencoder/retained_span_score_capture.py",
+      "sha256": "7fdc57875a015fc2bd53bd535d544f04c7b23f81e6e6dbd4ec905ff650b1ad34"
+    },
+    {
+      "bytes": 19797,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/formalization/autoencoder/test_retained_span_score_capture.py",
+      "sha256": "6965959521e1b19a23b5c56afdc1ed792e1876b759aca06dd8eec111f10d2716"
+    }
+  ],
+  "qualification": {
+    "focused": {
+      "error": 0,
+      "failure": 0,
+      "junit": {
+        "bytes": 56415,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/capture-tests.xml",
+        "sha256": "92fb329d0b6061c0c3fe9484d6ea3d74bee23ba4cc42d894dd38f2112d337af8"
+      },
+      "passed": 189,
+      "skipped": 0,
+      "unique": 189
+    },
+    "hosted_ci_dispatched": false,
+    "local_ci_source_withheld_step": {
+      "error": 0,
+      "failure": 0,
+      "junit": {
+        "bytes": 418034,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/workflow-contracts.xml",
+        "sha256": "ebd23073d4b91e7fbbffb5e3b39df09c2e981afbc879c8a6ede301251ebd843e"
+      },
+      "passed": 2528,
+      "skipped": 1,
+      "unique": 2529
+    },
+    "passing_ci_subreports": 26
+  },
+  "quantitative_results": {
+    "calendar-replay": {
+      "fresh_compatible": {
+        "clause_attempts": 26,
+        "clause_proposals": 21,
+        "compiled_and_exact_documents": 0,
+        "compiled_documents": 0,
+        "documents": 24,
+        "documents_with_reference": 24,
+        "exact_after_joint": 0,
+        "exact_documents_before_scope_or_Lean": 0,
+        "exact_original_greedy": 0,
+        "exact_typed_rules": 0,
+        "reference_rules": 40,
+        "source_boundary_exact_rules": 26
+      },
+      "fresh_fixed_joint_domain": {
+        "all_gold_spans_in_top_k": 2,
+        "gold_candidate_in_fixed_joint_domain": 0,
+        "modality_exact": 9,
+        "presence_exact": 0,
+        "unrepresentable_single_span_reference": 0
+      },
+      "historic_compatible": {
+        "clause_attempts": 192,
+        "clause_proposals": 75,
+        "compiled_and_exact_documents": 0,
+        "compiled_documents": 0,
+        "documents": 96,
+        "documents_with_reference": 72,
+        "exact_after_joint": 0,
+        "exact_documents_before_scope_or_Lean": 0,
+        "exact_original_greedy": 0,
+        "exact_typed_rules": 0,
+        "reference_rules": 192,
+        "source_boundary_exact_rules": 192
+      },
+      "retention": {
+        "exact": 6,
+        "gained_vs_frozen": [],
+        "lost_vs_frozen": []
+      }
+    },
+    "frozen": {
+      "fresh_compatible": {
+        "clause_attempts": 26,
+        "clause_proposals": 17,
+        "compiled_and_exact_documents": 0,
+        "compiled_documents": 0,
+        "documents": 24,
+        "documents_with_reference": 24,
+        "exact_after_joint": 0,
+        "exact_documents_before_scope_or_Lean": 0,
+        "exact_original_greedy": 0,
+        "exact_typed_rules": 0,
+        "reference_rules": 40,
+        "source_boundary_exact_rules": 26
+      },
+      "fresh_fixed_joint_domain": {
+        "all_gold_spans_in_top_k": 2,
+        "gold_candidate_in_fixed_joint_domain": 0,
+        "modality_exact": 9,
+        "presence_exact": 0,
+        "unrepresentable_single_span_reference": 0
+      },
+      "historic_compatible": {
+        "clause_attempts": 192,
+        "clause_proposals": 93,
+        "compiled_and_exact_documents": 0,
+        "compiled_documents": 0,
+        "documents": 96,
+        "documents_with_reference": 72,
+        "exact_after_joint": 0,
+        "exact_documents_before_scope_or_Lean": 0,
+        "exact_original_greedy": 0,
+        "exact_typed_rules": 0,
+        "reference_rules": 192,
+        "source_boundary_exact_rules": 192
+      },
+      "retention": {
+        "exact": 6,
+        "gained_vs_frozen": [],
+        "lost_vs_frozen": []
+      }
+    },
+    "natural-mix": {
+      "fresh_compatible": {
+        "clause_attempts": 26,
+        "clause_proposals": 26,
+        "compiled_and_exact_documents": 0,
+        "compiled_documents": 0,
+        "documents": 24,
+        "documents_with_reference": 24,
+        "exact_after_joint": 0,
+        "exact_documents_before_scope_or_Lean": 0,
+        "exact_original_greedy": 0,
+        "exact_typed_rules": 0,
+        "reference_rules": 40,
+        "source_boundary_exact_rules": 26
+      },
+      "fresh_fixed_joint_domain": {
+        "all_gold_spans_in_top_k": 7,
+        "gold_candidate_in_fixed_joint_domain": 1,
+        "modality_exact": 14,
+        "presence_exact": 8,
+        "unrepresentable_single_span_reference": 0
+      },
+      "historic_compatible": {
+        "clause_attempts": 192,
+        "clause_proposals": 192,
+        "compiled_and_exact_documents": 0,
+        "compiled_documents": 0,
+        "documents": 96,
+        "documents_with_reference": 72,
+        "exact_after_joint": 2,
+        "exact_documents_before_scope_or_Lean": 2,
+        "exact_original_greedy": 4,
+        "exact_typed_rules": 6,
+        "reference_rules": 192,
+        "source_boundary_exact_rules": 192
+      },
+      "retention": {
+        "exact": 5,
+        "gained_vs_frozen": [],
+        "lost_vs_frozen": [
+          "qualfresh-jasper-neither"
+        ]
+      }
+    }
+  },
+  "reference_only_actual_Lean_controls": {
+    "bytes": 18521,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/CLOSED-authored-reference-Lean-controls.json",
+    "sha256": "9ba496d33a818575a680482c56f025ae9f6a2c60786cd8d878d9387f58710e18"
+  },
+  "scope": "Same source-only dimensional forward capture and natural-prose continuation. Fictional evaluation only.",
+  "semantic_evaluation": {
+    "bytes": 289926,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/CLOSED-natural-span-matched-evaluation.json",
+    "sha256": "3f432123f2454db143c72ec43c8cb39134d05b6372a6a77ce18d91714e7cbde7"
+  },
+  "source_only_plans": {
+    "bytes": 531853,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/natural-span-overlap-audit-RO3Vjcmj/frozen-source-plans.json",
+    "sha256": "11861c8d336ea018edd93e902278ebb4c9bdc69a58734c3db49d5222a248ec60"
+  },
+  "statutory_admission": false,
+  "verified_same_parent_cpu_continuations": {
+    "bytes": 4852,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-natural-span-continuation-DJDFMpnZ/HANDOFF-matched-natural-span-fit.json",
+    "sha256": "5429c3540e9614561bb278912252d068b52dfa87b5999d4ab79c90e4314dfb1b"
+  }
+}

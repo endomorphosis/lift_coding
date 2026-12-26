@@ -1,0 +1,354 @@
+{
+  "attribution": {
+    "bytes": 9980,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/actual-postscore-attribution-exact.json",
+    "sha256": "3c08cf14fe87b15d3fccab24eeea7575683cabd12e67849b9f35ac398fb6b595"
+  },
+  "attribution_counts": {
+    "ranker_selected_another_checked_candidate": 4,
+    "roster_joint_cutoff": 14,
+    "unbound_learned_qualifier": 1
+  },
+  "base_commit": "b292069d6acd8d90d2acdc89ab9244ac366a7a47",
+  "changed_maintained_docs": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1394436,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "b1ed92825e149b8ad0553cdbb44cfaa522e8087f4c2f9442bceaf04a730e8cd2"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md": {
+      "bytes": 981020,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md",
+      "sha256": "d8d9dace17ef9bac7b83ebf5ab88e0b00fa6f89ec1aeb3c2ddb28b5b5966d236"
+    }
+  },
+  "current_product": [
+    {
+      "bytes": 19468,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/legal_checked_flat_composition_v3.py",
+      "sha256": "ef7c4154e701b479f49eb801f45b041824d36dff1e4131182f149797aa21d68c"
+    },
+    {
+      "bytes": 33580,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/legal_ir/joint_span_selection.py",
+      "sha256": "3f479d038195f822dcfac443ca07d6c010cea0f0ab02000c8e70977690cb1523"
+    }
+  ],
+  "decoder_checkpoint_changed": false,
+  "evaluation_scores": {
+    "bytes": 64755,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/scored-joint-ranker-fit.json",
+    "sha256": "72e472e0ad025b5990579fb5f9eb371da65e2132a8eb7b827805ceb34726eff4"
+  },
+  "exact_evaluation_decisions": {
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/all-ranker-choices-before-reference.json",
+    "sha256": "823f3a8fb97949d4b1f946c6597eb9decc190583ca9b88c4204ed69e64f3581b"
+  },
+  "fit_summary": {
+    "cpu_threads": 1,
+    "fit_wall_seconds": 1.6631637209793553,
+    "informative_sources": 95,
+    "new_checked_train_candidates": 113,
+    "objectives": {
+      "expected_checked_reward": {
+        "end_exact": 93,
+        "start_exact": 71,
+        "updates": 96
+      },
+      "supervised": {
+        "end_exact": 94,
+        "start_exact": 71,
+        "updates": 96
+      }
+    },
+    "train_sources": 132
+  },
+  "fitted_weights": {
+    "bytes": 7736,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/fit-execution/fit.json",
+    "sha256": "6018a16f3d5b96ebedca7701e2588dc1eac5ff20e76c31ac2432b50881d374b9"
+  },
+  "legal_admission": false,
+  "native": {
+    "frozen_width16_selection": {
+      "earlier-object-panel": {
+        "checked": 3,
+        "manifest": {
+          "bytes": 1058,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/earlier-object-panel/built-before-reference.json",
+          "sha256": "3ab0f84202906fd9771b7d5f11193b81d330c78c8b1df7480e7529e6463b6984"
+        }
+      },
+      "fresh": {
+        "checked": 1,
+        "manifest": {
+          "bytes": 878,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/fresh/built-before-reference.json",
+          "sha256": "a0d6b0535fd67008c0387f8127e7bf9cf4dc62fe869f93a5d7886491e5df572a"
+        }
+      }
+    },
+    "new_train": {
+      "mixed-train": {
+        "checked": 24,
+        "manifest": {
+          "bytes": 3620,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/mixed-train/built-before-reference.json",
+          "sha256": "df628989308ee610d9aa14aa49cf998fde9d43d0906e1940b8cc6127b7aced42"
+        }
+      },
+      "natural-train": {
+        "checked": 38,
+        "manifest": {
+          "bytes": 5715,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/natural-train/built-before-reference.json",
+          "sha256": "30077ce82db91a78aa1b36d64e75dccfbabcd886775574c0499a7a63b0f7ca99"
+        }
+      },
+      "phrase-train": {
+        "checked": 51,
+        "manifest": {
+          "bytes": 7712,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/phrase-train/built-before-reference.json",
+          "sha256": "a84b90b5496dec6b757719edd5d3157d527d095101895700ed41b00a50016921"
+        }
+      }
+    },
+    "ranker_comparison": {
+      "earlier-object-panel": {
+        "checked": 1,
+        "manifest": {
+          "bytes": 951,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-eval-earlier-object-panel/built-before-reference.json",
+          "sha256": "5f04556b9714ec2f4c8b043028a28035248e5b2d77e704065de51f9f29df22fc"
+        }
+      },
+      "fresh": {
+        "checked": 3,
+        "manifest": {
+          "bytes": 1041,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-eval-fresh/built-before-reference.json",
+          "sha256": "eb4d8ce77ab10adb0ea4e016ef530f3668c1b8bfb641d97b91d31edee652228f"
+        }
+      },
+      "transfer": {
+        "checked": 28,
+        "manifest": {
+          "bytes": 4960,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-eval-transfer/built-before-reference.json",
+          "sha256": "cde2613a2bf034d14b29f1adf5307173d86f2576f8b5c21cf527f2b276ea7d26"
+        }
+      }
+    }
+  },
+  "native_checked_count": 149,
+  "previous_setup_failures": [
+    {
+      "bytes": 1221,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/train.log",
+      "sha256": "a5f58a55dffd28b97226927c9f924a139391a7a1a940303cdca5973a123d984c"
+    },
+    {
+      "bytes": 941,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/fit-pin-refused.log",
+      "sha256": "eea69ec41b9627bc0c5b6b5af44822db2191aefffd81b949b4796515f4767312"
+    }
+  ],
+  "prior_qualified_source_role_search": {
+    "bytes": 37279,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/CLOSED-source-role-roster-and-retention.json",
+    "sha256": "d17a4cc2e793ac83a673147f4cc1aa4f450b2d5092f64e06b44c13280d9f07c8"
+  },
+  "proof_length_reward_measured": false,
+  "published_weights": false,
+  "scope": "132 fictional TRAIN clauses and 98 fictional evaluation clauses including a 30-clause panel disjoint from TRAIN and the two retained panels",
+  "summary": {
+    "earlier-object-panel": {
+      "changes": {
+        "refit_checked_reward_width16": {
+          "lost_exact": [],
+          "new_exact": []
+        },
+        "refit_supervised_width16": {
+          "lost_exact": [],
+          "new_exact": []
+        }
+      },
+      "metrics": {
+        "frozen_width16": {
+          "action_exact": 29,
+          "actor_object_exact": 28,
+          "checked": 36,
+          "exact": 26,
+          "reference_loss": 0.01201499118165785,
+          "source_loss": 0.23309383517716853
+        },
+        "frozen_width4": {
+          "action_exact": 28,
+          "actor_object_exact": 26,
+          "checked": 36,
+          "exact": 25,
+          "reference_loss": 0.017223324514991183,
+          "source_loss": 0.23791636604136604
+        },
+        "refit_checked_reward_width16": {
+          "action_exact": 29,
+          "actor_object_exact": 28,
+          "checked": 36,
+          "exact": 26,
+          "reference_loss": 0.01201499118165785,
+          "source_loss": 0.23309383517716853
+        },
+        "refit_supervised_width16": {
+          "action_exact": 29,
+          "actor_object_exact": 27,
+          "checked": 36,
+          "exact": 26,
+          "reference_loss": 0.010278880070546738,
+          "source_loss": 0.23155062530062528
+        }
+      },
+      "source_count": 36
+    },
+    "fresh": {
+      "changes": {
+        "refit_checked_reward_width16": {
+          "lost_exact": [],
+          "new_exact": [
+            "flat-eval-50a14a14feb38f325027fa95",
+            "flat-eval-b4be69bdbbd15da220ad240a",
+            "flat-eval-dd5ba1a266ed09fd266a3dba"
+          ]
+        },
+        "refit_supervised_width16": {
+          "lost_exact": [],
+          "new_exact": [
+            "flat-eval-50a14a14feb38f325027fa95",
+            "flat-eval-b4be69bdbbd15da220ad240a",
+            "flat-eval-dd5ba1a266ed09fd266a3dba"
+          ]
+        }
+      },
+      "metrics": {
+        "frozen_width16": {
+          "action_exact": 25,
+          "actor_object_exact": 25,
+          "checked": 31,
+          "exact": 24,
+          "reference_loss": 0.03571428571428571,
+          "source_loss": 0.23009451486013985
+        },
+        "frozen_width4": {
+          "action_exact": 25,
+          "actor_object_exact": 25,
+          "checked": 31,
+          "exact": 24,
+          "reference_loss": 0.03794642857142857,
+          "source_loss": 0.23232665771728273
+        },
+        "refit_checked_reward_width16": {
+          "action_exact": 28,
+          "actor_object_exact": 27,
+          "checked": 31,
+          "exact": 27,
+          "reference_loss": 0.033482142857142856,
+          "source_loss": 0.22814138986013985
+        },
+        "refit_supervised_width16": {
+          "action_exact": 28,
+          "actor_object_exact": 27,
+          "checked": 31,
+          "exact": 27,
+          "reference_loss": 0.033482142857142856,
+          "source_loss": 0.22814138986013985
+        }
+      },
+      "source_count": 32
+    },
+    "transfer": {
+      "changes": {
+        "refit_checked_reward_width16": {
+          "lost_exact": [],
+          "new_exact": [
+            "reranker-norm-334d0592cd1746dbfb3769df",
+            "reranker-norm-72a079cbbf37dfd5212eeb55",
+            "reranker-norm-9843623baa0f1188b9c9dc69"
+          ]
+        },
+        "refit_supervised_width16": {
+          "lost_exact": [],
+          "new_exact": [
+            "reranker-norm-334d0592cd1746dbfb3769df",
+            "reranker-norm-72a079cbbf37dfd5212eeb55",
+            "reranker-norm-9843623baa0f1188b9c9dc69"
+          ]
+        }
+      },
+      "metrics": {
+        "frozen_width16": {
+          "action_exact": 17,
+          "actor_object_exact": 18,
+          "both_exact": {
+            "action_phrase_extent": 6,
+            "actor_object_reversal": 0
+          },
+          "checked": 27,
+          "exact": 17,
+          "reference_loss": 0.11006410256410255,
+          "source_loss": 0.3464840252340252
+        },
+        "frozen_width4": {
+          "action_exact": 17,
+          "actor_object_exact": 16,
+          "both_exact": {
+            "action_phrase_extent": 3,
+            "actor_object_reversal": 0
+          },
+          "checked": 27,
+          "exact": 15,
+          "reference_loss": 0.1425773300773301,
+          "source_loss": 0.37661630036630034
+        },
+        "refit_checked_reward_width16": {
+          "action_exact": 20,
+          "actor_object_exact": 21,
+          "both_exact": {
+            "action_phrase_extent": 6,
+            "actor_object_reversal": 1
+          },
+          "checked": 27,
+          "exact": 20,
+          "reference_loss": 0.1075,
+          "source_loss": 0.34391992266992266
+        },
+        "refit_supervised_width16": {
+          "action_exact": 20,
+          "actor_object_exact": 21,
+          "both_exact": {
+            "action_phrase_extent": 6,
+            "actor_object_reversal": 1
+          },
+          "checked": 27,
+          "exact": 20,
+          "reference_loss": 0.1075,
+          "source_loss": 0.34391992266992266
+        }
+      },
+      "source_count": 30
+    }
+  },
+  "train_before_eval": {
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/trained-wide-ranker-before-eval.json",
+    "sha256": "abc20457d2abe2a5527e50937fb3ab53c951d0e267e65c4f671539dbed1b7cbf"
+  },
+  "training_terminal": {
+    "bytes": 11344,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/fit-execution/terminal.json",
+    "sha256": "48f696411cca2094bd43797795bc29240faf181b98218a10c48a965521acf110"
+  },
+  "width_comparison": {
+    "bytes": 18239,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/scored-width-comparison.json",
+    "sha256": "b7bdf2c357565221d939a34c0b80052c62e45af37f8d486f2b4f85bfbf957b92"
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "base_commit": "c0177c4997267e04d5fa3350883315ef6807ea7a",
+  "files": {
+    "docs/autoencoders/uscode_source_census.md": {
+      "bytes": 8268,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/docs/autoencoders/uscode_source_census.md",
+      "sha256": "9dda22d27a75d5dd5911c0723b3ffa2ee952e34fc140fb8f86a87c1a4175550c"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1383937,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "6f30c87d6caaeb37df83e870ea61f86ab5e5bdac2b91d84403bd40572d2add47"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/legacy_span_intake.py": {
+      "bytes": 24238,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/legacy_span_intake.py",
+      "sha256": "6d2391ff0adef185ac69b24534fdca6d0a7d8782c06c65ed277870f9ee6d171d"
+    },
+    "ipfs_datasets_py/optimizers/logic_theorem_optimizer/uscode_source_census.py": {
+      "bytes": 26656,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/optimizers/logic_theorem_optimizer/uscode_source_census.py",
+      "sha256": "a3d9c24fdba47d2b2159a667bb8dd05293f43ce941713686d904f41087908f16"
+    },
+    "ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py": {
+      "bytes": 93362,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py",
+      "sha256": "bdacb696c365377d74e138619427a08b05ff747c6243bb01bb14c53299fd3b4b"
+    },
+    "scripts/ops/legal_ir/census_uscode_sources.py": {
+      "bytes": 3037,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/census_uscode_sources.py",
+      "sha256": "11d8d9c1ddac9b27da7c33f4586118df71034dbc29638409b818bfb48ebde2b7"
+    },
+    "scripts/ops/legal_ir/inventory_pinned_uscode_sources.py": {
+      "bytes": 9516,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/inventory_pinned_uscode_sources.py",
+      "sha256": "e2bb8c09b0419c64d180ca2b05e0cabf46ffa50b6b32e8f65e085c17f81f2b86"
+    },
+    "tests/unit/logic/test_uscode_official_xml_archive_inventory.py": {
+      "bytes": 7562,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/test_uscode_official_xml_archive_inventory.py",
+      "sha256": "4aeb2fc7f141ac0fd84658327fab2097d2e01eb4e8ef0de5a11024f82c05a833"
+    },
+    "tests/unit/optimizers/logic_theorem_optimizer/test_uscode_source_census.py": {
+      "bytes": 24456,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/optimizers/logic_theorem_optimizer/test_uscode_source_census.py",
+      "sha256": "13e63f2f41854cfd008e28d1fb57e1067c087f1a581762f006350dda90c4a177"
+    }
+  },
+  "full_statutory_lean_coverage": false,
+  "legal_admission": false,
+  "model_training_executed": false,
+  "official_archive": {
+    "acquisition": {
+      "bytes": 1042,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/acquisition.json",
+      "sha256": "d5d2cc98ca33a4caedf3b76fe58466d064b1c002402dae85a99e7926c6076f92"
+    },
+    "archive_matches_index": false,
+    "archive_members_without_individual_link": [
+      "50a"
+    ],
+    "archive_title_codes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "05a",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "11a",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "18a",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "28a",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "50a",
+      "51",
+      "52",
+      "54"
+    ],
+    "baseline_numbered_titles_missing": [],
+    "command_diagnostics": {
+      "bytes": 154,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/final-inventory.stderr",
+      "sha256": "776361f1419ce99f25204140cae33678ca3e815dc68626487acc10aceefd1a86"
+    },
+    "command_output": {
+      "bytes": 428,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/final-inventory.stdout",
+      "sha256": "e322faf5db032df7f5f0fb453693a61780c4869dff098f3096f7db1ae55aeadb"
+    },
+    "command_resource_report": {
+      "bytes": 1427,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/final-inventory-resources.txt",
+      "sha256": "b603ff3bf07816581c63267a7200d69b5e9b9d20161984a0e54a6fa743ce3e95"
+    },
+    "court_rule_elements": 544,
+    "court_rule_elements_by_context": {
+      "appendix": 544
+    },
+    "independent_audit": {
+      "bytes": 4546,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/independent-elementtree-and-offset-audit.json",
+      "sha256": "a5a6e067743bd0bb94281a7074a68d918159eb789bb909735b17e705e941507b"
+    },
+    "inventory": {
+      "bytes": 29775584,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/catalog-with-court-rules/inventory.json",
+      "sha256": "e778abbefd68c0567398183d0e4f574bcb7e26feda528694be241fc6593b3101"
+    },
+    "landing_title_codes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "05a",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "11a",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "18a",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "28a",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54"
+    ],
+    "listed_without_archive_member": [
+      "53"
+    ],
+    "section_elements": 65709,
+    "section_elements_by_context": {
+      "appendix": 46,
+      "main": 60444,
+      "quoted": 5219
+    },
+    "source_files": {
+      "official-xml.zip": {
+        "bytes": 108610077,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/official-xml.zip",
+        "sha256": "55c8d19543c4a972a33e33532b592ac3984c83fdcb04de9f5a64ef1f8483d300"
+      },
+      "release-point.html": {
+        "bytes": 40891,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/release-point.html",
+        "sha256": "25b79cfe36a972e31230e553e53a04fde129085144deace13cc9824ef6ee1ae1"
+      }
+    },
+    "title_53_http_head": {
+      "bytes": 97,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/title53-head-observation.txt",
+      "sha256": "298ac4565324055e30f022ec8c73de37faceedc513f2a06b1365ffad2700ec02"
+    },
+    "xml_bytes_expanded": 697301368
+  },
+  "qualification": {
+    "final_normal": {
+      "error": 0,
+      "failure": 0,
+      "junit": {
+        "bytes": 56333,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/qualification-final.xml",
+        "sha256": "b3616d5649c10c973290a142d694eb39d1c132e4c854c5300c429625d790f21c"
+      },
+      "log": {
+        "bytes": 49250,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/qualification-final.log",
+        "sha256": "e7892be071ec536e32cded93941c10222ddf2cc50d6aecec4caabf33df00316f"
+      },
+      "passed": 313,
+      "skipped": 0,
+      "unique_cases": 313
+    },
+    "first_setup_attempt_missing_project_import_configuration": {
+      "error": 313,
+      "failure": 0,
+      "junit": {
+        "bytes": 2324524,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/qualification.xml",
+        "sha256": "66671714c31a52970f28afea2a461083067ce833e58c19613b92fad7f09000aa"
+      },
+      "log": {
+        "bytes": 2126781,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/qualification.log",
+        "sha256": "0e363cfd669f1bfd9abb16e7d1601c26d5dde56a010ca51922cffa098b530711"
+      },
+      "passed": 0,
+      "skipped": 0,
+      "unique_cases": 313
+    },
+    "focused_retained_cli_junit": {
+      "bytes": 3521,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-uscode-inventory-cli-owning14-FNC7tAEU/junit.xml",
+      "sha256": "ba901d1345dfa57de957daa5bde1db6917b3e5f52592215966f99aa41d5eb5ba"
+    },
+    "focused_suites_overlap_combined_cases": true,
+    "legacy_origin_initial_focused": {
+      "bytes": 2365,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-census-origin-controls-MV0X8d9U/CLOSED-source-census-origin-controls.json",
+      "sha256": "92371073c7cc6502ff2401b52e4fbbd418f2f67247f3d40273770b4b9ff97704"
+    },
+    "legacy_terminal_and_origin_focused": {
+      "bytes": 5777,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-census-terminal-controls-aQHZbAhc/CLOSED-source-census-terminal-controls.json",
+      "sha256": "98a9fb3b5aed74379821536f3d2912f56537994a16cfa87ce75e0c86e24cfe42"
+    },
+    "normal_pre_repair_cli_reproduction": {
+      "error": 0,
+      "failure": 5,
+      "junit": {
+        "bytes": 59913,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/qualification-normal.xml",
+        "sha256": "d9430f3d8294b1933d9771174bcd6511c482755207e7764dea5aff048cd4af5c"
+      },
+      "log": {
+        "bytes": 10170,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/qualification-normal.log",
+        "sha256": "155cdefdf98e79a3f3533f2ab867ce4978545d5882c1f825ab560eb6df86524c"
+      },
+      "passed": 308,
+      "skipped": 0,
+      "unique_cases": 313
+    }
+  },
+  "removed_owned_test_scratch": {
+    "final-scratch.txt": true,
+    "normal-scratch.txt": true,
+    "tests-scratch.txt": true
+  },
+  "schema": "official-uscode-source-and-existing-inventory-resume-qualification/v1",
+  "selected_release_point": "us/pl/119/102",
+  "title10_scope": {
+    "current_archive_locations": {
+      "bytes": 2205,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/title10-locations-in-official-archive.json",
+      "sha256": "1d3d0d5b835f8b513a9006802f9cbd1d24bbc8527f0f7d418f053039678f6c56"
+    },
+    "governing_edition_and_applicability_selected": false,
+    "historical_documentary_context": {
+      "bytes": 9432,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/title10-source-context-review-v02-kKiSQCIj/actual-title10-official-source-context-review-closeout.json",
+      "sha256": "b6c9a405d2835009f276fc81cbb0ec97a72aaf0b3ea472aa42733db4f6034a0b"
+    },
+    "independent_legal_and_formal_review_pending": true,
+    "public_review_worksheet": {
+      "bytes": 3056,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/title10-related-definition-review-HlChibxK/UNSIGNED-title10-related-definition-review.md",
+      "sha256": "fa6a62ad7fb9bc01295fbf5b3787bbe31c4236cb22c14cb34a2d07162d7d4e73"
+    },
+    "selected_original_parent_and_correspondence_replay_for_admission": false,
+    "unsigned_2024_governing_definition_and_use_review_input": {
+      "bytes": 17376,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/title10-related-definition-review-HlChibxK/UNSIGNED-title10-related-definition-review.json",
+      "sha256": "ab0456783d7ea1ec44a859f28ccd7ac1febd7389e2e0a57b52210fbe12c46e7f"
+    }
+  }
+}

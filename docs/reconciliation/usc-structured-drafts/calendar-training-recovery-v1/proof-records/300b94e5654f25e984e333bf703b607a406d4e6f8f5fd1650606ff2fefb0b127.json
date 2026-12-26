@@ -1,0 +1,3313 @@
+{
+  "actual_cache_native_command_count": 3,
+  "actual_native_commands_for_version_mutation_controls": 0,
+  "actual_process_results": [
+    {
+      "cancelled": false,
+      "command": [
+        "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "--version"
+      ],
+      "elapsed_seconds": 0.08866729703731835,
+      "error": "",
+      "interface_version": "bounded-tool-runner/v1",
+      "native_lifecycle": {
+        "cleanup_confirmed": true,
+        "descendant_tracking_complete": true,
+        "group_scan_complete": true,
+        "kernel_containment_attested": false,
+        "leader": {
+          "birth_ticks": 98007138,
+          "parent_pid": 663148,
+          "pid": 663188,
+          "process_group_id": 663188,
+          "session_id": 663188
+        },
+        "leader_reaped": true,
+        "observation_errors": [],
+        "observed_descendants": [],
+        "ownership_is_sampled": true,
+        "parent": {
+          "birth_ticks": 98006964,
+          "pid": 663148
+        },
+        "readers": {
+          "joined": 2,
+          "started": 2
+        },
+        "remaining_group_members": [],
+        "remaining_tracked_descendants": [],
+        "schema": "native-owned-tool-lifecycle@1",
+        "stdin_writer": {
+          "joined": 0,
+          "started": 0
+        },
+        "workspace": {
+          "device": 66306,
+          "inode": 62443104,
+          "removed": true
+        }
+      },
+      "output_files": {},
+      "output_truncated": false,
+      "pid": 663188,
+      "process_tree_terminated": false,
+      "resource_exhausted": false,
+      "resource_observation": {
+        "admission": {
+          "ambient_operation_present": false,
+          "requested_limits": {
+            "cpu_hard_seconds": 10,
+            "cpu_seconds_configured": 10.0,
+            "cpu_soft_seconds": 10,
+            "file_bytes": 131072,
+            "input_bytes": 65536,
+            "output_bytes": 65536,
+            "output_files": 64,
+            "resident_memory_bytes": 536870912,
+            "rlimit_as_enabled": true,
+            "rlimit_cpu_enabled": true,
+            "rlimit_fsize_enabled": true,
+            "termination_grace_seconds": 0.25,
+            "virtual_memory_bytes": 4294967296,
+            "wall_seconds": 10.0,
+            "workspace_bytes": 131072,
+            "workspace_depth": 64,
+            "workspace_entries": 16384
+          },
+          "shared_deadline_monotonic": 980081.367780774
+        },
+        "cause_known": true,
+        "dispatched": true,
+        "effective_limits": {
+          "cpu_hard_seconds": 10,
+          "cpu_seconds_configured": 10.0,
+          "cpu_soft_seconds": 10,
+          "file_bytes": 131072,
+          "input_bytes": 65536,
+          "output_bytes": 65536,
+          "output_files": 64,
+          "resident_memory_bytes": 536870912,
+          "rlimit_as_enabled": true,
+          "rlimit_cpu_enabled": true,
+          "rlimit_fsize_enabled": true,
+          "termination_grace_seconds": 0.25,
+          "virtual_memory_bytes": 4294967296,
+          "wall_seconds": 9.981641981052235,
+          "workspace_bytes": 131072,
+          "workspace_depth": 64,
+          "workspace_entries": 16384
+        },
+        "limits_basis": "computed from final invocation; not an independent getrlimit measurement",
+        "observed_trigger": "completed",
+        "rss": {
+          "cap_bytes": 536870912,
+          "current_bytes": 0,
+          "peak_sampled_bytes": 0
+        },
+        "schema": "native-tool-resource-observation/v1",
+        "signal_number": null,
+        "trigger_stage": "process_exit"
+      },
+      "returncode": 0,
+      "runtime": "native",
+      "stderr": "",
+      "stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)\n",
+      "termination_reason": "completed",
+      "timed_out": false,
+      "unavailable": false,
+      "workspace_cleaned": true,
+      "workspace_limit_exceeded": false
+    },
+    {
+      "cancelled": false,
+      "command": [
+        "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "-s65536",
+        "-j1",
+        "--json",
+        "Main.lean"
+      ],
+      "elapsed_seconds": 0.23431185400113463,
+      "error": "",
+      "interface_version": "bounded-tool-runner/v1",
+      "native_lifecycle": {
+        "cleanup_confirmed": true,
+        "descendant_tracking_complete": true,
+        "group_scan_complete": true,
+        "kernel_containment_attested": false,
+        "leader": {
+          "birth_ticks": 98007146,
+          "parent_pid": 663148,
+          "pid": 663194,
+          "process_group_id": 663194,
+          "session_id": 663194
+        },
+        "leader_reaped": true,
+        "observation_errors": [],
+        "observed_descendants": [],
+        "ownership_is_sampled": true,
+        "parent": {
+          "birth_ticks": 98006964,
+          "pid": 663148
+        },
+        "readers": {
+          "joined": 2,
+          "started": 2
+        },
+        "remaining_group_members": [],
+        "remaining_tracked_descendants": [],
+        "schema": "native-owned-tool-lifecycle@1",
+        "stdin_writer": {
+          "joined": 0,
+          "started": 0
+        },
+        "workspace": {
+          "device": 66306,
+          "inode": 62443104,
+          "removed": true
+        }
+      },
+      "output_files": {},
+      "output_truncated": false,
+      "pid": 663194,
+      "process_tree_terminated": false,
+      "resource_exhausted": false,
+      "resource_observation": {
+        "admission": {
+          "ambient_operation_present": false,
+          "requested_limits": {
+            "cpu_hard_seconds": 30,
+            "cpu_seconds_configured": 29.910382335074246,
+            "cpu_soft_seconds": 30,
+            "file_bytes": 131072,
+            "input_bytes": 65536,
+            "output_bytes": 65429,
+            "output_files": 64,
+            "resident_memory_bytes": 536870912,
+            "rlimit_as_enabled": true,
+            "rlimit_cpu_enabled": true,
+            "rlimit_fsize_enabled": true,
+            "termination_grace_seconds": 0.25,
+            "virtual_memory_bytes": 4294967296,
+            "wall_seconds": 29.910382335074246,
+            "workspace_bytes": 131072,
+            "workspace_depth": 64,
+            "workspace_entries": 16384
+          },
+          "shared_deadline_monotonic": 980101.3672076921
+        },
+        "cause_known": true,
+        "dispatched": true,
+        "effective_limits": {
+          "cpu_hard_seconds": 30,
+          "cpu_seconds_configured": 29.910382335074246,
+          "cpu_soft_seconds": 30,
+          "file_bytes": 131072,
+          "input_bytes": 65536,
+          "output_bytes": 65429,
+          "output_files": 64,
+          "resident_memory_bytes": 536870912,
+          "rlimit_as_enabled": true,
+          "rlimit_cpu_enabled": true,
+          "rlimit_fsize_enabled": true,
+          "termination_grace_seconds": 0.25,
+          "virtual_memory_bytes": 4294967296,
+          "wall_seconds": 29.898763974080794,
+          "workspace_bytes": 131072,
+          "workspace_depth": 64,
+          "workspace_entries": 16384
+        },
+        "limits_basis": "computed from final invocation; not an independent getrlimit measurement",
+        "observed_trigger": "completed",
+        "rss": {
+          "cap_bytes": 536870912,
+          "current_bytes": 349720576,
+          "peak_sampled_bytes": 349720576
+        },
+        "schema": "native-tool-resource-observation/v1",
+        "signal_number": null,
+        "trigger_stage": "process_exit"
+      },
+      "returncode": 0,
+      "runtime": "native",
+      "stderr": "",
+      "stdout": "{\"caption\":\"\",\"data\":\"'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":12},\"fileName\":\"Main.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":12},\"severity\":\"information\"}\n",
+      "termination_reason": "completed",
+      "timed_out": false,
+      "unavailable": false,
+      "workspace_cleaned": true,
+      "workspace_limit_exceeded": false
+    },
+    {
+      "cancelled": false,
+      "command": [
+        "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "-s65536",
+        "-j1",
+        "--json",
+        "Main.lean"
+      ],
+      "elapsed_seconds": 0.21845198597293347,
+      "error": "",
+      "interface_version": "bounded-tool-runner/v1",
+      "native_lifecycle": {
+        "cleanup_confirmed": true,
+        "descendant_tracking_complete": true,
+        "group_scan_complete": true,
+        "kernel_containment_attested": false,
+        "leader": {
+          "birth_ticks": 98007170,
+          "parent_pid": 663148,
+          "pid": 663202,
+          "process_group_id": 663202,
+          "session_id": 663202
+        },
+        "leader_reaped": true,
+        "observation_errors": [],
+        "observed_descendants": [],
+        "ownership_is_sampled": true,
+        "parent": {
+          "birth_ticks": 98006964,
+          "pid": 663148
+        },
+        "readers": {
+          "joined": 2,
+          "started": 2
+        },
+        "remaining_group_members": [],
+        "remaining_tracked_descendants": [],
+        "schema": "native-owned-tool-lifecycle@1",
+        "stdin_writer": {
+          "joined": 0,
+          "started": 0
+        },
+        "workspace": {
+          "device": 66306,
+          "inode": 62443104,
+          "removed": true
+        }
+      },
+      "output_files": {},
+      "output_truncated": false,
+      "pid": 663202,
+      "process_tree_terminated": false,
+      "resource_exhausted": false,
+      "resource_observation": {
+        "admission": {
+          "ambient_operation_present": false,
+          "requested_limits": {
+            "cpu_hard_seconds": 30,
+            "cpu_seconds_configured": 29.999454023083672,
+            "cpu_soft_seconds": 30,
+            "file_bytes": 131072,
+            "input_bytes": 65536,
+            "output_bytes": 65536,
+            "output_files": 64,
+            "resident_memory_bytes": 536870912,
+            "rlimit_as_enabled": true,
+            "rlimit_cpu_enabled": true,
+            "rlimit_fsize_enabled": true,
+            "termination_grace_seconds": 0.25,
+            "virtual_memory_bytes": 4294967296,
+            "wall_seconds": 29.999454023083672,
+            "workspace_bytes": 131072,
+            "workspace_depth": 64,
+            "workspace_entries": 16384
+          },
+          "shared_deadline_monotonic": 980101.6943446051
+        },
+        "cause_known": true,
+        "dispatched": true,
+        "effective_limits": {
+          "cpu_hard_seconds": 30,
+          "cpu_seconds_configured": 29.999454023083672,
+          "cpu_soft_seconds": 30,
+          "file_bytes": 131072,
+          "input_bytes": 65536,
+          "output_bytes": 65536,
+          "output_files": 64,
+          "resident_memory_bytes": 536870912,
+          "rlimit_as_enabled": true,
+          "rlimit_cpu_enabled": true,
+          "rlimit_fsize_enabled": true,
+          "termination_grace_seconds": 0.25,
+          "virtual_memory_bytes": 4294967296,
+          "wall_seconds": 29.99060869810637,
+          "workspace_bytes": 131072,
+          "workspace_depth": 64,
+          "workspace_entries": 16384
+        },
+        "limits_basis": "computed from final invocation; not an independent getrlimit measurement",
+        "observed_trigger": "completed",
+        "rss": {
+          "cap_bytes": 536870912,
+          "current_bytes": 349671424,
+          "peak_sampled_bytes": 349671424
+        },
+        "schema": "native-tool-resource-observation/v1",
+        "signal_number": null,
+        "trigger_stage": "process_exit"
+      },
+      "returncode": 0,
+      "runtime": "native",
+      "stderr": "",
+      "stdout": "{\"caption\":\"\",\"data\":\"'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":12},\"fileName\":\"Main.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":12},\"severity\":\"information\"}\n",
+      "termination_reason": "completed",
+      "timed_out": false,
+      "unavailable": false,
+      "workspace_cleaned": true,
+      "workspace_limit_exceeded": false
+    }
+  ],
+  "attempt": {
+    "artifact_digests": [],
+    "attempt_id": "attempt:fictional-native-cache",
+    "backend_id": "lean",
+    "backend_version": "4.34.1",
+    "bounds": {
+      "max_memory_bytes": 536870912,
+      "max_output_bytes": 65536,
+      "max_steps": 100,
+      "timeout_ms": 30000
+    },
+    "diagnostics": [],
+    "output_digest": "d0c03f13026c56fcc54800f82bdea7622ebe54c92a9471f9b54d32422c9d9369",
+    "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+    "schema_version": "proof-backend-attempt/v1",
+    "status": "succeeded",
+    "usage": {
+      "elapsed_ms": 219,
+      "output_bytes": 316,
+      "peak_memory_bytes": 0,
+      "steps": 0
+    }
+  },
+  "backend_version_mutation_controls": [
+    {
+      "actual_native_version": "4.34.1",
+      "advertised_backend_version": "other-version",
+      "attempt": {
+        "artifact_digests": [],
+        "attempt_id": "attempt:software-reissued-native-cache-version:other-version",
+        "backend_id": "lean",
+        "backend_version": "other-version",
+        "bounds": {
+          "max_memory_bytes": 536870912,
+          "max_output_bytes": 65536,
+          "max_steps": 100,
+          "timeout_ms": 30000
+        },
+        "diagnostics": [
+          "Software-reissued mutation; no corresponding Native execution."
+        ],
+        "output_digest": "c96b9efd032e2dfc1bd3d985be971fa3f3830bfd9f8bbea7ebf2d6b51569115e",
+        "request_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa",
+        "schema_version": "proof-backend-attempt/v1",
+        "status": "succeeded",
+        "usage": {
+          "elapsed_ms": 0,
+          "output_bytes": 0,
+          "peak_memory_bytes": 0,
+          "steps": 0
+        }
+      },
+      "cache_binding_rejected": true,
+      "claim": {
+        "assumptions": [
+          {
+            "assumption_id": "assumption:fictional-native-cache",
+            "metadata": {},
+            "schema_version": "ir-assumption/v1",
+            "source_refs": [
+              "source:fictional-native-cache-provision"
+            ],
+            "statement": "True"
+          }
+        ],
+        "claim_id": "claim:fictional-native-cache",
+        "declaration_id": "fictional-native-cache-provision",
+        "domain": "legal",
+        "metadata": {
+          "artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+          "proof_context_digest": "ed9432b0ab5bcd391c65e7fa0b44cd8e93bfcaf22df4223a0a7be96ff8121597",
+          "source_digest": "sha256:a6216c1677a844638b881e4d3aae07b6eac8ba34bb66ed0ebd409e0bdb5fddc4"
+        },
+        "obligations": [
+          {
+            "assumption_ids": [
+              "assumption:fictional-native-cache"
+            ],
+            "logic_family": "lean4",
+            "metadata": {
+              "fixture_only": true,
+              "statutory_meaning_claimed": false
+            },
+            "obligation_id": "obligation:fictional-native-cache",
+            "schema_version": "ir-proof-obligation/v1",
+            "source_refs": [
+              "source:fictional-native-cache-provision"
+            ],
+            "statement": "True"
+          }
+        ],
+        "schema_version": "ir-claim/v1",
+        "source_refs": [
+          "source:fictional-native-cache-provision"
+        ],
+        "statement": "True"
+      },
+      "context": {
+        "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+        "backend_id": "lean",
+        "backend_version": "other-version",
+        "dependency_versions": {
+          "fictional-definition": "aec51d835deabda7aa70ad07f0e55b41d042c8fa2634cfb52d19f4862c2f1f4b",
+          "fictional-translation": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f"
+        },
+        "expected_declaration": "cache_native_fixture",
+        "expected_proposition": "True",
+        "interpretation_digest": "365b499344b7cd85c7667cc6d1a63e4db5aa50ff2119d63026589f3a75f97bb1",
+        "jurisdiction": "fictional",
+        "schema_version": "legal-proof-reuse-context/v1",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        }
+      },
+      "kernel_receipt": {
+        "accepted": true,
+        "approved_axioms": [],
+        "approved_imports": [
+          "Init",
+          "Init.Classical",
+          "Init.Prelude"
+        ],
+        "authority_disposition": "reject",
+        "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+        "axiom_report": {
+          "axioms": [],
+          "contains_sorry_ax": false,
+          "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+          "schema_version": "lean-axiom-report/v2",
+          "source_column": 0,
+          "source_line": 12,
+          "source_path": "Main.lean"
+        },
+        "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+        "diagnostics": [],
+        "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+        "expected_proposition": "True",
+        "expected_proposition_checked": true,
+        "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+        "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+        "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+        "imports": [
+          "Init"
+        ],
+        "native_identity": {
+          "actual_version": "4.34.1",
+          "executable_bytes": 13824,
+          "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+          "executable_stat_after": {
+            "ctime_ns": 1790376166615972340,
+            "device": 66306,
+            "inode": 6721251,
+            "mtime_ns": 1790273308000000000,
+            "size": 13824
+          },
+          "executable_stat_before": {
+            "ctime_ns": 1790376166615972340,
+            "device": 66306,
+            "inode": 6721251,
+            "mtime_ns": 1790273308000000000,
+            "size": 13824
+          },
+          "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+          "observation_kind": "bounded_native_version_probe",
+          "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "schema_version": "lean-native-identity/v1",
+          "version_command": [
+            "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "--version"
+          ],
+          "version_returncode": 0,
+          "version_stderr": "",
+          "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+        },
+        "native_identity_checked_after_compile": true,
+        "plane": "native",
+        "receipt_id": "lean-kernel-receipt:67cc94dc9a906b4e6eab5b141a2dc5e83ba61bcaf9b4ffb91b51f055d9386f18",
+        "request_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa",
+        "schema_version": "lean-kernel-receipt/v3",
+        "source_binding": {
+          "request_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa",
+          "schema_version": "lean-source-binding/v1",
+          "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "source_format": "lean4"
+        },
+        "source_tree": {
+          "files": {
+            "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+          },
+          "primary_path": "Main.lean",
+          "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+          "tree_id": "source-tree:2705625a01845475014ebd24"
+        },
+        "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+        "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "theorem_name": "cache_native_fixture",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        },
+        "translation": {
+          "fidelity": "exact",
+          "metadata": {
+            "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+            "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+            "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+          },
+          "source_family": "target_theory",
+          "target_family": "lean4",
+          "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+          "translation_id": "translation:fictional-native-cache"
+        }
+      },
+      "kind": "software_reissued_actual_native_base",
+      "native_processes_added": 0,
+      "new_native_execution": false,
+      "original_native_receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+      "receipt": {
+        "assumption_ids": [
+          "assumption:fictional-native-cache"
+        ],
+        "attempt_digest": "ca6cc68b0e1862bb69e0f4f6b98837cb9dfe0fd089c062059fa0f5b53dbbe617",
+        "backend_id": "lean",
+        "backend_version": "other-version",
+        "bounds_digest": "2a600b8ff6d4712cb3164ac46abfad7b96b5a43ee45a4aba03a48536ef5fb93d",
+        "claim_digest": "3b57a3d2d70a7a00406286c09d2e43ca0cdbe48c76763f92848d477245b04c33",
+        "claim_id": "claim:fictional-native-cache",
+        "declaration_id": "fictional-native-cache-provision",
+        "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+        "obligation_id": "obligation:fictional-native-cache",
+        "output_digest": "c96b9efd032e2dfc1bd3d985be971fa3f3830bfd9f8bbea7ebf2d6b51569115e",
+        "proof_authority": "theorem_proof",
+        "receipt_id": "receipt:software-reissued-native-cache-version:other-version",
+        "request_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa",
+        "result_digest": "a28409851f7f629b9c82dc50df114f6cd21ff4152827f14f0164b452b12ba8c5",
+        "result_type": "proof",
+        "schema_version": "theorem-proof-receipt/v1",
+        "status": "proved",
+        "verifier": "software-mutation-control"
+      },
+      "rejection": "proved backend version differs from checked native/toolchain version",
+      "request": {
+        "assumption_ids": [
+          "assumption:fictional-native-cache"
+        ],
+        "bounds": {
+          "max_memory_bytes": 536870912,
+          "max_output_bytes": 65536,
+          "max_steps": 100,
+          "timeout_ms": 30000
+        },
+        "claim_digest": "3b57a3d2d70a7a00406286c09d2e43ca0cdbe48c76763f92848d477245b04c33",
+        "claim_id": "claim:fictional-native-cache",
+        "declaration_id": "fictional-native-cache-provision",
+        "logic_family": "lean4",
+        "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+        "obligation_id": "obligation:fictional-native-cache",
+        "payload": {
+          "encoding": "lean4",
+          "expected_declaration": "cache_native_fixture",
+          "expected_proposition": "True",
+          "legal_proof_context": {
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "backend_id": "lean",
+            "backend_version": "other-version",
+            "dependency_versions": {
+              "fictional-definition": "aec51d835deabda7aa70ad07f0e55b41d042c8fa2634cfb52d19f4862c2f1f4b",
+              "fictional-translation": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f"
+            },
+            "expected_declaration": "cache_native_fixture",
+            "expected_proposition": "True",
+            "interpretation_digest": "365b499344b7cd85c7667cc6d1a63e4db5aa50ff2119d63026589f3a75f97bb1",
+            "jurisdiction": "fictional",
+            "schema_version": "legal-proof-reuse-context/v1",
+            "toolchain": {
+              "command_template": "{lean} -s65536 -j1 --json {source_file}",
+              "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "kernel_id": "lean",
+              "metadata": {
+                "approved_axioms": [],
+                "approved_imports": [
+                  "Init",
+                  "Init.Classical",
+                  "Init.Prelude"
+                ],
+                "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+                "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+                "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+                "native_resource_profile": {
+                  "address_space_bytes": 4294967296,
+                  "child_process_slots": 1,
+                  "cpu_slots": 1,
+                  "environment": {
+                    "LEAN_MAIN_USE_THREAD": "0",
+                    "LEAN_NUM_THREADS": "1",
+                    "LEAN_STACK_SIZE_KB": "65536"
+                  },
+                  "resident_memory_bytes": 536870912,
+                  "resident_memory_enforcement": "sampled_process_tree_rss"
+                },
+                "verification_profile": "lean-kernel-verification/v7"
+              },
+              "module_id": "",
+              "plane": "native",
+              "toolchain_id": "toolchain:lean:native:4.34.1",
+              "version": "4.34.1"
+            }
+          },
+          "source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+          "translation": {
+            "fidelity": "exact",
+            "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+            "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+            "source_family": "target_theory",
+            "target_family": "lean4",
+            "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq",
+            "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+            "translation_id": "translation:fictional-native-cache"
+          }
+        },
+        "query_kind": "theorem_proof",
+        "request_id": "request:software-reissued-native-cache-version:other-version",
+        "requested_backend_id": "lean",
+        "schema_version": "proof-backend-request/v1"
+      },
+      "result": {
+        "assumption_ids": [
+          "assumption:fictional-native-cache"
+        ],
+        "attempt_digest": "ca6cc68b0e1862bb69e0f4f6b98837cb9dfe0fd089c062059fa0f5b53dbbe617",
+        "authority": {
+          "configuration_digest": "ed9432b0ab5bcd391c65e7fa0b44cd8e93bfcaf22df4223a0a7be96ff8121597",
+          "evidence_digests": [],
+          "issuer": "software-mutation-control",
+          "kind": "theorem_proof",
+          "method": "software-reissued-actual-native-base/no-new-execution",
+          "schema_version": "result-authority/v1",
+          "scope_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa"
+        },
+        "backend_id": "lean",
+        "backend_version": "other-version",
+        "bounds": {
+          "max_memory_bytes": 536870912,
+          "max_output_bytes": 65536,
+          "max_steps": 100,
+          "timeout_ms": 30000
+        },
+        "claim_digest": "3b57a3d2d70a7a00406286c09d2e43ca0cdbe48c76763f92848d477245b04c33",
+        "declaration_id": "fictional-native-cache-provision",
+        "diagnostics": [],
+        "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+        "obligation_id": "obligation:fictional-native-cache",
+        "output_digest": "c96b9efd032e2dfc1bd3d985be971fa3f3830bfd9f8bbea7ebf2d6b51569115e",
+        "payload": {
+          "kernel_receipt": {
+            "accepted": true,
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "authority_disposition": "reject",
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "axiom_report": {
+              "axioms": [],
+              "contains_sorry_ax": false,
+              "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+              "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+              "schema_version": "lean-axiom-report/v2",
+              "source_column": 0,
+              "source_line": 12,
+              "source_path": "Main.lean"
+            },
+            "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+            "diagnostics": [],
+            "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+            "expected_proposition": "True",
+            "expected_proposition_checked": true,
+            "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+            "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+            "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+            "imports": [
+              "Init"
+            ],
+            "native_identity": {
+              "actual_version": "4.34.1",
+              "executable_bytes": 13824,
+              "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+              "executable_stat_after": {
+                "ctime_ns": 1790376166615972340,
+                "device": 66306,
+                "inode": 6721251,
+                "mtime_ns": 1790273308000000000,
+                "size": 13824
+              },
+              "executable_stat_before": {
+                "ctime_ns": 1790376166615972340,
+                "device": 66306,
+                "inode": 6721251,
+                "mtime_ns": 1790273308000000000,
+                "size": 13824
+              },
+              "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+              "observation_kind": "bounded_native_version_probe",
+              "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "schema_version": "lean-native-identity/v1",
+              "version_command": [
+                "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+                "--version"
+              ],
+              "version_returncode": 0,
+              "version_stderr": "",
+              "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+            },
+            "native_identity_checked_after_compile": true,
+            "plane": "native",
+            "receipt_id": "lean-kernel-receipt:67cc94dc9a906b4e6eab5b141a2dc5e83ba61bcaf9b4ffb91b51f055d9386f18",
+            "request_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa",
+            "schema_version": "lean-kernel-receipt/v3",
+            "source_binding": {
+              "request_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa",
+              "schema_version": "lean-source-binding/v1",
+              "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+              "source_format": "lean4"
+            },
+            "source_tree": {
+              "files": {
+                "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+              },
+              "primary_path": "Main.lean",
+              "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+              "tree_id": "source-tree:2705625a01845475014ebd24"
+            },
+            "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+            "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "theorem_name": "cache_native_fixture",
+            "toolchain": {
+              "command_template": "{lean} -s65536 -j1 --json {source_file}",
+              "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "kernel_id": "lean",
+              "metadata": {
+                "approved_axioms": [],
+                "approved_imports": [
+                  "Init",
+                  "Init.Classical",
+                  "Init.Prelude"
+                ],
+                "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+                "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+                "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+                "native_resource_profile": {
+                  "address_space_bytes": 4294967296,
+                  "child_process_slots": 1,
+                  "cpu_slots": 1,
+                  "environment": {
+                    "LEAN_MAIN_USE_THREAD": "0",
+                    "LEAN_NUM_THREADS": "1",
+                    "LEAN_STACK_SIZE_KB": "65536"
+                  },
+                  "resident_memory_bytes": 536870912,
+                  "resident_memory_enforcement": "sampled_process_tree_rss"
+                },
+                "verification_profile": "lean-kernel-verification/v7"
+              },
+              "module_id": "",
+              "plane": "native",
+              "toolchain_id": "toolchain:lean:native:4.34.1",
+              "version": "4.34.1"
+            },
+            "translation": {
+              "fidelity": "exact",
+              "metadata": {
+                "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+                "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+                "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+                "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+              },
+              "source_family": "target_theory",
+              "target_family": "lean4",
+              "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+              "translation_id": "translation:fictional-native-cache"
+            }
+          },
+          "new_native_execution": false,
+          "original_native_receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+          "software_reissued_mutation_only": true
+        },
+        "request_digest": "be87ff48217dedf58a8e576ca9d5cd33fb2a3c595af6bb9fe7b602999bf9faaa",
+        "result_id": "result:software-reissued-native-cache-version:other-version",
+        "result_type": "proof",
+        "schema_version": "bounded-result/v1",
+        "status": "proved",
+        "usage": {
+          "elapsed_ms": 0,
+          "output_bytes": 0,
+          "peak_memory_bytes": 0,
+          "steps": 0
+        }
+      }
+    },
+    {
+      "actual_native_version": "4.34.1",
+      "advertised_backend_version": "lean4",
+      "attempt": {
+        "artifact_digests": [],
+        "attempt_id": "attempt:software-reissued-native-cache-version:lean4",
+        "backend_id": "lean",
+        "backend_version": "lean4",
+        "bounds": {
+          "max_memory_bytes": 536870912,
+          "max_output_bytes": 65536,
+          "max_steps": 100,
+          "timeout_ms": 30000
+        },
+        "diagnostics": [
+          "Software-reissued mutation; no corresponding Native execution."
+        ],
+        "output_digest": "7c8e3b2f0f19233380196724bbcdf37089c789d1eb3224e231d80fbee7aa91c3",
+        "request_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8",
+        "schema_version": "proof-backend-attempt/v1",
+        "status": "succeeded",
+        "usage": {
+          "elapsed_ms": 0,
+          "output_bytes": 0,
+          "peak_memory_bytes": 0,
+          "steps": 0
+        }
+      },
+      "cache_binding_rejected": true,
+      "claim": {
+        "assumptions": [
+          {
+            "assumption_id": "assumption:fictional-native-cache",
+            "metadata": {},
+            "schema_version": "ir-assumption/v1",
+            "source_refs": [
+              "source:fictional-native-cache-provision"
+            ],
+            "statement": "True"
+          }
+        ],
+        "claim_id": "claim:fictional-native-cache",
+        "declaration_id": "fictional-native-cache-provision",
+        "domain": "legal",
+        "metadata": {
+          "artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+          "proof_context_digest": "fde7903a2733ab771a9aeafcedf5da23b9dceb0b1883fc9fd176873be42460d6",
+          "source_digest": "sha256:a6216c1677a844638b881e4d3aae07b6eac8ba34bb66ed0ebd409e0bdb5fddc4"
+        },
+        "obligations": [
+          {
+            "assumption_ids": [
+              "assumption:fictional-native-cache"
+            ],
+            "logic_family": "lean4",
+            "metadata": {
+              "fixture_only": true,
+              "statutory_meaning_claimed": false
+            },
+            "obligation_id": "obligation:fictional-native-cache",
+            "schema_version": "ir-proof-obligation/v1",
+            "source_refs": [
+              "source:fictional-native-cache-provision"
+            ],
+            "statement": "True"
+          }
+        ],
+        "schema_version": "ir-claim/v1",
+        "source_refs": [
+          "source:fictional-native-cache-provision"
+        ],
+        "statement": "True"
+      },
+      "context": {
+        "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+        "backend_id": "lean",
+        "backend_version": "lean4",
+        "dependency_versions": {
+          "fictional-definition": "aec51d835deabda7aa70ad07f0e55b41d042c8fa2634cfb52d19f4862c2f1f4b",
+          "fictional-translation": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f"
+        },
+        "expected_declaration": "cache_native_fixture",
+        "expected_proposition": "True",
+        "interpretation_digest": "365b499344b7cd85c7667cc6d1a63e4db5aa50ff2119d63026589f3a75f97bb1",
+        "jurisdiction": "fictional",
+        "schema_version": "legal-proof-reuse-context/v1",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        }
+      },
+      "kernel_receipt": {
+        "accepted": true,
+        "approved_axioms": [],
+        "approved_imports": [
+          "Init",
+          "Init.Classical",
+          "Init.Prelude"
+        ],
+        "authority_disposition": "reject",
+        "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+        "axiom_report": {
+          "axioms": [],
+          "contains_sorry_ax": false,
+          "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+          "schema_version": "lean-axiom-report/v2",
+          "source_column": 0,
+          "source_line": 12,
+          "source_path": "Main.lean"
+        },
+        "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+        "diagnostics": [],
+        "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+        "expected_proposition": "True",
+        "expected_proposition_checked": true,
+        "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+        "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+        "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+        "imports": [
+          "Init"
+        ],
+        "native_identity": {
+          "actual_version": "4.34.1",
+          "executable_bytes": 13824,
+          "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+          "executable_stat_after": {
+            "ctime_ns": 1790376166615972340,
+            "device": 66306,
+            "inode": 6721251,
+            "mtime_ns": 1790273308000000000,
+            "size": 13824
+          },
+          "executable_stat_before": {
+            "ctime_ns": 1790376166615972340,
+            "device": 66306,
+            "inode": 6721251,
+            "mtime_ns": 1790273308000000000,
+            "size": 13824
+          },
+          "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+          "observation_kind": "bounded_native_version_probe",
+          "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "schema_version": "lean-native-identity/v1",
+          "version_command": [
+            "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "--version"
+          ],
+          "version_returncode": 0,
+          "version_stderr": "",
+          "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+        },
+        "native_identity_checked_after_compile": true,
+        "plane": "native",
+        "receipt_id": "lean-kernel-receipt:f3d6d76556a4e03a2802a96a1f2ca19dd35085cdb6eba2859bc0f91c2fc9787d",
+        "request_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8",
+        "schema_version": "lean-kernel-receipt/v3",
+        "source_binding": {
+          "request_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8",
+          "schema_version": "lean-source-binding/v1",
+          "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "source_format": "lean4"
+        },
+        "source_tree": {
+          "files": {
+            "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+          },
+          "primary_path": "Main.lean",
+          "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+          "tree_id": "source-tree:2705625a01845475014ebd24"
+        },
+        "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+        "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "theorem_name": "cache_native_fixture",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        },
+        "translation": {
+          "fidelity": "exact",
+          "metadata": {
+            "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+            "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+            "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+          },
+          "source_family": "target_theory",
+          "target_family": "lean4",
+          "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+          "translation_id": "translation:fictional-native-cache"
+        }
+      },
+      "kind": "software_reissued_actual_native_base",
+      "native_processes_added": 0,
+      "new_native_execution": false,
+      "original_native_receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+      "receipt": {
+        "assumption_ids": [
+          "assumption:fictional-native-cache"
+        ],
+        "attempt_digest": "8c3781357be8b67cbc8412f51962a8982681017374bb8ac847d9f01b7c134c1f",
+        "backend_id": "lean",
+        "backend_version": "lean4",
+        "bounds_digest": "2a600b8ff6d4712cb3164ac46abfad7b96b5a43ee45a4aba03a48536ef5fb93d",
+        "claim_digest": "87f2e43b05f7248d246a3a2fd53faa52da56ab7692969743129a685d822cc7de",
+        "claim_id": "claim:fictional-native-cache",
+        "declaration_id": "fictional-native-cache-provision",
+        "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+        "obligation_id": "obligation:fictional-native-cache",
+        "output_digest": "7c8e3b2f0f19233380196724bbcdf37089c789d1eb3224e231d80fbee7aa91c3",
+        "proof_authority": "theorem_proof",
+        "receipt_id": "receipt:software-reissued-native-cache-version:lean4",
+        "request_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8",
+        "result_digest": "344d86829a053fcd1bc51558779f380efa8b0e0807e6fad83eb9509250e3d898",
+        "result_type": "proof",
+        "schema_version": "theorem-proof-receipt/v1",
+        "status": "proved",
+        "verifier": "software-mutation-control"
+      },
+      "rejection": "proved backend version differs from checked native/toolchain version",
+      "request": {
+        "assumption_ids": [
+          "assumption:fictional-native-cache"
+        ],
+        "bounds": {
+          "max_memory_bytes": 536870912,
+          "max_output_bytes": 65536,
+          "max_steps": 100,
+          "timeout_ms": 30000
+        },
+        "claim_digest": "87f2e43b05f7248d246a3a2fd53faa52da56ab7692969743129a685d822cc7de",
+        "claim_id": "claim:fictional-native-cache",
+        "declaration_id": "fictional-native-cache-provision",
+        "logic_family": "lean4",
+        "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+        "obligation_id": "obligation:fictional-native-cache",
+        "payload": {
+          "encoding": "lean4",
+          "expected_declaration": "cache_native_fixture",
+          "expected_proposition": "True",
+          "legal_proof_context": {
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "backend_id": "lean",
+            "backend_version": "lean4",
+            "dependency_versions": {
+              "fictional-definition": "aec51d835deabda7aa70ad07f0e55b41d042c8fa2634cfb52d19f4862c2f1f4b",
+              "fictional-translation": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f"
+            },
+            "expected_declaration": "cache_native_fixture",
+            "expected_proposition": "True",
+            "interpretation_digest": "365b499344b7cd85c7667cc6d1a63e4db5aa50ff2119d63026589f3a75f97bb1",
+            "jurisdiction": "fictional",
+            "schema_version": "legal-proof-reuse-context/v1",
+            "toolchain": {
+              "command_template": "{lean} -s65536 -j1 --json {source_file}",
+              "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "kernel_id": "lean",
+              "metadata": {
+                "approved_axioms": [],
+                "approved_imports": [
+                  "Init",
+                  "Init.Classical",
+                  "Init.Prelude"
+                ],
+                "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+                "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+                "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+                "native_resource_profile": {
+                  "address_space_bytes": 4294967296,
+                  "child_process_slots": 1,
+                  "cpu_slots": 1,
+                  "environment": {
+                    "LEAN_MAIN_USE_THREAD": "0",
+                    "LEAN_NUM_THREADS": "1",
+                    "LEAN_STACK_SIZE_KB": "65536"
+                  },
+                  "resident_memory_bytes": 536870912,
+                  "resident_memory_enforcement": "sampled_process_tree_rss"
+                },
+                "verification_profile": "lean-kernel-verification/v7"
+              },
+              "module_id": "",
+              "plane": "native",
+              "toolchain_id": "toolchain:lean:native:4.34.1",
+              "version": "4.34.1"
+            }
+          },
+          "source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+          "translation": {
+            "fidelity": "exact",
+            "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+            "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+            "source_family": "target_theory",
+            "target_family": "lean4",
+            "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq",
+            "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+            "translation_id": "translation:fictional-native-cache"
+          }
+        },
+        "query_kind": "theorem_proof",
+        "request_id": "request:software-reissued-native-cache-version:lean4",
+        "requested_backend_id": "lean",
+        "schema_version": "proof-backend-request/v1"
+      },
+      "result": {
+        "assumption_ids": [
+          "assumption:fictional-native-cache"
+        ],
+        "attempt_digest": "8c3781357be8b67cbc8412f51962a8982681017374bb8ac847d9f01b7c134c1f",
+        "authority": {
+          "configuration_digest": "fde7903a2733ab771a9aeafcedf5da23b9dceb0b1883fc9fd176873be42460d6",
+          "evidence_digests": [],
+          "issuer": "software-mutation-control",
+          "kind": "theorem_proof",
+          "method": "software-reissued-actual-native-base/no-new-execution",
+          "schema_version": "result-authority/v1",
+          "scope_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8"
+        },
+        "backend_id": "lean",
+        "backend_version": "lean4",
+        "bounds": {
+          "max_memory_bytes": 536870912,
+          "max_output_bytes": 65536,
+          "max_steps": 100,
+          "timeout_ms": 30000
+        },
+        "claim_digest": "87f2e43b05f7248d246a3a2fd53faa52da56ab7692969743129a685d822cc7de",
+        "declaration_id": "fictional-native-cache-provision",
+        "diagnostics": [],
+        "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+        "obligation_id": "obligation:fictional-native-cache",
+        "output_digest": "7c8e3b2f0f19233380196724bbcdf37089c789d1eb3224e231d80fbee7aa91c3",
+        "payload": {
+          "kernel_receipt": {
+            "accepted": true,
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "authority_disposition": "reject",
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "axiom_report": {
+              "axioms": [],
+              "contains_sorry_ax": false,
+              "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+              "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+              "schema_version": "lean-axiom-report/v2",
+              "source_column": 0,
+              "source_line": 12,
+              "source_path": "Main.lean"
+            },
+            "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+            "diagnostics": [],
+            "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+            "expected_proposition": "True",
+            "expected_proposition_checked": true,
+            "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+            "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+            "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+            "imports": [
+              "Init"
+            ],
+            "native_identity": {
+              "actual_version": "4.34.1",
+              "executable_bytes": 13824,
+              "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+              "executable_stat_after": {
+                "ctime_ns": 1790376166615972340,
+                "device": 66306,
+                "inode": 6721251,
+                "mtime_ns": 1790273308000000000,
+                "size": 13824
+              },
+              "executable_stat_before": {
+                "ctime_ns": 1790376166615972340,
+                "device": 66306,
+                "inode": 6721251,
+                "mtime_ns": 1790273308000000000,
+                "size": 13824
+              },
+              "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+              "observation_kind": "bounded_native_version_probe",
+              "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "schema_version": "lean-native-identity/v1",
+              "version_command": [
+                "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+                "--version"
+              ],
+              "version_returncode": 0,
+              "version_stderr": "",
+              "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+            },
+            "native_identity_checked_after_compile": true,
+            "plane": "native",
+            "receipt_id": "lean-kernel-receipt:f3d6d76556a4e03a2802a96a1f2ca19dd35085cdb6eba2859bc0f91c2fc9787d",
+            "request_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8",
+            "schema_version": "lean-kernel-receipt/v3",
+            "source_binding": {
+              "request_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8",
+              "schema_version": "lean-source-binding/v1",
+              "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+              "source_format": "lean4"
+            },
+            "source_tree": {
+              "files": {
+                "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+              },
+              "primary_path": "Main.lean",
+              "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+              "tree_id": "source-tree:2705625a01845475014ebd24"
+            },
+            "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+            "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "theorem_name": "cache_native_fixture",
+            "toolchain": {
+              "command_template": "{lean} -s65536 -j1 --json {source_file}",
+              "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "kernel_id": "lean",
+              "metadata": {
+                "approved_axioms": [],
+                "approved_imports": [
+                  "Init",
+                  "Init.Classical",
+                  "Init.Prelude"
+                ],
+                "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+                "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+                "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+                "native_resource_profile": {
+                  "address_space_bytes": 4294967296,
+                  "child_process_slots": 1,
+                  "cpu_slots": 1,
+                  "environment": {
+                    "LEAN_MAIN_USE_THREAD": "0",
+                    "LEAN_NUM_THREADS": "1",
+                    "LEAN_STACK_SIZE_KB": "65536"
+                  },
+                  "resident_memory_bytes": 536870912,
+                  "resident_memory_enforcement": "sampled_process_tree_rss"
+                },
+                "verification_profile": "lean-kernel-verification/v7"
+              },
+              "module_id": "",
+              "plane": "native",
+              "toolchain_id": "toolchain:lean:native:4.34.1",
+              "version": "4.34.1"
+            },
+            "translation": {
+              "fidelity": "exact",
+              "metadata": {
+                "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+                "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+                "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+                "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+              },
+              "source_family": "target_theory",
+              "target_family": "lean4",
+              "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+              "translation_id": "translation:fictional-native-cache"
+            }
+          },
+          "new_native_execution": false,
+          "original_native_receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+          "software_reissued_mutation_only": true
+        },
+        "request_digest": "d81a4cd0803241c8c38731948fe9b0722b6029527a350e4570ca6d46483756f8",
+        "result_id": "result:software-reissued-native-cache-version:lean4",
+        "result_type": "proof",
+        "schema_version": "bounded-result/v1",
+        "status": "proved",
+        "usage": {
+          "elapsed_ms": 0,
+          "output_bytes": 0,
+          "peak_memory_bytes": 0,
+          "steps": 0
+        }
+      }
+    }
+  ],
+  "bound_outcome": {
+    "capability": {
+      "browser": {
+        "availability": "unavailable",
+        "available": false,
+        "executable": "",
+        "kernel_id": "lean",
+        "metadata": {
+          "explicit_absence": true,
+          "requested_module_id": "lean4-wasm"
+        },
+        "module_id": "lean4-wasm",
+        "plane": "browser",
+        "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+        "schema_version": "kernel-capability-state/v1",
+        "version": ""
+      },
+      "interface_version": "dual-plane-kernel-capability/v1",
+      "kernel_id": "lean",
+      "native": {
+        "availability": "available",
+        "available": true,
+        "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "kernel_id": "lean",
+        "metadata": {
+          "configured_version_label": "4.34.1",
+          "native_version_observed": false
+        },
+        "module_id": "",
+        "plane": "native",
+        "reason": "",
+        "schema_version": "kernel-capability-state/v1",
+        "version": ""
+      },
+      "native_available": true,
+      "wasm": {
+        "availability": "unavailable",
+        "available": false,
+        "executable": "",
+        "kernel_id": "lean",
+        "metadata": {
+          "explicit_absence": true,
+          "requested_module_id": "lean4-wasm"
+        },
+        "module_id": "lean4-wasm",
+        "plane": "wasm",
+        "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+        "schema_version": "kernel-capability-state/v1",
+        "version": ""
+      },
+      "wasm_available": false
+    },
+    "interface_version": "LeanKernelBackend@1",
+    "receipt": {
+      "accepted": true,
+      "approved_axioms": [],
+      "approved_imports": [
+        "Init",
+        "Init.Classical",
+        "Init.Prelude"
+      ],
+      "authority_disposition": "reject",
+      "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+      "axiom_report": {
+        "axioms": [],
+        "contains_sorry_ax": false,
+        "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+        "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+        "schema_version": "lean-axiom-report/v2",
+        "source_column": 0,
+        "source_line": 12,
+        "source_path": "Main.lean"
+      },
+      "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+      "diagnostics": [],
+      "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+      "expected_proposition": "True",
+      "expected_proposition_checked": true,
+      "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+      "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+      "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+      "imports": [
+        "Init"
+      ],
+      "native_identity": {
+        "actual_version": "4.34.1",
+        "executable_bytes": 13824,
+        "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+        "executable_stat_after": {
+          "ctime_ns": 1790376166615972340,
+          "device": 66306,
+          "inode": 6721251,
+          "mtime_ns": 1790273308000000000,
+          "size": 13824
+        },
+        "executable_stat_before": {
+          "ctime_ns": 1790376166615972340,
+          "device": 66306,
+          "inode": 6721251,
+          "mtime_ns": 1790273308000000000,
+          "size": 13824
+        },
+        "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+        "observation_kind": "bounded_native_version_probe",
+        "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "schema_version": "lean-native-identity/v1",
+        "version_command": [
+          "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "--version"
+        ],
+        "version_returncode": 0,
+        "version_stderr": "",
+        "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+      },
+      "native_identity_checked_after_compile": true,
+      "plane": "native",
+      "receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+      "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+      "schema_version": "lean-kernel-receipt/v3",
+      "source_binding": {
+        "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+        "schema_version": "lean-source-binding/v1",
+        "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "source_format": "lean4"
+      },
+      "source_tree": {
+        "files": {
+          "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+        },
+        "primary_path": "Main.lean",
+        "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+        "tree_id": "source-tree:2705625a01845475014ebd24"
+      },
+      "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+      "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+      "theorem_name": "cache_native_fixture",
+      "toolchain": {
+        "command_template": "{lean} -s65536 -j1 --json {source_file}",
+        "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "kernel_id": "lean",
+        "metadata": {
+          "approved_axioms": [],
+          "approved_imports": [
+            "Init",
+            "Init.Classical",
+            "Init.Prelude"
+          ],
+          "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+          "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+          "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+          "native_resource_profile": {
+            "address_space_bytes": 4294967296,
+            "child_process_slots": 1,
+            "cpu_slots": 1,
+            "environment": {
+              "LEAN_MAIN_USE_THREAD": "0",
+              "LEAN_NUM_THREADS": "1",
+              "LEAN_STACK_SIZE_KB": "65536"
+            },
+            "resident_memory_bytes": 536870912,
+            "resident_memory_enforcement": "sampled_process_tree_rss"
+          },
+          "verification_profile": "lean-kernel-verification/v7"
+        },
+        "module_id": "",
+        "plane": "native",
+        "toolchain_id": "toolchain:lean:native:4.34.1",
+        "version": "4.34.1"
+      },
+      "translation": {
+        "fidelity": "exact",
+        "metadata": {
+          "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+          "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+          "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+        },
+        "source_family": "target_theory",
+        "target_family": "lean4",
+        "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+        "translation_id": "translation:fictional-native-cache"
+      }
+    },
+    "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+    "result": {
+      "assumptions": [
+        "assumption:fictional-native-cache"
+      ],
+      "authority": "theorem",
+      "backend_id": "lean",
+      "backend_version": "4.34.1",
+      "bounds": {
+        "max_memory_bytes": 536870912,
+        "max_output_bytes": 65536,
+        "max_steps": 100,
+        "timeout_ms": 30000
+      },
+      "diagnostics": [],
+      "metadata": {
+        "adapter_interface": "LeanKernelBackend@1",
+        "capability": {
+          "browser": {
+            "availability": "unavailable",
+            "available": false,
+            "executable": "",
+            "kernel_id": "lean",
+            "metadata": {
+              "explicit_absence": true,
+              "requested_module_id": "lean4-wasm"
+            },
+            "module_id": "lean4-wasm",
+            "plane": "browser",
+            "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+            "schema_version": "kernel-capability-state/v1",
+            "version": ""
+          },
+          "interface_version": "dual-plane-kernel-capability/v1",
+          "kernel_id": "lean",
+          "native": {
+            "availability": "available",
+            "available": true,
+            "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "kernel_id": "lean",
+            "metadata": {
+              "configured_version_label": "4.34.1",
+              "native_version_observed": false
+            },
+            "module_id": "",
+            "plane": "native",
+            "reason": "",
+            "schema_version": "kernel-capability-state/v1",
+            "version": ""
+          },
+          "native_available": true,
+          "wasm": {
+            "availability": "unavailable",
+            "available": false,
+            "executable": "",
+            "kernel_id": "lean",
+            "metadata": {
+              "explicit_absence": true,
+              "requested_module_id": "lean4-wasm"
+            },
+            "module_id": "lean4-wasm",
+            "plane": "wasm",
+            "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+            "schema_version": "kernel-capability-state/v1",
+            "version": ""
+          },
+          "wasm_available": false
+        },
+        "kernel_receipt": {
+          "accepted": true,
+          "approved_axioms": [],
+          "approved_imports": [
+            "Init",
+            "Init.Classical",
+            "Init.Prelude"
+          ],
+          "authority_disposition": "reject",
+          "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+          "axiom_report": {
+            "axioms": [],
+            "contains_sorry_ax": false,
+            "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+            "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+            "schema_version": "lean-axiom-report/v2",
+            "source_column": 0,
+            "source_line": 12,
+            "source_path": "Main.lean"
+          },
+          "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+          "diagnostics": [],
+          "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "expected_proposition": "True",
+          "expected_proposition_checked": true,
+          "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+          "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+          "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+          "imports": [
+            "Init"
+          ],
+          "native_identity": {
+            "actual_version": "4.34.1",
+            "executable_bytes": 13824,
+            "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+            "executable_stat_after": {
+              "ctime_ns": 1790376166615972340,
+              "device": 66306,
+              "inode": 6721251,
+              "mtime_ns": 1790273308000000000,
+              "size": 13824
+            },
+            "executable_stat_before": {
+              "ctime_ns": 1790376166615972340,
+              "device": 66306,
+              "inode": 6721251,
+              "mtime_ns": 1790273308000000000,
+              "size": 13824
+            },
+            "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "observation_kind": "bounded_native_version_probe",
+            "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "schema_version": "lean-native-identity/v1",
+            "version_command": [
+              "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "--version"
+            ],
+            "version_returncode": 0,
+            "version_stderr": "",
+            "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+          },
+          "native_identity_checked_after_compile": true,
+          "plane": "native",
+          "receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+          "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+          "schema_version": "lean-kernel-receipt/v3",
+          "source_binding": {
+            "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+            "schema_version": "lean-source-binding/v1",
+            "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "source_format": "lean4"
+          },
+          "source_tree": {
+            "files": {
+              "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+            },
+            "primary_path": "Main.lean",
+            "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+            "tree_id": "source-tree:2705625a01845475014ebd24"
+          },
+          "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+          "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "theorem_name": "cache_native_fixture",
+          "toolchain": {
+            "command_template": "{lean} -s65536 -j1 --json {source_file}",
+            "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "kernel_id": "lean",
+            "metadata": {
+              "approved_axioms": [],
+              "approved_imports": [
+                "Init",
+                "Init.Classical",
+                "Init.Prelude"
+              ],
+              "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+              "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+              "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+              "native_resource_profile": {
+                "address_space_bytes": 4294967296,
+                "child_process_slots": 1,
+                "cpu_slots": 1,
+                "environment": {
+                  "LEAN_MAIN_USE_THREAD": "0",
+                  "LEAN_NUM_THREADS": "1",
+                  "LEAN_STACK_SIZE_KB": "65536"
+                },
+                "resident_memory_bytes": 536870912,
+                "resident_memory_enforcement": "sampled_process_tree_rss"
+              },
+              "verification_profile": "lean-kernel-verification/v7"
+            },
+            "module_id": "",
+            "plane": "native",
+            "toolchain_id": "toolchain:lean:native:4.34.1",
+            "version": "4.34.1"
+          },
+          "translation": {
+            "fidelity": "exact",
+            "metadata": {
+              "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+              "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+              "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+              "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+            },
+            "source_family": "target_theory",
+            "target_family": "lean4",
+            "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+            "translation_id": "translation:fictional-native-cache"
+          }
+        },
+        "source_binding": {
+          "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+          "schema_version": "lean-source-binding/v1",
+          "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "source_format": "lean4"
+        }
+      },
+      "reason": "",
+      "result_id": "result:lean:4e606cd9d26e787c23b19056",
+      "result_type": "theorem",
+      "schema_version": "typed-backend-result/v1",
+      "status": "proved",
+      "translation_ceiling": "independently_checkable",
+      "usage": {
+        "elapsed_ms": 219,
+        "output_bytes": 316,
+        "peak_memory_bytes": 0,
+        "steps": 0
+      },
+      "witness": {
+        "axiom_report": {
+          "axioms": [],
+          "contains_sorry_ax": false,
+          "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+          "schema_version": "lean-axiom-report/v2",
+          "source_column": 0,
+          "source_line": 12,
+          "source_path": "Main.lean"
+        },
+        "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+        "receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+        "source_tree": {
+          "files": {
+            "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+          },
+          "primary_path": "Main.lean",
+          "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+          "tree_id": "source-tree:2705625a01845475014ebd24"
+        },
+        "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "theorem_name": "cache_native_fixture",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        },
+        "translation": {
+          "fidelity": "exact",
+          "metadata": {
+            "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+            "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+            "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+          },
+          "source_family": "target_theory",
+          "target_family": "lean4",
+          "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+          "translation_id": "translation:fictional-native-cache"
+        }
+      }
+    },
+    "source_binding": {
+      "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+      "schema_version": "lean-source-binding/v1",
+      "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+      "source_format": "lean4"
+    }
+  },
+  "cache_record_cid": "bafkreib4etrv3y6qs47t2irsmq7celya7mx2k75a44qi2p5dczgpvubxui",
+  "cache_source_profile_and_obligation_mismatches_rejected": true,
+  "claim": {
+    "assumptions": [
+      {
+        "assumption_id": "assumption:fictional-native-cache",
+        "metadata": {},
+        "schema_version": "ir-assumption/v1",
+        "source_refs": [
+          "source:fictional-native-cache-provision"
+        ],
+        "statement": "True"
+      }
+    ],
+    "claim_id": "claim:fictional-native-cache",
+    "declaration_id": "fictional-native-cache-provision",
+    "domain": "legal",
+    "metadata": {
+      "artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+      "proof_context_digest": "8a1bd9d43609b8db31141f20b5ef4e94695c6d543642d086151a15d4a68b9d0a",
+      "source_digest": "sha256:a6216c1677a844638b881e4d3aae07b6eac8ba34bb66ed0ebd409e0bdb5fddc4"
+    },
+    "obligations": [
+      {
+        "assumption_ids": [
+          "assumption:fictional-native-cache"
+        ],
+        "logic_family": "lean4",
+        "metadata": {
+          "fixture_only": true,
+          "statutory_meaning_claimed": false
+        },
+        "obligation_id": "obligation:fictional-native-cache",
+        "schema_version": "ir-proof-obligation/v1",
+        "source_refs": [
+          "source:fictional-native-cache-provision"
+        ],
+        "statement": "True"
+      }
+    ],
+    "schema_version": "ir-claim/v1",
+    "source_refs": [
+      "source:fictional-native-cache-provision"
+    ],
+    "statement": "True"
+  },
+  "compiler_output_mocked": false,
+  "controlled_translation": {
+    "generated_source": {
+      "attributes": {},
+      "axioms": [],
+      "encoding": "lean4",
+      "environment": {
+        "architecture": "",
+        "attributes": {},
+        "environment_id": "env:fictional-native-cache-lean",
+        "kernel_target": "lean",
+        "os_name": "",
+        "schema_version": "kernel-environment-identity/v1",
+        "session_or_package": "",
+        "source_tree_digest": "",
+        "toolchain_id": "lean",
+        "toolchain_version": "4.34.1"
+      },
+      "environment_identity_digest": "c2b1f369a15f6be5af0982373c91166c7433850ca55ba3b45a84ce00c89f82a6",
+      "imports": [
+        "Init"
+      ],
+      "interface": "KernelTargetGenerator@1",
+      "kernel_accepted": false,
+      "kernel_target": "lean",
+      "proof_authority": "official_kernel",
+      "result_authority_ceiling": "theorem",
+      "schema_version": "kernel-generated-source/v1",
+      "source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+      "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+      "theorem_identity": {
+        "attributes": {
+          "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+          "generated_encoding": "lean4",
+          "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251"
+        },
+        "kernel_target": "lean",
+        "schema_version": "kernel-theorem-identity/v1",
+        "source_maps": [
+          {
+            "attributes": {},
+            "end_byte": 52,
+            "owner_id": "theorem:fictional-native-cache",
+            "schema_version": "target-theory-source-map/v1",
+            "source_ref_id": "source:fictional-native-cache-provision",
+            "span_id": "span:fictional-native-cache-provision:document",
+            "start_byte": 0
+          },
+          {
+            "attributes": {},
+            "end_byte": 52,
+            "owner_id": "theorem:fictional-native-cache",
+            "schema_version": "target-theory-source-map/v1",
+            "source_ref_id": "source:fictional-native-cache-provision",
+            "span_id": "span:fictional-native-cache-provision:f0001",
+            "start_byte": 0
+          }
+        ],
+        "source_surface": "kernel_native",
+        "statement": "True",
+        "statement_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+        "theorem_id": "theorem:fictional-native-cache",
+        "theorem_name": "cache_native_fixture",
+        "theory_id": "theory:fictional-native-cache"
+      },
+      "theorem_identity_digest": "e1f5c57b83817897b65bc69e61b880095ac78293c72fb3d7cf33a560ca424b10",
+      "theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq",
+      "theory_id": "theory:fictional-native-cache",
+      "trust_escapes_rejected": [
+        "sorry",
+        "admit",
+        "oops",
+        "abort",
+        "trusted",
+        "unsafe",
+        "axiomatization",
+        "cheat",
+        "prove_false"
+      ]
+    },
+    "request_translation": {
+      "fidelity": "exact",
+      "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+      "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+      "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+      "source_family": "target_theory",
+      "target_family": "lean4",
+      "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq",
+      "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+      "translation_id": "translation:fictional-native-cache"
+    },
+    "target_theory": {
+      "attributes": {},
+      "axioms": [],
+      "declarations": [],
+      "document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq",
+      "environment": {
+        "architecture": "",
+        "attributes": {},
+        "environment_id": "env:fictional-native-cache-lean",
+        "kernel_target": "lean",
+        "os_name": "",
+        "schema_version": "kernel-environment-identity/v1",
+        "session_or_package": "",
+        "source_tree_digest": "",
+        "toolchain_id": "lean",
+        "toolchain_version": "4.34.1"
+      },
+      "family_id": "target_theory",
+      "imports": [
+        "Init"
+      ],
+      "interface": "TargetTheoryModel@1",
+      "name": "cache_native_fixture",
+      "profile_id": "controlled_kernel_target",
+      "schema_version": "target-theory-model/v1",
+      "source_maps": [
+        {
+          "attributes": {},
+          "end_byte": 52,
+          "owner_id": "theorem:fictional-native-cache",
+          "schema_version": "target-theory-source-map/v1",
+          "source_ref_id": "source:fictional-native-cache-provision",
+          "span_id": "span:fictional-native-cache-provision:document",
+          "start_byte": 0
+        },
+        {
+          "attributes": {},
+          "end_byte": 52,
+          "owner_id": "theorem:fictional-native-cache",
+          "schema_version": "target-theory-source-map/v1",
+          "source_ref_id": "source:fictional-native-cache-provision",
+          "span_id": "span:fictional-native-cache-provision:f0001",
+          "start_byte": 0
+        }
+      ],
+      "source_surface": "kernel_native",
+      "theorems": [
+        {
+          "attributes": {
+            "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+            "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251"
+          },
+          "kernel_target": "lean",
+          "schema_version": "kernel-theorem-identity/v1",
+          "source_maps": [
+            {
+              "attributes": {},
+              "end_byte": 52,
+              "owner_id": "theorem:fictional-native-cache",
+              "schema_version": "target-theory-source-map/v1",
+              "source_ref_id": "source:fictional-native-cache-provision",
+              "span_id": "span:fictional-native-cache-provision:document",
+              "start_byte": 0
+            },
+            {
+              "attributes": {},
+              "end_byte": 52,
+              "owner_id": "theorem:fictional-native-cache",
+              "schema_version": "target-theory-source-map/v1",
+              "source_ref_id": "source:fictional-native-cache-provision",
+              "span_id": "span:fictional-native-cache-provision:f0001",
+              "start_byte": 0
+            }
+          ],
+          "source_surface": "kernel_native",
+          "statement": "True",
+          "statement_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+          "theorem_id": "theorem:fictional-native-cache",
+          "theorem_name": "cache_native_fixture",
+          "theory_id": "theory:fictional-native-cache"
+        }
+      ],
+      "theory_id": "theory:fictional-native-cache",
+      "trust_receipt": {
+        "allows_theorem_authority": true,
+        "assumptions": [],
+        "attributes": {},
+        "authority_role": "official_kernel",
+        "axioms": [],
+        "disposition": "kernel_required",
+        "notes": "",
+        "receipt_id": "trust:theory:fictional-native-cache",
+        "result_authority": "theorem",
+        "schema_version": "target-theory-trust-receipt/v1",
+        "surface": "kernel_native",
+        "trust_escapes_rejected": []
+      }
+    }
+  },
+  "disk_round_trip_and_exact_reuse_passed": true,
+  "fictional_source_fixture_only": true,
+  "native_Lean_executed": true,
+  "native_processes_during_reuse_or_mismatch_checks": 0,
+  "outer_resource_closure_asserted": false,
+  "profile_discovery_outcome": {
+    "capability": {
+      "browser": {
+        "availability": "unavailable",
+        "available": false,
+        "executable": "",
+        "kernel_id": "lean",
+        "metadata": {
+          "explicit_absence": true,
+          "requested_module_id": "lean4-wasm"
+        },
+        "module_id": "lean4-wasm",
+        "plane": "browser",
+        "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+        "schema_version": "kernel-capability-state/v1",
+        "version": ""
+      },
+      "interface_version": "dual-plane-kernel-capability/v1",
+      "kernel_id": "lean",
+      "native": {
+        "availability": "available",
+        "available": true,
+        "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "kernel_id": "lean",
+        "metadata": {
+          "configured_version_label": "4.34.1",
+          "native_version_observed": false
+        },
+        "module_id": "",
+        "plane": "native",
+        "reason": "",
+        "schema_version": "kernel-capability-state/v1",
+        "version": ""
+      },
+      "native_available": true,
+      "wasm": {
+        "availability": "unavailable",
+        "available": false,
+        "executable": "",
+        "kernel_id": "lean",
+        "metadata": {
+          "explicit_absence": true,
+          "requested_module_id": "lean4-wasm"
+        },
+        "module_id": "lean4-wasm",
+        "plane": "wasm",
+        "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+        "schema_version": "kernel-capability-state/v1",
+        "version": ""
+      },
+      "wasm_available": false
+    },
+    "interface_version": "LeanKernelBackend@1",
+    "receipt": {
+      "accepted": true,
+      "approved_axioms": [],
+      "approved_imports": [
+        "Init",
+        "Init.Classical",
+        "Init.Prelude"
+      ],
+      "authority_disposition": "reject",
+      "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+      "axiom_report": {
+        "axioms": [],
+        "contains_sorry_ax": false,
+        "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+        "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+        "schema_version": "lean-axiom-report/v2",
+        "source_column": 0,
+        "source_line": 12,
+        "source_path": "Main.lean"
+      },
+      "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+      "diagnostics": [],
+      "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+      "expected_proposition": "True",
+      "expected_proposition_checked": true,
+      "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+      "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+      "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+      "imports": [
+        "Init"
+      ],
+      "native_identity": {
+        "actual_version": "4.34.1",
+        "executable_bytes": 13824,
+        "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+        "executable_stat_after": {
+          "ctime_ns": 1790376166615972340,
+          "device": 66306,
+          "inode": 6721251,
+          "mtime_ns": 1790273308000000000,
+          "size": 13824
+        },
+        "executable_stat_before": {
+          "ctime_ns": 1790376166615972340,
+          "device": 66306,
+          "inode": 6721251,
+          "mtime_ns": 1790273308000000000,
+          "size": 13824
+        },
+        "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+        "observation_kind": "bounded_native_version_probe",
+        "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "schema_version": "lean-native-identity/v1",
+        "version_command": [
+          "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "--version"
+        ],
+        "version_returncode": 0,
+        "version_stderr": "",
+        "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+      },
+      "native_identity_checked_after_compile": true,
+      "plane": "native",
+      "receipt_id": "lean-kernel-receipt:7a92f37a65649cff1bf216c73c5aff1851588b02146974c25293fe9245db4075",
+      "request_digest": "56c31c98a956a4dfaf4e4ab6b49059030288d74201eed6a617ed69a63c0c7ea0",
+      "schema_version": "lean-kernel-receipt/v3",
+      "source_binding": {
+        "request_digest": "56c31c98a956a4dfaf4e4ab6b49059030288d74201eed6a617ed69a63c0c7ea0",
+        "schema_version": "lean-source-binding/v1",
+        "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "source_format": "lean4"
+      },
+      "source_tree": {
+        "files": {
+          "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+        },
+        "primary_path": "Main.lean",
+        "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+        "tree_id": "source-tree:2705625a01845475014ebd24"
+      },
+      "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+      "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+      "theorem_name": "cache_native_fixture",
+      "toolchain": {
+        "command_template": "{lean} -s65536 -j1 --json {source_file}",
+        "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "kernel_id": "lean",
+        "metadata": {
+          "approved_axioms": [],
+          "approved_imports": [
+            "Init",
+            "Init.Classical",
+            "Init.Prelude"
+          ],
+          "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+          "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+          "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+          "native_resource_profile": {
+            "address_space_bytes": 4294967296,
+            "child_process_slots": 1,
+            "cpu_slots": 1,
+            "environment": {
+              "LEAN_MAIN_USE_THREAD": "0",
+              "LEAN_NUM_THREADS": "1",
+              "LEAN_STACK_SIZE_KB": "65536"
+            },
+            "resident_memory_bytes": 536870912,
+            "resident_memory_enforcement": "sampled_process_tree_rss"
+          },
+          "verification_profile": "lean-kernel-verification/v7"
+        },
+        "module_id": "",
+        "plane": "native",
+        "toolchain_id": "toolchain:lean:native:4.34.1",
+        "version": "4.34.1"
+      },
+      "translation": null
+    },
+    "request_digest": "56c31c98a956a4dfaf4e4ab6b49059030288d74201eed6a617ed69a63c0c7ea0",
+    "result": {
+      "assumptions": [
+        "assumption:reviewed"
+      ],
+      "authority": "theorem",
+      "backend_id": "lean",
+      "backend_version": "4.34.1",
+      "bounds": {
+        "max_memory_bytes": 536870912,
+        "max_output_bytes": 65536,
+        "max_steps": 100,
+        "timeout_ms": 30000
+      },
+      "diagnostics": [],
+      "metadata": {
+        "adapter_interface": "LeanKernelBackend@1",
+        "capability": {
+          "browser": {
+            "availability": "unavailable",
+            "available": false,
+            "executable": "",
+            "kernel_id": "lean",
+            "metadata": {
+              "explicit_absence": true,
+              "requested_module_id": "lean4-wasm"
+            },
+            "module_id": "lean4-wasm",
+            "plane": "browser",
+            "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+            "schema_version": "kernel-capability-state/v1",
+            "version": ""
+          },
+          "interface_version": "dual-plane-kernel-capability/v1",
+          "kernel_id": "lean",
+          "native": {
+            "availability": "available",
+            "available": true,
+            "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "kernel_id": "lean",
+            "metadata": {
+              "configured_version_label": "4.34.1",
+              "native_version_observed": false
+            },
+            "module_id": "",
+            "plane": "native",
+            "reason": "",
+            "schema_version": "kernel-capability-state/v1",
+            "version": ""
+          },
+          "native_available": true,
+          "wasm": {
+            "availability": "unavailable",
+            "available": false,
+            "executable": "",
+            "kernel_id": "lean",
+            "metadata": {
+              "explicit_absence": true,
+              "requested_module_id": "lean4-wasm"
+            },
+            "module_id": "lean4-wasm",
+            "plane": "wasm",
+            "reason": "WASM module 'lean4-wasm' is explicitly absent: no bundled or injected module was resolvable for this runtime",
+            "schema_version": "kernel-capability-state/v1",
+            "version": ""
+          },
+          "wasm_available": false
+        },
+        "kernel_receipt": {
+          "accepted": true,
+          "approved_axioms": [],
+          "approved_imports": [
+            "Init",
+            "Init.Classical",
+            "Init.Prelude"
+          ],
+          "authority_disposition": "reject",
+          "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+          "axiom_report": {
+            "axioms": [],
+            "contains_sorry_ax": false,
+            "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+            "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+            "schema_version": "lean-axiom-report/v2",
+            "source_column": 0,
+            "source_line": 12,
+            "source_path": "Main.lean"
+          },
+          "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+          "diagnostics": [],
+          "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "expected_proposition": "True",
+          "expected_proposition_checked": true,
+          "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+          "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+          "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+          "imports": [
+            "Init"
+          ],
+          "native_identity": {
+            "actual_version": "4.34.1",
+            "executable_bytes": 13824,
+            "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+            "executable_stat_after": {
+              "ctime_ns": 1790376166615972340,
+              "device": 66306,
+              "inode": 6721251,
+              "mtime_ns": 1790273308000000000,
+              "size": 13824
+            },
+            "executable_stat_before": {
+              "ctime_ns": 1790376166615972340,
+              "device": 66306,
+              "inode": 6721251,
+              "mtime_ns": 1790273308000000000,
+              "size": 13824
+            },
+            "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "observation_kind": "bounded_native_version_probe",
+            "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "schema_version": "lean-native-identity/v1",
+            "version_command": [
+              "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "--version"
+            ],
+            "version_returncode": 0,
+            "version_stderr": "",
+            "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+          },
+          "native_identity_checked_after_compile": true,
+          "plane": "native",
+          "receipt_id": "lean-kernel-receipt:7a92f37a65649cff1bf216c73c5aff1851588b02146974c25293fe9245db4075",
+          "request_digest": "56c31c98a956a4dfaf4e4ab6b49059030288d74201eed6a617ed69a63c0c7ea0",
+          "schema_version": "lean-kernel-receipt/v3",
+          "source_binding": {
+            "request_digest": "56c31c98a956a4dfaf4e4ab6b49059030288d74201eed6a617ed69a63c0c7ea0",
+            "schema_version": "lean-source-binding/v1",
+            "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "source_format": "lean4"
+          },
+          "source_tree": {
+            "files": {
+              "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+            },
+            "primary_path": "Main.lean",
+            "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+            "tree_id": "source-tree:2705625a01845475014ebd24"
+          },
+          "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+          "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "theorem_name": "cache_native_fixture",
+          "toolchain": {
+            "command_template": "{lean} -s65536 -j1 --json {source_file}",
+            "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "kernel_id": "lean",
+            "metadata": {
+              "approved_axioms": [],
+              "approved_imports": [
+                "Init",
+                "Init.Classical",
+                "Init.Prelude"
+              ],
+              "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+              "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+              "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+              "native_resource_profile": {
+                "address_space_bytes": 4294967296,
+                "child_process_slots": 1,
+                "cpu_slots": 1,
+                "environment": {
+                  "LEAN_MAIN_USE_THREAD": "0",
+                  "LEAN_NUM_THREADS": "1",
+                  "LEAN_STACK_SIZE_KB": "65536"
+                },
+                "resident_memory_bytes": 536870912,
+                "resident_memory_enforcement": "sampled_process_tree_rss"
+              },
+              "verification_profile": "lean-kernel-verification/v7"
+            },
+            "module_id": "",
+            "plane": "native",
+            "toolchain_id": "toolchain:lean:native:4.34.1",
+            "version": "4.34.1"
+          },
+          "translation": null
+        },
+        "source_binding": {
+          "request_digest": "56c31c98a956a4dfaf4e4ab6b49059030288d74201eed6a617ed69a63c0c7ea0",
+          "schema_version": "lean-source-binding/v1",
+          "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "source_format": "lean4"
+        }
+      },
+      "reason": "",
+      "result_id": "result:lean:56c31c98a956a4dfaf4e4ab6",
+      "result_type": "theorem",
+      "schema_version": "typed-backend-result/v1",
+      "status": "proved",
+      "translation_ceiling": "independently_checkable",
+      "usage": {
+        "elapsed_ms": 324,
+        "output_bytes": 423,
+        "peak_memory_bytes": 0,
+        "steps": 0
+      },
+      "witness": {
+        "axiom_report": {
+          "axioms": [],
+          "contains_sorry_ax": false,
+          "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+          "schema_version": "lean-axiom-report/v2",
+          "source_column": 0,
+          "source_line": 12,
+          "source_path": "Main.lean"
+        },
+        "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+        "receipt_id": "lean-kernel-receipt:7a92f37a65649cff1bf216c73c5aff1851588b02146974c25293fe9245db4075",
+        "source_tree": {
+          "files": {
+            "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+          },
+          "primary_path": "Main.lean",
+          "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+          "tree_id": "source-tree:2705625a01845475014ebd24"
+        },
+        "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "theorem_name": "cache_native_fixture",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        },
+        "translation": null
+      }
+    },
+    "source_binding": {
+      "request_digest": "56c31c98a956a4dfaf4e4ab6b49059030288d74201eed6a617ed69a63c0c7ea0",
+      "schema_version": "lean-source-binding/v1",
+      "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+      "source_format": "lean4"
+    }
+  },
+  "proof_binding": {
+    "artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+    "attempt": {
+      "artifact_digests": [],
+      "attempt_id": "attempt:fictional-native-cache",
+      "backend_id": "lean",
+      "backend_version": "4.34.1",
+      "bounds": {
+        "max_memory_bytes": 536870912,
+        "max_output_bytes": 65536,
+        "max_steps": 100,
+        "timeout_ms": 30000
+      },
+      "diagnostics": [],
+      "output_digest": "d0c03f13026c56fcc54800f82bdea7622ebe54c92a9471f9b54d32422c9d9369",
+      "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+      "schema_version": "proof-backend-attempt/v1",
+      "status": "succeeded",
+      "usage": {
+        "elapsed_ms": 219,
+        "output_bytes": 316,
+        "peak_memory_bytes": 0,
+        "steps": 0
+      }
+    },
+    "claim": {
+      "assumptions": [
+        {
+          "assumption_id": "assumption:fictional-native-cache",
+          "metadata": {},
+          "schema_version": "ir-assumption/v1",
+          "source_refs": [
+            "source:fictional-native-cache-provision"
+          ],
+          "statement": "True"
+        }
+      ],
+      "claim_id": "claim:fictional-native-cache",
+      "declaration_id": "fictional-native-cache-provision",
+      "domain": "legal",
+      "metadata": {
+        "artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+        "proof_context_digest": "8a1bd9d43609b8db31141f20b5ef4e94695c6d543642d086151a15d4a68b9d0a",
+        "source_digest": "sha256:a6216c1677a844638b881e4d3aae07b6eac8ba34bb66ed0ebd409e0bdb5fddc4"
+      },
+      "obligations": [
+        {
+          "assumption_ids": [
+            "assumption:fictional-native-cache"
+          ],
+          "logic_family": "lean4",
+          "metadata": {
+            "fixture_only": true,
+            "statutory_meaning_claimed": false
+          },
+          "obligation_id": "obligation:fictional-native-cache",
+          "schema_version": "ir-proof-obligation/v1",
+          "source_refs": [
+            "source:fictional-native-cache-provision"
+          ],
+          "statement": "True"
+        }
+      ],
+      "schema_version": "ir-claim/v1",
+      "source_refs": [
+        "source:fictional-native-cache-provision"
+      ],
+      "statement": "True"
+    },
+    "context": {
+      "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+      "backend_id": "lean",
+      "backend_version": "4.34.1",
+      "dependency_versions": {
+        "fictional-definition": "aec51d835deabda7aa70ad07f0e55b41d042c8fa2634cfb52d19f4862c2f1f4b",
+        "fictional-translation": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f"
+      },
+      "expected_declaration": "cache_native_fixture",
+      "expected_proposition": "True",
+      "interpretation_digest": "365b499344b7cd85c7667cc6d1a63e4db5aa50ff2119d63026589f3a75f97bb1",
+      "jurisdiction": "fictional",
+      "schema_version": "legal-proof-reuse-context/v1",
+      "toolchain": {
+        "command_template": "{lean} -s65536 -j1 --json {source_file}",
+        "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+        "kernel_id": "lean",
+        "metadata": {
+          "approved_axioms": [],
+          "approved_imports": [
+            "Init",
+            "Init.Classical",
+            "Init.Prelude"
+          ],
+          "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+          "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+          "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+          "native_resource_profile": {
+            "address_space_bytes": 4294967296,
+            "child_process_slots": 1,
+            "cpu_slots": 1,
+            "environment": {
+              "LEAN_MAIN_USE_THREAD": "0",
+              "LEAN_NUM_THREADS": "1",
+              "LEAN_STACK_SIZE_KB": "65536"
+            },
+            "resident_memory_bytes": 536870912,
+            "resident_memory_enforcement": "sampled_process_tree_rss"
+          },
+          "verification_profile": "lean-kernel-verification/v7"
+        },
+        "module_id": "",
+        "plane": "native",
+        "toolchain_id": "toolchain:lean:native:4.34.1",
+        "version": "4.34.1"
+      }
+    },
+    "receipt_digest": "22ec5d789fb7f635a090f6110eb61eba14b95a9c4ccae3a11a980a92229ba944",
+    "request": {
+      "assumption_ids": [
+        "assumption:fictional-native-cache"
+      ],
+      "bounds": {
+        "max_memory_bytes": 536870912,
+        "max_output_bytes": 65536,
+        "max_steps": 100,
+        "timeout_ms": 30000
+      },
+      "claim_digest": "9daec9f3e29c807d583b5f710b3057e7cf173a89f002cd2d478ffc67bcf078fd",
+      "claim_id": "claim:fictional-native-cache",
+      "declaration_id": "fictional-native-cache-provision",
+      "logic_family": "lean4",
+      "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+      "obligation_id": "obligation:fictional-native-cache",
+      "payload": {
+        "encoding": "lean4",
+        "expected_declaration": "cache_native_fixture",
+        "expected_proposition": "True",
+        "legal_proof_context": {
+          "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+          "backend_id": "lean",
+          "backend_version": "4.34.1",
+          "dependency_versions": {
+            "fictional-definition": "aec51d835deabda7aa70ad07f0e55b41d042c8fa2634cfb52d19f4862c2f1f4b",
+            "fictional-translation": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f"
+          },
+          "expected_declaration": "cache_native_fixture",
+          "expected_proposition": "True",
+          "interpretation_digest": "365b499344b7cd85c7667cc6d1a63e4db5aa50ff2119d63026589f3a75f97bb1",
+          "jurisdiction": "fictional",
+          "schema_version": "legal-proof-reuse-context/v1",
+          "toolchain": {
+            "command_template": "{lean} -s65536 -j1 --json {source_file}",
+            "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "kernel_id": "lean",
+            "metadata": {
+              "approved_axioms": [],
+              "approved_imports": [
+                "Init",
+                "Init.Classical",
+                "Init.Prelude"
+              ],
+              "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+              "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+              "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+              "native_resource_profile": {
+                "address_space_bytes": 4294967296,
+                "child_process_slots": 1,
+                "cpu_slots": 1,
+                "environment": {
+                  "LEAN_MAIN_USE_THREAD": "0",
+                  "LEAN_NUM_THREADS": "1",
+                  "LEAN_STACK_SIZE_KB": "65536"
+                },
+                "resident_memory_bytes": 536870912,
+                "resident_memory_enforcement": "sampled_process_tree_rss"
+              },
+              "verification_profile": "lean-kernel-verification/v7"
+            },
+            "module_id": "",
+            "plane": "native",
+            "toolchain_id": "toolchain:lean:native:4.34.1",
+            "version": "4.34.1"
+          }
+        },
+        "source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+        "translation": {
+          "fidelity": "exact",
+          "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+          "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+          "source_family": "target_theory",
+          "target_family": "lean4",
+          "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq",
+          "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+          "translation_id": "translation:fictional-native-cache"
+        }
+      },
+      "query_kind": "theorem_proof",
+      "request_id": "request:fictional-native-cache",
+      "requested_backend_id": "lean",
+      "schema_version": "proof-backend-request/v1"
+    },
+    "result": {
+      "assumption_ids": [
+        "assumption:fictional-native-cache"
+      ],
+      "attempt_digest": "0c1b98a662e4b5cbd598ddc696847b7d061a72aec48481e5954ced6114f93036",
+      "authority": {
+        "configuration_digest": "8a1bd9d43609b8db31141f20b5ef4e94695c6d543642d086151a15d4a68b9d0a",
+        "evidence_digests": [],
+        "issuer": "native-cache-integration",
+        "kind": "theorem_proof",
+        "method": "actual-Lean-kernel/v3",
+        "schema_version": "result-authority/v1",
+        "scope_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4"
+      },
+      "backend_id": "lean",
+      "backend_version": "4.34.1",
+      "bounds": {
+        "max_memory_bytes": 536870912,
+        "max_output_bytes": 65536,
+        "max_steps": 100,
+        "timeout_ms": 30000
+      },
+      "claim_digest": "9daec9f3e29c807d583b5f710b3057e7cf173a89f002cd2d478ffc67bcf078fd",
+      "declaration_id": "fictional-native-cache-provision",
+      "diagnostics": [],
+      "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+      "obligation_id": "obligation:fictional-native-cache",
+      "output_digest": "d0c03f13026c56fcc54800f82bdea7622ebe54c92a9471f9b54d32422c9d9369",
+      "payload": {
+        "fictional_source_fixture_only": true,
+        "kernel_receipt": {
+          "accepted": true,
+          "approved_axioms": [],
+          "approved_imports": [
+            "Init",
+            "Init.Classical",
+            "Init.Prelude"
+          ],
+          "authority_disposition": "reject",
+          "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+          "axiom_report": {
+            "axioms": [],
+            "contains_sorry_ax": false,
+            "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+            "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+            "schema_version": "lean-axiom-report/v2",
+            "source_column": 0,
+            "source_line": 12,
+            "source_path": "Main.lean"
+          },
+          "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+          "diagnostics": [],
+          "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "expected_proposition": "True",
+          "expected_proposition_checked": true,
+          "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+          "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+          "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+          "imports": [
+            "Init"
+          ],
+          "native_identity": {
+            "actual_version": "4.34.1",
+            "executable_bytes": 13824,
+            "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+            "executable_stat_after": {
+              "ctime_ns": 1790376166615972340,
+              "device": 66306,
+              "inode": 6721251,
+              "mtime_ns": 1790273308000000000,
+              "size": 13824
+            },
+            "executable_stat_before": {
+              "ctime_ns": 1790376166615972340,
+              "device": 66306,
+              "inode": 6721251,
+              "mtime_ns": 1790273308000000000,
+              "size": 13824
+            },
+            "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "observation_kind": "bounded_native_version_probe",
+            "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "schema_version": "lean-native-identity/v1",
+            "version_command": [
+              "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+              "--version"
+            ],
+            "version_returncode": 0,
+            "version_stderr": "",
+            "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+          },
+          "native_identity_checked_after_compile": true,
+          "plane": "native",
+          "receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+          "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+          "schema_version": "lean-kernel-receipt/v3",
+          "source_binding": {
+            "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+            "schema_version": "lean-source-binding/v1",
+            "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "source_format": "lean4"
+          },
+          "source_tree": {
+            "files": {
+              "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+            },
+            "primary_path": "Main.lean",
+            "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+            "tree_id": "source-tree:2705625a01845475014ebd24"
+          },
+          "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+          "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "theorem_name": "cache_native_fixture",
+          "toolchain": {
+            "command_template": "{lean} -s65536 -j1 --json {source_file}",
+            "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "kernel_id": "lean",
+            "metadata": {
+              "approved_axioms": [],
+              "approved_imports": [
+                "Init",
+                "Init.Classical",
+                "Init.Prelude"
+              ],
+              "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+              "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+              "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+              "native_resource_profile": {
+                "address_space_bytes": 4294967296,
+                "child_process_slots": 1,
+                "cpu_slots": 1,
+                "environment": {
+                  "LEAN_MAIN_USE_THREAD": "0",
+                  "LEAN_NUM_THREADS": "1",
+                  "LEAN_STACK_SIZE_KB": "65536"
+                },
+                "resident_memory_bytes": 536870912,
+                "resident_memory_enforcement": "sampled_process_tree_rss"
+              },
+              "verification_profile": "lean-kernel-verification/v7"
+            },
+            "module_id": "",
+            "plane": "native",
+            "toolchain_id": "toolchain:lean:native:4.34.1",
+            "version": "4.34.1"
+          },
+          "translation": {
+            "fidelity": "exact",
+            "metadata": {
+              "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+              "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+              "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+              "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+            },
+            "source_family": "target_theory",
+            "target_family": "lean4",
+            "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+            "translation_id": "translation:fictional-native-cache"
+          }
+        }
+      },
+      "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+      "result_id": "result:fictional-native-cache",
+      "result_type": "proof",
+      "schema_version": "bounded-result/v1",
+      "status": "proved",
+      "usage": {
+        "elapsed_ms": 219,
+        "output_bytes": 316,
+        "peak_memory_bytes": 0,
+        "steps": 0
+      }
+    },
+    "schema_version": "legal-proof-binding/v1",
+    "source_digest": "sha256:a6216c1677a844638b881e4d3aae07b6eac8ba34bb66ed0ebd409e0bdb5fddc4"
+  },
+  "pytest_case_credit_claimed_by_helper": 0,
+  "receipt": {
+    "assumption_ids": [
+      "assumption:fictional-native-cache"
+    ],
+    "attempt_digest": "0c1b98a662e4b5cbd598ddc696847b7d061a72aec48481e5954ced6114f93036",
+    "backend_id": "lean",
+    "backend_version": "4.34.1",
+    "bounds_digest": "2a600b8ff6d4712cb3164ac46abfad7b96b5a43ee45a4aba03a48536ef5fb93d",
+    "claim_digest": "9daec9f3e29c807d583b5f710b3057e7cf173a89f002cd2d478ffc67bcf078fd",
+    "claim_id": "claim:fictional-native-cache",
+    "declaration_id": "fictional-native-cache-provision",
+    "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+    "obligation_id": "obligation:fictional-native-cache",
+    "output_digest": "d0c03f13026c56fcc54800f82bdea7622ebe54c92a9471f9b54d32422c9d9369",
+    "proof_authority": "theorem_proof",
+    "receipt_id": "receipt:fictional-native-cache",
+    "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+    "result_digest": "714ce92a2562921d6a70197483d5a9e371fcaec0967ddaac16f7a12cb4f5ef30",
+    "result_type": "proof",
+    "schema_version": "theorem-proof-receipt/v1",
+    "status": "proved",
+    "verifier": "native-cache-integration"
+  },
+  "rejected_artifact_facets": [
+    "source",
+    "obligation",
+    "assumptions"
+  ],
+  "rejected_context_facets": [
+    "declaration",
+    "proposition",
+    "toolchain",
+    "backend-profile",
+    "interpretation",
+    "dependency"
+  ],
+  "request": {
+    "assumption_ids": [
+      "assumption:fictional-native-cache"
+    ],
+    "bounds": {
+      "max_memory_bytes": 536870912,
+      "max_output_bytes": 65536,
+      "max_steps": 100,
+      "timeout_ms": 30000
+    },
+    "claim_digest": "9daec9f3e29c807d583b5f710b3057e7cf173a89f002cd2d478ffc67bcf078fd",
+    "claim_id": "claim:fictional-native-cache",
+    "declaration_id": "fictional-native-cache-provision",
+    "logic_family": "lean4",
+    "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+    "obligation_id": "obligation:fictional-native-cache",
+    "payload": {
+      "encoding": "lean4",
+      "expected_declaration": "cache_native_fixture",
+      "expected_proposition": "True",
+      "legal_proof_context": {
+        "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+        "backend_id": "lean",
+        "backend_version": "4.34.1",
+        "dependency_versions": {
+          "fictional-definition": "aec51d835deabda7aa70ad07f0e55b41d042c8fa2634cfb52d19f4862c2f1f4b",
+          "fictional-translation": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f"
+        },
+        "expected_declaration": "cache_native_fixture",
+        "expected_proposition": "True",
+        "interpretation_digest": "365b499344b7cd85c7667cc6d1a63e4db5aa50ff2119d63026589f3a75f97bb1",
+        "jurisdiction": "fictional",
+        "schema_version": "legal-proof-reuse-context/v1",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        }
+      },
+      "source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+      "translation": {
+        "fidelity": "exact",
+        "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+        "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+        "source_family": "target_theory",
+        "target_family": "lean4",
+        "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq",
+        "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+        "translation_id": "translation:fictional-native-cache"
+      }
+    },
+    "query_kind": "theorem_proof",
+    "request_id": "request:fictional-native-cache",
+    "requested_backend_id": "lean",
+    "schema_version": "proof-backend-request/v1"
+  },
+  "resource_admission_scope": "caller_owned_not_established_by_this_helper",
+  "result": {
+    "assumption_ids": [
+      "assumption:fictional-native-cache"
+    ],
+    "attempt_digest": "0c1b98a662e4b5cbd598ddc696847b7d061a72aec48481e5954ced6114f93036",
+    "authority": {
+      "configuration_digest": "8a1bd9d43609b8db31141f20b5ef4e94695c6d543642d086151a15d4a68b9d0a",
+      "evidence_digests": [],
+      "issuer": "native-cache-integration",
+      "kind": "theorem_proof",
+      "method": "actual-Lean-kernel/v3",
+      "schema_version": "result-authority/v1",
+      "scope_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4"
+    },
+    "backend_id": "lean",
+    "backend_version": "4.34.1",
+    "bounds": {
+      "max_memory_bytes": 536870912,
+      "max_output_bytes": 65536,
+      "max_steps": 100,
+      "timeout_ms": 30000
+    },
+    "claim_digest": "9daec9f3e29c807d583b5f710b3057e7cf173a89f002cd2d478ffc67bcf078fd",
+    "declaration_id": "fictional-native-cache-provision",
+    "diagnostics": [],
+    "obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+    "obligation_id": "obligation:fictional-native-cache",
+    "output_digest": "d0c03f13026c56fcc54800f82bdea7622ebe54c92a9471f9b54d32422c9d9369",
+    "payload": {
+      "fictional_source_fixture_only": true,
+      "kernel_receipt": {
+        "accepted": true,
+        "approved_axioms": [],
+        "approved_imports": [
+          "Init",
+          "Init.Classical",
+          "Init.Prelude"
+        ],
+        "authority_disposition": "reject",
+        "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+        "axiom_report": {
+          "axioms": [],
+          "contains_sorry_ax": false,
+          "declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+          "report_text": "'_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f' does not depend on any axioms",
+          "schema_version": "lean-axiom-report/v2",
+          "source_column": 0,
+          "source_line": 12,
+          "source_path": "Main.lean"
+        },
+        "compiled_source_digest": "976c6259f718a4c53c75947b8b0f5b91f3c8b86d9ec728ad0abb99366fb01390",
+        "diagnostics": [],
+        "expected_obligation_declaration": "_ipfs_expected_obligation_dcb3daa7685cf2588ff9ceae66c192da727cd0c30508943203a2991a2942321f",
+        "expected_proposition": "True",
+        "expected_proposition_checked": true,
+        "expected_proposition_digest": "d25de1569786f1fa447c9c1932711f6fa9afe315ea25913ed836848e7f6a79cf",
+        "generated_proof": "theorem cache_native_fixture : True := by\n  exact True.intro",
+        "generated_proof_digest": "c46e2990727860d15ab5089901d067bab30b072cf593abc1fab6e6cd05155d2a",
+        "imports": [
+          "Init"
+        ],
+        "native_identity": {
+          "actual_version": "4.34.1",
+          "executable_bytes": 13824,
+          "executable_sha256": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+          "executable_stat_after": {
+            "ctime_ns": 1790376166615972340,
+            "device": 66306,
+            "inode": 6721251,
+            "mtime_ns": 1790273308000000000,
+            "size": 13824
+          },
+          "executable_stat_before": {
+            "ctime_ns": 1790376166615972340,
+            "device": 66306,
+            "inode": 6721251,
+            "mtime_ns": 1790273308000000000,
+            "size": 13824
+          },
+          "library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+          "observation_kind": "bounded_native_version_probe",
+          "resolved_executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "schema_version": "lean-native-identity/v1",
+          "version_command": [
+            "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+            "--version"
+          ],
+          "version_returncode": 0,
+          "version_stderr": "",
+          "version_stdout": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+        },
+        "native_identity_checked_after_compile": true,
+        "plane": "native",
+        "receipt_id": "lean-kernel-receipt:9e8a7027a362d27642ff8033fbdb827576e30bc02afeae8d4aabb4e7100c840d",
+        "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+        "schema_version": "lean-kernel-receipt/v3",
+        "source_binding": {
+          "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+          "schema_version": "lean-source-binding/v1",
+          "source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+          "source_format": "lean4"
+        },
+        "source_tree": {
+          "files": {
+            "Main.lean": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842"
+          },
+          "primary_path": "Main.lean",
+          "root_digest": "2705625a01845475014ebd2486df73c4f5cb8638cf2a50f94acc2ef9ec76d496",
+          "tree_id": "source-tree:2705625a01845475014ebd24"
+        },
+        "submitted_source": "import Init\n\n-- theory: theory:fictional-native-cache\n-- surface: kernel_native\ntheorem cache_native_fixture : True := by\n  exact True.intro\n",
+        "theorem_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+        "theorem_name": "cache_native_fixture",
+        "toolchain": {
+          "command_template": "{lean} -s65536 -j1 --json {source_file}",
+          "executable": "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean",
+          "kernel_id": "lean",
+          "metadata": {
+            "approved_axioms": [],
+            "approved_imports": [
+              "Init",
+              "Init.Classical",
+              "Init.Prelude"
+            ],
+            "axiom_policy_digest": "2b85825f9ddb6d40b55c22df20c9fcf9da9056c3bd89db235c15bfbb550d61e2",
+            "native_identity_digest": "1da6b3ec68873d685307ac2e341aa13f3de39161c621b830c4213330301d7af9",
+            "native_library_scope": "installed runtime and approved imports are trusted; transitive libraries are not independently authenticated",
+            "native_resource_profile": {
+              "address_space_bytes": 4294967296,
+              "child_process_slots": 1,
+              "cpu_slots": 1,
+              "environment": {
+                "LEAN_MAIN_USE_THREAD": "0",
+                "LEAN_NUM_THREADS": "1",
+                "LEAN_STACK_SIZE_KB": "65536"
+              },
+              "resident_memory_bytes": 536870912,
+              "resident_memory_enforcement": "sampled_process_tree_rss"
+            },
+            "verification_profile": "lean-kernel-verification/v7"
+          },
+          "module_id": "",
+          "plane": "native",
+          "toolchain_id": "toolchain:lean:native:4.34.1",
+          "version": "4.34.1"
+        },
+        "translation": {
+          "fidelity": "exact",
+          "metadata": {
+            "formal_artifact_digest": "sha256:fc420376e82a45a78e15dcc843c815a9bd2c71e4c9e6f9a9a4da647c4791e67a",
+            "generated_source_digest": "33fb5ff79680c9190185e0adb3e62f350c0caa6639c9c83f4578dae6c83c9842",
+            "proof_obligation_digest": "fdf005dd056ec5becea64e641baeea9bcc7c77e9a02a1375ab962e90b58f7251",
+            "target_theory_document_id": "bafkreifgf4s4cicvlb3vhgrkznhfmof32m76uzkexljyxhvpkkfutftlsq"
+          },
+          "source_family": "target_theory",
+          "target_family": "lean4",
+          "translation_digest": "838f1cb93835ac65523b38aae28490fb28f0919edbef20a5bea2063bff40ff4f",
+          "translation_id": "translation:fictional-native-cache"
+        }
+      }
+    },
+    "request_digest": "4e606cd9d26e787c23b190567708fff4184fc6d8ec4916d6cb2625beacef95b4",
+    "result_id": "result:fictional-native-cache",
+    "result_type": "proof",
+    "schema_version": "bounded-result/v1",
+    "status": "proved",
+    "usage": {
+      "elapsed_ms": 219,
+      "output_bytes": 316,
+      "peak_memory_bytes": 0,
+      "steps": 0
+    }
+  },
+  "schema": "native-lean-v3-proof-cache-integration/v1",
+  "software_reissued_backend_version_control_count": 2,
+  "statutory_meaning_or_corpus_admission": false,
+  "version_mutation_controls_are_new_native_results": false,
+  "warm_selector_cross_instance": {
+    "current_bound_cid": "bafkreib4etrv3y6qs47t2irsmq7celya7mx2k75a44qi2p5dczgpvubxui",
+    "historical_exact_cid_access_retained": true,
+    "native_commands_added": 0,
+    "previous_archive_cid": "bafkreigwrvp6jfb766aklzn4ymfwz7pk5esdgtv5k4qylxaops7sxvml7q",
+    "profile_selected_cid": "bafkreib4etrv3y6qs47t2irsmq7celya7mx2k75a44qi2p5dczgpvubxui",
+    "source_profile_selected_cid": "bafkreib4etrv3y6qs47t2irsmq7celya7mx2k75a44qi2p5dczgpvubxui"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "actual_omission_refusal": {
+    "cli_exit": 1,
+    "input": {
+      "bytes": 2065,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-omit-one-segment.json",
+      "sha256": "e9a64be9345f9c516996ee2202861b63e9e7d78a64dbff38af501638a2bcb3f1"
+    },
+    "no_output_created": true,
+    "selection_sha256": "6f5bbaeadc9f57eb4895a4700359b32298bac12e3dad7c5b762cd7b4ea8c62aa",
+    "stderr": {
+      "bytes": 2829,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-omission.stderr",
+      "sha256": "e32d0461690bf8242ee699062b97f0dbb3aba41d7ab511c7c5b8d60c919dac7e"
+    }
+  },
+  "actual_preparation": {
+    "blank_review_guides": 8,
+    "operative_occurrences": 8,
+    "physical_sections": [
+      "/us/usc/t2/s28c",
+      "/us/usc/t10/s2833",
+      "/us/usc/t16/s1220c",
+      "/us/usc/t42/s4346"
+    ],
+    "queued_goals": 0,
+    "recorded_reviews": 0,
+    "retained_files": {
+      "document-000.xml": {
+        "bytes": 8553,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/document-000.xml",
+        "sha256": "ceabd3c04662d4bfda2eef42fe5bf6d2fa6f633cc3c5031c9ebdd8590f8421a7"
+      },
+      "document-001.xml": {
+        "bytes": 2759,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/document-001.xml",
+        "sha256": "7127b47bd2a87a6041be0001b469d6a6438cd488d9c8edf9003f351f60d15d1c"
+      },
+      "document-002.xml": {
+        "bytes": 1510,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/document-002.xml",
+        "sha256": "c2978a422dffa929209dc1fb621c0e1d1dabeea2b18868c19cf054c452e32f4b"
+      },
+      "document-003.xml": {
+        "bytes": 1064,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/document-003.xml",
+        "sha256": "2df6e73439b06572ed02e468a4ce29c4c1b09aa638290119826efd0f0de0a43e"
+      },
+      "paired/artifacts-146ee8a1ec5a97179f4cf521fe9a3ed67a2ea967881a572e64ccceb919f31f0d-38cbbab03edcdb1d6842e9f8a3f39b16e9ec5adbb6c2e704d70ad2bc9161cea6.parquet": {
+        "bytes": 18191,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/paired/artifacts-146ee8a1ec5a97179f4cf521fe9a3ed67a2ea967881a572e64ccceb919f31f0d-38cbbab03edcdb1d6842e9f8a3f39b16e9ec5adbb6c2e704d70ad2bc9161cea6.parquet",
+        "sha256": "38cbbab03edcdb1d6842e9f8a3f39b16e9ec5adbb6c2e704d70ad2bc9161cea6"
+      },
+      "paired/goals-146ee8a1ec5a97179f4cf521fe9a3ed67a2ea967881a572e64ccceb919f31f0d-35dce3d9f6ac2dc192268df0c23643de1e39f45695d8c356f703a72a511fe5ed.parquet": {
+        "bytes": 3977,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/paired/goals-146ee8a1ec5a97179f4cf521fe9a3ed67a2ea967881a572e64ccceb919f31f0d-35dce3d9f6ac2dc192268df0c23643de1e39f45695d8c356f703a72a511fe5ed.parquet",
+        "sha256": "35dce3d9f6ac2dc192268df0c23643de1e39f45695d8c356f703a72a511fe5ed"
+      },
+      "paired/manifest-d246d707f59ef75b314ce2b4d21e9ccf1223b6731f1afd91b1e24d48e6111f93.json": {
+        "bytes": 2383,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/paired/manifest-d246d707f59ef75b314ce2b4d21e9ccf1223b6731f1afd91b1e24d48e6111f93.json",
+        "sha256": "7f16de79f91896a98fb553135e5ef5999958b59f90d8287dacf022bd0506f690"
+      },
+      "paired/paired_spans-146ee8a1ec5a97179f4cf521fe9a3ed67a2ea967881a572e64ccceb919f31f0d-f1f896994c1f3c002517cf7acb876a9886c74778c94fa87444cba7d775f9e0a8.parquet": {
+        "bytes": 32020,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/paired/paired_spans-146ee8a1ec5a97179f4cf521fe9a3ed67a2ea967881a572e64ccceb919f31f0d-f1f896994c1f3c002517cf7acb876a9886c74778c94fa87444cba7d775f9e0a8.parquet",
+        "sha256": "f1f896994c1f3c002517cf7acb876a9886c74778c94fa87444cba7d775f9e0a8"
+      },
+      "physical-source-inputs.json": {
+        "bytes": 6690,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/physical-source-inputs.json",
+        "sha256": "6e0df535018123ba83b90c5358b96fc4b0d7a8eff1647a48ed9de7422e46d5bd"
+      },
+      "review-inputs.json": {
+        "bytes": 32275,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/review-inputs.json",
+        "sha256": "ef3c5b73cbf7ae74df9f8f4a441c838ac0a0fddc97edcc6cc9adec49968f8107"
+      },
+      "review-preparation.json": {
+        "bytes": 400007,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/review-preparation.json",
+        "sha256": "fee1ec4892dfdc9277af4a4c461f7231f71eeddef5c8ba01855875cd53ddd159"
+      },
+      "selectors.json": {
+        "bytes": 2369,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/selectors.json",
+        "sha256": "a492d36503d4a3664554c00bfc5b74165dd98fd4f1e5f9bd8f3a538a4edf9e00"
+      },
+      "source-custody.json": {
+        "bytes": 12356,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/source-custody.json",
+        "sha256": "f9539081e0dc1c1ea3588aa091669c444d23173b408ca985b2756c771a6d175a"
+      },
+      "source-documents.parquet": {
+        "bytes": 8263,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-physical-preparation/source-documents.parquet",
+        "sha256": "ddf931552d9f52bb53dbc8dea5ae6521fb8a2d7aa174f5d60db59de0518248a3"
+      }
+    },
+    "review_packets": {
+      "bytes": 204292,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-review-packets/review-packets.json",
+      "sha256": "83365b89c04d1abb83593f151cbf55d39adaae8084a37945b0eb98ad00c8931b"
+    },
+    "source_only_cache_spans": 12
+  },
+  "changed_files": {
+    "docs/autoencoders/uscode_source_census.md": {
+      "bytes": 14875,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/docs/autoencoders/uscode_source_census.md",
+      "sha256": "022fb122880a774f9e6df67f708da0ed4d7c2a38b21ccf349545abe985da1dad"
+    },
+    "ipfs_datasets_py/logic/autoformal/corpus_source_review.py": {
+      "bytes": 78033,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/corpus_source_review.py",
+      "sha256": "7b23b818b5b1e5e2de19a62f31d8a1d132057df417f611b044387617d7a4f5fb"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1400003,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "aab26e139c01a901ff3d36cb4f73a45956f02c1365e15394a94a54d5b9e8eac4"
+    },
+    "ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py": {
+      "bytes": 127785,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/processors/legal_scrapers/federal_scrapers/uscode_release_catalog.py",
+      "sha256": "a2544a146acd0a629e54073a79101a819ffaa3f5a241361bdda0ca21af743b25"
+    },
+    "scripts/ops/legal_ir/census_uscode_sources.py": {
+      "bytes": 18096,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/census_uscode_sources.py",
+      "sha256": "ca50bc48c18f050d5ac07fee2394574b34ccf1461f02d23ea45c7ae7451b4f7b"
+    },
+    "tests/unit/logic/autoformal/test_corpus_release_cli.py": {
+      "bytes": 387318,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/autoformal/test_corpus_release_cli.py",
+      "sha256": "76174a39889ca8a71a5cb28e19556391c26530efea7b2e3ff6ba12202ef17b50"
+    },
+    "tests/unit/logic/test_uscode_official_xml_archive_inventory.py": {
+      "bytes": 43062,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/test_uscode_official_xml_archive_inventory.py",
+      "sha256": "578600069b24550763eb571afe64ec47c8e0fabf32bb0c27a84ca33b1de002b6"
+    }
+  },
+  "commit": "ef953e96897f9d089feaaf68dde82488640df72e",
+  "earlier_logs": {
+    "archive.time-and-stderr": {
+      "bytes": 1606,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/archive.time-and-stderr",
+      "sha256": "1e8b522a60817b30a6f93911d2f2bb51fab9af1adc419f66f703a7447f477870"
+    },
+    "first-materializer.log": {
+      "bytes": 1227,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/first-materializer.log",
+      "sha256": "5f3ac4f633347749b242df5f254a8ac2782c86d441d70c40fb97e7e869e87e91"
+    },
+    "owning.log": {
+      "bytes": 1141,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/owning.log",
+      "sha256": "3d5a374756903e53cd1268afa7641cf97d56f9edfbb8adc4395d60d94d5feafc"
+    },
+    "red.log": {
+      "bytes": 2514,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/red.log",
+      "sha256": "88acc563c5356b01cb48e29b4b5ab449270987f022b37fe219537dd4d5600d9c"
+    },
+    "red.xml": {
+      "bytes": 1569,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/red.xml",
+      "sha256": "d50ec080e3950b522f95539970b8b2c84fbb9ead34c90dd8324dda6730fee818"
+    }
+  },
+  "final_roster_duplicate_bytes_verified": true,
+  "final_tests": {
+    "signed_v4": {
+      "junit": {
+        "bytes": 1794,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/signed-v4.xml",
+        "sha256": "4aeb195a0c1a4f3bd0a7f016b7792a3b73fe5ac45460e0b5b5f23d8e1a4216f7"
+      },
+      "log": {
+        "bytes": 1169,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/signed-v4.log",
+        "sha256": "d9ee19db5245be3c267807d216a0b3f228d50dbe99f5e4cefd98770d16aa3950"
+      },
+      "tests": 9
+    },
+    "xml_and_coordinates": {
+      "junit": {
+        "bytes": 16836,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/owning-final.xml",
+        "sha256": "362efa84331a78850ee00e645e9820d449e6ff4ea65896e4f541a1b6b4e1cecf"
+      },
+      "log": {
+        "bytes": 1381,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/owning-final.log",
+        "sha256": "eecc795d06e88fc62c577be8b4cee5447fab5eeb59b115acc694e317ad0f87cd"
+      },
+      "tests": 83
+    }
+  },
+  "formalized": false,
+  "independent_documentary_shape_census": {
+    "bytes": 114699,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-documentary-shapes-idYSTFq4/CLOSED-official-USLM-documentary-shape-census.json",
+    "sha256": "24a0209739f90dadac8424dfed83dfcfb5bb591fa1f5400c227f80af5ae79f7b"
+  },
+  "independent_roster_and_selector_replay": {
+    "bytes": 34444,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/independent-physical-selector-readback-7ZF8qEmJ/CLOSED-v2-roster-exact-inheritance-and-footnote-selectors.json",
+    "sha256": "948bdf454d924d99df086f66b77c871c7ba984253acd218b09bb16d564405d9e"
+  },
+  "legally_admitted": false,
+  "native_or_model_executed": false,
+  "published": false,
+  "release_point": "us/pl/119/102",
+  "retained_roster": {
+    "bytes": 180896579,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-roster-final/inventory.json",
+    "sha256": "ad324101beea41b7b516265717afea6eaa5995b0c757fc7829fdfabbc15e6814"
+  },
+  "roster_summary": {
+    "additional_complete_body_selections": 6360,
+    "body_regions": 181301,
+    "body_regions_with_footnote_segments": 7853,
+    "complete_body_selections": 43956,
+    "complete_body_selections_with_footnote_segments": 50316,
+    "footnote_segments": 16360,
+    "legal_admission": false,
+    "main_sections": 60444,
+    "region_blockers": {
+      "documentary_descendant": 8345,
+      "status_marked_body_region": 55,
+      "status_marked_descendant": 35
+    },
+    "schema": "uscode-official-xml-operative-roster/v2",
+    "section_blockers": {
+      "nested_main_section": 1,
+      "no_body_regions": 9548,
+      "repeated_section_identifier": 14,
+      "status_marked_ancestry": 310,
+      "status_marked_section": 9480,
+      "unclassified_section_child": 3
+    },
+    "section_statuses": {
+      "omitted": 2036,
+      "renumbered": 368,
+      "repealed": 5131,
+      "reserved": 16,
+      "transferred": 1911,
+      "unknown": 1,
+      "vacant": 17
+    },
+    "sections_requiring_scope_resolution": 16488,
+    "sections_without_status_attribute": 50964
+  },
+  "schema": "official-uslm-footnote-selection-qualification/v1",
+  "section_occurrences_with_remaining_scope": 10128,
+  "source_review_selector_input": {
+    "bytes": 2369,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/independent-physical-selector-readback-7ZF8qEmJ/selectors.json",
+    "sha256": "a492d36503d4a3664554c00bfc5b74165dd98fd4f1e5f9bd8f3a538a4edf9e00"
+  },
+  "source_understanding_reviewed": false,
+  "unique_current_tests": 92
+}

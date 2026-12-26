@@ -1,0 +1,10 @@
+name = "legal_calendar"
+version = "0.1.0"
+
+[[lean_lib]]
+name = "legal"
+roots = ["LegalCalendar"]
+
+[[lean_lib]]
+name = "checked_policy"
+roots = ["CheckedPolicy"]

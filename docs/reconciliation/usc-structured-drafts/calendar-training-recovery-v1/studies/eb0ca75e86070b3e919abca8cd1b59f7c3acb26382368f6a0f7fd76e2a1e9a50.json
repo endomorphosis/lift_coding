@@ -1,0 +1,209 @@
+{
+  "additional_en_dash_occurrences": 4177,
+  "admitted": false,
+  "archive_example_invocation": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 364,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-source.stdout",
+      "sha256": "b186466a15374aa81c63a20d48c331a50c233b2df76a0fa428fddf95ddc72910"
+    },
+    "summary": {
+      "physical_source_manifest": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/actual-literal-section-742j-en-dash-2/physical-source-inputs.json",
+      "preparation_manifest_cid": "baguqeeraopxwyoh2wq7jry76tj2zadtyqk535fsjnxtnz7vdqg6jey5mdncq",
+      "release_point": "us/pl/119/102",
+      "source_review_requests": 2
+    },
+    "terminal": {
+      "bytes": 1667,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-source.time-and-stderr",
+      "sha256": "984476a81821bbf097ff3c63da5271377dc19591f0b3be069c2df80ae357d871"
+    }
+  },
+  "commit": "8eec4f614ad05826da932e3f00f4dcd86c43c70e",
+  "commit_reconciliation": {
+    "bytes": 1558,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/local-commit-after-sparse-object-reconciliation.json",
+    "sha256": "8cf017edc87aef51205dcd34eace5a9b3f3520266bd44e47bb1918a8bb98566a"
+  },
+  "disjoint_pending_source_review_requests": 21766,
+  "disjoint_prepared_paired_spans": 49217,
+  "disjoint_prepared_sources_in_two_prefixes_and_sample": 5890,
+  "formalized": false,
+  "full_lean_conversion_complete": false,
+  "full_plan": {
+    "bytes": 38414326,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-release-plan/batch-plan.json",
+    "sha256": "b7102dc92f83d1fad57f25582bab976fb8d780b814a0759d2b47d32b3e7a6ced"
+  },
+  "full_planning_report": {
+    "bytes": 3203972,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-release-plan/planning-report.json",
+    "sha256": "b0415e4d80ccc6947e0ce039914a334eb9bea2a75061553b9b1b84ad1fde1beb"
+  },
+  "independent_all_plan_readback": {
+    "bytes": 13251,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-plan-independent-3EXx5w2s/CLOSED-literal-OLRC-plan-complete-anchor-comparison.json",
+    "sha256": "6fcde1b1a7496dfd23b0cea5f633bb0496f3c4bc853853504ba8e1fb4093c9af"
+  },
+  "inventory_and_coordinates": {
+    "junit": {
+      "bytes": 20494,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/final-literal-plan-owner.junit.xml",
+      "sha256": "120e14091fe06c0bbf5629d204c6772840ac6edf3d86c14dada0f6863696ec6d"
+    },
+    "log": {
+      "bytes": 1411,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/final-literal-plan-owner.log",
+      "sha256": "614329a1a381334f25781cc40e2e0465923415fac52b0f857255195f715067f1"
+    },
+    "passed": 104
+  },
+  "legal_review_completed": false,
+  "new_literals_only_plan": {
+    "bytes": 3346858,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/new-literal-occurrences-only.batch-plan.json",
+    "sha256": "6716d38fb10c8b99bc15babf3f11df5482127a8388d4fd61fef055eca7691693"
+  },
+  "new_literals_only_plan_report": {
+    "bytes": 929,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/new-literal-occurrences-only.report.json",
+    "sha256": "b0826cfabf268f44e7fbb8a5dbc8834d9ae0b14f34542cfcb0f52ae520cb2539"
+  },
+  "new_plan_invocation": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 1037,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-plan.stdout",
+      "sha256": "e354e5f9efd6db6ae467f7f264b07fe07c441d195e5050645fee269f87e70534"
+    },
+    "summary": {
+      "archive": {
+        "bytes": 108610077,
+        "sha256": "55c8d19543c4a972a33e33532b592ac3984c83fdcb04de9f5a64ef1f8483d300"
+      },
+      "batch_count": 5681,
+      "batch_plan": {
+        "bytes": 38414326,
+        "sha256": "b7102dc92f83d1fad57f25582bab976fb8d780b814a0759d2b47d32b3e7a6ced"
+      },
+      "inventory": {
+        "bytes": 187051963,
+        "sha256": "44a580a83ca0dff4ef43d4fe264682a28615a249b638adf87c05023e004e5097"
+      },
+      "legal_admission": false,
+      "main_sections": 60444,
+      "physical_span_count_profile": {
+        "coordinate_profile": "source_regions_sentence_inventory/v1",
+        "producer_sha256": {
+          "constitution_inventory": "8e6222dd04dc6fdca39c083979d9c05ada8fc075f61d99266dccc18ed7a4a884",
+          "uscode_ingest": "ae2a5e7eb802b23392c28ab3048e0e45cef5e15bc6968881cd5a5c4dc89cfea2"
+        }
+      },
+      "planned_clipped_spans": 421761,
+      "planned_full_sentences": 3080501,
+      "planned_sections": 50181,
+      "planned_selectors": 183109,
+      "preparation_limits_require_replay": true,
+      "release_point": "us/pl/119/102",
+      "schema": "legal-olrc-uslm-source-review-planning-report/v1",
+      "structurally_complete_sections": 50316,
+      "unplanned_sections": 10263
+    },
+    "terminal": {
+      "bytes": 1364,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-plan.time-and-stderr",
+      "sha256": "33bc111d77e12582f7970b4955b113a380ba757841c2cae4bce1ab836b07a4fb"
+    }
+  },
+  "planned_occurrences": 50181,
+  "previous_proof_policy_qualification": {
+    "bytes": 7016,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/native-local-proof-rejection-policy-VXcGcfz3/CLOSED-native-local-rejection-proof-policy.json",
+    "sha256": "37e5e8b0d46c8e68c17188388e6c70b04f83502fa6c13c31bbb558759fe1e532"
+  },
+  "prior_measured_prefix_640_readback": {
+    "bytes": 193330,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/completed-measured-release-prefix-640-verification.json",
+    "sha256": "73b6c2f5b94aac6c3efa30a74650e24372bdbc4f801ffde598c18d6ece8a9ead"
+  },
+  "prior_measured_prefix_invocation": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 356,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-prepare-prefix-advance-640.stdout",
+      "sha256": "f2a9f4a7aa27522a706a5d4576e11abe80b4d92af83d1cb8414b05b935738925"
+    },
+    "summary": {
+      "completed_batches": 640,
+      "legal_admission": false,
+      "plan_sha256": "ad00daa6051c20243747a4666b49b1b32ed6dfe79775f08204882ab78ccda06e",
+      "planned_batches": 5186,
+      "release_point": "us/pl/119/102",
+      "reused_batches": 256,
+      "run_complete": false,
+      "schema": "legal-olrc-uslm-source-review-batch-state/v1",
+      "source_review_requests": 21194,
+      "written_batches": 384
+    },
+    "terminal": {
+      "bytes": 1684,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-measured-span-plan-DW2bZjjP/measured-prepare-prefix-advance-640.time-and-stderr",
+      "sha256": "946d025e9281f70dddfe0cb29e769a36663da2308c0cdc0232b0c2d66b191fb9"
+    }
+  },
+  "prior_prefix_640_completion_receipts_rechecked": true,
+  "prior_producer_worktree": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets",
+  "release_point": "us/pl/119/102",
+  "schema": "local-official-uslm-literal-section-identity-qualification/v1",
+  "signed_v4": {
+    "junit": {
+      "bytes": 1630,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/signed-v4-dash.junit.xml",
+      "sha256": "e2bc41294760f3e86e3e58c2373a931f4ec760a41ae41db2fb1e6a873aef9495"
+    },
+    "log": {
+      "bytes": 1191,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/signed-v4-dash.log",
+      "sha256": "4e3eaef1435928965a01cb4a565c13be532416d8911bc722ab9e29f76a4e815d"
+    },
+    "passed": 8
+  },
+  "signed_v4_baseline": {
+    "bytes": 1637,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-exact-en-dash-test-ejYBeAEa/CLOSED-signed-exact-en-dash-test-baseline.json",
+    "sha256": "50ea108e9dcef4175972ce9a39e1b8dca111a00165c22bf9c0cfd44cdc638d0b"
+  },
+  "supplement_and_sample_readback": {
+    "bytes": 16115,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/verified-literal-supplement-prefix-and-sample.json",
+    "sha256": "1c3c7756b51feacaf7bccc004d6fa950a852053e1c29b013be347033c9cd59c8"
+  },
+  "supplement_invocation": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 349,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-supplement.stdout",
+      "sha256": "5effb66fd1e4c0a43d4c76edf7988438be7564ffa50924323d6a373046c18aec"
+    },
+    "summary": {
+      "completed_batches": 48,
+      "legal_admission": false,
+      "plan_sha256": "6716d38fb10c8b99bc15babf3f11df5482127a8388d4fd61fef055eca7691693",
+      "planned_batches": 867,
+      "release_point": "us/pl/119/102",
+      "reused_batches": 0,
+      "run_complete": false,
+      "schema": "legal-olrc-uslm-source-review-batch-state/v1",
+      "source_review_requests": 570,
+      "written_batches": 48
+    },
+    "terminal": {
+      "bytes": 1687,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/literal-supplement.time-and-stderr",
+      "sha256": "e89aba5d1bab6d239c6d519c81821ac79f4d3670a28d996344f13b7123559daa"
+    }
+  },
+  "unplanned_occurrences": 10263,
+  "worktree": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/olrc-literal-identities-integration-JKuAC8i6/datasets"
+}

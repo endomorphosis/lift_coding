@@ -1,0 +1,279 @@
+{
+  "accepted_training_targets": 0,
+  "budget_per_task": 1,
+  "compiled_premise_replay_sha256": "1a24b91a051ec20b7c328388491832eecd7f748d0036758c99272f30703325e1",
+  "independently_reopened_receipts": {
+    "quoted-surface-blind-01.direct.json": "81771a905022da9457d21243d3a6781d40999c8ec46590674c2047973733612a",
+    "quoted-surface-blind-01.explicit.json": "c150d4d8513e3db9f7d88cae5d7ac92ec6ab02182dab12a612f13c39ddd2bd40",
+    "quoted-surface-blind-01.wrong.json": "8c74d733604429ad2d1c0526bf8cf2e7af0747723465fb88d5db6d8fa7daa5bb",
+    "quoted-surface-blind-02.direct.json": "b05fa9e9143e465a82e998585e8e504175cac4d6eaec5eaa134a5ab036a8c44d",
+    "quoted-surface-blind-02.explicit.json": "854891ade8158542b58a7f5d3dc6f841bd03f91d20d033761cb83db57be2aa01",
+    "quoted-surface-blind-02.wrong.json": "178f789f62c018620997dd9dacf0d55cc73fa1636aeb1ca4fd026aa0948287fb",
+    "quoted-surface-blind-03.direct.json": "f3eabcfdcb5fbe50caa70bb51d35e2ec71ba81b744143d6a4e935efeedd4a6e9",
+    "quoted-surface-blind-03.explicit.json": "70a9fe58b5852ad43dd7824af9ef2a2fb5b5de0f8bb31fbb411bb5efd1754753",
+    "quoted-surface-blind-03.wrong.json": "37a2bb7d962619ddce5717245ae4c8fd850f4bdabe068cd723b02e45a451ea46",
+    "quoted-surface-blind-04.direct.json": "a0c319f221ca24f1043e3bc5cefc08da5da54937b5fe8ab97dddef0639b96b23",
+    "quoted-surface-blind-04.explicit.json": "155c26af4d13576c5931ba05cd1e616877662bf7af586afa31b674ba9d80db2b",
+    "quoted-surface-blind-04.wrong.json": "b08603faafe270f694dbb2cb1291b17854cdb5a37fbac4cf016e8852cfe83491",
+    "quoted-surface-blind-05.direct.json": "52ad96ae413b25df0da4d7581d3430b68a89009d4ec41e8aefa81bc7e0139da8",
+    "quoted-surface-blind-05.explicit.json": "89a13ae21a57b8da564f48bf27af10c16716786b9b5d51404ed70cb12ef120ad",
+    "quoted-surface-blind-05.wrong.json": "fa2c0e36883ca003099b8a7fe5430fb76c3d7520ba5895f7ef0d32e67466d3cb",
+    "quoted-surface-blind-06.direct.json": "d9d4cb1372d03ac2adf78cb63a2cf7888bdd342bd73bff214b5d5f1a34579708",
+    "quoted-surface-blind-06.explicit.json": "44e5fa62123c0ba4c0eb528edcdef87b96cb949bdc297cb7679e8be886ddf3e1",
+    "quoted-surface-blind-06.wrong.json": "71fd4cdb050f935c60cf30ff8dc9a527b00d69ab0c381ae1839ef977391b72f7",
+    "quoted-surface-blind-07.direct.json": "9ef6e40f73bdaad2d58b2e5119d4a1c645fd8ddf73cad69c90d9e9b3a2179925",
+    "quoted-surface-blind-07.explicit.json": "39f8cdf96dee052da118d2611bc76718d03604e86c0b5e1a1758d87f17a4b76e",
+    "quoted-surface-blind-07.wrong.json": "dc6a32c4c745384b48cd62c73c8ce7e3b68f3058e747ba4000b0c82291c8b9f4",
+    "quoted-surface-blind-08.direct.json": "721ef13a9c3e8923533e0cdf5114f6dbe9233bffd47f8b0b80376fe93d02bc57",
+    "quoted-surface-blind-08.explicit.json": "7e85512d25e3d2fa7529179822fbb39d8074b2d1d7f70523e5c3d5dc6e6d4ab4",
+    "quoted-surface-blind-08.wrong.json": "e93950ab1a3f38b745715ff422e21938dd7a4dc6b2e21191ed1cc349d8e5ca24"
+  },
+  "native_invocations": 0,
+  "original_proof_receipt_summary_sha256": "e7f91a20468cc23e30818b5ec2abd43edc5b5f03b65f485fe5833fa79d319bbb",
+  "proof_plan_sha256": "e786ff51fc2a134b25e82f123b4a5f7798ddd6381962e0f683a2bdf83747bfd6",
+  "rankings_sha256": "28665e6297543c9e3a9496e1427f552382ec2431e5d641cf1216fc127bd2c075",
+  "results": {
+    "caller": {
+      "accepted": 8,
+      "mean_proof_bytes_on_accepted": 314.375,
+      "strategy_choices": {
+        "explicit": 8
+      },
+      "total_tasks": 8,
+      "uses_check_outcomes_to_choose": false
+    },
+    "fitted": {
+      "accepted": 8,
+      "mean_proof_bytes_on_accepted": 131.0,
+      "strategy_choices": {
+        "direct": 8
+      },
+      "total_tasks": 8,
+      "uses_check_outcomes_to_choose": false
+    },
+    "shortest_proposed": {
+      "accepted": 8,
+      "mean_proof_bytes_on_accepted": 131.0,
+      "strategy_choices": {
+        "direct": 8
+      },
+      "total_tasks": 8,
+      "uses_check_outcomes_to_choose": false
+    },
+    "shortest_verified_oracle": {
+      "accepted": 8,
+      "mean_proof_bytes_on_accepted": 131.0,
+      "strategy_choices": {
+        "direct": 8
+      },
+      "total_tasks": 8,
+      "uses_check_outcomes_to_choose": true
+    }
+  },
+  "retrospective": true,
+  "rows": [
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 264,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-01"
+    },
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 363,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-02"
+    },
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 308,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-03"
+    },
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 323,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-04"
+    },
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 285,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-05"
+    },
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 341,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-06"
+    },
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 286,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 123,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-07"
+    },
+    {
+      "comparisons": {
+        "caller": {
+          "accepted": true,
+          "bytes": 345,
+          "strategy": "explicit"
+        },
+        "fitted": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_proposed": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        },
+        "shortest_verified_oracle": {
+          "accepted": true,
+          "bytes": 139,
+          "strategy": "direct"
+        }
+      },
+      "task_id": "quoted-surface-blind-08"
+    }
+  ],
+  "schema": "retained-compiled-proof-ranking-comparison/v1",
+  "statutory_admission": false,
+  "weight_updates": 0
+}

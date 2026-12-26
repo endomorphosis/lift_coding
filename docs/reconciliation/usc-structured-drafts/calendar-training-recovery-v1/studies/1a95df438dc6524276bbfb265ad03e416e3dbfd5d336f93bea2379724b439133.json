@@ -1,0 +1,86 @@
+{
+  "changed_heldout_choices": 0,
+  "checked_alternatives": 121,
+  "fresh_generalization_established": false,
+  "legal_admission": false,
+  "local_optimizer_steps_per_arm": 96,
+  "new_kernel_calls": 0,
+  "no_preserved_checkpoint_overwritten": true,
+  "recent_fit": {
+    "bytes": 2272,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/action-object-boundary-train-slice-n4lg9u_2/actual-checked-contrast-training/CLOSED-actual-train-only-contrast-fit.json",
+    "sha256": "ff44dc3f1732ca5ced88809acb685b4ccf6f405af3760982432ea78abcee0ab8"
+  },
+  "retrospective": {
+    "previous_transfer": {
+      "carried_prior_exact_count": {
+        "checked_reward": 11,
+        "supervised": 11
+      },
+      "prior_compiled_score": {
+        "bytes": 16893,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/paired-checked-role-ranker-transfer-vd6ypy3I/CLOSED-checked-role-transfer.json",
+        "sha256": "869c55cddcdd9638beaa51ad7070465b71a73bd6409d0b1b65b540eb9c23bcea"
+      },
+      "same_prior_verification_reused": true,
+      "same_selections_for_both_refits": true,
+      "sources": 12
+    },
+    "retention": {
+      "carried_prior_exact_count": {
+        "checked_reward": 7,
+        "supervised": 7
+      },
+      "prior_compiled_score": {
+        "bytes": 16773,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/paired-checked-role-ranker-retention-y9UfHXTl/CLOSED-checked-role-retention.json",
+        "sha256": "7046fe7c98b1429f56b852fd7c400f069f2e41b6c50c6dd000736e5317427ead"
+      },
+      "same_prior_verification_reused": true,
+      "same_selections_for_both_refits": true,
+      "sources": 12
+    }
+  },
+  "sealed_retrospective_choices": {
+    "bytes": 21749,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/action-object-boundary-train-slice-n4lg9u_2/actual-checked-contrast-training/FROZEN-retrospective-contrast-fit-choices.json",
+    "sha256": "1b332f25d6f27ab25feb6287cc169851b92164a3314ff5621ebd60c28cb850ab"
+  },
+  "train_objectives": {
+    "expected_checked_reward": {
+      "after": {
+        "denominator": 25,
+        "first_choice_exact": 25,
+        "mean_exact_probability": 0.9385174543741158
+      },
+      "before": {
+        "denominator": 25,
+        "first_choice_exact": 25,
+        "mean_exact_probability": 0.9319525401513133
+      },
+      "learned_weights": [
+        -0.16196180621384657,
+        -1.1624508867446295,
+        0.0
+      ]
+    },
+    "supervised": {
+      "after": {
+        "denominator": 25,
+        "first_choice_exact": 25,
+        "mean_exact_probability": 0.9385814668905134
+      },
+      "before": {
+        "denominator": 25,
+        "first_choice_exact": 25,
+        "mean_exact_probability": 0.9319525401513133
+      },
+      "learned_weights": [
+        -0.16239279942168366,
+        -1.183699094223772,
+        0.0
+      ]
+    }
+  },
+  "training_rows": 25
+}

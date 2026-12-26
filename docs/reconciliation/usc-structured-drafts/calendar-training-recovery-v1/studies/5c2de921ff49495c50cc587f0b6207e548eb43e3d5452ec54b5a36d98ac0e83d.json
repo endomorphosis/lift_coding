@@ -1,0 +1,387 @@
+{
+  "actual_independent_scoring": {
+    "bytes": 43047,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/actual-reranker-independent-and-retention-score.json",
+    "sha256": "b730780d865e327072061c9d4a2e13fc23f15c2443205e6332c2e5981f5ff327"
+  },
+  "candidate_generator_updated": false,
+  "chosen_before_test_references": {
+    "bytes": 23462,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/test-decisions-frozen-before-reference.json",
+    "sha256": "b10201cfb29eaf724662b1de975000a9eda008833a12eb3fc6a59cb4fe0d0d29"
+  },
+  "completed_training": {
+    "arms": {
+      "expected_checked_reward": {
+        "adam": {
+          "exp_avg": [
+            -0.03497725704420261,
+            0.00016178296711382288,
+            7.893534283173644e-05,
+            -0.02057616625244387,
+            -0.011202994748545856,
+            -0.0001452776967752637,
+            0.0,
+            0.0,
+            -0.0015478367005703991,
+            -0.003548136151154986,
+            3.828436497185523e-05,
+            0.0,
+            0.0
+          ],
+          "exp_avg_sq": [
+            0.00042718807124373395,
+            6.202280798672894e-08,
+            2.8058637561993963e-07,
+            0.00011362669984214008,
+            4.537414252339067e-05,
+            1.5310892692592485e-07,
+            0.0,
+            0.0,
+            1.905048382156518e-05,
+            1.676155395911271e-05,
+            6.906724641016623e-07,
+            0.0,
+            0.0
+          ],
+          "step": 96
+        },
+        "end": {
+          "denominator": 41,
+          "first_choice_exact": 40,
+          "mean_exact_probability": 0.8557533525854901
+        },
+        "residual": [
+          2.2607816385005686,
+          1.2004887441855625,
+          1.4516498650372713,
+          2.4244610393238855,
+          2.2507714882598644,
+          -1.198136012252812,
+          0.0,
+          0.0,
+          1.701632714201052,
+          1.8539434932067427,
+          -1.3703433175902668,
+          0.0,
+          0.0
+        ],
+        "residual_l2": 5.408290753841501,
+        "start": {
+          "denominator": 41,
+          "first_choice_exact": 33,
+          "mean_exact_probability": 0.4889254192167166
+        },
+        "weights": [
+          3.2607816385005686,
+          1.2004887441855625,
+          1.4516498650372713,
+          2.4244610393238855,
+          2.2507714882598644,
+          -1.198136012252812,
+          0.0,
+          0.0,
+          1.701632714201052,
+          1.8539434932067427,
+          -1.3703433175902668,
+          0.0,
+          0.0
+        ]
+      },
+      "supervised": {
+        "adam": {
+          "exp_avg": [
+            -0.0458643800940311,
+            8.690470321948776e-05,
+            -0.00073411469675166,
+            -0.03554502950510165,
+            -0.018280110624777118,
+            -5.439672550249384e-05,
+            0.0,
+            0.0,
+            0.0011485617280945167,
+            -0.008684615414664604,
+            0.0012384979880525162,
+            0.0,
+            0.0
+          ],
+          "exp_avg_sq": [
+            0.0009634769450997945,
+            2.443322566965595e-07,
+            2.00675779917294e-06,
+            0.0004210918503917954,
+            0.00014193412242117208,
+            4.5008835593194386e-07,
+            0.0,
+            0.0,
+            8.740965292332301e-05,
+            8.906743332217413e-05,
+            5.595174434323388e-06,
+            0.0,
+            0.0
+          ],
+          "step": 96
+        },
+        "end": {
+          "denominator": 41,
+          "first_choice_exact": 40,
+          "mean_exact_probability": 0.8400024251111184
+        },
+        "residual": [
+          2.075284860245552,
+          1.3124013955881213,
+          1.472282483324141,
+          2.2058386451679115,
+          2.0908123583915397,
+          -1.2310415674957842,
+          0.0,
+          0.0,
+          1.210894236782624,
+          1.6313272015065814,
+          -1.3813856850623676,
+          0.0,
+          0.0
+        ],
+        "residual_l2": 4.998522169039017,
+        "start": {
+          "denominator": 41,
+          "first_choice_exact": 33,
+          "mean_exact_probability": 0.4889254192167166
+        },
+        "weights": [
+          3.075284860245552,
+          1.3124013955881213,
+          1.472282483324141,
+          2.2058386451679115,
+          2.0908123583915397,
+          -1.2310415674957842,
+          0.0,
+          0.0,
+          1.210894236782624,
+          1.6313272015065814,
+          -1.3813856850623676,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "attempted_rows": 108,
+    "decoder_loaded": false,
+    "features": [
+      "base_score",
+      "actor_modal_gap",
+      "modal_action_gap",
+      "action_object_gap",
+      "object_tail_gap",
+      "actor_after_modal",
+      "action_before_modal",
+      "object_before_action",
+      "action_tokens",
+      "particle_in_action",
+      "particle_in_object_head",
+      "blank_object",
+      "object_after_qualifier"
+    ],
+    "fictional_training_only": true,
+    "informative_rows": 41,
+    "input_sha256": "75138816bdc0c4ab4f545ab3641c9c255c52bcff3347bd04318d5554bf52617b",
+    "optimizer": "Adam",
+    "parent_checkpoint_sha256": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "rows_with_eligible": 57,
+    "rows_with_positive": 52,
+    "status": "trained",
+    "test_access": false,
+    "torch_threads": 1,
+    "torch_version": "2.13.0+cu130"
+  },
+  "document_denominators": {
+    "fresh": 30,
+    "retention": 24
+  },
+  "first_fit_missing_torch": {
+    "bytes": 2921,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/fit-execution/terminal.json",
+    "sha256": "c01b819d77154b21a963e0a4a7c16722cc80986022b4a11fe1b84390e0778486"
+  },
+  "fit_before_TEST_selection": {
+    "bytes": 979,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/fitted-before-test.json",
+    "sha256": "770cdecf02c5e0bf41cb2d4e6cdbfb0b63e4f5a2607d5e5eb60917b4c1a23fe3"
+  },
+  "fit_device": "CPU parameters and tensors, one Torch thread, no CUDA visibility; PyTorch auto device probe warning retained in terminal.",
+  "fit_elapsed_seconds": 1.6881256320048124,
+  "fit_input": {
+    "bytes": 41151,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/checked-fit-inputs.json",
+    "sha256": "75138816bdc0c4ab4f545ab3641c9c255c52bcff3347bd04318d5554bf52617b"
+  },
+  "fit_telemetry": {
+    "bytes": 7985,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/fit-execution-with-user-site/terminal.json",
+    "sha256": "149d2c2881fe8164f8ba4827d51eed49b766a70adeb9d10138824de0194ecdf5"
+  },
+  "fit_worker": {
+    "bytes": 5006,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/fit_worker.py",
+    "sha256": "936f63142f37f83417de536b9101301f6215d2da5b5d30ceadc682da73e34c29"
+  },
+  "fresh_action_matches_by_training_overlap": {
+    "expected_checked_reward": {
+      "not_seen_in_fit": [
+        "copy down"
+      ],
+      "seen_in_fit": [
+        "set aside"
+      ]
+    },
+    "first_checked": {
+      "not_seen_in_fit": [],
+      "seen_in_fit": []
+    },
+    "slot_rule": {
+      "not_seen_in_fit": [
+        "copy down"
+      ],
+      "seen_in_fit": []
+    },
+    "supervised": {
+      "not_seen_in_fit": [
+        "copy down"
+      ],
+      "seen_in_fit": [
+        "set aside"
+      ]
+    }
+  },
+  "learned_inverse": false,
+  "manifest_key_setup_failure": {
+    "bytes": 804,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/plan-reference-key-red.log",
+    "sha256": "7651caec22c06483267d53318b87f512674ffdea65e938f0885184d590c0fff8"
+  },
+  "native_capture_and_artifact_evidence": {
+    "fresh-test": {
+      "actual_source_forwards": 60,
+      "artifact_receipts": {
+        "bytes": 8254,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/fresh-test/built-before-reference.json",
+        "sha256": "0996ae22f5f59a41b87fbfba1bdf6bfd5bd81e95c225490c140783ee08c818bd"
+      },
+      "compiled_candidates": 55,
+      "inference_elapsed_seconds": 2.85568365897052,
+      "inference_terminal": {
+        "bytes": 355363,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/fresh-test/capture/terminal.json",
+        "sha256": "70d2ec1553c4b156b06b2f21462f535c9dec30d135c98ccc0e23dcd22f679431"
+      },
+      "native_batches": 8,
+      "operator_version": {
+        "bytes": 29413,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/roster_experiment.py",
+        "sha256": "e4d6a551a34dbfc8c23200f0e2d40cbb24417372b26a25796cf5a6a31a3a14c2"
+      }
+    },
+    "natural-train": {
+      "actual_source_forwards": 96,
+      "artifact_receipts": {
+        "bytes": 10793,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/natural-train/built-before-reference.json",
+        "sha256": "ba4bfff8c741c3a5184c75421bb4cd8099b2eb5025993df461ad428a4b222396"
+      },
+      "compiled_candidates": 76,
+      "inference_elapsed_seconds": 3.135860837996006,
+      "inference_terminal": {
+        "bytes": 587366,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/natural-train/capture/terminal.json",
+        "sha256": "3a2d6551acb153786379da00d1f8e9067caa0e156b420efec71b1fe8b800aa12"
+      },
+      "native_batches": 10,
+      "operator_version": {
+        "bytes": 28382,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/roster_experiment.before-user-site-fit-recovery.py.DATA",
+        "sha256": "7cfb2a6093d07dcf3ba861d1239446d1550ef03c9c4cde136f44b5410acf6283"
+      }
+    },
+    "phrase-train": {
+      "actual_source_forwards": 120,
+      "artifact_receipts": {
+        "bytes": 11173,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/phrase-train/built-before-reference.json",
+        "sha256": "9c1b5992337c30eb83aada5172ecf690f750bc28f7251e5e714e5e3adaa84359"
+      },
+      "compiled_candidates": 74,
+      "inference_elapsed_seconds": 2.8364484990015626,
+      "inference_terminal": {
+        "bytes": 728052,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/phrase-train/capture/terminal.json",
+        "sha256": "897b20af2e95c8dec57a09b3e1c6eb18a60ae55cb1e55a3ec57de60bb6d422f7"
+      },
+      "native_batches": 11,
+      "operator_version": {
+        "bytes": 28382,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/roster_experiment.before-user-site-fit-recovery.py.DATA",
+        "sha256": "7cfb2a6093d07dcf3ba861d1239446d1550ef03c9c4cde136f44b5410acf6283"
+      }
+    },
+    "retention": {
+      "actual_source_forwards": 48,
+      "artifact_receipts": {
+        "bytes": 4373,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/retention/built-before-reference.json",
+        "sha256": "486a4a538bf9dcf284a967c6b4cffc0d3134806fca39c4a9a9497c491794448b"
+      },
+      "compiled_candidates": 29,
+      "inference_elapsed_seconds": 2.907575811026618,
+      "inference_terminal": {
+        "bytes": 288681,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/retention/capture/terminal.json",
+        "sha256": "de72bb5a64ea48683597a3e33da023212cf4d333905778dc5d9c391a4168bac3"
+      },
+      "native_batches": 4,
+      "operator_version": {
+        "bytes": 29413,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/roster_experiment.py",
+        "sha256": "e4d6a551a34dbfc8c23200f0e2d40cbb24417372b26a25796cf5a6a31a3a14c2"
+      }
+    }
+  },
+  "planned_and_train_capture_operator": {
+    "bytes": 28382,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/roster_experiment.before-user-site-fit-recovery.py.DATA",
+    "sha256": "7cfb2a6093d07dcf3ba861d1239446d1550ef03c9c4cde136f44b5410acf6283"
+  },
+  "posthoc_diagnostics": {
+    "bytes": 6806,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/posthoc-fixed-head-coverage-diagnostics.json",
+    "sha256": "509700d960f93f39070ba2d067ce9d7bc24a6006e440f67a0081ec144bedf724"
+  },
+  "preregistered_plan": {
+    "bytes": 5325,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/experiment-plan-before-fit.json",
+    "sha256": "4e505785dbf4a7f79287e6ae1f42853c7426699e98dfca20069f5b1c0af6a892"
+  },
+  "promoted": false,
+  "proof_length_experiment": false,
+  "recovery_operator": {
+    "bytes": 29413,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-roster-local-reranker-MCySrYf4/roster_experiment.py",
+    "sha256": "e4d6a551a34dbfc8c23200f0e2d40cbb24417372b26a25796cf5a6a31a3a14c2"
+  },
+  "recovery_scope": "Added existing Python user site for admitted fit, resume from identical checked ledger after confirmed import failure, and require frozen candidate ID/source/IR digest joins before reading target evidence.",
+  "statutory_admission": false,
+  "training_panels": {
+    "natural-train": {
+      "all": 48,
+      "informative": 24,
+      "positive": 34,
+      "positive_phrasal": 0
+    },
+    "phrase-train": {
+      "all": 60,
+      "informative": 17,
+      "positive": 18,
+      "positive_phrasal": 8
+    }
+  },
+  "worktree_base_commit": "3970c0a1c2113031e8fbb0cb6d06450d01514882"
+}

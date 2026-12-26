@@ -1,0 +1,133 @@
+{
+  "evidence": {
+    "checker_witness_continuation_terminal": {
+      "bytes": 1109,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/checker-v02.time-and-stderr",
+      "sha256": "cc931cd0dfa6fd174fb807502ec3cf61ea655456b0122ef3ce107912d23cc4e0"
+    },
+    "frozen_predictions": {
+      "bytes": 126857,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/frozen-predictions.json",
+      "sha256": "0f9cf588e240d72ec0b4109e10fbe0d85271a22b29125cb60ca0dced499dca12"
+    },
+    "guarded_verifier_terminal": {
+      "bytes": 1013,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/verify.time-and-stderr",
+      "sha256": "7657661510a11bd8e8f6dee469d6cfec073013cc5063522936beece2cc13e102"
+    },
+    "independence_audit": {
+      "bytes": 12367,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-fictional-width-increase-blind-_ntlv229/source-panel-audit.json",
+      "sha256": "ef144f37f7ec11a1f67ea3233837437cb1284a9ff8fde961e71dbc63cdad809a"
+    },
+    "inference_terminal": {
+      "bytes": 949,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/infer.time-and-stderr",
+      "sha256": "6b49c3493d868ec722e1852432f393e86a1416a78fd1041b5417880d4a1388f6"
+    },
+    "initial_native_comparison_with_original_witness_refusal": {
+      "bytes": 259912,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/native-verification/comparison.json",
+      "sha256": "45507c2c7a97bad530b91906e9d31fab699275541006507692da308857ce1876"
+    },
+    "old_contract": {
+      "bytes": 7487,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/frozen-evaluation-protocol.json",
+      "sha256": "8ff98bf4ca1c05ed610ccb08832636e458f35f245474d9c756743f4c0b34df0f"
+    },
+    "one_repaired_witness": {
+      "bytes": 5383,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/one-checker-continuation/CLOSED-witness-only-width-evaluation.json",
+      "sha256": "8344523b00e929c700218f094834ddf7a545b642e56c8fdbbe2e5f05ae348b57"
+    },
+    "train_only_generated_native_feedback": {
+      "bytes": 1927,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/train-on-policy-native/CLOSED-width16-completed-TRAIN-proof-feedback.json",
+      "sha256": "0b5cd3e6c2180b57bed00cd5ed6a863e2971bafa657fc22940430257fff1b17a"
+    },
+    "training_feedback_terminal": {
+      "bytes": 886,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/train-feedback.time-and-stderr",
+      "sha256": "4024aff8dfe7d168cca89842d059e77a31f5843757da1890f23a7952f5613529"
+    },
+    "width16_training": {
+      "bytes": 8290,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-hidden-width16-train-mFsN7m02/CLOSED-matched-width16-train-only-checkpoint.json",
+      "sha256": "48288fe63f6c7503c5b4081501436b2a514aa7e43eb1b471f2f0621ec49b89a0"
+    }
+  },
+  "fresh_candidate_lean_checks": 34,
+  "fresh_goal_count": 8,
+  "model_promotion": false,
+  "new_training_labels_from_holdout": false,
+  "only_hidden_width_changed": true,
+  "qualified_checker_controls": 8,
+  "results": {
+    "free": {
+      "checked_feedback_width16": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "invalid_or_empty_token_roundtrip": 1,
+          "no_eos_within_cap": 7
+        },
+        "total": 8
+      },
+      "checked_feedback_width8": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 8
+        },
+        "total": 8
+      }
+    },
+    "ranked": {
+      "checked_feedback_width16": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 12.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      },
+      "checked_feedback_width8": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 12.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      },
+      "constructive_fixed": {
+        "accepted": 3,
+        "mean_accepted_proof_utf8_bytes": 113.0,
+        "status_counts": {
+          "error": 5,
+          "proved": 3
+        },
+        "total": 8
+      },
+      "fixed_tactics_first": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 42.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      },
+      "shortest_first": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 8
+        },
+        "total": 8
+      }
+    }
+  },
+  "scope": "supplied fictional Lean goals"
+}

@@ -1,0 +1,61 @@
+{
+  "by_panel": {
+    "mixed-train": {
+      "choices": 61,
+      "new_checked": 24,
+      "rows": 24
+    },
+    "natural-train": {
+      "choices": 179,
+      "new_checked": 38,
+      "rows": 48
+    },
+    "phrase-train": {
+      "choices": 180,
+      "new_checked": 51,
+      "rows": 60
+    }
+  },
+  "holdout_opened": false,
+  "informative_rows": 95,
+  "marked_reward_0": 4,
+  "marked_reward_1": 0,
+  "new_kernel_or_model_calls": 0,
+  "original_fit": {
+    "bytes": 4812,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/contextual-boundary-ranker-train-5mSOLHZm/same-owner-normal-affinity-fit/fit.json",
+    "sha256": "42767d8e58c260bda7ffc8f4e0b26aae7965b598dfaef02362c1440410cf3f4c"
+  },
+  "original_plan": {
+    "bytes": 3809,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/contextual-boundary-ranker-train-5mSOLHZm/TRAIN-only-feature-fit-plan.json",
+    "sha256": "6a7399c4d3f506a9a8231eca5e7dd0cee51cc680fca1b8723ce8e8741601f957"
+  },
+  "original_train": {
+    "bytes": 136453,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/contextual-boundary-ranker-train-5mSOLHZm/checked-contextual-train.json",
+    "sha256": "0a6a76d30c0ee888afe39046ce91baf34d499c310396e873492cd341303354d6"
+  },
+  "probe": {
+    "bytes": 2086,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/legal-capitalized-boundary-feature-M04ywKWv/capitalized_boundary_probe.py",
+    "sha256": "89ef2185efe038f4e587ee938e1c7a26731f94c645ed151e98eebf128504ca11"
+  },
+  "replayed_train": {
+    "bytes": 331219,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/legal-capitalized-boundary-feature-M04ywKWv/checked-one-coordinate-train.json",
+    "sha256": "1941bc54888de55ce7890995ac73e9a4034da64238a3cdad722190887f3c49d2"
+  },
+  "retained_preparation": {
+    "bytes": 4901001,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retained-role-roster-attribution-tAJ7aWNb/ranker-train/prepared-before-references.json",
+    "sha256": "4b1ae180a6eeef140b3ac3899303307209467e6e431b3f996dbcd21a64b3fb8a"
+  },
+  "unchanged_all_previous_coordinates_and_checked_labels": true,
+  "variable_signal_informative_rows": [
+    "ranktrain-norm-460d4edf34e9d567ffaac333",
+    "ranktrain-norm-eb003adafbdd3e133d972ce8",
+    "ranktrain-norm-1a0725511b4256db28ba5ee7",
+    "ranktrain-norm-e037ed4514004d17fcb0e668"
+  ]
+}

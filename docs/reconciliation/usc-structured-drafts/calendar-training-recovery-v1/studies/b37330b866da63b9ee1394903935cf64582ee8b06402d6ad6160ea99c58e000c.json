@@ -1,0 +1,750 @@
+{
+  "challenge_previously_scored_for_factored": true,
+  "challenge_source_sha256": "10582416190f6be4d6aa0ab68717fabf2a6a5ff78406d761dd136c3891519066",
+  "comparison_matches_total_token_exposure_or_parameter_count": false,
+  "flat_predictions_frozen_before_opening_prior_expected_frames": true,
+  "prior_factored_qualification": {
+    "bytes": 2615,
+    "sha256": "34d6da411d81be7646a853a6a3887ddd670b0efb18de6b241267b6081c13fdc5"
+  },
+  "prior_independent_frames_and_factual_native_comparison": {
+    "bytes": 18429,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/quoted-compositional-learning-A31m1gF6/factored/scored-factored-v01/CLOSED-quoted-compositional-learning.json",
+    "sha256": "3f347d83d8612f6a2b33846d0c032a64623049b450a851be5e2987afbab5c563"
+  },
+  "raw_flat_predictions": {
+    "bytes": 6655,
+    "sha256": "2d2a01f6d17635b490428873c2a0d20496704c1ae72489178afccfa4053e573d"
+  },
+  "results": {
+    "authored": {
+      "factored": {
+        "component_exposures": 1920,
+        "metrics": {
+          "eos": 8,
+          "exact_frames": 6,
+          "position_accuracy": {
+            "boundary": [
+              16,
+              16
+            ],
+            "cue": [
+              8,
+              8
+            ],
+            "predicate": [
+              24,
+              24
+            ],
+            "role": [
+              44,
+              48
+            ]
+          },
+          "predicate_and_role_pair_accuracy": [
+            22,
+            24
+          ],
+          "selected": 8
+        },
+        "parameter_count": 7143,
+        "previously_checked_matches": 6,
+        "rows": [
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-01",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "18e330ad629e87cb39446268834e7c0e1aad6c47b16af4047a6aefa50971d2cb"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-02",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "eef4f2a5e42cbde0867dee3a39f102c5db8dac496d9c5673fe875828b288e36c"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-03",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "54c51ce47a77f081802f6f63b0c7394b416717772414037a1a253ebd3a1d8eef"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-04",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              false
+            ],
+            "source_sha256": "86ebef1402f5c601a7f08ddbde4b65c3e3c203f8e239381354919e589d58226b"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-05",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "87ec719f07c2d4d01bfbdda4823ece10fe28080262953c76f3fd537a681cfc5f"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-06",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "4e64e6c66c793abef5e47b64933dd8edfff1389bdb7a329d0acec296a6f5885e"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-07",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              true,
+              true
+            ],
+            "source_sha256": "6eadb093ddf16e2161a4533b73739525de57dea0329ab37e94dd6abb768aa644"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-08",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "9b7a210774211694da404fd5335bc5d9c971d562cdddaec60749cfcfb4bfe650"
+          }
+        ],
+        "target_token_exposures": 6718,
+        "training_steps": 240
+      },
+      "flat": {
+        "checked_factored_request_matches": 0,
+        "full_case_exposures": 1920,
+        "metrics": {
+          "eos": 8,
+          "exact_frames": 0,
+          "position_accuracy": {
+            "boundary": [
+              16,
+              16
+            ],
+            "cue": [
+              4,
+              8
+            ],
+            "predicate": [
+              3,
+              24
+            ],
+            "role": [
+              20,
+              48
+            ]
+          },
+          "predicate_and_role_pair_accuracy": [
+            0,
+            24
+          ],
+          "selected": 8
+        },
+        "native_calls": 0,
+        "parameter_count": 8295,
+        "rows": [
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-01",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 0,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "18e330ad629e87cb39446268834e7c0e1aad6c47b16af4047a6aefa50971d2cb"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-02",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 0,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "eef4f2a5e42cbde0867dee3a39f102c5db8dac496d9c5673fe875828b288e36c"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-03",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 1,
+              "role": 0
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "54c51ce47a77f081802f6f63b0c7394b416717772414037a1a253ebd3a1d8eef"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-04",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 0,
+              "role": 2
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "86ebef1402f5c601a7f08ddbde4b65c3e3c203f8e239381354919e589d58226b"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-05",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 0,
+              "role": 2
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "87ec719f07c2d4d01bfbdda4823ece10fe28080262953c76f3fd537a681cfc5f"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-06",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 0,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "4e64e6c66c793abef5e47b64933dd8edfff1389bdb7a329d0acec296a6f5885e"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-07",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 1,
+              "role": 2
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "6eadb093ddf16e2161a4533b73739525de57dea0329ab37e94dd6abb768aa644"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-08",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 1,
+              "role": 0
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "9b7a210774211694da404fd5335bc5d9c971d562cdddaec60749cfcfb4bfe650"
+          }
+        ],
+        "target_token_exposures": 21120,
+        "training_steps": 240
+      }
+    },
+    "expanded": {
+      "factored": {
+        "component_exposures": 1920,
+        "metrics": {
+          "eos": 8,
+          "exact_frames": 8,
+          "position_accuracy": {
+            "boundary": [
+              16,
+              16
+            ],
+            "cue": [
+              8,
+              8
+            ],
+            "predicate": [
+              24,
+              24
+            ],
+            "role": [
+              48,
+              48
+            ]
+          },
+          "predicate_and_role_pair_accuracy": [
+            24,
+            24
+          ],
+          "selected": 8
+        },
+        "parameter_count": 7143,
+        "previously_checked_matches": 8,
+        "rows": [
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-01",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "18e330ad629e87cb39446268834e7c0e1aad6c47b16af4047a6aefa50971d2cb"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-02",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "eef4f2a5e42cbde0867dee3a39f102c5db8dac496d9c5673fe875828b288e36c"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-03",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "54c51ce47a77f081802f6f63b0c7394b416717772414037a1a253ebd3a1d8eef"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-04",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "86ebef1402f5c601a7f08ddbde4b65c3e3c203f8e239381354919e589d58226b"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-05",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "87ec719f07c2d4d01bfbdda4823ece10fe28080262953c76f3fd537a681cfc5f"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-06",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "4e64e6c66c793abef5e47b64933dd8edfff1389bdb7a329d0acec296a6f5885e"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-07",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "6eadb093ddf16e2161a4533b73739525de57dea0329ab37e94dd6abb768aa644"
+          },
+          {
+            "eos": true,
+            "exact_frame": true,
+            "id": "quoted-surface-blind-08",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 3,
+              "role": 6
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              true,
+              true
+            ],
+            "source_sha256": "9b7a210774211694da404fd5335bc5d9c971d562cdddaec60749cfcfb4bfe650"
+          }
+        ],
+        "target_token_exposures": 6762,
+        "training_steps": 240
+      },
+      "flat": {
+        "checked_factored_request_matches": 0,
+        "full_case_exposures": 1920,
+        "metrics": {
+          "eos": 8,
+          "exact_frames": 0,
+          "position_accuracy": {
+            "boundary": [
+              16,
+              16
+            ],
+            "cue": [
+              4,
+              8
+            ],
+            "predicate": [
+              4,
+              24
+            ],
+            "role": [
+              24,
+              48
+            ]
+          },
+          "predicate_and_role_pair_accuracy": [
+            4,
+            24
+          ],
+          "selected": 8
+        },
+        "native_calls": 0,
+        "parameter_count": 8295,
+        "rows": [
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-01",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 0,
+              "role": 2
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "18e330ad629e87cb39446268834e7c0e1aad6c47b16af4047a6aefa50971d2cb"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-02",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 0,
+              "role": 2
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "eef4f2a5e42cbde0867dee3a39f102c5db8dac496d9c5673fe875828b288e36c"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-03",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 0,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "54c51ce47a77f081802f6f63b0c7394b416717772414037a1a253ebd3a1d8eef"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-04",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 0,
+              "role": 2
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "86ebef1402f5c601a7f08ddbde4b65c3e3c203f8e239381354919e589d58226b"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-05",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 2,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              false,
+              true
+            ],
+            "source_sha256": "87ec719f07c2d4d01bfbdda4823ece10fe28080262953c76f3fd537a681cfc5f"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-06",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 0,
+              "role": 2
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              false,
+              false
+            ],
+            "source_sha256": "4e64e6c66c793abef5e47b64933dd8edfff1389bdb7a329d0acec296a6f5885e"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-07",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 0,
+              "predicate": 1,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              false,
+              true,
+              false
+            ],
+            "source_sha256": "6eadb093ddf16e2161a4533b73739525de57dea0329ab37e94dd6abb768aa644"
+          },
+          {
+            "eos": true,
+            "exact_frame": false,
+            "id": "quoted-surface-blind-08",
+            "length": 12,
+            "position_hits": {
+              "boundary": 2,
+              "cue": 1,
+              "predicate": 1,
+              "role": 4
+            },
+            "predicate_and_role_pair_hits": [
+              true,
+              false,
+              false
+            ],
+            "source_sha256": "9b7a210774211694da404fd5335bc5d9c971d562cdddaec60749cfcfb4bfe650"
+          }
+        ],
+        "target_token_exposures": 21120,
+        "training_steps": 240
+      }
+    }
+  },
+  "same_ordered_cases": true,
+  "schema": "private-frozen-flat-same-factored-panel-comparator/v1",
+  "statutory_admission": false
+}

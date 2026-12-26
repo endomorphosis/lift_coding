@@ -1,0 +1,1386 @@
+{
+  "fresh_accuracy_estimate": false,
+  "legal_admission": false,
+  "new_native_builds": 0,
+  "reference_used_only_to_attribute_after_freeze": true,
+  "rows": [
+    {
+      "chosen_rank": 1,
+      "exact_ir_ranks": [
+        2
+      ],
+      "expected": {
+        "rules": [
+          {
+            "action": "hand over",
+            "actor": "Selnori Thread Warden",
+            "conditions": [
+              "the seal is intact"
+            ],
+            "exceptions": [],
+            "modality": "O",
+            "object": "the blue spool",
+            "temporal": []
+          }
+        ]
+      },
+      "id": "fictional-flat-operand-holdout-2738d6edc02f0af94e9cd5e7",
+      "verified": [
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 1,
+          "source_model_score": 26.573694109916687
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 2,
+          "source_model_score": 25.930235624313354
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 3,
+          "source_model_score": 25.889967918395996
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 4,
+          "source_model_score": 25.659463763237
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 5,
+          "source_model_score": 25.498998522758484
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 6,
+          "source_model_score": 25.49018657207489
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 7,
+          "source_model_score": 25.246509432792664
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 8,
+          "source_model_score": 25.094114184379578
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 9,
+          "source_model_score": 25.06455409526825
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 10,
+          "source_model_score": 25.016005277633667
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 11,
+          "source_model_score": 24.97573757171631
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 12,
+          "source_model_score": 24.85554003715515
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 13,
+          "source_model_score": 24.846728086471558
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "the blue",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 14,
+          "source_model_score": 24.815272331237793
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 15,
+          "source_model_score": 24.8064603805542
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "O",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 16,
+          "source_model_score": 24.681596994400024
+        }
+      ]
+    },
+    {
+      "chosen_rank": 1,
+      "exact_ir_ranks": [
+        1
+      ],
+      "expected": {
+        "rules": [
+          {
+            "action": "hand over",
+            "actor": "Selnori Thread Warden",
+            "conditions": [
+              "the seal is intact"
+            ],
+            "exceptions": [],
+            "modality": "P",
+            "object": "the blue spool",
+            "temporal": []
+          }
+        ]
+      },
+      "id": "fictional-flat-operand-holdout-2322cec526fa6fd6045dd5a9",
+      "verified": [
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 1,
+          "source_model_score": 30.687949657440186
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 2,
+          "source_model_score": 29.917136669158936
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 3,
+          "source_model_score": 29.77181577682495
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 4,
+          "source_model_score": 29.647942543029785
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 5,
+          "source_model_score": 29.18751859664917
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 6,
+          "source_model_score": 28.903808116912842
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 7,
+          "source_model_score": 28.878709316253662
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 8,
+          "source_model_score": 28.877129554748535
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 9,
+          "source_model_score": 28.804710626602173
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 10,
+          "source_model_score": 28.73180866241455
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 11,
+          "source_model_score": 28.41670560836792
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 12,
+          "source_model_score": 28.271384716033936
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand",
+                "actor": "Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the blue spool",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 13,
+          "source_model_score": 28.14751148223877
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 14,
+          "source_model_score": 28.033897638320923
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "blue",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 15,
+          "source_model_score": 27.987674236297607
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "hand over",
+                "actor": "Selnori Thread Warden",
+                "conditions": [
+                  "the seal is intact"
+                ],
+                "exceptions": [],
+                "modality": "P",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 16,
+          "source_model_score": 27.780251026153564
+        }
+      ]
+    },
+    {
+      "chosen_rank": 1,
+      "exact_ir_ranks": [
+        2
+      ],
+      "expected": {
+        "rules": [
+          {
+            "action": "circulate",
+            "actor": "Myravel Reed Custodian",
+            "conditions": [],
+            "exceptions": [
+              "the ink is dry"
+            ],
+            "modality": "F",
+            "object": "the woven chart",
+            "temporal": []
+          }
+        ]
+      },
+      "id": "fictional-flat-operand-holdout-cb8bcdbb4103228ad5deb90e",
+      "verified": [
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 1,
+          "source_model_score": 44.5208158493042
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 2,
+          "source_model_score": 44.18241786956787
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 3,
+          "source_model_score": 43.43620586395264
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 4,
+          "source_model_score": 42.96227169036865
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 5,
+          "source_model_score": 42.623873710632324
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 6,
+          "source_model_score": 41.87766170501709
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 7,
+          "source_model_score": 39.93965458869934
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 8,
+          "source_model_score": 39.8155837059021
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 9,
+          "source_model_score": 39.47718572616577
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 10,
+          "source_model_score": 39.17264270782471
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 11,
+          "source_model_score": 38.73097372055054
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 12,
+          "source_model_score": 38.42643070220947
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 13,
+          "source_model_score": 38.381110429763794
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 14,
+          "source_model_score": 38.25703954696655
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate the",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 15,
+          "source_model_score": 38.2366669178009
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the ink is dry"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 16,
+          "source_model_score": 37.918641567230225
+        }
+      ]
+    },
+    {
+      "chosen_rank": 1,
+      "exact_ir_ranks": [
+        2
+      ],
+      "expected": {
+        "rules": [
+          {
+            "action": "circulate",
+            "actor": "Myravel Reed Custodian",
+            "conditions": [],
+            "exceptions": [
+              "the tray is empty"
+            ],
+            "modality": "F",
+            "object": "the woven chart",
+            "temporal": []
+          }
+        ]
+      },
+      "id": "fictional-flat-operand-holdout-699205ce3d7fad4e59ab0bc1",
+      "verified": [
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 1,
+          "source_model_score": 45.340707778930664
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 2,
+          "source_model_score": 45.126779556274414
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 3,
+          "source_model_score": 44.429229736328125
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 4,
+          "source_model_score": 44.13796806335449
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 5,
+          "source_model_score": 43.92403984069824
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 6,
+          "source_model_score": 43.22649002075195
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 7,
+          "source_model_score": 41.34373927116394
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 8,
+          "source_model_score": 40.5542631149292
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 9,
+          "source_model_score": 40.34033489227295
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 10,
+          "source_model_score": 40.14099955558777
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 11,
+          "source_model_score": 40.03279685974121
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate the",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 12,
+          "source_model_score": 39.70595622062683
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 13,
+          "source_model_score": 39.64278507232666
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 14,
+          "source_model_score": 39.351523637771606
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Myravel Reed Custodian",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "woven",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 15,
+          "source_model_score": 39.33524513244629
+        },
+        {
+          "canonical_ir": {
+            "rules": [
+              {
+                "action": "circulate",
+                "actor": "Reed",
+                "conditions": [],
+                "exceptions": [
+                  "the tray is empty"
+                ],
+                "modality": "F",
+                "object": "the woven chart",
+                "temporal": []
+              }
+            ]
+          },
+          "composed": true,
+          "rank": 16,
+          "source_model_score": 39.137595415115356
+        }
+      ]
+    }
+  ],
+  "static_checked_composition_replay": true,
+  "training_updates": 0
+}

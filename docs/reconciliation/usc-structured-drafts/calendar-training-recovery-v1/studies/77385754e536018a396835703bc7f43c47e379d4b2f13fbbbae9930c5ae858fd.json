@@ -1,0 +1,224 @@
+{
+  "all_owned_native_cleanup_confirmed": true,
+  "approved_checker_controls": 10,
+  "checker_continuation": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 1007,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/verify-continuation.stdout",
+      "sha256": "7a4cc3d3dcb0efbf1382888e5fcf0e4103e0ceff25f093bb0a2fc5cec3cc29a7"
+    },
+    "terminal": {
+      "bytes": 951,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/verify-continuation.time-and-stderr",
+      "sha256": "e3afadcfcdbd46683776245cf42bcd2b91ac391980eb9759c585ca3f0e35e17a"
+    }
+  },
+  "checker_only_recovery": {
+    "bytes": 870,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/checker-continuation-receipt.json",
+    "sha256": "1ff4337a87bd0130a1a43ac2dcd4347535d53b50933d61647b3f50be6ab11257"
+  },
+  "checkpoint_quality_on_new_heldout_established": false,
+  "earlier_checker_screening_failure": {
+    "returncode": 1,
+    "stdout": {
+      "bytes": 0,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/verify.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "terminal": {
+      "bytes": 2459,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/verify.time-and-stderr",
+      "sha256": "8eff9fa46d796601e399538c90d661f40f5a3e4a97c821dc2695825a1c198bd8"
+    }
+  },
+  "frozen_comparison_inputs": {
+    "bytes": 2303,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/frozen-matched-proof-comparison-inputs.json",
+    "sha256": "4db897a2c69e0fb01b86eec92afecd685f77509c407d13f73943dcce70f96c74"
+  },
+  "heldout_comparison": {
+    "bytes": 316149,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/native-top-one-continuation/comparison.json",
+    "sha256": "42722955fe5d3f1725a4d24d4b6a49b9089516230771acd0b531f75659f1db7e"
+  },
+  "heldout_summary": {
+    "constructive_fixed": {
+      "accepted": 6,
+      "accepted_proof_utf8_bytes": [
+        113,
+        113,
+        113,
+        113,
+        113,
+        113
+      ],
+      "mean_accepted_proof_utf8_bytes": 113.0,
+      "total": 10,
+      "unavailable": 0
+    },
+    "fixed_tactics_first": {
+      "accepted": 0,
+      "accepted_proof_utf8_bytes": [],
+      "mean_accepted_proof_utf8_bytes": null,
+      "total": 10,
+      "unavailable": 0
+    },
+    "shortest_first": {
+      "accepted": 0,
+      "accepted_proof_utf8_bytes": [],
+      "mean_accepted_proof_utf8_bytes": null,
+      "total": 10,
+      "unavailable": 0
+    },
+    "supervised": {
+      "accepted": 0,
+      "accepted_proof_utf8_bytes": [],
+      "mean_accepted_proof_utf8_bytes": null,
+      "total": 10,
+      "unavailable": 0
+    },
+    "supervised_plus_checked_feedback": {
+      "accepted": 0,
+      "accepted_proof_utf8_bytes": [],
+      "mean_accepted_proof_utf8_bytes": null,
+      "total": 10,
+      "unavailable": 0
+    }
+  },
+  "learned_model_improvement_over_fixed_constructive_observed": false,
+  "legal_admission": false,
+  "native_commands": {
+    "native-top-one": {
+      "owned_commands": 22,
+      "path": {
+        "bytes": 76171,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/native-top-one/commands.jsonl",
+        "sha256": "3a34d9a911ac6539ad038bc6c1cb683c0102034521d0bbf5dad13da8808896ec"
+      }
+    },
+    "native-top-one-continuation": {
+      "owned_commands": 33,
+      "path": {
+        "bytes": 111266,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/native-top-one-continuation/commands.jsonl",
+        "sha256": "d18e7734190ed5488b0de916baddce9771f381a43656aef6c0b34e43bd965d64"
+      }
+    },
+    "new-train-constructive-evidence": {
+      "owned_commands": 11,
+      "path": {
+        "bytes": 34266,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/new-train-constructive-evidence/commands.jsonl",
+        "sha256": "4ef676d6606caba03c988fd6eedfe70097ab5f4b2a60b33ab12b59096d81c72e"
+      }
+    }
+  },
+  "new_checkpoint_manifest": {
+    "bytes": 3531,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/fit/frozen-generations.json",
+    "sha256": "ca2f03afc2787a3a9974a5dcaad6c148072e1995ec03e0db4a66fed4678fcafa"
+  },
+  "new_train_goals": 10,
+  "new_training": {
+    "supervised": {
+      "checkpoints": {
+        "model_state": {
+          "bytes": 92144,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised-model_state.pt",
+          "sha256": "fa65adc0523b2d92db486efb64ceee82f54b3aa10e8cc6d3b3c56f14a82c3756"
+        },
+        "optimizer_state": {
+          "bytes": 190599,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised-optimizer_state.pt",
+          "sha256": "713cbbe86c588ea1c9b50dd2adf725c180662b05a794ec560387fa176d98b8dd"
+        }
+      },
+      "final_training_metrics": {
+        "expected_reward": 0.8624156713485718,
+        "rejected_short_body_mass": 0.10021903365850449,
+        "train_token_ce": 3.4963505268096924
+      },
+      "steps": 160
+    },
+    "supervised_plus_checked_feedback": {
+      "checkpoints": {
+        "model_state": {
+          "bytes": 92144,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised_plus_checked_feedback-model_state.pt",
+          "sha256": "21ee566e3901aaf7156779184be8147ad91ef3d7a0a828e3128d7bcac9d40a16"
+        },
+        "optimizer_state": {
+          "bytes": 190599,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised_plus_checked_feedback-optimizer_state.pt",
+          "sha256": "2b024f6e04779e04ef3ce0c3e2af958aa2cff073274266d554f4b9b96acc790c"
+        }
+      },
+      "final_training_metrics": {
+        "expected_reward": 0.972856879234314,
+        "rejected_short_body_mass": 0.0011053078342229128,
+        "train_token_ce": 3.6450459957122803
+      },
+      "steps": 160
+    }
+  },
+  "new_training_preflight": {
+    "bytes": 1101,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/expanded-matched-fit-preflight.json",
+    "sha256": "1e61648bb87eef460a79323c4d87b024651f7bb2d9b7105b4d899125e21f66c2"
+  },
+  "new_training_run": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 1254,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/expanded-matched-fit.stdout",
+      "sha256": "a36622ac5077b4da0cb180060827b1e3766228af6cfa8a0091bf8cb7c63665a7"
+    },
+    "terminal": {
+      "bytes": 958,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/expanded-matched-fit.time-and-stderr",
+      "sha256": "c1f4d5b6792378cc95a0253c3f9c1694282a7212dbf27a812ce840b2d47bc05a"
+    }
+  },
+  "rank": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 244,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/rank.stdout",
+      "sha256": "5edae15feaea8bd023903a8bc774c734e2a099e1ae6d42caef58d9186a727b5e"
+    },
+    "terminal": {
+      "bytes": 876,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/rank.time-and-stderr",
+      "sha256": "c1a45835a69089f6e6daf29b200b1f89d3af7e2faa6d4334f84eb1cceed7b01f"
+    }
+  },
+  "rankings": {
+    "bytes": 118676,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/frozen-top-one-rankings.json",
+    "sha256": "7676133ba53b46cc4a65af5262928b6b9aa95afd68be5be0c792db2b1a6bdc5c"
+  },
+  "same_rankings_used_throughout": true,
+  "schema": "fictional-local-proof-ranked-evaluation-and-matched-expanded-fit/v1",
+  "statutory_training": false,
+  "train_candidates_each_goal": 4,
+  "training_augmentation": {
+    "bytes": 4111,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/new-train-constructive-evidence/train-augmentation-summary.json",
+    "sha256": "fa5354d063138ecf94ec08a0e8497a683bc0391dcc55491e103075efdc2da7b4"
+  },
+  "training_augmentation_run": {
+    "returncode": 0,
+    "stdout": {
+      "bytes": 280,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/train-constructive-augmentation.stdout",
+      "sha256": "3fa06031c37c081ba8b90d029f7327e8221faac1c2efed554a12bb22f753f436"
+    },
+    "terminal": {
+      "bytes": 734,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/train-constructive-augmentation.time-and-stderr",
+      "sha256": "582c4eafc07103dc6875cf9ddf1c8ede6634cf5ce59c4a9174d43f1ce344774d"
+    }
+  }
+}

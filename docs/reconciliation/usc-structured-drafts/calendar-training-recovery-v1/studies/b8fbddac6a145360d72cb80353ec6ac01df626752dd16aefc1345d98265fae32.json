@@ -1,0 +1,1973 @@
+{
+  "candidate_promotion": false,
+  "closed_predictions_and_fits": {
+    "width48-1729": {
+      "checkpoint": {
+        "bytes": 1945103,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1729-fit/checkpoint.json",
+        "sha256": "3d820a7a0b0e36665f4eb975e28567df74d624a16d3c1b68621039133d77f410"
+      },
+      "fit": {
+        "bytes": 3692,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1729-fit/fit-report.json",
+        "sha256": "ea42f20c07c9c2d7e3f0bd63189110f707ca31fbd96107377c4c3b30240be522"
+      },
+      "fit_terminal": {
+        "bytes": 4831,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1729-fit/terminal.json",
+        "sha256": "e858ac797bcf07dc37bbeab2bf8e6d90a4dd2685562d57d4b797db8e1eadcbf9"
+      },
+      "overlay": {
+        "bytes": 50047,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1729-fit/overlay.json",
+        "sha256": "64e0f3621627feb9b43737128201a491c744df51ee5bb2823025351252f0f9b2"
+      },
+      "prediction": {
+        "bytes": 2216038,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1729-predict/predictions.json",
+        "sha256": "29c5be1c245f126c3c2d3fd1333172038e13fabdffc0f4fef5eabbed931d365d"
+      },
+      "prediction_terminal": {
+        "bytes": 4381,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1729-predict/terminal.json",
+        "sha256": "342c17ca16789c21e86948a0628fc438116856ad189167f2959562969f5dde17"
+      }
+    },
+    "width48-1733": {
+      "checkpoint": {
+        "bytes": 1945236,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1733-fit/checkpoint.json",
+        "sha256": "0c72d9bed46581cb4772ace269c1efaa61629a4bd085b37ecee83c3507784a6e"
+      },
+      "fit": {
+        "bytes": 3678,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1733-fit/fit-report.json",
+        "sha256": "6ade7b5e2dcd3415bf94b3e60f3b10334221c9a09296bbfb969b21b59a25a3fd"
+      },
+      "fit_terminal": {
+        "bytes": 4831,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1733-fit/terminal.json",
+        "sha256": "72a79eb087317ce6ad740bbd75c728ab92a73cba8cc6a9cc35dbf280ac4a572a"
+      },
+      "overlay": {
+        "bytes": 49978,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1733-fit/overlay.json",
+        "sha256": "540ccbf47b51a8b5a610fcc2701840014b2fb2bba0e3ea12e126c82e193b71b7"
+      },
+      "prediction": {
+        "bytes": 2134564,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1733-predict/predictions.json",
+        "sha256": "906119826cf0ab8e3d186603b7d950f43921f62ea1819e1a885a30cb95737be7"
+      },
+      "prediction_terminal": {
+        "bytes": 4389,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/width48-1733-predict/terminal.json",
+        "sha256": "0a2d6440d03bb057d3fd39b126bda8fd4414857442f0de9d1c9af9080f120faa"
+      }
+    }
+  },
+  "closed_scheduler_refs": {
+    "fit-scheduler.json": {
+      "bytes": 1326,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/fit-scheduler.json",
+      "sha256": "90c3567d5e209f39a4668338b856d00e75d46d262f105202ce2364df62949d51"
+    },
+    "lean-evaluation-scheduler.json": {
+      "bytes": 1863,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-evaluation-scheduler.json",
+      "sha256": "7b63abc7c93f6ed3844d55d06daf87178ad736b16e92ee6d40ec90d427bebaf6"
+    },
+    "prediction-scheduler.json": {
+      "bytes": 1326,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/prediction-scheduler.json",
+      "sha256": "779a7de6c37590ed3495a5f05de9ecc7311a23c8054721a0f48ee4d3908db0fd"
+    }
+  },
+  "experiment": {
+    "bytes": 6942,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/protocol.json",
+    "sha256": "5d4f53e29f52256a31d5d83538f5f1b5e768fb85e0d3da071b224395294d056f"
+  },
+  "fresh_qualifier_diagnostics": {
+    "width48-1729": {
+      "qualifier_diagnostics_nonexclusive": {
+        "conditions": {
+          "exact": 9,
+          "presence_mismatch": 8,
+          "source_span_boundary_mismatch": 5
+        },
+        "exceptions": {
+          "exact": 10,
+          "presence_mismatch": 6,
+          "source_span_boundary_mismatch": 6
+        },
+        "temporal": {
+          "exact": 19,
+          "no_facet_report": 3
+        }
+      },
+      "refusals_with_exact_actor_action_object_and_modality": 22
+    },
+    "width48-1733": {
+      "qualifier_diagnostics_nonexclusive": {
+        "conditions": {
+          "exact": 8,
+          "source_span_boundary_mismatch": 13
+        },
+        "exceptions": {
+          "exact": 5,
+          "no_facet_report": 2,
+          "presence_mismatch": 6,
+          "source_span_boundary_mismatch": 8
+        },
+        "temporal": {
+          "exact": 14,
+          "no_facet_report": 7
+        }
+      },
+      "refusals_with_exact_actor_action_object_and_modality": 21
+    }
+  },
+  "fresh_scoring_manifest": {
+    "bytes": 5238,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-reward-fresh-panel-FO53VrhJ/heldout-panel.json",
+    "sha256": "cf065ecfe91064151b64a0bb455eda801d90290257118cc10d66bc4cbe9e74a9"
+  },
+  "full_result": {
+    "bytes": 514681,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/CLOSED-wide-span-lean-feedback.json",
+    "sha256": "1f518f5ea3b15cc43d5a7090f475c03b2605ac600c9595838695d77e155f35fe"
+  },
+  "measurements": {
+    "action_retention": {
+      "width48-1729/analytic_rank_two": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.37013837645099057,
+          "all_roles_exact": 45,
+          "complete_triplets": 9,
+          "denominator": 54,
+          "lean_verified_exact": 39,
+          "modality_correct": 48,
+          "role_exact": {
+            "action": 54,
+            "actor": 45,
+            "object": 54
+          },
+          "wording_exact": 21
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.3725661887586744,
+          "all_roles_exact": 15,
+          "complete_triplets": 3,
+          "denominator": 18,
+          "lean_verified_exact": 13,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 7
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.37141585320601506,
+          "all_roles_exact": 15,
+          "complete_triplets": 3,
+          "denominator": 18,
+          "lean_verified_exact": 13,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 7
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.3664330873882824,
+          "all_roles_exact": 15,
+          "complete_triplets": 3,
+          "denominator": 18,
+          "lean_verified_exact": 13,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 7
+        }
+      },
+      "width48-1729/frozen": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.5866590290911656,
+          "all_roles_exact": 45,
+          "complete_triplets": 0,
+          "denominator": 54,
+          "lean_verified_exact": 24,
+          "modality_correct": 27,
+          "role_exact": {
+            "action": 54,
+            "actor": 45,
+            "object": 54
+          },
+          "wording_exact": 18
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.5874848650242472,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 8,
+          "modality_correct": 9,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.587093657215021,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 8,
+          "modality_correct": 9,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.5853985650342285,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 8,
+          "modality_correct": 9,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 6
+        }
+      },
+      "width48-1729/kernel_binary": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.25902726533987946,
+          "all_roles_exact": 45,
+          "complete_triplets": 15,
+          "denominator": 54,
+          "lean_verified_exact": 45,
+          "modality_correct": 54,
+          "role_exact": {
+            "action": 54,
+            "actor": 45,
+            "object": 54
+          },
+          "wording_exact": 27
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.2614550776475633,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.26030474209490395,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.25532197627717124,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        }
+      },
+      "width48-1729/kernel_length": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.25902726533987946,
+          "all_roles_exact": 45,
+          "complete_triplets": 15,
+          "denominator": 54,
+          "lean_verified_exact": 45,
+          "modality_correct": 54,
+          "role_exact": {
+            "action": 54,
+            "actor": 45,
+            "object": 54
+          },
+          "wording_exact": 27
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.2614550776475633,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.26030474209490395,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.25532197627717124,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        }
+      },
+      "width48-1729/supervised": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.25902726533987946,
+          "all_roles_exact": 45,
+          "complete_triplets": 15,
+          "denominator": 54,
+          "lean_verified_exact": 45,
+          "modality_correct": 54,
+          "role_exact": {
+            "action": 54,
+            "actor": 45,
+            "object": 54
+          },
+          "wording_exact": 27
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.2614550776475633,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.26030474209490395,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.25532197627717124,
+          "all_roles_exact": 15,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 18
+          },
+          "wording_exact": 9
+        }
+      },
+      "width48-1733/analytic_rank_two": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.4412265046207446,
+          "all_roles_exact": 54,
+          "complete_triplets": 0,
+          "denominator": 54,
+          "lean_verified_exact": 35,
+          "modality_correct": 35,
+          "role_exact": {
+            "action": 54,
+            "actor": 54,
+            "object": 54
+          },
+          "wording_exact": 17
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.4247753956952907,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 12,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.4242868661471061,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 12,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.47461725201983707,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 5
+        }
+      },
+      "width48-1733/frozen": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.46401366709175457,
+          "all_roles_exact": 54,
+          "complete_triplets": 0,
+          "denominator": 54,
+          "lean_verified_exact": 33,
+          "modality_correct": 33,
+          "role_exact": {
+            "action": 54,
+            "actor": 54,
+            "object": 54
+          },
+          "wording_exact": 18
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.46571922494586193,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.4655124546492309,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.46080932168017097,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        }
+      },
+      "width48-1733/kernel_binary": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.4086475177180924,
+          "all_roles_exact": 54,
+          "complete_triplets": 1,
+          "denominator": 54,
+          "lean_verified_exact": 37,
+          "modality_correct": 37,
+          "role_exact": {
+            "action": 54,
+            "actor": 54,
+            "object": 54
+          },
+          "wording_exact": 18
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.42470638575785974,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 12,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.42421651297417795,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 12,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.37701965442223945,
+          "all_roles_exact": 18,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 13,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        }
+      },
+      "width48-1733/kernel_length": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.4086475177180924,
+          "all_roles_exact": 54,
+          "complete_triplets": 1,
+          "denominator": 54,
+          "lean_verified_exact": 37,
+          "modality_correct": 37,
+          "role_exact": {
+            "action": 54,
+            "actor": 54,
+            "object": 54
+          },
+          "wording_exact": 18
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.42470638575785974,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 12,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.42421651297417795,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 12,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.37701965442223945,
+          "all_roles_exact": 18,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 13,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 6
+        }
+      },
+      "width48-1733/supervised": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.2909727409942721,
+          "all_roles_exact": 54,
+          "complete_triplets": 8,
+          "denominator": 54,
+          "lean_verified_exact": 44,
+          "modality_correct": 44,
+          "role_exact": {
+            "action": 54,
+            "actor": 54,
+            "object": 54
+          },
+          "wording_exact": 23
+        },
+        "familiar_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.27496266161289373,
+          "all_roles_exact": 18,
+          "complete_triplets": 3,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 15,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 8
+        },
+        "novel_atomic_action": {
+          "all_attempt_normalized_edit_loss": 0.27437997601675224,
+          "all_roles_exact": 18,
+          "complete_triplets": 3,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 15,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 8
+        },
+        "novel_phrasal_action": {
+          "all_attempt_normalized_edit_loss": 0.3235755853531704,
+          "all_roles_exact": 18,
+          "complete_triplets": 2,
+          "denominator": 18,
+          "lean_verified_exact": 14,
+          "modality_correct": 14,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 7
+        }
+      }
+    },
+    "fresh": {
+      "width48-1729/analytic_rank_two": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.8849175362468129,
+          "all_roles_exact": 32,
+          "complete_triplets": 2,
+          "denominator": 36,
+          "lean_verified_exact": 6,
+          "modality_correct": 32,
+          "role_exact": {
+            "action": 36,
+            "actor": 34,
+            "object": 34
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.8847696856903755,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 17,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.8850653868032503,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 15,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1729/frozen": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.9618358949082165,
+          "all_roles_exact": 32,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 2,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 36,
+            "actor": 34,
+            "object": 34
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.9617854849068722,
+          "all_roles_exact": 16,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 1,
+          "modality_correct": 9,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.9618863049095607,
+          "all_roles_exact": 16,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 1,
+          "modality_correct": 9,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1729/kernel_binary": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.8849175362468129,
+          "all_roles_exact": 32,
+          "complete_triplets": 2,
+          "denominator": 36,
+          "lean_verified_exact": 6,
+          "modality_correct": 32,
+          "role_exact": {
+            "action": 36,
+            "actor": 34,
+            "object": 34
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.8847696856903755,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.8850653868032503,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1729/kernel_length": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.8849175362468129,
+          "all_roles_exact": 32,
+          "complete_triplets": 2,
+          "denominator": 36,
+          "lean_verified_exact": 6,
+          "modality_correct": 32,
+          "role_exact": {
+            "action": 36,
+            "actor": 34,
+            "object": 34
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.8847696856903755,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.8850653868032503,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1729/supervised": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.8849175362468129,
+          "all_roles_exact": 32,
+          "complete_triplets": 2,
+          "denominator": 36,
+          "lean_verified_exact": 6,
+          "modality_correct": 33,
+          "role_exact": {
+            "action": 36,
+            "actor": 34,
+            "object": 34
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.8847696856903755,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.8850653868032503,
+          "all_roles_exact": 16,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 17,
+          "role_exact": {
+            "action": 18,
+            "actor": 17,
+            "object": 17
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1733/analytic_rank_two": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.9231818819159822,
+          "all_roles_exact": 35,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 4,
+          "modality_correct": 23,
+          "role_exact": {
+            "action": 35,
+            "actor": 36,
+            "object": 36
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.9230838619355863,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.9232799018963781,
+          "all_roles_exact": 17,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 17,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1733/frozen": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.9231818819159822,
+          "all_roles_exact": 35,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 4,
+          "modality_correct": 22,
+          "role_exact": {
+            "action": 35,
+            "actor": 36,
+            "object": 36
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.9230838619355863,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.9232799018963781,
+          "all_roles_exact": 17,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 17,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1733/kernel_binary": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.9231320513399406,
+          "all_roles_exact": 35,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 4,
+          "modality_correct": 26,
+          "role_exact": {
+            "action": 35,
+            "actor": 36,
+            "object": 36
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.9229842007835034,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.9232799018963781,
+          "all_roles_exact": 17,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 14,
+          "role_exact": {
+            "action": 17,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1733/kernel_length": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.9231320513399406,
+          "all_roles_exact": 35,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 4,
+          "modality_correct": 26,
+          "role_exact": {
+            "action": 35,
+            "actor": 36,
+            "object": 36
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.9229842007835034,
+          "all_roles_exact": 18,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 12,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.9232799018963781,
+          "all_roles_exact": 17,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 14,
+          "role_exact": {
+            "action": 17,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        }
+      },
+      "width48-1733/supervised": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.9040247937933769,
+          "all_roles_exact": 35,
+          "complete_triplets": 1,
+          "denominator": 36,
+          "lean_verified_exact": 5,
+          "modality_correct": 27,
+          "role_exact": {
+            "action": 35,
+            "actor": 36,
+            "object": 36
+          },
+          "wording_exact": 0
+        },
+        "neutral_quote": {
+          "all_attempt_normalized_edit_loss": 0.8847696856903755,
+          "all_roles_exact": 18,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 3,
+          "modality_correct": 14,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        },
+        "quoted_modal_distractor": {
+          "all_attempt_normalized_edit_loss": 0.9232799018963781,
+          "all_roles_exact": 17,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 2,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 17,
+            "actor": 18,
+            "object": 18
+          },
+          "wording_exact": 0
+        }
+      }
+    },
+    "role_retention": {
+      "width48-1729/analytic_rank_two": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.34398254440602827,
+          "all_roles_exact": 32,
+          "complete_triplets": 6,
+          "denominator": 36,
+          "lean_verified_exact": 28,
+          "modality_correct": 32,
+          "role_exact": {
+            "action": 36,
+            "actor": 33,
+            "object": 34
+          },
+          "wording_exact": 13
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.2819337118658858,
+          "all_roles_exact": 17,
+          "complete_triplets": 3,
+          "denominator": 18,
+          "lean_verified_exact": 15,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 17
+          },
+          "wording_exact": 8
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.40603137694617075,
+          "all_roles_exact": 15,
+          "complete_triplets": 3,
+          "denominator": 18,
+          "lean_verified_exact": 13,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 17
+          },
+          "wording_exact": 5
+        }
+      },
+      "width48-1729/frozen": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.6333726140077212,
+          "all_roles_exact": 32,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 15,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 36,
+            "actor": 33,
+            "object": 34
+          },
+          "wording_exact": 9
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.6067708022555719,
+          "all_roles_exact": 17,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 8,
+          "modality_correct": 9,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 17
+          },
+          "wording_exact": 5
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.6599744257598704,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 7,
+          "modality_correct": 9,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 17
+          },
+          "wording_exact": 4
+        }
+      },
+      "width48-1729/kernel_binary": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.2873551692928013,
+          "all_roles_exact": 32,
+          "complete_triplets": 9,
+          "denominator": 36,
+          "lean_verified_exact": 31,
+          "modality_correct": 35,
+          "role_exact": {
+            "action": 36,
+            "actor": 33,
+            "object": 34
+          },
+          "wording_exact": 13
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.20747474065867458,
+          "all_roles_exact": 17,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 17,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 17
+          },
+          "wording_exact": 8
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.367235597926928,
+          "all_roles_exact": 15,
+          "complete_triplets": 4,
+          "denominator": 18,
+          "lean_verified_exact": 14,
+          "modality_correct": 17,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 17
+          },
+          "wording_exact": 5
+        }
+      },
+      "width48-1729/kernel_length": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.2873551692928013,
+          "all_roles_exact": 32,
+          "complete_triplets": 9,
+          "denominator": 36,
+          "lean_verified_exact": 31,
+          "modality_correct": 35,
+          "role_exact": {
+            "action": 36,
+            "actor": 33,
+            "object": 34
+          },
+          "wording_exact": 13
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.20747474065867458,
+          "all_roles_exact": 17,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 17,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 17
+          },
+          "wording_exact": 8
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.367235597926928,
+          "all_roles_exact": 15,
+          "complete_triplets": 4,
+          "denominator": 18,
+          "lean_verified_exact": 14,
+          "modality_correct": 17,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 17
+          },
+          "wording_exact": 5
+        }
+      },
+      "width48-1729/supervised": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.2873551692928013,
+          "all_roles_exact": 32,
+          "complete_triplets": 9,
+          "denominator": 36,
+          "lean_verified_exact": 31,
+          "modality_correct": 34,
+          "role_exact": {
+            "action": 36,
+            "actor": 33,
+            "object": 34
+          },
+          "wording_exact": 13
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.20747474065867458,
+          "all_roles_exact": 17,
+          "complete_triplets": 5,
+          "denominator": 18,
+          "lean_verified_exact": 17,
+          "modality_correct": 18,
+          "role_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 17
+          },
+          "wording_exact": 8
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.367235597926928,
+          "all_roles_exact": 15,
+          "complete_triplets": 4,
+          "denominator": 18,
+          "lean_verified_exact": 14,
+          "modality_correct": 16,
+          "role_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 17
+          },
+          "wording_exact": 5
+        }
+      },
+      "width48-1733/analytic_rank_two": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.5446112029630873,
+          "all_roles_exact": 30,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 18,
+          "modality_correct": 20,
+          "role_exact": {
+            "action": 30,
+            "actor": 36,
+            "object": 32
+          },
+          "wording_exact": 12
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.545826570820244,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 9,
+          "modality_correct": 10,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.5433958351059304,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 9,
+          "modality_correct": 10,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        }
+      },
+      "width48-1733/frozen": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.5757353655228177,
+          "all_roles_exact": 30,
+          "complete_triplets": 0,
+          "denominator": 36,
+          "lean_verified_exact": 17,
+          "modality_correct": 21,
+          "role_exact": {
+            "action": 30,
+            "actor": 36,
+            "object": 32
+          },
+          "wording_exact": 11
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.5491524209906938,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 9,
+          "modality_correct": 11,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.6023183100549416,
+          "all_roles_exact": 15,
+          "complete_triplets": 0,
+          "denominator": 18,
+          "lean_verified_exact": 8,
+          "modality_correct": 10,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 5
+        }
+      },
+      "width48-1733/kernel_binary": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.4647164685744699,
+          "all_roles_exact": 30,
+          "complete_triplets": 2,
+          "denominator": 36,
+          "lean_verified_exact": 22,
+          "modality_correct": 26,
+          "role_exact": {
+            "action": 30,
+            "actor": 36,
+            "object": 32
+          },
+          "wording_exact": 12
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.4667520729814441,
+          "all_roles_exact": 15,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.46268086416749576,
+          "all_roles_exact": 15,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        }
+      },
+      "width48-1733/kernel_length": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.4647164685744699,
+          "all_roles_exact": 30,
+          "complete_triplets": 2,
+          "denominator": 36,
+          "lean_verified_exact": 22,
+          "modality_correct": 26,
+          "role_exact": {
+            "action": 30,
+            "actor": 36,
+            "object": 32
+          },
+          "wording_exact": 12
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.4667520729814441,
+          "all_roles_exact": 15,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.46268086416749576,
+          "all_roles_exact": 15,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        }
+      },
+      "width48-1733/supervised": {
+        "all": {
+          "all_attempt_normalized_edit_loss": 0.4369386907966922,
+          "all_roles_exact": 30,
+          "complete_triplets": 3,
+          "denominator": 36,
+          "lean_verified_exact": 23,
+          "modality_correct": 27,
+          "role_exact": {
+            "action": 30,
+            "actor": 36,
+            "object": 32
+          },
+          "wording_exact": 13
+        },
+        "atomic_actor": {
+          "all_attempt_normalized_edit_loss": 0.41119651742588853,
+          "all_roles_exact": 15,
+          "complete_triplets": 2,
+          "denominator": 18,
+          "lean_verified_exact": 12,
+          "modality_correct": 14,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 7
+        },
+        "multiword_actor": {
+          "all_attempt_normalized_edit_loss": 0.46268086416749576,
+          "all_roles_exact": 15,
+          "complete_triplets": 1,
+          "denominator": 18,
+          "lean_verified_exact": 11,
+          "modality_correct": 13,
+          "role_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "wording_exact": 6
+        }
+      }
+    }
+  },
+  "model_training_scope": "Detached modality heads and fixed recipe probabilities on frozen wider encoders",
+  "native_receipts": {
+    "action_retention": [
+      {
+        "compiled_only_reverse": {
+          "bytes": 26997,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-00/compiled-readback.json",
+          "sha256": "b9a78e108b97b8f56a449a63bd367ea4d84d86c479819c5eb88bccd9908dd882"
+        },
+        "counts": {
+          "detour": 14,
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 5673,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-00/verification-roster.json",
+          "sha256": "65d33af0d424145964e922cf8b5748ef434e8f0860a7cb0c27ca6fbaa0d82fc6"
+        },
+        "terminal": {
+          "bytes": 15675,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-00/terminal.json",
+          "sha256": "78fcb4caf75fff47a02f2d0cd6f67df9a679a070221fd18c237cd9cd24a2b64f"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 26984,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-01/compiled-readback.json",
+          "sha256": "8981bd1792b6917c951b38b0b2e125f1c9ff148c810ae149748c474b82876d02"
+        },
+        "counts": {
+          "detour": 14,
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 5673,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-01/verification-roster.json",
+          "sha256": "44a1462f6b842f0e1bba770c7d77e905048a8d0d6f529a39fb36db024c47504d"
+        },
+        "terminal": {
+          "bytes": 15677,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-01/terminal.json",
+          "sha256": "384e8e371a9b2879bc9e62a8ad13d2ba98688f6e1b2feae00a3921080ea79a49"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 27098,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-02/compiled-readback.json",
+          "sha256": "2cdc8f631d4d5e5e8c2022c2655097183f61d79ea58cba4d2abe3effc4f65f8f"
+        },
+        "counts": {
+          "detour": 13,
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 5470,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-02/verification-roster.json",
+          "sha256": "4d2fd903290e5e5094e6f4e4d522759097c3c2acfa6969c9402bd63aa46ec8ec"
+        },
+        "terminal": {
+          "bytes": 15586,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-02/terminal.json",
+          "sha256": "e8ea81326209f65de0dab2767e869633fbf02635c1e53f15efbf116aed588065"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 24094,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-03/compiled-readback.json",
+          "sha256": "eb05de6ae95a5f7cd7f80bb177cdeb57cd3527c04399852a2107778fd76862fa"
+        },
+        "counts": {
+          "detour": 11,
+          "direct": 12
+        },
+        "roster": {
+          "bytes": 4660,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-03/verification-roster.json",
+          "sha256": "042763dd551c6f850bcf67d3c94c243a7fd8fa6f2902f2c396325eec450260d2"
+        },
+        "terminal": {
+          "bytes": 14217,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-action_retention-03/terminal.json",
+          "sha256": "2cf557f5bd65a4f71c1927a3163f21e3647b16740091d7addfa091e393c1934d"
+        }
+      }
+    ],
+    "fresh": [
+      {
+        "compiled_only_reverse": {
+          "bytes": 15158,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-fresh-00/compiled-readback.json",
+          "sha256": "e8207d52af288200b4cf954341a82348551416f3da1487ecb90b5957952c2d4e"
+        },
+        "counts": {
+          "detour": 6,
+          "direct": 6,
+          "negative": 2
+        },
+        "roster": {
+          "bytes": 2947,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-fresh-00/verification-roster.json",
+          "sha256": "136a29c66f11fc4e93a7773451dd02fed8d0f2189cf12c63d62bf35ec1f9529d"
+        },
+        "terminal": {
+          "bytes": 11729,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-fresh-00/terminal.json",
+          "sha256": "7ffc9a091fa2b73e6f865da6957277f435ec59f04fc32ac306b3f772f7aed81a"
+        }
+      }
+    ],
+    "role_retention": [
+      {
+        "compiled_only_reverse": {
+          "bytes": 27211,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-00/compiled-readback.json",
+          "sha256": "09f7c4ded1d3d48eccd23d5bbfe67328f3622294f0a6c5d07cbebd4d425a1018"
+        },
+        "counts": {
+          "detour": 14,
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 5757,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-00/verification-roster.json",
+          "sha256": "cec2575a703c5c9cea25eddf7ff5b60cc9326df968c60b50ba361352459057a9"
+        },
+        "terminal": {
+          "bytes": 15676,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-00/terminal.json",
+          "sha256": "0622b16a0c8dde27351323118fcf5f5cf7ed0a48530151bd99f855bd935026af"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 27193,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-01/compiled-readback.json",
+          "sha256": "22520f15bce9133ea2faa8994cd52a163c42d80bc95ce8646fa8bbfcde12a114"
+        },
+        "counts": {
+          "detour": 12,
+          "direct": 14
+        },
+        "roster": {
+          "bytes": 5345,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-01/verification-roster.json",
+          "sha256": "07acb9ecca35772ad09f7ebb94f960d067e98c67b3d62540d52ea1d2b72257f1"
+        },
+        "terminal": {
+          "bytes": 15497,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-01/terminal.json",
+          "sha256": "1868fb7bcf27138c007f6cf9c2708f62fb18087e724bfa883f95035b21286a95"
+        }
+      },
+      {
+        "compiled_only_reverse": {
+          "bytes": 18178,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-02/compiled-readback.json",
+          "sha256": "8943377eecc2ba2ec9db6223f1aef4bff7f170e690914e8aab753a39d32e96f9"
+        },
+        "counts": {
+          "detour": 8,
+          "direct": 8
+        },
+        "roster": {
+          "bytes": 3291,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-02/verification-roster.json",
+          "sha256": "28e1acf073a03e07964b7789594df45a06d1af91232413c2fe6ecb9cb343d3af"
+        },
+        "terminal": {
+          "bytes": 11568,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/lean-role_retention-02/terminal.json",
+          "sha256": "3d3948fd75e4b2fbd66572a5b29c67931f84dfcd1eef692ac27b38947b747f27"
+        }
+      }
+    ]
+  },
+  "new_proof_synthesis_or_statutory_admission": false,
+  "paired_changes_vs_frozen": {
+    "action_retention": {
+      "width48-1729/analytic_rank_two": {
+        "gained": 15,
+        "lost": 0
+      },
+      "width48-1729/frozen": {
+        "gained": 0,
+        "lost": 0
+      },
+      "width48-1729/kernel_binary": {
+        "gained": 21,
+        "lost": 0
+      },
+      "width48-1729/kernel_length": {
+        "gained": 21,
+        "lost": 0
+      },
+      "width48-1729/supervised": {
+        "gained": 21,
+        "lost": 0
+      },
+      "width48-1733/analytic_rank_two": {
+        "gained": 6,
+        "lost": 4
+      },
+      "width48-1733/frozen": {
+        "gained": 0,
+        "lost": 0
+      },
+      "width48-1733/kernel_binary": {
+        "gained": 9,
+        "lost": 5
+      },
+      "width48-1733/kernel_length": {
+        "gained": 9,
+        "lost": 5
+      },
+      "width48-1733/supervised": {
+        "gained": 15,
+        "lost": 4
+      }
+    },
+    "fresh": {
+      "width48-1729/analytic_rank_two": {
+        "gained": 4,
+        "lost": 0
+      },
+      "width48-1729/frozen": {
+        "gained": 0,
+        "lost": 0
+      },
+      "width48-1729/kernel_binary": {
+        "gained": 4,
+        "lost": 0
+      },
+      "width48-1729/kernel_length": {
+        "gained": 4,
+        "lost": 0
+      },
+      "width48-1729/supervised": {
+        "gained": 4,
+        "lost": 0
+      },
+      "width48-1733/analytic_rank_two": {
+        "gained": 0,
+        "lost": 0
+      },
+      "width48-1733/frozen": {
+        "gained": 0,
+        "lost": 0
+      },
+      "width48-1733/kernel_binary": {
+        "gained": 1,
+        "lost": 1
+      },
+      "width48-1733/kernel_length": {
+        "gained": 1,
+        "lost": 1
+      },
+      "width48-1733/supervised": {
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "role_retention": {
+      "width48-1729/analytic_rank_two": {
+        "gained": 16,
+        "lost": 3
+      },
+      "width48-1729/frozen": {
+        "gained": 0,
+        "lost": 0
+      },
+      "width48-1729/kernel_binary": {
+        "gained": 16,
+        "lost": 0
+      },
+      "width48-1729/kernel_length": {
+        "gained": 16,
+        "lost": 0
+      },
+      "width48-1729/supervised": {
+        "gained": 16,
+        "lost": 0
+      },
+      "width48-1733/analytic_rank_two": {
+        "gained": 3,
+        "lost": 2
+      },
+      "width48-1733/frozen": {
+        "gained": 0,
+        "lost": 0
+      },
+      "width48-1733/kernel_binary": {
+        "gained": 5,
+        "lost": 0
+      },
+      "width48-1733/kernel_length": {
+        "gained": 5,
+        "lost": 0
+      },
+      "width48-1733/supervised": {
+        "gained": 10,
+        "lost": 4
+      }
+    }
+  },
+  "pre_reference_freeze": {
+    "bytes": 4532,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/frozen-before-reference.json",
+    "sha256": "2e35f1d6dc9c8e8f18fc7f7066ccf6c4b51999ad3d2c481befbfb6cb962f4f7b"
+  },
+  "preserved_setup_failure": {
+    "bytes": 722,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/wide-span-lean-feedback-Pa2QCBpO/prepare-order-assumption-failed.log",
+    "sha256": "676536d867e43a658aa50c671ca56973d08f00557e927bf101f9a5112cd0ec72"
+  },
+  "proof_recipe_bytes": {
+    "detour": 80,
+    "direct": 3
+  },
+  "qualified_native_counts": {
+    "action_retention": {
+      "recipe_and_negative_counts": {
+        "detour": 52,
+        "direct": 54
+      },
+      "typed_rules": 54
+    },
+    "fresh": {
+      "recipe_and_negative_counts": {
+        "detour": 6,
+        "direct": 6,
+        "negative": 2
+      },
+      "typed_rules": 6
+    },
+    "role_retention": {
+      "recipe_and_negative_counts": {
+        "detour": 34,
+        "direct": 36
+      },
+      "typed_rules": 36
+    }
+  },
+  "selected_recipes": {
+    "width48-1729/analytic_rank_two": "direct",
+    "width48-1729/frozen": "direct",
+    "width48-1729/kernel_binary": "detour",
+    "width48-1729/kernel_length": "direct",
+    "width48-1729/supervised": "direct",
+    "width48-1733/analytic_rank_two": "direct",
+    "width48-1733/frozen": "direct",
+    "width48-1733/kernel_binary": "detour",
+    "width48-1733/kernel_length": "direct",
+    "width48-1733/supervised": "direct"
+  },
+  "setup_readback": "Readback counts distinguish modules by project index as well as name.",
+  "training_original_producer_checkout": "eb2427da21d2b4252515a1378d23e65c636d3de9",
+  "training_reward_receipt": {
+    "bytes": 5209,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/phrase-modality-repair-1te7nVCg/CLOSED-TRAIN-phrase-modality-rewards.json",
+    "sha256": "66341c47861dc2ee91f958da8e8d7f0a64db6f0a129008c9d86786e4bbb69d93"
+  }
+}

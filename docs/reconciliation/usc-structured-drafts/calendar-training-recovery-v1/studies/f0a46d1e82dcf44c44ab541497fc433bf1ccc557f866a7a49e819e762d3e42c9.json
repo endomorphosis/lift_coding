@@ -1,0 +1,123 @@
+{
+  "changed_tested_files": {
+    "scripts/ops/legal_ir/summarize_legal_calendar_decoder_outputs.py": {
+      "bytes": 24739,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/summarize_legal_calendar_decoder_outputs.py",
+      "sha256": "3bb199ab1a06969bc7d7f5036c1db97373bf60bc995ad1e900b958f3c4a4bbde"
+    },
+    "tests/unit/logic/test_legal_calendar_decoder_summary.py": {
+      "bytes": 9736,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/test_legal_calendar_decoder_summary.py",
+      "sha256": "1f951689e240924aa2f0722f42f0a94dd6f1e768afa8f122bb184110bd4dec7d"
+    }
+  },
+  "cleaned_owned_scratch": [
+    "@RAM-PATH@/legalir-ranker-train-lEkMBT7T",
+    "@RAM-PATH@/legalir-ranker-test-o4x5RXNY",
+    "@RAM-PATH@/legalir-ranker-eval-red-r4eHXuH3",
+    "@RAM-PATH@/legalir-ranker-eval-green-XGzTCjHv"
+  ],
+  "fit": {
+    "bytes": 1647,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/actual-fits-before-test-reference.json",
+    "sha256": "1ad8d0dfdfd731f27a6ad9493b0f5cfc125758f1521da85310b651e1b4fb3cd0"
+  },
+  "fresh_and_retention": {
+    "bytes": 46906,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/actual-conditioned-ranker-heldout-results.json",
+    "sha256": "1bf0df347ee2d0147fc774810c5e840146f1154a1ded131f26facdd2c52ab4ab"
+  },
+  "full_decoder_finetune": false,
+  "full_us_code_complete": false,
+  "model_generated_proof_policy": false,
+  "models": {
+    "refit_boundary": {
+      "informative_rosters": 69,
+      "nonempty_checked_rosters": 85,
+      "nonempty_exact_rosters": 71,
+      "steps": {
+        "expected_checked_reward": 96,
+        "supervised": 96
+      },
+      "train_documents": 108,
+      "weights": 24
+    },
+    "refit_original": {
+      "informative_rosters": 69,
+      "nonempty_checked_rosters": 85,
+      "nonempty_exact_rosters": 71,
+      "steps": {
+        "expected_checked_reward": 96,
+        "supervised": 96
+      },
+      "train_documents": 108,
+      "weights": 13
+    }
+  },
+  "native_builds": [
+    {
+      "bytes": 20968,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/natural-train/built-before-reference.json",
+      "sha256": "93826a76d2138fb5337f759e098f6c4132e9325eb1d667fef573ffe80e63299b"
+    },
+    {
+      "bytes": 24036,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/phrase-train/built-before-reference.json",
+      "sha256": "6e10cd8161ea4b8766c83e63181dbd62017a69fcd76f87bd913d8e3a5cee9c4f"
+    },
+    {
+      "bytes": 16305,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/fresh/built-before-reference.json",
+      "sha256": "049d8f37d5f853e0bcab8bdf2cddad13861728a36ec74630d1a2c02821d9e0fc"
+    }
+  ],
+  "proof_test": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 1,
+    "report": {
+      "bytes": 322,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/junit.xml",
+      "sha256": "b97b251c10ac541b8f8213d22fe57a87e973abf08f92c518eb1437961b506edf"
+    },
+    "skips": 0
+  },
+  "retrospective_candidate_coverage_diagnostics": {
+    "bytes": 6376,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/actual-retained-roster-error-attribution.json",
+    "sha256": "204d8254eb409c9495bdab3ff26e6952de955c1e50ea9a2082c4540e8a057bab"
+  },
+  "test_green": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 406,
+    "report": {
+      "bytes": 98355,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/evaluator-green.xml",
+      "sha256": "3b0b2803a62375eca7f39bd7284150c06f72abdf40fcda1d19f840699920b952"
+    },
+    "skips": 0
+  },
+  "test_red": {
+    "errors": 0,
+    "failed": 3,
+    "passed": 11,
+    "report": {
+      "bytes": 9005,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/evaluator-red.xml",
+      "sha256": "5fea2e9535647e64ce471752f4cc47450b41769207dc8b732d6cf8b72a2c13af"
+    },
+    "skips": 0
+  },
+  "trained_fixed_recipe_proof_policy": {
+    "bytes": 6468,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/CLOSED-private-four-source-proof-policy-small.json",
+    "sha256": "ccc46e052ff696e4f0a19255f0f42cc37aad85d3bc5a78afd9e3658123afe209"
+  },
+  "verified_prose_evaluator_readback": {
+    "bytes": 7317,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/conditioned-proof-feedback-ranker-lcPnDfUG/existing-prose-evaluator-readback/actual-reusable-prose-evaluator-readback.json",
+    "sha256": "8a02fc21df3426db9b4d41ec6db0f3c88f8fd4da69d94184bc69c216fc31d984"
+  },
+  "verified_statutory_admission": false
+}

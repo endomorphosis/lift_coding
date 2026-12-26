@@ -1,0 +1,116 @@
+{
+  "actual_native_witnesses": {
+    "bytes": 52186,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-compiled-countermodels-fEWvfbTb/actual-flat-scenario-terminal.json",
+    "sha256": "351b6b8baf7f8d6e9562f6f0e16900a088756e8ac8b3418341b5f1d0386cf537"
+  },
+  "axiom_conflict_red": {
+    "errors": 0,
+    "failed": 1,
+    "junit": {
+      "bytes": 7342,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-compiled-countermodels-fEWvfbTb/compiled-axiom-stream-red.xml",
+      "sha256": "60ae218f011d8c75655bca845b5c7d1b6e8f33cdf64379536309ff2b6b05164e"
+    },
+    "passed": 0,
+    "passed_subtests": 0,
+    "skipped": 0
+  },
+  "broad_qualification": {
+    "errors": 0,
+    "failed": 0,
+    "junit": {
+      "bytes": 270686,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-compiled-countermodels-fEWvfbTb/qualification.xml",
+      "sha256": "a11fbb349d1e91037e8bc2f67c0f0a0bdd66edde0865cf64833d22be2895015f"
+    },
+    "passed": 1311,
+    "passed_subtests": 26,
+    "skipped": 0
+  },
+  "facet_census": {
+    "bytes": 19572,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-compiled-countermodels-fEWvfbTb/facet-census/actual-retained-facet-census.json",
+    "sha256": "58899d86731ee229948012cb44035e67a2e863f0174cf7e13c0e7d055ef3de51"
+  },
+  "first_native_green": {
+    "errors": 0,
+    "failed": 0,
+    "junit": {
+      "bytes": 592,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-compiled-countermodels-fEWvfbTb/native-green.xml",
+      "sha256": "fb2ea19c1ffda3765f88aacaef5835eccd2e49d7f5578e273e41dc1d3b7397a7"
+    },
+    "passed": 2,
+    "passed_subtests": 0,
+    "skipped": 0
+  },
+  "native_fixt_exact_comments": {
+    "errors": 0,
+    "failed": 0,
+    "junit": {
+      "bytes": 424,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-compiled-countermodels-fEWvfbTb/final-native.xml",
+      "sha256": "437aaa547b503ba30cf0b5955b63d2d35377019e27d80876a1d9f7e58e084f43"
+    },
+    "passed": 1,
+    "passed_subtests": 0,
+    "skipped": 0
+  },
+  "new_training": false,
+  "owned_scratch_directories_removed": [
+    "@RAM-PATH@/legalir-scenario-red-5LmxYLhY",
+    "@RAM-PATH@/legalir-scenario-green-ACAQMfUC",
+    "@RAM-PATH@/legalir-scenario-suite-JTPiGXmC",
+    "@RAM-PATH@/legalir-scenario-replay-jx7YmdWQ",
+    "@RAM-PATH@/legalir-scenario-final-maN6GTxg"
+  ],
+  "retained_batches": 32,
+  "retained_exact_native_entries": 236,
+  "reviewed_statutory_corpus_admitted": false,
+  "scenario_native_false_claims_rejected": 1,
+  "scenario_positive_axiom_free_theorems": 6,
+  "schema": "flat-compiled-countermodels-and-facet-scoring-closeout/v1",
+  "scorer_owning_closeout": {
+    "bytes": 5060,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/typed-facet-scoring-NrxDZsXX/CLOSED-typed-facet-scoring.json",
+    "sha256": "7ec340f0140fb67f33cb7d100f7ec70a7c15793c6dede1f681d182a448b8ad7a"
+  },
+  "shared_dependency_parser": {
+    "bytes": 22159,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/legal_corpus_lake.py",
+    "sha256": "a6cf4cce00d352e1c3ae9367f6971a6fc84a1b209e6f44774de3e6128cd2abbe"
+  },
+  "strict_replay": {
+    "bytes": 47099,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-compiled-countermodels-fEWvfbTb/strict-replay/actual-retained-compiled-prose-replay.json",
+    "sha256": "efa213d74d723bc47e3be8a14a94c054049d5faf1c5a6d9dfb53fc722edc8097"
+  },
+  "tested_sources": {
+    "ipfs_datasets_py/logic/autoformal/_legal_calendar_readback.py": {
+      "bytes": 31541,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/_legal_calendar_readback.py",
+      "sha256": "c21fddc5a7e9b2cd2f7134e56242063db8fd1534b9b003b6c237e7c10708adf7"
+    },
+    "scripts/ops/legal_ir/summarize_legal_calendar_decoder_outputs.py": {
+      "bytes": 28227,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/summarize_legal_calendar_decoder_outputs.py",
+      "sha256": "ee45e6102e0d03dc7cd64d51d0192059537a7463db943fd8f56370120464e08d"
+    },
+    "tests/fixtures/logic/FlatScenarioAudit.lean": {
+      "bytes": 5413,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/fixtures/logic/FlatScenarioAudit.lean",
+      "sha256": "5b54adbe3ac41a5bbf8c5f29750491b823c66c34d71eb0a37310d0fb3e3be814"
+    },
+    "tests/unit/logic/autoformal/test_legal_canonical_calendar.py": {
+      "bytes": 90876,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/autoformal/test_legal_canonical_calendar.py",
+      "sha256": "e8297a6bb62b508c844c663ac91f739b5085bde2d3e62cf12fbda23c9bcda286"
+    },
+    "tests/unit/logic/test_legal_calendar_decoder_summary.py": {
+      "bytes": 16327,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/test_legal_calendar_decoder_summary.py",
+      "sha256": "057c7891c7a4126a2529602076dcae9f35531986e35f96c0174d7c51a059e313"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "accepted_train_bodies": 20,
+  "authenticated_accepted_cache_examples": {
+    "bytes": 44653,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-token-cache-train-delta-ogtwc_rk/private-proof-token-accepted-train-delta.DATA.json",
+    "sha256": "31a3d10c567ca1578add3eafba63093b093efe53aa637d3babfd4994192980bf"
+  },
+  "earlier_harness_attempt": {
+    "cause": "A genuine compiler type rejection exits rc1/nonzero_exit, while the original observer required completed for every subprocess.",
+    "exact_new_a_observations_reconciled_without_reexecution": true,
+    "runner": {
+      "bytes": 18670,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/run_checked_panel.attempt-v01.py",
+      "sha256": "2062b0a83c01b5b7703981ba524b4fd7d80fbb32846a86733c4ead22db7b3506"
+    },
+    "terminal": {
+      "bytes": 1504,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/verify-train-v01.time-and-stderr",
+      "sha256": "207a24e4f32c768dacf21d354293da8c4cae45e1d14638a276ac7487edafec98"
+    }
+  },
+  "forward_reverse_legal_text_reconstruction_measured_here": false,
+  "free_proof_improvement_observed": false,
+  "heldout_authored_checker_controls_passed": 8,
+  "heldout_mean_accepted_proof_bytes": null,
+  "heldout_results": {
+    "supervised": {
+      "accepted": 0,
+      "heldout_count": 8,
+      "incomplete": 6
+    },
+    "supervised_plus_checked_feedback": {
+      "accepted": 0,
+      "heldout_count": 8,
+      "incomplete": 0
+    }
+  },
+  "heldout_scoring": {
+    "bytes": 61013,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/heldout-scoring-640/heldout-kernel-results.json",
+    "sha256": "5ebbe737a146221f56af4994c60fac469d8ffda2a69916e7ac5e7849a6d4d379"
+  },
+  "heldout_status_counts": {
+    "supervised": {
+      "error": 2,
+      "incomplete_or_invalid_token_roundtrip": 6
+    },
+    "supervised_plus_checked_feedback": {
+      "error": 8
+    }
+  },
+  "inherited_native_receipts": 24,
+  "model_parameters": 21432,
+  "native_terminal_custody": {
+    "checked-training": {
+      "all_cleanup_confirmed": true,
+      "commands": 4,
+      "compiler_exits": {
+        "0": 2,
+        "1": 1
+      },
+      "log": {
+        "bytes": 12537,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/checked-training/commands.jsonl",
+        "sha256": "030b726ed63da8aeb1da644f6e0373b36d62ae779e22dd5cacb8f6042f621794"
+      },
+      "version_probes": 1
+    },
+    "checked-training-v01": {
+      "all_cleanup_confirmed": true,
+      "commands": 4,
+      "compiler_exits": {
+        "0": 2,
+        "1": 1
+      },
+      "log": {
+        "bytes": 12543,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/checked-training-v01/commands.jsonl",
+        "sha256": "222dc731e8364efb62ca11336abca77b57df74ae3bf56a199a22ece30cd539d1"
+      },
+      "version_probes": 1
+    },
+    "heldout-scoring-640": {
+      "all_cleanup_confirmed": true,
+      "commands": 19,
+      "compiler_exits": {
+        "0": 8,
+        "1": 10
+      },
+      "log": {
+        "bytes": 64686,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/heldout-scoring-640/commands.jsonl",
+        "sha256": "31c74bc7c75b1c291ba67ed4fb6fef03209294fe228b7707d2d142788a418c1e"
+      },
+      "version_probes": 1
+    }
+  },
+  "new_compile_receipts": 6,
+  "predeclared_comparison": {
+    "bytes": 1635,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/predeclared-comparison.json",
+    "sha256": "555897fd7b2da675817b4f6e3239f8d48f301296d81afac3fe2bd0332723a564"
+  },
+  "proof_reward": "check passes: 1024 / (1024 + normalized body UTF-8 bytes); rejected: 0",
+  "rejected_train_bodies": 10,
+  "runner": {
+    "bytes": 19868,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/run_checked_panel.py",
+    "sha256": "3f790d9493166bd83a4b4e6da5446f09fabab208df63c6dd15c870a10f2de6b0"
+  },
+  "schema": "local-checked-proof-token-cache-augmentation/v1",
+  "stages": {
+    "fit": {
+      "arms": {
+        "supervised": {
+          "checkpoint": {
+            "model_state": {
+              "bytes": 92144,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised-model_state.pt",
+              "sha256": "703fa2ce98e01391d3f364d9b5000214ac2849ceb093284bbdcfd14623b25a76"
+            },
+            "optimizer_state": {
+              "bytes": 190599,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised-optimizer_state.pt",
+              "sha256": "88b03c02756b30cafe92b133b8486fa2559daa27d363a452b048b965064afd9b"
+            }
+          },
+          "final": {
+            "expected_reward": 0.8520161509513855,
+            "rejected_short_body_mass": 0.1284702718257904,
+            "train_token_ce": 3.304647922515869
+          }
+        },
+        "supervised_plus_checked_feedback": {
+          "checkpoint": {
+            "model_state": {
+              "bytes": 92144,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised_plus_checked_feedback-model_state.pt",
+              "sha256": "d1d6813fc623637a2af2b6f22e9d7dcd033c91c5ea95ef1f0ed36573d68fdb27"
+            },
+            "optimizer_state": {
+              "bytes": 190599,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised_plus_checked_feedback-optimizer_state.pt",
+              "sha256": "3683593d15745b14bdae83f4b29a28ed3d33b94c6b04fb124e7e98dea039c3a0"
+            }
+          },
+          "final": {
+            "expected_reward": 0.9778321981430054,
+            "rejected_short_body_mass": 0.0012749247252941132,
+            "train_token_ce": 3.3996524810791016
+          }
+        }
+      },
+      "frozen": {
+        "bytes": 35725,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/frozen-generations.json",
+        "sha256": "03a1ef90360f388a43ce902d35341c8a33fbf5e34dc44306d41778fd23e763ba"
+      },
+      "tokenizer": {
+        "bytes": 3099,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/frozen-tokenizer.json",
+        "sha256": "07a450066991a06446e5ecaf6517e646d07770ab389542e687b58a0d66a92e9d"
+      },
+      "updates": 160
+    },
+    "fit-640": {
+      "arms": {
+        "supervised": {
+          "checkpoint": {
+            "model_state": {
+              "bytes": 92144,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised-model_state.pt",
+              "sha256": "7476b31bc5ad52fa7114676b7f2c6fe259714ab9506cf52cc0390db8975c1ba5"
+            },
+            "optimizer_state": {
+              "bytes": 190599,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised-optimizer_state.pt",
+              "sha256": "7bc4f111d4d63f2c715794050b6c4d0f00359773f6b84f139e14c17ae38c7541"
+            }
+          },
+          "final": {
+            "expected_reward": 0.9600555300712585,
+            "rejected_short_body_mass": 0.017329061403870583,
+            "train_token_ce": 1.7288599014282227
+          }
+        },
+        "supervised_plus_checked_feedback": {
+          "checkpoint": {
+            "model_state": {
+              "bytes": 92144,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised_plus_checked_feedback-model_state.pt",
+              "sha256": "a735209c02007e7b133eb66346b4dbd37e8602aaa82693b40404a86ad93de255"
+            },
+            "optimizer_state": {
+              "bytes": 190599,
+              "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised_plus_checked_feedback-optimizer_state.pt",
+              "sha256": "f08ec8f2bcd41ff721ce412435d6bfdbefdf835b885f27f51804846d07f22fbb"
+            }
+          },
+          "final": {
+            "expected_reward": 0.9800273180007935,
+            "rejected_short_body_mass": 0.00016252454952336848,
+            "train_token_ce": 1.5048754215240479
+          }
+        }
+      },
+      "frozen": {
+        "bytes": 25445,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/frozen-generations.json",
+        "sha256": "04bd8035cf843d9724f93275cb325b12f4333bf10966e37d37b106c62843395f"
+      },
+      "tokenizer": {
+        "bytes": 3099,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/frozen-tokenizer.json",
+        "sha256": "07a450066991a06446e5ecaf6517e646d07770ab389542e687b58a0d66a92e9d"
+      },
+      "updates": 640
+    }
+  },
+  "train_sources": 10,
+  "training_evidence": {
+    "bytes": 187879,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/checked-training/manifest.json",
+    "sha256": "8baf91d776f46c6fe745eb379925fbbb66d8cbffc464caa8f33430f76cae3cba"
+  },
+  "training_qualified_on_statutory_meaning": false
+}

@@ -1,0 +1,118 @@
+{
+  "evidence": {
+    "comparison": {
+      "bytes": 260462,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-rejected-rollout-retention-eval-znYAE6Ar/native-verification/comparison.json",
+      "sha256": "1aabaa99d0b81c370f13277e9fe990f306891be692c645820c9f8ac884375bc9"
+    },
+    "inference": {
+      "bytes": 969,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-rejected-rollout-retention-eval-znYAE6Ar/infer.time-and-stderr",
+      "sha256": "bcef8d3147ba7937396d0e09458816e87c51a1340fd269655c6ddc2b6060c0c3"
+    },
+    "predictions": {
+      "bytes": 128049,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-rejected-rollout-retention-eval-znYAE6Ar/frozen-predictions.json",
+      "sha256": "acdd50fd961ead16c50a8f82b9adfbddc37df84ff12485d4dc7ec9b9a943a12e"
+    },
+    "prior_width_comparison": {
+      "bytes": 5152,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-proof-width-eval-79of5YH6/CLOSED-matched-proof-width-with-guarded-Lean-results.json",
+      "sha256": "fa8f57272a0234f4f786a01881f1672caff42d88ffb843bbd663d0bf614eb235"
+    },
+    "protocol": {
+      "bytes": 8226,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-rejected-rollout-retention-eval-znYAE6Ar/frozen-evaluation-protocol.json",
+      "sha256": "1bdb17f5e2f846dbfd7d0b047cf77469f704d25c0c31caa540ca2086eff5f197"
+    },
+    "training": {
+      "bytes": 20377,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-width16-rejected-rollout-bfTp6AxG/CLOSED-rejected-rollout-matched-train-only-continuation.json",
+      "sha256": "f192048e33dae58ba91b096e8c884db925e93207241971d8e244cbda655805e6"
+    },
+    "verification": {
+      "bytes": 1030,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-rejected-rollout-retention-eval-znYAE6Ar/verify.time-and-stderr",
+      "sha256": "d3d12483c77652635b887db2bba96c3108f773f81a06c334672590054ed67b5f"
+    }
+  },
+  "exact_candidate_receipts_replayed": 32,
+  "exact_checker_receipts_replayed": 8,
+  "fresh_candidate_checks": 1,
+  "fresh_generalization_estimate": false,
+  "model_promotion": false,
+  "results": {
+    "free": {
+      "matched_four_checked_recipes": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 8
+        },
+        "total": 8
+      },
+      "two_native_train_rejections": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 8
+        },
+        "total": 8
+      }
+    },
+    "ranked": {
+      "constructive_fixed": {
+        "accepted": 3,
+        "mean_accepted_proof_utf8_bytes": 113.0,
+        "status_counts": {
+          "error": 5,
+          "proved": 3
+        },
+        "total": 8
+      },
+      "fixed_tactics_first": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 42.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      },
+      "matched_four_checked_recipes": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 12.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      },
+      "shortest_first": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 8
+        },
+        "total": 8
+      },
+      "two_native_train_rejections": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 12.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      }
+    }
+  },
+  "same_previous_accepted_proof": [
+    [
+      "h261218-flax-keldora-two-notch",
+      "intro n; rfl",
+      12
+    ]
+  ],
+  "statutory_admission": false
+}

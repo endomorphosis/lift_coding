@@ -1,0 +1,1071 @@
+{
+  "after_inference_reference": {
+    "bytes": 34525,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-reward-holdout-69c2i5y3/reference.json",
+    "sha256": "aa1302a40c3fd84f626de748a72d55bff73cc19ba3020abfe05f065957625f20"
+  },
+  "all_attempt_loss_counts_each_abstention_as_one": true,
+  "case_counts": {
+    "compiled_readbacks": 36,
+    "native_proof_body_equivalences": 64,
+    "negative_fixed_recipe_controls": 2
+  },
+  "compiled_occurrences": {
+    "role-reward-eval/0002": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "9ba19e2bf4e07dff43666461769e16f49b5c959705914fb14081a51c48e83748",
+      "module": "LegalCalendar.Candidate0000"
+    },
+    "role-reward-eval/0003": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "57ac579fc6b4e6647b256eaf7cf4c42311db998598049d7c1b2d13632f6f1751",
+      "module": "LegalCalendar.Candidate0001"
+    },
+    "role-reward-eval/0005": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "426286ae55728091923e5bf7d1c0913ddf5d285a63be0f4900b96461560e1821",
+      "module": "LegalCalendar.Candidate0002"
+    },
+    "role-reward-eval/0006": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "7126d3eed869132cfb500ffb6e3ab16925bd470ba43ccfbd421a4e6ef1d17d86",
+      "module": "LegalCalendar.Candidate0003"
+    },
+    "role-reward-eval/0008": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "ceb049d1418ba49f36fe2a9560a1e5c7b0cefe033761b749d375f2ef10989e78",
+      "module": "LegalCalendar.Candidate0004"
+    },
+    "role-reward-eval/0009": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "1f14704ee11eea0c011143a859a15f9ca29601c0885133a7aad7abd7424017c0",
+      "module": "LegalCalendar.Candidate0005"
+    },
+    "role-reward-eval/0010": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "4c45354e15a939b3a78722be9d85438779beed316342ba1f8ce43f78aa604823",
+      "module": "LegalCalendar.Candidate0006"
+    },
+    "role-reward-eval/0011": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "05b0a3218660a80e5fd097dbddc367a22bcdf94f611f540bf4cd3b521155de25",
+      "module": "LegalCalendar.Candidate0007"
+    },
+    "role-reward-eval/0012": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "6a22903f1d6eb034d540a1c12818db6050cdae806cdc3cbd09398a8770d682ec",
+      "module": "LegalCalendar.Candidate0008"
+    },
+    "role-reward-eval/0013": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "9d172c1e93f17ee03d0cf2ebdc5a7b4515254dba0ef1eef6767c0d36be0172b6",
+      "module": "LegalCalendar.Candidate0009"
+    },
+    "role-reward-eval/0014": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "91e75d7e1345878a3374b98b18430490c03ceba2bbaaed91d94be1b1f62de07c",
+      "module": "LegalCalendar.Candidate0010"
+    },
+    "role-reward-eval/0015": {
+      "batch_index": 0,
+      "canonical_ir_sha256": "ae60b275e332aa9a4555aca0eba6e97ad3bfae2b36732f6ff91fc12c354c1945",
+      "module": "LegalCalendar.Candidate0011"
+    },
+    "role-reward-eval/0016": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "0f6c5385e878fe2c98df6b3a8f31d460f2ae5199a8c304c7b6ea6eeda53a005b",
+      "module": "LegalCalendar.Candidate0000"
+    },
+    "role-reward-eval/0018": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "4be8141123879c811fcc270198d80d30e46b075d3de25ac087b07e02555bc130",
+      "module": "LegalCalendar.Candidate0001"
+    },
+    "role-reward-eval/0020": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "0da2f0f663dd9dab9521876d982249caf88e0be19afe523388fa091961f22a69",
+      "module": "LegalCalendar.Candidate0002"
+    },
+    "role-reward-eval/0021": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "fa879eeb730b12ca579681532fb128c9654b249a4fc065b281d05484f81a08a3",
+      "module": "LegalCalendar.Candidate0003"
+    },
+    "role-reward-eval/0022": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "026d1f97b706928ae7b87ce0965409bc7559c308fc4a5432b40989241efe9582",
+      "module": "LegalCalendar.Candidate0004"
+    },
+    "role-reward-eval/0023": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "c3e1c49f59ac8a07cc9f1490d67fd5e7e1f4d67636adcdc78fa905e172696dce",
+      "module": "LegalCalendar.Candidate0005"
+    },
+    "role-reward-eval/0025": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "bd2b0ca1f6ce2de2d234244b754b73b4459c62dd14d13bbb5ee35cb04476eaa2",
+      "module": "LegalCalendar.Candidate0006"
+    },
+    "role-reward-eval/0026": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "b9e1b2611df5308275086f868e283feb3c826b68b48c32cbc24c82cf5980312c",
+      "module": "LegalCalendar.Candidate0007"
+    },
+    "role-reward-eval/0027": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "75e98bf549d1609c5df33c54ded1b362b8576b12bffad184f70c27cd26a9d19e",
+      "module": "LegalCalendar.Candidate0008"
+    },
+    "role-reward-eval/0028": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "b37d038610487065c97c20a7b0fc2b9c6ba55a1d84705cd7b3ec624d85eca42d",
+      "module": "LegalCalendar.Candidate0009"
+    },
+    "role-reward-eval/0029": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "374a5497951862048b484aeddee9c700b57f12a8657d470b05c30fd36a5eb8b5",
+      "module": "LegalCalendar.Candidate0010"
+    },
+    "role-reward-eval/0030": {
+      "batch_index": 1,
+      "canonical_ir_sha256": "6dd1a9e2cd67c76d598ba5072b709e73bbb6de3b7647b85d61934f93f2ef0cfc",
+      "module": "LegalCalendar.Candidate0011"
+    },
+    "role-reward-eval/0031": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "1c65ffa5036d4e51d2a5689e92b3db96014b84d22bb9c13f30f97ddf59637a00",
+      "module": "LegalCalendar.Candidate0000"
+    },
+    "role-reward-eval/0032": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "5f6bdc6347a1f4afecdd859f0dea1ea13703f011bf8e31928f6547ebe6fba4e2",
+      "module": "LegalCalendar.Candidate0001"
+    },
+    "role-reward-eval/0033": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "eafcd579289dbe83bf73c20b601e028a4c7ba653c782c287b412d4b0500d1d97",
+      "module": "LegalCalendar.Candidate0002"
+    },
+    "role-reward-eval/0034": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "98fba60808e7b1b93e13bff8a1598ed34b3ccd2124ff476bd251bd5f1f6277ce",
+      "module": "LegalCalendar.Candidate0003"
+    },
+    "role-reward-eval/0037": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "6f04af6dde0cae90c22b695ef866400ef35f8ed7f1860a6e350e7d36d5621bc7",
+      "module": "LegalCalendar.Candidate0004"
+    },
+    "role-reward-eval/0038": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "b254379df050ceadab2b92778cf7c9a7f10b91121e3a1036a1a2c10687841a76",
+      "module": "LegalCalendar.Candidate0005"
+    },
+    "role-reward-eval/0040": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "c0e3174b7a9ed94545340479676cc1d47c691d3bb34e5f7a48a31381683dc837",
+      "module": "LegalCalendar.Candidate0006"
+    },
+    "role-reward-eval/0041": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "b9f57641e429cd012de7d83aa8ee81cc78d5e661e797e911ce6b4219bfc4b87a",
+      "module": "LegalCalendar.Candidate0007"
+    },
+    "role-reward-eval/0044": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "2233089b78d704d709ac1d40cb6467b45c4ef6fbb20cfc3cd0d81c26ec3487a1",
+      "module": "LegalCalendar.Candidate0008"
+    },
+    "role-reward-eval/0045": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "ee0d02a68e7e20362fa7eb74a6012876f70cc15306d87fa718fe9b1adb1a3d73",
+      "module": "LegalCalendar.Candidate0009"
+    },
+    "role-reward-eval/0046": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "7236b2c1acbdca77fd13a07e268bd9c5e743892913b33053d5f7f11a4654d5b6",
+      "module": "LegalCalendar.Candidate0010"
+    },
+    "role-reward-eval/0047": {
+      "batch_index": 2,
+      "canonical_ir_sha256": "4f98289f081a2add4a5aa9d398672d738337062431df49b0f403e7215b33e358",
+      "module": "LegalCalendar.Candidate0011"
+    }
+  },
+  "evaluation_operator": {
+    "bytes": 15024,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/verify_transfer.py",
+    "sha256": "dd8ece24103be17af974983bfa2e410ddfa0be433371646d54844a242fbf630f"
+  },
+  "first_readback_assertion_corrected": "Generated module names restart for each independent build. Reconcile by batch and source ID.",
+  "fit_and_inference": {
+    "fit": {
+      "augmented-1729": {
+        "outputs": {
+          "fit-report.json": {
+            "bytes": 2748,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-fit/fit-report.json",
+            "sha256": "53a80d7c67af5ed69c7f39f4ae18ff948ad7ad1cc4534e9ae91cfb950f10cffc"
+          },
+          "overlay.json": {
+            "bytes": 27126,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-fit/overlay.json",
+            "sha256": "0f282eb734502e18dcc5898df5110b6816b1e3d407f98cd6b952318f959b70c8"
+          }
+        },
+        "request": {
+          "bytes": 181,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-fit/request.json",
+          "sha256": "54044be7b97393e2f8977a0639977535b90137d6c80102b6e2a75e0961bf320a"
+        },
+        "terminal": {
+          "bytes": 4863,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-fit/terminal.json",
+          "sha256": "e6f1d5070c2907c5a682ee3c90eb93fe6cc6171c2e230410c780e12290bfd3cb"
+        }
+      },
+      "augmented-1733": {
+        "outputs": {
+          "fit-report.json": {
+            "bytes": 2742,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-fit/fit-report.json",
+            "sha256": "b7b6a84956508204e1a6dc3b3eb104e7cbe1116ea28b230520b08601dd260796"
+          },
+          "overlay.json": {
+            "bytes": 27088,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-fit/overlay.json",
+            "sha256": "1d3aaff9bc171cd47d62d34c1b1859e406b7ca206078ea05ac7d7d2091d55cbd"
+          }
+        },
+        "request": {
+          "bytes": 181,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-fit/request.json",
+          "sha256": "6ec2e231b059fb58d3ed84f1fde40a0c4b76b65f1c1c96fdfb655583a787f2da"
+        },
+        "terminal": {
+          "bytes": 4863,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-fit/terminal.json",
+          "sha256": "070658ba0aef86bd05d63553645a701f33ec1db5a2d4ad2d1111ef82c7570cbb"
+        }
+      },
+      "plain-1729": {
+        "outputs": {
+          "fit-report.json": {
+            "bytes": 2741,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-fit/fit-report.json",
+            "sha256": "c1f851b6d8a8d865efa516a8920ca1e146bbaa495f60eb0eca2b050908d76ace"
+          },
+          "overlay.json": {
+            "bytes": 27112,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-fit/overlay.json",
+            "sha256": "992d7748ef330535ac661f63737a6272695456c57b363e242b1553a8bdfa0f72"
+          }
+        },
+        "request": {
+          "bytes": 181,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-fit/request.json",
+          "sha256": "0d85e1711e7843e70df2f973a2ec197548815ff234567ec4c343c5d4ff5f8b20"
+        },
+        "terminal": {
+          "bytes": 4858,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-fit/terminal.json",
+          "sha256": "ffae0e52009269a9983fb6300d9fff7a4de674509e452d78339510975dc2e2fe"
+        }
+      },
+      "plain-1733": {
+        "outputs": {
+          "fit-report.json": {
+            "bytes": 2745,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-fit/fit-report.json",
+            "sha256": "f60d564c810452ce69c913ac975ce7874550a36f8fd671a0d3154f7ad00d76c8"
+          },
+          "overlay.json": {
+            "bytes": 27135,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-fit/overlay.json",
+            "sha256": "60d7b9fe10f76439bf59fa493c0ef616116f7cb2df4b0a733845fce3983decf7"
+          }
+        },
+        "request": {
+          "bytes": 181,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-fit/request.json",
+          "sha256": "d1d067f2c79078cb45ea4d1d232c8b4bfd63c67f5272cc0e4f8fc468668e7772"
+        },
+        "terminal": {
+          "bytes": 4858,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-fit/terminal.json",
+          "sha256": "3431d10f6acfcdcee5e69ccb97e774d76d7980f27b52b5caad6c4d6ba3e17bf2"
+        }
+      }
+    },
+    "predict": {
+      "augmented-1729": {
+        "outputs": {
+          "predictions.json": {
+            "bytes": 595279,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-predict/predictions.json",
+            "sha256": "9bfb3d3b109cd14450d9bd3b464de6d8b8231a00b653242332659f68ba731f4f"
+          }
+        },
+        "request": {
+          "bytes": 274,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-predict/request.json",
+          "sha256": "c5fb0456dee9b37ccf18f32c2692e119c6549e1e96e5bb49bf1bc1f87d2a7c5d"
+        },
+        "terminal": {
+          "bytes": 4408,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-predict/terminal.json",
+          "sha256": "08f653dca1454eb386bb34a84637654bdb69eab0193d0bcb11846fa1e748ed43"
+        }
+      },
+      "augmented-1733": {
+        "outputs": {
+          "predictions.json": {
+            "bytes": 616928,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-predict/predictions.json",
+            "sha256": "3e9b55432541cc84e4c16849d1f03638627bafc143bb674297342c01ca923588"
+          }
+        },
+        "request": {
+          "bytes": 274,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-predict/request.json",
+          "sha256": "6d3894088deb460a7898c7d02083a004ddc656ab6b146f14c6089e94f9da0ae1"
+        },
+        "terminal": {
+          "bytes": 4411,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-predict/terminal.json",
+          "sha256": "066b1705fd75277ed86cf191497b9f9b8d7b9264a106234a9e2e4f76d444e6a1"
+        }
+      },
+      "plain-1729": {
+        "outputs": {
+          "predictions.json": {
+            "bytes": 579160,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-predict/predictions.json",
+            "sha256": "87782e64cc8fa3fdd4f54583b7e4982451b37a52602ed4f1610625e1beb480b2"
+          }
+        },
+        "request": {
+          "bytes": 274,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-predict/request.json",
+          "sha256": "c71e36831f9430c60a1eb38cb890812575737af7bc096bddcecf397a34f7596b"
+        },
+        "terminal": {
+          "bytes": 4405,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-predict/terminal.json",
+          "sha256": "384cfa07e549e28ddb5a8679c8df20869d63a038e24337d8bca4204ebdc8f162"
+        }
+      },
+      "plain-1733": {
+        "outputs": {
+          "predictions.json": {
+            "bytes": 571131,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-predict/predictions.json",
+            "sha256": "3a2ff056649695f4507ca3bb4ef0a6412df8e8fc9713b74f4c9815261c5357d5"
+          }
+        },
+        "request": {
+          "bytes": 274,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-predict/request.json",
+          "sha256": "deac5ed72cb858120e8a47da1375f754ac1ca923bfb5a88ca43ec0f55f5e6227"
+        },
+        "terminal": {
+          "bytes": 4407,
+          "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-predict/terminal.json",
+          "sha256": "72df83e319f38dc6a5e35d5dcd1fd9fead66486dd5be4321b36c5d490f610ccb"
+        }
+      }
+    }
+  },
+  "frozen_protocol": {
+    "bytes": 6241,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/protocol.json",
+    "sha256": "d7f1295d5fa27a7b36834c298a083fd3d41d305370977417543c7be973182798"
+  },
+  "grant_of_statutory_review_or_corpus_admission": false,
+  "holdout_authorship": {
+    "bytes": 8336,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-reward-holdout-69c2i5y3/heldout-panel.json",
+    "sha256": "7e7ee83077d9ac8042b046499f3dd040452e19a550f109dd4029d884cbca7b1b"
+  },
+  "lean_preparation": {
+    "bytes": 327530,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-source-only-preparation.json",
+    "sha256": "0a6d9e9c5deae4343d62b6a5652316cbf733fae887a50d218e5d6ec705520b31"
+  },
+  "native_receipts": [
+    {
+      "compiled_only_readback": {
+        "bytes": 23367,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-00/compiled-readback.json",
+        "sha256": "b25dab96fd84725e77dffa22474407cc00db6f9afa2e1d91f2e07d4269672cdf"
+      },
+      "native_roster": {
+        "bytes": 4690,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-00/verification-roster.json",
+        "sha256": "c3781558a0e9acdfdfa7d3e2cd6ad12527150d84168450e5210a9fba2627a436"
+      },
+      "terminal": {
+        "bytes": 15629,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-00/terminal.json",
+        "sha256": "d5526bc1491c37e2600d93aa7f928d75fd06d7aa3bb7604fe6595fbdc6abc9e4"
+      }
+    },
+    {
+      "compiled_only_readback": {
+        "bytes": 23487,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-01/compiled-readback.json",
+        "sha256": "20cfeed127fe9a95947e393c08b51df4ce225a6cc17ca1b99645b15b2fefe9dc"
+      },
+      "native_roster": {
+        "bytes": 4212,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-01/verification-roster.json",
+        "sha256": "f348e18c050a9dbc41b282e30a4318d9cd8c6f057aa2e8a1df3c70508506a780"
+      },
+      "terminal": {
+        "bytes": 14104,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-01/terminal.json",
+        "sha256": "c9fa9425b3a6033f96c1d20b1685ceaf243206e8a14a329f1177ee5400a154b9"
+      }
+    },
+    {
+      "compiled_only_readback": {
+        "bytes": 23628,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-02/compiled-readback.json",
+        "sha256": "7eb805c9f84ee6a5a003b46888e0d9a7c62845e8fd1134f26ddbb24de434e019"
+      },
+      "native_roster": {
+        "bytes": 4413,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-02/verification-roster.json",
+        "sha256": "5d04267e694d0abb03c042ca0e90ac734f009c786085597c1f36ce3de00a77ab"
+      },
+      "terminal": {
+        "bytes": 14193,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/lean-batch-02/terminal.json",
+        "sha256": "0831d3219e25522ddc3fccee16fa79f2a9c65b2bda16df56d5d92c4c7da28f36"
+      }
+    }
+  ],
+  "operator": {
+    "bytes": 10058,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/run_transfer.py",
+    "sha256": "d33e9835dbb430e6b5a4d3e6306ca90b6b3ca5ee4e235f39c81b1a72d05a060c"
+  },
+  "per_arm": {
+    "augmented-1729/frozen": {
+      "all": {
+        "abstained": 27,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.604310956353861,
+        "copied_all_fields": 31,
+        "denominator": 48,
+        "raw_modality_correct": 29,
+        "reconstruction_original_exact": 15,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.09556790023739652,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 21
+      },
+      "familiar_vocabulary": {
+        "abstained": 10,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5002885793743886,
+        "copied_all_fields": 21,
+        "denominator": 24,
+        "raw_modality_correct": 15,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1433518503560948,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 14
+      },
+      "novel_vocabulary": {
+        "abstained": 17,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.7083333333333334,
+        "copied_all_fields": 10,
+        "denominator": 24,
+        "raw_modality_correct": 14,
+        "reconstruction_original_exact": 7,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 7
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "augmented-1729/kernel_binary": {
+      "all": {
+        "abstained": 25,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5769638850496883,
+        "copied_all_fields": 31,
+        "denominator": 48,
+        "raw_modality_correct": 33,
+        "reconstruction_original_exact": 15,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.11714202097326254,
+        "triplets_complete": 2,
+        "typed_exact_and_lean_verified": 23
+      },
+      "familiar_vocabulary": {
+        "abstained": 8,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.4455944367660433,
+        "copied_all_fields": 21,
+        "denominator": 24,
+        "raw_modality_correct": 18,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1683916551490649,
+        "triplets_complete": 2,
+        "typed_exact_and_lean_verified": 16
+      },
+      "novel_vocabulary": {
+        "abstained": 17,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.7083333333333334,
+        "copied_all_fields": 10,
+        "denominator": 24,
+        "raw_modality_correct": 15,
+        "reconstruction_original_exact": 7,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 7
+      },
+      "selected_proof_body_utf8_bytes": 80,
+      "selected_proof_recipe": "detour"
+    },
+    "augmented-1729/kernel_length": {
+      "all": {
+        "abstained": 25,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5769638850496883,
+        "copied_all_fields": 31,
+        "denominator": 48,
+        "raw_modality_correct": 33,
+        "reconstruction_original_exact": 15,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.11714202097326254,
+        "triplets_complete": 2,
+        "typed_exact_and_lean_verified": 23
+      },
+      "familiar_vocabulary": {
+        "abstained": 8,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.4455944367660433,
+        "copied_all_fields": 21,
+        "denominator": 24,
+        "raw_modality_correct": 18,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1683916551490649,
+        "triplets_complete": 2,
+        "typed_exact_and_lean_verified": 16
+      },
+      "novel_vocabulary": {
+        "abstained": 17,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.7083333333333334,
+        "copied_all_fields": 10,
+        "denominator": 24,
+        "raw_modality_correct": 15,
+        "reconstruction_original_exact": 7,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 7
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "augmented-1729/supervised": {
+      "all": {
+        "abstained": 19,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.4519638850496883,
+        "copied_all_fields": 31,
+        "denominator": 48,
+        "raw_modality_correct": 44,
+        "reconstruction_original_exact": 21,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.09290574077189788,
+        "triplets_complete": 8,
+        "typed_exact_and_lean_verified": 29
+      },
+      "familiar_vocabulary": {
+        "abstained": 4,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.2789277700993766,
+        "copied_all_fields": 21,
+        "denominator": 24,
+        "raw_modality_correct": 23,
+        "reconstruction_original_exact": 12,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1347133241192519,
+        "triplets_complete": 6,
+        "typed_exact_and_lean_verified": 20
+      },
+      "novel_vocabulary": {
+        "abstained": 15,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.625,
+        "copied_all_fields": 10,
+        "denominator": 24,
+        "raw_modality_correct": 21,
+        "reconstruction_original_exact": 9,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 2,
+        "typed_exact_and_lean_verified": 9
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "augmented-1733/frozen": {
+      "all": {
+        "abstained": 28,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.6131527738446638,
+        "copied_all_fields": 36,
+        "denominator": 48,
+        "raw_modality_correct": 24,
+        "reconstruction_original_exact": 16,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0715666572271931,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 20
+      },
+      "familiar_vocabulary": {
+        "abstained": 12,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5596388810226609,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 12,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.11927776204532185,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 12
+      },
+      "novel_vocabulary": {
+        "abstained": 16,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.6666666666666666,
+        "copied_all_fields": 12,
+        "denominator": 24,
+        "raw_modality_correct": 12,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 8
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "augmented-1733/kernel_binary": {
+      "all": {
+        "abstained": 20,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5049580674857607,
+        "copied_all_fields": 36,
+        "denominator": 48,
+        "raw_modality_correct": 37,
+        "reconstruction_original_exact": 16,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.15135668711844688,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 28
+      },
+      "familiar_vocabulary": {
+        "abstained": 4,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.34324946830485475,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 20,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.21189936196582565,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 20
+      },
+      "novel_vocabulary": {
+        "abstained": 16,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.6666666666666666,
+        "copied_all_fields": 12,
+        "denominator": 24,
+        "raw_modality_correct": 17,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 8
+      },
+      "selected_proof_body_utf8_bytes": 80,
+      "selected_proof_recipe": "detour"
+    },
+    "augmented-1733/kernel_length": {
+      "all": {
+        "abstained": 20,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5049580674857607,
+        "copied_all_fields": 36,
+        "denominator": 48,
+        "raw_modality_correct": 37,
+        "reconstruction_original_exact": 16,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.15135668711844688,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 28
+      },
+      "familiar_vocabulary": {
+        "abstained": 4,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.34324946830485475,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 20,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.21189936196582565,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 20
+      },
+      "novel_vocabulary": {
+        "abstained": 16,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.6666666666666666,
+        "copied_all_fields": 12,
+        "denominator": 24,
+        "raw_modality_correct": 17,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 8
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "augmented-1733/supervised": {
+      "all": {
+        "abstained": 18,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.4496438598354875,
+        "copied_all_fields": 36,
+        "denominator": 48,
+        "raw_modality_correct": 40,
+        "reconstruction_original_exact": 20,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.11943017573677994,
+        "triplets_complete": 6,
+        "typed_exact_and_lean_verified": 30
+      },
+      "familiar_vocabulary": {
+        "abstained": 4,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.31595438633764156,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 20,
+        "reconstruction_original_exact": 10,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1791452636051699,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 20
+      },
+      "novel_vocabulary": {
+        "abstained": 14,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5833333333333334,
+        "copied_all_fields": 12,
+        "denominator": 24,
+        "raw_modality_correct": 20,
+        "reconstruction_original_exact": 10,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.0,
+        "triplets_complete": 2,
+        "typed_exact_and_lean_verified": 10
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "plain-1729/frozen": {
+      "all": {
+        "abstained": 33,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.737898742613403,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 28,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.16127597636288948,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 15
+      },
+      "familiar_vocabulary": {
+        "abstained": 9,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.4757974852268059,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 15,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.16127597636288948,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 15
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 13,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "plain-1729/kernel_binary": {
+      "all": {
+        "abstained": 31,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.7104866123224155,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 30,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1825504347927028,
+        "triplets_complete": 1,
+        "typed_exact_and_lean_verified": 17
+      },
+      "familiar_vocabulary": {
+        "abstained": 7,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.42097322464483117,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 17,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1825504347927028,
+        "triplets_complete": 1,
+        "typed_exact_and_lean_verified": 17
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 13,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 80,
+      "selected_proof_recipe": "detour"
+    },
+    "plain-1729/kernel_length": {
+      "all": {
+        "abstained": 31,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.7104866123224155,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 30,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1825504347927028,
+        "triplets_complete": 1,
+        "typed_exact_and_lean_verified": 17
+      },
+      "familiar_vocabulary": {
+        "abstained": 7,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.42097322464483117,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 17,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.1825504347927028,
+        "triplets_complete": 1,
+        "typed_exact_and_lean_verified": 17
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 13,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "plain-1729/supervised": {
+      "all": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.588291400819094,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 40,
+        "reconstruction_original_exact": 12,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.17658280163818804,
+        "triplets_complete": 8,
+        "typed_exact_and_lean_verified": 24
+      },
+      "familiar_vocabulary": {
+        "abstained": 0,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.17658280163818804,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 24,
+        "reconstruction_original_exact": 12,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.17658280163818804,
+        "triplets_complete": 8,
+        "typed_exact_and_lean_verified": 24
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 16,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "plain-1733/frozen": {
+      "all": {
+        "abstained": 35,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.7672581660015266,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 25,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.14064553600563648,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 13
+      },
+      "familiar_vocabulary": {
+        "abstained": 11,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.5345163320030532,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 13,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.14064553600563648,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 13
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 12,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "plain-1733/kernel_binary": {
+      "all": {
+        "abstained": 28,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.6716247341524273,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 38,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.21189936196582565,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 20
+      },
+      "familiar_vocabulary": {
+        "abstained": 4,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.34324946830485475,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 20,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.21189936196582565,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 20
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 18,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 80,
+      "selected_proof_recipe": "detour"
+    },
+    "plain-1733/kernel_length": {
+      "all": {
+        "abstained": 28,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.6716247341524273,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 38,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.21189936196582565,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 20
+      },
+      "familiar_vocabulary": {
+        "abstained": 4,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.34324946830485475,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 20,
+        "reconstruction_original_exact": 8,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.21189936196582565,
+        "triplets_complete": 4,
+        "typed_exact_and_lean_verified": 20
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 18,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    },
+    "plain-1733/supervised": {
+      "all": {
+        "abstained": 26,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.6213702812262186,
+        "copied_all_fields": 24,
+        "denominator": 48,
+        "raw_modality_correct": 44,
+        "reconstruction_original_exact": 11,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.17389879540265898,
+        "triplets_complete": 6,
+        "typed_exact_and_lean_verified": 22
+      },
+      "familiar_vocabulary": {
+        "abstained": 2,
+        "all_attempt_reconstruction_loss_1_for_unverified": 0.2427405624524374,
+        "copied_all_fields": 24,
+        "denominator": 24,
+        "raw_modality_correct": 22,
+        "reconstruction_original_exact": 11,
+        "surface_normalized_edit_loss_conditional_on_verified": 0.17389879540265898,
+        "triplets_complete": 6,
+        "typed_exact_and_lean_verified": 22
+      },
+      "novel_vocabulary": {
+        "abstained": 24,
+        "all_attempt_reconstruction_loss_1_for_unverified": 1.0,
+        "copied_all_fields": 0,
+        "denominator": 24,
+        "raw_modality_correct": 22,
+        "reconstruction_original_exact": 0,
+        "surface_normalized_edit_loss_conditional_on_verified": null,
+        "triplets_complete": 0,
+        "typed_exact_and_lean_verified": 0
+      },
+      "selected_proof_body_utf8_bytes": 3,
+      "selected_proof_recipe": "direct"
+    }
+  },
+  "prior_training_qualification": {
+    "bytes": 2062,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/kernel-reward-modality-head-9DkSHcpm/native-rewards/attempt-02/CLOSED-train-kernel-rewards.json",
+    "sha256": "6109aef35d854f2314958623720721f555378054a490441f266de73902396cc2"
+  },
+  "production_model_or_cache_written": false,
+  "result": {
+    "bytes": 296617,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/CLOSED-augmented-kernel-policy-transfer.json",
+    "sha256": "4174c9c741537a76877098c808a61c84e3302abcfd3b621ca86f5b6131ccd521"
+  },
+  "shortest_proof_rule_ties_length_reward_on_fixed_recipes": true,
+  "source_only": {
+    "bytes": 11899,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-reward-holdout-69c2i5y3/source-only.json",
+    "sha256": "ba81604e32ef3e15b1ba84f33f798a03c4319b1fa42deabdf5159d43e50e09b1"
+  },
+  "strict_mechanical_parser_exact_without_separate_native_cohort": 48,
+  "training_worker": {
+    "bytes": 6473,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/augmented-kernel-reward-transfer-vF6uoh5b/transfer_worker.py",
+    "sha256": "2058ee872d8e53689654624b09780a36bea58698b6e44903c96842ec7c95275f"
+  },
+  "whole_corpus_completion": false
+}

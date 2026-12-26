@@ -1,0 +1,203 @@
+{
+  "checker_only_controls_accepted": 12,
+  "checker_only_controls_total": 12,
+  "command_returncodes": {
+    "0": 19,
+    "1": 51
+  },
+  "comparison": {
+    "bytes": 542043,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/native-verification/comparison.json",
+    "sha256": "67b3594d4dfc8e213ad7f54377bafef829f4b64aace3fee8341b80ac2378498f"
+  },
+  "fit_arms": {
+    "base_feedback": {
+      "fit": {
+        "bytes": 35725,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/frozen-generations.json",
+        "sha256": "03a1ef90360f388a43ce902d35341c8a33fbf5e34dc44306d41778fd23e763ba"
+      },
+      "parameters": 21432,
+      "recorded_step_fields": {}
+    },
+    "base_supervised": {
+      "fit": {
+        "bytes": 35725,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/checked-proof-token-cache-augmentation-qmlQSKcM/fit/frozen-generations.json",
+        "sha256": "03a1ef90360f388a43ce902d35341c8a33fbf5e34dc44306d41778fd23e763ba"
+      },
+      "parameters": 21432,
+      "recorded_step_fields": {}
+    },
+    "expanded_feedback": {
+      "fit": {
+        "bytes": 3531,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/fit/frozen-generations.json",
+        "sha256": "ca2f03afc2787a3a9974a5dcaad6c148072e1995ec03e0db4a66fed4678fcafa"
+      },
+      "parameters": 21432,
+      "recorded_step_fields": {}
+    },
+    "expanded_supervised": {
+      "fit": {
+        "bytes": 3531,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-matched-proof-model-ranking-WL1Lug8E/fit/frozen-generations.json",
+        "sha256": "ca2f03afc2787a3a9974a5dcaad6c148072e1995ec03e0db4a66fed4678fcafa"
+      },
+      "parameters": 21432,
+      "recorded_step_fields": {}
+    }
+  },
+  "free_lean_submissions": 0,
+  "held_out_witnesses_opened_by_prediction": false,
+  "initial_verifier": {
+    "classification": "command supplied an incorrect expected protocol digest before inference/native verification",
+    "timing": {
+      "bytes": 1892,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/verify.time-and-stderr",
+      "sha256": "f30d2bda9a363f7cb2fc6dbc6e8d3f8df87c3589ccec78ef062a67823975d24a"
+    }
+  },
+  "legal_admission": false,
+  "model_updates_during_evaluation": 0,
+  "native_cleanup_confirmed_for_all_commands": true,
+  "output_token_cap": 96,
+  "physical_candidate_checks": 57,
+  "physical_native_commands": {
+    "bytes": 242512,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/native-verification/commands.jsonl",
+    "sha256": "a0571ce111515704cfb96524b8d9cf08d8e94296be49fb284dbf2df0838d710b"
+  },
+  "predictions": {
+    "bytes": 320061,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/frozen-predictions.json",
+    "sha256": "caf8fd33c6bc218aac9ff403560cfaa880561197b307bb870b48b91c21873747"
+  },
+  "protocol": {
+    "bytes": 6795,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/frozen-evaluation-protocol.json",
+    "sha256": "a4dea602a33572c96510397fe7f310d1bf1a82a97063d7ab8d45a8cb1c525c3c"
+  },
+  "results": {
+    "free": {
+      "base_feedback": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 12
+        },
+        "total": 12
+      },
+      "base_supervised": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 12
+        },
+        "total": 12
+      },
+      "expanded_feedback": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 12
+        },
+        "total": 12
+      },
+      "expanded_supervised": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 12
+        },
+        "total": 12
+      }
+    },
+    "ranked": {
+      "base_feedback": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 12
+        },
+        "total": 12
+      },
+      "base_supervised": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 12
+        },
+        "total": 12
+      },
+      "constructive_fixed": {
+        "accepted": 6,
+        "mean_accepted_proof_utf8_bytes": 113.0,
+        "status_counts": {
+          "error": 6,
+          "proved": 6
+        },
+        "total": 12
+      },
+      "expanded_feedback": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 12
+        },
+        "total": 12
+      },
+      "expanded_supervised": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 12
+        },
+        "total": 12
+      },
+      "fixed_tactics_first": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 12
+        },
+        "total": 12
+      },
+      "shortest_first": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 12
+        },
+        "total": 12
+      }
+    }
+  },
+  "scope": "Fictional supplied Lean goals and proof bodies",
+  "statutory_reconstruction_measured": false,
+  "successful_prediction": {
+    "stdout": {
+      "bytes": 248,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/infer.stdout",
+      "sha256": "d17111a9665b349c4212399ff7d578e8526b40ba02279b7fefa6ccc0e03c315b"
+    },
+    "timing": {
+      "bytes": 961,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/infer.time-and-stderr",
+      "sha256": "be172de4b934a3526cb64eb329e103ca517bebf4afa59c37a59fb110271cc3ad"
+    }
+  },
+  "successful_verifier": {
+    "stdout": {
+      "bytes": 1689,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/verify-exact.stdout",
+      "sha256": "63fce6f45026ed365b7e9023d56debca1a9720ffff9962d7fa3600a1165e5007"
+    },
+    "timing": {
+      "bytes": 1023,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/expanded-checkpoint-blind-proof-evaluation-Jmuai7Hv/verify-exact.time-and-stderr",
+      "sha256": "5d7dd46d6bd1c3d0a9e56a3c43d96a91d6aa94ec4590f59d204cb139cadd80a8"
+    }
+  },
+  "total_physical_native_invocations": 70
+}

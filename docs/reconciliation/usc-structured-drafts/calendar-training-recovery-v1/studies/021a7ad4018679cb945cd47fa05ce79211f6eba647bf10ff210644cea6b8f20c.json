@@ -1,0 +1,112 @@
+{
+  "cohorts": [
+    {
+      "junit": {
+        "bytes": 1409,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/compiled-fidelity.xml",
+        "sha256": "453ea860bccf5e1161b92eaab722eb5cac649c276d2397dddc62f5f00e6b409f"
+      },
+      "pass": 6
+    },
+    {
+      "junit": {
+        "bytes": 47311,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/legacy-batch-and-pair.xml",
+        "sha256": "986d95e09a9532945f32cdb8207e23b787569d432c13e9fa0ee86a12fb33c43c"
+      },
+      "pass": 230
+    }
+  ],
+  "failed_original_fit": {
+    "bytes": 459,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v01.stdout",
+    "sha256": "daae8c09342a6d88e7a9f6c94591fb53c502cbdd19b9f205f2969b4a9ac650b6"
+  },
+  "holdout_measured": false,
+  "hosted_ci_executed": false,
+  "legal_admission": false,
+  "original_diagnostic": {
+    "bytes": 684,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/dispatch-rejection-lean-json.stdout",
+    "sha256": "7d001696d29a655955e33dbe1aa640c87796bfbafcb069b13ca52a658e9b4153"
+  },
+  "owning_tests": {
+    "bytes": 7804,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/counted-next-compiled-prose-bBhBFHHw/datasets/tests/unit/logic/autoformal/test_legal_compiled_string_evaluation_v1.py",
+    "sha256": "d589ed4f21b177f19976e63bf96a103214f2801d0446130becc65289fd28bf56"
+  },
+  "resource_custody_closed": true,
+  "scope": "compiled typed source fidelity and bounded fictional proof-strategy feedback",
+  "score_summary": {
+    "bytes": 903,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/CLOSED-train-compiled-fidelity.json",
+    "sha256": "c30a80a5c41ab58d0ad63b244f6b786995748ada9c83ac3274aac038fc3d72a2"
+  },
+  "scorer": {
+    "bytes": 12468,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/counted-next-compiled-prose-bBhBFHHw/datasets/ipfs_datasets_py/logic/autoformal/legal_compiled_string_evaluation_v1.py",
+    "sha256": "cdbd04e752863c83c3183b632137fdab6deed2c606d1c30bd39d3e7467d9dbf9"
+  },
+  "scores": {
+    "changed_literal": {
+      "bytes": 5248,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/changed_literal-fidelity.json",
+      "sha256": "7ff8661dbdcc96a2cbda230fef6b252c31cdc39d51e50ff50af6f76f424ea3a2"
+    },
+    "converse": {
+      "bytes": 5248,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/converse-fidelity.json",
+      "sha256": "0c385873f3bddcaa0c16cf091a75f76c4fffcfa8670378e3bce67dc21bc2d86f"
+    },
+    "exchanged_object_operands": {
+      "bytes": 5248,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/exchanged_object_operands-fidelity.json",
+      "sha256": "7054073eae8b76346e75f9ee1f8974bb0c9f39c3910a893a6fa569a919276bbb"
+    },
+    "positive": {
+      "bytes": 5238,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/positive-fidelity.json",
+      "sha256": "753ef941377f5cb6ad8748adf9668379bfe714b852082882038d53b4d754578c"
+    }
+  },
+  "selected_exact_lean_receipts": {
+    "dispatch-console.direct.json": {
+      "bytes": 7176,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v02/dispatch-console.direct.json",
+      "sha256": "996caefc8495f318ce465bde43249807b0b000311aefd0f14e2905e84d9e90cb"
+    },
+    "dispatch-console.explicit.json": {
+      "bytes": 7714,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v02/dispatch-console.explicit.json",
+      "sha256": "6eeeb2b4e47059530f2f0874e71d3d544dfe6de1bb34af6a6c6defe9fd02230c"
+    },
+    "dispatch-console.wrong.json": {
+      "bytes": 6999,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v02/dispatch-console.wrong.json",
+      "sha256": "6e673a03581cfe662aac2cb98c9274fd9cfe6e7cb6504bf3814e228cbb723ca9"
+    },
+    "lens-cradle.direct.json": {
+      "bytes": 7198,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v02/lens-cradle.direct.json",
+      "sha256": "7a1ccdd37a3eedcb5671fc5d2fa1ffd2ce2a7a1ed88e4f2b6a46b43e3535ad68"
+    },
+    "lens-cradle.explicit.json": {
+      "bytes": 7640,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v02/lens-cradle.explicit.json",
+      "sha256": "9df578877b346b51dd1a9d411f32b5e3abcdd2d671a6b11dc581ce741244ab1e"
+    },
+    "lens-cradle.wrong.json": {
+      "bytes": 7219,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v02/lens-cradle.wrong.json",
+      "sha256": "678611fe0ada28a6041667e0fd362ac2091398c73069cffd2120638f5f45579a"
+    }
+  },
+  "source_to_lean_model_fit": false,
+  "tiny_proof_policy_fit": {
+    "bytes": 4289,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/compiled-string-fidelity-XNZOTbDG/proof-fit-v02/CLOSED-authored-string-checked-proof-policy-fit.json",
+    "sha256": "55a34100027d98b09cf8929676afc3e2e8fe7c2b1344682b256db276e8e27042"
+  },
+  "training_scope": "two fixed fictional TRAIN proof tasks, three strategies, two updates",
+  "unique_software_tests": 236
+}

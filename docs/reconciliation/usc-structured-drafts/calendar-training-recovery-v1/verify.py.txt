@@ -1,0 +1,140 @@
+"""Reconstruct this archive as data. No Lean code or classifier is executed."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+VERSION = "c8487bbff95b6cb6c45d190464ee93729d75b1e516f13067ac9cbb6d68df793f"
+BOOK = "8a5f17a2138b3dff7101ab13a53dad6a8a422838:ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md"
+BOOK_SHA = "2e9ca965fc21b25018f13ebf9d0c98910170f379c2a677908e971f76cb2e1ed4"
+PREFIX = "bf925a4bb1a80f84d34e7268ce0dcd1d13d55582e4dfc81dcdee7e9850e16cc2"
+
+def require(value, detail="source version mismatch"):
+    if not value:
+        raise ValueError(detail)
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+def git(directory, *args, data=None):
+    env = dict(PATH=os.defpath, LC_ALL="C", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_CEILING_DIRECTORIES=str(directory.parent), GIT_ALLOW_PROTOCOL="file",
+               GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    return subprocess.run(["git","-c","core.hooksPath="+os.devnull,"-c","gc.auto=0",*args],
+                          input=data, cwd=directory, env=env, stdout=subprocess.PIPE,
+                          check=True, timeout=30).stdout
+
+def names(repo):
+    if repo:
+        public = git(repo.resolve(strict=True),"cat-file","blob",BOOK)
+        require(sha(public)==BOOK_SHA, "public reference changed")
+        candidates = re.findall(rb"/" + rb"home/[A-Za-z0-9_.-]+/",public)
+    else:
+        candidates = [os.fsencode(str(Path.home())+"/")]
+    chosen = {p for p in candidates if sha(p)==PREFIX}
+    require(len(chosen)==1, "supply --datasets with the pinned public reference available locally")
+    prefix, = chosen
+    return prefix
+
+
+def relative(key):
+    require(type(key) is str and 1 <= len(key) <= 400)
+    require(all(x == ".lake" or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,192}", x)
+                for x in key.split("/")), "invalid member name")
+    return Path(key)
+
+
+def read(root, key, limit):
+    p = root / relative(key)
+    require(p.resolve(strict=True) == p and p.is_file() and p.stat().st_size <= limit, key)
+    with p.open("rb") as stream:
+        data = stream.read(limit + 1)
+    require(len(data) <= limit, key)
+    return data
+
+
+def verify(root, repo, destination=None):
+    from collections import Counter
+    root = root.resolve(strict=True)
+    encoded = read(root, "records.json", 4 << 20)
+    require(sha(encoded) == VERSION, "unexpected source inventory")
+    manifest = json.loads(encoded)
+    require(manifest["schema"] == "legalir-recovered-calendar-experiments/v1")
+    files, blobs = manifest["records"], manifest["blobs"]
+    require(manifest["no_admission"] is True and len(files) == 8621 and len(blobs) == 4945)
+    require(set(files.values()) == set(blobs), "content coverage mismatch")
+    prefix = names(repo)
+    require(sha(prefix) == manifest["path_substitutions"]["local_home_sha256"])
+    memory = b"/dev/" + b"shm/"
+    compiled = read(root, "compiled.bin", 64 << 20)
+    offsets, data, kinds, labels = [], {}, Counter(), Counter()
+    for expected, row in blobs.items():
+        k = row["category"]
+        kinds[k] += 1
+        transport = row["transport"]
+        if k == "olean":
+            require(row["carrier"] == "compiled.bin")
+            lo = row["offset"]
+            hi = lo + transport["bytes"]
+            require(0 <= lo < hi <= len(compiled))
+            offsets.append((lo, hi))
+            body = compiled[lo:hi]
+        else:
+            body = read(root, row["carrier"], transport["bytes"])
+        require(transport == dict(sha256=sha(body), bytes=len(body)), "stored bytes differ")
+        original = body.replace(b"@LOCAL-HOME@/", prefix).replace(b"@RAM-PATH@/", memory)
+        require(sha(original) == expected and len(original) == row["original_bytes"], "source bytes differ")
+        if k in {"lean", "configuration"}:
+            require(body == original, "the source must be byte exact")
+            original.decode("utf8")
+        elif k == "olean":
+            label = ("olean-header" if original.startswith(b"olean") else
+                     "authored-control" if original.startswith(b"author") else
+                     "synthetic-control" if original.startswith(b"synthe") else None)
+            require(label and row["label"] == label, "unclassified artifact")
+            labels[label] += 1
+        else:
+            require(k in {"cache", "documentary"})
+            json.loads(original)
+        data[expected] = original
+    end = 0
+    for lo, hi in sorted(offsets):
+        require(lo == end, "missing or repeated artifact range")
+        end = hi
+    require(end == len(compiled), "extra compiled bytes")
+    require(kinds == manifest["distinct"] and labels == manifest["headers"])
+    studies = manifest["studies"]
+    require(len(studies) == len({v["sha256"] for v in studies}) == 64)
+    for row in studies:
+        h = row["sha256"]
+        require(files[row["original"]] == h and blobs[h]["category"] == "documentary")
+        require(blobs[h]["carrier"] == row["restorable"])
+    total = sum(len(data[h]) for h in files.values())
+    require(manifest["original_bytes"] == total == 235857726, "total size")
+    require(Counter(blobs[h]["category"] for h in files.values()) == manifest["kinds"])
+    paths = {name: relative(name) for name in files}
+    if destination is not None:
+        parent = destination.parent.resolve(strict=True)
+        require(destination.name not in {"", ".", ".."})
+        base = parent / destination.name
+        base.mkdir(mode=0o700, exist_ok=False)
+        for name, h in sorted(files.items()):
+            out = base / paths[name]
+            out.parent.mkdir(mode=0o700, exist_ok=True, parents=True)
+            require(out.parent.resolve(strict=True) == out.parent)
+            with out.open("xb") as stream:
+                stream.write(data[h])
+            require(read(base, name, len(data[h])) == data[h], "restored file changed")
+    return dict(sha256=VERSION, observations=len(files), bytes=total, distinct=kinds,
+                headers=labels, studies=len(studies), admission=False)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--datasets", type=Path, help="Local Datasets Git repository for reading the published path convention")
+    parser.add_argument("--restore", type=Path, help="Create a new private directory and recover the original file bytes")
+    args = parser.parse_args()
+    print(json.dumps(verify(Path(__file__).parent, args.datasets, args.restore), sort_keys=True))

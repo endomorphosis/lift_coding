@@ -1,0 +1,395 @@
+{
+  "archive": {
+    "bytes": 108610077,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uscode-119-102-source-gHvTIM4g/official-xml.zip",
+    "sha256": "55c8d19543c4a972a33e33532b592ac3984c83fdcb04de9f5a64ef1f8483d300"
+  },
+  "batch_plan": {
+    "bytes": 35616604,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/release-plan/batch-plan.json",
+    "sha256": "33449e870f7cce70adb00cccc76813ccfd64dbf8f8e20e03160da62d98b78e67"
+  },
+  "changed_files": [
+    {
+      "bytes": 18298,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/docs/autoencoders/uscode_source_census.md",
+      "sha256": "3aeaa7ae55eff54f5b89f0a0e83bf80ea3478a1b43a2b9972a705b0a07225377"
+    },
+    {
+      "bytes": 1402167,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "e0cc7138abe04301d21c55712c6a670b6ae5420a9af54a1e0bc55826dbda6075"
+    },
+    {
+      "bytes": 48017,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/scripts/ops/legal_ir/census_uscode_sources.py",
+      "sha256": "0a65b75b4481b51f30e2c1c3923ea7aae587c97be8621ccbc54a156b6dadbbb5"
+    },
+    {
+      "bytes": 66035,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/test_uscode_official_xml_archive_inventory.py",
+      "sha256": "953d75be8092ef4b97e8b1a5925541cddca81a47f76019aed003fc1d37781d00"
+    }
+  ],
+  "completion_preservation": {
+    "first": {
+      "snapshot": {
+        "bytes": 2604,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/first-prefix-completions.sha256",
+        "sha256": "986f462d58a3e1aee775376889f360798cd3a516b6570e8c7edbd6a467eeac02"
+      },
+      "unchanged": 12
+    },
+    "second": {
+      "snapshot": {
+        "bytes": 6944,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/second-prefix-completions.sha256",
+        "sha256": "4f266e3c654dd45fe2b0f80d1d01f882c86a2e965b29ede506639704df44cc0c"
+      },
+      "unchanged": 32
+    }
+  },
+  "completion_receipts": [
+    {
+      "bytes": 3135,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000001/completed.json",
+      "sha256": "2f2e4198991fa40500cee6daf3a475d24e881adfb8ef70294ead981b246da809"
+    },
+    {
+      "bytes": 3136,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000002/completed.json",
+      "sha256": "69188dd6e2b94a0d7cbe8637f7fa9177495a6089852188a8d8f5a35be777d066"
+    },
+    {
+      "bytes": 3145,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000003/completed.json",
+      "sha256": "342f064353f15a2de93124d120331507cb266c3b1972136d64adf1f394c9ab64"
+    },
+    {
+      "bytes": 3139,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000004/completed.json",
+      "sha256": "8fdf766b9ead7b05792cbf571316c09c783db0ceff36bb59a89f64731f385d02"
+    },
+    {
+      "bytes": 3140,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000005/completed.json",
+      "sha256": "a6164691e12fe1c0ce2c1f6ec610601c62736d4c044dd1c1b81ae471be85da49"
+    },
+    {
+      "bytes": 3139,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000006/completed.json",
+      "sha256": "2d4ab9316d13df4a26880b1008b1ed427175e19947b6ce08f7957952d965e64b"
+    },
+    {
+      "bytes": 3144,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000007/completed.json",
+      "sha256": "bf9d39ed0bb4e63e8089d8592937f4a3b89925c18ff7550b91fa2dbd8cb5f611"
+    },
+    {
+      "bytes": 3143,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000008/completed.json",
+      "sha256": "e7baef8ed0f20aea66d0abb8a874490456a02dd7d014a031214668f86ec2fb28"
+    },
+    {
+      "bytes": 3139,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000009/completed.json",
+      "sha256": "fee905ccc3f94cecbc5505e2353d40f595ddad577aaf8b553a1f32d8aed3f98b"
+    },
+    {
+      "bytes": 3141,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000010/completed.json",
+      "sha256": "d10c9d92601d4006405073d2f279fae0b0fc6cde8bb82f898a480654418de8af"
+    },
+    {
+      "bytes": 3141,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000011/completed.json",
+      "sha256": "75c22ae7ae16c92871b5bdfdc1dafe0652db9f9a0a2893c4497d6baaba376a55"
+    },
+    {
+      "bytes": 3140,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000012/completed.json",
+      "sha256": "687ee24ac62db780faca457981e028ba1b413ed677b8739c06202fa965bcf881"
+    },
+    {
+      "bytes": 3146,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000013/completed.json",
+      "sha256": "d270f61cfb7c85ee09517c6d761cc6b4f0c2fd9be183b3e9266f44e31492bc98"
+    },
+    {
+      "bytes": 3142,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000014/completed.json",
+      "sha256": "41384ceef75154affe761f97fddf0c336e680bdafb4bc987d88546d61713ad70"
+    },
+    {
+      "bytes": 3142,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000015/completed.json",
+      "sha256": "895ce510556a2ba25742590445c76f495c846c439ebbd7b7d262a4face294349"
+    },
+    {
+      "bytes": 3143,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000016/completed.json",
+      "sha256": "540d0e3800f55ef42b6cf66cd7577a0e92080af0b22f6e138e63f8deff19aefe"
+    },
+    {
+      "bytes": 3149,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000017/completed.json",
+      "sha256": "b32e0ce0b489a8f69a4681f4e5d18b03b4f672fd3cdb4c5e10e999b0c53c1e68"
+    },
+    {
+      "bytes": 3143,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000018/completed.json",
+      "sha256": "596d243a4c3cbee37c61491b1da4e55d3a9cc3ad299f385fb4fd4b04de1b226c"
+    },
+    {
+      "bytes": 3140,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000019/completed.json",
+      "sha256": "678a46490ac9b22feab4d370a9ed9adb4515937030b22814a291affc73bc1ec6"
+    },
+    {
+      "bytes": 3140,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000020/completed.json",
+      "sha256": "d74748c0e7b536c6cb68801e97060a7bc75579cac307cecefd7e4b8ac6837780"
+    },
+    {
+      "bytes": 3141,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000021/completed.json",
+      "sha256": "fc17138d20d681d29ba1599fafaa8b08e1a2c4a0a9a462851979877582d6e76f"
+    },
+    {
+      "bytes": 3144,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000022/completed.json",
+      "sha256": "20d5b557704a85f0135bad7965d094da85d17fa576e5e91062c98a69eb62cd86"
+    },
+    {
+      "bytes": 3145,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000023/completed.json",
+      "sha256": "f43137c3fbe731016aa082b6141f760dbdc97bdfc3999910a545a2a1fa8d3c9f"
+    },
+    {
+      "bytes": 3145,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000024/completed.json",
+      "sha256": "4a08ef910170115ede976c79e270618ac198fe400cbc5aa0effbfa20d49d6b4d"
+    },
+    {
+      "bytes": 3146,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000025/completed.json",
+      "sha256": "ba09db0c31ff27fd85ff5dc83c3cd4f758347753c86379412f604973fee5db35"
+    },
+    {
+      "bytes": 3146,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000026/completed.json",
+      "sha256": "c8881cf250bbaaeb276aa6105cd927d28f07ed4aa415497ceb0aa36645618411"
+    },
+    {
+      "bytes": 3145,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000027/completed.json",
+      "sha256": "84c3a979ce78639215f7e92d1f8755b8e454586b26195b2310ecd04540b5db0a"
+    },
+    {
+      "bytes": 3146,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000028/completed.json",
+      "sha256": "8043cfd200963e44b08711f9f49fddc25412dfb426ea527c82dcb72b69d249f4"
+    },
+    {
+      "bytes": 3147,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000029/completed.json",
+      "sha256": "fe5e6a435d92a5b00ee9520235f17449bf70ce40ca13a237adf7fb9fd3725546"
+    },
+    {
+      "bytes": 3145,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000030/completed.json",
+      "sha256": "2439ea8709bd414e4fad52bbcd94972681f921f082bdf4308e2a5e3c554ed338"
+    },
+    {
+      "bytes": 3152,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000031/completed.json",
+      "sha256": "c3b168b51dcff75991f766ae5c231de86b1c3be6c47701d3928ef57d27b1a951"
+    },
+    {
+      "bytes": 3152,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000032/completed.json",
+      "sha256": "499ca34fc08364bdddcd3e1883436399e38acfd33bddd362ca94ade21a8e5766"
+    },
+    {
+      "bytes": 3150,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000033/completed.json",
+      "sha256": "76613a807d7c009121b8e038e12abe886ccc5087224e3b66cf6dfd33184f91e3"
+    },
+    {
+      "bytes": 3148,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000034/completed.json",
+      "sha256": "f35aae4ad05f6bf693517e77b93c9ec5ff2e1300044c0fd2d5df3268d1af5234"
+    },
+    {
+      "bytes": 3145,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix/batch-000035/completed.json",
+      "sha256": "152a8e5c87cb1e81e7f7a62df4a4133661d9c0c4bcb33c071a98d4c1ba71f6f3"
+    }
+  ],
+  "first_physical_stop": {
+    "batch": 36,
+    "completion_exists": false,
+    "measurement": {
+      "bytes": 2083,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/observed-batch-36-clipped-span-counts.json",
+      "sha256": "ca78b6e405c1ba32d4dbb48503e78a1c19e6a28a2c012bf0dc584733def40893"
+    }
+  },
+  "independent_single_occurrence_census": {
+    "bytes": 39997,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-physical-plannability-census-hYPLoxDc/CLOSED-current-roster-physical-plannability-census.json",
+    "sha256": "609dbc6e59ab5dec6ebcd48ace1768e575ef53c02509f9b1e771d5a4b797398b"
+  },
+  "integration_commit": "53ff3fa1404b19c1670969c8d1fa909d48fb95fa",
+  "inventory": {
+    "bytes": 180896579,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-footnote-regions-GM2Us76y/actual-roster-final/inventory.json",
+    "sha256": "ad324101beea41b7b516265717afea6eaa5995b0c757fc7829fdfabbc15e6814"
+  },
+  "invocations": {
+    "advance": {
+      "returncode": 1,
+      "stdout": {
+        "bytes": 0,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/prepare-prefix-advance.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "summary": null,
+      "terminal": {
+        "bytes": 3787,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/prepare-prefix-advance.time-and-stderr",
+        "sha256": "7ac1ab7f03ac34f173b8155d8696c872333384d4238176f95f2e37ef520d9fc7"
+      }
+    },
+    "first": {
+      "returncode": 0,
+      "stdout": {
+        "bytes": 350,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/prepare-prefix-first.stdout",
+        "sha256": "233f460c21b296f05a4b1660bcb17e8cc7dd5cd9344e12475ab979cb04acd79c"
+      },
+      "summary": {
+        "completed_batches": 12,
+        "legal_admission": false,
+        "plan_sha256": "33449e870f7cce70adb00cccc76813ccfd64dbf8f8e20e03160da62d98b78e67",
+        "planned_batches": 4614,
+        "release_point": "us/pl/119/102",
+        "reused_batches": 0,
+        "run_complete": false,
+        "schema": "legal-olrc-uslm-source-review-batch-state/v1",
+        "source_review_requests": 194,
+        "written_batches": 12
+      },
+      "terminal": {
+        "bytes": 1646,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/prepare-prefix-first.time-and-stderr",
+        "sha256": "e117d8a1fce72264605cbead67d8bde30b01b781b30a447208c24ee3e2b0e41d"
+      }
+    },
+    "resume": {
+      "returncode": 0,
+      "stdout": {
+        "bytes": 351,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/prepare-prefix-resume.stdout",
+        "sha256": "df1fd52eb959db78c1c852ee0f91fc6cc6b14733dc0a0bada78f77985f9012aa"
+      },
+      "summary": {
+        "completed_batches": 32,
+        "legal_admission": false,
+        "plan_sha256": "33449e870f7cce70adb00cccc76813ccfd64dbf8f8e20e03160da62d98b78e67",
+        "planned_batches": 4614,
+        "release_point": "us/pl/119/102",
+        "reused_batches": 12,
+        "run_complete": false,
+        "schema": "legal-olrc-uslm-source-review-batch-state/v1",
+        "source_review_requests": 815,
+        "written_batches": 20
+      },
+      "terminal": {
+        "bytes": 1645,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/prepare-prefix-resume.time-and-stderr",
+        "sha256": "d8bc7ba58b9815e704c2c64e0d2acf15be6043b8fd3bb5573f007a94f54d5797"
+      }
+    }
+  },
+  "legal_admission": false,
+  "legal_review_complete": false,
+  "model_updated": false,
+  "overlapping_unplanned_reasons": {
+    "ambiguous_physical_section_identifier": 14,
+    "documentary_descendant": 488,
+    "incomplete_body_selection": 10128,
+    "nested_main_section": 1,
+    "no_body_regions": 9548,
+    "repeated_section_identifier": 14,
+    "status_marked_ancestry": 310,
+    "status_marked_body_region": 52,
+    "status_marked_descendant": 34,
+    "status_marked_section": 9480,
+    "unclassified_section_child": 3,
+    "unsupported_physical_section_identifier": 7666
+  },
+  "plan_terminal": {
+    "bytes": 1345,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/plan.time-and-stderr",
+    "sha256": "34a3ded84ce9144e8a808b8bf02b7e42e32d66fa6341a99330e012b70c3f4dc3"
+  },
+  "plan_totals": {
+    "batch_count": 4614,
+    "main_sections": 60444,
+    "planned_sections": 46129,
+    "planned_selectors": 170596,
+    "preparation_limits_require_replay": true,
+    "structurally_complete_sections": 50316,
+    "unplanned_sections": 14315
+  },
+  "planning_report": {
+    "bytes": 4309884,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/release-plan/planning-report.json",
+    "sha256": "e4ed31cdc094fddc12dfd859792d04dd2c38ed5932d537a93a5d3906cfa7c39d"
+  },
+  "proof_verified": false,
+  "release_point": "us/pl/119/102",
+  "release_preparation_complete": false,
+  "replayed_prefix": {
+    "observation": {
+      "admitted": false,
+      "completed_batches": 35,
+      "documentary_spans": 1708,
+      "enqueued": false,
+      "formalized": false,
+      "head_prefix_32_receipts_unchanged": true,
+      "legal_review_completed": false,
+      "source_review_requests": 942,
+      "titles": [
+        "usc01.xml",
+        "usc02.xml"
+      ],
+      "unique_occurrences": 350
+    },
+    "pin": {
+      "bytes": 318,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/verified-prefix-35-counts.json",
+      "sha256": "9d8c8fb199d6f95aa11081e302158ee0ab3478d9b87a8058bed7230ddd557478"
+    }
+  },
+  "run_directory": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/actual-release-prefix",
+  "schema": "local-olrc-release-plan-and-prepared-prefix/v1",
+  "tests": {
+    "planner_and_coordinate_junit": {
+      "bytes": 19821,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/planner-and-coordinate.junit.xml",
+      "sha256": "436ba38dd900e2e3ba389debeddd3a51e62f8c9564a1b61962fca4d792035367"
+    },
+    "planner_and_coordinate_tests": 100,
+    "signed_physical_junit": {
+      "bytes": 1272,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/official-uslm-release-plan-vljRebMo/signed-physical.junit.xml",
+      "sha256": "f3493f6388faffd4df6a76dce89bc7997a8e42c95b1f75d2322d5aff9e22a7cf"
+    },
+    "signed_physical_tests": 6
+  },
+  "unplanned_complete_physical_identifier": 4187,
+  "unplanned_incomplete_structural": 10128,
+  "worktree": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets"
+}

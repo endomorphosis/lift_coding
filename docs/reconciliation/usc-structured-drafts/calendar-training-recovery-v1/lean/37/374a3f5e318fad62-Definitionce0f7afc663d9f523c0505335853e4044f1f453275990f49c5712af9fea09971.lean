@@ -1,0 +1,4 @@
+import LegalCorpusParent.Prelude
+namespace LegalCorpusParent.Definitionce0f7afc663d9f523c0505335853e4044f1f453275990f49c5712af9fea09971
+def interpreted : Bool := true
+end LegalCorpusParent.Definitionce0f7afc663d9f523c0505335853e4044f1f453275990f49c5712af9fea09971

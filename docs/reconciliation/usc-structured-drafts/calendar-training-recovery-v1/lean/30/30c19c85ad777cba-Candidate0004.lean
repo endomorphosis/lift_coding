@@ -1,0 +1,5 @@
+import LegalCalendar.Prelude
+namespace LegalCalendar.Candidate0004
+def qualifiedLegalFormula_0 {Entity Agent : Type} (i : Interpretation Entity Agent) : Nat → Prop := (i.modal "deontic:O" [] (some "explicit-clock:instantaneous") (fun t => i.atom "inspect" [i.constant "The Materials Committee"] t))
+def originalFormulaProvenance_0 : String := "{\"citation\":null,\"end_char\":56,\"source_id\":\"coordinate-rehearsal-9e6d0d2fda3a201f3821\",\"start_char\":0}"
+end LegalCalendar.Candidate0004

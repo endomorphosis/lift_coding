@@ -1,0 +1,266 @@
+{
+  "before_rescoring": {
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-action-phrase-qualification-ShJdBJWk/final-retrospective/retained-phrase-native-before-rescoring.json",
+    "sha256": "7e4e951391a0fc5b2120308e864a85cafadba418c44283bd096844dd3b48363c"
+  },
+  "comparisons": [
+    {
+      "admitted": false,
+      "build": {
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-action-phrase-qualification-ShJdBJWk/final-retrospective/retained-phrase-native-00/qualified-receipt.json",
+        "sha256": "0083d23e326f86b4419b911dc49ccdd1e80871d99b75cce7ee45db8c54b17129"
+      },
+      "proof_authority": false,
+      "readback": {
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-action-phrase-qualification-ShJdBJWk/final-retrospective/retained-phrase-artifact-only-00.json",
+        "sha256": "04c2f4a5a968a2bb75f6f19080125f145a3bc8dc0af3ebe50c9e4fb68b9d7ee4"
+      },
+      "references_opened_after_readback_verification": true,
+      "rows": [
+        {
+          "emitted_ir_preserved": true,
+          "exact_authored_reference_match": true,
+          "id": "contrast-norm-f90d877abc4a3e386b44f46f",
+          "module": "LegalCalendar.Candidate0000",
+          "readback_status": "reconstructed",
+          "source_sha256": "a8e8e64af1ad7d5e5e2049a9c0da0eda61f2bb1598b243e291ff913f5d50bea4"
+        },
+        {
+          "emitted_ir_preserved": true,
+          "exact_authored_reference_match": true,
+          "id": "contrast-norm-c18965487a1f1f88887484e3",
+          "module": "LegalCalendar.Candidate0001",
+          "readback_status": "reconstructed",
+          "source_sha256": "457272b0a93ce7798ebb9a6f6b30c729f0b147978ab0e8aebb3f4a85a39b9493"
+        },
+        {
+          "emitted_ir_preserved": true,
+          "exact_authored_reference_match": true,
+          "id": "contrast-norm-0dcd945d293847cb1966fda7",
+          "module": "LegalCalendar.Candidate0002",
+          "readback_status": "reconstructed",
+          "source_sha256": "3441d66d0e5db3f824a58827d521705fa0dc8ed9ad2070b349a07d138c5ac589"
+        }
+      ],
+      "schema": "legal-flat-compiled-reference-comparison/v1",
+      "source_semantics_verified": false,
+      "target_reference": {
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-action-phrase-qualification-ShJdBJWk/final-retrospective/retained-phrase-targets-00.json",
+        "sha256": "85bedfa04b16163309143fe3e2dbbfe9e9c6243b1c4690099347f0adfc177297"
+      },
+      "totals": {
+        "built": 3,
+        "emitted_ir_preserved": 3,
+        "exact_reference": 3,
+        "preserved_but_wrong": 0,
+        "readback_differs_from_emitted": 0,
+        "readback_reconstructed": 3
+      }
+    },
+    {
+      "admitted": false,
+      "build": {
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-action-phrase-qualification-ShJdBJWk/final-retrospective/retained-phrase-native-01/qualified-receipt.json",
+        "sha256": "2f02d5c7169aa15c0a50514a435508a1dd7cf14f818cb9a3cde9ef305b7d8f23"
+      },
+      "proof_authority": false,
+      "readback": {
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-action-phrase-qualification-ShJdBJWk/final-retrospective/retained-phrase-artifact-only-01.json",
+        "sha256": "c7b1f0f859a23e0ebc0469a2721c01380c947a21c4ef1e9609cd1be33ffc4714"
+      },
+      "references_opened_after_readback_verification": true,
+      "rows": [
+        {
+          "emitted_ir_preserved": true,
+          "exact_authored_reference_match": false,
+          "id": "contrast-norm-f90d877abc4a3e386b44f46f",
+          "module": "LegalCalendar.Candidate0000",
+          "readback_status": "reconstructed",
+          "source_sha256": "a8e8e64af1ad7d5e5e2049a9c0da0eda61f2bb1598b243e291ff913f5d50bea4"
+        }
+      ],
+      "schema": "legal-flat-compiled-reference-comparison/v1",
+      "source_semantics_verified": false,
+      "target_reference": {
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/flat-action-phrase-qualification-ShJdBJWk/final-retrospective/retained-phrase-targets-01.json",
+        "sha256": "a9104bff296238f2940d5a488dc3f5f3cd09cc0b177729b7971f74db61bde208"
+      },
+      "totals": {
+        "built": 1,
+        "emitted_ir_preserved": 1,
+        "exact_reference": 0,
+        "preserved_but_wrong": 1,
+        "readback_differs_from_emitted": 0,
+        "readback_reconstructed": 1
+      }
+    }
+  ],
+  "counts": {
+    "compiled_phrase_candidates": 4,
+    "documents": 24,
+    "oracle_document_coverage_after": 8,
+    "oracle_document_coverage_prior": 5,
+    "oracle_matched_pairs_after": 3,
+    "oracle_matched_pairs_prior": 0,
+    "previously_predicate_refused": 6,
+    "reference_exact_phrase_candidates": 3
+  },
+  "new_exact_ids": [
+    "contrast-norm-0dcd945d293847cb1966fda7",
+    "contrast-norm-c18965487a1f1f88887484e3",
+    "contrast-norm-f90d877abc4a3e386b44f46f"
+  ],
+  "no_weight_updates": true,
+  "records": [
+    {
+      "action": "must draw",
+      "checked_refusal": "predicted_normative_facets_differ_from_recognized_source",
+      "checked_status": "deferred",
+      "entry": null,
+      "facet_mismatches": [
+        {
+          "clause_id": "contrast-norm-f1c59987a7d9e9bd78abe04d",
+          "fields": [
+            "modality",
+            "action"
+          ]
+        }
+      ],
+      "id": "contrast-norm-f1c59987a7d9e9bd78abe04d",
+      "old_refusal": "native predicate identifier required; action paraphrase unsupported",
+      "rank": 4,
+      "readback_emitted_rule": false,
+      "reference_exact": false,
+      "span": {
+        "char_end": 27,
+        "char_start": 18
+      }
+    },
+    {
+      "action": "check over",
+      "checked_refusal": null,
+      "checked_status": "composed",
+      "entry": "201505939b52c9297d1f611c42f35ae4916ec60a23c7da2d8fd7c918a4cb18d0",
+      "facet_mismatches": [],
+      "id": "contrast-norm-f90d877abc4a3e386b44f46f",
+      "old_refusal": "native predicate identifier required; action paraphrase unsupported",
+      "rank": 2,
+      "readback_emitted_rule": true,
+      "reference_exact": true,
+      "span": {
+        "char_end": 36,
+        "char_start": 26
+      }
+    },
+    {
+      "action": "check over",
+      "checked_refusal": null,
+      "checked_status": "composed",
+      "entry": "b763e93eac34033a0747f424133eb2da2d75258d24533f66c02e81dc891cffd7",
+      "facet_mismatches": [],
+      "id": "contrast-norm-f90d877abc4a3e386b44f46f",
+      "old_refusal": "native predicate identifier required; action paraphrase unsupported",
+      "rank": 4,
+      "readback_emitted_rule": true,
+      "reference_exact": false,
+      "span": {
+        "char_end": 36,
+        "char_start": 26
+      }
+    },
+    {
+      "action": "hold back",
+      "checked_refusal": null,
+      "checked_status": "composed",
+      "entry": "b1c93a5ab540cf5e719929bc22b6798e14565ef33a7bc7206c0281de68a0ea3b",
+      "facet_mismatches": [],
+      "id": "contrast-norm-c18965487a1f1f88887484e3",
+      "old_refusal": "native predicate identifier required; action paraphrase unsupported",
+      "rank": 3,
+      "readback_emitted_rule": true,
+      "reference_exact": true,
+      "span": {
+        "char_end": 40,
+        "char_start": 31
+      }
+    },
+    {
+      "action": "pass on",
+      "checked_refusal": null,
+      "checked_status": "composed",
+      "entry": "98bccac633dfb1957971c41ede413105a2fdcead35637a11f7cf886b4ae2a729",
+      "facet_mismatches": [],
+      "id": "contrast-norm-0dcd945d293847cb1966fda7",
+      "old_refusal": "native predicate identifier required; action paraphrase unsupported",
+      "rank": 2,
+      "readback_emitted_rule": true,
+      "reference_exact": true,
+      "span": {
+        "char_end": 50,
+        "char_start": 43
+      }
+    },
+    {
+      "action": "to pass",
+      "checked_refusal": "predicted_normative_facets_differ_from_recognized_source",
+      "checked_status": "deferred",
+      "entry": null,
+      "facet_mismatches": [
+        {
+          "clause_id": "contrast-norm-ff904cb70e5002b82abed933",
+          "fields": [
+            "action"
+          ]
+        }
+      ],
+      "id": "contrast-norm-ff904cb70e5002b82abed933",
+      "old_refusal": "native predicate identifier required; action paraphrase unsupported",
+      "rank": 3,
+      "readback_emitted_rule": false,
+      "reference_exact": false,
+      "span": {
+        "char_end": 47,
+        "char_start": 40
+      }
+    }
+  ],
+  "reference": {
+    "bytes": 15069,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/actor-action-alternatives-holdout-tktUPBmq/reference.json",
+    "sha256": "790a4325a3024bece71e8a1aea7080e5f1e4316ca591fc47a79f848878b8dce5"
+  },
+  "retrospective_test": true,
+  "scope_controls": {
+    "contrast-norm-245559d23e97af96cdf176bc": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-37da213839dcbde5d44537ff": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-3fbec08442fb6c2121b16427": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-4992c2121400a84979194387": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-66b466aedd36bf26eaeed7a7": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-76767ba66e2595ec12f95666": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-81190891a058b211cf259923": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-9c93f10fb510b9627dc7554d": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-9f1376337a916f26eb6ebc37": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ],
+    "contrast-norm-fadc56b1d002ea8a92181813": [
+      "local_qualifier_atom_outside_declared_grammar"
+    ]
+  },
+  "statutory_admission": false
+}

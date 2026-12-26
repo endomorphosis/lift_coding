@@ -1,0 +1,584 @@
+{
+  "actual_measurements": {
+    "width32-1729": {
+      "fresh": {
+        "abstained": 28,
+        "all_attempt_normalized_edit_loss": 0.8209677433836725,
+        "attempted": 36,
+        "compiled_original_utf8_exact": 3,
+        "copy_exact": {
+          "action": 33,
+          "actor": 28,
+          "object": 28
+        },
+        "exact_typed_rules": 8,
+        "lean_checked": 8,
+        "modality_exact": 17
+      },
+      "fresh_groups": {
+        "atomic_actor": {
+          "abstained": 12,
+          "all_attempt_normalized_edit_loss": 0.717881913366683,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 3,
+          "copy_exact": {
+            "action": 17,
+            "actor": 18,
+            "object": 14
+          },
+          "exact_typed_rules": 6,
+          "lean_checked": 6,
+          "modality_exact": 8
+        },
+        "multiword_actor": {
+          "abstained": 16,
+          "all_attempt_normalized_edit_loss": 0.924053573400662,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 0,
+          "copy_exact": {
+            "action": 16,
+            "actor": 10,
+            "object": 14
+          },
+          "exact_typed_rules": 2,
+          "lean_checked": 2,
+          "modality_exact": 9
+        }
+      },
+      "prior_exposed_exact_prediction_only": {
+        "action-phrase-holdout-TmPXDITk": {
+          "abstained": 32,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 53,
+            "actor": 37,
+            "object": 46
+          },
+          "exact_typed_rules": 22,
+          "modality_exact": 28
+        },
+        "retention-repair-holdout-UT5zT67L": {
+          "abstained": 43,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 46,
+            "actor": 27,
+            "object": 49
+          },
+          "exact_typed_rules": 11,
+          "modality_exact": 27
+        }
+      }
+    },
+    "width32-1733": {
+      "fresh": {
+        "abstained": 22,
+        "all_attempt_normalized_edit_loss": 0.6519479377977688,
+        "attempted": 36,
+        "compiled_original_utf8_exact": 9,
+        "copy_exact": {
+          "action": 32,
+          "actor": 36,
+          "object": 31
+        },
+        "exact_typed_rules": 14,
+        "lean_checked": 14,
+        "modality_exact": 17
+      },
+      "fresh_groups": {
+        "atomic_actor": {
+          "abstained": 10,
+          "all_attempt_normalized_edit_loss": 0.6067708022555719,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 5,
+          "copy_exact": {
+            "action": 17,
+            "actor": 18,
+            "object": 17
+          },
+          "exact_typed_rules": 8,
+          "lean_checked": 8,
+          "modality_exact": 9
+        },
+        "multiword_actor": {
+          "abstained": 12,
+          "all_attempt_normalized_edit_loss": 0.6971250733399658,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 4,
+          "copy_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 14
+          },
+          "exact_typed_rules": 6,
+          "lean_checked": 6,
+          "modality_exact": 8
+        }
+      },
+      "prior_exposed_exact_prediction_only": {
+        "action-phrase-holdout-TmPXDITk": {
+          "abstained": 28,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 53,
+            "actor": 54,
+            "object": 54
+          },
+          "exact_typed_rules": 26,
+          "modality_exact": 27
+        },
+        "retention-repair-holdout-UT5zT67L": {
+          "abstained": 30,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 47,
+            "actor": 46,
+            "object": 54
+          },
+          "exact_typed_rules": 24,
+          "modality_exact": 35
+        }
+      }
+    },
+    "width48-1729": {
+      "fresh": {
+        "abstained": 21,
+        "all_attempt_normalized_edit_loss": 0.6333726140077212,
+        "attempted": 36,
+        "compiled_original_utf8_exact": 9,
+        "copy_exact": {
+          "action": 36,
+          "actor": 33,
+          "object": 34
+        },
+        "exact_typed_rules": 15,
+        "lean_checked": 15,
+        "modality_exact": 18
+      },
+      "fresh_groups": {
+        "atomic_actor": {
+          "abstained": 10,
+          "all_attempt_normalized_edit_loss": 0.6067708022555719,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 5,
+          "copy_exact": {
+            "action": 18,
+            "actor": 18,
+            "object": 17
+          },
+          "exact_typed_rules": 8,
+          "lean_checked": 8,
+          "modality_exact": 9
+        },
+        "multiword_actor": {
+          "abstained": 11,
+          "all_attempt_normalized_edit_loss": 0.6599744257598704,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 4,
+          "copy_exact": {
+            "action": 18,
+            "actor": 15,
+            "object": 17
+          },
+          "exact_typed_rules": 7,
+          "lean_checked": 7,
+          "modality_exact": 9
+        }
+      },
+      "prior_exposed_exact_prediction_only": {
+        "action-phrase-holdout-TmPXDITk": {
+          "abstained": 30,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 54,
+            "actor": 45,
+            "object": 54
+          },
+          "exact_typed_rules": 24,
+          "modality_exact": 27
+        },
+        "retention-repair-holdout-UT5zT67L": {
+          "abstained": 36,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 53,
+            "actor": 39,
+            "object": 54
+          },
+          "exact_typed_rules": 18,
+          "modality_exact": 27
+        }
+      }
+    },
+    "width48-1733": {
+      "fresh": {
+        "abstained": 19,
+        "all_attempt_normalized_edit_loss": 0.5757353655228177,
+        "attempted": 36,
+        "compiled_original_utf8_exact": 11,
+        "copy_exact": {
+          "action": 30,
+          "actor": 36,
+          "object": 32
+        },
+        "exact_typed_rules": 17,
+        "lean_checked": 17,
+        "modality_exact": 21
+      },
+      "fresh_groups": {
+        "atomic_actor": {
+          "abstained": 9,
+          "all_attempt_normalized_edit_loss": 0.5491524209906938,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 6,
+          "copy_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "exact_typed_rules": 9,
+          "lean_checked": 9,
+          "modality_exact": 11
+        },
+        "multiword_actor": {
+          "abstained": 10,
+          "all_attempt_normalized_edit_loss": 0.6023183100549416,
+          "attempted": 18,
+          "compiled_original_utf8_exact": 5,
+          "copy_exact": {
+            "action": 15,
+            "actor": 18,
+            "object": 16
+          },
+          "exact_typed_rules": 8,
+          "lean_checked": 8,
+          "modality_exact": 10
+        }
+      },
+      "prior_exposed_exact_prediction_only": {
+        "action-phrase-holdout-TmPXDITk": {
+          "abstained": 21,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 54,
+            "actor": 54,
+            "object": 54
+          },
+          "exact_typed_rules": 33,
+          "modality_exact": 33
+        },
+        "retention-repair-holdout-UT5zT67L": {
+          "abstained": 19,
+          "attempted": 54,
+          "copy_exact": {
+            "action": 53,
+            "actor": 54,
+            "object": 54
+          },
+          "exact_typed_rules": 35,
+          "modality_exact": 36
+        }
+      }
+    }
+  },
+  "closed_scheduler_ledgers": {
+    "fit-scheduler.json": {
+      "bytes": 1326,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/fit-scheduler.json",
+      "sha256": "d2e4fd66b87d70ef383092923aaaf3c4c19ed7a6915b349504ccff6b88bb8b91"
+    },
+    "inference-scheduler.json": {
+      "bytes": 1371,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/inference-scheduler.json",
+      "sha256": "1b4a77e383b009f5471d39ea196820bb2ea21058fa45b230832db89a2532d0b9"
+    },
+    "lean-evaluation-build-scheduler.json": {
+      "bytes": 1460,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-evaluation-build-scheduler.json",
+      "sha256": "b183e54f1c9ed64caf1cd89df11da6867d8d23ea3862d2d50c451b75fec3498d"
+    }
+  },
+  "digested_setup_attempts": [
+    {
+      "bytes": 1287,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/inference-settings-import-failed.log",
+      "sha256": "2224f0cbb9d8397d23075510bcc5a8f738bd92eda3b6d322657e510f8d94cb20"
+    },
+    {
+      "bytes": 766,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/evaluate-offset-shape-failed.log",
+      "sha256": "9d190beb69f7c8b258a51c4b83500f10da0c426b2661e4f0d9a7f190a7b692ca"
+    },
+    {
+      "bytes": 1245,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/evaluate-child-capacity-refused.log",
+      "sha256": "0e2b9bf162e903a79e82a94769660fc0f0adb1ce9f55d974c12259d8de65c198"
+    },
+    {
+      "bytes": 3534,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-preflight-child-capacity-refusal/terminal.json",
+      "sha256": "d8e445e3ea951b713684055215329d98856ec4c205c3b98414fcb73726a7e383"
+    }
+  ],
+  "experiment": {
+    "bytes": 5039,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/protocol.json",
+    "sha256": "2570fb2f4669be8903c7c524fb0928b71de0ac4a3269b90c1003347b6a07068d"
+  },
+  "fresh_independent_scoring": {
+    "bytes": 3858,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/width-transfer-fresh-panel-11bnxUw5/heldout-panel.json",
+    "sha256": "7b9fc9a1e3d46a0b387e15de322174ae5b0a623dfe881de9208c368b434f9e94"
+  },
+  "frozen_predictions": {
+    "bytes": 5594,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/frozen-before-reference.json",
+    "sha256": "7a063690c77c14a3dcc8fc9eca27efb96124e784cf483d9ba530d58f93427184"
+  },
+  "model_promoted": false,
+  "models": {
+    "width32-1729": {
+      "checkpoint": {
+        "bytes": 1176733,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/learned-action-phrase-En73SA2N/mixed_action_phrases-1729-fit/checkpoint.json",
+        "sha256": "2e2f80075f8cd3f23ec65d83061396d8f8d3206391f5f51ed18b44f5b7e7064b"
+      },
+      "checkpoint_config": {
+        "architecture": "utf8-byte-pool-bidirectional-gru-tied-film-span-heads/v1",
+        "batch_size": 16,
+        "byte_alphabet": "casefold_utf8_plus1_pad0/v1",
+        "device": "cpu",
+        "dtype": "float32",
+        "embedding_dim": 16,
+        "hidden_size": 32,
+        "initialization": "from_scratch",
+        "latent_dimension": 0,
+        "latent_enabled": false,
+        "learning_rate": 0.007,
+        "loss": "equal_facet_modality_presence_mean_start_end/v1",
+        "max_source_characters": 16384,
+        "max_source_tokens": 256,
+        "max_token_bytes": 2048,
+        "projection_width": 16,
+        "residual_scale": 0.25,
+        "seed": 1729,
+        "tokenizer": "unicode_word_or_punctuation_exact_offsets/v1",
+        "torch_version": "2.13.0+cu130"
+      },
+      "fit": {
+        "bytes": 5017,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/learned-action-phrase-En73SA2N/mixed_action_phrases-1729-fit/terminal.json",
+        "sha256": "6e0215a484f00ebef472884403e5e1f5eaf8764163fc415407a260e60d2576cd"
+      },
+      "fit_elapsed_seconds": 14.283287532976829,
+      "fit_result": {
+        "bytes": 22456,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/learned-action-phrase-En73SA2N/mixed_action_phrases-1729-fit/fit-result.json",
+        "sha256": "1905465c98c93e74f82bc36b099aa3952929e02c68e69de53771da6e5c7e2747"
+      },
+      "parameter_count": 19879,
+      "prediction": {
+        "bytes": 4398,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width32-1729-predict/terminal.json",
+        "sha256": "0555e94f478c348d909d68c59dd7cedaca1304da8a993be81bb61282511cfd37"
+      }
+    },
+    "width32-1733": {
+      "checkpoint": {
+        "bytes": 1177385,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/learned-action-phrase-En73SA2N/mixed_action_phrases-1733-fit/checkpoint.json",
+        "sha256": "effa2f5670fdbe85344af3c961199cda74861d0e580faf5fc9dce3c14ee8ee5a"
+      },
+      "checkpoint_config": {
+        "architecture": "utf8-byte-pool-bidirectional-gru-tied-film-span-heads/v1",
+        "batch_size": 16,
+        "byte_alphabet": "casefold_utf8_plus1_pad0/v1",
+        "device": "cpu",
+        "dtype": "float32",
+        "embedding_dim": 16,
+        "hidden_size": 32,
+        "initialization": "from_scratch",
+        "latent_dimension": 0,
+        "latent_enabled": false,
+        "learning_rate": 0.007,
+        "loss": "equal_facet_modality_presence_mean_start_end/v1",
+        "max_source_characters": 16384,
+        "max_source_tokens": 256,
+        "max_token_bytes": 2048,
+        "projection_width": 16,
+        "residual_scale": 0.25,
+        "seed": 1733,
+        "tokenizer": "unicode_word_or_punctuation_exact_offsets/v1",
+        "torch_version": "2.13.0+cu130"
+      },
+      "fit": {
+        "bytes": 5016,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/learned-action-phrase-En73SA2N/mixed_action_phrases-1733-fit/terminal.json",
+        "sha256": "46ddf3862c36b55e7923326524e88ac90be522f149a59ecf3aa1121a8406c89d"
+      },
+      "fit_elapsed_seconds": 14.342669985024258,
+      "fit_result": {
+        "bytes": 22721,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/learned-action-phrase-En73SA2N/mixed_action_phrases-1733-fit/fit-result.json",
+        "sha256": "6201d9bdf2c5288d39144cc7f0ec3005963ff005377626ce3a6e76465825f7ea"
+      },
+      "parameter_count": 19879,
+      "prediction": {
+        "bytes": 4398,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width32-1733-predict/terminal.json",
+        "sha256": "00fa40659412232a46def50ef5fb698b140b3a079b66933291dd07b369cbf55e"
+      }
+    },
+    "width48-1729": {
+      "checkpoint": {
+        "bytes": 1945103,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1729-fit/checkpoint.json",
+        "sha256": "3d820a7a0b0e36665f4eb975e28567df74d624a16d3c1b68621039133d77f410"
+      },
+      "checkpoint_config": {
+        "architecture": "utf8-byte-pool-bidirectional-gru-tied-film-span-heads/v1",
+        "batch_size": 16,
+        "byte_alphabet": "casefold_utf8_plus1_pad0/v1",
+        "device": "cpu",
+        "dtype": "float32",
+        "embedding_dim": 16,
+        "hidden_size": 48,
+        "initialization": "from_scratch",
+        "latent_dimension": 0,
+        "latent_enabled": false,
+        "learning_rate": 0.007,
+        "loss": "equal_facet_modality_presence_mean_start_end/v1",
+        "max_source_characters": 16384,
+        "max_source_tokens": 256,
+        "max_token_bytes": 2048,
+        "projection_width": 16,
+        "residual_scale": 0.25,
+        "seed": 1729,
+        "tokenizer": "unicode_word_or_punctuation_exact_offsets/v1",
+        "torch_version": "2.13.0+cu130"
+      },
+      "fit": {
+        "bytes": 4993,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1729-fit/terminal.json",
+        "sha256": "b9128977f94c4e6d613534d1f1af242d7a968f9cddbea3548e7cc45ccc9e5aa2"
+      },
+      "fit_elapsed_seconds": 53.24930779100396,
+      "fit_result": {
+        "bytes": 22790,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1729-fit/fit-result.json",
+        "sha256": "7952d166fbe6ddde958cc1840b37139084c8001548110e3894d72c47233d6ec5"
+      },
+      "parameter_count": 31559,
+      "prediction": {
+        "bytes": 4405,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1729-predict/terminal.json",
+        "sha256": "84424e30dc22ed1841998e8acfe87ab3787627fa0e544b4a1206fa51c4be72f3"
+      }
+    },
+    "width48-1733": {
+      "checkpoint": {
+        "bytes": 1945236,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1733-fit/checkpoint.json",
+        "sha256": "0c72d9bed46581cb4772ace269c1efaa61629a4bd085b37ecee83c3507784a6e"
+      },
+      "checkpoint_config": {
+        "architecture": "utf8-byte-pool-bidirectional-gru-tied-film-span-heads/v1",
+        "batch_size": 16,
+        "byte_alphabet": "casefold_utf8_plus1_pad0/v1",
+        "device": "cpu",
+        "dtype": "float32",
+        "embedding_dim": 16,
+        "hidden_size": 48,
+        "initialization": "from_scratch",
+        "latent_dimension": 0,
+        "latent_enabled": false,
+        "learning_rate": 0.007,
+        "loss": "equal_facet_modality_presence_mean_start_end/v1",
+        "max_source_characters": 16384,
+        "max_source_tokens": 256,
+        "max_token_bytes": 2048,
+        "projection_width": 16,
+        "residual_scale": 0.25,
+        "seed": 1733,
+        "tokenizer": "unicode_word_or_punctuation_exact_offsets/v1",
+        "torch_version": "2.13.0+cu130"
+      },
+      "fit": {
+        "bytes": 4993,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1733-fit/terminal.json",
+        "sha256": "ad2fe82489942d0b4c74b0cee1f69ce931d3173d8c4ba508dc70770328946847"
+      },
+      "fit_elapsed_seconds": 52.60866955399979,
+      "fit_result": {
+        "bytes": 22749,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1733-fit/fit-result.json",
+        "sha256": "3fa72ecd5e71e9bb2485862c729454160f20b1581a8a08849570e07b5263abf1"
+      },
+      "parameter_count": 31559,
+      "prediction": {
+        "bytes": 4397,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/width48-1733-predict/terminal.json",
+        "sha256": "61339ed483fafe749d925670388e80d5f898f57491aa35e914cd2909ee576a83"
+      }
+    }
+  },
+  "native_receipts": {
+    "0": {
+      "readback": {
+        "bytes": 24360,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-batch-00/compiled-readback.json",
+        "sha256": "fbe70a0220df38209330ade7f87867ca33ba793ad03f1e39ee66ec1b2b7e6222"
+      },
+      "roster": {
+        "bytes": 2743,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-batch-00/verification-roster.json",
+        "sha256": "69382eecd8773016bd0a6fff8afddb1873b8e767fbc51a0a4ca1604d9db84d20"
+      },
+      "terminal": {
+        "bytes": 14013,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-batch-00/terminal.json",
+        "sha256": "792c1bda8f90932373ca3d16fd7d124a89fc792c3c03787079b5759b793ad98e"
+      }
+    },
+    "1": {
+      "readback": {
+        "bytes": 18164,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-batch-01/compiled-readback.json",
+        "sha256": "1780e250f78789272c9c85c75fecb18ed2a6f5b2617e07ccf2322b9978a021e7"
+      },
+      "roster": {
+        "bytes": 1643,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-batch-01/verification-roster.json",
+        "sha256": "c00e991af5802e6d9296f75af825516e0a8fc9ab13241a5413e5a8db07c9259f"
+      },
+      "terminal": {
+        "bytes": 10862,
+        "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/lean-batch-01/terminal.json",
+        "sha256": "51fb84f7c75202bd8ab99b27b65103c6aa6f345acb80c3f25db7b5a0c355899d"
+      }
+    }
+  },
+  "readback": {
+    "compiled_equivalences": 20,
+    "compiled_only_typed_rules_exact": 20,
+    "independent_negative_controls": 1
+  },
+  "result": {
+    "bytes": 221791,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-span-width-iYLea6Ay/CLOSED-matched-span-width.json",
+    "sha256": "39f84266334dd547f5ec632060b5ab342bb40bfcdef4256732a4fed5687a55c3"
+  },
+  "retained_scoring": {
+    "action-phrase-holdout-TmPXDITk": {
+      "bytes": 11957,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/action-phrase-holdout-TmPXDITk/heldout-panel.json",
+      "sha256": "f516fb0c82da548ba2a7c618d6a65e75ac004966258e716bcc251b56147941a5"
+    },
+    "retention-repair-holdout-UT5zT67L": {
+      "bytes": 12396,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/retention-repair-holdout-UT5zT67L/heldout-panel.json",
+      "sha256": "ef8efe0b511ceee009c25f4bb447e0ec56a699a8def267e65537039d36abfa4c"
+    }
+  },
+  "statutory_admission": false
+}

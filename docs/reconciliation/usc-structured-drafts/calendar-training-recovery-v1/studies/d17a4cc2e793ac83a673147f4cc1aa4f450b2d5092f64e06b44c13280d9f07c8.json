@@ -1,0 +1,687 @@
+{
+  "additional_model_inference": false,
+  "base_commit": "d17b064b7f73d80d860652a23b343ee4b562d045",
+  "binary_sha256": {
+    "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lake": "f80f50cbab5322e35bcb0bf88937e22e9d908b5e4e336e83ddfc30eb1506aacf",
+    "@LOCAL-HOME@/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085"
+  },
+  "changed_files": {
+    "ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md": {
+      "bytes": 1393297,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/HANDOFF.md",
+      "sha256": "03718cc3811ad3875530eefbb326b2919f6231f33d1c6472b81f522950b2dcd9"
+    },
+    "ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md": {
+      "bytes": 979069,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/docs/TRAINING_HISTORY.md",
+      "sha256": "1405098a8f74635dc84de27690888a0df84e51c366b0b14dbef83d5c36442d37"
+    },
+    "ipfs_datasets_py/logic/autoformal/legal_checked_flat_composition_v3.py": {
+      "bytes": 19468,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/autoformal/legal_checked_flat_composition_v3.py",
+      "sha256": "ef7c4154e701b479f49eb801f45b041824d36dff1e4131182f149797aa21d68c"
+    },
+    "ipfs_datasets_py/logic/legal_ir/joint_span_selection.py": {
+      "bytes": 33580,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/ipfs_datasets_py/logic/legal_ir/joint_span_selection.py",
+      "sha256": "3f479d038195f822dcfac443ca07d6c010cea0f0ab02000c8e70977690cb1523"
+    },
+    "tests/unit/logic/autoformal/test_legal_checked_flat_composition_v3.py": {
+      "bytes": 45756,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/calendar-readback-integration-fbBlGhtv/datasets/tests/unit/logic/autoformal/test_legal_checked_flat_composition_v3.py",
+      "sha256": "e067299979997a5c8606642a309e53c043793021f4c0305644214f406d78fec5"
+    }
+  },
+  "final_choices_before_scoring": {
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/choices-before-references.json",
+    "sha256": "03d7184953e8fd49f81f56c75129c242c448a492ba07e2f2bc74020f1a6c91e7"
+  },
+  "final_prepared_before_scoring": {
+    "bytes": 448549,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/prepared-before-references.json",
+    "sha256": "4f5d27d30f8d7a853fc758be00c8db5961396b4d2c10e1c34ea399b069e9552b"
+  },
+  "frozen_ranker": {
+    "bytes": 1799,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/object-presence-lean-trial-9725yEpg/fitted-before-test-reference.json",
+    "sha256": "185c22a772eb5a8b5f280e86f0683d4accddaed769bd40a17a711a59e8baf261"
+  },
+  "historical_setup_retained": [
+    {
+      "bytes": 1375,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/replay-prepare-pin-refusal.log",
+      "sha256": "d2f6f16d35c11fc94d2904365f957a46996b10c2bc5dcf2535f0334deab9064f"
+    },
+    {
+      "bytes": 1248,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/native-test.xml",
+      "sha256": "265fe1db7930b0f048802c24a83ca5d981cbac5c5618e8fe1d03b6c4f961d140"
+    }
+  ],
+  "intermediate_readback": [
+    {
+      "bytes": 204241,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/choices-before-references.json",
+      "sha256": "b11486bbd158451ae751d008c29e2ebe93677ba0b278b29bec06b3136ba3d9fe"
+    },
+    {
+      "bytes": 15500,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/checked-retention-score.json",
+      "sha256": "c4a87b07c650e04345613abe79ce77ea5a2c4e13a60212131a23b39828b8437c"
+    }
+  ],
+  "legal_admission": false,
+  "native_tally": {
+    "final_batches": 7,
+    "final_new_vs_historical": 92,
+    "final_reused_intermediate": 56,
+    "intermediate_batches": 13,
+    "sources": 68
+  },
+  "new_native_entries_total": 128,
+  "panels": {
+    "earlier-object-panel": {
+      "before_after": {
+        "role_filtered_alternate": {
+          "attachment_refusals": 0,
+          "checked_candidates": 144,
+          "checked_sources": 36,
+          "first_exact": 19,
+          "mean_normalized_prose_reference_loss": 0.017223324514991183,
+          "mean_normalized_prose_source_loss": 0.23791636604136604,
+          "oracle_exact": 27,
+          "ranker_exact": 25,
+          "visited_nodes": 2122
+        },
+        "saved_alternate": {
+          "attachment_refusals": 30,
+          "checked_candidates": 114,
+          "checked_sources": 34,
+          "first_exact": 17,
+          "mean_normalized_prose_reference_loss": 0.08576589305755972,
+          "mean_normalized_prose_source_loss": 0.2954470298220298,
+          "oracle_exact": 20,
+          "ranker_exact": 20,
+          "visited_nodes": 10409
+        }
+      },
+      "final_new_vs_historical": 44,
+      "final_reused_intermediate": 23,
+      "gains": {
+        "oracle_exact": [
+          "conditioned-rank-test-8bcfd8531e040c6cc3882b6c",
+          "conditioned-rank-test-9b50a6700fc506a0c7afc445",
+          "conditioned-rank-test-5a027dc2d43137d6d68e80a0",
+          "conditioned-rank-test-e2a989eea55d2ad04f37d40b",
+          "conditioned-rank-test-d7daca274b1547719b2b7f6a",
+          "conditioned-rank-test-6912d750978cc9f6e3daa77c",
+          "conditioned-rank-test-5212e9821e09cfc75c424e44"
+        ],
+        "ranker_exact": [
+          "conditioned-rank-test-8bcfd8531e040c6cc3882b6c",
+          "conditioned-rank-test-9b50a6700fc506a0c7afc445",
+          "conditioned-rank-test-5a027dc2d43137d6d68e80a0",
+          "conditioned-rank-test-d7daca274b1547719b2b7f6a",
+          "conditioned-rank-test-6912d750978cc9f6e3daa77c"
+        ]
+      },
+      "native": {
+        "final": {
+          "batches": [
+            {
+              "build": {
+                "bytes": 24158,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/build-000/qualified-receipt.json",
+                "sha256": "3d1b0cb24b981eabe86bc3d2ccc769d413eababee7f278df844cf9d6b1f00666"
+              },
+              "build_passed": true,
+              "keys": [
+                "122963429fac9bc3374ac21e8a3597b4b66fab26a4be5444e9df2aedf94a6d14",
+                "1abde5795302696389095815965371ca813f66550a33a381d38119cc92e67248",
+                "1cbe9a5e1de0198e39fc259a849dee7f3edf9213c039b107489704f0af7bdd4e",
+                "1cf96dc48d169ed55a5daca4b9ceee06e5dd8c986439c5052cf9424ea5713a03",
+                "33a122acbf09c04b32129edfd9cca2d7b40328816f35ffb0f288c0735177b209",
+                "467c79ea1f38ec9b2cd265fe597c78626ea09cc387d92f998bee81830eafb07a",
+                "60904c97e753ca228a2715f4cf25e317060c78b78fc5863089b36668a3df4d0a",
+                "be5e246c9afcd5780f3a44babcf2809f7027c39cd358c0ea876b52bc529cee2d"
+              ],
+              "readback": {
+                "bytes": 11174,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/readback-000.json",
+                "sha256": "ff7faf48cae9d3be2c2656a5bd61ae66424d460ab3798ddeba8f4a530bef4802"
+              }
+            },
+            {
+              "build": {
+                "bytes": 20092,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/build-001/qualified-receipt.json",
+                "sha256": "9717bf7d739957416ba106e27def93e2583f7589738d2b30d0c782bb48ed20ea"
+              },
+              "build_passed": true,
+              "keys": [
+                "42fbc7e1a80b80e23668bf29cbf06ed9d3477a6e664caf4e17125771478f6bf0",
+                "44c689f94f6030d0f29289e0070425838fae0b6857503123df4724ae3d689404",
+                "51403ec4057f43a7538e6cea3a9affb96b719fc7bc0627d3c791f6858616cdb4",
+                "625b83e8e7f8dba3a78582c59860cefbc00111cd8243a397e6af4bed287f05a3",
+                "926f425906f991b22260b8b64d66d72b61874264445acb0e68364d11568c7069",
+                "b114a87992a066690d6f760cd5800a9b1aa9894834d298114569e80e25829151"
+              ],
+              "readback": {
+                "bytes": 10051,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/readback-001.json",
+                "sha256": "91bacbde4fbe0e735b2990c379799433da08d04aa951c5a42d2cb02922d7b8ac"
+              }
+            },
+            {
+              "build": {
+                "bytes": 20092,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/build-002/qualified-receipt.json",
+                "sha256": "56fea0aa71b3a032511387fa2c7d0af5baac561fee62916f0a227958c171e392"
+              },
+              "build_passed": true,
+              "keys": [
+                "7306cc037761dcff0d88f8b3bfea6364add79c3645f5db9a4675763d3271f2f6",
+                "7df899868bcaa6592cb6f3faf09f9e4411a0333690c371625a6d54f846ad8839",
+                "82227935191ffbc052ea1386d05325153778a4b3ba8e063d739698b118e064bb",
+                "a04da01d41d81165b9f042f706b9f0753909ba9fb6cd691f11ac4c28e0e8494a",
+                "a6202e4a6ee23352c53d618806b0b5c1d8a34c3d0e4f312aede21ec86d1cac1e",
+                "c203a2d8da38ec756866abd90cfd579fb7bf443dcc3c0bfca9536a123cec4e65"
+              ],
+              "readback": {
+                "bytes": 10004,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/readback-002.json",
+                "sha256": "cebf661c301917a1775caf76f02fd4f45f3d07dcc2801a01c79354fd97def490"
+              }
+            },
+            {
+              "build": {
+                "bytes": 9928,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/build-003/qualified-receipt.json",
+                "sha256": "07a065d2a34d2acd4d34948f7d5a86daa1884d9a3275351839aa4f3033a85d07"
+              },
+              "build_passed": true,
+              "keys": [
+                "a18e2ea6f98d7be0b2c289567fce81a45c5024d20de13d4aa213b12c26046d5d"
+              ],
+              "readback": {
+                "bytes": 6941,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/readback-003.json",
+                "sha256": "46021f6b2e5931b706496093104e9fd81b960a97a4d255022106ca6c8f467738"
+              }
+            }
+          ],
+          "manifest": {
+            "bytes": 3954,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/earlier-object-panel/built-before-reference.json",
+            "sha256": "a933b6204c831a64f5a3596586daedaa8c17ff1aa02faf59f0223a4b3121c38e"
+          }
+        },
+        "intermediate": {
+          "batches": [
+            {
+              "build": {
+                "bytes": 25451,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/build-000/qualified-receipt.json",
+                "sha256": "375cbe35739e84965ceefac4313714064cbb1969eba19543de76078d1dca5ae8"
+              },
+              "build_passed": true,
+              "keys": [
+                "007f99ddeeb5a2c85c442394cd5f5bb0ffab672312ada41eb2395bb4db2c565c",
+                "03a2ea8966a5894d9aafa56f878533a21f0a0fb8dad3e4607bdb514dcdcadf60",
+                "04ab9676c11c1d083c6460498d0f67da24c8ced7ae4345be3c43ff5374cccce1",
+                "12ef3e6a7286db81974b345d9fcb95646a1e3225d409a6bf0a2867c16cf36abc",
+                "1984bd7b6fde1394514f6b06e84fda51e618667bdb10209963a0c908febb4a5f",
+                "1c5362ac85867048564e8ca27ba18f9e14eafcc4b351b1b02709aaae8411fbc6",
+                "1f0a132be93f148db45c1d01a6be28da7c4d34245ed55d0868fa0dd9a9e5470b",
+                "2da59a01ac14590a608e47fa61414051388dc01b1d02eeb449435be53bd1e1d5"
+              ],
+              "readback": {
+                "bytes": 11125,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/readback-000.json",
+                "sha256": "27783be1f9ee973c38731139e43ecd07aaf9825c637b0dbc9c78ba036c420cfc"
+              }
+            },
+            {
+              "build": {
+                "bytes": 25451,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/build-001/qualified-receipt.json",
+                "sha256": "6ce929d57203fedf768450f397af3d878fafa17905d5b47f42bed16385a2980c"
+              },
+              "build_passed": true,
+              "keys": [
+                "2c1f400fbc79129cf422a1599eb3db9156f07e355b62f9aac455009f6930c75a",
+                "2e88edd1ae06d643cab38f7bf934cf92d8120c543452cfd145b9dbcaff157da7",
+                "33ce1fa2f95945657ffd0074016b77e571cb85a094551e92fc1430a30eabcbc5",
+                "369332c624b8343c17b1d74c6a5a435142d642e3ccf6eaefea81d465f6aced16",
+                "4537f038bd44a080a829876c3e7fab687cdfc1f64f4251c404d8c4262cee09e4",
+                "55981bd029ecfb7376a3c03c60fcb74cddeb9517f09eb872fe0d936b8f456a44",
+                "5aea4ac34e4e3a137ee10c0fda5c0a77f13d9828780eb7ba50664afa99b66ece",
+                "5b26a4d571dc178070e429d0d96ca8622ce598200333dee5dc91f41803bbc641"
+              ],
+              "readback": {
+                "bytes": 11113,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/readback-001.json",
+                "sha256": "90c52acb2cf1f371122d4388171c48f9726c7fb78df0642d4dc3ceda2b443836"
+              }
+            },
+            {
+              "build": {
+                "bytes": 26744,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/build-002/qualified-receipt.json",
+                "sha256": "63006b3d364669203ec3050aa8fd81d134e275856cd14955fd2efba45840239c"
+              },
+              "build_passed": true,
+              "keys": [
+                "4f45007b080d50df3fc65c8a52c3a6a802dad12b8a77af9177077965bf386cdd",
+                "653563fa9d1eafd88f4a5405fe91615a31a2bb616218c86f814efdfe6178ca1b",
+                "6ee30327150faba6df834f03d455560333692423588baa2de7e4d6a71996d633",
+                "707638a820ea920ecc45b463d58e79623d9ed48056514d3b388d704cb2767d15",
+                "70ebc7525fb6fa3564419ee83ef6dfefb7b7c54efa35cbadb6903a4820a727da",
+                "77bf4271f41754899058b3ffe315d69a27d303f9605ed1817b019a5ef2053648",
+                "80c4ed5b2cdc18feff7c3945e4fcb02ff38b28a87a049cfee698b294ec31e46f",
+                "86ddc493601e9ba198fddad975b0dbea187639fb3c2d11b360ed83153ce4c7d9"
+              ],
+              "readback": {
+                "bytes": 11066,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/readback-002.json",
+                "sha256": "3b02cff35e8770108d1519a3daeaf82c54dda81335ccee9874f251ae73cdfd3b"
+              }
+            },
+            {
+              "build": {
+                "bytes": 25882,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/build-003/qualified-receipt.json",
+                "sha256": "cfd4195c309ed9c03ede90328ce02acb97fb2b1dca36842aa30d5d01cb49ef0e"
+              },
+              "build_passed": true,
+              "keys": [
+                "82ea103531a80d59837f20d79b82ac2c57913ed4fc91fe3311eb98af2a2bbff7",
+                "8b355c891f737a794b69a36886d336fce0011bbe52a43c8154f6cbd4168a1fd4",
+                "8c37f55f457ab38c21efc17566a13f67506711f883ac08cd9197a8888ea2f70d",
+                "9334f3ecf96fb9f40303763c5a0281c2b9d0769fbe7116369c32befeedb96724",
+                "9c8cadeb9bba5a4b099a4c8f571eb6059664d24855f25aeeb217e36d00bf863a",
+                "a4c63f69af35ec435c10481d87938ad4b19d069869a81a9badb80b0b408675ad",
+                "a574e3566b49db06cdf9371da26f432bec3a5d4d307e53af2c1e92b00c2e2ba5",
+                "ab7201473534550bffc885c3a4ff8776218724836d486c7b6fa460c1d6dfa050"
+              ],
+              "readback": {
+                "bytes": 11042,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/readback-003.json",
+                "sha256": "ea47ded32b9abc082673ee4a2f8fa245ffb8320d758c20b4ce3a1a82eda1e5ac"
+              }
+            },
+            {
+              "build": {
+                "bytes": 26313,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/build-004/qualified-receipt.json",
+                "sha256": "ce335d02130178aac64a2260b0252ad91749b880355611078bddce6fbdf609a6"
+              },
+              "build_passed": true,
+              "keys": [
+                "93af70829bf04b7c5b2823083e4d9cf244c295cfc09bb5007c9329f6fad1a76f",
+                "96f30794e0cfc59a5acfdb9475620d43b33c23d94cb8bb59a7fce78f27ebf82f",
+                "990376d7a98cf261b35f528d61085fea591b3ec7c0cc23091ca6303349fdb717",
+                "be30888a69922fb8863a48ffd9c3055e977f2b7b6ed5b9cfe1c0e68d2f83447c",
+                "ccadab90384a79d1f3a468408c08658f2fb93e050458575276a1652fa2263ae7",
+                "e047912959018005a016a32b239417323a4223d3437e3060a3cf4861cce07e75",
+                "e69a5234b39d2727b2f6f21ecfdc00577edaa7a786717f745d6ed2013cbf111b",
+                "ea30db25f1ce6dda9670cbff872cd0333368f07668dc70aa54a46612aac5448b"
+              ],
+              "readback": {
+                "bytes": 11032,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/readback-004.json",
+                "sha256": "6f6e5c016044fb338dfcc08deddbd342c414364091c3c67dda1d7d1b2ea21dae"
+              }
+            },
+            {
+              "build": {
+                "bytes": 16883,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/build-005/qualified-receipt.json",
+                "sha256": "956a18265ec5f184bd64c70723cd2f102f434672c84893a77735b9db131cfaf4"
+              },
+              "build_passed": true,
+              "keys": [
+                "a3fb2779cc7b90f1c5ea04ef0cf56f85aa6260a067200c53af5f4b9118a54aae",
+                "cfd6e5fbf9472abe5520169b0943ec0b9db2dfb7e0320b4a900afc13f255b1d3",
+                "f3b2fd4e6e84b68653344c0d286a82669fb7244326f2eeb493fe06f2c3ace9d6",
+                "ff1209fb21e108c35cccf3ee0d31870488e70eb5fc1eecc57fb7f826f2163a23"
+              ],
+              "readback": {
+                "bytes": 8706,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/readback-005.json",
+                "sha256": "42a9e2b720d770d7e20a86ff8f44b52032afbdcc705001cb0b32c91dbc46451d"
+              }
+            }
+          ],
+          "manifest": {
+            "bytes": 6536,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/earlier-object-panel/built-before-reference.json",
+            "sha256": "bc0e91d834e9ce6c7ab23acc23b6fb1e93ffcd9f12fc165f6cb6d6b6b1d6a259"
+          }
+        }
+      },
+      "native_counts": {
+        "final": 21,
+        "intermediate": 44
+      },
+      "regressions": {
+        "oracle_exact": [],
+        "ranker_exact": []
+      },
+      "sources": 36
+    },
+    "fresh": {
+      "before_after": {
+        "role_filtered_alternate": {
+          "attachment_refusals": 4,
+          "checked_candidates": 124,
+          "checked_sources": 31,
+          "first_exact": 19,
+          "mean_normalized_prose_reference_loss": 0.03794642857142857,
+          "mean_normalized_prose_source_loss": 0.23232665771728273,
+          "oracle_exact": 26,
+          "ranker_exact": 24,
+          "visited_nodes": 2094
+        },
+        "saved_alternate": {
+          "attachment_refusals": 48,
+          "checked_candidates": 80,
+          "checked_sources": 28,
+          "first_exact": 18,
+          "mean_normalized_prose_reference_loss": 0.13169642857142858,
+          "mean_normalized_prose_source_loss": 0.284142897033522,
+          "oracle_exact": 23,
+          "ranker_exact": 22,
+          "visited_nodes": 12756
+        }
+      },
+      "final_new_vs_historical": 48,
+      "final_reused_intermediate": 33,
+      "gains": {
+        "oracle_exact": [
+          "flat-eval-4f558d11fe51b290cc12edd8",
+          "flat-eval-50536c74db0e495b67365e43",
+          "flat-eval-fab66b1f005bb0c8138c96f1"
+        ],
+        "ranker_exact": [
+          "flat-eval-50536c74db0e495b67365e43",
+          "flat-eval-fab66b1f005bb0c8138c96f1"
+        ]
+      },
+      "native": {
+        "final": {
+          "batches": [
+            {
+              "build": {
+                "bytes": 24062,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/fresh/build-000/qualified-receipt.json",
+                "sha256": "9353aaf9d0a54cd1eb94d1b4a2737e650358eb24e73d01e4f14443ef2e0da2d3"
+              },
+              "build_passed": true,
+              "keys": [
+                "13bf46d3e947eeaf49a7eab2549c73e23732248c548efeda372c39f900beb90f",
+                "14703bde8a2e3d4db261ab8058ed0ff1fca0ad787d9063d453c251e99fb6b868",
+                "191446ed235e2696e1ee355a099360349a80644723621e6b404b04ccc750f3c4",
+                "268e9c994347f3d7748ee53607a62d668688c1911059f113db183611fb1061aa",
+                "43e17b399819e0d72612ffc8b6bfa72b6e049881154fb7d75819d33f1c6a581e",
+                "4788973e226d48972a875c1b49d1dd52eb08c7d9cf90b3a8d038e49e4329cb83",
+                "66084ec945fef8a8083a011ed46aae533e949cc6e70e95df411b61349ead6c26",
+                "6c9b4782627b538271b3302ce860cdf84b5a8d726e55e532a6490bdff49207bb"
+              ],
+              "readback": {
+                "bytes": 11146,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/fresh/readback-000.json",
+                "sha256": "556af90c9fa180b517758926df33edb03fe1abe810e53694e670db875c12913b"
+              }
+            },
+            {
+              "build": {
+                "bytes": 20020,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/fresh/build-001/qualified-receipt.json",
+                "sha256": "72a7a49a1a82b438a584a04313edee19a43e4703d5ad609b6d3bb59292cc7414"
+              },
+              "build_passed": true,
+              "keys": [
+                "5f16f364f8eff92095784fba054b8945ca6f43452b3dbca2a3fcbb46be797d3e",
+                "900123f1f37f1e5546de1e8f07c364a13c70338ef9d5d43c8b2648bfc9aab946",
+                "95ceaf74ee35e7e3ec934f864f79ff5e838570e9701182ce7cff2cac230a8fe7",
+                "bbe173f1ad90b4a0f904da5c60e166d12d4de822d4a618a32b4ce063d292eebd",
+                "c64599cf8c41e28b4cc91e3d53f3c8e86911ea7c914e92a11ca625fa19316f0d",
+                "e6e106a4671a5ab014321431a04d729a45b0d6f720d7fb78b2bdc942df7d15f9"
+              ],
+              "readback": {
+                "bytes": 10005,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/fresh/readback-001.json",
+                "sha256": "8c26beed11f003d48dd8ede3e5459336603dfac3d87a644bf79cf0cfc4572a21"
+              }
+            },
+            {
+              "build": {
+                "bytes": 9916,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/fresh/build-002/qualified-receipt.json",
+                "sha256": "4bc3015dbf3e4deda192389cb7d8b7ccf7cce315d6fbeb2ac4a8a82a13afc653"
+              },
+              "build_passed": true,
+              "keys": [
+                "ea9d0d880fa618fd345b328e13cc39808b0c7e75957885d4fc4ec02401c24a1a"
+              ],
+              "readback": {
+                "bytes": 6928,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/fresh/readback-002.json",
+                "sha256": "ad2ddeb6963849e7e296db67364dc541bc39df560d586197c9b15e0335d51e63"
+              }
+            }
+          ],
+          "manifest": {
+            "bytes": 2887,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/fresh/built-before-reference.json",
+            "sha256": "4e97285a471407a14e6e301abd9d040dbc9b4b5baf85db352690239ac5d2459f"
+          }
+        },
+        "intermediate": {
+          "batches": [
+            {
+              "build": {
+                "bytes": 26217,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/build-000/qualified-receipt.json",
+                "sha256": "b44de52100ad01d4fac649a71151565fd6cd134e1d42bbc8abca7f81512e6e6c"
+              },
+              "build_passed": true,
+              "keys": [
+                "028a6d2e5b006ba62a98c31c5c59e63d2162c6f815233b915dfa00a6ae00e1e6",
+                "071ec6378ecb0b1f4868fd1abe347b82b22ddd8ff0de9a2b2e278a5231d53978",
+                "0a78eac836bb1344746b1aa92bb24e2ab4dd5d978b003c5d294f451feb2739af",
+                "188051afee8085e703f3040726228cfe9730262b9f54b177afdfe722c2533038",
+                "1bf2f0a53cb0ba78090dc2c3cb1304e6ab7f7a2c2197f51b15c1cf4f39977b91",
+                "22ede152e73a8adfbf2fceac5479b61a8dc2d54334748e4e0f9e50d97bbac0b6",
+                "29a0a6d2f9b546cc7374d7aec643400c5b74bb6e2d3baf13f453080707aac83a",
+                "4007e8c31c58d6c48852ce3da92184a6f176b4cee07c6c45ad2bb779a90e5d84"
+              ],
+              "readback": {
+                "bytes": 11001,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/readback-000.json",
+                "sha256": "6c91cdd220bc9d04a7bd4ca70a5c12cd5f82a5e71bd417ea6be81b5d09e3cce5"
+              }
+            },
+            {
+              "build": {
+                "bytes": 26217,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/build-001/qualified-receipt.json",
+                "sha256": "99757f17555b16fa8ef6e4b482343217ed9a063964b756000c3650556d4e8971"
+              },
+              "build_passed": true,
+              "keys": [
+                "0c512da8dea5775a31a21cd7792a74a14d22646a3e65b7355b7a90de08dcdfc9",
+                "277394383c468cfb38713a507ee41650b0948d92e06510acf990a0fab1403b85",
+                "2fb79c5b9a36e2e3ed606d4e9a443b39bde94458a1779bc9fdc4a06d016aec46",
+                "3f40789914dc586a339d67c71f3f64997f5bcce7905b2086f1ea0b0165aa8e37",
+                "431c250fe84bbd43afc06b40e7f6dc963d053ff7f42be984e6ff187218499463",
+                "4ac008f6fe674bb9f9933b69e7dc6ec6046fa5591c70d7d2c492267c2f1e5850",
+                "5159e6f997a7d5c913203c8a877cc7d31e83344e54af47a0f28daaa102d55569",
+                "6dfe6fcf78452b94d7d237fa77de169e2b785bfdf2316b939b73c962daa9ef97"
+              ],
+              "readback": {
+                "bytes": 11003,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/readback-001.json",
+                "sha256": "9d15916a64a72da534803809be6c674480ee80331d3a3419eeea02cefa635b40"
+              }
+            },
+            {
+              "build": {
+                "bytes": 26217,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/build-002/qualified-receipt.json",
+                "sha256": "744ca0460096de44e09a03e3edc7c1f065cf96ddd7f340e831920c3c40d54809"
+              },
+              "build_passed": true,
+              "keys": [
+                "516bf11de56d3b2b6d06242dfa315d96c8172b347a4c84fb89b8635598a2e303",
+                "57b41fb9c085a7e6642d8b0389cb01259533c888a3c3ad22ded9a4902a6b6d48",
+                "6e7c74a70276d376382018629a413c1d73e8cd2e00eba3ea99c24df69d7206c6",
+                "749116185da91e97cd7a0ea11eae2963dff8d5b5360df026ea8228bd9a8361fd",
+                "7d9acefec03a1378c01690abcc84239c463ce42bbc2a1f8fe69aca35d19766a9",
+                "7f30f20322cb983dc0b517c5b5a0de61ef38f2c513bc421e6513c259d61f6310",
+                "8453a1bdeeeb0a18d54afa8f86cfe8a7d6158bd5bb88f8b5e6e6e8db208d2c68",
+                "8f5e7b7197ea2fdf917c1fb2e51ab0eefd4324ccd0d03cd586a1c44dff10b197"
+              ],
+              "readback": {
+                "bytes": 10997,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/readback-002.json",
+                "sha256": "81fd510bfca6c8842fc1494f4c339d79394f1ede1db208d90614cf2e3f338ded"
+              }
+            },
+            {
+              "build": {
+                "bytes": 26217,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/build-003/qualified-receipt.json",
+                "sha256": "c97f53e69670c3df5b80c6b6f9c6354dfaab2a6ce52ac0082e23b0e6db6147ee"
+              },
+              "build_passed": true,
+              "keys": [
+                "80fd8da66d163a555e9951ea1fa2b50a3e5d9b23f3134b92bae2c824afdbab53",
+                "90f0da92dc09d81ed05c2207434b03e61ed4826023c9863a8628080e255ba330",
+                "94bfd8e26e40271e7205a6d9e3072f983ee578fb0691f7a520912304b2a391ad",
+                "9a192b6223a5d5e6d280917eb97c70c52a59a392d99347291063fc121238316e",
+                "9aed135be4bdfd8ff7ad3a498f6cdb421a8b2db61d55a1a1a23e7155d9156cd0",
+                "9bcffabe9815eb09926b6984c542c1898477543e3bb53bdfed15d33f0af09134",
+                "a8c765bac10c765ce65ee73d461eeffff6083c44312d4c935a8f053c59d08906",
+                "af5e7eee2aa2d5a2dd35a82af172e6d44a96e5c056ca2e2f8f269d0949f7eb77"
+              ],
+              "readback": {
+                "bytes": 11033,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/readback-003.json",
+                "sha256": "8f356c0a9484c02a63abc4e9be511f84bceffa55fb41c0dd6a9fd2ac35280089"
+              }
+            },
+            {
+              "build": {
+                "bytes": 26648,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/build-004/qualified-receipt.json",
+                "sha256": "ac4d73221bd6ef1f3b1d2f685c606b4438e60d34d067e6d204d7e98e9933a7b5"
+              },
+              "build_passed": true,
+              "keys": [
+                "a17989b7e5478cce0d48f065aa075e221ace6e3ee11b41ff114f075aeb41f20f",
+                "a29f988c798ccde75fc17b265c96ad08bb9568a2d0e3805528fdb6ba72f552e5",
+                "af9fd1755b8e8e4ca7f30ad46f395efae7473d5a1cbe3ca53f7d5d72819024ef",
+                "b3cb8dc2212cc8de097ed51d26060cb194885e46d487d9ca930c5f8e9678ed7e",
+                "ba5836351c2fe6ca44a736c7fc65fdf938b6585459fc814d8b9024224b2a45ae",
+                "bda29315595e0d6cc74a0530c7f8f9cf6ec0296d596cc498b881918dbb12c522",
+                "d0db4276a1cb1c0880e8367dbe8f67cd26a62fd68e9e415bfbf52ff4d3907c62",
+                "d1b799a1bca6c073975b58d08355b5cc17ef0e52b68ba5e72b6d43f49f1e4f9a"
+              ],
+              "readback": {
+                "bytes": 10986,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/readback-004.json",
+                "sha256": "b836e99609df3b1f1effb8b60613331dbaf51d50e5c2b131b886da336815252c"
+              }
+            },
+            {
+              "build": {
+                "bytes": 24627,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/build-005/qualified-receipt.json",
+                "sha256": "72ff9365009615b728ac9ae903412f473ca1a0427125dea03c467bd160c3c83f"
+              },
+              "build_passed": true,
+              "keys": [
+                "ce2e0414502b174151609d7e6628441e1c94365f01cedc2bd5e98e99f12f0a64",
+                "d34ca32c821fe4a78e8bbb485f5ea01b1d90321f2d2f7d9488ba7e2ede5e34ec",
+                "d47fa1b69db32d1233bd9b62c4335d1e0a0476faa526f693dd7f546a178a95db",
+                "e3788cf5a4a5364a478e08b70f7f6154cb833866e5b4fb9162abbff94a8932aa",
+                "e5a5e4ade46b8b28068b885f03aa3bfe752ebf559b3b604c6c2d12da8b47a237",
+                "edada4896655474952c89e1e2ff415764cf3ba00154be65288e4296085725ced",
+                "ef2b7de25fdb784e19779ffd19805785eeb2946bd0d50b9a96fa09bf1874cc7c"
+              ],
+              "readback": {
+                "bytes": 10288,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/readback-005.json",
+                "sha256": "9f18f65667171d805dd13e795b120cf625e94749a9bdde61509f87bce971ea26"
+              }
+            },
+            {
+              "build": {
+                "bytes": 9043,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/build-006/qualified-receipt.json",
+                "sha256": "eccde34871e8c762fac0808def756a10f3ab652dfb5d8726bf7877330d6829d8"
+              },
+              "build_passed": true,
+              "keys": [
+                "e0bd57ca5088b486f5b71c6a2330f0a711961196d7ee3d88afae0972139bf7a8"
+              ],
+              "readback": {
+                "bytes": 6879,
+                "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/readback-006.json",
+                "sha256": "f47074c3f406826ec855dc48af4f3f9c1315eefc61e616067d6e5ccea77d23ba"
+              }
+            }
+          ],
+          "manifest": {
+            "bytes": 7125,
+            "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/fresh/built-before-reference.json",
+            "sha256": "90a3033ae98d883e9b79a27a7b493654be3a29b7eac2d1f07350cae1c73f27ec"
+          }
+        }
+      },
+      "native_counts": {
+        "final": 15,
+        "intermediate": 48
+      },
+      "regressions": {
+        "oracle_exact": [],
+        "ranker_exact": []
+      },
+      "sources": 32
+    }
+  },
+  "proof_length_reward_measured": false,
+  "red_cases": [
+    {
+      "bytes": 1679,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/red.xml",
+      "sha256": "39c793b23b5705462933da17e9e6a9efb99f439ecc713d85f29718f97687e829"
+    },
+    {
+      "bytes": 1669,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/second-red.xml",
+      "sha256": "848a2aea2557e2b0ac4402da8ebcf8bc72b3760220e012829531475cc6bda925"
+    }
+  ],
+  "semantics": "fictional clauses and retained reference scoring, not an unseen generalization panel",
+  "test_qualification": {
+    "errors": 0,
+    "failed": 0,
+    "junit": {
+      "bytes": 51634,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/all-final.xml",
+      "sha256": "60c77da958825fa0c7dd66ad2492515663e06cb6272eef46f78ba644884832be"
+    },
+    "native_owning_tests": 2,
+    "skipped": 0,
+    "tests": 161
+  },
+  "verified_scores": {
+    "bytes": 4115,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/source-roles-before-roster-DgqXR19z/final/checked-retention-scores-verified.json",
+    "sha256": "ef118ef5a6bcb2a5278e104b0408822cfb6685db9e5283ca41972aacdb6d5464"
+  },
+  "weights_changed": false
+}

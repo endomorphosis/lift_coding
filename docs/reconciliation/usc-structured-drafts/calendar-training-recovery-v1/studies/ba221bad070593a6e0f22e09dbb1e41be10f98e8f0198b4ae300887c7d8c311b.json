@@ -1,0 +1,748 @@
+{
+  "all_outputs_accounted_in_denominators": true,
+  "exposed_prior_panel": {
+    "augmented-1729": {
+      "abstained": 18,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 6,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 18,
+          "count": 18,
+          "mean_modality_nll": 2.3781756177168005,
+          "per_field_copy_exact": {
+            "action": 18,
+            "actor": 18,
+            "conditions": 18,
+            "exceptions": 18,
+            "object": 18,
+            "temporal": 18
+          },
+          "raw_modality_correct": 12,
+          "triplets": 6,
+          "typed_exact": 12
+        },
+        "novel_vocabulary": {
+          "abstained": 12,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 9,
+          "count": 18,
+          "mean_modality_nll": 2.627842526375382,
+          "per_field_copy_exact": {
+            "action": 12,
+            "actor": 15,
+            "conditions": 15,
+            "exceptions": 15,
+            "object": 12,
+            "temporal": 13
+          },
+          "raw_modality_correct": 11,
+          "triplets": 6,
+          "typed_exact": 6
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 27,
+      "count": 36,
+      "mean_modality_nll": 2.5030090720460914,
+      "per_field_copy_exact": {
+        "action": 30,
+        "actor": 33,
+        "conditions": 33,
+        "exceptions": 33,
+        "object": 30,
+        "temporal": 31
+      },
+      "raw_modality_correct": 23,
+      "triplets": 0,
+      "typed_exact": 18
+    },
+    "augmented-1733": {
+      "abstained": 23,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 9,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 18,
+          "count": 18,
+          "mean_modality_nll": 2.7033541194406827,
+          "per_field_copy_exact": {
+            "action": 18,
+            "actor": 18,
+            "conditions": 18,
+            "exceptions": 18,
+            "object": 18,
+            "temporal": 18
+          },
+          "raw_modality_correct": 9,
+          "triplets": 6,
+          "typed_exact": 9
+        },
+        "novel_vocabulary": {
+          "abstained": 14,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 6,
+          "count": 18,
+          "mean_modality_nll": 3.9873528856560707,
+          "per_field_copy_exact": {
+            "action": 12,
+            "actor": 18,
+            "conditions": 6,
+            "exceptions": 6,
+            "object": 9,
+            "temporal": 6
+          },
+          "raw_modality_correct": 9,
+          "triplets": 6,
+          "typed_exact": 4
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 24,
+      "count": 36,
+      "mean_modality_nll": 3.345353502548377,
+      "per_field_copy_exact": {
+        "action": 30,
+        "actor": 36,
+        "conditions": 24,
+        "exceptions": 24,
+        "object": 27,
+        "temporal": 24
+      },
+      "raw_modality_correct": 18,
+      "triplets": 0,
+      "typed_exact": 13
+    },
+    "plain-1729": {
+      "abstained": 24,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 6,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 18,
+          "count": 18,
+          "mean_modality_nll": 2.0103550157244388,
+          "per_field_copy_exact": {
+            "action": 18,
+            "actor": 18,
+            "conditions": 18,
+            "exceptions": 18,
+            "object": 18,
+            "temporal": 18
+          },
+          "raw_modality_correct": 12,
+          "triplets": 6,
+          "typed_exact": 12
+        },
+        "novel_vocabulary": {
+          "abstained": 18,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 0,
+          "count": 18,
+          "mean_modality_nll": 2.058088981170545,
+          "per_field_copy_exact": {
+            "action": 4,
+            "actor": 9,
+            "conditions": 12,
+            "exceptions": 12,
+            "object": 4,
+            "temporal": 10
+          },
+          "raw_modality_correct": 11,
+          "triplets": 6,
+          "typed_exact": 0
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 18,
+      "count": 36,
+      "mean_modality_nll": 2.034221998447492,
+      "per_field_copy_exact": {
+        "action": 22,
+        "actor": 27,
+        "conditions": 30,
+        "exceptions": 30,
+        "object": 22,
+        "temporal": 28
+      },
+      "raw_modality_correct": 23,
+      "triplets": 0,
+      "typed_exact": 12
+    },
+    "plain-1733": {
+      "abstained": 27,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 9,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 18,
+          "count": 18,
+          "mean_modality_nll": 2.567942325554906,
+          "per_field_copy_exact": {
+            "action": 18,
+            "actor": 18,
+            "conditions": 18,
+            "exceptions": 18,
+            "object": 18,
+            "temporal": 18
+          },
+          "raw_modality_correct": 9,
+          "triplets": 6,
+          "typed_exact": 9
+        },
+        "novel_vocabulary": {
+          "abstained": 18,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 0,
+          "count": 18,
+          "mean_modality_nll": 2.889799658960063,
+          "per_field_copy_exact": {
+            "action": 6,
+            "actor": 13,
+            "conditions": 7,
+            "exceptions": 5,
+            "object": 7,
+            "temporal": 4
+          },
+          "raw_modality_correct": 9,
+          "triplets": 6,
+          "typed_exact": 0
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 18,
+      "count": 36,
+      "mean_modality_nll": 2.7288709922574848,
+      "per_field_copy_exact": {
+        "action": 24,
+        "actor": 31,
+        "conditions": 25,
+        "exceptions": 23,
+        "object": 25,
+        "temporal": 22
+      },
+      "raw_modality_correct": 18,
+      "triplets": 0,
+      "typed_exact": 9
+    }
+  },
+  "fresh_all_clauses": {
+    "augmented-1729": {
+      "abstained": 24,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 7,
+          "all_three_exact": 1,
+          "complete_wrong": 0,
+          "copy_facets_exact": 24,
+          "count": 24,
+          "mean_modality_nll": 2.170707308536116,
+          "per_field_copy_exact": {
+            "action": 24,
+            "actor": 24,
+            "conditions": 24,
+            "exceptions": 24,
+            "object": 24,
+            "temporal": 24
+          },
+          "raw_modality_correct": 17,
+          "triplets": 8,
+          "typed_exact": 17
+        },
+        "novel_vocabulary": {
+          "abstained": 17,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 11,
+          "count": 24,
+          "mean_modality_nll": 2.142292596322333,
+          "per_field_copy_exact": {
+            "action": 22,
+            "actor": 12,
+            "conditions": 15,
+            "exceptions": 15,
+            "object": 14,
+            "temporal": 14
+          },
+          "raw_modality_correct": 17,
+          "triplets": 8,
+          "typed_exact": 7
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 35,
+      "count": 48,
+      "mean_modality_nll": 2.1564999524292245,
+      "per_field_copy_exact": {
+        "action": 46,
+        "actor": 36,
+        "conditions": 39,
+        "exceptions": 39,
+        "object": 38,
+        "temporal": 38
+      },
+      "raw_modality_correct": 34,
+      "triplets": 0,
+      "typed_exact": 24
+    },
+    "augmented-1733": {
+      "abstained": 31,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 12,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 24,
+          "count": 24,
+          "mean_modality_nll": 2.778183731171284,
+          "per_field_copy_exact": {
+            "action": 24,
+            "actor": 24,
+            "conditions": 24,
+            "exceptions": 24,
+            "object": 24,
+            "temporal": 24
+          },
+          "raw_modality_correct": 12,
+          "triplets": 8,
+          "typed_exact": 12
+        },
+        "novel_vocabulary": {
+          "abstained": 19,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 12,
+          "count": 24,
+          "mean_modality_nll": 3.2336126567409362,
+          "per_field_copy_exact": {
+            "action": 21,
+            "actor": 24,
+            "conditions": 15,
+            "exceptions": 15,
+            "object": 12,
+            "temporal": 15
+          },
+          "raw_modality_correct": 11,
+          "triplets": 8,
+          "typed_exact": 5
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 36,
+      "count": 48,
+      "mean_modality_nll": 3.00589819395611,
+      "per_field_copy_exact": {
+        "action": 45,
+        "actor": 48,
+        "conditions": 39,
+        "exceptions": 39,
+        "object": 36,
+        "temporal": 39
+      },
+      "raw_modality_correct": 23,
+      "triplets": 0,
+      "typed_exact": 17
+    },
+    "plain-1729": {
+      "abstained": 27,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 9,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 24,
+          "count": 24,
+          "mean_modality_nll": 2.0580757290377183,
+          "per_field_copy_exact": {
+            "action": 24,
+            "actor": 24,
+            "conditions": 24,
+            "exceptions": 24,
+            "object": 24,
+            "temporal": 24
+          },
+          "raw_modality_correct": 15,
+          "triplets": 8,
+          "typed_exact": 15
+        },
+        "novel_vocabulary": {
+          "abstained": 18,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 11,
+          "count": 24,
+          "mean_modality_nll": 2.156791709028019,
+          "per_field_copy_exact": {
+            "action": 15,
+            "actor": 16,
+            "conditions": 20,
+            "exceptions": 18,
+            "object": 15,
+            "temporal": 13
+          },
+          "raw_modality_correct": 14,
+          "triplets": 8,
+          "typed_exact": 6
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 35,
+      "count": 48,
+      "mean_modality_nll": 2.1074337190328687,
+      "per_field_copy_exact": {
+        "action": 39,
+        "actor": 40,
+        "conditions": 44,
+        "exceptions": 42,
+        "object": 39,
+        "temporal": 37
+      },
+      "raw_modality_correct": 29,
+      "triplets": 0,
+      "typed_exact": 21
+    },
+    "plain-1733": {
+      "abstained": 33,
+      "all_three_exact": 0,
+      "cohorts": {
+        "familiar_vocabulary": {
+          "abstained": 11,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 24,
+          "count": 24,
+          "mean_modality_nll": 2.5033065319138,
+          "per_field_copy_exact": {
+            "action": 24,
+            "actor": 24,
+            "conditions": 24,
+            "exceptions": 24,
+            "object": 24,
+            "temporal": 24
+          },
+          "raw_modality_correct": 13,
+          "triplets": 8,
+          "typed_exact": 13
+        },
+        "novel_vocabulary": {
+          "abstained": 22,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 3,
+          "count": 24,
+          "mean_modality_nll": 2.880405192055419,
+          "per_field_copy_exact": {
+            "action": 9,
+            "actor": 21,
+            "conditions": 14,
+            "exceptions": 7,
+            "object": 11,
+            "temporal": 6
+          },
+          "raw_modality_correct": 13,
+          "triplets": 8,
+          "typed_exact": 2
+        }
+      },
+      "complete_wrong": 0,
+      "copy_facets_exact": 27,
+      "count": 48,
+      "mean_modality_nll": 2.69185586198461,
+      "per_field_copy_exact": {
+        "action": 33,
+        "actor": 45,
+        "conditions": 38,
+        "exceptions": 31,
+        "object": 35,
+        "temporal": 30
+      },
+      "raw_modality_correct": 26,
+      "triplets": 0,
+      "typed_exact": 15
+    }
+  },
+  "full_us_code_complete": false,
+  "independent_new_seeds_compared": 2,
+  "legal_review_and_corpus_admission": false,
+  "literal_recovery_bound": "Controlled prose normalized from compiled semantics; original temporal clause ordering is not guaranteed.",
+  "matched_fit_and_inference": {
+    "bytes": 201899,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/score.json",
+    "sha256": "aa276b79b8eecf3ac88fb76299fb02842bde3019504db226c06ad90100d6c93b"
+  },
+  "model_promotion": false,
+  "native_and_reverse_result": {
+    "bytes": 6344,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/CLOSED-role-vocabulary-augmentation.json",
+    "sha256": "015a77fbe74c98d1ba21dcb7a113fe745f773e5d21059be53f5d2784fcc18a6e"
+  },
+  "owner_code": {
+    "build_augmented_train.py": {
+      "bytes": 11930,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/build_augmented_train.py",
+      "sha256": "4d91bf17a956a38a6ffede350c9b692ee262d73fccc5d1002804b66ae9c9d32c"
+    },
+    "copy_worker.py": {
+      "bytes": 4342,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/copy_worker.py",
+      "sha256": "9c3f9c24eebe471ed52e4363f074f7d12d8b1967c185510e79d79bd5be4c8c6c"
+    },
+    "enroll_copy.py": {
+      "bytes": 1078,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/enroll_copy.py",
+      "sha256": "b657c5cb7734144c1d792d47b4061a100af3e2b51522aa6b52dab54c037b56a0"
+    },
+    "run_copy.py": {
+      "bytes": 8693,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/run_copy.py",
+      "sha256": "79fd821628d32123965ec61cb795dd2e8545b7cbf782da410acf44a85b281c07"
+    },
+    "score_copy.py": {
+      "bytes": 12904,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/score_copy.py",
+      "sha256": "7158768c15612061e4f674f178f5d5edc5e6950b6f29ac4419cb2ea80e661a9e"
+    },
+    "seal_copy.py": {
+      "bytes": 4358,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/seal_copy.py",
+      "sha256": "e215e9c3f5ecf5c234c915c606664b4f050dd9c46b02802ae54bcdabe37a3feb"
+    },
+    "settings.py": {
+      "bytes": 2129,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/settings.py",
+      "sha256": "ec179d1819beb26c0edea088a6a35cf560b19134ae4994719fc38cc89208daf2"
+    },
+    "verify_copy.py": {
+      "bytes": 9924,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/verify_copy.py",
+      "sha256": "eb623bb4da507b83d9d81e21d2742f842bc2c1556781238e5a99ae17c72a18bb"
+    }
+  },
+  "paired_novel_comparisons": {
+    "1729": {
+      "fresh": {
+        "lost_exact_novel": [
+          "open-vocabulary-eval/0009",
+          "open-vocabulary-eval/0032",
+          "open-vocabulary-eval/0041",
+          "open-vocabulary-eval/0043"
+        ],
+        "new_exact_novel": [
+          "open-vocabulary-eval/0002",
+          "open-vocabulary-eval/0016",
+          "open-vocabulary-eval/0018",
+          "open-vocabulary-eval/0021",
+          "open-vocabulary-eval/0044"
+        ],
+        "novel_augmented": {
+          "abstained": 17,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 11,
+          "count": 24,
+          "mean_modality_nll": 2.142292596322333,
+          "per_field_copy_exact": {
+            "action": 22,
+            "actor": 12,
+            "conditions": 15,
+            "exceptions": 15,
+            "object": 14,
+            "temporal": 14
+          },
+          "raw_modality_correct": 17,
+          "triplets": 8,
+          "typed_exact": 7
+        },
+        "novel_baseline": {
+          "abstained": 18,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 11,
+          "count": 24,
+          "mean_modality_nll": 2.156791709028019,
+          "per_field_copy_exact": {
+            "action": 15,
+            "actor": 16,
+            "conditions": 20,
+            "exceptions": 18,
+            "object": 15,
+            "temporal": 13
+          },
+          "raw_modality_correct": 14,
+          "triplets": 8,
+          "typed_exact": 6
+        }
+      },
+      "prior_exposed": {
+        "lost_exact_novel": [],
+        "new_exact_novel": [
+          "kernel-holdout/0004",
+          "kernel-holdout/0007",
+          "kernel-holdout/0020",
+          "kernel-holdout/0021",
+          "kernel-holdout/0023",
+          "kernel-holdout/0028"
+        ],
+        "novel_augmented": {
+          "abstained": 12,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 9,
+          "count": 18,
+          "mean_modality_nll": 2.627842526375382,
+          "per_field_copy_exact": {
+            "action": 12,
+            "actor": 15,
+            "conditions": 15,
+            "exceptions": 15,
+            "object": 12,
+            "temporal": 13
+          },
+          "raw_modality_correct": 11,
+          "triplets": 6,
+          "typed_exact": 6
+        },
+        "novel_baseline": {
+          "abstained": 18,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 0,
+          "count": 18,
+          "mean_modality_nll": 2.058088981170545,
+          "per_field_copy_exact": {
+            "action": 4,
+            "actor": 9,
+            "conditions": 12,
+            "exceptions": 12,
+            "object": 4,
+            "temporal": 10
+          },
+          "raw_modality_correct": 11,
+          "triplets": 6,
+          "typed_exact": 0
+        }
+      }
+    },
+    "1733": {
+      "fresh": {
+        "lost_exact_novel": [
+          "open-vocabulary-eval/0002",
+          "open-vocabulary-eval/0012"
+        ],
+        "new_exact_novel": [
+          "open-vocabulary-eval/0009",
+          "open-vocabulary-eval/0032",
+          "open-vocabulary-eval/0036",
+          "open-vocabulary-eval/0041",
+          "open-vocabulary-eval/0043"
+        ],
+        "novel_augmented": {
+          "abstained": 19,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 12,
+          "count": 24,
+          "mean_modality_nll": 3.2336126567409362,
+          "per_field_copy_exact": {
+            "action": 21,
+            "actor": 24,
+            "conditions": 15,
+            "exceptions": 15,
+            "object": 12,
+            "temporal": 15
+          },
+          "raw_modality_correct": 11,
+          "triplets": 8,
+          "typed_exact": 5
+        },
+        "novel_baseline": {
+          "abstained": 22,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 3,
+          "count": 24,
+          "mean_modality_nll": 2.880405192055419,
+          "per_field_copy_exact": {
+            "action": 9,
+            "actor": 21,
+            "conditions": 14,
+            "exceptions": 7,
+            "object": 11,
+            "temporal": 6
+          },
+          "raw_modality_correct": 13,
+          "triplets": 8,
+          "typed_exact": 2
+        }
+      },
+      "prior_exposed": {
+        "lost_exact_novel": [],
+        "new_exact_novel": [
+          "kernel-holdout/0004",
+          "kernel-holdout/0007",
+          "kernel-holdout/0023",
+          "kernel-holdout/0028"
+        ],
+        "novel_augmented": {
+          "abstained": 14,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 6,
+          "count": 18,
+          "mean_modality_nll": 3.9873528856560707,
+          "per_field_copy_exact": {
+            "action": 12,
+            "actor": 18,
+            "conditions": 6,
+            "exceptions": 6,
+            "object": 9,
+            "temporal": 6
+          },
+          "raw_modality_correct": 9,
+          "triplets": 6,
+          "typed_exact": 4
+        },
+        "novel_baseline": {
+          "abstained": 18,
+          "all_three_exact": 0,
+          "complete_wrong": 0,
+          "copy_facets_exact": 0,
+          "count": 18,
+          "mean_modality_nll": 2.889799658960063,
+          "per_field_copy_exact": {
+            "action": 6,
+            "actor": 13,
+            "conditions": 7,
+            "exceptions": 5,
+            "object": 7,
+            "temporal": 4
+          },
+          "raw_modality_correct": 9,
+          "triplets": 6,
+          "typed_exact": 0
+        }
+      }
+    }
+  },
+  "sealed_augmentation": {
+    "bytes": 83733,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/role-vocabulary-augmentation-CrxfXCDo/TRAIN-augmentation-receipt.json",
+    "sha256": "b1ca5216d89e11c2ef548c524dd2a7f16e865476f44ab79db187b642c007d242"
+  },
+  "unchanged_model_dimension": 19879
+}

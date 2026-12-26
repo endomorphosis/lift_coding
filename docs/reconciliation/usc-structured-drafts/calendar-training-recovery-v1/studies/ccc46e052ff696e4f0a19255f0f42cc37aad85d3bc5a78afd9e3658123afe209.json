@@ -1,0 +1,164 @@
+{
+  "final_probabilities": {
+    "direct": 0.5092368625152177,
+    "named-witness": 0.49076313748478223
+  },
+  "instances_missing_after_run": [
+    1643751,
+    1643820,
+    1644113,
+    1644536,
+    1644934,
+    1645272,
+    1645316,
+    1645376,
+    1645435,
+    1645502
+  ],
+  "model_generated_proofs": false,
+  "native_actual": 10,
+  "receipts": {
+    "frozen-plan-before-native.json": {
+      "bytes": 2428,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/frozen-plan-before-native.json",
+      "sha256": "afe057ed608ad7bd7bf39ca983628d1855b68f1e95d561c31b017e76737bff67"
+    },
+    "frozen-policy-before-holdout.json": {
+      "bytes": 3000,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/frozen-policy-before-holdout.json",
+      "sha256": "d37ab07863ccb6042d82ec86697842e8eb76fb7b535451eec2e98e7cefbad85a"
+    },
+    "input.sha256": {
+      "bytes": 584,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/input.sha256",
+      "sha256": "eefd913279ab5e351f549b162c9030195f8029ec2028ced41cc17d87231b8ba4"
+    },
+    "junit.xml": {
+      "bytes": 322,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/junit.xml",
+      "sha256": "b97b251c10ac541b8f8213d22fe57a87e973abf08f92c518eb1437961b506edf"
+    },
+    "owned-scheduler.json": {
+      "bytes": 1520,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/owned-scheduler.json",
+      "sha256": "06fdc41a3b400c8d768795f07ed4cddc7906e38f2045a8da2b1871ad2fd4c4d4"
+    },
+    "resources.log": {
+      "bytes": 1531,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/resources.log",
+      "sha256": "11ae0d11e5b09bda772e45d426aa7ef61c577bdaed2c67251d43c23dbb286aca"
+    },
+    "run/commands.jsonl": {
+      "bytes": 31028,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/run/commands.jsonl",
+      "sha256": "60a152ee35dfbaf8ec3fa62d16d4bf895fc5c7b745149817351bb826bb961923"
+    },
+    "sealed-four-source-multi-obligation-proof-policy.json": {
+      "bytes": 9954,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/sealed-four-source-multi-obligation-proof-policy.json",
+      "sha256": "01d5fcc7ec67e61abd5a114c6abd4c60e44735103c97280f29a41acae2493271"
+    },
+    "terminal.log": {
+      "bytes": 99,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/terminal.log",
+      "sha256": "3abccfbbca53afbbce4bcfdd171f2e1f8412ae4196346865ea26aef9ead18085"
+    },
+    "test_private_proof_policy_panel.py": {
+      "bytes": 19286,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-policy-four-fictional-obligations-m57ob0mK/test_private_proof_policy_panel.py",
+      "sha256": "18abad40341d34ed0edd43e3dd7576bafecbe7eabf237341821fd6be32198417"
+    }
+  },
+  "scores": {
+    "b": {
+      "trained_frozen": {
+        "proof_utf8_bytes": 59.519683149208674,
+        "reward": 0.9456120203470855
+      },
+      "uniform": {
+        "proof_utf8_bytes": 60.0,
+        "reward": 0.9451932083312046
+      }
+    },
+    "d": {
+      "trained_frozen": {
+        "proof_utf8_bytes": 39.46426197411736,
+        "reward": 0.9636064333315687
+      },
+      "uniform": {
+        "proof_utf8_bytes": 40.0,
+        "reward": 0.9631214889657946
+      }
+    }
+  },
+  "split_counts": {
+    "holdout": 2,
+    "train": 2
+  },
+  "statutory_authority_or_admission": false,
+  "suite_passed": 1,
+  "train_updates": [
+    {
+      "after": {
+        "direct": 0.5035623903408252,
+        "named-witness": 0.4964376096591748
+      },
+      "before": {
+        "direct": 0.5,
+        "named-witness": 0.5
+      },
+      "rewards": [
+        {
+          "checked_proof_body_count": 1,
+          "comparison_sha256": "4e7fecf551b173f28fa53e221ac58b2335938cd3515b9654c977f8ef27dbe951",
+          "length_penalty": 0.015384615384615385,
+          "proof_utf8_bytes": 16,
+          "reward": 0.9846153846153847,
+          "schema_version": "legal-ir-lean-proof-length-reward/v1",
+          "submitted_source_sha256": "26109788197fda1a8cad70c0038709137d4c123fcd888556b719ce55348cc5a7"
+        },
+        {
+          "checked_proof_body_count": 1,
+          "comparison_sha256": "4e7fecf551b173f28fa53e221ac58b2335938cd3515b9654c977f8ef27dbe951",
+          "length_penalty": 0.04388422035480859,
+          "proof_utf8_bytes": 47,
+          "reward": 0.9561157796451915,
+          "schema_version": "legal-ir-lean-proof-length-reward/v1",
+          "submitted_source_sha256": "839269a5657672e52cb807f83473ee7b5ff729957f53246c6a726b6738659a6b"
+        }
+      ],
+      "source": "a01a01f854d0638b834f53dfc3f88a1eddc3891146a353837ae1b070d8dafe6a"
+    },
+    {
+      "after": {
+        "direct": 0.5092368625152177,
+        "named-witness": 0.49076313748478223
+      },
+      "before": {
+        "direct": 0.5035623903408252,
+        "named-witness": 0.4964376096591748
+      },
+      "rewards": [
+        {
+          "checked_proof_body_count": 1,
+          "comparison_sha256": "8c672d04e9d616b6a900c3c6eb300dd8c923d91bc88de663b804a662dc762a1e",
+          "length_penalty": 0.0029211295034079843,
+          "proof_utf8_bytes": 3,
+          "reward": 0.997078870496592,
+          "schema_version": "legal-ir-lean-proof-length-reward/v1",
+          "submitted_source_sha256": "43ee419a2933ebc60c7bcb31527c3cd2613ee17651813a0cf1852dc9bb77d57c"
+        },
+        {
+          "checked_proof_body_count": 1,
+          "comparison_sha256": "8c672d04e9d616b6a900c3c6eb300dd8c923d91bc88de663b804a662dc762a1e",
+          "length_penalty": 0.048327137546468404,
+          "proof_utf8_bytes": 52,
+          "reward": 0.9516728624535316,
+          "schema_version": "legal-ir-lean-proof-length-reward/v1",
+          "submitted_source_sha256": "48838bff11fe7c62d1e8a81ed51855a68ada2d530474b754901499d541ea1972"
+        }
+      ],
+      "source": "e2ae939027cdcf84a424b2fb02f53f0023e3eeb33dba2a782930aad13f1a7580"
+    }
+  ]
+}

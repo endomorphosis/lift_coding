@@ -1,0 +1,133 @@
+{
+  "actual_unique_candidate_checks_excluding_controls": 32,
+  "authored_panel_audit": {
+    "bytes": 8719,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/fresh-fictional-proof-token-independent-blind-2b9ylnqu/source-panel-audit.json",
+    "sha256": "0ad77eda7bcce606ebffbc7022ed91e14f872bbfe16c85cc2e131db0acf78051"
+  },
+  "checker_only_continuation": {
+    "bytes": 1847,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/checker-witness-only-continuation.json",
+    "sha256": "18951a1f4da98e86bb66fa067e1c9733b4346dda1df85e3056f523f13d529509"
+  },
+  "corrected_inference_terminal": {
+    "bytes": 957,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/infer.time-and-stderr",
+    "sha256": "19e1b843e017f5799aa32f0b84904b595ec3bcd17f0a57c538263a1cf1f193bd"
+  },
+  "final_promotion_selected": false,
+  "first_checker_only_refusal": {
+    "bytes": 1871,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/verify.time-and-stderr",
+    "sha256": "96ddaaf4ff5141f409075e6741af26f5ad072d37a2d177e12b433179bab57f23"
+  },
+  "first_loader_refusal": {
+    "bytes": 2355,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/refused-current-loader-attempt/infer.time-and-stderr",
+    "sha256": "06476a5bfb3c405c9ab3e725c908a162367e99297e3290505a90fd90dc9aaa16"
+  },
+  "frozen_predictions": {
+    "bytes": 126427,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/frozen-predictions.json",
+    "sha256": "fce5773e017cc9e8a5d6afce5d392fd6255dd1024063fcdb7b95f303e8e3be3c"
+  },
+  "heldout_results": {
+    "free": {
+      "checked_feedback_prefix_ce": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 8
+        },
+        "total": 8
+      },
+      "same_checked_feedback": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "no_eos_within_cap": 8
+        },
+        "total": 8
+      }
+    },
+    "ranked": {
+      "checked_feedback_prefix_ce": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 8
+        },
+        "total": 8
+      },
+      "constructive_fixed": {
+        "accepted": 4,
+        "mean_accepted_proof_utf8_bytes": 113.0,
+        "status_counts": {
+          "error": 4,
+          "proved": 4
+        },
+        "total": 8
+      },
+      "fixed_tactics_first": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 42.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      },
+      "same_checked_feedback": {
+        "accepted": 0,
+        "mean_accepted_proof_utf8_bytes": null,
+        "status_counts": {
+          "error": 8
+        },
+        "total": 8
+      },
+      "shortest_first": {
+        "accepted": 1,
+        "mean_accepted_proof_utf8_bytes": 3.0,
+        "status_counts": {
+          "error": 7,
+          "proved": 1
+        },
+        "total": 8
+      }
+    }
+  },
+  "independent_axiom_free_controls": 8,
+  "law_source_inference_or_admission": false,
+  "native_comparison": {
+    "bytes": 259560,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/native-verification/comparison.json",
+    "sha256": "81c87095da98c2d9b204a40737b70bc12716f87d82a5b9d4bfb8bd124c9c50da"
+  },
+  "paired_initial_checkpoint": {
+    "model.pt": {
+      "bytes": 92144,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/causal_lm/model.pt",
+      "sha256": "4ac0db004743f4f17c5313a8ea127d69d135710c67fa78dd12662cd7612f90eb"
+    },
+    "optimizer.pt": {
+      "bytes": 7145,
+      "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/causal_lm/optimizer.pt",
+      "sha256": "61d7f841254ab2320d1a7c0a00d33d411b6ee1cd809c28fc978c08eff65e35de"
+    }
+  },
+  "protocol": {
+    "bytes": 5828,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/frozen-evaluation-protocol.json",
+    "sha256": "56ec7558677c0f345e33e16b5dfe28d3dc942f1bbb7eeeb0bc90024737d72e65"
+  },
+  "training": {
+    "bytes": 7790,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/proof-positive-prefix-train-TbJKRTZX/CLOSED-matched-prefix-ce-train-only-checkpoints.json",
+    "sha256": "37f6ed6acfd3737b6efac9be06d33d12593385c390aa1337e33006404a3736ab"
+  },
+  "verification_terminal": {
+    "bytes": 1331,
+    "path": "@LOCAL-HOME@/lift_coding/workspace/power-loss-recovery-20261216/matched-early-proof-prefix-eval-C4Az9Ci1/verify-successor.time-and-stderr",
+    "sha256": "3c22dce38f68d736a9fdea4f5b5530eb5312808365361809af80f2af2278a9d7"
+  }
+}
