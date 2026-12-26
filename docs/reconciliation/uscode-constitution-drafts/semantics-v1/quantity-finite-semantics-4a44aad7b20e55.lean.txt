@@ -1,0 +1,55 @@
+
+def quantityFiniteAtLeast {Object EventFrame TimeFrame : Type}
+    (n : Nat) (member : Object → EventFrame → TimeFrame → Prop) : Prop :=
+  ∀ event time, ∃ objects : Fin n → Object,
+    Function.Injective objects ∧ ∀ index, member (objects index) event time
+
+def quantityFiniteExactly {Object EventFrame TimeFrame : Type}
+    (n : Nat) (member : Object → EventFrame → TimeFrame → Prop) : Prop :=
+  ∀ event time, ∃ objects : Fin n → Object,
+    Function.Injective objects ∧
+      ∀ x, member x event time ↔ ∃ index, objects index = x
+
+def quantityInterpretation {Object EventFrame TimeFrame : Type}
+    (member : Object → EventFrame → TimeFrame → Prop)
+    (base : Interpretation (MixedEntity Object EventFrame TimeFrame) Unit) :
+    Interpretation (MixedEntity Object EventFrame TimeFrame) Unit :=
+  { base with atom := fun name values atTime =>
+      if name = "Member" then
+        (List.casesOn values
+          False
+          (fun first rest1 =>
+            (Sum.casesOn first
+              (fun _ => False)
+              (fun firstPayload =>
+                (Sum.casesOn firstPayload
+                  (fun object =>
+                    (List.casesOn rest1
+                      False
+                      (fun second rest2 =>
+                        (Sum.casesOn second
+                          (fun _ => False)
+                          (fun secondPayload =>
+                            (Sum.casesOn secondPayload
+                              (fun _ => False)
+                              (fun secondFrames =>
+                                (Sum.casesOn secondFrames
+                                  (fun event =>
+                                    (List.casesOn rest2
+                                      False
+                                      (fun third rest3 =>
+                                        (Sum.casesOn third
+                                          (fun _ => False)
+                                          (fun thirdPayload =>
+                                            (Sum.casesOn thirdPayload
+                                              (fun _ => False)
+                                              (fun thirdFrames =>
+                                                (Sum.casesOn thirdFrames
+                                                  (fun _ => False)
+                                                  (fun time =>
+                                                    (List.casesOn rest3
+                                                      (member object event time)
+                                                      (fun _ _ => False)))))))))))
+                                  (fun _ => False)))))))))
+                  (fun _ => False))))))
+      else base.atom name values atTime }

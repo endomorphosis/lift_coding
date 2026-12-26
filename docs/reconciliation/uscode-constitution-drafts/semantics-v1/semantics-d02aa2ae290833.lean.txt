@@ -1,0 +1,73 @@
+set_option autoImplicit false
+
+inductive NativeValue where
+  | null
+  | string (value : String)
+  | array (values : List NativeValue)
+  | object (fields : List (String × NativeValue))
+
+inductive UnaryFOL where
+  | predicate (name variableName : String)
+  | negation (body : UnaryFOL)
+  | conjunction (left right : UnaryFOL)
+  | disjunction (left right : UnaryFOL)
+  | implication (left right : UnaryFOL)
+  | equivalence (left right : UnaryFOL)
+  | universal (variableName : String) (body : UnaryFOL)
+
+def enumValue (name value : String) : NativeValue :=
+  .object [("enum", .string name), ("value", .string value)]
+
+def variableValue (name : String) : NativeValue :=
+  .object [("name", .string name), ("node_type", .string "Variable"), ("sort", .null)]
+
+def binaryValue (operator : String) (left right : NativeValue) : NativeValue :=
+  .object [("left", left), ("node_type", .string "BinaryFormula"),
+    ("operator", enumValue "LogicOperator" operator), ("right", right)]
+
+def toNativeValue : UnaryFOL → NativeValue
+  | .predicate name variableName =>
+      .object [("arguments", .array [variableValue variableName]), ("name", .string name),
+        ("node_type", .string "Predicate")]
+  | .negation body => .object [("formula", toNativeValue body),
+      ("node_type", .string "UnaryFormula"), ("operator", enumValue "LogicOperator" "¬")]
+  | .conjunction left right => binaryValue "∧" (toNativeValue left) (toNativeValue right)
+  | .disjunction left right => binaryValue "∨" (toNativeValue left) (toNativeValue right)
+  | .implication left right => binaryValue "→" (toNativeValue left) (toNativeValue right)
+  | .equivalence left right => binaryValue "↔" (toNativeValue left) (toNativeValue right)
+  | .universal variableName body => .object [("formula", toNativeValue body),
+      ("node_type", .string "QuantifiedFormula"), ("quantifier", enumValue "Quantifier" "∀"),
+      ("variable", variableValue variableName)]
+
+def closed (bound : List String) : UnaryFOL → Bool
+  | .predicate _ variableName => bound.contains variableName
+  | .negation body => closed bound body
+  | .conjunction left right => closed bound left && closed bound right
+  | .disjunction left right => closed bound left && closed bound right
+  | .implication left right => closed bound left && closed bound right
+  | .equivalence left right => closed bound left && closed bound right
+  | .universal variableName body => closed (variableName :: bound) body
+
+def emptyEnvironment {Entity : Type} : String → Option Entity := fun _ => none
+
+def updateEnvironment {Entity : Type} (environment : String → Option Entity)
+    (name : String) (entity : Entity) : String → Option Entity :=
+  fun queried => if queried = name then some entity else environment queried
+
+def denote {Entity Agent : Type} (i : Interpretation Entity Agent) :
+    UnaryFOL → (String → Option Entity) → Nat → Prop
+  | .predicate name variableName, environment, t =>
+      match environment variableName with
+      | none => False
+      | some entity => i.atom name [entity] t
+  | .negation body, environment, t => ¬ denote i body environment t
+  | .conjunction left right, environment, t =>
+      denote i left environment t ∧ denote i right environment t
+  | .disjunction left right, environment, t =>
+      denote i left environment t ∨ denote i right environment t
+  | .implication left right, environment, t =>
+      denote i left environment t → denote i right environment t
+  | .equivalence left right, environment, t =>
+      denote i left environment t ↔ denote i right environment t
+  | .universal variableName body, environment, t =>
+      ∀ entity : Entity, denote i body (updateEnvironment environment variableName entity) t

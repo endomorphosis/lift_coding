@@ -1,0 +1,360 @@
+set_option autoImplicit false
+
+inductive NativeValue where
+  | null
+  | string (value : String)
+  | array (values : List NativeValue)
+  | object (fields : List (String × NativeValue))
+
+inductive UnaryFOL where
+  | predicate (name variableName : String)
+  | negation (body : UnaryFOL)
+  | conjunction (left right : UnaryFOL)
+  | disjunction (left right : UnaryFOL)
+  | implication (left right : UnaryFOL)
+  | equivalence (left right : UnaryFOL)
+  | universal (variableName : String) (body : UnaryFOL)
+
+def enumValue (name value : String) : NativeValue :=
+  .object [("enum", .string name), ("value", .string value)]
+
+def variableValue (name : String) : NativeValue :=
+  .object [("name", .string name), ("node_type", .string "Variable"), ("sort", .null)]
+
+def binaryValue (operator : String) (left right : NativeValue) : NativeValue :=
+  .object [("left", left), ("node_type", .string "BinaryFormula"),
+    ("operator", enumValue "LogicOperator" operator), ("right", right)]
+
+def toNativeValue : UnaryFOL → NativeValue
+  | .predicate name variableName =>
+      .object [("arguments", .array [variableValue variableName]), ("name", .string name),
+        ("node_type", .string "Predicate")]
+  | .negation body => .object [("formula", toNativeValue body),
+      ("node_type", .string "UnaryFormula"), ("operator", enumValue "LogicOperator" "¬")]
+  | .conjunction left right => binaryValue "∧" (toNativeValue left) (toNativeValue right)
+  | .disjunction left right => binaryValue "∨" (toNativeValue left) (toNativeValue right)
+  | .implication left right => binaryValue "→" (toNativeValue left) (toNativeValue right)
+  | .equivalence left right => binaryValue "↔" (toNativeValue left) (toNativeValue right)
+  | .universal variableName body => .object [("formula", toNativeValue body),
+      ("node_type", .string "QuantifiedFormula"), ("quantifier", enumValue "Quantifier" "∀"),
+      ("variable", variableValue variableName)]
+
+def closed (bound : List String) : UnaryFOL → Bool
+  | .predicate _ variableName => bound.contains variableName
+  | .negation body => closed bound body
+  | .conjunction left right => closed bound left && closed bound right
+  | .disjunction left right => closed bound left && closed bound right
+  | .implication left right => closed bound left && closed bound right
+  | .equivalence left right => closed bound left && closed bound right
+  | .universal variableName body => closed (variableName :: bound) body
+
+def emptyEnvironment {Entity : Type} : String → Option Entity := fun _ => none
+
+def updateEnvironment {Entity : Type} (environment : String → Option Entity)
+    (name : String) (entity : Entity) : String → Option Entity :=
+  fun queried => if queried = name then some entity else environment queried
+
+def denote {Entity Agent : Type} (i : Interpretation Entity Agent) :
+    UnaryFOL → (String → Option Entity) → Nat → Prop
+  | .predicate name variableName, environment, t =>
+      match environment variableName with
+      | none => False
+      | some entity => i.atom name [entity] t
+  | .negation body, environment, t => ¬ denote i body environment t
+  | .conjunction left right, environment, t =>
+      denote i left environment t ∧ denote i right environment t
+  | .disjunction left right, environment, t =>
+      denote i left environment t ∨ denote i right environment t
+  | .implication left right, environment, t =>
+      denote i left environment t → denote i right environment t
+  | .equivalence left right, environment, t =>
+      denote i left environment t ↔ denote i right environment t
+  | .universal variableName body, environment, t =>
+      ∀ entity : Entity, denote i body (updateEnvironment environment variableName entity) t
+
+
+inductive RelationalFOL where
+  | predicate (name : String) (variables : List String)
+  | negation (body : RelationalFOL)
+  | conjunction (left right : RelationalFOL)
+  | disjunction (left right : RelationalFOL)
+  | implication (left right : RelationalFOL)
+  | equivalence (left right : RelationalFOL)
+  | universal (variableName : String) (body : RelationalFOL)
+  | existential (variableName : String) (body : RelationalFOL)
+  | modal (operator : String) (body : RelationalFOL)
+
+def relToNativeValue : RelationalFOL → NativeValue
+  | .predicate name variables => .object [
+      ("arguments", .array (variables.map variableValue)),
+      ("name", .string name), ("node_type", .string "Predicate")]
+  | .negation body => .object [("formula", relToNativeValue body),
+      ("node_type", .string "UnaryFormula"), ("operator", enumValue "LogicOperator" "¬")]
+  | .conjunction left right => binaryValue "∧" (relToNativeValue left) (relToNativeValue right)
+  | .disjunction left right => binaryValue "∨" (relToNativeValue left) (relToNativeValue right)
+  | .implication left right => binaryValue "→" (relToNativeValue left) (relToNativeValue right)
+  | .equivalence left right => binaryValue "↔" (relToNativeValue left) (relToNativeValue right)
+  | .universal variableName body => .object [("formula", relToNativeValue body),
+      ("node_type", .string "QuantifiedFormula"), ("quantifier", enumValue "Quantifier" "∀"),
+      ("variable", variableValue variableName)]
+  | .existential variableName body => .object [("formula", relToNativeValue body),
+      ("node_type", .string "QuantifiedFormula"), ("quantifier", enumValue "Quantifier" "∃"),
+      ("variable", variableValue variableName)]
+  | .modal operator body => .object [("agent", .null), ("context", .null),
+      ("formula", relToNativeValue body), ("node_type", .string "DeonticFormula"),
+      ("operator", enumValue "DeonticOperator" operator)]
+
+def relClosed (bound : List String) : RelationalFOL → Bool
+  | .predicate _ variables => variables.all bound.contains
+  | .negation body => relClosed bound body
+  | .conjunction left right => relClosed bound left && relClosed bound right
+  | .disjunction left right => relClosed bound left && relClosed bound right
+  | .implication left right => relClosed bound left && relClosed bound right
+  | .equivalence left right => relClosed bound left && relClosed bound right
+  | .universal name body => relClosed (name :: bound) body
+  | .existential name body => relClosed (name :: bound) body
+  | .modal _ body => relClosed bound body
+
+def resolveArguments {Entity : Type} (environment : String → Option Entity) :
+    List String → Option (List Entity)
+  | [] => some []
+  | variableName :: rest => do
+      let value ← environment variableName
+      let values ← resolveArguments environment rest
+      pure (value :: values)
+
+-- The preservation profile accepts exactly O/P/F. Literal keys avoid the
+-- UTF8 proof dependencies of String.append; unsupported tags get no key.
+def relationalNativeModalKey (operator : String) : Option String :=
+  if operator = "O" then some "deontic:O" else
+  if operator = "P" then some "deontic:P" else
+  if operator = "F" then some "deontic:F" else none
+
+def relDenote {Entity Agent : Type} (i : Interpretation Entity Agent) :
+    RelationalFOL → (String → Option Entity) → Nat → Prop
+  | .predicate name variables, environment, t =>
+      match resolveArguments environment variables with
+      | none => False
+      | some values => i.atom name values t
+  | .negation body, environment, t => ¬ relDenote i body environment t
+  | .conjunction left right, environment, t =>
+      relDenote i left environment t ∧ relDenote i right environment t
+  | .disjunction left right, environment, t =>
+      relDenote i left environment t ∨ relDenote i right environment t
+  | .implication left right, environment, t =>
+      relDenote i left environment t → relDenote i right environment t
+  | .equivalence left right, environment, t =>
+      relDenote i left environment t ↔ relDenote i right environment t
+  | .universal name body, environment, t =>
+      ∀ entity : Entity, relDenote i body (updateEnvironment environment name entity) t
+  | .existential name body, environment, t =>
+      ∃ entity : Entity, relDenote i body (updateEnvironment environment name entity) t
+  | .modal operator body, environment, t =>
+      match relationalNativeModalKey operator with
+      | none => False
+      | some key => i.modal key [] none (fun u => relDenote i body environment u) t
+
+inductive RoleFormula where
+  | predicate (name : String) (roles variables : List String)
+  | negation (body : RoleFormula)
+  | conjunction (left right : RoleFormula)
+  | disjunction (left right : RoleFormula)
+  | implication (left right : RoleFormula)
+  | equivalence (left right : RoleFormula)
+  | universal (variableName : String) (body : RoleFormula)
+  | existential (variableName : String) (body : RoleFormula)
+  | modal (operator : String) (body : RoleFormula)
+
+def eraseRoles : RoleFormula → RelationalFOL
+  | .predicate name _ variables => .predicate name variables
+  | .negation body => .negation (eraseRoles body)
+  | .conjunction left right => .conjunction (eraseRoles left) (eraseRoles right)
+  | .disjunction left right => .disjunction (eraseRoles left) (eraseRoles right)
+  | .implication left right => .implication (eraseRoles left) (eraseRoles right)
+  | .equivalence left right => .equivalence (eraseRoles left) (eraseRoles right)
+  | .universal name body => .universal name (eraseRoles body)
+  | .existential name body => .existential name (eraseRoles body)
+  | .modal operator body => .modal operator (eraseRoles body)
+
+def roleInterpretation {Entity Agent : Type} (base : Interpretation Entity Agent)
+    (atoms : String → List (String × Entity) → Nat → Prop)
+    (roles : String → List String) : Interpretation Entity Agent :=
+  { base with atom := fun name values t => atoms name ((roles name).zip values) t }
+
+def roleDenote {Entity Agent : Type} (base : Interpretation Entity Agent)
+    (atoms : String → List (String × Entity) → Nat → Prop) :
+    RoleFormula → (String → Option Entity) → Nat → Prop
+  | .predicate name roles variables, environment, t =>
+      match resolveArguments environment variables with
+      | none => False
+      | some values => atoms name (roles.zip values) t
+  | .negation body, environment, t => ¬ roleDenote base atoms body environment t
+  | .conjunction left right, environment, t =>
+      roleDenote base atoms left environment t ∧ roleDenote base atoms right environment t
+  | .disjunction left right, environment, t =>
+      roleDenote base atoms left environment t ∨ roleDenote base atoms right environment t
+  | .implication left right, environment, t =>
+      roleDenote base atoms left environment t → roleDenote base atoms right environment t
+  | .equivalence left right, environment, t =>
+      roleDenote base atoms left environment t ↔ roleDenote base atoms right environment t
+  | .universal name body, environment, t =>
+      ∀ entity : Entity, roleDenote base atoms body (updateEnvironment environment name entity) t
+  | .existential name body, environment, t =>
+      ∃ entity : Entity, roleDenote base atoms body (updateEnvironment environment name entity) t
+  | .modal operator body, environment, t =>
+      match relationalNativeModalKey operator with
+      | none => False
+      | some key => base.modal key [] none (fun u => roleDenote base atoms body environment u) t
+
+
+inductive NativeBinderSort where
+  | object | agent | event | time
+  deriving BEq
+
+def nativeBinderSortName : NativeBinderSort → String
+  | .object => "Object"
+  | .agent => "Agent"
+  | .event => "Event"
+  | .time => "Time"
+
+abbrev NativeWitnessTerm := String × Option NativeBinderSort
+
+inductive SortedNativeFormula where
+  | predicate (name : String) (arguments : List NativeWitnessTerm)
+  | negation (body : SortedNativeFormula)
+  | conjunction (left right : SortedNativeFormula)
+  | disjunction (left right : SortedNativeFormula)
+  | implication (left right : SortedNativeFormula)
+  | equivalence (left right : SortedNativeFormula)
+  | universal (name : String) (sort : NativeBinderSort) (body : SortedNativeFormula)
+  | existential (name : String) (sort : NativeBinderSort) (body : SortedNativeFormula)
+  | modal (operator : String) (body : SortedNativeFormula)
+  | next (body : SortedNativeFormula)
+  | always (body : SortedNativeFormula)
+  | eventually (body : SortedNativeFormula)
+  | until (left right : SortedNativeFormula)
+  | weakUntil (left right : SortedNativeFormula)
+  | since (left right : SortedNativeFormula)
+  | release (left right : SortedNativeFormula)
+
+def sortedTermValue (term : NativeWitnessTerm) : NativeValue :=
+  .object [("name", .string term.1), ("node_type", .string "Variable"),
+    ("sort", match term.2 with
+      | none => .null
+      | some sort => enumValue "Sort" (nativeBinderSortName sort))]
+
+def sortedQuantifierValue (operator name : String) (sort : NativeBinderSort)
+    (body : NativeValue) : NativeValue :=
+  .object [("formula", body), ("node_type", .string "QuantifiedFormula"),
+    ("quantifier", enumValue "Quantifier" operator), ("variable", sortedTermValue (name, some sort))]
+
+def sortedBinaryTemporalValue (operator : String) (left right : NativeValue) : NativeValue :=
+  .object [("left", left), ("node_type", .string "BinaryTemporalFormula"),
+    ("operator", enumValue "TemporalOperator" operator), ("right", right)]
+
+def sortedNativeValue : SortedNativeFormula → NativeValue
+  | .predicate name terms => .object [("arguments", .array (terms.map sortedTermValue)),
+      ("name", .string name), ("node_type", .string "Predicate")]
+  | .negation body => .object [("formula", sortedNativeValue body),
+      ("node_type", .string "UnaryFormula"), ("operator", enumValue "LogicOperator" "¬")]
+  | .conjunction left right => binaryValue "∧" (sortedNativeValue left) (sortedNativeValue right)
+  | .disjunction left right => binaryValue "∨" (sortedNativeValue left) (sortedNativeValue right)
+  | .implication left right => binaryValue "→" (sortedNativeValue left) (sortedNativeValue right)
+  | .equivalence left right => binaryValue "↔" (sortedNativeValue left) (sortedNativeValue right)
+  | .universal name sort body => sortedQuantifierValue "∀" name sort (sortedNativeValue body)
+  | .existential name sort body => sortedQuantifierValue "∃" name sort (sortedNativeValue body)
+  | .modal operator body => .object [("agent", .null), ("context", .null),
+      ("formula", sortedNativeValue body), ("node_type", .string "DeonticFormula"),
+      ("operator", enumValue "DeonticOperator" operator)]
+  | .next body => .object [("formula", sortedNativeValue body), ("node_type", .string "TemporalFormula"),
+      ("operator", enumValue "TemporalOperator" "X"), ("time_bound", .null)]
+  | .always body => .object [("formula", sortedNativeValue body), ("node_type", .string "TemporalFormula"),
+      ("operator", enumValue "TemporalOperator" "□"), ("time_bound", .null)]
+  | .eventually body => .object [("formula", sortedNativeValue body), ("node_type", .string "TemporalFormula"),
+      ("operator", enumValue "TemporalOperator" "◊"), ("time_bound", .null)]
+  | .until left right => sortedBinaryTemporalValue "U" (sortedNativeValue left) (sortedNativeValue right)
+  | .weakUntil left right => sortedBinaryTemporalValue "W" (sortedNativeValue left) (sortedNativeValue right)
+  | .since left right => sortedBinaryTemporalValue "S" (sortedNativeValue left) (sortedNativeValue right)
+  | .release left right => sortedBinaryTemporalValue "R" (sortedNativeValue left) (sortedNativeValue right)
+
+def nativeWitnessSort (scope : List (String × NativeBinderSort)) (name : String) :
+    Option NativeBinderSort :=
+  (scope.find? (fun entry => entry.1 == name)).map Prod.snd
+
+def sortedNativeClosed (scope : List (String × NativeBinderSort)) : SortedNativeFormula → Bool
+  | .predicate _ terms => terms.all (fun term =>
+      match nativeWitnessSort scope term.1 with
+      | none => false
+      | some sort => term.2.isNone || term.2 == some sort)
+  | .negation body | .next body | .always body | .eventually body => sortedNativeClosed scope body
+  | .conjunction left right | .disjunction left right | .implication left right | .equivalence left right =>
+      sortedNativeClosed scope left && sortedNativeClosed scope right
+  | .until left right | .weakUntil left right | .since left right | .release left right =>
+      sortedNativeClosed scope left && sortedNativeClosed scope right
+  | .universal name sort body | .existential name sort body =>
+      (nativeWitnessSort scope name).isNone && sortedNativeClosed ((name, sort) :: scope) body
+  | .modal operator body =>
+      (relationalNativeModalKey operator).isSome && sortedNativeClosed scope body
+
+abbrev SortedWitnessEntity (Object Agent Event Time : Type) :=
+  Sum Unit (Sum Object (Sum Agent (Sum Event Time)))
+
+def sortedWitnessDomain (Object Agent Event Time : Type) : NativeBinderSort → Type
+  | .object => Object
+  | .agent => Agent
+  | .event => Event
+  | .time => Time
+
+def sortedWitnessTag {Object Agent Event Time : Type} (sort : NativeBinderSort) :
+    sortedWitnessDomain Object Agent Event Time sort → SortedWitnessEntity Object Agent Event Time :=
+  match sort with
+  | .object => fun value => .inr (.inl value)
+  | .agent => fun value => .inr (.inr (.inl value))
+  | .event => fun value => .inr (.inr (.inr (.inl value)))
+  | .time => fun value => .inr (.inr (.inr (.inr value)))
+
+def sortedWitnessUntil (left right : Nat → Prop) (t : Nat) : Prop :=
+  ∃ endpoint, t ≤ endpoint ∧ right endpoint ∧ ∀ tick, t ≤ tick → tick < endpoint → left tick
+
+def sortedNativeDenote {Object Agent Event Time : Type}
+    (i : Interpretation (SortedWitnessEntity Object Agent Event Time) Unit) :
+    SortedNativeFormula → (String → Option (SortedWitnessEntity Object Agent Event Time)) → Nat → Prop
+  | .predicate name terms, environment, t =>
+      match resolveArguments environment (terms.map Prod.fst) with
+      | none => False
+      | some values => i.atom name values t
+  | .negation body, environment, t => ¬ sortedNativeDenote i body environment t
+  | .conjunction left right, environment, t =>
+      sortedNativeDenote i left environment t ∧ sortedNativeDenote i right environment t
+  | .disjunction left right, environment, t =>
+      sortedNativeDenote i left environment t ∨ sortedNativeDenote i right environment t
+  | .implication left right, environment, t =>
+      sortedNativeDenote i left environment t → sortedNativeDenote i right environment t
+  | .equivalence left right, environment, t =>
+      sortedNativeDenote i left environment t ↔ sortedNativeDenote i right environment t
+  | .universal name sort body, environment, t =>
+      ∀ value : sortedWitnessDomain Object Agent Event Time sort,
+        sortedNativeDenote i body (updateEnvironment environment name (sortedWitnessTag sort value)) t
+  | .existential name sort body, environment, t =>
+      ∃ value : sortedWitnessDomain Object Agent Event Time sort,
+        sortedNativeDenote i body (updateEnvironment environment name (sortedWitnessTag sort value)) t
+  | .modal operator body, environment, t =>
+      match relationalNativeModalKey operator with
+      | none => False
+      | some key => i.modal key [] none (fun u => sortedNativeDenote i body environment u) t
+  | .next body, environment, t => sortedNativeDenote i body environment (t + 1)
+  | .always body, environment, t => ∀ u, t ≤ u → sortedNativeDenote i body environment u
+  | .eventually body, environment, t => ∃ u, t ≤ u ∧ sortedNativeDenote i body environment u
+  | .until left right, environment, t =>
+      sortedWitnessUntil (fun tick => sortedNativeDenote i left environment tick)
+        (fun tick => sortedNativeDenote i right environment tick) t
+  | .weakUntil left right, environment, t =>
+      sortedWitnessUntil (fun tick => sortedNativeDenote i left environment tick)
+        (fun tick => sortedNativeDenote i right environment tick) t
+      ∨ ∀ tick, t ≤ tick → sortedNativeDenote i left environment tick
+  | .since left right, environment, t =>
+      ∃ endpoint, endpoint ≤ t ∧ sortedNativeDenote i right environment endpoint
+        ∧ ∀ tick, endpoint < tick → tick ≤ t → sortedNativeDenote i left environment tick
+  | .release left right, environment, t =>
+      ¬ sortedWitnessUntil (fun tick => ¬ sortedNativeDenote i left environment tick)
+        (fun tick => ¬ sortedNativeDenote i right environment tick) t

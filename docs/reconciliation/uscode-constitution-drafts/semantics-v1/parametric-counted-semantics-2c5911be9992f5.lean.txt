@@ -1,0 +1,276 @@
+set_option autoImplicit false
+
+inductive NativeValue where
+  | null
+  | string (value : String)
+  | array (values : List NativeValue)
+  | object (fields : List (String × NativeValue))
+
+inductive UnaryFOL where
+  | predicate (name variableName : String)
+  | negation (body : UnaryFOL)
+  | conjunction (left right : UnaryFOL)
+  | disjunction (left right : UnaryFOL)
+  | implication (left right : UnaryFOL)
+  | equivalence (left right : UnaryFOL)
+  | universal (variableName : String) (body : UnaryFOL)
+
+def enumValue (name value : String) : NativeValue :=
+  .object [("enum", .string name), ("value", .string value)]
+
+def variableValue (name : String) : NativeValue :=
+  .object [("name", .string name), ("node_type", .string "Variable"), ("sort", .null)]
+
+def binaryValue (operator : String) (left right : NativeValue) : NativeValue :=
+  .object [("left", left), ("node_type", .string "BinaryFormula"),
+    ("operator", enumValue "LogicOperator" operator), ("right", right)]
+
+def toNativeValue : UnaryFOL → NativeValue
+  | .predicate name variableName =>
+      .object [("arguments", .array [variableValue variableName]), ("name", .string name),
+        ("node_type", .string "Predicate")]
+  | .negation body => .object [("formula", toNativeValue body),
+      ("node_type", .string "UnaryFormula"), ("operator", enumValue "LogicOperator" "¬")]
+  | .conjunction left right => binaryValue "∧" (toNativeValue left) (toNativeValue right)
+  | .disjunction left right => binaryValue "∨" (toNativeValue left) (toNativeValue right)
+  | .implication left right => binaryValue "→" (toNativeValue left) (toNativeValue right)
+  | .equivalence left right => binaryValue "↔" (toNativeValue left) (toNativeValue right)
+  | .universal variableName body => .object [("formula", toNativeValue body),
+      ("node_type", .string "QuantifiedFormula"), ("quantifier", enumValue "Quantifier" "∀"),
+      ("variable", variableValue variableName)]
+
+def closed (bound : List String) : UnaryFOL → Bool
+  | .predicate _ variableName => bound.contains variableName
+  | .negation body => closed bound body
+  | .conjunction left right => closed bound left && closed bound right
+  | .disjunction left right => closed bound left && closed bound right
+  | .implication left right => closed bound left && closed bound right
+  | .equivalence left right => closed bound left && closed bound right
+  | .universal variableName body => closed (variableName :: bound) body
+
+def emptyEnvironment {Entity : Type} : String → Option Entity := fun _ => none
+
+def updateEnvironment {Entity : Type} (environment : String → Option Entity)
+    (name : String) (entity : Entity) : String → Option Entity :=
+  fun queried => if queried = name then some entity else environment queried
+
+def denote {Entity Agent : Type} (i : Interpretation Entity Agent) :
+    UnaryFOL → (String → Option Entity) → Nat → Prop
+  | .predicate name variableName, environment, t =>
+      match environment variableName with
+      | none => False
+      | some entity => i.atom name [entity] t
+  | .negation body, environment, t => ¬ denote i body environment t
+  | .conjunction left right, environment, t =>
+      denote i left environment t ∧ denote i right environment t
+  | .disjunction left right, environment, t =>
+      denote i left environment t ∨ denote i right environment t
+  | .implication left right, environment, t =>
+      denote i left environment t → denote i right environment t
+  | .equivalence left right, environment, t =>
+      denote i left environment t ↔ denote i right environment t
+  | .universal variableName body, environment, t =>
+      ∀ entity : Entity, denote i body (updateEnvironment environment variableName entity) t
+
+
+inductive CountedSort where
+  | object
+  | event
+  | time
+  deriving BEq, DecidableEq
+
+structure CountedVariable where
+  nodeId : String
+  name : String
+  sort : CountedSort
+
+
+inductive CountedThresholdFormula where
+  | falsity (nodeId : String)
+  | member (nodeId : String) (object event time : CountedVariable)
+  | equality (nodeId : String) (left right : CountedVariable)
+  | conjunction (nodeId : String) (left right : CountedThresholdFormula)
+  | disjunction (nodeId : String) (left right : CountedThresholdFormula)
+  | implication (nodeId : String) (left right : CountedThresholdFormula)
+  | universal (nodeId name : String) (sort : CountedSort) (body : CountedThresholdFormula)
+
+def countedSortName : CountedSort → String
+  | .object => "Object"
+  | .event => "EventFrame"
+  | .time => "TimeFrame"
+
+def countedAtomicSortValue (sort : CountedSort) : NativeValue :=
+  .object [("arguments", .array []), ("kind", .string "atomic"),
+    ("name", .string (countedSortName sort)),
+    ("schema_version", .string "syntax-logic-sort/v1")]
+
+def countedBoolSortValue : NativeValue :=
+  .object [("arguments", .array []), ("kind", .string "bool"),
+    ("name", .string "Bool"), ("schema_version", .string "syntax-logic-sort/v1")]
+
+def countedBinderValue (name : String) (sort : CountedSort) : NativeValue :=
+  .object [("name", .string name), ("schema_version", .string "syntax-binder/v1"),
+    ("sort", countedAtomicSortValue sort)]
+
+def countedNodeValue (nodeId kind symbol : String) (sort : NativeValue)
+    (arguments binders : List NativeValue) : NativeValue :=
+  .object [("arguments", .array arguments), ("binders", .array binders),
+    ("kind", .string kind), ("metadata", .object []), ("node_id", .string nodeId),
+    ("schema_version", .string "syntax-logic-node/v1"),
+    ("sort", sort), ("symbol", .string symbol)]
+
+def countedVariableValue (boundVariable : CountedVariable) : NativeValue :=
+  countedNodeValue boundVariable.nodeId "variable" boundVariable.name
+    (countedAtomicSortValue boundVariable.sort) [] []
+
+
+def thresholdToTypedNodeValue : CountedThresholdFormula → NativeValue
+  | .falsity nodeId => countedNodeValue nodeId "false" "" countedBoolSortValue [] []
+  | .member nodeId object event time =>
+      countedNodeValue nodeId "predicate" "Member" countedBoolSortValue
+        [countedVariableValue object, countedVariableValue event, countedVariableValue time] []
+  | .equality nodeId left right =>
+      countedNodeValue nodeId "equality" "" countedBoolSortValue
+        [countedVariableValue left, countedVariableValue right] []
+  | .conjunction nodeId left right =>
+      countedNodeValue nodeId "and" "" countedBoolSortValue
+        [thresholdToTypedNodeValue left, thresholdToTypedNodeValue right] []
+  | .disjunction nodeId left right =>
+      countedNodeValue nodeId "or" "" countedBoolSortValue
+        [thresholdToTypedNodeValue left, thresholdToTypedNodeValue right] []
+  | .implication nodeId left right =>
+      countedNodeValue nodeId "implies" "" countedBoolSortValue
+        [thresholdToTypedNodeValue left, thresholdToTypedNodeValue right] []
+  | .universal nodeId name sort body =>
+      countedNodeValue nodeId "forall" "" countedBoolSortValue
+        [thresholdToTypedNodeValue body] [countedBinderValue name sort]
+
+def countedIdentityValue (space value : String) : NativeValue :=
+  .object [("interface", .string "LogicIdentityNamespaces@1"),
+    ("namespace", .string space), ("schema_version", .string "logic-identity-namespaces/v1"),
+    ("value", .string value), ("version", .string "1.0.0")]
+
+def countedSignatureValue (signatureId : String) : NativeValue :=
+  .object [("family", countedIdentityValue "family" "first_order"),
+    ("features", .array []), ("interface", .string "LogicSignature@1"),
+    ("metadata", .object []), ("profile", countedIdentityValue "profile" "many_sorted"),
+    ("schema_version", .string "syntax-logic-signature/v1"),
+    ("signature_id", .string signatureId),
+    ("sorts", .array [countedBoolSortValue, countedAtomicSortValue .object,
+      countedAtomicSortValue .event, countedAtomicSortValue .time]),
+    ("symbols", .array [.object [
+      ("domain", .array [countedAtomicSortValue .object, countedAtomicSortValue .event,
+        countedAtomicSortValue .time]),
+      ("kind", .string "predicate"), ("metadata", .object []),
+      ("name", .string "Member"), ("range", countedBoolSortValue),
+      ("schema_version", .string "syntax-symbol-declaration/v1")]])]
+
+def thresholdTypedExpressionValue (expressionId signatureId contentDigest : String)
+    (ast : CountedThresholdFormula) : NativeValue :=
+  .object [("content_digest", .string contentDigest), ("expression_id", .string expressionId),
+    ("family", countedIdentityValue "family" "first_order"),
+    ("interface", .string "TypedExpression@1"), ("metadata", .object []),
+    ("profile", countedIdentityValue "profile" "many_sorted"),
+    ("root", thresholdToTypedNodeValue ast),
+    ("schema_version", .string "syntax-typed-expression/v1"),
+    ("signature", countedSignatureValue signatureId)]
+
+def thresholdVariableClosed (bound : List (CountedSort × String))
+    (boundVariable : CountedVariable) : Bool :=
+  bound.contains (boundVariable.sort, boundVariable.name)
+
+def thresholdClosed (bound : List (CountedSort × String)) : CountedThresholdFormula → Bool
+  | .falsity _ => true
+  | .member _ object event time =>
+      (object.sort == .object) && (event.sort == .event) && (time.sort == .time) &&
+        thresholdVariableClosed bound object && thresholdVariableClosed bound event &&
+        thresholdVariableClosed bound time
+  | .equality _ left right =>
+      (left.sort == .object) && (right.sort == .object) &&
+        thresholdVariableClosed bound left && thresholdVariableClosed bound right
+  | .conjunction _ left right => thresholdClosed bound left && thresholdClosed bound right
+  | .disjunction _ left right => thresholdClosed bound left && thresholdClosed bound right
+  | .implication _ left right => thresholdClosed bound left && thresholdClosed bound right
+  | .universal _ name sort body => thresholdClosed ((sort, name) :: bound) body
+
+structure CountedEnvironment (Object EventFrame TimeFrame : Type) where
+  objects : String → Option Object
+  events : String → Option EventFrame
+  times : String → Option TimeFrame
+
+def emptyCountedEnvironment {Object EventFrame TimeFrame : Type} :
+    CountedEnvironment Object EventFrame TimeFrame :=
+  ⟨fun _ => none, fun _ => none, fun _ => none⟩
+
+def countedObjectValue {Object EventFrame TimeFrame : Type}
+    (environment : CountedEnvironment Object EventFrame TimeFrame)
+    (boundVariable : CountedVariable) : Option Object :=
+  CountedSort.casesOn boundVariable.sort (environment.objects boundVariable.name) none none
+
+def countedEventValue {Object EventFrame TimeFrame : Type}
+    (environment : CountedEnvironment Object EventFrame TimeFrame)
+    (boundVariable : CountedVariable) : Option EventFrame :=
+  CountedSort.casesOn boundVariable.sort none (environment.events boundVariable.name) none
+
+def countedTimeValue {Object EventFrame TimeFrame : Type}
+    (environment : CountedEnvironment Object EventFrame TimeFrame)
+    (boundVariable : CountedVariable) : Option TimeFrame :=
+  CountedSort.casesOn boundVariable.sort none none (environment.times boundVariable.name)
+
+def updateCountedObject {Object EventFrame TimeFrame : Type}
+    (environment : CountedEnvironment Object EventFrame TimeFrame) (name : String)
+    (entity : Object) : CountedEnvironment Object EventFrame TimeFrame :=
+  { environment with objects := fun queried =>
+      if queried = name then .some entity else environment.objects queried }
+def updateCountedEvent {Object EventFrame TimeFrame : Type}
+    (environment : CountedEnvironment Object EventFrame TimeFrame) (name : String)
+    (frame : EventFrame) : CountedEnvironment Object EventFrame TimeFrame :=
+  { environment with events := fun queried =>
+      if queried = name then .some frame else environment.events queried }
+def updateCountedTime {Object EventFrame TimeFrame : Type}
+    (environment : CountedEnvironment Object EventFrame TimeFrame) (name : String)
+    (instant : TimeFrame) : CountedEnvironment Object EventFrame TimeFrame :=
+  { environment with times := fun queried =>
+      if queried = name then .some instant else environment.times queried }
+
+
+def thresholdDenote {Object EventFrame TimeFrame : Type}
+    (member : Object → EventFrame → TimeFrame → Prop) (ast : CountedThresholdFormula) :
+    CountedEnvironment Object EventFrame TimeFrame → Prop :=
+  CountedThresholdFormula.rec
+    (fun _ _ => False)
+    (fun _ object event time environment =>
+      Option.casesOn (countedObjectValue environment object) False (fun o =>
+        Option.casesOn (countedEventValue environment event) False (fun e =>
+          Option.casesOn (countedTimeValue environment time) False (fun t => member o e t))))
+    (fun _ left right environment =>
+      Option.casesOn (countedObjectValue environment left) False (fun l =>
+        Option.casesOn (countedObjectValue environment right) False (fun r => l = r)))
+    (fun _ _ _ left right environment => left environment ∧ right environment)
+    (fun _ _ _ left right environment => left environment ∨ right environment)
+    (fun _ _ _ left right environment => left environment → right environment)
+    (fun _ name sort _ child environment =>
+      CountedSort.casesOn sort
+        (∀ entity : Object, child (updateCountedObject environment name entity))
+        (∀ frame : EventFrame, child (updateCountedEvent environment name frame))
+        (∀ instant : TimeFrame, child (updateCountedTime environment name instant))) ast
+
+-- Positive finite-index collision semantics, defined independently of AST syntax.
+-- No finiteness, inhabitant or decidable equality is required for Object.
+-- No equivalence with a negated injective-witness proposition is assumed.
+def thresholdCollisionBound {Object EventFrame TimeFrame : Type}
+    (maximum : Nat) (member : Object → EventFrame → TimeFrame → Prop) : Prop :=
+  ∀ (event : EventFrame) (time : TimeFrame) (objects : Fin (maximum + 1) → Object),
+    (∀ i : Fin (maximum + 1), member (objects i) event time) →
+      ∃ i : Fin (maximum + 1), ∃ j : Fin (maximum + 1), i ≠ j ∧ objects i = objects j
+
+
+universe u
+
+def thresholdFinCases {n : Nat} {motive : Fin (n + 1) → Sort u}
+    (zeroCase : motive ⟨0, Nat.zero_lt_succ n⟩)
+    (succCase : ∀ i : Fin n, motive ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)
+    (index : Fin (n + 1)) : motive index :=
+  match index with
+  | ⟨0, _⟩ => zeroCase
+  | ⟨Nat.succ k, bound⟩ => succCase ⟨k, Nat.lt_of_succ_lt_succ bound⟩

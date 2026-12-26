@@ -1,0 +1,1420 @@
+{
+  "format": "recovered-legalir-static-semantics/v1",
+  "inputs": {
+    "00bdf9d1eb76ac56ae04269c653b07f5a96463c513a44ba2d6d5ec993f4badde": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1101,
+            1219
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1695,
+            2003
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2478,
+            2599
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3148,
+            3203
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 216720,
+      "git_blob_sha1": "be203f3f0dfd023a17b15aad3bac94ebb0f71545",
+      "saved_instances": 4,
+      "worktree_instances": 96
+    },
+    "0fab48980bd4867036cc1ac5387510f01a59b572103766a28374c83a5eb82f31": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1363,
+            1481
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1958,
+            2286
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2959,
+            3080
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3637,
+            3692
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            594,
+            728
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            317,
+            390
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        },
+        "SORTED_NATIVE_SEMANTICS": {
+          "lines": [
+            848,
+            1001
+          ],
+          "sha256": "839044ab36d7872741b7c34e73fe9c4a102c57a1a9d8ef9a3676508f6344645e"
+        }
+      },
+      "bytes": 246763,
+      "git_blob_sha1": "9998d9155d497b53ce4bd01177a6284a07fc9c02",
+      "saved_instances": 12,
+      "worktree_instances": 0
+    },
+    "1a35408195c7a957c69c68898f81273e88053b34407f77d82c846ae103344c4e": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1294,
+            1412
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1889,
+            2217
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2875,
+            2996
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3553,
+            3608
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            591,
+            725
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            317,
+            390
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        },
+        "SORTED_NATIVE_SEMANTICS": {
+          "lines": [
+            826,
+            937
+          ],
+          "sha256": "6e72ba2c70d39220908c84f23abee7b331cf2dcb2106c04814a429c8c4c40c1c"
+        }
+      },
+      "bytes": 240687,
+      "git_blob_sha1": "a6cadc0b37068cc378bd92c1953934e685c26372",
+      "saved_instances": 6,
+      "worktree_instances": 6
+    },
+    "2016c7825810b5cb76f6e0da71be715e392b80f314e1d6813e2eb2c6a4018b5f": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1111,
+            1229
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1706,
+            2034
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2692,
+            2813
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3370,
+            3425
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 230615,
+      "git_blob_sha1": "83cd06b0a186974a203331dd2bb5b8c346102458",
+      "saved_instances": 250,
+      "worktree_instances": 4
+    },
+    "3fd3950de02402aee95f5d11fa9e1a19018d3b7468990651e00ee07dbfeb30fe": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1110,
+            1228
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1704,
+            2012
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2665,
+            2786
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3335,
+            3390
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 228457,
+      "git_blob_sha1": "aef26aef05069aa8afdcfc4df8b278e83479da75",
+      "saved_instances": 14,
+      "worktree_instances": 13
+    },
+    "44fd406f9adb3886239ff2abe352f865364a14af02c45161371493c68f3d564b": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1111,
+            1229
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1706,
+            2016
+          ],
+          "sha256": "1c4e6b9853a7d163dcc6956779d804baafb71e60ba110739ddc89fc2681539d5"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2672,
+            2793
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3350,
+            3405
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 229697,
+      "git_blob_sha1": "43a16984e8f0eea62faad392b7444994fab38327",
+      "saved_instances": 3,
+      "worktree_instances": 0
+    },
+    "4c96a9e594ac42a2d73e1fc3cd48dfd6c2bf69b08da6c31f003586bd023e2ae0": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1316,
+            1434
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1911,
+            2239
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2897,
+            3018
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3575,
+            3630
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            593,
+            727
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            317,
+            390
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        },
+        "SORTED_NATIVE_SEMANTICS": {
+          "lines": [
+            836,
+            959
+          ],
+          "sha256": "cc23a946abadd4f9dcde26481f565e626e88ebf8693100771227e60503c65dc7"
+        }
+      },
+      "bytes": 242374,
+      "git_blob_sha1": "3dbf3fad3fe59c23691ca543a2dbf3238fe544ec",
+      "saved_instances": 4,
+      "worktree_instances": 0
+    },
+    "545ad801dbd311b8874e6c4c098d7cab3fa90ed12799c8c9380d48b05f63af1c": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1102,
+            1220
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1696,
+            2004
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2479,
+            2600
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3149,
+            3204
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 216772,
+      "git_blob_sha1": "af0bd16d44f3f23845b8167d4ecd1eaaa17d7827",
+      "saved_instances": 2,
+      "worktree_instances": 1
+    },
+    "5d5d29462184f8b09743d24fdf0f4cffc0713709fa047a73a495996410f626bd": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1102,
+            1220
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1696,
+            2004
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2483,
+            2604
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3153,
+            3208
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 217256,
+      "git_blob_sha1": "329d7dcf82842268f1f5d2361a263da7dffaab73",
+      "saved_instances": 3,
+      "worktree_instances": 21
+    },
+    "5dc147c9decd38e370321c824f09c35a167cded5b253e5b889d81c6f1b97ed46": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1102,
+            1220
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1696,
+            2004
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2481,
+            2602
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3151,
+            3206
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 216810,
+      "git_blob_sha1": "7bd9b175a67d39cc6987bf0ade96041258265235",
+      "saved_instances": 18,
+      "worktree_instances": 71
+    },
+    "63eac4ade568a5539e021b18e0bbb061a21439c272b8cdbde7a7acab7ad1ce3b": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1110,
+            1228
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1704,
+            2012
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2667,
+            2788
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3345,
+            3400
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 229237,
+      "git_blob_sha1": "3b222d3bf1fd50db275197f303d8519f85ceea86",
+      "saved_instances": 172,
+      "worktree_instances": 37
+    },
+    "647df0f4f4882f4620f0209906125ea667b8ea94957b2a4195fecf0955350f9d": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1111,
+            1229
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1706,
+            2034
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2690,
+            2811
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3368,
+            3423
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 230402,
+      "git_blob_sha1": "0c4a03e2962479f6e510d45247b1defc122f5d62",
+      "saved_instances": 1,
+      "worktree_instances": 0
+    },
+    "65858b962a74b0c62f83274bb16702aa02c5dafd8ba8277b8b0b2742c82e1599": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1111,
+            1229
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1706,
+            2028
+          ],
+          "sha256": "762ba7fb4b8f60ea3bb70bdc9d6d5f97d20b1964bc3d18e8a1227f93b70e3ead"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2684,
+            2805
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3362,
+            3417
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 230190,
+      "git_blob_sha1": "78ddbdfe4cce59eb6f57354cd38c0db5270fe4c0",
+      "saved_instances": 1,
+      "worktree_instances": 0
+    },
+    "7bb288f245e11c8ac526c010e9231e92b886936584cb39973ffbedf0a7f9641e": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1302,
+            1420
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1897,
+            2225
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2883,
+            3004
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3561,
+            3616
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            591,
+            725
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            317,
+            390
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        },
+        "SORTED_NATIVE_SEMANTICS": {
+          "lines": [
+            830,
+            945
+          ],
+          "sha256": "6fda9eccdc6507df35bf822c4138f7f9240d2932718606ebf516239f888ccdc7"
+        }
+      },
+      "bytes": 241392,
+      "git_blob_sha1": "1ca77d524a517650ec81534b50f881a2183cc9b6",
+      "saved_instances": 30,
+      "worktree_instances": 0
+    },
+    "8dc17eb8b9d815b552c19406c8f8aa4dd19016774009111a1ec49a19f1d226e6": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1110,
+            1228
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1704,
+            2012
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2665,
+            2786
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3343,
+            3398
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 228899,
+      "git_blob_sha1": "a47ca32d578020548fa8b417890330df384bcfa2",
+      "saved_instances": 8,
+      "worktree_instances": 4
+    },
+    "a85ba7d2767f98c9c5b2b107c91e644eaa3e33b003f1766230dad7e1068877a0": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1363,
+            1481
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1958,
+            2286
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2950,
+            3071
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3628,
+            3683
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            594,
+            728
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            317,
+            390
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        },
+        "SORTED_NATIVE_SEMANTICS": {
+          "lines": [
+            848,
+            1001
+          ],
+          "sha256": "839044ab36d7872741b7c34e73fe9c4a102c57a1a9d8ef9a3676508f6344645e"
+        }
+      },
+      "bytes": 246134,
+      "git_blob_sha1": "31d98aa83dd9f5dd734eacf3e5de04e33299ed3e",
+      "saved_instances": 49,
+      "worktree_instances": 0
+    },
+    "ade7936c66376e647c46ba58083016db9d171ef52a76a469bf9d8d458105a7b6": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1353,
+            1471
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1948,
+            2276
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2934,
+            3055
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3612,
+            3667
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            594,
+            728
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            317,
+            390
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        },
+        "SORTED_NATIVE_SEMANTICS": {
+          "lines": [
+            843,
+            996
+          ],
+          "sha256": "839044ab36d7872741b7c34e73fe9c4a102c57a1a9d8ef9a3676508f6344645e"
+        }
+      },
+      "bytes": 245114,
+      "git_blob_sha1": "420c140b58e81edaef8f33e32d33d4db6cdf6290",
+      "saved_instances": 430,
+      "worktree_instances": 0
+    },
+    "be945e9418059bd4dd5b187a06f19e49c4a552f86f4b916fb6955779aeb55bb2": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1303,
+            1421
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1898,
+            2226
+          ],
+          "sha256": "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2884,
+            3005
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3562,
+            3617
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            591,
+            725
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            317,
+            390
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        },
+        "SORTED_NATIVE_SEMANTICS": {
+          "lines": [
+            831,
+            946
+          ],
+          "sha256": "6fda9eccdc6507df35bf822c4138f7f9240d2932718606ebf516239f888ccdc7"
+        }
+      },
+      "bytes": 241423,
+      "git_blob_sha1": "d0b1eaf83df175e33c24c147579d04f588bad637",
+      "saved_instances": 174,
+      "worktree_instances": 4
+    },
+    "bf7e5ec61ff1e11195b6ed76efc5ea4b1f2346ca3f3d8ce36a9a784e864a79c0": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1111,
+            1229
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1706,
+            2031
+          ],
+          "sha256": "9ed97dd3433acd128da884ab5167ad4c949976979fd59a3def6944153c1f4eb3"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2687,
+            2808
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3365,
+            3420
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 230158,
+      "git_blob_sha1": "e1f46fef1b0a36ca769b65939e52ef0c36960619",
+      "saved_instances": 1,
+      "worktree_instances": 0
+    },
+    "cef9873a8d410c635e9901bf372bbe15b4166a097bbf7321f5c18d4048406869": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1108,
+            1226
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1702,
+            2010
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2659,
+            2780
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3329,
+            3384
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 227994,
+      "git_blob_sha1": "168aa9014e878f47cf18243edadd6e586ebe64e5",
+      "saved_instances": 2,
+      "worktree_instances": 2
+    },
+    "d591e0b876c10678fa0bef51de3079032f669585d146cadfd1cd0ddeed08f29a": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1102,
+            1220
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1696,
+            2004
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2650,
+            2771
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3320,
+            3375
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 227236,
+      "git_blob_sha1": "e0174af38a15c8de3016f9b42b148408311d5041",
+      "saved_instances": 6,
+      "worktree_instances": 74
+    },
+    "e75fad13900ffed01797dfa5d21690ac8b3fde923788c1f6e0f9e17db214d09f": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1111,
+            1229
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1706,
+            2027
+          ],
+          "sha256": "2947810ed077cfb3430ca4ac9c9282e9a4d59e9d2de8a8d8727b4905c14d906f"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2683,
+            2804
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3361,
+            3416
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 230053,
+      "git_blob_sha1": "e836fa8ac4a20301ae77d967b4bd6c7c86718691",
+      "saved_instances": 1,
+      "worktree_instances": 0
+    },
+    "f079eb72f66fe04b1adc8beccebbfd3f873fe25c0be881a9bd7eae85b59422f4": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1111,
+            1229
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1706,
+            2014
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2670,
+            2791
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3348,
+            3403
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 229523,
+      "git_blob_sha1": "69a1ea13df194803dc8bebb1f62c84a489cc3fca",
+      "saved_instances": 65,
+      "worktree_instances": 0
+    },
+    "f704c2cfdaa843c36fe8d1af2094d58fb851da42f36fdf100babdd734b6c061d": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1102,
+            1220
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1696,
+            2004
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2642,
+            2763
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3312,
+            3367
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 226553,
+      "git_blob_sha1": "a650fced790c9f3857515d68c68191c0e877477f",
+      "saved_instances": 0,
+      "worktree_instances": 5
+    },
+    "ff7a179b9a3efee63f390b1f2207f3436aa1f1a440d68d93993f846eb30c6be4": {
+      "assignments": {
+        "COUNTED_SEMANTICS": {
+          "lines": [
+            1102,
+            1220
+          ],
+          "sha256": "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091"
+        },
+        "MIXED_SEMANTICS": {
+          "lines": [
+            1696,
+            2004
+          ],
+          "sha256": "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532"
+        },
+        "PARAMETRIC_COUNTED_SEMANTICS": {
+          "lines": [
+            2483,
+            2604
+          ],
+          "sha256": "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6"
+        },
+        "QUANTITY_FINITE_SEMANTICS": {
+          "lines": [
+            3153,
+            3208
+          ],
+          "sha256": "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075"
+        },
+        "RELATIONAL_SEMANTICS": {
+          "lines": [
+            560,
+            694
+          ],
+          "sha256": "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b"
+        },
+        "SEMANTICS": {
+          "lines": [
+            308,
+            381
+          ],
+          "sha256": "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a"
+        }
+      },
+      "bytes": 216964,
+      "git_blob_sha1": "07474c153c54c3ce43ae6768df317e79f4639deb",
+      "saved_instances": 1,
+      "worktree_instances": 68
+    }
+  },
+  "objects": {
+    "1c4e6b9853a7d163dcc6956779d804baafb71e60ba110739ddc89fc2681539d5": {
+      "bytes": 26596,
+      "contained_by_embedded_v1": [],
+      "field": "MIXED_SEMANTICS",
+      "path": "mixed-semantics-1c4e6b9853a7d1.lean.txt"
+    },
+    "2947810ed077cfb3430ca4ac9c9282e9a4d59e9d2de8a8d8727b4905c14d906f": {
+      "bytes": 26952,
+      "contained_by_embedded_v1": [],
+      "field": "MIXED_SEMANTICS",
+      "path": "mixed-semantics-2947810ed077cf.lean.txt"
+    },
+    "2c5911be9992f521a8382f3699bed5e9f954a7bfc024884b3856d6285a7b07a6": {
+      "bytes": 14400,
+      "contained_by_embedded_v1": [],
+      "field": "PARAMETRIC_COUNTED_SEMANTICS",
+      "path": "parametric-counted-semantics-2c5911be9992f5.lean.txt"
+    },
+    "4608aaaa9b320886e2793feb9d086cfeed3dda4f158f8b4bb93a8f2315553532": {
+      "bytes": 26422,
+      "contained_by_embedded_v1": [
+        "6ba110571cd8f1c4260c17ec4043564843c3f45ed3feb9de2d0c20ef7a9db72d"
+      ],
+      "field": "MIXED_SEMANTICS",
+      "path": "mixed-semantics-4608aaaa9b3208.lean.txt"
+    },
+    "4a44aad7b20e556f252ee6c2e799cf94769d5f7b1f6ce4f6938aa606131c4075": {
+      "bytes": 2788,
+      "contained_by_embedded_v1": [],
+      "field": "QUANTITY_FINITE_SEMANTICS",
+      "path": "quantity-finite-semantics-4a44aad7b20e55.lean.txt"
+    },
+    "6e72ba2c70d39220908c84f23abee7b331cf2dcb2106c04814a429c8c4c40c1c": {
+      "bytes": 17232,
+      "contained_by_embedded_v1": [
+        "f6e3f8c0134528d82ebeb6b7ec6a2afc1f1db7222bdfc6edcfc2507550a8b51b"
+      ],
+      "field": "SORTED_NATIVE_SEMANTICS",
+      "path": "sorted-native-semantics-6e72ba2c70d392.lean.txt"
+    },
+    "6fda9eccdc6507df35bf822c4138f7f9240d2932718606ebf516239f888ccdc7": {
+      "bytes": 17546,
+      "contained_by_embedded_v1": [
+        "696036a419e251011d6123367fa483f0821985af36030a06fa5f5ed830e80c46"
+      ],
+      "field": "SORTED_NATIVE_SEMANTICS",
+      "path": "sorted-native-semantics-6fda9eccdc6507.lean.txt"
+    },
+    "762ba7fb4b8f60ea3bb70bdc9d6d5f97d20b1964bc3d18e8a1227f93b70e3ead": {
+      "bytes": 27089,
+      "contained_by_embedded_v1": [],
+      "field": "MIXED_SEMANTICS",
+      "path": "mixed-semantics-762ba7fb4b8f60.lean.txt"
+    },
+    "839044ab36d7872741b7c34e73fe9c4a102c57a1a9d8ef9a3676508f6344645e": {
+      "bytes": 20333,
+      "contained_by_embedded_v1": [
+        "37278a2045bb3bc5a864e0bc0a50c43b0502e1eefeec9101c4728f0b54f90533"
+      ],
+      "field": "SORTED_NATIVE_SEMANTICS",
+      "path": "sorted-native-semantics-839044ab36d787.lean.txt"
+    },
+    "9ed97dd3433acd128da884ab5167ad4c949976979fd59a3def6944153c1f4eb3": {
+      "bytes": 27057,
+      "contained_by_embedded_v1": [],
+      "field": "MIXED_SEMANTICS",
+      "path": "mixed-semantics-9ed97dd3433acd.lean.txt"
+    },
+    "cc23a946abadd4f9dcde26481f565e626e88ebf8693100771227e60503c65dc7": {
+      "bytes": 18236,
+      "contained_by_embedded_v1": [],
+      "field": "SORTED_NATIVE_SEMANTICS",
+      "path": "sorted-native-semantics-cc23a946abadd4.lean.txt"
+    },
+    "ced097da3e61819f0d0826e40fe1ef6cfe63c8d9bbd529a92a3497bee645497f": {
+      "bytes": 27301,
+      "contained_by_embedded_v1": [
+        "2f9f716fe7a788f261090a34d39b587bd05b9dfb4ed0616977b3a1d196029743"
+      ],
+      "field": "MIXED_SEMANTICS",
+      "path": "mixed-semantics-ced097da3e6181.lean.txt"
+    },
+    "d02aa2ae290833f316dad05b1e1cbd40cd3436323d81c1a820bea0cd0ef8ac2a": {
+      "bytes": 3720,
+      "contained_by_embedded_v1": [
+        "2f9f716fe7a788f261090a34d39b587bd05b9dfb4ed0616977b3a1d196029743",
+        "37278a2045bb3bc5a864e0bc0a50c43b0502e1eefeec9101c4728f0b54f90533",
+        "696036a419e251011d6123367fa483f0821985af36030a06fa5f5ed830e80c46",
+        "6ba110571cd8f1c4260c17ec4043564843c3f45ed3feb9de2d0c20ef7a9db72d",
+        "b4f195abb28f385361f374eacf8b9812f038361b672794af45ba5459dc6705bc",
+        "f6e3f8c0134528d82ebeb6b7ec6a2afc1f1db7222bdfc6edcfc2507550a8b51b",
+        "fccaf522992889249aa3f077f7f5dca700cb088d9d99a6398ef5545c198cc506"
+      ],
+      "field": "SEMANTICS",
+      "path": "semantics-d02aa2ae290833.lean.txt"
+    },
+    "de801b7c45eb2c54c3996ca151745894e87c91d16009de229327409f513fde8b": {
+      "bytes": 11256,
+      "contained_by_embedded_v1": [
+        "37278a2045bb3bc5a864e0bc0a50c43b0502e1eefeec9101c4728f0b54f90533",
+        "696036a419e251011d6123367fa483f0821985af36030a06fa5f5ed830e80c46",
+        "b4f195abb28f385361f374eacf8b9812f038361b672794af45ba5459dc6705bc",
+        "f6e3f8c0134528d82ebeb6b7ec6a2afc1f1db7222bdfc6edcfc2507550a8b51b"
+      ],
+      "field": "RELATIONAL_SEMANTICS",
+      "path": "relational-semantics-de801b7c45eb2c.lean.txt"
+    },
+    "fdcff83f56b84d34222f7b567950f5594b8e71303446b8d8d32093939224f091": {
+      "bytes": 13993,
+      "contained_by_embedded_v1": [],
+      "field": "COUNTED_SEMANTICS",
+      "path": "counted-semantics-fdcff83f56b84d.lean.txt"
+    }
+  },
+  "owner": "ipfs_datasets_py/logic/autoformal/legal_native_ast_preservation.py"
+}
