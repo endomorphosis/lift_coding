@@ -1,0 +1,57 @@
+{
+  "documentation": {
+    "bytes": 3568,
+    "path": "USAGE.md",
+    "sha256": "7beee45966a06fc927e66d4796c91ab04b3afe90e8e3ef12b3ccf01a4940fdd0",
+    "stored_bytes": 3568,
+    "stored_sha256": "7beee45966a06fc927e66d4796c91ab04b3afe90e8e3ef12b3ccf01a4940fdd0"
+  },
+  "files": {
+    "axioms.txt": {
+      "bytes": 46606,
+      "path": "axioms.txt",
+      "sha256": "cac78829d5e72b7ca5038427b0b21354d41f387e0b1a059178a03507f171baa0",
+      "stored_bytes": 46606,
+      "stored_sha256": "cac78829d5e72b7ca5038427b0b21354d41f387e0b1a059178a03507f171baa0"
+    },
+    "payload.zip": {
+      "bytes": 9951597,
+      "path": "payload.zip",
+      "sha256": "b160bc1e9823868ecd67769ead0a0cebd74ee8ac5f81bc43f13557e2327062c2",
+      "stored_bytes": 9951597,
+      "stored_sha256": "b160bc1e9823868ecd67769ead0a0cebd74ee8ac5f81bc43f13557e2327062c2"
+    },
+    "recheck.json": {
+      "bytes": 183037,
+      "path": "recheck.json",
+      "sha256": "6e5bf904a7d6827e5e1c14d0103027beadf2b783bbb29eae8c66268e74c8bf15",
+      "stored_bytes": 183037,
+      "stored_sha256": "6e5bf904a7d6827e5e1c14d0103027beadf2b783bbb29eae8c66268e74c8bf15"
+    },
+    "snapshot.json": {
+      "bytes": 26589,
+      "path": "snapshot.json",
+      "sha256": "91c5cf585fc40e3f36fe80788ae1a670f8d496bddbdb6602756003595896fb03",
+      "stored_bytes": 26589,
+      "stored_sha256": "91c5cf585fc40e3f36fe80788ae1a670f8d496bddbdb6602756003595896fb03"
+    },
+    "verify.py.txt": {
+      "bytes": 11115,
+      "path": "verify.py.txt",
+      "sha256": "f4a5e0ed101573f759861ccce97572e40b156a2476b50ddb2fe629405a57074d",
+      "stored_bytes": 11115,
+      "stored_sha256": "f4a5e0ed101573f759861ccce97572e40b156a2476b50ddb2fe629405a57074d"
+    }
+  },
+  "policy": {
+    "heldout_evaluated": false,
+    "legal_authority": false,
+    "proof_cache": false,
+    "proof_qualification": false,
+    "statutory_meaning_verified": false,
+    "training_authorized": false
+  },
+  "recheck_sha256": "6e5bf904a7d6827e5e1c14d0103027beadf2b783bbb29eae8c66268e74c8bf15",
+  "schema": "passage-address-draft-history/v1",
+  "snapshot_sha256": "91c5cf585fc40e3f36fe80788ae1a670f8d496bddbdb6602756003595896fb03"
+}

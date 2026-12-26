@@ -1,0 +1,315 @@
+"""Read the pinned source history without running any code it contains."""
+
+import argparse
+import hashlib
+import io
+import json
+import re
+import stat
+import zipfile
+from pathlib import Path
+
+SNAPSHOT = "91c5cf585fc40e3f36fe80788ae1a670f8d496bddbdb6602756003595896fb03"
+RUN = "6e5bf904a7d6827e5e1c14d0103027beadf2b783bbb29eae8c66268e74c8bf15"
+PRIOR = "releases/bundle/tests/test_autoformalization_catalog.py"
+CHECKS = ("payload.zip", "snapshot.json", "recheck.json", "axioms.txt", "verify.py.txt")
+SCHEMA = "passage-address-draft-history/v1"
+LIMIT = 12_000_000
+STAMP = (2026, 12, 26, 0, 0, 0)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def read(p, cap=LIMIT):
+    require(p.resolve(strict=True) == p.absolute(), "symlink in input path")
+    st = p.stat()
+    require(stat.S_ISREG(st.st_mode) and st.st_size <= cap, "invalid input file")
+    with p.open("rb") as src:
+        data = src.read(cap + 1)
+    require(len(data) == st.st_size and st == p.stat(), "file changed")
+    return data
+
+
+def pairs(items):
+    value = dict(items)
+    require(len(value) == len(items), "duplicate JSON key")
+    return value
+
+
+def parse(raw):
+    return json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=pairs,
+        parse_constant=lambda _: require(False, "non-finite number"),
+    )
+
+
+def member(name):
+    require(
+        len(name) <= 176
+        and re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*", name)
+        and not {"..", "."}.intersection(name.split("/")),
+        "invalid relative path",
+    )
+    return name
+
+
+def match(data, rec):
+    oid = hashlib.sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
+    require(
+        len(data) == rec["bytes"] and sha(data) == rec["sha256"] and oid == rec["git_blob"],
+        "file identity",
+    )
+
+
+def build_zip(files):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", allowZip64=False) as out:
+        for key in sorted(files):
+            zi = zipfile.ZipInfo(member(key), date_time=STAMP)
+            zi.create_system = 3
+            zi.external_attr = 0o100644 << 16
+            out.writestr(zi, files[key], compress_type=zipfile.ZIP_STORED)
+    return stream.getvalue()
+
+
+def unpack(payload, records):
+    require(
+        len(payload) <= LIMIT and sum(m["bytes"] for m in records.values()) <= LIMIT,
+        "archive limit",
+    )
+    files = {}
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        infos = z.infolist()
+        require(
+            not z.comment and [q.filename for q in infos] == sorted(records), "member inventory"
+        )
+        for zi in infos:
+            key = member(zi.filename)
+            size = records[key]["bytes"]
+            require(
+                zi.file_size == zi.compress_size == size
+                and zi.compress_type == zipfile.ZIP_STORED
+                and zi.external_attr == 0o100644 << 16
+                and zi.orig_filename == key
+                and not zi.flag_bits
+                and not zi.extra
+                and not zi.comment
+                and zi.date_time == STAMP,
+                "unexpected ZIP layout",
+            )
+            data = z.read(zi)
+            match(data, records[key])
+            files[key] = data
+    require(build_zip(files) == payload, "noncanonical archive")
+    return files
+
+
+def check_protocol(snap, files, run, log):
+    deps = snap["library"]["dependencies"]
+    require(len(deps) == 57, "pinned library size")
+    prefix = "IPFSLogic.USCode.PassageCoverage."
+    previous = None
+    for letter, total, outcome in (
+        ("a", 667, "rejected-propext"),
+        ("b", 676, "compile-error"),
+        ("c", 677, "not-admitted"),
+    ):
+        base = "drafts/lean/" + letter + "/"
+        cfg = parse(files[base + "modules.json"])
+        attempt = snap["initial_attempts"][letter]
+        require(
+            attempt["outcome"] == outcome
+            and attempt["queries"] == total
+            and attempt["checked_axiom_free"] is False
+            and attempt["approved"] is False,
+            "attempt outcome",
+        )
+        th = cfg["theorems"]
+        require(
+            len(th) == len(set(th)) == total and all(x.startswith(prefix) for x in th[647:]),
+            "theorem list",
+        )
+        order = cfg["order"]
+        require(
+            len(order) == len(set(order)) == 56
+            and set(order) == set(cfg["modules"]) == set(cfg["sources"]),
+            "module set",
+        )
+        require(order[-1] == "USCodePassageCoverage", "module order")
+        shared = [th[:647], [(k, cfg["modules"][k], cfg["sources"][k]) for k in order[:-1]]]
+        require(previous is None or previous == shared, "changed basis")
+        previous = shared
+        roster = "".join("import " + cfg["modules"][k] + "\n" for k in order) + "\n"
+        roster += "".join("#print axioms " + k + "\n" for k in th)
+        require(files[base + "Axioms.lean"] == roster.encode(), "query order")
+        for k in order:
+            rel = cfg["modules"][k].replace(".", "/") + ".lean"
+            pin = deps[rel]["sha256"] if k != order[-1] else sha(files[base + rel])
+            require(cfg["sources"][k] == pin, "source mismatch")
+    require(
+        run["compiler"] == "leanprover/lean4:v4.34.1"
+        and run["revision"] == "d"
+        and run["same_files_as"] == "c"
+        and run["initial_attempt_preserved"] is True
+        and run["modules"] == sha(files[base + "modules.json"])
+        and run["source"] == cfg["sources"][order[-1]]
+        and run["roster"] == sha(roster.encode()),
+        "later observation does not bind c",
+    )
+    require(
+        all(
+            run[k] is False
+            for k in (
+                "admitted",
+                "legal_authority",
+                "legal_meaning_checked",
+                "semantic_acceptance",
+                "proof_authority",
+                "training_execution",
+            )
+        )
+        and run["axiom_count"] == run["statutes_proved"] == run["warning_count"] == 0,
+        "scope",
+    )
+    require(
+        log == "".join("'" + k + "' does not depend on any axioms\n" for k in th).encode(),
+        "axiom transcript",
+    )
+    products = {}
+    for k, rec in zip(order + ["Axioms"], run["reports"], strict=True):
+        stem = cfg["modules"][k].replace(".", "/") if k != "Axioms" else k
+        digest = cfg["sources"][k] if k != "Axioms" else sha(roster.encode())
+        require(
+            rec["checked"] == k
+            and rec["cleanup"] is True
+            and rec["exit"] == 0
+            and rec["inputs"] == dict(products, **{stem + ".lean": digest})
+            and rec["stdout"] == sha(log if k == "Axioms" else b"")
+            and set(rec["products"]) == ({stem + ".olean"} if k != "Axioms" else set()),
+            "module trace",
+        )
+        products.update(rec["products"])
+    return len(th)
+
+
+def verify(root, pin, *, prior_test=None, library=None, restore=None):
+    require(root.is_dir() and root.resolve() == root.absolute(), "archive directory")
+    raw = read(root / "index.json", 262144)
+    require(sha(raw) == pin, "external index digest")
+    meta = parse(raw)
+    require(meta["schema"] == SCHEMA and sorted(meta["files"]) == sorted(CHECKS), "index layout")
+    require(
+        set(x.name for x in root.iterdir()) == set(CHECKS) | {"USAGE.md", "index.json"},
+        "unexpected path",
+    )
+    contents = {}
+    for key, rec in [*meta["files"].items(), ("USAGE.md", meta["documentation"])]:
+        dat = read(root / member(key))
+        require(
+            rec
+            == dict(
+                path=key,
+                sha256=sha(dat),
+                stored_sha256=sha(dat),
+                bytes=len(dat),
+                stored_bytes=len(dat),
+            ),
+            "transport identity",
+        )
+        contents[key] = dat
+    require(
+        sha(contents["snapshot.json"]) == SNAPSHOT and sha(contents["recheck.json"]) == RUN,
+        "inventory pin",
+    )
+    snap = parse(contents["snapshot.json"])
+    require(
+        snap["schema"] == "passage-coverage-drafts/v1"
+        and snap["policy"] == meta["policy"]
+        and all(v is False for v in snap["policy"].values()),
+        "authority or scope drift",
+    )
+    require(
+        meta["snapshot_sha256"] == SNAPSHOT and meta["recheck_sha256"] == RUN, "source inventory"
+    )
+    records = snap["files"]
+    embedded = {k: r for k, r in records.items() if r["transport"] == "embedded"}
+    require(
+        len(embedded) == 58
+        and records.keys() - embedded.keys() == {PRIOR}
+        and records[PRIOR]["transport"] == "prior-git",
+        "unexpected selection",
+    )
+    files = unpack(contents["payload.zip"], embedded)
+    queries = check_protocol(snap, files, parse(contents["recheck.json"]), contents["axioms.txt"])
+    if prior_test is not None:
+        data = read(prior_test)
+        match(data, records[PRIOR])
+        files[PRIOR] = data
+    dependencies = snap["library"]["dependencies"]
+    if library is not None:
+        for name, rec in dependencies.items():
+            data = read(library / member(name))
+            match(data, rec)
+            files["library/" + name] = data
+    if restore is not None:
+        require(
+            restore.absolute() == restore.resolve() and restore.parent.is_dir(), "output parent"
+        )
+        restore.mkdir(mode=0o700, exist_ok=False)
+        for name, body in sorted(files.items()):
+            target = restore / member(name)
+            target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            with target.open("xb") as dst:
+                dst.write(body)
+            require(read(target) == body, "write failed")
+    return dict(
+        embedded=len(embedded),
+        source_versions_checked=58 + int(prior_test is not None),
+        linked_library_files_checked=0 if library is None else len(dependencies),
+        unresolved_sources=int(prior_test is None),
+        unresolved_dependencies=len(dependencies) if library is None else 0,
+        verified_bytes=sum(map(len, files.values())),
+        prior_failed_or_unadmitted_attempts=3,
+        later_run_reports=57,
+        reported_axiom_checks=queries,
+        new_checks=queries - 647,
+        lean_rerun=False,
+        legal_authority=False,
+        training_authorized=False,
+        statutes_proved=0,
+        restored=len(files) if restore is not None else 0,
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("index_sha256")
+    parser.add_argument("--prior-test", type=Path)
+    parser.add_argument("--library", type=Path)
+    parser.add_argument("--restore", type=Path)
+    cli = parser.parse_args()
+    print(
+        json.dumps(
+            verify(
+                cli.directory,
+                cli.index_sha256,
+                prior_test=cli.prior_test,
+                library=cli.library,
+                restore=cli.restore,
+            ),
+            sort_keys=True,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
