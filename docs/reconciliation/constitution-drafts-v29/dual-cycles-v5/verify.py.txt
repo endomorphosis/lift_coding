@@ -1,0 +1,2779 @@
+"""In-memory transport and independent exact-byte audit for CheckGeneratedClause.
+
+Use authenticated, decoded allocation and V50 panels. No model or files are
+opened here. The caller owns artifact identity, invocation and lifecycle.
+The separate control fixtures never supply answers to a generated submission.
+"""
+from collections import namedtuple
+from hashlib import sha256
+from struct import Struct
+
+_HEADER = Struct("<HHBBII")
+_Target = namedtuple("_Target", "slot wire words")
+_COUNTS = {"fit": 206, "internal": 45}
+_EOS = 256
+_LIMIT = 1280
+
+
+def _require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def _key(row):
+    _require(type(row) is list and len(row) == 4, "lesson")
+    words, wire, division, utility = row
+    _require(all(type(v) is str and v for v in (words, wire, division)), "text fields")
+    _require(type(utility) is list and len(utility) == 6 and
+             all(type(v) is int for v in utility), "utility")
+    return words, wire, division, tuple(utility)
+
+
+def original_panel(raw_rows, fit, internal):
+    """Return immutable CR1-ordered targets with zero-based fit+internal slots."""
+    _require(raw_rows["schema"] == "constitution-cr1-edition/v1", "allocation")
+    rows, roles = raw_rows["rows"], raw_rows["paragraphs"]
+    _require(type(rows) is list and len(rows) == 251 and
+             type(roles) is dict and len(roles) == 139, "allocation size")
+    slots = {}
+    for role, panel in (("fit", fit), ("internal", internal)):
+        _require(panel["schema"] == "cr1-signed-lessons/v1" and panel["role"] == role,
+                 "panel identity")
+        group = panel["rows"]
+        _require(type(group) is list and len(group) == _COUNTS[role], "panel size")
+        keys = [_key(row) for row in group]
+        _require(keys == sorted(keys), "panel order")
+        for key in keys:
+            _require(key not in slots, "duplicate lesson")
+            slots[key] = (role, len(slots))
+
+    targets, bodies = [], {}
+    previous = None
+    proposals = 0
+    for i, row in enumerate(rows, 1):
+        _require(type(row["rank"]) is int and row["rank"] == i, "allocation order")
+        key = _key([row[k] for k in ("wording", "wire", "division", "utility")])
+        _require(key in slots, "missing or repeated lesson")
+        role, slot = slots.pop(key)
+        paragraph = row["paragraph"]
+        _require(paragraph in roles and roles[paragraph][0] == role and
+                 paragraph.partition(".")[0] == key[2], "split or division")
+        words, wire = key[0].encode("utf-8"), key[1].encode("utf-8")
+        _require(max(len(words), len(wire)) < _LIMIT, "reference exceeds decoder horizon")
+        if previous != paragraph:
+            _require(paragraph not in bodies, "noncontiguous paragraph")
+            bodies[paragraph] = (row["body"], bytearray())
+            previous = paragraph
+        digest, body = bodies[paragraph]
+        _require(row["body"] == digest and type(row["begin"]) is type(row["end"]) is int
+                 and row["begin"] == len(body) and row["end"] == len(body) + len(words),
+                 "paragraph bytes")
+        body.extend(words)
+        lines = wire.split(b"\n")
+        _require(type(row["rules"]) is int and row["rules"] == len(lines) and
+                 all(line.count(b"\t") == 3 for line in lines), "ordered field bundles")
+        proposals += len(lines)
+        targets.append(_Target(slot, wire, words))
+    _require(not slots and bodies.keys() == roles.keys() and proposals == 410, "coverage")
+    _require(all(sha256(body).hexdigest() == digest for digest, body in bodies.values()),
+             "paragraph replay")
+    return tuple(targets)
+
+
+
+# Local replay of saved judgments only. No model, compiler or network access.
+import gzip
+from io import BytesIO
+import json, re, sys
+from pathlib import Path
+from struct import pack
+
+L = 1 << 20
+DOCS = {'InspectCopyCycle.lean': '69a8acded7bba8be33d039bba9c1cc9904f9470f76d12d9030c1f01026602053', 'comparison.json': 'ffa4d5fdaaba70083650ff3229cd8910e6d24690ddeedb20f3bf09f59aafc6cc', 'control/index.json': '18061b5f2f6b4f7c9e7c14fae9ff101dd646e7d3dd5a8e5576911db6acbe21ee', 'control/results/numeric.json.gz': '0decca2b66d215294c431a23e13d03d14668bda8effc4ab329fdfc76728da06c', 'control/results/wire.json.gz': 'ca027817767d0f5831887f7d4037ec776317ccffb4cc206faf49606984135769', 'control/results/words.json.gz': 'b34637d90216d0564c604f74c5204b07f486ec4d99a28a1a443a0de06e7dd0a7', 'control/wire/decoder.py.txt': '6c6cb5cf5d55d5ae6dbc8ade6be8320b50d2b024f13dc95414758597dcace250', 'control/wire/plan.json': 'e0f42c2b4f9c31cab44e47ffe8f59657e684090e2bbb927a0a04d940633093e0', 'control/wire/seed1729-literal-2048-trained-cycle.bin.gz': 'a5429b36d75f62a832f833ca4b8bcc0103a1072a98af029272c9df36a81c6598', 'control/wire/seed1729-literal-512-trained-cycle.bin.gz': '5e27c765ea06a9f1b58f06175c700f80ae5263bebb0bd7b68cdb7481c1d5dd48', 'control/wire/seed1729-literalrl-2048-trained-cycle.bin.gz': '10e3f999c86b6658a7dcd58f7a59bb4f1ce7e47cdc424ed22c9e8f821c289f68', 'control/wire/seed1729-literalrl-512-trained-cycle.bin.gz': '6a273d59926d055c2f2be86e634ed549960b24ee6485f552a5f060e49bb7514d', 'control/wire/seed1729-pointer-2048-disabled-cycle.bin.gz': '58fbeae89cabbef9c8eb842ded9335b2873cf593053959c3e9ad38cfabea872b', 'control/wire/seed1729-pointer-2048-trained-cycle.bin.gz': '2d6c34fd9670e7c9e26658da3db751d9cb1e299b6d88865c619be5239902282b', 'control/wire/seed1729-pointer-512-trained-cycle.bin.gz': '3daf80693277f4ed160ec0f2ae15089ad34e414f880de64f65097d25fef2532e', 'control/wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz': 'c7696d8aa32c7467cf646feab2985b3fb2ac74ab4164e5e97afd42c5849a8d00', 'control/wire/seed1729-pointerrl-2048-trained-cycle.bin.gz': '371571cab61630947f942de22b690846718a463b73a74897480923dc38e66a49', 'control/wire/seed1729-pointerrl-512-trained-cycle.bin.gz': 'f0fa100309b6f95be044a07e3e53ff4f4ce1d27178e44d93b5e86036202b10e9', 'control/wire/seed2718-literal-2048-trained-cycle.bin.gz': 'e94caf90e9078ad8106920ec2499f73d105036f972c6d3ef22db3f67abf62334', 'control/wire/seed2718-literal-512-trained-cycle.bin.gz': '6312f345c16c3e01d89745069f05c3861583e5a2bf3e791ce71aa75347b3b75e', 'control/wire/seed2718-literalrl-2048-trained-cycle.bin.gz': '8ab68d44e484e4a271f7ca5a445c0dbf7c07d34f85e5ab85c323919e764c7ac3', 'control/wire/seed2718-literalrl-512-trained-cycle.bin.gz': '3d9580776076ca73eeb2286613c5c4f4216eb9640a56e8ebd4308b0e823179ee', 'control/wire/seed2718-pointer-2048-disabled-cycle.bin.gz': '2aa7030b1a9033eb6e06457d63a99a967154a66122ed4e1a886ab6ea53e08874', 'control/wire/seed2718-pointer-2048-trained-cycle.bin.gz': 'a8973bbae708078cea7cf04b3d0e8d8ad37eb767966c9cfe1d6975821e661207', 'control/wire/seed2718-pointer-512-trained-cycle.bin.gz': '8af1d4c086535de879c93e2ae4b0a39f925709594bc8c355f6ed5ff5a3fc46a9', 'control/wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz': '2d019cc67eaab69cb3fba6654eb4f69e97ab76873261a13a65d9c5668b64092c', 'control/wire/seed2718-pointerrl-2048-trained-cycle.bin.gz': '82b3a1bc332f145919c0caa63280187470718f0982f146e6376fcdce391582f2', 'control/wire/seed2718-pointerrl-512-trained-cycle.bin.gz': '0c6376667a64f09ee30735059a81fbccc02dcec98522b21cde59b4a3d95ad0e0', 'control/wire/seed3141-literal-2048-trained-cycle.bin.gz': '1a667eb5fdc88158a559c6b2b36b4a8bc74039b12cc1b548702edad90e27ede2', 'control/wire/seed3141-literal-512-trained-cycle.bin.gz': 'fdf8d89c2b3ec7a6fc0740a9d206d0cd8af8e154ce5bcf1d9ca5a33ae9063b82', 'control/wire/seed3141-literalrl-2048-trained-cycle.bin.gz': '15d2ab8fee726eeb9328c8b7c91637dda6372cdf4f8e86c10240e053a896df59', 'control/wire/seed3141-literalrl-512-trained-cycle.bin.gz': 'ac946016e2dcbb1c6b7820d82e36b0c91dc7363d91281c4cc3d2a7de716e7070', 'control/wire/seed3141-pointer-2048-disabled-cycle.bin.gz': '5449e0642f20d6ac3be5899e08304cc93977fffc94981824cd34804ef778f095', 'control/wire/seed3141-pointer-2048-trained-cycle.bin.gz': '03dc3afe53e3081ddc0c20b503bfaaa3bdcf98fd0118aed2955159bc1a51f152', 'control/wire/seed3141-pointer-512-trained-cycle.bin.gz': '4b63ee5be586a73b6b6430ddc01356b3a87dc5d515eac0b696ec12a86b337b49', 'control/wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz': '50e167dc09a1c2db86f76c2ba1e75e98e9b7f36f883cc774a2f648b4054ba0d9', 'control/wire/seed3141-pointerrl-2048-trained-cycle.bin.gz': '8cd1306a6928042b4913f41a40eaffb3e99eda64d3fd1ec0b752f3e8b88893b1', 'control/wire/seed3141-pointerrl-512-trained-cycle.bin.gz': 'c4d2bfc8cbc8cc00c531e5100fb618268ec9e12b39e307ca9c54f47f0bf23803', 'control/words/decoder.py.txt': '6c6cb5cf5d55d5ae6dbc8ade6be8320b50d2b024f13dc95414758597dcace250', 'control/words/plan.json': 'd5feeb508c03ae34b74dd6a36e0d5ae2b4a45c87cde59734e765a86cfd17f565', 'control/words/seed1729-literal-2048-trained-cycle.bin.gz': '8bc1db33b546a84e096bd4864de48af3f2876828d0a649861218790c9c4765fc', 'control/words/seed1729-literal-2048-trained-direct.bin.gz': '4892e783c3b4b2c6720cc09f9ffa11b2359e8da6429e0da02c4c20a671a59b06', 'control/words/seed1729-literal-512-trained-cycle.bin.gz': 'ca9c7e46c13ed082a2d8e8312b0644c796ca85ccd6577206f6028a25552e96ed', 'control/words/seed1729-literal-512-trained-direct.bin.gz': '87422e3590628754d4fc7feec82e1367fa2af5e62a50f1f299bed6ebb695882e', 'control/words/seed1729-literalrl-2048-trained-cycle.bin.gz': '3ba30498f2c8fe227ee45c2cfd05663a0ae41fffe59e9dc450e293a28aa18e5e', 'control/words/seed1729-literalrl-2048-trained-direct.bin.gz': '8f9e7168df45868a433310f1ee019cf2819996872ef066600505eda358f1bb7a', 'control/words/seed1729-literalrl-512-trained-cycle.bin.gz': '35fe4fef0098aeaf2ba59976e417d41f303c84db2d01b84f38ecbe9780743518', 'control/words/seed1729-literalrl-512-trained-direct.bin.gz': '5f28f796e505c281b2d55374e0bb760496df8bd4c01a0b1a6b99f7ab3af74a2b', 'control/words/seed1729-pointer-2048-disabled-cycle.bin.gz': '0df43ac30e38f8922f1f27bce111356ecd304ac8b4e857d9f2f9bd0da9da7ded', 'control/words/seed1729-pointer-2048-disabled-direct.bin.gz': '8db692fd4f056021e73859f27dfd140e8724354f74ecb97d3a1199a6457496b1', 'control/words/seed1729-pointer-2048-trained-cycle.bin.gz': '34b00c3e1dfa5cbdaba434a822e7e46a9be25a89d5153584955c36eeaef77721', 'control/words/seed1729-pointer-2048-trained-direct.bin.gz': '78fe9c6252e0fffa25f00938c7eba3be9a8389a33e7ebf4a70039454446a9d6c', 'control/words/seed1729-pointer-512-trained-cycle.bin.gz': 'eb208907b34199b50eff2d9c94d050048ada3c718f222b322feb4a245a635373', 'control/words/seed1729-pointer-512-trained-direct.bin.gz': '82e8646a32577cccd6857bc4e5524ce2b7c96ea7cc1947d178e81322984ebad1', 'control/words/seed1729-pointerrl-2048-disabled-cycle.bin.gz': '6b18f9cade7b2f28121711af43f75e4a56f7c1ac3337561b91f04f88c86c0d7d', 'control/words/seed1729-pointerrl-2048-disabled-direct.bin.gz': 'a5650c6a3070a33169f9c5a4351f689d3edce18c3bb7f61b357891fd5186ba8c', 'control/words/seed1729-pointerrl-2048-trained-cycle.bin.gz': 'b831613d4587268edd40a4544168cde0621d2b2a89973f0a9be81b12c8477c8b', 'control/words/seed1729-pointerrl-2048-trained-direct.bin.gz': '2b6b623a4668b024d68968cf08be28b8e94c757044017f05e4520ae1b01d3360', 'control/words/seed1729-pointerrl-512-trained-cycle.bin.gz': 'c1b25e876e302465e62cc81e4cdb530ce8b68ada3431e7adfd7c730ae4dd2cf8', 'control/words/seed1729-pointerrl-512-trained-direct.bin.gz': 'e62fed2ea4f94499fd3e3cbfae2d6301302b1dd935e1eb5969d980dd3148f13e', 'control/words/seed2718-literal-2048-trained-cycle.bin.gz': '221207fba335b8a5d7321114d76c1de0c85b7cf960f8e2a381860706d25eefd6', 'control/words/seed2718-literal-2048-trained-direct.bin.gz': '6dbcb3937c604c4b5dab4517e7cb246195a10480d6306a79cea11072f0ebb141', 'control/words/seed2718-literal-512-trained-cycle.bin.gz': 'ada47c7706cfbb0d4e187160f4e87a217c146f3ff73c8fadb912dfa2757c3c5a', 'control/words/seed2718-literal-512-trained-direct.bin.gz': 'ead7706e71f42e65987cd9a101fa928ceada121d88dec1fc2d64af5fababf587', 'control/words/seed2718-literalrl-2048-trained-cycle.bin.gz': 'f5f15d79f02b21ab8c97688cb37cf6cdc8c99488a8c968f61839584d23fed1d2', 'control/words/seed2718-literalrl-2048-trained-direct.bin.gz': 'cc0866b17140256638ed7b99f85ef69b45c00cf05c724162884b12c01041bb4c', 'control/words/seed2718-literalrl-512-trained-cycle.bin.gz': 'f7cfe68aedfeb3f2ce14e18d963d2bd5a818abc6df509b9155b1540e63ac15c9', 'control/words/seed2718-literalrl-512-trained-direct.bin.gz': '7d7ae4310c015a93478aa71a887eeba2449eddeb3ab58ab403b9f979a8246ca7', 'control/words/seed2718-pointer-2048-disabled-cycle.bin.gz': '94c7b6df5e8d7e7a9021d5faea297d98c073faaa1570d56a308f40753d555be1', 'control/words/seed2718-pointer-2048-disabled-direct.bin.gz': '132a954b8622aa039111b22e9e6fcdc11f4dfe6f735dae6ac4eae794a92651f6', 'control/words/seed2718-pointer-2048-trained-cycle.bin.gz': 'c266a7ecf30195d14bda2d36f1d2c6241598dbef8a1ad8514debb259214a5f81', 'control/words/seed2718-pointer-2048-trained-direct.bin.gz': 'e5f5c4194c88946dbc9aa18b8d32bc76f97ad82d964d290cebda8b8934871621', 'control/words/seed2718-pointer-512-trained-cycle.bin.gz': '189a2d7dcde9df544538e9aeac0fc22010d0864dffe36b95011d4933b583064c', 'control/words/seed2718-pointer-512-trained-direct.bin.gz': '308b7fcb800f1d72a23077d28f80cc6500a4c07ac41c798c800f7a713423632c', 'control/words/seed2718-pointerrl-2048-disabled-cycle.bin.gz': '140704395f05ce81f8c8b97ff9fd0fc9a5b351df86952fdfea6a4b91dc5323aa', 'control/words/seed2718-pointerrl-2048-disabled-direct.bin.gz': '51ee297cc4bb32ff5c24b8d1b1d992479fc36b90ba08a4b71142d357c00b7bbf', 'control/words/seed2718-pointerrl-2048-trained-cycle.bin.gz': '0b0ab69412fcbf5c4738da63bf9cffdd3ac53888eda5d0b138654ce440ad778a', 'control/words/seed2718-pointerrl-2048-trained-direct.bin.gz': 'ddb5859ab8676a387f7ae04f4228ac541c80133efe3dd206d000fa2ac027fe4c', 'control/words/seed2718-pointerrl-512-trained-cycle.bin.gz': 'd3b0b4191c66ee7afc15519726a4d8cfd5bc37c22224c0df8453c09800e8dc53', 'control/words/seed2718-pointerrl-512-trained-direct.bin.gz': '0872f568c61136ac12a6d5b5ce6685f9038a623423d9407143fb79a748ead00b', 'control/words/seed3141-literal-2048-trained-cycle.bin.gz': '170d68c85fcc9ab0d7fff220e9dc5c8dc1f16fe96ff91f4b8a675681134c43aa', 'control/words/seed3141-literal-2048-trained-direct.bin.gz': 'd3eb91f02b6ab7e84b15c1bbc5c98931b9dc4a89f6d3b20e2dc39d49b5e31998', 'control/words/seed3141-literal-512-trained-cycle.bin.gz': 'f4e2f82efecae384b81796470debc6596f6bf03e02bb001f47691f61b4b0f9e3', 'control/words/seed3141-literal-512-trained-direct.bin.gz': 'ef039f2d0d7037615597abb49ce82c2278fd45f1b371ee36481daf60a5145b1f', 'control/words/seed3141-literalrl-2048-trained-cycle.bin.gz': '9a9df1e1c9e627ce95ff9a320547d263d8749bf9c82f6f436c0a21cd43151a0c', 'control/words/seed3141-literalrl-2048-trained-direct.bin.gz': '4d3703509dea701464898203b57fc976736353ad8c28c3e496584268ad9957db', 'control/words/seed3141-literalrl-512-trained-cycle.bin.gz': '8114ab869dfccaf4376e726301db27b6a57435b0fed71496a3175cca9f413eeb', 'control/words/seed3141-literalrl-512-trained-direct.bin.gz': '283d31eb6e13ae54d1ebc6af00772e80afa2b44de2da45c9d0f4fd13ddba450a', 'control/words/seed3141-pointer-2048-disabled-cycle.bin.gz': '661d5bf5662a4ea18e3d219e483c9ccf623f0108cbc37ed499ab7c19418b0f43', 'control/words/seed3141-pointer-2048-disabled-direct.bin.gz': '6005436d95fb2623f8dfb33276e407a936e8ce1f12649b92949cd9d547ce5257', 'control/words/seed3141-pointer-2048-trained-cycle.bin.gz': '7c1447cfeb27cf8b172fe8b1e1fc434012b52abe98041e18338a79643f18db8e', 'control/words/seed3141-pointer-2048-trained-direct.bin.gz': '96dde4022d0e719cfb5abd39208204613a4c4391705fed607419a7a5e267d11e', 'control/words/seed3141-pointer-512-trained-cycle.bin.gz': 'e448323615b9bf2960e25309acee34c0bd5d982168ef5b718aca063082078a7d', 'control/words/seed3141-pointer-512-trained-direct.bin.gz': 'dfa1544a2e6838357ecc0e8ea7240bd2c9d0ceeb80da7ea12809750147a81dd2', 'control/words/seed3141-pointerrl-2048-disabled-cycle.bin.gz': '8e3d21a6f404745bd1867370b6cd98a044d2a00ae26bd4a53879f739f43d3547', 'control/words/seed3141-pointerrl-2048-disabled-direct.bin.gz': '9805fd987ec136001e6592de51c599f8293c870650a5499ad4bcddd00c4e69e3', 'control/words/seed3141-pointerrl-2048-trained-cycle.bin.gz': '11c84089be5371686a6d48ec8c0bd613c04c1d82235a823f744d524390b4e532', 'control/words/seed3141-pointerrl-2048-trained-direct.bin.gz': '71298fc92f47354766d0bd56be7557eb83217c7077d73b7d680568c713b09ce3', 'control/words/seed3141-pointerrl-512-trained-cycle.bin.gz': 'e7ffbcda66b2006245fc25d2d867b0b1d8c997420e05daadc99b480a85fed5c4', 'control/words/seed3141-pointerrl-512-trained-direct.bin.gz': 'fc665643690c99365198e298a3e2d23c051248507c1e79d10f26426125f161a1', 'controls/positive.tsv.gz': '5d60c581b24bc6d41d4e5bf3bd8a6d7fe6330c22038bbb999001b9f58439cf93', 'fit/experiment.py.txt': 'b2ceb8501891c55c17a6fa4488d6bd7c781cd9da51e8e0c92deeb21fb2613d34', 'fit/plan.json': '793e07dd817f037f5da9c5451f1a7d77304624f26796557f5b76267f640cc302', 'library/compiled.json.gz': '695f514088e309e1cbc3f52e24ac28115cba6cead04388f34cffb901b9533927', 'library/index.json.gz': 'de210f9fe7a4c89438052d6b984ee46c79e1912234915c87e91f31c0dfd4ce0d', 'native/CR1.bin.gz': '4421646f8125be32ece13cc54c4dfbb8be286f5d27144140f1149386d01da437', 'native/examples/GatePanel0.tsv.gz': 'd512de33384e7eeb02791fc8fccb0d0099543388cde6b7431380851b8ab51bbb', 'native/examples/GatePanel1.tsv.gz': 'd64148b1ff600576b7179fcd92abbd9b31a80d700a29f421547b3f40a8dd3638', 'native/examples/GatePanel2.tsv.gz': '5ac87674d5e2218eb0173c86ad8420084eb70c45c622d70db273237038d15f14', 'native/examples/GatePanel3.tsv.gz': 'd67b4b2b746052f4db5c4b585e1ea2ecb02eaa020c014b6d3e5a2d13ee04f5de', 'native/examples/GatePanel4.tsv.gz': '44d276735986912f0bc57dd32e6a82c974809b2096f8094dc3ca1bba74e5ebc1', 'native/examples/GatePanel5.tsv.gz': '1faeeb7e6fcf4380a7c23da752d2c97d4d5775f83f7e2c208024f2cf2e07a223', 'native/examples/GatePanel6.tsv.gz': 'b2653e666ff6544b9d756a6ba0e38e255117f2c0f0872b2b8c0a3e3ecc888c60', 'native/examples/GatePanel7.tsv.gz': '37fa874db91b0ae36668046bcd624df6e2d57e25ac2db5f97432a728110c8ae2', 'native/examples/GatePanel8.tsv.gz': '6c91bd6faa871487428392b8dc70b38f64f46e6c5f820095eda5da4b0880a30e', 'native/index.json': 'af7333f5556cfc02766e1d9aea5896e248d3bc0c2a54224f18c60dbf9f5660d0', 'native/paragraphs.bin.gz': '9de816bf5217556e7f46e143d47ae897875bf78f93ac60fb6337be07c3888053', 'observations/native-TermCycle1.json.gz': 'c0088f607226d2236a9285c5626df37f3df32ea34871c334964cad3f72730600', 'observations/native-TermCycle10.json.gz': '3c3dd87bc57a2b64870e291d55071872928792bf409a92f4650345d5ad00d9cd', 'observations/native-TermCycle2.json.gz': 'fbeaeaa7945f05be5789f4088c0fab6e7bba472414efe706f332d7880531ece3', 'observations/native-TermCycle3.json.gz': 'f78ab19205c5b67d94e0ac70bad644ae38bac009028b129c03cf6dae151f9d85', 'observations/native-TermCycle4.json.gz': 'da1a4b377a9c2fe8d48ce33cc9d40eaa7b82ea988e4d97abceb401e2f3961c49', 'observations/native-TermCycle5.json.gz': '00477d5b41421baf69278712d797f936b032b1d71ff9a99f6c0441065b9b06a3', 'observations/native-TermCycle6.json.gz': 'bda850b94be8c12386a3f6dacb196f649173844bc4728868429e7d1a82389600', 'observations/native-TermCycle7.json.gz': '2a3627e37ad76e3679a793c49c22c15565492ecfc3fd5890dbe0e28b276511ac', 'observations/native-TermCycle8.json.gz': '48375bf0b7b7e36c29f1422d2550945185045146c5114ab49a356ffd1c28b089', 'observations/native-TermCycle9.json.gz': '641cd85a4658f8f2f774e899047b08214bed5cb8234f50721b986cdafe194e4a', 'observations/native-TermsControls.json.gz': '2027dfccab1a33fb02dc25c554be3241943d062d614f7b7c33fe0d27ca251793', 'observations/native-TermsReject.json.gz': '965e1ace3beb3b5884f62d3540f1ce1ffd4952413a8b6519e2d532028e874115', 'observations/native-WordCycle1.json.gz': '6b526b0d84ff851bd541a12140373fe094d15a8c6f5f888e5cf0a908f339bac3', 'observations/native-WordCycle10.json.gz': '9451e872ddc4be28bb46f413060e39a921f7d38fa748f363349d92fae1499446', 'observations/native-WordCycle2.json.gz': '2894c6f61e7aa40e464c4564a1f5b1ed0cc83743079b8a9dfd791d88781e5078', 'observations/native-WordCycle3.json.gz': 'e674889f9bb2d0a1b8c0f58618aa0bbbc6d377059f7848338af90d4bcca89e84', 'observations/native-WordCycle4.json.gz': '8bd23d34eca565fb834b1a96f73ad7287f0779aa85a2b1e49d5c448ef655fa15', 'observations/native-WordCycle5.json.gz': '02abf98da640169ef49bc29a921137ad57929f600e0bd28483755c39458d1092', 'observations/native-WordCycle6.json.gz': '6c7ffde9c1e4aa019fc308270749b3de2ac03affd8ac47251bd2f3542806ff5e', 'observations/native-WordCycle7.json.gz': 'c8ef43de536877f63a1cecde441b1eff877697b9fb9df97c6d4150adca8bc703', 'observations/native-WordCycle8.json.gz': '1c5f9e5274a9dd27c39f56c7f89bee399ff55fbf0cee24074c63d613e3e8c1bc', 'observations/native-WordCycle9.json.gz': 'c20f7818fce737be449cd1f0d84cd49248474e389ba4b5e890734989c6672323', 'observations/native-WordsControls.json.gz': '49c438b5bc3b8cacaf3824b942c812c522f5a1e62807bff9bfcb4cebb142e4fd', 'observations/native-WordsReject.json.gz': '5addeb11a3f6ba94b6018a03a085a36728274b112694be9a181b57bd3f90aae7', 'results/native.json.gz': '1aad660d32fbbb925eb005e3ef053fde99145c77ab63b7a6a41f268f6e234b2a', 'results/numeric.json.gz': 'd68aa09d5392b61bbf1a614d2ec460b7bec4be5da9508a1d3bad897fbf1703ed', 'results/train.json.gz': '8cb3a77fa088d0ba37505cf34ff0a94712f255d8c61f161af566b7b8f8cfb206', 'results/wire.json.gz': 'f9aa739dcab129658001ec36ae56c15e868b58636ffa162a9a272a5014a6886f', 'results/words.json.gz': '9ed3295237b7e0b508dfc6b935fee0b6e9c5caba47d7a482ca9d2f8b0fad9e29', 'source/allocation.json.gz': '2e121e6b26e4479c4876cfb4543f93660a0d33fecceca44d17c8c8b82daacbe4', 'source/fit.json.gz': '5f66fa43fab964920a9b178e3f1b2209104ce49dbfee05959302b08805d345c8', 'source/gate.json': '6cb96725fa0665b8c406b2c0407a0e75e7387339cffc1901114ba69e2080c15e', 'source/internal.json.gz': '665989c852f982336a8c72a27844da1f75c1e83459ae995131d48a6eef1c13d3', 'syntax/grammar.py.txt': 'e2d1e0143d0c6da58598cd3175cf51b6ac926b95c58db1b741482a03af5511ec', 'syntax/metrics.py.txt': '19e3b4c7756cc4ca3ae984194be3f7b69d1188f57ee878ead2b23a8f60175eaa', 'syntax/replay.py.txt': 'dc3b1df9331d4b85552a11d617dffadf1ab4e7d92b776457ad6bdd9e4c000fd8', 'tapes/wire/TermCycle1.bin.gz': '1b6e1d92e5ae915a32b6c0c8a575274ef6b55889ca3f300035ac366fe6b2b9d2', 'tapes/wire/TermCycle1.tsv.gz': '9fe1c70f8e6417dbb93a565918926b295fb91ed8f5f0a8e6bff3d45a0190fab1', 'tapes/wire/TermCycle10.bin.gz': 'dc76bbfb388db9ccb1239976b9b5a5ae6302e76e25e38eb4698b58a7f8fb8fc0', 'tapes/wire/TermCycle10.tsv.gz': 'de2658d183b8166c508cafbd9192e5e99fc5ee0c8bc62f328dd816f52952079d', 'tapes/wire/TermCycle2.bin.gz': '4864fdb2d0eb22bf6a11db1190d6570c7e0799c06c6be5ecb7d06343a838941f', 'tapes/wire/TermCycle2.tsv.gz': '2d357ee776fba4885e4a791e4efe01cb74a34c07b443c46f92acd76d5b1c2fb0', 'tapes/wire/TermCycle3.bin.gz': 'bdce07c52d325ecd9e43c5a7f7f2633515889aaa5af1237d698d555511e30ff2', 'tapes/wire/TermCycle3.tsv.gz': 'dc170413147559dc1c36028479d7415b175a68cbab2b0c6d5da3154888d6ddb3', 'tapes/wire/TermCycle4.bin.gz': 'fc11ce0f96e26b36b4144be50f8e89dc52593b8925fca39801c79e4447a85abf', 'tapes/wire/TermCycle4.tsv.gz': '3b37d6ac2e2251dc981da55a5d56dcb15ef02445c8886fa8c842f6dd61597b22', 'tapes/wire/TermCycle5.bin.gz': '4ded407370f2854a796fe9a611014ccd87903ada79422adba87e907f797dc28a', 'tapes/wire/TermCycle5.tsv.gz': 'ba65deea0157d35c8a73e4e7927bbeacff2492b6c2a613c8a5327aa35fffb0ae', 'tapes/wire/TermCycle6.bin.gz': '47a7887105438892e7131366e04a8ac3527a0187bdc3b45f8ee42d6006cbb0ae', 'tapes/wire/TermCycle6.tsv.gz': '10e9c768ee2586b91ee91ad1f7fc688221d27c364b899040196c48d45336969d', 'tapes/wire/TermCycle7.bin.gz': '09935484a563336dca80b380d6465be94fae6080577fd44c6cf8d665f3daf626', 'tapes/wire/TermCycle7.tsv.gz': 'f1ed34c9a46962799869a8b7162ae6c82c8d674a8635cc1f791a5c1f157edeb6', 'tapes/wire/TermCycle8.bin.gz': '85adc46a5da5aa06dfe150474bd36bba29a87d35c918445d28d772e9cb06821a', 'tapes/wire/TermCycle8.tsv.gz': 'f2df8fbb796708a62a93e9876d18373a5aaf3b7c23f5b0b376d1b9bab538f88d', 'tapes/wire/TermCycle9.bin.gz': 'f6551228f6ca217dd034865bcf5ce012ce6899fc566b015a4c14371ce8824b70', 'tapes/wire/TermCycle9.tsv.gz': '93bb4bb5bae63c15ab8abb59f971556caf675cb48c8f89c561e0c166c78b8042', 'tapes/wire/TermsControls.tsv.gz': '55acf1edcdd08e7f623010cc075628b6f3cf31335bfe8b4720675715ea1350d4', 'tapes/wire/accept.bin.gz': 'a41345691c8caae6790cb0089f6e90257f9c2db3b0ac0f59c2c6361f779a40ce', 'tapes/wire/damaged1.bin.gz': '64319199fbf2bd10239f449186cf99707d1c469eafc7dbc3d25417f6c2c9db8b', 'tapes/wire/damaged10.bin.gz': '05559588a20a8c95899298ae909c753c85714bc6f4c3d594dabe66c96c027970', 'tapes/wire/damaged11.bin.gz': '334fb5d42a33165e21a8c7085e5e54e883b61d4fc074adf1a8f99bcb9ba29fe2', 'tapes/wire/damaged12.bin.gz': '860e7402b6eb36951e42312ffcb058a078a534be66fa416ce9a54d2cb31e6c3f', 'tapes/wire/damaged13.bin.gz': '02791541294e93b336d998ae20cdabf8c5b7f387da1c576c03a2218c3341f620', 'tapes/wire/damaged14.bin.gz': '126f4d8ab014d6de0a710642d9bd8bd54d2ba7b87491035a063575b3d85df05c', 'tapes/wire/damaged2.bin.gz': '54318d48c8a5fec9abc865d61ba33cb6af12812a7b79ef5fd8f0035652916a9f', 'tapes/wire/damaged3.bin.gz': '99d4e19a6f0b597649e5ea81a4dcc1aba30c80e72e1a94910c07d4e0f3eaee82', 'tapes/wire/damaged4.bin.gz': '03af63902aac8b3658b7ad34ceb7e58b218093a7ce5b3a43cef03c0a585149b0', 'tapes/wire/damaged5.bin.gz': '6dab91144ff34977cd9f3f69d6309a641cdca9742278310e7e1d51a983f84d41', 'tapes/wire/damaged6.bin.gz': '36b383a08d4a01af2ded72041adf5afeebc9d0e8774ab1537caf3748b3d65c1b', 'tapes/wire/damaged7.bin.gz': 'dd6d3b3cd951108241b8cb4d0051a27e98c640eb4bc05422e946df8f46a8124f', 'tapes/wire/damaged8.bin.gz': 'eaf74f23eca88f060ebe4f3c9f4c80ceef887eda20ac9da3e18d26141d848596', 'tapes/wire/damaged9.bin.gz': 'efd37d4cc111924d583a57896779f4b8729dc5329a58fb333d4a7a3d1d5892ee', 'tapes/wire/panels.json': '21ddda62824cc1de82f6c387d7867167f7723bff217713ab529e01c45e199bdd', 'tapes/words/WordCycle1.bin.gz': '6eb1e362b991350e0f65965b07353ba8194a1c2ee25af03873f7cd11b9cc9d7e', 'tapes/words/WordCycle1.tsv.gz': 'c7334d191dfb66061aba7db694be679c3b16122e432e04cf1ad9207a603ba0ae', 'tapes/words/WordCycle10.bin.gz': 'a92cca03dfef39ab4aacbaec2d362cc651301241cddc93ee58c4711d59606f08', 'tapes/words/WordCycle10.tsv.gz': '58dd5ae040b1b74de92d651edf0b75f8a6dfc5b91cbf4bdfcbfb5943f70b6cfb', 'tapes/words/WordCycle2.bin.gz': '7e2df925419c660af00d69a3870b81afd18654c69590cfc70a53f9f7c5870e60', 'tapes/words/WordCycle2.tsv.gz': 'ff9e24cd80fc1d19b29fb80c8df207b6f414d8485d587e9c2fe58724b08dba85', 'tapes/words/WordCycle3.bin.gz': '6921336a58a34eea1f0c2ce2db66e07befb57f509f59e87d68a18d303b49f7d7', 'tapes/words/WordCycle3.tsv.gz': 'c55cc185503e759cbb964397d70576b291ef7990b22bb7311365bc4294117f2e', 'tapes/words/WordCycle4.bin.gz': '7e0efc366c5315a591470acb9633f4226d649489c93fdb59a545f48eefbf2de9', 'tapes/words/WordCycle4.tsv.gz': 'af2783eb0b69d56a9d888410f0e54d3c3251c3fa2be4beb1d8a814e6086ae8c5', 'tapes/words/WordCycle5.bin.gz': '0677578cf5334b74d62639e1fbf70ef9a13c6628d4ed753df5f2ed3efd8f6203', 'tapes/words/WordCycle5.tsv.gz': 'e361aea4237d75c4137018c776bf4eaad0cf986845094b948f741e3c89486eb3', 'tapes/words/WordCycle6.bin.gz': 'ce70fa65f1a3b23ce5d054e5ef2fd5e7e72d7250db356833596d7ba26405b1bd', 'tapes/words/WordCycle6.tsv.gz': '436a5b23ce0d7024b59ed2bbe9460b4e1ac922cf64c2990122f24cb25274c500', 'tapes/words/WordCycle7.bin.gz': 'bc251d7d55174fc8e832aa85fefffc64930361cb62de340485747bf8dcf7498c', 'tapes/words/WordCycle7.tsv.gz': 'f102df959d1989e87c82a4707c5a171a964d982e3e0937135e1cee6515044166', 'tapes/words/WordCycle8.bin.gz': '97213f10f00012c9c2c8af81175a73eb469cbdc5bcc107696acc3340e7b3e772', 'tapes/words/WordCycle8.tsv.gz': 'd659995f7daba9b82c7385706cd48293b89c01c0b06aa5677de4b3b0d7e38581', 'tapes/words/WordCycle9.bin.gz': '967a86c5a7085ee0ffa69820bbb31829d838e445f11f6f627683bc69d5d96a40', 'tapes/words/WordCycle9.tsv.gz': '8c9919b0f61a6100070bfa5937852909aa80ea4b18b12bfdf7bded2a4a7b637f', 'tapes/words/WordsControls.tsv.gz': '5d60c581b24bc6d41d4e5bf3bd8a6d7fe6330c22038bbb999001b9f58439cf93', 'tapes/words/accept.bin.gz': '1dd6cb34954ad6a7a92bf1a586df0ba900e7c819eed66dbb219f804535182537', 'tapes/words/damaged1.bin.gz': 'c844cc0fb5adc055109ab9a04f605e130a5ccbf2a91c359c1f53380787b8b342', 'tapes/words/damaged10.bin.gz': '7c5d188b2b4d8692b389f1976845bf3834e6f1dd5c52473ebc867eccac3b2fed', 'tapes/words/damaged11.bin.gz': 'f29f7dcdbe678c0c282ae22314b7d7f7316f6fc779794b64a8baefd9168d71f2', 'tapes/words/damaged12.bin.gz': 'aa3e0e5999eac0efee68491c7b7e131c43f6cbeaf5ca10a4bb5fa329450a761e', 'tapes/words/damaged13.bin.gz': 'c39a82019063c764a86a327ef610b9efbb9b615955a4a51c1df71420ce4b9b38', 'tapes/words/damaged14.bin.gz': '78444794c6f1d3f12d6aaac800742ea6bc14769cd53f3e0da5ba333269da93ae', 'tapes/words/damaged2.bin.gz': '6389a39ddd66ea7fb7f8b609094a9ee022b4f73f6f9ad9135b104d58286411e7', 'tapes/words/damaged3.bin.gz': '6b1a3dfc9fea904e124577330f2af948b28b1704e308830290f854f8884de4eb', 'tapes/words/damaged4.bin.gz': '5b22d4ebd8d4e1a56f9dbefc5872dbb6ed5b49317264ddf7cf89df9b81f61b99', 'tapes/words/damaged5.bin.gz': '70f8b8e55d5372d8c55c568e4b31430844832a5d7b34e3a24d6cf03e55c00ad8', 'tapes/words/damaged6.bin.gz': 'c3d37ce9db5f9b8f35788227b5b1e4d94540c9e24b8694b44cf84372a8d78a7c', 'tapes/words/damaged7.bin.gz': '5697e280ee046bb74003c39c7ad591ff84f1dee119baaa0977cc4d39a2401b5c', 'tapes/words/damaged8.bin.gz': 'd5b43c0ac04c35f747bf05147c05596b8c5ad447bd9ada9e966ca7cf65b47a0e', 'tapes/words/damaged9.bin.gz': '3275cca6710f524abfb09897679169c77b00536220fe6889886118498a5eeebe', 'tapes/words/panels.json': 'de5c5fbf880cef8bf530f537c5972249b7282023bc360b97c6a27bd0fdd78801', 'wire/decoder.py.txt': '0ee08b17b3b0e099034ff9eaf3f1bc16b59ee27246859496f46a99426c42349d', 'wire/plan.json': 'a5840eaa9787a7fae066fd3cd1e7e7f55def7293fecfc7e411ba3d6b161a903f', 'wire/seed1729-literal-2048-trained-cycle.bin.gz': 'a2faea1aaab215a055a06975d58d507735974c7b1a5350d30d45f057afe23dfa', 'wire/seed1729-literal-2048-trained-direct.bin.gz': '5baa4b6750e63a2c4f630551c1a076f01ba2ee07181efa36908658f58e2ea417', 'wire/seed1729-literal-512-trained-cycle.bin.gz': 'd911b4a7e81253e87c53610579abf50cb0a78a1453691d7e0ab36d828c8f0561', 'wire/seed1729-literal-512-trained-direct.bin.gz': 'ab374b8a7d65103cdd925d7b4e64dbcac9a1ce50b48b8c3803450c8f82573376', 'wire/seed1729-literalrl-2048-trained-cycle.bin.gz': '99b8804964b0ea84c919ec78b4ed0f1f7388b09a026a6749f5b3548b007fb46c', 'wire/seed1729-literalrl-2048-trained-direct.bin.gz': '78126e487aa9b2ed14cee52ebead8b76cac5da5fbe7a07bf841fb70c71da2928', 'wire/seed1729-literalrl-512-trained-cycle.bin.gz': '949a8004b0b7c6a3df65500dcc6bbad7e507fabc615cc285b5114e29eca40bb1', 'wire/seed1729-literalrl-512-trained-direct.bin.gz': '251c03dec349949cb6a73fb3afd57347d96ccb5be32acfeeb2ad367a373861f7', 'wire/seed1729-pointer-2048-disabled-cycle.bin.gz': '8d6f536176904e3b98916d17637e0cea3047f739e26a9683a8bcd5ea3ce10d83', 'wire/seed1729-pointer-2048-disabled-direct.bin.gz': 'eca8d30787cb3b7f373fbb029e7ebc5ac6babbb39633fcce6dd63cef7277a96c', 'wire/seed1729-pointer-2048-trained-cycle.bin.gz': '796c4df9633d584ffce96b79b52816e2db5514715ce63c346102c3203a742189', 'wire/seed1729-pointer-2048-trained-direct.bin.gz': '48de1d4941a595c345ffb85a29b616d3e3a0c295bf6d0264bef40308b0c52a84', 'wire/seed1729-pointer-512-trained-cycle.bin.gz': '9c211bc26161d944a05f5b6fe900c1de54298d74a9c0b60ba731676215847b84', 'wire/seed1729-pointer-512-trained-direct.bin.gz': '7cabad2103615af4fa0a581a9284bf65344299e56c63daa3dd673acd24f66e4b', 'wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz': '3ed612560fb96f12fd610e4eb7162cbc518c2d20c181e4fca79ffaa359d855d8', 'wire/seed1729-pointerrl-2048-disabled-direct.bin.gz': 'c70ababcac8d4698301c27e24ce72e03918b47ca40aa0ecfe79cd64574284592', 'wire/seed1729-pointerrl-2048-trained-cycle.bin.gz': '4fb23b79e1d0bf10ce2327c1838167136a58c72ce5274f65ae2aabdd58192b3d', 'wire/seed1729-pointerrl-2048-trained-direct.bin.gz': 'c71655878c80274a73e31acea15aed76831d9edbb88ca9f7af41d89e51b50dda', 'wire/seed1729-pointerrl-512-trained-cycle.bin.gz': 'b9f2c5e03fda1216e3b44582e1e2d85d686a6d237dcf0a618ca1f33f0302f4aa', 'wire/seed1729-pointerrl-512-trained-direct.bin.gz': 'e6c20425f34306ea8fa8c38647f1e3ebf6d1db5bc7cfa5c89c41d7fcc38ddd0d', 'wire/seed2718-literal-2048-trained-cycle.bin.gz': 'fc569ecad19f0cd457e21d787b1f35d7cab55d7f13847b8e1f11bbd869e84fa6', 'wire/seed2718-literal-2048-trained-direct.bin.gz': 'd32bd9fe4aac6f77c4daecb2130db89a09a409c9bf8fe8977600aafada1bab4e', 'wire/seed2718-literal-512-trained-cycle.bin.gz': 'f7183738d360f9f6ba14f209d01986189ec563ba9f2b816dddb6675f00ed2143', 'wire/seed2718-literal-512-trained-direct.bin.gz': '3ab07d378df2449e8f7c5c338594a204ef6faf221cacb76a2f69d2d29d9205d5', 'wire/seed2718-literalrl-2048-trained-cycle.bin.gz': '71f58933c47f5c95ee23ed676ee8ebab2d377054a27e7ec183093c33047656ae', 'wire/seed2718-literalrl-2048-trained-direct.bin.gz': 'f28176f46c5fb871f728191797671541507c87d1d5a0aeacbe5805f91fe6fd8b', 'wire/seed2718-literalrl-512-trained-cycle.bin.gz': 'db8cee84f5be854c3d1923b3276128c4dea6f097ab545ac7922a4ce3c33d23c3', 'wire/seed2718-literalrl-512-trained-direct.bin.gz': 'd97c3a2aa1733e10d234c14e2ff962119301126fe0fb719196135a865a737464', 'wire/seed2718-pointer-2048-disabled-cycle.bin.gz': 'a0f92789c6040e958b86a120d8cd3de68d8e48dce06040dd1a901b7fea6042c9', 'wire/seed2718-pointer-2048-disabled-direct.bin.gz': 'dd1200dda6f94052ff9782e83c2b19b7f2408cfac9a7241f271acfc0299dedba', 'wire/seed2718-pointer-2048-trained-cycle.bin.gz': '07ed15ed347bf30e150618f2262714efa030c0aa179ab8275d4ed0d584c80384', 'wire/seed2718-pointer-2048-trained-direct.bin.gz': '34661ed9c4d7d5a32c0f77bb67f3c74ab2ab62e170744a7ef4b32a67c2d944d1', 'wire/seed2718-pointer-512-trained-cycle.bin.gz': '141facbbf886656205320f3ce61663e3fe92528e48988983fb618c1546907579', 'wire/seed2718-pointer-512-trained-direct.bin.gz': 'a0e7f2f1e834cc47fc01abc9317e923168e20f4baf6331247bae2c6f6dc73c66', 'wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz': '2408d364dad0d6fd2e6ff3e3796cde4e2e0c755414c73de770d4d0428aeccbe8', 'wire/seed2718-pointerrl-2048-disabled-direct.bin.gz': 'a5fa95c85858780bb0d2588f38ad7c7175b72add051ad75d5e91ca01f0b6d27b', 'wire/seed2718-pointerrl-2048-trained-cycle.bin.gz': 'afd48894e49edc349f822b0d2aa24bb319be094674e54ddddda26beabf441b4e', 'wire/seed2718-pointerrl-2048-trained-direct.bin.gz': '5a127a60558db6a482c835ede8e7de3134edea567baf2c24882ef6c7ca57ca9b', 'wire/seed2718-pointerrl-512-trained-cycle.bin.gz': 'ad1bd9801b5576577524b8ba22061a75679cdbe9c29d09884dd9a1ebdf653051', 'wire/seed2718-pointerrl-512-trained-direct.bin.gz': 'd787d75726493ac4c9287b654c0e24b9f045972a9a4b7133542b151d959515f6', 'wire/seed3141-literal-2048-trained-cycle.bin.gz': 'cbbda54cc607f427edf848d62bd870dfd82a20470f35817c44299953528ee70d', 'wire/seed3141-literal-2048-trained-direct.bin.gz': '7cd595d0b01ed48d9db44d665799c1023904d1655296ec18b959b2b1993787a5', 'wire/seed3141-literal-512-trained-cycle.bin.gz': '2e76225fa4616ce10193bef73dba74a5def90f6a9c990670949701011bb04a8d', 'wire/seed3141-literal-512-trained-direct.bin.gz': '5447cb7fb9dab18469d249a2c6d13b7b1b3ba4071c1f0289ba159ba9d6307596', 'wire/seed3141-literalrl-2048-trained-cycle.bin.gz': '21fa54093a5eb0c6c88646af5caec1f89620d284701b5996583f7f38d91b8a36', 'wire/seed3141-literalrl-2048-trained-direct.bin.gz': '91a78b5665b14881a63065e182cc07581e8b3113f32198a41bb4bd9ca8843f23', 'wire/seed3141-literalrl-512-trained-cycle.bin.gz': '3f90ad55e58dd1e524c7811377653d02a828331b889da473aeebe5bc3d50b2d0', 'wire/seed3141-literalrl-512-trained-direct.bin.gz': 'a1d78640d6ec9f74c3ac600cff962cef197e52a8d2b2caa737b1c4933f23bfbc', 'wire/seed3141-pointer-2048-disabled-cycle.bin.gz': 'c72abe70b3aebf680c8b7b24f16a70ebbbe2b8a6de0e7cbad6ae0b9672ed914a', 'wire/seed3141-pointer-2048-disabled-direct.bin.gz': '05b01b1bb1728441218fe3ce1ce8354b086ac50b9168a8a37d12cb6b6e9b7eb2', 'wire/seed3141-pointer-2048-trained-cycle.bin.gz': '7cc341f106ea6bfccd51824904afebaf38d91fd370b47bdcfd1d089a2a480022', 'wire/seed3141-pointer-2048-trained-direct.bin.gz': 'eb527f3e0044fb86031bddb8fafc8af48ca298ac5bae7ae09617221624ba66c0', 'wire/seed3141-pointer-512-trained-cycle.bin.gz': 'e51d1955d432977ebf996870c160b7c6186de6eb5dde77959298c1e4816fa9a1', 'wire/seed3141-pointer-512-trained-direct.bin.gz': '6754e7ec55a1d79163a68a788b9bab0e37e63647bbd7243fa42f8149570c2d52', 'wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz': '0070141a88f1e71cb5db419dd08ca52056ca4246d951580aadee3da04f9d3bc0', 'wire/seed3141-pointerrl-2048-disabled-direct.bin.gz': 'f5a78631b8cc86a03919fd11da3a1004dcced1b3e1208718bd27137c2724fe90', 'wire/seed3141-pointerrl-2048-trained-cycle.bin.gz': '34cc190baa48e14063173b41675d47c52077a44282f1b6ff509efc508cea6049', 'wire/seed3141-pointerrl-2048-trained-direct.bin.gz': '932645ffa4f59313a5d81a841ade6e527c0fd1798b670bb2b479bfeaf46cfb54', 'wire/seed3141-pointerrl-512-trained-cycle.bin.gz': '83623999d1830008833aa7058a6b37712b063b2bbe143510fbdf258c937a88bf', 'wire/seed3141-pointerrl-512-trained-direct.bin.gz': '97e981ed3a8a038c9d811ab6ed246783855e55094f8713a21785b1957d92ee90', 'wire/sources.json.gz': '0e52c9704627e2a1e7dba253cbeba85eb715647000adbc6afe93c05ecebf0a15', 'words/decoder.py.txt': '0ee08b17b3b0e099034ff9eaf3f1bc16b59ee27246859496f46a99426c42349d', 'words/plan.json': 'c95c05b731a734ce932b54f702fbec50681f711778dbf4fa55ec558ed07785e0', 'words/seed1729-literal-2048-trained-cycle.bin.gz': '27d472dd285c1ff439ca32535779f6879e1d09a9a550f942efa847006208d8fb', 'words/seed1729-literal-2048-trained-direct.bin.gz': '6c6ddea520336ad1637b2f7389afe37c3c133b8ef9dcdf736e127c2b3e966531', 'words/seed1729-literal-512-trained-cycle.bin.gz': '9eb100ea4e2a5c27247d2e329f729561b3ce1ff77acfb199e1b3e478b3281d89', 'words/seed1729-literal-512-trained-direct.bin.gz': 'a515af67d729fe010769832d8fbf8cf594c44254d2c8bc7b9292969c699c9bcc', 'words/seed1729-literalrl-2048-trained-cycle.bin.gz': '0212ef9856fcab6ca29a21323b7409cad3b9be91f0efb86f7924cee8411f5914', 'words/seed1729-literalrl-2048-trained-direct.bin.gz': 'a8e340640a886d078265b0f3302f1105e4093df52a9b34e3208b1ed19cd12343', 'words/seed1729-literalrl-512-trained-cycle.bin.gz': 'ffbe379e8ec40be640d9978543bdc8b121ba755ce1de4bba9b89967c366318ad', 'words/seed1729-literalrl-512-trained-direct.bin.gz': '349ed9af83677e8e0c0700ce705b62fb3df3098011bbc83746ff2c229057ffa4', 'words/seed1729-pointer-2048-disabled-cycle.bin.gz': '2dd6c2f141993f74d67b2519bb7a38bbbae2a659a37e0f9a62681ccf0f52b380', 'words/seed1729-pointer-2048-disabled-direct.bin.gz': 'da377df31297eef93c5fa8d01970a90c0ed0ce58a71e2f18bdd3084262c104f0', 'words/seed1729-pointer-2048-trained-cycle.bin.gz': '6bfe5eb221d57ccf5ac2ae3ccb3a9780e376f75eab59b9d6721d0573078a025a', 'words/seed1729-pointer-2048-trained-direct.bin.gz': 'fcb30a1204a8a3ef9195fdbc478c8fa87e011526f776f5a3902709060d1b9dbd', 'words/seed1729-pointer-512-trained-cycle.bin.gz': 'a591b6a989b45a2145a0397c6d0a424767954b30043c8684d4c3db08d1cb3101', 'words/seed1729-pointer-512-trained-direct.bin.gz': 'e1b08678ee5d19c3f6e7f6484a88c2cd89580fdecab19472338033cdd1098de2', 'words/seed1729-pointerrl-2048-disabled-cycle.bin.gz': 'df4220fc123842a81f3ceceb8a7afbc7613df4e425e1697f96a7d2d63115cbcd', 'words/seed1729-pointerrl-2048-disabled-direct.bin.gz': '34a6ab0845dd28e798d6d130f88d13ed9843a490124f23ced6ee365e49f85f28', 'words/seed1729-pointerrl-2048-trained-cycle.bin.gz': 'e99b822eb07c22fb63f32471753590812f92ec877f22b4deebd960da1fb48613', 'words/seed1729-pointerrl-2048-trained-direct.bin.gz': '87e730bc140a04f960670e5c07cbd3769e2e3f52900af57e5074da6aee43bd0e', 'words/seed1729-pointerrl-512-trained-cycle.bin.gz': 'bd371bc5e48eb08a8c5e88a7559f6178d8132b4978f10307e6b66c661d1152ad', 'words/seed1729-pointerrl-512-trained-direct.bin.gz': '01aa1d7e035e14b2eaa6b0743f3505b6fe2a142b5539f8531c8445c43a61e8e8', 'words/seed2718-literal-2048-trained-cycle.bin.gz': 'dd6a0cea01f3ce772e75a397a48e58a4ed1f930897316de5e990368cbe992432', 'words/seed2718-literal-2048-trained-direct.bin.gz': '0f5d8298203b687f67bd9f8f3f32f4225380485a611ffa888fabe06481bc2b5d', 'words/seed2718-literal-512-trained-cycle.bin.gz': '76aa7c4571ee889add0100c6bf8ada1a3085e6577ab1c46fd0916160da3b5225', 'words/seed2718-literal-512-trained-direct.bin.gz': '285fb9b059918bafbfa441909e825d5632f32f16abdcc40d58289e9effc72802', 'words/seed2718-literalrl-2048-trained-cycle.bin.gz': 'e5072f199f92d215f5931757316e7af43f2c3c75c9f2206b33352822083e1014', 'words/seed2718-literalrl-2048-trained-direct.bin.gz': '4af6b4a841fe2dd2ab9bea2d06662508acb7152569894115c9ec57b464c84e9f', 'words/seed2718-literalrl-512-trained-cycle.bin.gz': 'fae7dc9b0a27f565ad29bdfdc82bf61c93af602d102f220d65a7bdfbbfe95fb2', 'words/seed2718-literalrl-512-trained-direct.bin.gz': '56af266ea53aa797aafd5c5bffd3f25f7342aa0ce5e0a35bdef6992d51395a30', 'words/seed2718-pointer-2048-disabled-cycle.bin.gz': '64303aec5130a16ba96eeaf1ab1459b5e94ba743f66668d43a02841451aae85e', 'words/seed2718-pointer-2048-disabled-direct.bin.gz': 'c0963c1fae701ec7a0dff45033b274f136a603adb8fe91db4899fe7bb0e4966b', 'words/seed2718-pointer-2048-trained-cycle.bin.gz': '231cbc3b5b585070c6ddf869daf7b2927b3990adaafb6970bc8065376332451c', 'words/seed2718-pointer-2048-trained-direct.bin.gz': 'b742bbe0a4bd3b751963c735d17eedfd147ef7a5c1080c35c03ea5add09143b4', 'words/seed2718-pointer-512-trained-cycle.bin.gz': '041339893cbe37eaff305fae4e0e26d47dc9d01ddab75ed8416e58f5ea807e9a', 'words/seed2718-pointer-512-trained-direct.bin.gz': '8cdbada8148739c2ad11fa4464b3307b601d933148c87e965080f623447d9679', 'words/seed2718-pointerrl-2048-disabled-cycle.bin.gz': '3a7a34ad482931db18277e62789618cfbff18eb787268c0746725d5940813333', 'words/seed2718-pointerrl-2048-disabled-direct.bin.gz': '5ca77853fcfe51fe9c381ce9247f84bfbd33904154eeaf24e4d4fd80436f2dc6', 'words/seed2718-pointerrl-2048-trained-cycle.bin.gz': 'c0c27f5d31d8788fa267e6c1c4d1c02f64e02eeae111fe322ad0ab81df97566e', 'words/seed2718-pointerrl-2048-trained-direct.bin.gz': 'af4b90d8ddec32674084ba0917214a5a9854b4368aac4111e959dbee806ca387', 'words/seed2718-pointerrl-512-trained-cycle.bin.gz': '138dd16684ce6fd05a9da1e084ff7b13ce5c3ea724c88926900826c1bcdf6999', 'words/seed2718-pointerrl-512-trained-direct.bin.gz': '7c58f8c252f49bde3a8dff76f0fc144e5ff8a21f958260d94ba041ae1119b5f0', 'words/seed3141-literal-2048-trained-cycle.bin.gz': 'c733bc0d349a50be03347f357cb862d6d9a36ce359385aad6adf87005381471c', 'words/seed3141-literal-2048-trained-direct.bin.gz': '2857591bc4b21a11f99eeb9e542271023d2950e677cc3d2f8fe29607b5f5c4ca', 'words/seed3141-literal-512-trained-cycle.bin.gz': '132e8f5e80b2a13f15bc210c35e77e639e9124394028f7921fedd20733d867e0', 'words/seed3141-literal-512-trained-direct.bin.gz': 'c21c9f0e8c9a181a2b216bcc8150bf227729d374743e4951d9faa9304c62fbf2', 'words/seed3141-literalrl-2048-trained-cycle.bin.gz': 'ea2794d79f9f887d65f511126bec8edb0944b6555e707a19bf7e77f953689f94', 'words/seed3141-literalrl-2048-trained-direct.bin.gz': '1cca4892e128c44cf6058ce67131815c2ce3c4c7ed6a66b36917089cb1482954', 'words/seed3141-literalrl-512-trained-cycle.bin.gz': '9af092e9f5ae327aebae4918b1f49ac26a29185238d6d26191277c2371efc037', 'words/seed3141-literalrl-512-trained-direct.bin.gz': '0bdfd104f0c28475dcca74cb6c7eeb7c82698ad0312aa9aafb389d5658afe646', 'words/seed3141-pointer-2048-disabled-cycle.bin.gz': '979cbe4209b6c23b9cd73f6c5bb01ccc702a0e3620fd3850d5543f4f09f5fe48', 'words/seed3141-pointer-2048-disabled-direct.bin.gz': '18c9f6d48022e4c2ce02dbdd2e3b26911febdb0b56aea51b6c19c8f6019eb510', 'words/seed3141-pointer-2048-trained-cycle.bin.gz': 'b897e0358277dd17d444c9718ed0b3316a4fd5b704963c0db43b5830e2ef18e0', 'words/seed3141-pointer-2048-trained-direct.bin.gz': '4fd2f7b4629657c66ed7cd8107c5d9a61f9fb61ffc5482f22568c9a660fecfc7', 'words/seed3141-pointer-512-trained-cycle.bin.gz': '5448b0fbcf781dc4077ba8829286987497bf50b36566d7e9cc1205573fe537ed', 'words/seed3141-pointer-512-trained-direct.bin.gz': '19b102fcdd556e821becc7f1a119928e0c37d0b30477e9ffdffa8398b9aa0d47', 'words/seed3141-pointerrl-2048-disabled-cycle.bin.gz': '3c59e07fed8de0d62f107cf88def06abc72a97508c686f4b52a5000b6a20ddc6', 'words/seed3141-pointerrl-2048-disabled-direct.bin.gz': '2e1800822e08201297dcce97881f7422637793c6daf2ea8cace21d1352a38c14', 'words/seed3141-pointerrl-2048-trained-cycle.bin.gz': 'ff486ece8011a6629a3363bde4fabfb44db247eaa5df83646276d8a993e40726', 'words/seed3141-pointerrl-2048-trained-direct.bin.gz': 'b5f2bb9b59f7fa0e71ea722cccf689c6c2f1b7721f1b19f0ec8cba41f1ac4a96', 'words/seed3141-pointerrl-512-trained-cycle.bin.gz': '2f7fbd765ba552f44287459907ee39ff2d0303bc557dcc26df7d9c69cc8dcbec', 'words/seed3141-pointerrl-512-trained-direct.bin.gz': '12e4392bd16512989725a36c55273e1f9c96f369d742e019d7595bfae57842b1', 'words/sources.json.gz': 'ef3c60ce98a93e9eb39d1d9ea6d7c06482cdccff2c78f78ed8474f912f2d48de'}
+EXPECTED = {'schema': 'constitution-dual-release/v1', 'round': 'v5', 'fit': 206, 'internal': 45, 'legal_authority': False, 'heldout': False, 'training': False, 'weights_modified': False, 'model_archive': False, 'previously_inspected': True, 'all_us_code': False, 'semantic_acceptance': False, 'synthetic_facts': True, 'checkpoints': ['seed1729-literal-512.safetensors', 'seed1729-literal-2048.safetensors', 'seed1729-pointer-512.safetensors', 'seed1729-pointer-2048.safetensors', 'seed1729-literalrl-512.safetensors', 'seed1729-literalrl-2048.safetensors', 'seed1729-pointerrl-512.safetensors', 'seed1729-pointerrl-2048.safetensors', 'seed2718-literal-512.safetensors', 'seed2718-literal-2048.safetensors', 'seed2718-pointer-512.safetensors', 'seed2718-pointer-2048.safetensors', 'seed2718-literalrl-512.safetensors', 'seed2718-literalrl-2048.safetensors', 'seed2718-pointerrl-512.safetensors', 'seed2718-pointerrl-2048.safetensors', 'seed3141-literal-512.safetensors', 'seed3141-literal-2048.safetensors', 'seed3141-pointer-512.safetensors', 'seed3141-pointer-2048.safetensors', 'seed3141-literalrl-512.safetensors', 'seed3141-literalrl-2048.safetensors', 'seed3141-pointerrl-512.safetensors', 'seed3141-pointerrl-2048.safetensors'], 'jobs': {'words': {'report': 'e8b38198f4fe2a09c0625d90d9c6768c891c443ca6b912783760be60e54a1971', 'closeout': 'b86b2e10d65d2330faf99b561f747c4770ab57374f97b10c71a494e8bfab5faa', 'body': '9ed3295237b7e0b508dfc6b935fee0b6e9c5caba47d7a482ca9d2f8b0fad9e29', 'job': 'surfacegpucivicv5words', 'exit': 0, 'success': True, 'source_unchanged': True, 'released': True, 'gpu': True}, 'wire': {'report': '28f9b20a3030d9bb642fe74369867a79aa3c726f2c76798df8ae205e91b0978c', 'closeout': '9133b20fcf4c00edd68b76e340abb9ac384595260888ea525f0db8250b8191d7', 'body': 'f9aa739dcab129658001ec36ae56c15e868b58636ffa162a9a272a5014a6886f', 'job': 'surfacegpucivicv5wire', 'exit': 0, 'success': True, 'source_unchanged': True, 'released': True, 'gpu': True}, 'numeric': {'report': '8a3877b4b029e530556f896b12e3447982143f24f7aef872e3410519899461cc', 'closeout': 'ebee350878c0f5368aac4e20ba87015514bc6f04480220249a91f2ecea03df51', 'body': 'd68aa09d5392b61bbf1a614d2ec460b7bec4be5da9508a1d3bad897fbf1703ed', 'job': 'surfacecivicprefixcheck', 'exit': 0, 'success': True, 'source_unchanged': True, 'released': True, 'gpu': False}, 'native': {'report': 'd05dfe8774374f09697440f76f59e0be735ba13face88d182750e25ceb4a8c8d', 'closeout': 'b63047c107e8798f16d72d79020e7ed1727cbb6467435638172c7354a478b225', 'body': '1aad660d32fbbb925eb005e3ef053fde99145c77ab63b7a6a41f268f6e234b2a', 'job': 'surfacedefproofcompactseriallibwidecodicildual', 'exit': 0, 'success': True, 'source_unchanged': True, 'released': True, 'gpu': False}, 'train': {'body': '8cb3a77fa088d0ba37505cf34ff0a94712f255d8c61f161af566b7b8f8cfb206', 'closeout': 'a94fbd501de38b1bbc46527d186357072d9b6ec09731a2d86fb7434e6f29a523', 'exit': 0, 'gpu': True, 'job': 'surfacegpuconstitutionalpointer', 'released': True, 'report': 'a8cbf71bf701e199ba4adf12699e69fbf7c2d2024527da076a517db8c0e6b76b', 'source_unchanged': True, 'success': True}}, 'supervisor': {'manifest_sha256': '53596ab25919e3057a6f0b0174da2588f97f792aff06b721d35fe00551482de7', 'repo_id': 'Publicus/autoformalization-artifacts', 'repo_type': 'dataset', 'revision': '8d98c36c164234a8c8433256c7ece3f2a10c160b'}, 'library': {'source': {'hallucinate_app': 'cee35ff4a412e30d21eb0429255148bcefe4b206', 'ipfs_datasets_py': '1de60bd5f19047aaf5140545ffc2fa95bf71b83a', 'lift_coding': '112308970f644858fb46484c1f6de833d37c8cb5'}, 'index': 'de210f9fe7a4c89438052d6b984ee46c79e1912234915c87e91f31c0dfd4ce0d', 'revision': '4009a47ab085b47fc8e6b059dc193c7f63d38388', 'build': {'report': '94a5b19a30acfe5011a657f000f68f67f3a5ba77e0e3094719651f1be31a6ccf', 'closeout': '79fdb3437427cb3b2f03872f0e804db928a41c10c24f3c5ebe6bc900a9cf40b9', 'body': '695f514088e309e1cbc3f52e24ac28115cba6cead04388f34cffb901b9533927', 'job': 'surfacedefproofcompactseriallibwidecodicilfull', 'exit': 0, 'success': True, 'source_unchanged': True, 'released': True, 'gpu': False}, 'release': 'ipfs-uscode-logic-library-v29'}, 'proof_index': 'af7333f5556cfc02766e1d9aea5896e248d3bc0c2a54224f18c60dbf9f5660d0', 'control': {'index': '18061b5f2f6b4f7c9e7c14fae9ff101dd646e7d3dd5a8e5576911db6acbe21ee', 'revision': '562e04a72466c7f716f5409cd1c14898dd4bc65e', 'name': 'ipfs-uscode-constitution-byte-judgment-v4', 'repository': 'Publicus/autoformalization-artifacts'}, 'frozen': {'index': '04179fd111f1bf8005c09d8134efd7069454d3c02348d5f1add4049919b0d05e', 'revision': '6f7188ce1de846f7d1d1f6d5af01ccb2377022ee', 'name': 'ipfs-uscode-packed-constitution-bytes-gb10-v4', 'repository': 'Publicus/legal-ir-autoencoder', 'payload': '4b9c6ab0481a4ecffbd9562ad67e2b10caf8631fd98fc553e11588b9134d9609', 'layout': 'ipfs-uscode-lossless-pair/v1'}, 'retained': {'controls/positive.tsv.gz': 'controls/positive.tsv.gz', 'fit/experiment.py.txt': 'fit/experiment.py.txt', 'fit/plan.json': 'fit/plan.json', 'native/CR1.bin.gz': 'native/CR1.bin.gz', 'native/examples/GatePanel0.tsv.gz': 'native/examples/GatePanel0.tsv.gz', 'native/examples/GatePanel1.tsv.gz': 'native/examples/GatePanel1.tsv.gz', 'native/examples/GatePanel2.tsv.gz': 'native/examples/GatePanel2.tsv.gz', 'native/examples/GatePanel3.tsv.gz': 'native/examples/GatePanel3.tsv.gz', 'native/examples/GatePanel4.tsv.gz': 'native/examples/GatePanel4.tsv.gz', 'native/examples/GatePanel5.tsv.gz': 'native/examples/GatePanel5.tsv.gz', 'native/examples/GatePanel6.tsv.gz': 'native/examples/GatePanel6.tsv.gz', 'native/examples/GatePanel7.tsv.gz': 'native/examples/GatePanel7.tsv.gz', 'native/examples/GatePanel8.tsv.gz': 'native/examples/GatePanel8.tsv.gz', 'native/index.json': 'native/index.json', 'native/paragraphs.bin.gz': 'native/paragraphs.bin.gz', 'results/numeric.json.gz': 'control/results/numeric.json.gz', 'results/train.json.gz': 'results/train.json.gz', 'results/wire.json.gz': 'control/results/wire.json.gz', 'results/words.json.gz': 'control/results/words.json.gz', 'source/allocation.json.gz': 'source/allocation.json.gz', 'source/fit.json.gz': 'source/fit.json.gz', 'source/gate.json': 'source/gate.json', 'source/internal.json.gz': 'source/internal.json.gz', 'wire/decoder.py.txt': 'control/wire/decoder.py.txt', 'wire/plan.json': 'control/wire/plan.json', 'wire/seed1729-literal-2048-trained-cycle.bin.gz': 'control/wire/seed1729-literal-2048-trained-cycle.bin.gz', 'wire/seed1729-literal-2048-trained-direct.bin.gz': 'wire/seed1729-literal-2048-trained-direct.bin.gz', 'wire/seed1729-literal-512-trained-cycle.bin.gz': 'control/wire/seed1729-literal-512-trained-cycle.bin.gz', 'wire/seed1729-literal-512-trained-direct.bin.gz': 'wire/seed1729-literal-512-trained-direct.bin.gz', 'wire/seed1729-literalrl-2048-trained-cycle.bin.gz': 'control/wire/seed1729-literalrl-2048-trained-cycle.bin.gz', 'wire/seed1729-literalrl-2048-trained-direct.bin.gz': 'wire/seed1729-literalrl-2048-trained-direct.bin.gz', 'wire/seed1729-literalrl-512-trained-cycle.bin.gz': 'control/wire/seed1729-literalrl-512-trained-cycle.bin.gz', 'wire/seed1729-literalrl-512-trained-direct.bin.gz': 'wire/seed1729-literalrl-512-trained-direct.bin.gz', 'wire/seed1729-pointer-2048-disabled-cycle.bin.gz': 'control/wire/seed1729-pointer-2048-disabled-cycle.bin.gz', 'wire/seed1729-pointer-2048-disabled-direct.bin.gz': 'wire/seed1729-pointer-2048-disabled-direct.bin.gz', 'wire/seed1729-pointer-2048-trained-cycle.bin.gz': 'control/wire/seed1729-pointer-2048-trained-cycle.bin.gz', 'wire/seed1729-pointer-2048-trained-direct.bin.gz': 'wire/seed1729-pointer-2048-trained-direct.bin.gz', 'wire/seed1729-pointer-512-trained-cycle.bin.gz': 'control/wire/seed1729-pointer-512-trained-cycle.bin.gz', 'wire/seed1729-pointer-512-trained-direct.bin.gz': 'wire/seed1729-pointer-512-trained-direct.bin.gz', 'wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz': 'control/wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz', 'wire/seed1729-pointerrl-2048-disabled-direct.bin.gz': 'wire/seed1729-pointerrl-2048-disabled-direct.bin.gz', 'wire/seed1729-pointerrl-2048-trained-cycle.bin.gz': 'control/wire/seed1729-pointerrl-2048-trained-cycle.bin.gz', 'wire/seed1729-pointerrl-2048-trained-direct.bin.gz': 'wire/seed1729-pointerrl-2048-trained-direct.bin.gz', 'wire/seed1729-pointerrl-512-trained-cycle.bin.gz': 'control/wire/seed1729-pointerrl-512-trained-cycle.bin.gz', 'wire/seed1729-pointerrl-512-trained-direct.bin.gz': 'wire/seed1729-pointerrl-512-trained-direct.bin.gz', 'wire/seed2718-literal-2048-trained-cycle.bin.gz': 'control/wire/seed2718-literal-2048-trained-cycle.bin.gz', 'wire/seed2718-literal-2048-trained-direct.bin.gz': 'wire/seed2718-literal-2048-trained-direct.bin.gz', 'wire/seed2718-literal-512-trained-cycle.bin.gz': 'control/wire/seed2718-literal-512-trained-cycle.bin.gz', 'wire/seed2718-literal-512-trained-direct.bin.gz': 'wire/seed2718-literal-512-trained-direct.bin.gz', 'wire/seed2718-literalrl-2048-trained-cycle.bin.gz': 'control/wire/seed2718-literalrl-2048-trained-cycle.bin.gz', 'wire/seed2718-literalrl-2048-trained-direct.bin.gz': 'wire/seed2718-literalrl-2048-trained-direct.bin.gz', 'wire/seed2718-literalrl-512-trained-cycle.bin.gz': 'control/wire/seed2718-literalrl-512-trained-cycle.bin.gz', 'wire/seed2718-literalrl-512-trained-direct.bin.gz': 'wire/seed2718-literalrl-512-trained-direct.bin.gz', 'wire/seed2718-pointer-2048-disabled-cycle.bin.gz': 'control/wire/seed2718-pointer-2048-disabled-cycle.bin.gz', 'wire/seed2718-pointer-2048-disabled-direct.bin.gz': 'wire/seed2718-pointer-2048-disabled-direct.bin.gz', 'wire/seed2718-pointer-2048-trained-cycle.bin.gz': 'control/wire/seed2718-pointer-2048-trained-cycle.bin.gz', 'wire/seed2718-pointer-2048-trained-direct.bin.gz': 'wire/seed2718-pointer-2048-trained-direct.bin.gz', 'wire/seed2718-pointer-512-trained-cycle.bin.gz': 'control/wire/seed2718-pointer-512-trained-cycle.bin.gz', 'wire/seed2718-pointer-512-trained-direct.bin.gz': 'wire/seed2718-pointer-512-trained-direct.bin.gz', 'wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz': 'control/wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz', 'wire/seed2718-pointerrl-2048-disabled-direct.bin.gz': 'wire/seed2718-pointerrl-2048-disabled-direct.bin.gz', 'wire/seed2718-pointerrl-2048-trained-cycle.bin.gz': 'control/wire/seed2718-pointerrl-2048-trained-cycle.bin.gz', 'wire/seed2718-pointerrl-2048-trained-direct.bin.gz': 'wire/seed2718-pointerrl-2048-trained-direct.bin.gz', 'wire/seed2718-pointerrl-512-trained-cycle.bin.gz': 'control/wire/seed2718-pointerrl-512-trained-cycle.bin.gz', 'wire/seed2718-pointerrl-512-trained-direct.bin.gz': 'wire/seed2718-pointerrl-512-trained-direct.bin.gz', 'wire/seed3141-literal-2048-trained-cycle.bin.gz': 'control/wire/seed3141-literal-2048-trained-cycle.bin.gz', 'wire/seed3141-literal-2048-trained-direct.bin.gz': 'wire/seed3141-literal-2048-trained-direct.bin.gz', 'wire/seed3141-literal-512-trained-cycle.bin.gz': 'control/wire/seed3141-literal-512-trained-cycle.bin.gz', 'wire/seed3141-literal-512-trained-direct.bin.gz': 'wire/seed3141-literal-512-trained-direct.bin.gz', 'wire/seed3141-literalrl-2048-trained-cycle.bin.gz': 'control/wire/seed3141-literalrl-2048-trained-cycle.bin.gz', 'wire/seed3141-literalrl-2048-trained-direct.bin.gz': 'wire/seed3141-literalrl-2048-trained-direct.bin.gz', 'wire/seed3141-literalrl-512-trained-cycle.bin.gz': 'control/wire/seed3141-literalrl-512-trained-cycle.bin.gz', 'wire/seed3141-literalrl-512-trained-direct.bin.gz': 'wire/seed3141-literalrl-512-trained-direct.bin.gz', 'wire/seed3141-pointer-2048-disabled-cycle.bin.gz': 'control/wire/seed3141-pointer-2048-disabled-cycle.bin.gz', 'wire/seed3141-pointer-2048-disabled-direct.bin.gz': 'wire/seed3141-pointer-2048-disabled-direct.bin.gz', 'wire/seed3141-pointer-2048-trained-cycle.bin.gz': 'control/wire/seed3141-pointer-2048-trained-cycle.bin.gz', 'wire/seed3141-pointer-2048-trained-direct.bin.gz': 'wire/seed3141-pointer-2048-trained-direct.bin.gz', 'wire/seed3141-pointer-512-trained-cycle.bin.gz': 'control/wire/seed3141-pointer-512-trained-cycle.bin.gz', 'wire/seed3141-pointer-512-trained-direct.bin.gz': 'wire/seed3141-pointer-512-trained-direct.bin.gz', 'wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz': 'control/wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz', 'wire/seed3141-pointerrl-2048-disabled-direct.bin.gz': 'wire/seed3141-pointerrl-2048-disabled-direct.bin.gz', 'wire/seed3141-pointerrl-2048-trained-cycle.bin.gz': 'control/wire/seed3141-pointerrl-2048-trained-cycle.bin.gz', 'wire/seed3141-pointerrl-2048-trained-direct.bin.gz': 'wire/seed3141-pointerrl-2048-trained-direct.bin.gz', 'wire/seed3141-pointerrl-512-trained-cycle.bin.gz': 'control/wire/seed3141-pointerrl-512-trained-cycle.bin.gz', 'wire/seed3141-pointerrl-512-trained-direct.bin.gz': 'wire/seed3141-pointerrl-512-trained-direct.bin.gz', 'wire/sources.json.gz': 'wire/sources.json.gz', 'words/decoder.py.txt': 'control/words/decoder.py.txt', 'words/plan.json': 'control/words/plan.json', 'words/seed1729-literal-2048-trained-cycle.bin.gz': 'control/words/seed1729-literal-2048-trained-cycle.bin.gz', 'words/seed1729-literal-2048-trained-direct.bin.gz': 'control/words/seed1729-literal-2048-trained-direct.bin.gz', 'words/seed1729-literal-512-trained-cycle.bin.gz': 'control/words/seed1729-literal-512-trained-cycle.bin.gz', 'words/seed1729-literal-512-trained-direct.bin.gz': 'control/words/seed1729-literal-512-trained-direct.bin.gz', 'words/seed1729-literalrl-2048-trained-cycle.bin.gz': 'control/words/seed1729-literalrl-2048-trained-cycle.bin.gz', 'words/seed1729-literalrl-2048-trained-direct.bin.gz': 'control/words/seed1729-literalrl-2048-trained-direct.bin.gz', 'words/seed1729-literalrl-512-trained-cycle.bin.gz': 'control/words/seed1729-literalrl-512-trained-cycle.bin.gz', 'words/seed1729-literalrl-512-trained-direct.bin.gz': 'control/words/seed1729-literalrl-512-trained-direct.bin.gz', 'words/seed1729-pointer-2048-disabled-cycle.bin.gz': 'control/words/seed1729-pointer-2048-disabled-cycle.bin.gz', 'words/seed1729-pointer-2048-disabled-direct.bin.gz': 'control/words/seed1729-pointer-2048-disabled-direct.bin.gz', 'words/seed1729-pointer-2048-trained-cycle.bin.gz': 'control/words/seed1729-pointer-2048-trained-cycle.bin.gz', 'words/seed1729-pointer-2048-trained-direct.bin.gz': 'control/words/seed1729-pointer-2048-trained-direct.bin.gz', 'words/seed1729-pointer-512-trained-cycle.bin.gz': 'control/words/seed1729-pointer-512-trained-cycle.bin.gz', 'words/seed1729-pointer-512-trained-direct.bin.gz': 'control/words/seed1729-pointer-512-trained-direct.bin.gz', 'words/seed1729-pointerrl-2048-disabled-cycle.bin.gz': 'control/words/seed1729-pointerrl-2048-disabled-cycle.bin.gz', 'words/seed1729-pointerrl-2048-disabled-direct.bin.gz': 'control/words/seed1729-pointerrl-2048-disabled-direct.bin.gz', 'words/seed1729-pointerrl-2048-trained-cycle.bin.gz': 'control/words/seed1729-pointerrl-2048-trained-cycle.bin.gz', 'words/seed1729-pointerrl-2048-trained-direct.bin.gz': 'control/words/seed1729-pointerrl-2048-trained-direct.bin.gz', 'words/seed1729-pointerrl-512-trained-cycle.bin.gz': 'control/words/seed1729-pointerrl-512-trained-cycle.bin.gz', 'words/seed1729-pointerrl-512-trained-direct.bin.gz': 'control/words/seed1729-pointerrl-512-trained-direct.bin.gz', 'words/seed2718-literal-2048-trained-cycle.bin.gz': 'control/words/seed2718-literal-2048-trained-cycle.bin.gz', 'words/seed2718-literal-2048-trained-direct.bin.gz': 'control/words/seed2718-literal-2048-trained-direct.bin.gz', 'words/seed2718-literal-512-trained-cycle.bin.gz': 'control/words/seed2718-literal-512-trained-cycle.bin.gz', 'words/seed2718-literal-512-trained-direct.bin.gz': 'control/words/seed2718-literal-512-trained-direct.bin.gz', 'words/seed2718-literalrl-2048-trained-cycle.bin.gz': 'control/words/seed2718-literalrl-2048-trained-cycle.bin.gz', 'words/seed2718-literalrl-2048-trained-direct.bin.gz': 'control/words/seed2718-literalrl-2048-trained-direct.bin.gz', 'words/seed2718-literalrl-512-trained-cycle.bin.gz': 'control/words/seed2718-literalrl-512-trained-cycle.bin.gz', 'words/seed2718-literalrl-512-trained-direct.bin.gz': 'control/words/seed2718-literalrl-512-trained-direct.bin.gz', 'words/seed2718-pointer-2048-disabled-cycle.bin.gz': 'control/words/seed2718-pointer-2048-disabled-cycle.bin.gz', 'words/seed2718-pointer-2048-disabled-direct.bin.gz': 'control/words/seed2718-pointer-2048-disabled-direct.bin.gz', 'words/seed2718-pointer-2048-trained-cycle.bin.gz': 'control/words/seed2718-pointer-2048-trained-cycle.bin.gz', 'words/seed2718-pointer-2048-trained-direct.bin.gz': 'control/words/seed2718-pointer-2048-trained-direct.bin.gz', 'words/seed2718-pointer-512-trained-cycle.bin.gz': 'control/words/seed2718-pointer-512-trained-cycle.bin.gz', 'words/seed2718-pointer-512-trained-direct.bin.gz': 'control/words/seed2718-pointer-512-trained-direct.bin.gz', 'words/seed2718-pointerrl-2048-disabled-cycle.bin.gz': 'control/words/seed2718-pointerrl-2048-disabled-cycle.bin.gz', 'words/seed2718-pointerrl-2048-disabled-direct.bin.gz': 'control/words/seed2718-pointerrl-2048-disabled-direct.bin.gz', 'words/seed2718-pointerrl-2048-trained-cycle.bin.gz': 'control/words/seed2718-pointerrl-2048-trained-cycle.bin.gz', 'words/seed2718-pointerrl-2048-trained-direct.bin.gz': 'control/words/seed2718-pointerrl-2048-trained-direct.bin.gz', 'words/seed2718-pointerrl-512-trained-cycle.bin.gz': 'control/words/seed2718-pointerrl-512-trained-cycle.bin.gz', 'words/seed2718-pointerrl-512-trained-direct.bin.gz': 'control/words/seed2718-pointerrl-512-trained-direct.bin.gz', 'words/seed3141-literal-2048-trained-cycle.bin.gz': 'control/words/seed3141-literal-2048-trained-cycle.bin.gz', 'words/seed3141-literal-2048-trained-direct.bin.gz': 'control/words/seed3141-literal-2048-trained-direct.bin.gz', 'words/seed3141-literal-512-trained-cycle.bin.gz': 'control/words/seed3141-literal-512-trained-cycle.bin.gz', 'words/seed3141-literal-512-trained-direct.bin.gz': 'control/words/seed3141-literal-512-trained-direct.bin.gz', 'words/seed3141-literalrl-2048-trained-cycle.bin.gz': 'control/words/seed3141-literalrl-2048-trained-cycle.bin.gz', 'words/seed3141-literalrl-2048-trained-direct.bin.gz': 'control/words/seed3141-literalrl-2048-trained-direct.bin.gz', 'words/seed3141-literalrl-512-trained-cycle.bin.gz': 'control/words/seed3141-literalrl-512-trained-cycle.bin.gz', 'words/seed3141-literalrl-512-trained-direct.bin.gz': 'control/words/seed3141-literalrl-512-trained-direct.bin.gz', 'words/seed3141-pointer-2048-disabled-cycle.bin.gz': 'control/words/seed3141-pointer-2048-disabled-cycle.bin.gz', 'words/seed3141-pointer-2048-disabled-direct.bin.gz': 'control/words/seed3141-pointer-2048-disabled-direct.bin.gz', 'words/seed3141-pointer-2048-trained-cycle.bin.gz': 'control/words/seed3141-pointer-2048-trained-cycle.bin.gz', 'words/seed3141-pointer-2048-trained-direct.bin.gz': 'control/words/seed3141-pointer-2048-trained-direct.bin.gz', 'words/seed3141-pointer-512-trained-cycle.bin.gz': 'control/words/seed3141-pointer-512-trained-cycle.bin.gz', 'words/seed3141-pointer-512-trained-direct.bin.gz': 'control/words/seed3141-pointer-512-trained-direct.bin.gz', 'words/seed3141-pointerrl-2048-disabled-cycle.bin.gz': 'control/words/seed3141-pointerrl-2048-disabled-cycle.bin.gz', 'words/seed3141-pointerrl-2048-disabled-direct.bin.gz': 'control/words/seed3141-pointerrl-2048-disabled-direct.bin.gz', 'words/seed3141-pointerrl-2048-trained-cycle.bin.gz': 'control/words/seed3141-pointerrl-2048-trained-cycle.bin.gz', 'words/seed3141-pointerrl-2048-trained-direct.bin.gz': 'control/words/seed3141-pointerrl-2048-trained-direct.bin.gz', 'words/seed3141-pointerrl-512-trained-cycle.bin.gz': 'control/words/seed3141-pointerrl-512-trained-cycle.bin.gz', 'words/seed3141-pointerrl-512-trained-direct.bin.gz': 'control/words/seed3141-pointerrl-512-trained-direct.bin.gz', 'words/sources.json.gz': 'words/sources.json.gz'}, 'source_checks': {'author': 'd203d82e584684184b013fa714a1695ef7ce92ae353376c2e2ea44f57c032b0b', 'material': '1ab43741abcffa83137a4cb7450b994aa7ac7ecfac6ae70ec60106b6a297688a', 'bounds': '32bcdfacc53eb772c14fe10cd1a57368ca7ef9fec9f07f8eed9a2f855883dfb8', 'grammar': 'e2d1e0143d0c6da58598cd3175cf51b6ac926b95c58db1b741482a03af5511ec', 'metrics': '19e3b4c7756cc4ca3ae984194be3f7b69d1188f57ee878ead2b23a8f60175eaa', 'procedures': '6dc555759f24b520e35d1a517e7e100c146367b30083230a6ea4017f60828a15', 'notes': 'b3e5b165d2518c06e21ff8224e819e5063d52b92582f8c9ea665c6d89cc5746a'}}
+
+def digest(b):
+    return sha256(b).hexdigest()
+
+def _unique(items):
+    values = dict(items)
+    _require(len(values)==len(items), "duplicate field")
+    return values
+
+def _invalid(_):
+    raise ValueError("number")
+
+def decode(b):
+    return json.loads(b.decode("utf-8"), object_pairs_hook=_unique,parse_constant=_invalid)
+
+def encode(v):
+    return json.dumps(v,sort_keys=True,separators=(",",":"),allow_nan=False).encode("ascii")+b"\n"
+
+def equal(a,b,label):
+    _require(encode(a)==encode(b),label)
+
+def fixed(root,key):
+    _require(re.fullmatch(r"(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+",key) and ".." not in key,"invalid path")
+    p=root/key
+    _require(p.is_file() and p.resolve(strict=True)==p and p.stat().st_size<=8*L,"materialized member")
+    with p.open("rb") as f:
+        raw=f.read(8*L+1)
+    _require(len(raw)<=8*L,"member limit")
+    return raw
+
+import math, struct
+from fractions import Fraction
+SCOPE=EXPECTED
+require=_require
+match=equal
+sha=digest
+HORIZON=1280
+EOS=256
+"""Content features. No fitted token inventory or row identifiers."""
+import math,re,hashlib
+from collections import Counter
+def features(s,dim):
+    # Respect CamelCase and boundaries, including common all-capital abbreviations.
+    x=re.sub(r'([A-Z]+)([A-Z][a-z])',r'\1 \2',s)
+    x=re.sub(r'([a-z0-9])([A-Z])',r'\1 \2',x)
+    x=re.sub(r'(?<![a-zA-Z])[pqs]:','',x)
+    xs=re.findall(r"[a-z]+|[0-9]+|[!&|]",x.lower())
+    signs=Counter()
+    def add(k,n):signs[k]+=n
+    for t in xs:
+        add("word:"+t,3.0 if len(t)>3 else 1.0)
+        if len(t)>=4:
+            w="^"+t+"$"
+            for i in range(len(w)-2):add("tri:"+w[i:i+3],1.0)
+    for x,y in zip(xs,xs[1:]):add("ordered:"+x+" "+y,1.0)
+    # Case, punctuation and separators remain observable. Lower-case
+    # word features alone merged two different passages in this register.
+    for m in re.finditer(r"[^A-Za-z0-9]|[A-Z]",s):
+        j=m.start()
+        add("raw:"+s[max(0,j-3):j+3],0.5)
+    row=[0.0]*dim
+    for t,c in sorted(signs.items()):
+        h=hashlib.sha256(t.encode()).digest()
+        j=int.from_bytes(h[:4],"little")%dim
+        row[j]+=math.sqrt(c)*(1 if h[4]%2 else -1)
+    scale=math.sqrt(sum(x*x for x in row))
+    if not scale>0:raise ValueError("empty feature row")
+    return [x/scale for x in row]
+
+def divisions():
+    return ["preamble"]+[f"article-{i}"for i in range(1,8)]+[f"amendment-{i}"for i in range(1,28)]
+
+def menu(items):
+    def order(x):return hashlib.sha256(x.encode()).hexdigest(),x
+    return sorted(set(items),key=order)
+
+def ports(rows,d):
+    # Independently ordered candidate lists. A forward query receives only
+    # its words; an inverse query receives only its program.
+    source,terms=map(menu,([r[i]for r in rows]for i in (0,1)))
+    def matrix(strings):return [features(s,d)for s in strings]
+    xs,ys=matrix(source),matrix(terms)
+    if len(set(map(tuple,xs)))!=len(xs)or len(set(map(tuple,ys)))!=len(ys):
+        raise ValueError("features lose distinct candidates")
+    for s,t,m,y in rows:
+        if m not in divisions()or len(y)!=6 or y[0]!=1024 or y[3:]!=[0,0,0]:
+            raise ValueError("targets")
+    return xs,ys,[[int(z==r[2])for z in divisions()]for r in rows],[
+        [source.index(s),terms.index(t)]for s,t,m,y in rows],[r[3]for r in rows]
+
+def components(rows):
+    heads={r["paragraph"]:r["paragraph"] for r in rows}
+    def representative(k):
+        while heads[k]!=k:k=heads[k]
+        return k
+    def merge(a,b):
+        s=sorted([representative(a),representative(b)])
+        heads[s[1]]=s[0]
+    for key in ("wording","wire"):
+        grouping={}
+        for r in rows:
+            text=r[key]
+            merge(r["paragraph"],grouping.setdefault(text,r["paragraph"]))
+    # Partition entire paragraph components. Every query that shares
+    # either an exact source or a target stays on the same side.
+    buckets={}
+    for label in sorted(heads):
+        buckets.setdefault(representative(label),[]).append(label)
+    cert={}
+    for root,names in sorted(buckets.items()):
+        identifier=sha(("CR1/v1\0"+"\0".join(names)).encode())
+        role="internal"if int(identifier,16)%5==0 else"fit"
+        for label in names:
+            cert[label]=[role,identifier]
+    return cert
+
+
+def create(rows):
+    by=components(rows)
+    groups={}
+    for r in rows:
+        role,group=by[r["paragraph"]]
+        groups.setdefault(role,[]).append([r["wording"],r["wire"],r["division"],r["utility"]])
+    for k in [0,1]:
+        if set(r[k]for r in groups["internal"])&set(r[k]for r in groups["fit"]):raise ValueError("component leakage")
+    return {k:sorted(v)for k,v in groups.items()},by
+
+"""Portable independent enumeration of the signed-gate certificate table."""
+import collections,hashlib,itertools,re
+
+def demand49(ok,msg):
+    if not ok: raise ValueError("signed gate "+msg)
+def digest49(data):
+    return hashlib.sha256(data).hexdigest()
+
+def parse49(src):
+    stack=[]
+    probes=[]
+    for word in src.split(" "):
+        if word in ("&","|"):
+            demand49(len(stack)>=2,"binary arity")
+            r=stack.pop()
+            stack.append((word,stack.pop(),r))
+        elif word=="!":
+            demand49(stack,"negation arity")
+            stack.append((word,stack.pop()))
+        elif word=="1":
+            stack.append(("1",))
+        else:
+            parts=word.split(":")
+            kind=parts.pop(0)
+            demand49(kind in ("p","q","s"),"observation")
+            nf,nums={"p":(1,0),"q":(1,1),"s":(2,2)}[kind]
+            demand49(len(parts)==nf+nums+int(nums>0)and
+                all(re.fullmatch("[a-zA-Z0-9]+",s)for s in parts[:nf]),"measurement")
+            if nums:
+                demand49(parts[nf]in ("ge","le","lt","eq","gt")and all(re.fullmatch("0|[1-9][0-9]*",v)
+                         for v in parts[nf+1:]),"threshold")
+                if nums==2:
+                    demand49(0<int(parts[-1])and int(parts[-2])<=int(parts[-1])and parts[0]!=parts[1],"ratio")
+            if word not in probes:probes.append(word)
+            stack.append((kind,probes.index(word)))
+    demand49(len(stack)==1 and len(probes)<=5,"result")
+    return stack[0],tuple(probes)
+
+def replay49(g,b,table):
+    op=g[0]
+    if op=="1": return ["T"] if b else []
+    if op in ("p","s","q"):return ["F"] if table[g[1]]==(1 if b else 2) else []
+    if op=="!":return ["!"+w for w in replay49(g[1],not b,table)]
+    l,r=[replay49(x,b,table)for x in g[1:]]
+    if (op=="&")==b:return ["&"+x+y for x in l for y in r]
+    return ["L"+x for x in l]+["R"+y for y in r]
+
+def price49(n,s,h,k):return str(2*n*s)+"/"+str(h*s+n*k)
+
+def verdict49(g,obs):
+    pos=replay49(g,True,obs)
+    neg=replay49(g,False,obs)
+    demand49(not (pos and neg),"contrary")
+    level="Y" if pos else "N" if neg else "U"
+    bad=3 in obs
+    return ("X" if bad else level),level,(pos or neg)
+
+def row49(i,side,j,g,obs,size):
+    kind,level,paths=verdict49(g,obs)
+    frm=[str(i),side,str(j),kind,level]
+    if kind=="X":return frm+[str(obs.index(3))]
+    if not paths:return frm+["-"]
+    w=min(paths,key=len)
+    n=len(w)
+    # Independent cheapest-path selection with left bias on ties.
+    return frm+[w,",".join(paths),str(size),price49(n,size,n,size),
+        price49(n,size,n*2,size),price49(n,size,n,2*size),
+        price49(1,size,1,size),price49(1,size,n,size)]
+
+def law49(text,ledger):
+    demand49(digest49(text)=="9de816bf5217556e7f46e143d47ae897875bf78f93ac60fb6337be07c3888053","edition")
+    demand49(digest49(ledger)=="4421646f8125be32ece13cc54c4dfbb8be286f5d27144140f1149386d01da437","proposals")
+    ps=text.split(b"\0")
+    rows=[line.split(b"\t",11)for line in ledger.split(b"\0")]
+    demand49(len(ps)==278 and len(rows)==410 and sum(len(x) for x in ps[1::2])==42669,"extent")
+    demand49(all(digest49(x).encode()==h for h,x in zip(ps[::2],ps[1::2],strict=True)),"source")
+    blocks=[]
+    slices=0
+    for i,row in enumerate(rows):
+        demand49(len(row)==12 and row[0]==b"CR1","shape")
+        if not blocks or blocks[-1][0]!=row[1]:blocks.append((row[1],[]))
+        blocks[-1][1].append(i)
+        k=len(blocks)-1
+        start,end,ordinal=map(int,row[3:6])
+        demand49(ps[2*k]==row[2] and 0<=start<end<=len(ps[2*k+1]) and
+            ps[2*k+1][start:end]==row[11],"precise span")
+        if ordinal==1:
+            demand49(start==(0 if blocks[-1][1]==[i] else int(rows[i-1][4])),"first")
+            slices+=1
+        else:
+            demand49(rows[i-1][1:5]==row[1:5]and int(rows[i-1][5])+1==ordinal,"sibling")
+    demand49(len(blocks)==len(set(k for k,_ in blocks))==139 and slices==251 and
+          all(int(rows[indices[-1]][4])==len(ps[2*k+1])for k,(_,indices)in enumerate(blocks)),"bindings")
+    return rows
+
+def enumerate49(rows,start=0,stop=410):
+    for i in range(start,stop):
+        row=rows[i]
+        size=1+len(b"\t".join(row[7:11]))
+        for pos,side in [(8,"G"),(10,"C")]:
+            g,names=parse49(row[pos].decode("ascii"))
+            for j in range(4**len(names)):
+                obs=tuple((j//(4**k))%4 for k in range(len(names)))
+                yield g,obs,row49(i,side,j,g,obs,size)
+
+def scan49(rows,start=0,stop=410):
+    counts=collections.Counter();out=bytearray()
+    for g,obs,line in enumerate49(rows,start,stop):
+        out.extend(("\t".join(line)+"\n").encode())
+        counts[line[1]+line[3]]+=1
+        if line[3] in ("N","Y"):
+            paths=line[6].split(",")
+            counts["accepted"]+=len(paths)
+            if len(paths)>1:counts["multiple"]+=1
+            if len(paths[0])>len(line[5]):counts["shorter"]+=1
+            if len({len(p)for p in paths})>1:counts["different"]+=1
+        if line[3]=="X" and line[4]!="U":counts["other_branch"]+=1
+    return bytes(out),dict(counts)
+
+
+"""Partition native signed-certificate output using the original paragraph components."""
+def join50(body,ledger,entire,allocation):
+    rows=law49(body,ledger)
+    groups,by=create(allocation["rows"])
+    demand49(by==allocation["paragraphs"],"split")
+    demand49(scan49(rows)[0]==entire and digest49(entire)=="840b9272ec8b7105e00fe32cb7f59b56ce9aa80ed279bb2dec682d7f429b36ef","native rows")
+    cert={role:[]for role in groups}
+    lookup=[]
+    loc={}
+    j=-1
+    for row in rows:
+        ordinal=int(row[5])
+        if ordinal==1:j+=1
+        t=allocation["rows"][j]
+        demand49((row[1].decode(),row[2].decode(),int(row[3]),int(row[4]),row[11].decode())==
+           (t["paragraph"],t["body"],t["begin"],t["end"],t["wording"]),"interval")
+        demand49("\t".join(y.decode()for y in row[7:11])==t["wire"].split("\n")[ordinal-1],"proposal")
+        role=by[t["paragraph"]][0]
+        z=[t[k]for k in ("wording","wire","division","utility")]
+        key=(role,groups[role].index(z))
+        if ordinal==1:
+            demand49(key not in loc,"unique lesson")
+            loc[key]=0
+        loc[key]+=1
+        demand49(ordinal==loc[key],"rule order")
+        lookup.append((*key,ordinal-1))
+    demand49(len(loc)==sum(map(len,groups.values()))==251,"all lessons")
+    demand49(all(n==1+groups[k][idx][1].count("\n") for (k,idx),n in loc.items()),"full bundles")
+    raw=entire.decode("ascii").splitlines()
+    for s in raw:
+        cols=s.split("\t")
+        k,idx,r=lookup[int(cols[0])]
+        cert[k].append([idx,r,cols[1],int(cols[2]),*cols[3:]])
+    for role,tab in cert.items():
+        tab.sort(key=lambda v: (v[0],v[1],"GC".index(v[2]),v[3]))
+        demand49(len(tab)=={"fit":8573,"internal":2375}[role],"proof population")
+    return {k:dict(schema="cr1-signed-lessons/v1",role=k,rows=g,proofs=cert[k],
+            authenticated_case=False,formalized=False,legal_equivalence=False,
+            legal_authority=False,training_qualified=False)for k,g in groups.items()}
+
+"""Proof proposals come from the grammar before observing labels or payments."""
+def forms50(g,b):
+    op=g[0]
+    if op=="1":return [("T",())] if b else []
+    if op in ("p","q","s"):return [("F",((g[1],1 if b else 2),))]
+    if op=="!":return [("!"+w,r)for w,r in forms50(g[1],not b)]
+    x,y=[forms50(a,b)for a in g[1:]]
+    if (op=="&")==b:return [("&"+m+n,u+v)for m,u in x for n,v in y]
+    return [("L"+m,u)for m,u in x]+[("R"+n,v)for n,v in y]
+
+def proposals50(g):
+    return [("U","",()),("X","",())]+[(label,w,r)for b,label in [(True,"Y"),(False,"N")]for w,r in forms50(g,b)]
+
+def action50(h,obs):
+    # The inputs are only the unlabelled candidate's syntax plus literal
+    # comparisons with raw observations at this task's point. Include the
+    # global count of double reports even if a candidate uses another branch.
+    k,word,leaves=h
+    twice=obs.count(3)
+    local=[obs[i]for i,_ in leaves]
+    same=sum(obs[i]==b for i,b in leaves)
+    opposite=sum(obs[i]==3-b for i,b in leaves)
+    return [int(k in "YN"),int(k=="U"),int(k=="X"),int(k=="Y"),len(word),
+            same,local.count(0),opposite,local.count(3),twice,int(k=="X")*twice,
+            int(k=="U")*obs.count(0),len(obs),len(leaves),word.count("!")]
+
+def deck50(rows):
+    for j,(_,wire,_,_)in enumerate(rows):
+        for r,term in enumerate(wire.split("\n")):
+            person,a,mode,b=term.split("\t")
+            demand49(person and mode and term.isascii(),"card")
+            size=1+len(term.encode("ascii"))
+            for test,side in [(a,"G"),(b,"C")]:
+                g,names=parse49(test)
+                available=proposals50(g)
+                demand49(len(set(k[:2]for k in available))==len(available),"actions")
+                for n in range(4**len(names)):
+                    obs=tuple((n//4**i)%4 for i in range(len(names)))
+                    yield (j,r,side,n),size,g,obs,available
+
+def cash50(proof,size,best):
+    # For a decisive face, derive the certificate, repeat that proof,
+    # repeat the typed clause, replay a receipt, or omit required material.
+    # State 1 offers the cheapest replay. We only pay when the proposed
+    # path is itself valid and has the right polarity, even on a load.
+    i=len(proof)
+    s=Fraction(2*best,i+best)
+    c=Fraction(2*best,2*i+best)
+    d=Fraction(2*best,i+2*best)
+    a=[s,c,d,0,0]
+    b=[Fraction(2,i+1),Fraction(2,2*i+1),Fraction(2,i+2),1,0]
+    return [a,b,a]
+
+def lessons50(panel):
+    for task,lesson in zip(deck50(panel["rows"]),panel["proofs"],strict=True):
+        key,size,g,obs,menu=task
+        idx,r,side,n=key
+        demand49(lesson[:4]==list(key)and lesson[4:]==row49(0,side,n,g,obs,size)[3:],"label replay")
+        face=lesson[4]
+        decisive=face in ("Y","N")
+        paths=lesson[7].split(",")if decisive else [""]
+        nmin=len(lesson[6])if decisive else 0
+        xs=[action50(h,obs)for h in menu]
+        valid=[int(k==face and w in paths)for k,w,_ in menu]
+        demand49(sum(valid)==len(paths),"path count")
+        cold,hit,stale=range(3)
+        costs=[cash50(h[1],size,nmin)if decisive and ok else [[0]*5]*3 for h,ok in zip(menu,valid,strict=True)]
+        if decisive:
+            demand49(int(lesson[8])==size and nmin==min(map(len,paths))>0,"support cost")
+            which=next(i for i,(p,v)in enumerate(zip(menu,valid,strict=True))if v and len(p[1])==nmin)
+            x=costs[which]
+            demand49([*x[cold][:3],x[hit][3],x[hit][0]]==list(map(Fraction,lesson[9:])),"five prices")
+            demand49(all((z[0]>z[1] and z[0]>z[2] and z[4]==0 and (z[3]>0)==(s==hit))
+                          for i,v in enumerate(valid)if v for s,z in enumerate(costs[i])),"surplus")
+        yield key,xs,valid,int(decisive),int(decisive and len(set(map(len,paths)))>1),costs,menu
+
+def program50():
+    # Order tasks by conflicting testimony first, then by economy among
+    # grounded candidates. Missing or opposed leaves knock a path below
+    # abstention. These integers only cover the checked depth range.
+    evidence=[32,16,0,0,-1,0,-48,-48,-48,0,48,0,0,0,0]
+    plans=[[9,0,0,0,0],[0,0,0,9,0],[9,0,0,0,0]]
+    return evidence,plans
+
+def partition50(d):
+    index=d["native/index.json"]
+    require(sha(index)==SCOPE["proof_index"],"native index")
+    h=decode(index)
+    gate=decode(d["source/gate.json"])
+    require(h["all_combinations_synthetic"] is True and h["training"] is h["legal_authority"] is False
+        and gate["legal_authority"]is gate["training_qualified"]is False and gate["synthetic_facts"]is True
+        and h["calls"]==77 and sum(v[1] for v in h["axioms"].values())==653 and
+        gate["proof_index"]==sha(index) and gate["source_rows"]==sha(d["source/allocation.json.gz"]),"proof authority")
+    by={"compiled":"widepriceb","first":"proofcasepanel","rest":"proofcasepanels"}
+    match(gate["native"],{k:h["ids"][j]for k,j in by.items()},"certificate releases")
+    def native(name):
+        b=d["native/"+name]
+        require(sha(b)==h["files"][name]["sha256"]and len(b)==h["files"][name]["bytes"],"native content")
+        return b
+    panels=[native("examples/GatePanel"+str(i)+".tsv.gz") for i in range(9)]
+    match(gate["products"],list(map(sha,panels)),"producer binds")
+    s=join50(native("paragraphs.bin.gz"),native("CR1.bin.gz"),b"".join(panels),
+             decode(d["source/allocation.json.gz"]))
+    for k,lesson in s.items():
+        raw=d["source/"+k+".json.gz"]
+        require(sha(raw)==gate["splits"][k],"split digest")
+        match(lesson,decode(raw),"partition mismatch")
+    return s,gate
+
+
+def consume(raw_bytes,sources,use_copy):
+    """Verify every claimed pointer independently of the tensor implementation."""
+    frames=[]
+    returned=[]
+    eos=tokens=attributed=idx=0
+    for src in sources:
+        _require(type(src)is bytes and len(src)<=1280,"event geometry")
+        (n,)=struct.unpack_from("<H",raw_bytes,idx)
+        idx+=2
+        _require(1<=n<=1280 and idx+4*n<=len(raw_bytes),"event geometry")
+        row=list(struct.iter_unpack("<Hh",raw_bytes[idx:idx+n*4]))
+        idx+=n*4
+        prefix=bytearray()
+        for j,(byte,k)in enumerate(row):
+            _require(0<=byte<=256 and -1<=k<len(src),"event geometry")
+            if byte==256:
+                _require(j+1==n and k==-1,"event geometry")
+                eos+=1
+                continue
+            if k>=0:
+                _require(use_copy and byte==src[k],"event geometry")
+                for m in range(min(j,8,len(src)-1),0,-1):
+                    start=src[:-1].find(prefix[-m:])
+                    if start>=0:
+                        _require(k==start+m,"event geometry")
+                        break
+                else:raise ValueError("offset without prefix")
+                attributed+=1
+            prefix.append(byte)
+        _require(n==1280 or row[-1]==(256,-1),"event geometry")
+        tokens+=n
+        returned.append(bytes(prefix))
+        frames.append(row)
+    _require(idx==len(raw_bytes),"event geometry")
+    return frames,returned,dict(ended=eos,tokens=tokens,attributed=attributed)
+
+
+"""Evaluate generated full bytes, with no credit for target length or prefix alone."""
+import struct
+
+def deltas(reference,generated):
+    # Unit Levenshtein distance in *bytes*, using one integer for each bit vector.
+    if not reference:return len(generated)
+    if not generated:return len(reference)
+    n=len(reference)
+    positions={}
+    for i,c in enumerate(reference):
+        positions[c]=positions.get(c,0)|(1<<i)
+    positive=(1<<n)-1
+    negative=0
+    cost=n
+    high=1<<(n-1)
+    for c in generated:
+        eq=positions.get(c,0)
+        x=eq|negative
+        y=(((eq&positive)+positive)^positive)|eq
+        ph=negative|~(y|positive)
+        nh=positive&y
+        cost+=int(bool(ph&high))-int(bool(nh&high))
+        ph=(ph<<1)|1
+        nh<<=1
+        positive=nh|~(x|ph)
+        negative=ph&x
+    return cost
+
+
+def completed(seq):
+    demand49(0<len(seq)<=HORIZON and all(type(x) is int and 0<=x<=255 for x in seq[:-1]),"byte prefix")
+    demand49(type(seq[-1]) is int and 0<=seq[-1]<=256 and (seq[-1]==EOS or len(seq)==HORIZON),"terminal")
+    ended=seq[-1]==EOS
+    return bytes(seq[:-1] if ended else seq),ended
+
+
+def encode_sequences(out):
+    parts=[]
+    for seq in out:
+        payload,stop=completed(seq)
+        parts.extend([struct.pack("<HB",len(payload),int(stop)),payload])
+    return b"".join(parts)
+
+
+def decode_sequences(b,count):
+    off=0
+    values=[]
+    for i in range(count):
+        demand49(off+3<=len(b),"record")
+        n,end=struct.unpack_from("<HB",b,off)
+        off+=3
+        demand49(end in (0,1) and n+end<=HORIZON and (end or n==HORIZON) and off+n<=len(b),"record size")
+        values.append([*b[off:off+n]]+([EOS]if end else []))
+        off+=n
+    demand49(off==len(b),"record count")
+    return values
+
+
+def well_formed(term):
+    # The predicate is a lexical diagnostic only. Native acceptance is separate.
+    try:
+        text=term.decode("ascii")
+        for line in text.split("\n"):
+            name,a,mode,b=line.split("\t")
+            if not re.fullmatch("[a-zA-Z0-9]+",name):return False
+            if mode not in ("purpose","construction","status","duty","bar","permit"):
+                if mode.removeprefix("no:") not in ("right","liberty","power","immunity","supererogation"):return False
+            parse49(a);parse49(b)
+        return True
+    except (UnicodeError,ValueError):return False
+
+
+def evaluate_bytes(rows,sequences):
+    demand49(len(sequences)==2*len(rows),"complete generated order")
+    stats=[]
+    passes=[]
+    for side in (0,1):
+        correct=[]
+        edits=0
+        sizes=0
+        errors=0
+        stopped=0
+        total=0
+        syntax=0
+        for row,sent in zip(rows,sequences[side::2],strict=True):
+            ref=row[1-side].encode()
+            candidate,eos=completed(sent)
+            correct.append(int(eos and candidate==ref))
+            stopped+=int(eos)
+            sizes+=len(candidate)
+            errors+=int(not eos)
+            total+=len(ref)
+            edits+=deltas(ref,candidate)
+            if side==0:
+                syntax+=int(eos and well_formed(candidate))
+            else:
+                try:
+                    candidate.decode("utf-8")
+                    syntax+=int(eos and len(candidate)>0)
+                except UnicodeError:pass
+        stats.append(dict(exact=sum(correct),eos=stopped,unfinished=errors,
+               proposed_bytes=sizes,reference_bytes=total,byte_edits=edits,
+               edits_per_reference_byte=edits/total,valid_surface=syntax))
+        passes.append(correct)
+    paired=[f*g for f,g in zip(*passes,strict=True)]
+    return dict(forward=stats[0],reverse=stats[1],both=sum(paired),rows=len(rows)),passes
+
+
+
+"""Offline scoring for one frozen CivicBytes v4 trial, one split at a time.
+
+The caller pins the V50 panel, lessons50, program50 and the trial artifacts.
+Direct and cycle streams are indexed [first direction][panel row][token].
+The proof decisions use the supplied grammar and synthetic observations.
+No reference or proof material belongs in the generation process.
+"""
+from fractions import Fraction as _PointerFraction
+from hashlib import sha256 as _pointer_sha256
+
+
+def _price_require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def pointer_price_trials():
+    """Ordered (seed, arm, step, use_copy) keys. Frozen ablations come last."""
+    seeds = (1729, 2718, 3141)
+    arms = ("literal", "pointer", "literalrl", "pointerrl")
+    primary = [(s, a, t, a.startswith("pointer")) for s in seeds for a in arms for t in (512, 2048)]
+    disabled = [(s, a, 2048, False) for s in seeds for a in ("pointer", "pointerrl")]
+    return primary + disabled
+
+
+def _price_stream(tokens):
+    _price_require(type(tokens) in (list, tuple) and 0 < len(tokens) <= 1280, "stream length")
+    ended = tokens[-1] == 256
+    _price_require(type(tokens[-1]) is int and (ended or len(tokens) == 1280), "missing terminal")
+    body = tokens[:-1] if ended else tokens
+    _price_require(all(type(t) is int and 0 <= t < 256 for t in body), "byte stream")
+    return bytes(body), ended
+
+
+def _price_legs(sequences, count):
+    _price_require(type(sequences) in (list, tuple) and len(sequences) == 2, "both directions")
+    _price_require(all(type(leg) in (tuple, list) and len(leg) == count for leg in sequences), "panel coverage")
+    return [[_price_stream(seq) for seq in leg] for leg in sequences]
+
+
+def pointer_cycle_sources(direct):
+    """Pass result[s] to direction 1-s. Keep every raw byte, even for failed legs."""
+    _price_require(type(direct) in (tuple, list) and len(direct) == 2 and
+                   type(direct[0]) in (tuple, list) and len(direct[0]) > 0, "direct streams")
+    return [[b for b, ended in leg] for leg in _price_legs(direct, len(direct[0]))]
+
+
+def _price_conflicts(rows):
+    groups = []
+    for side in (0, 1):
+        members = {}
+        for i, row in enumerate(rows):
+            members.setdefault(row[side], []).append(i)
+        groups.append(sorted(ids for ids in members.values() if len(ids) > 1))
+    return groups, sorted({i for side in groups for ids in side for i in ids})
+
+
+def _price_event(lesson, supplied, n, audit):
+    key, choices, valid, decisive, mixed, table, menu = lesson
+    i, rule, side, case = key
+    _price_require(all(type(v) is int and v >= 0 for v in (i, rule, case)) and
+                   i < n and side in ("G", "C") and list(key) == supplied[:4], "proof key")
+    _price_require(2 <= len(choices) <= 8 and len(choices) == len(valid) == len(table) == len(menu),
+                   "proof menu")
+    _price_require(all(len(x) == 15 and all(type(v) is int for v in x) for x in choices),
+                   "proof inputs")
+    _price_require(all(type(v) is int and v in (0, 1) for v in (*valid, decisive, mixed)) and
+                   sum(valid) > 0 and decisive == int(supplied[4] in ("Y", "N")), "proof support")
+    lengths = [len(m[1]) for m, ok in zip(menu, valid) if ok]
+    _price_require(mixed == int(decisive and len(set(lengths)) > 1), "proof lengths")
+    costs = []
+    for supported, item, grid in zip(valid, menu, table, strict=True):
+        _price_require(len(grid) == 3 and all(len(prices) == 5 for prices in grid), "cache shape")
+        payable = bool(decisive and supported)
+        for j, prices in enumerate(grid):
+            _price_require(all(type(x) in (int, _PointerFraction) and 0 <= x <= 1 for x in prices),
+                           "exact prices")
+            _price_require([x > 0 for x in prices] == [payable] * 3 + [payable and j == 1, False],
+                           "cache availability")
+        _price_require(grid[0] == grid[2] and
+                       (grid[0][0] == 1) == (payable and len(item[1]) == min(lengths)), "minimum path")
+        costs.append(tuple(tuple(line) for line in grid))
+    scores = [sum(a * x for a, x in zip(audit, choice)) for choice in choices]
+    winner = max(range(len(scores)), key=scores.__getitem__)
+    _price_require(valid[winner] and (not decisive or costs[winner][0][0] == 1), "programmed path")
+    return (i, tuple(valid), decisive, mixed, tuple(costs)), tuple(map(tuple, choices)), winner
+
+
+def pointer_price_panel(panel, lessons50, program50):
+    """Build once per already authenticated, ordered V50 split."""
+    role = panel["role"]
+    _price_require(panel["schema"] == "cr1-signed-lessons/v1" and role in ("fit", "internal"),
+                   "signed panel role")
+    n, expected, decisive = (206, 8573, 2671) if role == "fit" else (45, 2375, 625)
+    _price_require(len(panel["rows"]) == n and len(panel["proofs"]) == expected, "signed population")
+    rows = []
+    for row in panel["rows"]:
+        _price_require(len(row) == 4 and all(type(s) is str and 0 < len(s.encode()) < 1280
+                       for s in row[:2]), "reference bytes")
+        rows.append((row[0].encode(), row[1].encode()))
+    collisions, withheld = _price_conflicts(rows)
+    audit, plans = program50()
+    _price_require(audit == [32, 16, 0, 0, -1, 0, -48, -48, -48, 0, 48, 0, 0, 0, 0] and
+                   plans == [[9, 0, 0, 0, 0], [0, 0, 0, 9, 0], [9, 0, 0, 0, 0]], "programmed weights")
+    events, options, selected = [], [], bytearray()
+    for lesson, proof in zip(lessons50(panel), panel["proofs"], strict=True):
+        event, xs, winner = _price_event(lesson, proof, n, audit)
+        events.append(event)
+        options.append(xs)
+        selected.append(winner)
+    _price_require({ev[0] for ev in events} == set(range(n)) and
+                   sum(ev[2] for ev in events) == decisive, "gate coverage")
+    deferred = [ev for ev in events if ev[0] in withheld]
+    if role == "fit":
+        _price_require(collisions == [[[16, 17], [73, 74, 75, 76]], [[89, 197]]] and
+                       len(withheld) == 8 and len(deferred) == 56 and sum(ev[2] for ev in deferred) == 32,
+                       "fit mask")
+    return dict(role=role, rows=tuple(rows), events=tuple(events), options=tuple(options),
+                collisions=collisions, withheld=withheld, audit=tuple(audit), plans=tuple(map(tuple, plans)),
+                programmed=bytes(selected))
+
+
+def _price_coverage(rows, first, returned, indices):
+    # Evaluate the supplied second pass against the original source. The
+    # opposite direct leg, which starts from a reference, cannot substitute.
+    def compare(leg, reference):
+        matches = [i for i in indices if leg[i][1] and leg[i][0] == rows[i][reference]]
+        eos = sum(leg[i][1] for i in indices)
+        return dict(exact=len(matches), exact_rows=matches, eos=eos, unfinished=len(indices) - eos,
+                    reference_bytes=sum(len(rows[i][reference]) for i in indices),
+                    proposed_bytes=sum(len(leg[i][0]) for i in indices),
+                    same_extent=sum(len(leg[i][0]) == len(rows[i][reference]) for i in indices))
+
+    direct, cycle = {}, {}
+    for s, name in enumerate(("forward", "reverse")):
+        direct[name] = compare(first[s], 1 - s)
+        result = compare(returned[s], s)
+        complete = [i for i in result["exact_rows"] if first[s][i][1]]
+        accurate = set(direct[name]["exact_rows"])
+        canonical = [i for i in complete if i in accurate]
+        # exact is the raw second-leg match. Only canonical requires the
+        # exact intermediate as well as the exact return and both terminals.
+        cycle[name] = dict(result, complete_return=len(complete), canonical=len(canonical),
+                           canonical_rows=canonical, wrong_intermediate=len(complete) - len(canonical))
+    for group, field in ((direct, "exact_rows"), (cycle, "canonical_rows")):
+        both = sorted(set(group["forward"][field]) & set(group["reverse"][field]))
+        group.update(rows=len(indices), both=len(both), both_rows=both)
+    return dict(direct=direct, cycle=cycle)
+
+
+def _price_payments(events, eligible, paired, policy):
+    """Price only exact, eligible pairs. An omitted cache state voids the total."""
+    paths, cache = policy["paths"], policy["cache"]
+    _price_require(type(paths) is bytes and len(paths) == len(events), "proof path bytes")
+    _price_require(type(cache) in (tuple, list) and len(cache) == 3 and
+                   all(type(c) is int and 0 <= c < 5 for c in cache), "three cache modes")
+    count = decided = unequal = supported = minimum = ungrounded = 0
+    exact_pair_supported = positive = full = limit = 0
+    cash = _PointerFraction(0)
+    by_state = [_PointerFraction(0) for _ in cache]
+    successes, optimal = [0] * 3, [0] * 3
+    for (i, valid, decisive, mixed, costs), choice in zip(events, paths, strict=True):
+        _price_require(choice < len(valid), "proof path outside menu")
+        if i not in eligible:
+            continue
+        count += 1
+        decided += decisive
+        unequal += mixed
+        supported += valid[choice]
+        ungrounded += int(choice >= 2 and not valid[choice])
+        minimum += int(costs[choice][0][0] == 1)
+        if i not in paired:
+            continue
+        limit += decisive
+        exact_pair_supported += valid[choice]
+        if not decisive or not valid[choice]:
+            continue
+        prices = [costs[choice][j][mode] for j, mode in enumerate(cache)]
+        for j, value in enumerate(prices):
+            by_state[j] += value
+            successes[j] += int(value > 0)
+            optimal[j] += int(value == 1)
+        if all(value > 0 for value in prices):
+            amount = sum(prices, _PointerFraction(0)) / 3
+            cash += amount
+            positive += 1
+            full += int(amount == 1)
+    # Per-state and arithmetic mean diagnostics can be positive when one
+    # state fails. They never feed back into the guarded paired payment.
+    diagnostics = {}
+    for j, name in enumerate(("cold", "hit", "stale")):
+        diagnostics[name] = dict(mode=cache[j], value=str(by_state[j]),
+                                 positive=successes[j], full=optimal[j])
+    average = sum(by_state, _PointerFraction(0)) / 3
+    _price_require(0 <= full <= cash <= positive <= limit <= decided <= count and
+                   cash <= average <= limit, "guarded payment bounds")
+    return dict(actions=_pointer_sha256(paths).hexdigest(), cache=list(cache), events=count, decided=decided,
+                unequal=unequal, supported=supported, minimum=minimum, ungrounded_proof=ungrounded,
+                exact_pair_supported=exact_pair_supported, paid_limit=limit,
+                diagnostics=dict(conditions=diagnostics, mean_without_guard=str(average)),
+                paired_payment=str(cash), positive_payment=positive, full_payment=full,
+                paid_rate=float(cash / decided) if decided else None)
+
+
+def pointer_prices(book, direct, cycle, proofs):
+    """Return JSON-safe metrics for one split and one independently selected trial.
+
+    The caller supplies the actual reverse-of-emission streams in original row
+    order. Cycle observations are independent of proof payment. Both complete
+    direct directions are mandatory for any monetary value. Eligibility and
+    proof support classifications are also reported independently.
+    """
+    rows = book["rows"]
+    population = range(len(rows))
+    first = _price_legs(direct, len(rows))
+    returned = _price_legs(cycle, len(rows))
+    withheld = book["withheld"]
+    eligible = set(population).difference(withheld)
+    all_rows = _price_coverage(rows, first, returned, population)
+    allowed = _price_coverage(rows, first, returned, sorted(eligible))
+    omitted = _price_coverage(rows, first, returned, withheld)
+    paired = set(allowed["direct"]["both_rows"])
+    _price_require(set(proofs) == {"learned", "programmed"} and
+                   proofs["programmed"]["paths"] == book["programmed"] and
+                   proofs["programmed"]["cache"] == [0, 3, 0], "programmed reference")
+    events = book["events"]
+    learned = _price_payments(events, eligible, paired, proofs["learned"])
+    edited = _price_payments(events, eligible, paired, proofs["programmed"])
+    _price_require(edited["full_payment"] == edited["paid_limit"] == learned["paid_limit"] and
+                   edited["minimum"] == edited["decided"] and edited["supported"] == edited["events"],
+                   "programmed ceiling")
+    decided = sum(e[2] for e in events)
+    return dict(role=book["role"], rows=len(rows), eligible_count=len(eligible),
+                withheld=withheld, collisions=book["collisions"], events=len(events), decided=decided,
+                eligible_events=learned["events"], eligible_decided=learned["decided"],
+                withheld_events=len(events) - learned["events"], withheld_decided=decided - learned["decided"],
+                **all_rows, eligible=allowed, withheld_metrics=omitted, paid_limit=learned["paid_limit"],
+                learned=learned, programmed=edited, heldout=False, legal_authority=False,
+                semantic_acceptance=False)
+
+"""Byte-only reference for SourceCopy.render and CopyPortfolio.stream/serialize/execute.
+
+Pass the actual source bytes (Lean's words s) and model outputs. No text
+normalization, label lookup, proof check, reward or legal inference occurs.
+The Lean definitions serialize even misaligned actions. Here deserialize checks
+the canonical byte grammar, then decode also requires successful execution.
+Lean has no raw tape parser or machine limits. The limits below belong only
+to this bounded Python adapter. An EOS flag of False is valid data, neither
+a missing terminator nor an exact completed prediction.
+"""
+from typing import NamedTuple
+
+
+MAX_BYTES = 1280           # each source and each rendered leg
+MAX_ACTIONS = MAX_BYTES    # per leg, since each valid action advances
+MAX_NAT = 2**31 - 1        # guard before multiplying an incoming decimal
+MAX_STREAM = 32768         # per leg including its one-byte end flag
+MAX_WIRE = 2 * MAX_STREAM
+
+
+class Copy(NamedTuple):
+    start: int
+    count: int
+    target: int
+
+
+class Literal(NamedTuple):
+    target: int
+    data: bytes
+
+
+class Tape(NamedTuple):
+    forward: tuple
+    backward: tuple
+    forward_end: bool
+    reverse_end: bool
+
+
+class Output(NamedTuple):
+    proposed: bytes
+    wording: bytes
+    forward_end: bool
+    reverse_end: bool
+
+
+def _check_codec(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def _payload(data, cap=MAX_BYTES):
+    _check_codec(type(data) is bytes and len(data) <= cap, "expected bounded bytes")
+
+
+def _end(flag):
+    _check_codec(type(flag) is bool, "expected bool EOS")
+
+
+def _nat(value):
+    _check_codec(type(value) is int and 0 <= value <= MAX_NAT, "expected bounded natural")
+
+
+def _actions(actions):
+    _check_codec(type(actions) in (list, tuple) and len(actions) <= MAX_ACTIONS, "action count")
+
+
+def _action(op):
+    _check_codec(type(op) in (Copy, Literal), "action type")
+    _nat(op.target)
+    if type(op) is Copy:
+        _nat(op.start)
+        _nat(op.count)
+    else:
+        _payload(op.data)
+
+
+def encode_action(op):
+    """Canonical ASCII fields and, for L only, length-delimited raw bytes."""
+    _action(op)
+    if type(op) is Copy:
+        return b"C%d:%d:%d:" % (op.start, op.count, op.target)
+    return b"L%d:%d:" % (op.target, len(op.data)) + op.data
+
+
+def stream(actions, ended):
+    """Serialize a single leg without assuming that it renders."""
+    _actions(actions)
+    _end(ended)
+    out = bytearray()
+    for op in actions:
+        chunk = encode_action(op)
+        _check_codec(len(out) + len(chunk) < MAX_STREAM, "stream size")
+        out.extend(chunk)
+    out.append(int(ended))
+    return bytes(out)
+
+
+def serialize(tape):
+    _check_codec(type(tape) is Tape, "expected Tape")
+    return stream(tape.forward, tape.forward_end) + stream(tape.backward, tape.reverse_end)
+
+
+def _number_codec(data, pos):
+    first = pos
+    value = 0
+    while pos < len(data) and 48 <= data[pos] <= 57:
+        _check_codec(pos == first or data[first] != 48, "leading zero")
+        digit = data[pos] - 48
+        _check_codec(value <= (MAX_NAT - digit) // 10, "natural too large")
+        value = value * 10 + digit
+        pos += 1
+    _check_codec(pos > first and pos < len(data) and data[pos] == 58, "missing decimal or colon")
+    return value, pos + 1
+
+
+def _leg(data, pos):
+    start = pos
+    ops = []
+    while True:
+        _check_codec(pos < len(data), "missing end flag")
+        _check_codec(pos - start < MAX_STREAM, "stream size")
+        tag = data[pos]
+        pos += 1
+        if tag in (0, 1):
+            return tuple(ops), bool(tag), pos
+        _check_codec(tag in (67, 76), "unknown action tag")
+        _check_codec(len(ops) < MAX_ACTIONS, "action count")
+        first, pos = _number_codec(data, pos)
+        count, pos = _number_codec(data, pos)
+        if tag == 67:
+            target, pos = _number_codec(data, pos)
+            ops.append(Copy(first, count, target))
+        else:
+            _check_codec(count <= MAX_BYTES and count <= len(data) - pos, "literal size or truncation")
+            ops.append(Literal(first, data[pos:pos + count]))
+            pos += count
+
+
+def deserialize(data):
+    """Read exactly two canonical streams. Geometry is checked by render/execute."""
+    _payload(data, MAX_WIRE)
+    forward, f_end, pos = _leg(data, 0)
+    backward, r_end, pos = _leg(data, pos)
+    _check_codec(pos == len(data), "trailing bytes")
+    return Tape(forward, backward, f_end, r_end)
+
+
+def render(source, actions):
+    """Return bytes, or None for Lean alignment failure. Host limits raise ValueError."""
+    _payload(source)
+    _actions(actions)
+    out = bytearray()
+    for op in actions:
+        _action(op)
+        if op.target != len(out):
+            return None
+        if type(op) is Copy:
+            stop = op.start + op.count
+            if op.count == 0 or stop > len(source):
+                return None
+            part = source[op.start:stop]
+        else:
+            if not op.data:
+                return None
+            part = op.data
+        _check_codec(len(out) + len(part) <= MAX_BYTES, "rendered size")
+        out.extend(part)
+    return bytes(out)
+
+
+def execute(source, tape):
+    """Carry the actual rendered intermediate and the two independent EOS flags."""
+    _check_codec(type(tape) is Tape, "expected Tape")
+    _end(tape.forward_end)
+    _end(tape.reverse_end)
+    mid = render(source, tape.forward)
+    if mid is None:
+        return None
+    back = render(mid, tape.backward)
+    if back is None:
+        return None
+    return Output(mid, back, tape.forward_end, tape.reverse_end)
+
+
+def decode_pair(source, data):
+    """Require strict framing and executable geometry. Incomplete flags survive."""
+    result = execute(source, deserialize(data))
+    _check_codec(result is not None, "invalid action geometry")
+    return result
+
+
+def _options(table, pos, first, last):
+    """Minimum suffix key in each band where the width uses a fixed digit count."""
+    while first <= last:
+        digits = len(str(first))
+        end = min(last, 10**digits - 1)
+        cost, count, neg_stop = min(table[pos + first:pos + end + 1])
+        yield cost + digits, count + 1, neg_stop
+        first = end + 1
+
+
+def factor(source, proposed):
+    """Minimize the nonterminal stream bytes for this particular prediction.
+
+    Let d be decimal length, p the output cursor, k the action width. Literal
+    bytes cost 3+d(p)+d(k)+k. A copy from s costs 4+d(s)+d(k)+d(p).
+    The end flag is constant. For every k the earliest matching source offset
+    minimizes d(s). Going backwards, maintain match lengths at source offsets
+    by the common-prefix recurrence. In ascending source order, a new record
+    match first covers exactly the additional widths. Hence the copy ranges
+    are disjoint and exhaust every feasible width, including short copies.
+    Each literal or copy range is split at powers of ten. Minimize the exact
+    action cost plus the already optimal suffix cost over the entire range.
+    Ties prefer fewer actions, then copy, longer first action, lower start.
+
+    With m source and n proposed bytes, O(m*n + n*n + m + n) time and
+    O(m+n+1) auxiliary space (bounded integers). There are at most m prefix
+    updates and 2*n suffix keys examined per cursor. No target reference is
+    used, and no assumption of ordered or complete source coverage is made.
+    """
+    _payload(source)
+    _payload(proposed)
+    m, n = len(source), len(proposed)
+    positions = [[] for _ in range(256)]
+    for start, value in enumerate(source):
+        positions[value].append(start)
+    matched = [0] * (m + 1)
+    seen = [-1] * (m + 1)
+    # The extra j in literals[j] accounts for width j-p after subtracting p.
+    copies = [None] * n + [(0, 0, -n)]
+    literals = [None] * n + [(n, 0, -n)]
+    choices = [None] * n
+    for pos in range(n - 1, -1, -1):
+        digits = len(str(pos))
+        best = min((cost + 3 + digits - pos, count, 1, neg_stop, 0)
+                   for cost, count, neg_stop in _options(literals, pos, 1, n - pos))
+        covered = 0
+        # Ascending offsets leave start+1 untouched until after this update.
+        # A stale cell denotes a mismatch on the next proposed byte.
+        for start in positions[proposed[pos]]:
+            width = 1 + (matched[start + 1] if seen[start + 1] == pos + 1 else 0)
+            matched[start], seen[start] = width, pos
+            if width <= covered:
+                continue
+            overhead = 4 + digits + len(str(start))
+            for cost, count, neg_stop in _options(copies, pos, covered + 1, width):
+                best = min(best, (cost + overhead, count, 0, neg_stop, start))
+            covered = width
+        cost, count, kind, neg_stop, start = best
+        copies[pos] = cost, count, -pos
+        literals[pos] = cost + pos, count, -pos
+        choices[pos] = kind, -neg_stop, start
+
+    result = []
+    pos = 0
+    while pos < n:
+        kind, stop, start = choices[pos]
+        if kind == 0:
+            result.append(Copy(start, stop - pos, pos))
+        else:
+            result.append(Literal(pos, proposed[pos:stop]))
+        pos = stop
+    return tuple(result)
+
+
+def encode_cycle(source, proposed, forward_end, predict_reverse):
+    """Call predict_reverse(actual_mid) once for (predicted_wording, reverse_end).
+
+    Both predictions may be wrong or unfinished. Preserve them verbatim.
+    Each leg can be minimized independently because the forward bytes are fixed.
+    """
+    _end(forward_end)
+    forward = factor(source, proposed)
+    mid = render(source, forward)
+    _check_codec(mid == proposed, "forward factorization changed prediction")
+    wording, reverse_end = predict_reverse(mid)
+    _end(reverse_end)
+    backward = factor(mid, wording)
+    tape = Tape(forward, backward, forward_end, reverse_end)
+    data = serialize(tape)
+    _check_codec(decode_pair(source, data) == Output(proposed, wording, forward_end, reverse_end),
+           "tape changed predictions")
+    return data
+
+
+def encode_pair(source, proposed, wording, forward_end, reverse_end):
+    """Package two existing model predictions, using proposed as the copy source on return.
+
+    This cannot establish which input an external predictor previously saw.
+    Use encode_cycle to pass the actual rendered intermediate to the predictor.
+    """
+    return encode_cycle(source, proposed, forward_end, lambda mid: (wording, reverse_end))
+
+"""In-memory transport and independent checks for InspectCopyCycle.lean.
+
+No runner or file selection. Callers supply the canonical ordered (wording,
+wire) byte pairs. Only positive_panel uses reference answers as submissions,
+solely for deterministic controls. GPU predictions must come from the actual
+cycle and can be bound separately at verification. Callers should retain
+the exact input panel with the run receipt. Two distinct tapes with identical
+execution and footprint have indistinguishable TSV rows. These checks concern
+exact bytes and completion flags, with no proof or legal status inferred.
+"""
+import struct
+INTERVALS = 251
+CAP = 1280
+HEADER = struct.Struct("<HHI")
+MAX_TAPE = 65535
+REFUSAL_LABELS = (
+    "row order", "row order", "row order", "row order",
+    "wire", "wire", "wire", "action count", "payload length",
+    "geometry", "geometry", "tape length", "tape length", "trailing bytes",
+)
+
+
+class Metrics(NamedTuple):
+    nf: int
+    nr: int
+    fe: int
+    re: int
+    forward: int
+    reverse: int
+    both: int
+    footprint: int
+
+
+class Row(NamedTuple):
+    checkpoint: int
+    interval: int
+    proposed: bytes
+    wording: bytes
+    forward_end: bool
+    reverse_end: bool
+    forward: int
+    reverse: int
+    both: int
+    footprint: int
+
+    @property
+    def metrics(self):
+        return Metrics(len(self.proposed), len(self.wording), int(self.forward_end),
+                       int(self.reverse_end), self.forward, self.reverse, self.both, self.footprint)
+
+    @property
+    def prediction(self):
+        return self.proposed, self.wording, self.forward_end, self.reverse_end
+
+
+class Checkpoint(NamedTuple):
+    checkpoint: int
+    rows: tuple
+    totals: Metrics
+
+
+def _check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def _count(n):
+    _check(type(n) is int and 1 <= n <= 3, "checkpoint count")
+
+
+def _series(items, n, name):
+    _check(type(items) in (list, tuple) and len(items) == n, name)
+
+
+def _checkpoints(groups):
+    _check(type(groups) in (list, tuple), "checkpoints")
+    _count(len(groups))
+    for items in groups:
+        _series(items, INTERVALS, "interval count")
+
+
+def _source(data):
+    _check(type(data) is bytes and 0 < len(data) <= CAP, "reference size")
+    data.decode("utf-8", errors="strict")
+
+
+def _references(refs):
+    _series(refs, INTERVALS, "reference order")
+    for pair in refs:
+        _series(pair, 2, "reference pair")
+        _source(pair[0])
+        _source(pair[1])
+
+
+def _prediction(item):
+    _check(isinstance(item, (tuple, list)) and len(item) == 4, "prediction tuple")
+    p, w, f, r = item
+    _check(type(p) is bytes and type(w) is bytes and len(p) <= CAP and len(w) <= CAP,
+           "prediction bytes")
+    _check(type(f) is bool and type(r) is bool, "prediction EOS")
+    return p, w, f, r
+
+
+def _frame(k, i, tape):
+    _check(type(tape) is bytes and 2 <= len(tape) <= MAX_TAPE, "tape length")
+    return HEADER.pack(k, i, len(tape)) + tape
+
+
+def _replay(source, raw):
+    tape = deserialize(raw)
+    _check(serialize(tape) == raw, "wire")
+    actual = execute(source, tape)
+    _check(actual is not None, "geometry")
+    return actual
+
+
+def pack_panel(refs, checkpoints):
+    """Pack 1..3 arrays of 251 exact serialized tapes in canonical interval order."""
+    _references(refs)
+    _checkpoints(checkpoints)
+    data = bytearray()
+    for k, group in enumerate(checkpoints, 1):
+        for i, raw in enumerate(group, 1):
+            frame = _frame(k, i, raw)
+            _replay(refs[i-1][0], raw)
+            data.extend(frame)
+    return bytes(data)
+
+
+def prediction_panel(sources, predictions):
+    """Factor existing model outputs. Input sources contain wording only.
+
+    Each prediction is (proposed, returned, forward_end, reverse_end).
+    The returned bytes must be the observed reverse prediction. This function
+    preserves them exactly and cannot establish external model provenance.
+    """
+    _series(sources, INTERVALS, "source order")
+    for source in sources:
+        _source(source)
+    _checkpoints(predictions)
+    data = bytearray()
+    for k, group in enumerate(predictions, 1):
+        for i, item in enumerate(group, 1):
+            tape = encode_pair(sources[i-1], *_prediction(item))
+            data.extend(_frame(k, i, tape))
+    return bytes(data)
+
+
+def _totals(rows):
+    return Metrics(*(sum(column) for column in zip(*(row.metrics for row in rows))))
+
+
+def read_panel(refs, count, panel):
+    """Replay every original tape and calculate expected judgments from raw bytes."""
+    _references(refs)
+    _count(count)
+    length = count * INTERVALS
+    _check(type(panel) is bytes and length * 10 <= len(panel) <= length * (8 + MAX_TAPE),
+           "size")
+    pos = 0
+    result = []
+    for k in range(1, count+1):
+        rows = []
+        for i, (source, target) in enumerate(refs, 1):
+            _check(pos + HEADER.size <= len(panel), "short header")
+            index, ordinal, size = HEADER.unpack_from(panel, pos)
+            pos += HEADER.size
+            _check((index, ordinal) == (k, i), "row order")
+            _check(2 <= size <= MAX_TAPE and pos + size <= len(panel), "tape length")
+            p, w, fe, re = _replay(source, panel[pos:pos+size])
+            pos += size
+            f, r = int(fe and p == target), int(re and w == source)
+            rows.append(Row(k, i, p, w, fe, re, f, r, f*r, size))
+        result.append(Checkpoint(k, tuple(rows), _totals(rows)))
+    _check(pos == len(panel), "trailing bytes")
+    return tuple(result)
+
+
+def _number(field):
+    # Largest possible total is 251 * 65535, which takes eight digits.
+    _check(0 < len(field) <= 8 and field.isdigit() and
+           (len(field) == 1 or field[0] != 48), "TSV numeral")
+    return int(field)
+
+
+def _octets(field, size):
+    _check(size <= CAP and len(field) == 2*size, "TSV hex length")
+    data = bytes.fromhex(field.decode("ascii"))
+    _check(data.hex().encode("ascii") == field, "TSV lowercase hex")
+    return data
+
+
+def parse_tsv(count, tsv):
+    """Parse canonical ASCII TSV independently of the submitted panel and """
+    _count(count)
+    lines_expected = count * (INTERVALS + 1)
+    _check(type(tsv) is bytes and len(tsv) <= lines_expected * (4*CAP + 100) and
+           tsv.endswith(b"\n") and tsv.count(b"\n") == lines_expected, "TSV lines")
+    lines = iter(tsv[:-1].split(b"\n"))
+    result = []
+    for k in range(1, count+1):
+        rows = []
+        for offset in range(INTERVALS+1):
+            i = (offset + 1) % (INTERVALS + 1)
+            fields = next(lines).split(b"\t", 12)
+            _check(len(fields) == 12, "TSV field count")
+            index, ordinal, *values = map(_number, fields[:10])
+            _check((index, ordinal) == (k, i), "TSV order")
+            m = Metrics(*values)
+            if i == 0:
+                _check(fields[10:] == [b"-", b"-"] and _totals(rows) == m, "TSV totals")
+                result.append(Checkpoint(k, tuple(rows), m))
+                continue
+            _check(m.fe <= 1 and m.re <= 1 and m.forward <= m.fe and m.reverse <= m.re and
+                   m.both == m.forward * m.reverse and 2 <= m.footprint <= MAX_TAPE,
+                   "TSV metrics")
+            p, w = _octets(fields[10], m.nf), _octets(fields[11], m.nr)
+            rows.append(Row(k, i, p, w, bool(m.fe), bool(m.re), m.forward, m.reverse,
+                            m.both, m.footprint))
+    return tuple(result)
+
+
+def verify_panel(refs, count, panel, tsv, *, predictions=None):
+    """Bind the entire observed TSV to tape replay, optionally to model outputs too."""
+    expected = read_panel(refs, count, panel)
+    observed = parse_tsv(count, tsv)
+    if predictions is not None:
+        _checkpoints(predictions)
+        _check(len(predictions) == count, "prediction count")
+    for want, got in zip(expected, observed):
+        for actual, row in zip(want.rows, got.rows):
+            where = f"{row.checkpoint}/{row.interval}"
+            _check(actual == row, "replay differs at " + where)
+            if predictions is not None:
+                item = predictions[row.checkpoint-1][row.interval-1]
+                _check(row.prediction == _prediction(item), "prediction differs at " + where)
+        _check(want.totals == got.totals, "replay totals")
+    return observed
+
+
+def _identity(source):
+    copy = (Copy(0, len(source), 0),)
+    return serialize(Tape(copy, copy, True, True))
+
+
+def _control(k, i, source, wire):
+    literal = lambda data: (Literal(0, data),)
+    if k == 1:
+        # Deliberate reference-answer control only. Exercise both judgments.
+        tape = Tape(literal(wire), literal(source), True, True)
+    elif k == 2:
+        case = (i - 1) % 8
+        if case == 0:
+            return _identity(source)
+        if case in (1, 2, 3):
+            tape = Tape(literal(wire), literal(source), case == 2, case == 1)
+        elif case == 4:
+            tape = Tape((), (), True, True)
+        elif case == 5:
+            marker = b"\xff\x00\x01CL:\t\n"
+            tape = Tape(literal(marker), (Copy(0, len(marker), 0),), True, True)
+        elif case == 6:
+            tape = Tape(literal(b"\xff"), literal(source), True, True)
+        else:
+            tape = Tape(literal(wire), literal(b"\xff"), True, True)
+    elif i == 1:
+        # Both legal maxima at once on a single synthetic stress interval.
+        copies = tuple(Copy(0, 1, dest) for dest in range(CAP))
+        tape = Tape(copies, copies, True, True)
+    elif i == 2:
+        data = bytes(range(256))*5
+        tape = Tape(literal(data), (Copy(0, CAP, 0),), False, False)
+    elif len(source) == 1:
+        return _identity(source)
+    else:
+        n = len(source)
+        tape = Tape((Copy(1, n-1, 0), Copy(0, 1, n-1)),
+                          (Copy(n-1, 1, 0), Copy(0, n-1, 1)), True, True)
+    return serialize(tape)
+
+
+def positive_panel(refs, count=2):
+    """Deterministic transport controls only, never model results.
+
+    Checkpoint 1 submits the local answers literally. Checkpoint 2 mixes
+    identities, missing EOS, empty outputs, arbitrary octets and one-sided
+    matches. Optional checkpoint 3 stresses caps and undoes byte rotations.
+    """
+    _references(refs)
+    _count(count)
+    groups = [[_control(k, i, source, wire) for i, (source, wire) in enumerate(refs, 1)]
+              for k in range(1, count+1)]
+    return pack_panel(refs, groups)
+
+
+def negative_controls(refs):
+    """Return 14 insertion-ordered filename -> bytes entries for --refusals.
+
+    Each starts with the same cheap N=2 identity cycle. Only the indicated
+    observation changes, with no expected output passed to the Lean checker.
+    """
+    _references(refs)
+    identity = [_identity(source) for source, _ in refs]
+    original = pack_panel(refs, [identity, identity])
+    first = HEADER.size + len(identity[0])
+    second = first + HEADER.size + len(identity[1])
+    boundary = len(original) // 2
+    tail = original[first:]
+
+    def first_tape(raw):
+        return _frame(1, 1, raw) + tail
+
+    def size(n):
+        return HEADER.pack(1, 1, n) + original[HEADER.size:]
+
+    return {
+        "01-swapped.bin": original[first:second] + original[:first] + original[second:],
+        "02-duplicate.bin": original[:first] + _frame(1, 1, identity[1]) + original[second:],
+        "03-checkpoint-range.bin": _frame(3, 1, identity[0]) + tail,
+        "04-checkpoint-repeated.bin": original[:boundary] + original[:first] + original[boundary+first:],
+        "05-leading-zero.bin": first_tape(b"C00:1:0:\x01\x01"),
+        "06-invalid-eos.bin": first_tape(b"\x02\x01"),
+        "07-extra-in-tape.bin": first_tape(b"\x01\x01\x00"),
+        "08-action-count.bin": first_tape(b"L0:0:"*(CAP+1) + b"\x01\x01"),
+        "09-payload-length.bin": first_tape(b"C0:1281:0:\x01\x01"),
+        "10-zero-width.bin": first_tape(b"C0:0:0:\x01\x01"),
+        "11-empty-intermediate.bin": first_tape(b"\x01C0:1:0:\x01"),
+        "12-short-tape.bin": size(1),
+        "13-long-tape.bin": size(65536),
+        "14-trailing-byte.bin": original + b"\x00",
+    }
+
+
+def verify_refusals(stdout):
+    """Require exactly the labels produced by the fixed N=2 refusal mode."""
+    expected = ("\n".join(REFUSAL_LABELS) + "\n").encode("ascii")
+    _check(type(stdout) is bytes and stdout == expected, "refusal labels")
+    return len(REFUSAL_LABELS)
+
+def _worker(doc,key,scope):
+    body=doc["results/"+key+".json.gz"]
+    receipt=scope["jobs"][key]
+    result=decode(body)
+    _require(receipt["body"]==digest(body) and receipt["job"]==result["job"],"registered report")
+    equal([receipt[k] for k in ("exit","released","source_unchanged","success","gpu")],
+          [0,True,True,True,key in ("train","words","wire")],"owner closure")
+    _require(result["network_guard"]["socket_denial_verified"] is True,"offline")
+    _require(all(result[k] is False for k in ("legal_authority","proof_authority","formalized",
+        "semantic_acceptance","admitted","heldout_source","reserve_scored")),"claim scope")
+    _require(result["training_execution"] is (key=="train"),"training role")
+    _require(result["model_execution"] is (key in ("train","words","wire","numeric")),"model role")
+    return result
+
+
+def _observe(doc,job,call,record,cmd,output,inputs,products):
+    obs=decode(doc["observations/"+job+"-"+call+".json.gz"])
+    equal(obs["command"],["lean","-j1",*cmd],"native arguments")
+    _require(obs["termination_reason"]=="completed" and obs["runtime"]=="native" and
+             obs["stdout"]==output and obs["stderr"]==obs["error"]=="","native outcome")
+    equal(obs["returncode"],0,"return code")
+    _require(obs["workspace_cleaned"] is True and all(obs[k] is False for k in
+        ("cancelled","timed_out","unavailable","resource_exhausted","workspace_limit_exceeded","output_truncated")),
+        "finished controls")
+    life=obs["native_lifecycle"]
+    _require(life["cleanup_confirmed"] is life["leader_reaped"] is life["workspace"]["removed"] is True,
+             "cleanup")
+    equal(life["readers"],dict(joined=2,started=2),"streams")
+    for key in ("remaining_group_members","remaining_tracked_descendants","observation_errors"):
+        equal(life[key],[],"no live children")
+    equal(record,dict(checked=call,cleanup=True,exit=0,receipt=obs["receipt"],stdout=digest(output.encode()),
+         inputs=inputs,products=products),"compiler record")
+
+
+def _checked_positions(frames,num):
+    # Count equal prefixes only up to the first disagreement. Replay of later
+    # choices is conditioned on GPU history even when the free CPU run differs.
+    wrong={}
+    key=(-1,-1)
+    for i,j,other,observed,gap in num["differences"]:
+        require(all(type(x)is int for x in (i,j,other,observed)) and
+                0<=i<len(frames) and 0<=j<len(frames[i]) and key<(i,j) and
+                0<=other<=256 and other!=observed and frames[i][j][0]==observed,
+                "typed differing choice")
+        require(type(gap)is float and math.isfinite(gap) and gap>=0,"finite local margin")
+        key=i,j
+        wrong.setdefault(i,(j,other,observed))
+    equal([q[0] for q in num["first"]],list(wrong),"first disagreement rows")
+    count=sum(map(len,frames));same=count
+    for i,j,other,observed,cpu,gpu,gap in num["first"]:
+        equal([j,other,observed],list(wrong[i]),"exact first difference")
+        require(type(gpu)is type(cpu)is int and gpu==len(frames[i]) and j<cpu<=1280 and
+                type(gap)is float and math.isfinite(gap)and gap>=0,"free-run metrics")
+        count+=cpu-gpu
+        same-=gpu-j
+    equal(num["free"]["positions"],count,"free CPU positions")
+    return same
+
+
+def _teacher(panel,split,witness):
+    rows=split["rows"]
+    marks=panel["teacher"]
+    for side,info in zip((0,1),marks,strict=True):
+        seq=info["exact"]
+        require(len(seq)==len(rows)and all(type(v)is bool for v in seq),"exact row booleans")
+        n=sum(len(x[1-side])+1 for x in rows)
+        equal([info["expected_positions"],info["diagnostics"]["positions"],info["matched"]],[n,n,sum(seq)],"teacher denominator")
+        require(type(info["byte_errors"])is int and len(rows)-sum(seq)<=info["byte_errors"]<=n,"teacher errors")
+        for k in ("nll_sum","byte_nll"):
+            require(type(info[k])is float and math.isfinite(info[k]) and info[k]>=0,"finite loss")
+        require(math.isclose(info["byte_nll"],info["nll_sum"]/n,rel_tol=1e-14,abs_tol=1e-15),"teacher mean")
+    current={k:[m[k]for m in marks] for k in ("expected_positions","matched","byte_errors","byte_nll")}
+    current["full_prefix_both"]=sum(x and y for x,y in zip(marks[0]["exact"],marks[1]["exact"],strict=True))
+    equal(current,panel["summary"],"teacher summary")
+    if witness is None:
+        equal(panel["comparison"],None,"unscored training comparison")
+        return 0.0
+    for k in ("expected_positions","matched","byte_errors","full_prefix_both"):
+        equal(witness[k],current[k],"teacher counts")
+    gold=witness["byte_nll"]
+    require(all(type(x)is float and math.isfinite(x)and x>=0 for x in gold),"finite GPU loss")
+    delta=[abs(x-y)for x,y in zip(gold,current["byte_nll"],strict=True)]
+    equal(panel["comparison"],dict(abs_loss_gap=delta,equal={k:True for k in current if k!="byte_nll"}),"measured loss differences")
+    return max(delta)
+
+
+def _sides(doc,panels,weights,states):
+    values={}
+    slots={}
+    for side,tag in enumerate(("words","wire")):
+        sig=states[tag]
+        plan=doc[tag+"/plan.json"]
+        p=decode(plan)
+        sources=doc[tag+"/sources.json.gz"]
+        _require(digest(plan)==sig["plan"] and p["side"]==sig["side"]==side and
+                 p["code"]==digest(doc[tag+"/decoder.py.txt"]) and p["inputs"]==sig["source_only"]==digest(sources)
+                 and p["fitted"]==sig["fitted"]==SCOPE["jobs"]["train"]["report"],"directional execution")
+        _require(p["train"] is p["authority"] is sig["weights_modified"] is False and
+                 sig["owner_closed"] is True,"fixed directions")
+        equal([p["side"],sig["side"],p["source"],p["training"],p["training_code"],sig["head"]],
+              [side,side,states["train"]["head"],states["train"]["plan"],digest(doc["fit/experiment.py.txt"]),
+               states["train"]["head"]],"directional source")
+        equal(p["files"],weights,"each saved model")
+        pool=[[r[side].encode() for r in panels[k]["rows"]]for k in ("fit","internal")]
+        union=sorted(set(pool[0]+pool[1]),key=lambda b:(digest(b),b))
+        equal([len(union),p["count"]],[(247,250)[side]]*2,"input count")
+        _require(not set(pool[0]).intersection(pool[1]) and encode([u.decode()for u in union])==sources,
+                 "source-only roster")
+        slots[side]={row:j for j,row in enumerate(union)}
+        for name,rec,w in zip(SCOPE["checkpoints"],sig["programs"],weights,strict=True):
+            equal([rec["path"],rec["source"],rec["weights"]],[name,w["sha256"],w["weights"]],"checkpoint assignment")
+            modes=["trained","disabled"]if "-pointer" in name and name.endswith("-2048.safetensors")else ["trained"]
+            for mode,trial in zip(modes,rec["trials"],strict=True):
+                enabled="-pointer" in name and mode=="trained"
+                equal([trial["mode"],trial["use_copy"]],[mode,enabled],"intervention")
+                n=name.removesuffix(".safetensors")+"-"+mode
+                incoming=union
+                obs=states["numeric"]["results"][name]["trials"][mode]["observations"][side]
+                equal(sorted(obs),["cycle","direct"],"actual legs")
+                for kind in ("direct","cycle"):
+                    label=n+"-"+kind+".bin"
+                    blob=doc[tag+"/"+label+".gz"]
+                    frames,incoming,counts=consume(blob,incoming,enabled)
+                    equal(trial[kind],dict(**counts,bytes=len(blob),path=label,sha256=digest(blob)),"beam accounting")
+                    num=obs[kind]
+                    equal(num["pointer"],counts,"pointer observation")
+                    prefix=_checked_positions(frames,num)
+                    equal([num["streams"],num["positions"],num["prefix_positions"],num["trial_sha256"]],
+                          [len(union),counts["tokens"],prefix,digest(blob)],"numeric positions")
+                    values[n,side,kind]=[bytes([b for b,_ in row if b!=256])for row in frames],[
+                        [b for b,_ in row]for row in frames]
+    return values,slots
+
+
+def _weights(states,doc):
+    training=states["train"]
+    p=decode(doc["fit/plan.json"])
+    _require(digest(doc["fit/plan.json"])==training["plan"] and p["code"]==digest(doc["fit/experiment.py.txt"])
+             and p["panel"]==training["panel"]==digest(doc["source/fit.json.gz"])
+             and p["proof_index"]==SCOPE["proof_index"] and training["proof"]==digest(doc["source/gate.json"]),"fit pins")
+    equal([training["optimizer_updates"],training["reward_updates"],p["parameters"],p["hidden"],
+           p["seeds"],p["arms"],p["withheld"]],[24576,12288,174744,192,[1729,2718,3141],
+           ["literal","pointer","literalrl","pointerrl"],[16,17,73,74,75,76,89,197]],"experiment")
+    equal(training["probes"],dict(masked=56,decisive=2639,gradients=14,eos_reject=True),"training probes")
+    _require(training["owner_closed"] is True and training["development_used_for_gradients"] is False,"no development gradients")
+    weights=[]
+    for seed,group in zip(p["seeds"],training["programs"],strict=True):
+        for arm,row in zip(p["arms"],group,strict=True):
+            equal([row["arm"],row["seed"]],[arm,seed],"origin")
+            for step,saved in zip((512,2048),row["checkpoints"],strict=True):
+                name=f"seed{seed}-{arm}-{step}.safetensors"
+                _require(saved["path"]==name and saved["optimizer"] is True and
+                         saved["weights"]==row["history"][p["observations"].index(step)]["identity"],"frozen state")
+                equal([saved["step"],row["history"][p["observations"].index(step)]["step"]],[step]*2,"exact save point")
+                weights.append(dict(saved,arm=arm,seed=seed))
+    equal([w["path"] for w in weights],SCOPE["checkpoints"],"timeline")
+    return weights
+
+def _pair(values,slots,tag,row,side):
+    j=slots[side][row[side]]
+    return tuple(values[tag,side,k][1][j]for k in ("direct","cycle"))
+
+
+def _check_numeric(states,book,slots,values,scope):
+    num=states["numeric"]
+    _require(num["fit"]==SCOPE["jobs"]["train"]["report"] and num["precision"]=="float64"
+            and num["separate_policy"] is True and num["trained_weights_modified"] is False,"CPU scope")
+    equal(num["directional"],[scope["jobs"][k]["report"]for k in ("words","wire")],"directions")
+    equal(num["teacher_positions"],30*sum(len(x)+1 for b in book.values()for row in b["rows"]for x in row),"teacher coverage")
+    result={}
+    changed=[]
+    max_delta=0.0
+    equal(sorted(num["results"]),sorted(SCOPE["checkpoints"]),"model set")
+    history={f'seed{x["seed"]}-{x["arm"]}-{step}.safetensors':step_record
+             for batch in states["train"]["programs"]for x in batch for step_record in x["history"]
+             if (step:=step_record["step"])in (512,2048)}
+    for name in SCOPE["checkpoints"]:
+        item=num["results"][name]
+        modes=["disabled","trained"]if "-pointer"in name and name.endswith("-2048.safetensors")else ["trained"]
+        equal(sorted(item["trials"]),modes,"required modes")
+        for mode,trial in item["trials"].items():
+            equal([trial["use_copy"],len(trial["observations"]),sorted(trial["panels"])],
+                  ["-pointer"in name and mode=="trained",2,["fit","internal"]],"mode coverage")
+            tag=name.removesuffix(".safetensors")+"-"+mode
+            out={}
+            for side,legs in enumerate(trial["observations"]):
+                for k,status in legs.items():
+                    equal(status["attribution_differences"],[],"no attribution disagreements on equal choices")
+                    equal(status["replay"]["positions"],status["positions"],"prefix positions")
+                    if status["differences"] or status["first"]:
+                        changed.append([tag,side,k,len(status["differences"]),len(status["first"])])
+            for role,split in book.items():
+                policies={k:dict(v,paths=bytes.fromhex(v["paths"])) for k,v in item["decisions"][role].items()}
+                direct=[];cycle=[]
+                for side in (0,1):
+                    pairs=[_pair(values,slots,tag,r,side)for r in split["rows"]]
+                    direct.append([x[0]for x in pairs])
+                    cycle.append([x[1]for x in pairs])
+                priced=pointer_prices(split,direct,cycle,policies)
+                equal(priced,trial["panels"][role]["prices"],"ordered byte, mask, proof and cache pricing")
+                measured=_teacher(trial["panels"][role],split,history[name]if role=="fit" and mode=="trained"else None)
+                if role=="fit"and mode=="trained":
+                    compared=trial["panels"][role]["comparison"]
+                    equal(compared["equal"],dict(byte_errors=True,expected_positions=True,full_prefix_both=True,matched=True),"teacher agreement")
+                    max_delta=max(max_delta,measured)
+                out[role]=priced
+            _require(tag not in result,"duplicate trial")
+            result[tag]=out
+    known=[["seed3141-literalrl-512-trained",1,"cycle",1,1]]
+    if scope["round"]=="v5": known.insert(0,["seed2718-pointerrl-512-trained",1,"cycle",1,1])
+    equal(changed,known,"retain CPU mismatches")
+    _require(len(result)==30 and max_delta<3e-8,"CPU report bounds")
+    return result,max_delta
+
+
+
+
+"""A two-file transport for an already verified, indexed artifact directory.
+
+The unchanged index is the semantic manifest. The independent ZIP pin fixes a
+canonical representation, including the duplicate index, and all original bytes.
+Unpacking never imports code, deserializes a model or runs a member.
+"""
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import zipfile
+
+MIB = 1 << 20
+MAX_INDEX = 2 * MIB
+MAX_MEMBER = 64 * MIB
+MAX_TOTAL = 128 * MIB
+MAX_PAYLOAD = 132 * MIB
+MAX_FILES = 4096
+INDEX = "index.json"
+BODY = "payload.zip"
+GUIDE = "USAGE.md"
+VERIFY = "verify.py.txt"
+FIELDS = {"path","bytes","sha256","stored_bytes","stored_sha256"}
+
+def _zip_check(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+def bundle_hash(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+def _fields(entries):
+    obj = dict(entries)
+    _zip_check(len(entries)==len(obj),"duplicate key")
+    return obj
+
+def _finite(text):
+    raise ValueError("invalid JSON number")
+
+def _name(k):
+    _zip_check(type(k) is str and 1<=len(k)<=255 and ".." not in k and
+          all(re.fullmatch("[A-Za-z0-9][A-Za-z0-9._-]*",x) for x in k.split("/")),"member path")
+
+def _layout(index):
+    _zip_check(type(index) is bytes and 1<=len(index)<=MAX_INDEX,"index size")
+    try:
+        doc=json.loads(index.decode("utf-8"),object_pairs_hook=_fields,parse_constant=_finite)
+        json.dumps(doc,allow_nan=False,ensure_ascii=False).encode("utf-8")
+    except (RecursionError,ValueError,UnicodeError,OverflowError) as ex:
+        raise ValueError("invalid index") from ex
+    _zip_check(type(doc) is dict and type(doc.get("files")) is dict and GUIDE not in doc["files"]
+          and INDEX not in doc["files"] and VERIFY in doc["files"] and "documentation" in doc,
+          "index role")
+    records=doc["files"]|{GUIDE:doc["documentation"]}
+    _zip_check(len(records)+1<=MAX_FILES,"file count")
+    stored=plain=len(index)
+    for k,r in records.items():
+        _name(k)
+        _zip_check(type(r) is dict and set(r)==FIELDS and r["path"]==k,"descriptor")
+        for fld in ("bytes","stored_bytes"):
+            _zip_check(type(r[fld]) is int and 0<=r[fld]<=MAX_MEMBER,"member size")
+        for fld in ("sha256","stored_sha256"):
+            _zip_check(type(r[fld]) is str and re.fullmatch("[a-f0-9]{64}",r[fld]),"member digest")
+        stored+=r["stored_bytes"]
+        plain+=r["bytes"]
+    _zip_check(stored<=MAX_TOTAL and plain<=MAX_TOTAL,"total size")
+    seen=set()
+    for k in sorted((*records,INDEX),key=str.casefold):
+        name=k.casefold()
+        _zip_check(name not in seen,"conflicting name")
+        seen.add(name)
+        _zip_check(not any(name[:i] in seen for i,x in enumerate(name) if x=="/"),"prefix collision")
+    return records
+
+def _content(index,files):
+    records=_layout(index)
+    _zip_check(type(files) is dict and set(files)==set(records)|{INDEX} and files[INDEX]==index,"inventory")
+    for key,r in records.items():
+        b=files[key]
+        _zip_check(type(b) is bytes and len(b)==r["stored_bytes"] and bundle_hash(b)==r["stored_sha256"],"stored bytes "+key)
+        if key.endswith(".gz"):
+            import zlib
+            try:
+                with gzip.GzipFile(fileobj=io.BytesIO(b)) as src:
+                    b=src.read(r["bytes"]+1)
+            except (OSError,EOFError,zlib.error) as ex:
+                raise ValueError("compressed member "+key) from ex
+        _zip_check(len(b)==r["bytes"] and bundle_hash(b)==r["sha256"],"member content "+key)
+
+def _bundle_pack(files):
+    """Return a deterministic, non-recursively compressed, ordinary ZIP."""
+    _zip_check(type(files) is dict and INDEX in files,"input members")
+    _content(files[INDEX],files)
+    buffer=io.BytesIO()
+    with zipfile.ZipFile(buffer,"w",compression=zipfile.ZIP_STORED,allowZip64=False) as z:
+        for name in sorted(files):
+            info=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
+            info.create_system=3
+            info.external_attr=(stat.S_IFREG|0o600)<<16
+            z.writestr(info,files[name])
+    data=buffer.getvalue()
+    _zip_check(len(data)<=MAX_PAYLOAD,"ZIP size")
+    return data
+
+def _open_bundle(index_bytes,zip_bytes,*,index_sha256,payload_sha256):
+    """Return all original stored files after independent physical and logical checks."""
+    _zip_check(type(index_bytes) is bytes and len(index_bytes)<=MAX_INDEX and type(index_sha256) is str
+          and bundle_hash(index_bytes)==index_sha256,"index identity")
+    _zip_check(type(zip_bytes) is bytes and len(zip_bytes)<=MAX_PAYLOAD and type(payload_sha256) is str
+          and bundle_hash(zip_bytes)==payload_sha256,"archive identity")
+    records=_layout(index_bytes)
+    sizes={k:r["stored_bytes"]for k,r in records.items()}|{INDEX:len(index_bytes)}
+    # The writer emits only the short records used below, without comments,
+    # extras, data descriptors or ZIP64. Check shape before opening the ZIP.
+    import struct
+    expected=sum(size+76+2*len(k)for k,size in sizes.items())+22
+    _zip_check(len(zip_bytes)==expected,"ZIP framing")
+    count=len(sizes)
+    directory=sum(46+len(k) for k in sizes)
+    end=struct.pack("<4s4H2IH",b"PK\x05\x06",0,0,count,count,directory,expected-directory-22,0)
+    _zip_check(zip_bytes.endswith(end),"directory framing")
+    files={}
+    try:
+        with zipfile.ZipFile(io.BytesIO(zip_bytes),"r",allowZip64=False) as z:
+            _zip_check(z.namelist()==sorted(sizes),"member order")
+            for info in z.infolist():
+                k=info.filename
+                _zip_check(info.orig_filename==k and not info.is_dir() and
+                      info.file_size==info.compress_size==sizes[k] and
+                      info.compress_type==zipfile.ZIP_STORED and info.flag_bits==0 and
+                      info.external_attr==(stat.S_IFREG|0o600)<<16 and info.extra==info.comment==b"",
+                      "unexpected member")
+                with z.open(info) as stream:
+                    files[k]=stream.read(sizes[k]+1)
+                _zip_check(len(files[k])==sizes[k],"member size mismatch")
+    except (OSError,EOFError,zipfile.BadZipFile,RuntimeError,struct.error,UnicodeError) as ex:
+        raise ValueError("invalid archive") from ex
+    _zip_check(files[INDEX]==index_bytes,"index copy")
+    _zip_check(_bundle_pack(files)==zip_bytes,"noncanonical ZIP")
+    return files
+
+def _raw(path,limit):
+    _zip_check(path.is_file() and path.resolve(strict=True)==path,"regular input required")
+    with path.open("rb")as source:
+        before=os.fstat(source.fileno())
+        _zip_check(before.st_size<=limit,"file bound")
+        b=source.read(limit+1)
+        after=os.fstat(source.fileno())
+    facts=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+    _zip_check(facts(before)==facts(after)==facts(path.lstat())and len(b)==before.st_size,"changed input")
+    return b
+
+
+
+"""V5 generated-prefix grammar. No corpus, vocabulary fitting, IO or model.
+
+initial() starts a 1280-token budget including EOS. initial(None) is unbounded.
+choices(s) returns sorted next tokens, and advance(s, b) returns a new state.
+Only closed(s) means an EOS was actually consumed. accepted(raw) checks an
+unframed byte string. For model submissions use accepted_tokens(tokens).
+The optional forbid_top_body intersects the Python rule with the additional
+bare-top exclusion in ProvisionTape.ruleFields. No legal judgment is made.
+"""
+from collections import namedtuple as _grammar_tuple
+
+_G_EOS = 256
+_G_DIGITS = tuple(range(48, 58))
+_G_ID = _G_DIGITS + tuple(range(65, 91)) + tuple(range(97, 123))
+_G_COLON_ID = tuple(sorted(_G_ID + (58,)))
+_G_ONE = tuple(bytes([i]) for i in range(128))
+_G_POSITIONS = (b"right", b"liberty", b"power", b"immunity", b"supererogation")
+_G_MODES = ((b"purpose", b"construction", b"status", b"duty", b"bar", b"permit")
+            + _G_POSITIONS + tuple(b"no:" + name for name in _G_POSITIONS))
+_G_CMP = (b"ge", b"le", b"lt", b"eq", b"gt")
+
+
+def _grammar_trie(words, stop):
+    edges, need = {}, {}
+    for word in words:
+        for i in range(len(word)+1):
+            key = word[:i]
+            edges.setdefault(key, set()).add(stop if i == len(word) else word[i])
+            need[key] = min(need.get(key, len(word)), len(word)-i)
+    return {key: (tuple(sorted(values)), need[key]) for key, values in edges.items()}
+
+
+_G_MODE_TRIE = _grammar_trie(_G_MODES, 9)
+_G_CMP_TRIE = _grammar_trie(_G_CMP, 58)
+# Field 0 bearer, 1 condition, 2 mode, 3 body, 4 closed. Depth includes a
+# pending atom. A separator commits it. Only the current atom and at most
+# five distinct probes of this expression are kept, never previous lines.
+_GrammarState = _grammar_tuple("_GrammarState",
+    "field phase depth probes word anchor index remaining forbid_top_body")
+
+
+class GrammarRefusal(ValueError):
+    """An illegal prefix, out-of-domain byte, closed stream or exhausted budget."""
+
+
+def initial(limit=1280, *, forbid_top_body=False):
+    if type(forbid_top_body) is not bool:
+        raise GrammarRefusal("body policy must be bool")
+    if limit is not None and (type(limit) is not int or limit < 10 + 2*forbid_top_body):
+        raise GrammarRefusal("budget cannot fit one rule and EOS")
+    return _GrammarState(0, "actor_start", 0, (), b"", b"", 0, limit, forbid_top_body)
+
+
+def closed(state):
+    if type(state) is not _GrammarState:
+        raise GrammarRefusal("unknown state")
+    return state.field == 4
+
+
+# Fixed alphabet tables. A space permits another postfix instruction, but
+# the next field or end of line requires exactly one value on the stack.
+_G_ATOMS = ((49,112,113,115), (33,49,112,113,115), (33,38,49,112,113,115,124))
+_G_START = {112:"p_colon", 113:"q_colon", 115:"s_colon"}
+_G_FIXED = {
+    "actor_start": _G_ID, "actor": (9,)+_G_ID,
+    "p_colon": (58,), "q_colon": (58,), "s_colon": (58,),
+    "p_start": _G_ID, "q_start": _G_ID, "s_start": _G_ID,
+    "q_name": _G_COLON_ID, "s_first": _G_COLON_ID, "s_second_start": _G_ID,
+    "number_start": _G_DIGITS, "s_zero": (58,), "s_number": _G_DIGITS+(58,),
+    "den_start": _G_DIGITS[1:], "bare_body": (32,),
+}
+_G_DELIMS = {(1,True):(9,32), (3,True):(10,32,256), (1,False):(32,), (3,False):(32,)}
+_G_COMPLETE = {"operator":(), "p_name":_G_ID, "q_number":_G_DIGITS,
+               "q_zero":(), "denominator":_G_DIGITS}
+_G_TAIL = {(phase,field,one):tuple(sorted(cont + ends))
+           for phase,cont in _G_COMPLETE.items() for (field,one),ends in _G_DELIMS.items()}
+
+
+def _same_names(s):
+    return len(s.word)-s.index == len(s.anchor) and s.word.endswith(s.anchor)
+
+
+def _den_needed(s):
+    # Positive, unpadded denominator. A shorter prefix smaller than the
+    # numerator's prefix must grow to one digit beyond its length.
+    n, k = len(s.anchor), len(s.word)-s.index
+    if k > n:
+        return 0
+    return n-k+int(s.word[s.index:] < s.anchor[:k])
+
+
+def _grammar_raw(s):
+    phase = s.phase
+    simple = _G_FIXED.get(phase)
+    if simple is not None:
+        return simple
+    if phase == "token":
+        options = _G_ATOMS[min(s.depth,2)]
+        if len(s.probes) < 5:
+            return options
+        heads = {p[0] for p in s.probes}
+        return tuple(b for b in options if b not in _G_START or b in heads)
+    if phase == "repeat":
+        n = len(s.word)
+        options = set()
+        for atom in s.probes:
+            if atom.startswith(s.word):
+                if n < len(atom):
+                    options.add(atom[n])
+                else:
+                    options.update(_G_DELIMS[s.field,s.depth == 1])
+        return tuple(sorted(options))
+    if phase == "mode":
+        return _G_MODE_TRIE[s.word][0]
+    if phase == "comparison":
+        return _G_CMP_TRIE[s.word[s.index:]][0]
+    if phase == "s_second":
+        return _G_ID if _same_names(s) else _G_COLON_ID
+    if phase == "denominator" and _den_needed(s):
+        return _G_DIGITS
+    return _G_TAIL[phase,s.field,s.depth == 1]
+
+
+_G_STEP = {"p_colon":"p_start", "p_start":"p_name",
+           "q_colon":"q_start", "q_start":"q_name",
+           "s_colon":"s_start", "s_start":"s_first", "s_second_start":"s_second",
+           "den_start":"denominator"}
+
+
+def _grammar_step(s, b):
+    # Precondition: b was offered by _grammar_raw(s).
+    f,phase,d,seen,w,a,i,remaining,strict = s
+    if remaining is not None:
+        remaining -= 1
+    if b == 256:
+        return _GrammarState(4,"closed",0,(),b"",b"",0,remaining,strict)
+    if b == 10:
+        return _GrammarState(0,"actor_start",0,(),b"",b"",0,remaining,strict)
+    if b == 9:
+        return _GrammarState(f+1,"mode" if f == 1 else "token",0,(),b"",b"",0,
+                             remaining,strict)
+    if b == 32:
+        if w and w not in seen:
+            seen = seen + (w,)
+        return _GrammarState(f,"token",d,seen,b"",b"",0,remaining,strict)
+    if f == 0:
+        phase = "actor"
+    elif f == 2:
+        w += _G_ONE[b]
+    elif phase == "token":
+        if b in _G_START:
+            phase = "repeat" if len(seen) == 5 else _G_START[b]
+            w = _G_ONE[b]
+            d += 1
+        elif b == 49:
+            phase = "bare_body" if strict and f == 3 and not d else "operator"
+            d += 1
+        else:
+            phase = "operator"
+            d -= int(b != 33)
+    else:
+        if b == 58:
+            if phase == "s_first":
+                phase, a, i = "s_second_start", w[2:], len(w)+1
+            elif phase in ("q_name","s_second"):
+                phase, a, i = "comparison", b"", len(w)+1
+            elif phase == "comparison":
+                phase, i = "number_start", len(w)+1
+            elif phase in ("s_zero","s_number"):
+                phase, a, i = "den_start", w[i:], len(w)+1
+            else:
+                phase = _G_STEP.get(phase, phase)
+        elif phase == "number_start":
+            if w[0] == 113:
+                phase = "q_zero" if b == 48 else "q_number"
+            else:
+                phase = "s_zero" if b == 48 else "s_number"
+        else:
+            phase = _G_STEP.get(phase, phase)
+        w += _G_ONE[b]
+    return _GrammarState(f,phase,d,seen,w,a,i,remaining,strict)
+
+
+_G_MISSING = {"p_colon":2,"p_start":1,"p_name":0,
+              "q_colon":7,"q_start":6,"q_name":5,
+              "s_colon":11,"s_start":10,"s_first":9,"s_second_start":8,
+              "operator":0,"bare_body":2,"q_number":0,"q_zero":0}
+
+
+def minimum(state):
+    """Shortest possible suffix including EOS, regardless of remaining budget."""
+    if closed(state):
+        return 0
+    f,phase,d,seen,w,a,i,_,strict = state
+    extra = 2*strict
+    if f == 0:
+        return 9 + extra + int(phase == "actor_start")
+    if f == 2:
+        return _G_MODE_TRIE[w][1] + 3 + extra
+    # The remaining separator is either EOS, or TAB + bar + TAB + 1 + EOS.
+    end = 7 + extra if f == 1 else 1
+    if phase == "token":
+        if d == 0 and f == 3:
+            return end + 1 + extra
+        # 1 at depth 0, ! at depth 1, binary reduction at higher depths.
+        return end + 1 + 2*max(0,d-2)
+    finish = end + 2*(d-1)
+    if phase == "repeat":
+        return finish + min(len(p)-len(w) for p in seen if p.startswith(w))
+    if phase == "s_second":
+        return finish + 7 + int(_same_names(state))
+    if phase == "comparison":
+        return finish + _G_CMP_TRIE[w[i:]][1] + (2 if w[0] == 113 else 4)
+    if phase == "number_start":
+        return finish + (1 if w[0] == 113 else 3)
+    if phase in ("s_number","s_zero"):
+        return finish + 1 + len(w)-i
+    if phase in ("den_start","denominator"):
+        return finish + _den_needed(state)
+    return finish + _G_MISSING[phase]
+
+
+def _grammar_slack(s):
+    # Beyond this conservative upper bound every legal edge has a completion.
+    # This avoids exploring a 62-character identifier alphabet at each byte.
+    # The largest fixed suffix is a mode, TAB, 1 ! and EOS. Each open
+    # depth adds at most a space and a binary operator. Only repeat probes
+    # and growing ratio fields can require an arbitrarily long extra suffix.
+    if s.remaining is None:
+        return True
+    allowance = 24 + 2*s.depth
+    if s.phase in ("s_number","s_zero","den_start","denominator"):
+        allowance += max(len(s.anchor),len(s.word)-s.index)
+    if len(s.probes) == 5 and s.phase in ("token","repeat"):
+        allowance += max(map(len,s.probes))
+    return s.remaining >= allowance
+
+
+def choices(state):
+    """Sorted ASCII token IDs and possibly EOS=256. A closed state offers none."""
+    if closed(state):
+        return ()
+    raw = _grammar_raw(state)
+    if _grammar_slack(state):
+        return raw
+    cap = state.remaining-1
+    return tuple(b for b in raw if minimum(_grammar_step(state,b)) <= cap)
+
+
+def advance(state, b):
+    """Consume exactly one legal token or raise GrammarRefusal, never auto-close."""
+    if closed(state):
+        raise GrammarRefusal("closed")
+    if type(b) is not int or not (0 <= b < 128 or b == _G_EOS):
+        raise GrammarRefusal("out of alphabet")
+    if b not in _grammar_raw(state):
+        raise GrammarRefusal("unfinished" if b == _G_EOS else "invalid transition")
+    nxt = _grammar_step(state,b)
+    if not _grammar_slack(state) and minimum(nxt) > nxt.remaining:
+        raise GrammarRefusal("horizon")
+    return nxt
+
+
+def accepted(raw, *, limit=None, forbid_top_body=False):
+    """Lexical check of a whole unframed byte string. No EOS observation inferred."""
+    if type(raw) is not bytes:
+        return False
+    try:
+        state = initial(limit,forbid_top_body=forbid_top_body)
+        for b in raw:
+            state = advance(state,b)
+        return _G_EOS in choices(state)
+    except GrammarRefusal:
+        return False
+
+
+def accepted_tokens(tokens, *, limit=1280, forbid_top_body=False):
+    """A complete submitted stream must contain exactly one final EOS."""
+    if type(tokens) not in (list,tuple):
+        return False
+    try:
+        state = initial(limit,forbid_top_body=forbid_top_body)
+        for b in tokens:
+            state = advance(state,b)
+        return closed(state)
+    except GrammarRefusal:
+        return False
+
+
+"""Post-generation CR1 forward diagnostics on fixed, ordered output pairs."""
+from collections import Counter as _V5Counter
+import re as _v5_re
+
+
+def compare_v5(rows, candidate, control):
+    """Compare two already emitted forward streams at the same source positions.
+
+    'control' is before and 'candidate' is after. No reference supplies an
+    input, selects a forecast or changes its bytes. Shape ignores names only.
+    Validity checks the open lexical grammar, with no fit vocabulary. Byte
+    equality (exact) and raw line alignment are diagnostics even for malformed
+    references. A valid_exact or all_shape hit requires two valid bundles and
+    EOS. Missing, empty and extra positions block every complete bundle hit.
+
+    Byte edits exclude EOS and may exceed ref_bytes. Pred_lines, aligned
+    fields and align_shape follow the earlier UTF-8 diagnostic. Ordinal
+    shape and exact require the whole output to be valid and complete.
+    Count ordering uses the raw number of newline-separated positions.
+    Missing lines include absent positions and empty expected slots.
+    Extra lines include all positions after the final reference slot.
+    """
+    def need(ok, reason):
+        if not ok:
+            raise ValueError("v5 comparison: " + reason)
+
+    # One CR1 fit+development panel for each of twelve configurations.
+    need(type(rows) is list and 0 < len(rows) <= 12 * 251, "row count")
+    n = len(rows)
+    need(type(candidate) is list and type(control) is list and
+         len(candidate) == len(control) == n, "one pair per row")
+
+    def stream(seq):
+        need(type(seq) is list and 1 <= len(seq) <= 1280, "token count")
+        need(type(seq[-1]) is int and 0 <= seq[-1] <= 256, "terminal token")
+        eos = seq[-1] == 256
+        need(eos or len(seq) == 1280, "unfinished before horizon")
+        body = seq[:-1] if eos else seq
+        need(all(type(b) is int and 0 <= b < 256 for b in body), "octet or early EOS")
+        return bytes(body), eos
+
+    def distance(a, b):
+        # Bit-vector unit-cost Levenshtein on octets, as in civic_metrics.
+        if not a:
+            return len(b)
+        positions = {}
+        for j, octet in enumerate(a):
+            positions[octet] = positions.get(octet, 0) | (1 << j)
+        high = 1 << (len(a) - 1)
+        positive, negative, cost = (1 << len(a)) - 1, 0, len(a)
+        for octet in b:
+            eq = positions.get(octet, 0)
+            x = eq | negative
+            y = (((eq & positive) + positive) ^ positive) | eq
+            ph = negative | ~(y | positive)
+            nh = positive & y
+            cost += int(bool(ph & high)) - int(bool(nh & high))
+            ph = (ph << 1) | 1
+            nh <<= 1
+            positive, negative = nh | ~(x | ph), ph & x
+        return cost
+
+    def lexical(ok, error):
+        if not ok:
+            raise ValueError(error)
+
+    def gate(field):
+        depth = 0
+        shape = []
+        for token in field.split(" "):
+            if token in ("!", "&", "|"):
+                arity = 1 if token == "!" else 2
+                lexical(depth >= arity, "stack_underflow")
+                depth += 1 - arity
+                shape.append(token)
+                continue
+            depth += 1
+            if token == "1":
+                shape.append(token)
+                continue
+            parts = token.split(":")
+            tag = parts[0]
+            lexical(tag in ("p", "q", "s"), "atom_tag")
+            names, numbers = {"p": (1, 0), "q": (1, 1), "s": (2, 2)}[tag]
+            lexical(len(parts) == 1 + names + int(bool(numbers)) + numbers, "atom_arity")
+            for name in parts[1:names + 1]:
+                lexical(_v5_re.fullmatch("[A-Za-z]+", name), "id_chars")
+            if numbers:
+                lexical(_v5_re.fullmatch("[A-Za-z]+", parts[1 + names]), "comparison_chars")
+                for number in parts[-numbers:]:
+                    lexical(_v5_re.fullmatch("0|[1-9][0-9]*", number), "number_chars")
+            shape.append(":".join([tag] + ["_"] * names + parts[1 + names:]))
+        lexical(depth == 1, "stack_end")
+        return " ".join(shape)
+
+    def parse(line):
+        fields = line.split("\t")
+        try:
+            lexical(len(fields) == 4 and all(fields), "field_count_or_empty")
+            who, left, mode, right = fields
+            lexical(_v5_re.fullmatch("[A-Za-z]+", who), "actor_chars")
+            lexical(_v5_re.fullmatch("(?:no:)?[A-Za-z]+", mode), "mode_chars")
+            return fields, ("_", gate(left), mode, gate(right)), None
+        except ValueError as exc:
+            return fields, None, str(exc)
+
+    labels = ("actor", "condition", "mode", "effect")
+    flags = ("eos", "valid", "exact", "valid_exact", "complete_count", "all_shape")
+    bins = ("under", "equal", "over", "unfinished")
+    ordered = {a: dict.fromkeys(bins, 0) for a in bins}
+    paired = {k: dict(gains=0, losses=0, both=0, neither=0) for k in flags}
+    edits = dict(improved=0, worsened=0, equal=0, saved=0, added=0)
+    ordinals = []
+    reference = _V5Counter(rows=n, bytes=0, lines=0, valid=0, invalid=0, invalid_lines=0)
+    totals = {"control": _V5Counter(), "candidate": _V5Counter()}
+
+    def empty_slot():
+        return dict(present=0, missing=0, blank=0, extra=0, align_shape=0, exact=0, shape=0)
+
+    def ensure_slots(length):
+        while len(ordinals) < length:
+            ordinals.append(dict(ordinal=len(ordinals) + 1, reference=0,
+                                 control=empty_slot(), candidate=empty_slot(),
+                                 shape_gains=0, shape_losses=0, exact_gains=0, exact_losses=0))
+
+    def measure(key, forecast, ref, actual, valid_ref):
+        pred, ended = forecast
+        raw = pred.split(b"\n")
+        try:
+            parsed = [parse(line) for line in pred.decode("utf-8").split("\n")]
+        except UnicodeDecodeError:
+            parsed = []
+        valid = ended and bool(parsed) and all(item[1] is not None for item in parsed)
+        same = len(raw) == len(actual)
+        complete = ended and same and bool(parsed) and all(raw)
+        exact = ended and pred == ref
+        prefix = next((i for i, (x, y) in enumerate(zip(pred, ref)) if x != y),
+                      min(len(pred), len(ref)))
+        tab = ref.find(b"\t")
+        m = _V5Counter(trials=1, eos=int(ended), unfinished=int(not ended),
+                       valid=int(valid), structural=int(valid), invalid=int(ended and not valid),
+                       exact=int(exact), valid_exact=int(exact and valid and valid_ref),
+                       byte_edits=distance(ref, pred), ref_bytes=len(ref), pred_bytes=len(pred),
+                       length_gap=abs(len(ref) - len(pred)), prefix_bytes=prefix,
+                       first_byte=int(bool(ref) and pred[:1] == ref[:1]),
+                       prefix_actor_or_tab_error=int(tab >= 0 and prefix <= tab),
+                       invalid_utf8=int(not parsed), raw_pred_lines=len(raw), ref_lines=len(actual),
+                       pred_lines=len(parsed), raw_count_right=int(ended and same),
+                       count_right=int(ended and same and bool(parsed)), complete_count=int(complete),
+                       tabbed=int(ended and bool(parsed) and
+                                  all(len(fields) == 4 and all(fields) for fields, _, _ in parsed)),
+                       parsed_lines=0, missing_lines=0, extra_lines=0, align_shape=0,
+                       absent_lines=max(len(actual) - len(raw), 0), blank_slots=0)
+        for _, _, problem in parsed:
+            m["parsed_lines" if problem is None else "problem_" + problem] += 1
+        for j, label in enumerate(labels):
+            aligned = sum(len(item[0]) == 4 and target[1] is not None and item[0][j] == target[0][j]
+                          for item, target in zip(parsed, actual))
+            m["align_" + label] = aligned
+            m["all_" + label] = int(complete and aligned == len(actual))
+        ensure_slots(max(len(raw), len(actual)))
+        matches = []
+        for i in range(max(len(raw), len(actual))):
+            slot = ordinals[i][key]
+            needed = i < len(actual)
+            present = i < len(raw) and bool(raw[i])
+            missing, extra = int(needed and not present), int(not needed)
+            blank = int(needed and i < len(raw) and not present)
+            m["blank_slots"] += blank
+            slot["blank"] += blank
+            m["missing_lines"] += missing
+            m["extra_lines"] += extra
+            slot["missing"] += missing
+            slot["extra"] += extra
+            slot["present"] += int(needed and present)
+            if needed:
+                aligned = (i < len(parsed) and actual[i][1] is not None and
+                           parsed[i][1] == actual[i][1])
+                slot["align_shape"] += int(aligned)
+                m["align_shape"] += int(aligned)
+                shape = int(complete and valid and valid_ref and aligned)
+                line = int(shape and parsed[i][0] == actual[i][0])
+                slot["shape"] += shape
+                slot["exact"] += line
+                matches.append((shape, line))
+        m["all_shape"] = int(complete and valid and valid_ref and m["align_shape"] == len(actual))
+        bucket = ("unfinished" if not ended else "equal" if same else
+                  "under" if len(raw) < len(actual) else "over")
+        m["count_" + bucket] += 1
+        totals[key].update(m)
+        return m, matches, bucket
+
+    for row, after, before in zip(rows, candidate, control):
+        # Decode both forecasts before inspecting the target. Neither can
+        # influence the other or the count of evaluated rows.
+        proposed, baseline = stream(after), stream(before)
+        need(type(row) is list and len(row) >= 2 and type(row[0]) is str and
+             type(row[1]) is str and len(row[1]) < 1280, "panel row")
+        ref = row[1].encode("utf-8")
+        need(len(ref) < 1280, "reference horizon")
+        actual = [parse(line) for line in row[1].split("\n")]
+        errors = sum(x[1] is None for x in actual)
+        reference.update(bytes=len(ref), lines=len(actual), invalid_lines=errors,
+                         valid=int(errors == 0), invalid=int(errors > 0))
+        base, old_lines, old = measure("control", baseline, ref, actual, not errors)
+        test, new_lines, new = measure("candidate", proposed, ref, actual, not errors)
+        ordered[old][new] += 1
+        for k in flags:
+            state = ("both" if test[k] and base[k] else "gains" if test[k] else
+                     "losses" if base[k] else "neither")
+            paired[k][state] += 1
+        change = base["byte_edits"] - test["byte_edits"]
+        edits["improved" if change > 0 else "worsened" if change < 0 else "equal"] += 1
+        edits["saved"] += max(0, change)
+        edits["added"] += max(0, -change)
+        for i, (a, b) in enumerate(zip(old_lines, new_lines)):
+            entry = ordinals[i]
+            entry["reference"] += 1
+            for j, metric in enumerate(("shape", "exact")):
+                entry[metric + "_gains"] += int(b[j] > a[j])
+                entry[metric + "_losses"] += int(b[j] < a[j])
+
+    for m in totals.values():
+        for k in bins:
+            m.setdefault("count_" + k, 0)
+        need(m["valid"] + m["invalid"] + m["unfinished"] == n and
+             m["valid_exact"] <= m["all_shape"] <= m["valid"] and
+             m["ref_bytes"] == reference["bytes"] and
+             m["missing_lines"] == m["absent_lines"] + m["blank_slots"] and
+             m["ref_lines"] + m["extra_lines"] == m["raw_pred_lines"] + m["absent_lines"],
+             "inconsistent denominator")
+        m["edits_per_reference_byte"] = m["byte_edits"] / m["ref_bytes"] if m["ref_bytes"] else None
+    return dict(schema="cr1-forward-comparison/v5", rows=n, reference=dict(reference),
+                control=dict(totals["control"]), candidate=dict(totals["candidate"]),
+                paired=dict(paired, byte_edits=edits, count_order=ordered), ordinals=ordinals,
+                semantic_acceptance=False, legal_authority=False)
+
+
+# Independent checks of the two completed local comparisons.
+# The input manifest authenticates every file. No checkpoint is loaded here.
+def read_payload(folder,pin):
+    root=Path(folder).resolve(strict=True)
+    b=_raw(root/"index.json",2*L)
+    equal(digest(b),pin,"root digest")
+    top=decode(b)
+    equal({k:v for k,v in top.items() if k not in ("files","documentation")},EXPECTED,"outer identity")
+    roster={**top["files"],"USAGE.md":top["documentation"]}
+    equal(sorted(top["files"]),sorted(["InspectCopyCycle.lean","comparison.json","payload.zip","ledger.json","verify.py.txt"]),"archive parts")
+    actual={}
+    for k,x in roster.items():
+        b=_raw(root/k,MAX_PAYLOAD if k=="payload.zip"else 8*L)
+        equal(dict(path=k,bytes=len(b),stored_bytes=len(b),sha256=digest(b),stored_sha256=digest(b)),x,"release part "+k)
+        actual[k]=b
+    members=_open_bundle(actual["ledger.json"],actual["payload.zip"],
+        index_sha256=roster["ledger.json"]["sha256"],payload_sha256=roster["payload.zip"]["sha256"])
+    inner=decode(members["index.json"])
+    equal({k:v for k,v in inner.items() if k not in ("files","documentation")},EXPECTED,"inner identity")
+    equal(sorted(members),sorted([*DOCS,"USAGE.md","index.json","verify.py.txt"]),"capsule inventory")
+    for k in ("verify.py.txt","USAGE.md","InspectCopyCycle.lean","comparison.json"):
+        _require(members[k]==actual[k],"directory mirror "+k)
+    result={}
+    for k,h in DOCS.items():
+        b=members[k]
+        if k.endswith(".gz"):
+            b=gzip.decompress(b)
+        _require(digest(b)==h,"logical member "+k)
+        result[k]=b
+    return result
+
+
+def _base_files(doc):
+    prior=doc["control/index.json"]
+    equal(digest(prior),SCOPE["control"]["index"],"sealed baseline")
+    m=decode(prior)
+    equal([m["round"],m["fit"],m["internal"],m["model_archive"],m["legal_authority"]],["v4",206,45,False,False],"control status")
+    equal(m["checkpoints"],SCOPE["checkpoints"],"same lineages")
+    equal(m["jobs"]["train"],SCOPE["jobs"]["train"],"training inherited")
+    equal(m["proof_index"],SCOPE["proof_index"],"same validation cases")
+    before={}
+    for alias,local in SCOPE["retained"].items():
+        b=doc[local]
+        item=m["files"][alias]
+        equal([item["path"],item["bytes"],item["sha256"]],[alias,len(b),digest(b)],"v4 input "+alias)
+        before[alias]=b
+    return before,m
+
+
+def _orders(num,items,book,control):
+    # Record CPU differences with the first mismatch against the reference.
+    # The reference is only used after generation. Prefix replay still follows
+    # the GPU trajectory after a disagreement.
+    changes=[]
+    positions=prefix=free=forced=vetoed=0
+    expected=sorted(set(x[1]for panel in book.values()for x in panel["rows"]),key=lambda b:(digest(b),b))
+    for name,model in num["results"].items():
+        parent=control["results"][name]
+        equal(model["decisions"],parent["decisions"],"unmodified policy outputs")
+        equal(model["edit"],parent["edit"],"retained programming")
+        equal([model["edit"]["optimizer"],model["edit"]["edited"]],[False,["audit.weight","choice.weight","vote.weight"]],"proof rows")
+        for mode,trial in model["trials"].items():
+            tag=name.removesuffix(".safetensors")+"-"+mode
+            for side,result in enumerate(trial["observations"]):
+                for toward,o in result.items():
+                    b,tokens=items[tag,side,toward]
+                    step=o["replay"]
+                    positions+=o["positions"]
+                    prefix+=o["prefix_positions"]
+                    free+=o["free"]["positions"]
+                    equal(step["ties"],0,"no reported ties")
+                    if side==int(toward=="cycle"):
+                        _require(all(type(step[k])is int and 0<=step[k]<=o["positions"] for k in ("mask_changed","mask_forced")),"restricted accounting")
+                        forced+=step["mask_forced"]
+                        vetoed+=step["mask_changed"]
+                        _require(all(x[-1]==256 for x in tokens),"grammar completion")
+                    else:
+                        _require(set(step).isdisjoint({"mask_changed","mask_forced"}),"inverse original sampling")
+                        if toward=="direct":
+                            equal(o["trial_sha256"],parent["trials"][mode]["observations"][side][toward]["trial_sha256"],"fixed unconstrained leg")
+                    for row,pos,cpu,gpu,cpu_length,gpu_length,margin in o["first"]:
+                        equal([side,toward,mode],[1,"cycle","trained"],"recorded divergent source")
+                        wire=expected[row]
+                        refs=[(k,i,text)for k,p in book.items()for i,(text,w)in enumerate(p["rows"])if w==wire]
+                        _require(len(refs)==1,"unique input for disagreement")
+                        panel,ordinal,target=refs[0]
+                        direct=items[tag,side,"direct"][1][row]
+                        _require(direct!=list(target)+[256],"disagreement already unqualified")
+                        trial=tokens[row]
+                        different=next(j for j,(x,y) in enumerate(zip(trial,list(wire)+[256]))if x!=y)
+                        _require(different<pos and len(trial)==gpu_length and trial[pos]==gpu,"irreparable prefix before mismatch")
+                        changes.append(dict(name=tag,source=row,panel=panel,ordinal=ordinal,position=pos,expected_bytes=len(wire),
+                         cpu=cpu,gpu=gpu,prior_error=different,cpu_length=cpu_length,gpu_length=gpu_length,margin=margin))
+    equal([positions,forced,vetoed,len(changes)],[8722386,1362124,875037,2],"observations")
+    equal([(x["source"],x["position"],x["cpu"],x["gpu"])for x in changes],[(66,362,111,114),(69,131,83,73)],"forks")
+    return dict(gpu_positions=positions,free_cpu_positions=free,agreed_prefix=prefix,teacher_positions=num["teacher_positions"],
+         mask_forced=forced,mask_vetoed=vetoed,differences=changes)
+
+def _paired_lean(doc,states,targets,refs,slots,values):
+    log=decode(doc["comparison.json"])
+    native=states["native"]
+    script="InspectCopyCycle.lean"
+    checker=digest(doc[script])
+    legacy=decode(doc["library/index.json.gz"])
+    equal(digest(doc["library/index.json.gz"]),SCOPE["library"]["index"],"the released library")
+    build=decode(doc["library/compiled.json.gz"])
+    equal(digest(doc["library/compiled.json.gz"]),SCOPE["library"]["build"]["body"],"compiler summary")
+    equal(legacy["source_git"],SCOPE["library"]["source"],"library revision")
+    equal([native["compiler"],native["elf"],native["library"],native["schema"],native["tests"],native["modules"],native["external_calls"]],
+          ["leanprover/lean4:v4.34.1",build["elf"],build["sources"],"ipfs-logic-native-applications/v1",24,355,0],"native release")
+    equal(build["compiler"],native["compiler"],"toolchain")
+    artifacts={n:h for x in build["reports"]for n,h in x["products"].items()}
+    equal([build["axiom_count"],len(artifacts),len(native["reports"])],[0,355,24],"library size")
+    _require(all(n.endswith(".olean")for n in artifacts),"object roster")
+    jobs=[SCOPE["jobs"][k]["report"]for k in ("words","wire","numeric")]
+    equal([log["inspector"],log["jobs"],log["native"]],[checker,jobs,SCOPE["jobs"]["native"]["report"]],"command witnesses")
+    book={n:dict(weights=r["weights"],model=r["source"])for r in states["words"]["programs"] for n in [r["path"]]}
+    result={}
+    cursor=iter(native["reports"])
+    lifecycle={}
+    for side,title in enumerate(("Words","Terms")):
+        kind=("words","wire")[side]
+        pairs=[(b,a)if side else(a,b)for a,b in refs]
+        directory="tapes/"+kind+"/"
+        def show(n,cmd,inputs,stdout,product=None):
+            info=next(cursor)
+            required=artifacts|{script:checker}|{k:digest(b)for k,b in inputs.items()}
+            products={}
+            suffix=["--wire"]if side else []
+            if product:
+                table=doc[directory+n+".tsv.gz"]
+                products[product]=digest(table)
+            _observe(doc,"native",n,info,["--run",script,*suffix,*cmd],stdout,required,products)
+            lifecycle[n]=dict(result=info["receipt"],table=products,verified_lifecycle=True)
+            return table if product else None
+        panel=decode(doc[directory+"panels.json"])
+        equal({k:z for k,z in panel.items()if k!="groups"},
+          dict(ablations=6,approval=False,checkpoints=24,cpu=jobs[2],
+            generation="uscode/model-studies/constitution/bytes-v5/free/"+kind+"/",inspector=checker,intervals=251,
+            legal_authority=False,proposals=True,schema="constitution-dual-observations/v1",side=side,source=jobs[side],version="v5"),
+            "observation manifest")
+        yes=doc[directory+"accept.bin.gz"]
+        _require(yes==positive_panel(pairs,3),"constructed controls")
+        tsv=show(title+"Controls",["3","controls.bin",title+".tsv"],{"controls.bin":yes},"complete\n",title+".tsv")
+        equal(len(verify_panel(pairs,3,yes,tsv)),3,"positive replay")
+        if side==0:_require(tsv==doc["controls/positive.tsv.gz"],"retained control results")
+        damage={}
+        for j,broken in enumerate(negative_controls(pairs).values(),1):
+            k="damaged"+str(j)
+            _require(doc[directory+k+".bin.gz"]==broken,"refusal mutation")
+            damage["Failure"+str(j)+".bin"]=broken
+        stdout="\n".join(REFUSAL_LABELS)+"\n"
+        show(title+"Reject",["--refusals",*damage],damage,stdout)
+        equal([verify_refusals(stdout.encode()),len(damage)],[14,14],"refusals")
+        equal(len(panel["groups"]),10,"trials")
+        scores={}
+        for i,ledger in enumerate(panel["groups"],1):
+            name=("Word"if not side else"Term")+"Cycle"+str(i)
+            binary=doc[directory+name+".bin.gz"]
+            equal([ledger["name"],ledger["sha256"],len(ledger["trials"])],[name,digest(binary),3],"panel geometry")
+            table=show(name,["3","predictions.bin",name+".tsv"],{"predictions.bin":binary},"complete\n",name+".tsv")
+            expected=[]
+            for sub in ledger["trials"]:
+                selected=sub["name"]
+                label=selected.removesuffix(".safetensors")+"-"+sub["mode"]
+                equal([sub["tag"],sub["model"],sub["weights"]],[label,book[selected]["model"],book[selected]["weights"]],"model")
+                for leg in ("direct","cycle"):
+                    equal(sub[leg],digest(doc[kind+"/"+label+"-"+leg+".bin.gz"]),"incoming stream")
+                forecasts=[]
+                for ref in refs:
+                    a,b=map(_price_stream,_pair(values,slots,label,ref,side))
+                    forecasts.append((a[0],b[0],a[1],b[1]))
+                expected.append(forecasts)
+            observed=verify_panel(pairs,3,binary,table,predictions=expected)
+            for sub,obs in zip(ledger["trials"],observed,strict=True):
+                label=sub["tag"]
+                _require(label not in scores,"duplicate panel label")
+                scores[label]=_read_rows(targets,states["numeric"],side,sub,obs,name,table)
+        equal(len(scores),30,"full roster")
+        result[kind]=scores
+    equal(log["lifecycle"],lifecycle,"all lifecycle observations")
+    _join(log,states["numeric"],result["words"],result["wire"])
+    return log["totals"]
+
+def _read_rows(primary,numeric,side,sub,observed,name,table):
+    direction=("forward","reverse")[side]
+    _require(sub["tape"]==observed.totals.footprint,"reported footprint")
+    def cost(v):return (Literal(0,v),)if v else ()
+    literals=[len(serialize(Tape(cost(x.proposed),cost(x.wording),x.forward_end,x.reverse_end)))for x in observed.rows]
+    _require(sum(literals)==sub["literal"] and all(x.footprint<=b for x,b in zip(observed.rows,literals,strict=True)),"literal ceiling")
+    _require(sub["shorter"]==sum(x.footprint<b for x,b in zip(observed.rows,literals,strict=True)),"shortened tapes")
+    buckets={}
+    for role,offset,count in [("fit",0,206),("internal",206,45)]:
+        q=numeric["results"][sub["name"]]["trials"][sub["mode"]]["panels"][role]["prices"]
+        seq={item.slot-offset:x for item,x in zip(primary,observed.rows,strict=True)if offset<=item.slot<offset+count}
+        _require(len(seq)==count and sorted(seq)==list(range(count)),"exact row index")
+        def hits(field):
+            return sorted(i for i,row in seq.items()if getattr(row,field)==1)
+        _require(q["direct"][direction]["exact_rows"]==hits("forward"),"forward hits")
+        _require(q["cycle"][direction]["exact_rows"]==hits("reverse"),"return hits")
+        _require(q["cycle"][direction]["canonical_rows"]==hits("both"),"two-leg hits")
+        buckets[role]=dict(forward=len(hits("forward")),returned=len(hits("reverse")),
+            canonical=len(hits("both")),return_only_false_positive=len(hits("reverse"))-len(hits("both")),
+            complete_input=len([i for i,x in seq.items()if x.forward_end]),
+            complete_return=len([i for i,x in seq.items()if x.reverse_end]),
+            eligible=sorted(set(hits("both"))-set(q["withheld"])),
+            exact=hits("both"),bytes_by_row=[seq[i].footprint for i in range(count)])
+    return dict(command=name,table=sha(table),tape=sub["tape"],literal=sub["literal"],shorter=sub["shorter"],
+        totals=observed.totals._asdict(),panels=buckets)
+
+def _join(log,numeric,left,right):
+    _require(len(left)==30 and set(left)==set(right),"trial roster")
+    scores={}
+    for label in left:
+        name,a,b=label.rsplit("-",2)
+        panel=numeric["results"][name+"-"+a+".safetensors"]["trials"][b]["panels"]
+        scores[label]={}
+        for role in ("fit","internal"):
+            l,r=[s[label]["panels"][role]for s in (left,right)]
+            people=sorted(set(l["eligible"])&set(r["eligible"]))
+            exact=sorted(set(l["exact"])&set(r["exact"]))
+            prices=panel[role]["prices"]
+            _require(encode(exact)==encode(prices["cycle"]["both_rows"]),"joint rows")
+            _require(len(people)==prices["eligible"]["cycle"]["both"],"eligibility")
+            cost=[x+y for x,y in zip(l["bytes_by_row"],r["bytes_by_row"],strict=True)]
+            scores[label][role]=dict(eligible=people,joint=exact,observations=len(cost),
+                unnormalized_transport_value=str(sum((Fraction(1,1+cost[i])for i in people),Fraction(0))),
+                bytes=sum(cost),all_events=prices["events"],learned_full=prices["learned"]["full_payment"],
+                programmed_full=prices["programmed"]["full_payment"])
+    total={axis:{k:sum(z[k]for z in sides.values())for k in ("tape","literal","shorter")}for axis,sides in [("words",left),("wire",right)]}
+    for axis,sides in [("words",left),("wire",right)]:
+        total[axis]["would_reward_bad_cycle"]=sum(row["return_only_false_positive"]for q in sides.values()for row in q["panels"].values())
+        total[axis]["clean"]=sum(row["canonical"]for q in sides.values()for row in q["panels"].values())
+    proposed=dict(schema="constitution-dual-comparison/v1",native=log["native"],jobs=log["jobs"],inspector=log["inspector"],
+            calibration=2*3*251,rejected=2*14,observations=30*251*2,positions=30*251,intervals=251,legs=30*251*4,
+            words=left,wire=right,joint=scores,totals=total,lifecycle=log["lifecycle"],source="0.29.0",
+            priced="synthetic proof decisions scored separately from exact, collision-free bidirectional transport discounts",
+            calibration_scored=False,formalized=False,approval=False,heldout=False,legal_authority=False)
+    equal(log,proposed,"dual evaluation")
+
+
+def _grammar_constraints(doc,items,num):
+    for key in ("words","wire"):
+        job=decode(doc[key+"/plan.json"])
+        equal([job["constrained_side"],job["schema"],job["bare_top_body"],job["grammar"],job["horizon"],job["heldout"]],
+           [0,"pointer-frozen-prefix-design/v5",False,digest(doc["syntax/grammar.py.txt"]),1280,False],"directional mask")
+        _require(doc["syntax/grammar.py.txt"].strip()in doc[key+"/decoder.py.txt"],"actual dispatch grammar")
+    stats=Counter()
+    memo={}
+    for (tag,side,leg),(rawb,rows)in items.items():
+        if side!=int(leg=="cycle"):continue
+        forced=0
+        for raw_bytes,row in zip(rawb,rows,strict=True):
+            _require(row[-1]==256,"final EOS")
+            if raw_bytes not in memo:
+                state=initial(1280,forbid_top_body=True)
+                only=0
+                for b in row:
+                    only+=int(len(choices(state))==1)
+                    state=advance(state,b)
+                _require(closed(state),"unterminated grammar")
+                memo[raw_bytes]=only
+            stats["physical_streams"]+=1
+            stats["tokens"]+=len(row)
+            forced+=memo[raw_bytes]
+        name,variant=tag.rsplit("-",1)
+        record=num["results"][name+".safetensors"]["trials"][variant]["observations"][side][leg]
+        equal(record["replay"]["mask_forced"],forced,"forced by generated prefix")
+        stats["forced"]+=forced
+    stats["distinct_strings"]=len(memo)
+    equal([stats["forced"],stats["physical_streams"]],[1362124,14910],"ordinal choices")
+    return dict(stats)
+
+
+def _losses(panels,book,slots,values,earlier,prices):
+    by_tag={}
+    selected=[x for x in prices if x.endswith("-2048-trained")]
+    equal(len(selected),12,"final study")
+    for name,item in prices.items():
+        by_tag[name]={}
+        for role,p in item.items():
+            joint=p["cycle"]["both_rows"]
+            by_tag[name][role]=[len(joint),p["eligible"]["cycle"]["both"]]
+            if name in selected:
+                equal(by_tag[name][role],[201,198]if role=="fit"else[0,0],"retained limitations")
+    def rows(tags,role):
+        primary=book[role]["rows"]
+        indices=[(tag,slots[0][row[0]])for tag in tags for row in primary]
+        def predictions(s):return [s[tag,0,"direct"][1][i] for tag,i in indices]
+        return compare_v5(panels[role]["rows"]*len(tags),predictions(values),predictions(earlier))
+    # Compare the selected final models separately so the aggregate is not a checkpoint chooser.
+    final=rows(selected,"internal")
+    for k,ans in [("control",[22,249,141,79931]),("candidate",[424,256,86,297059])]:
+        q=final[k]
+        equal([q[n]for n in ("valid","missing_lines","extra_lines","byte_edits")],ans,"measured trade-off "+k)
+    equal({key:final["paired"]["byte_edits"][key]for key in ("improved","worsened","equal")},
+          dict(improved=107,worsened=403,equal=30),"matched comparisons")
+    paired={tag:{role:rows([tag],role)for role in book}for tag in sorted(prices)}
+    return dict(results=by_tag,aggregate=final,both_arms=digest(encode(paired)))
+
+
+def _check_files(doc):
+    equal(sorted(doc),sorted(DOCS),"complete logical roster")
+    for name in DOCS:
+        equal(digest(doc[name]),DOCS[name],"logical payload "+name)
+
+def _edit_consequences(book,slots,values,earlier,prices):
+    tags=[s for s in prices if s.endswith("-2048-trained")]
+    equal(len(tags),12,"preselected final arms")
+    reports={}
+    for side,origin in enumerate(("words","rules")):
+        for leg in ("direct","cycle"):
+            key=origin+"_"+leg
+            ordinal=side if leg=="cycle"else 1-side
+            totals=[Counter()for _ in range(2)]
+            for source in book["internal"]["rows"]:
+                expected=source[ordinal]
+                for tag in tags:
+                    for current,v in zip(totals,(earlier,values),strict=True):
+                        row=slots[side][source[side]]
+                        predicted,tokens=v[tag,side,leg]
+                        current.update(dict(reference=len(expected),generated=len(predicted[row]),
+                            distance=deltas(expected,predicted[row]),complete=int(tokens[row][-1]==256),
+                            exact=int(tokens[row][-1]==256 and predicted[row]==expected),rows=1))
+            for x in totals:equal(x["rows"],540,"fixed development positions")
+            reports[key]=dict(baseline=dict(totals[0]),constrained=dict(totals[1]))
+    equal(reports["rules_direct"]["baseline"],reports["rules_direct"]["constrained"],"unchanged inverse")
+    return reports
+
+def read_all(doc):
+    _check_files(doc)
+    baseline,scope4=_base_files(doc)
+    archive={k:_worker(baseline,k,scope4)for k in ("train","numeric","words","wire")}
+    work={k:_worker(doc,k,SCOPE)for k in SCOPE["jobs"]}
+    panels,gate=partition50(baseline)
+    targets=original_panel(decode(doc["source/allocation.json.gz"]),panels["fit"],panels["internal"])
+    refs=[(x.words,x.wire)for x in targets]
+    equal(sorted(t.slot for t in targets),list(range(251)),"occurrences")
+    weights=_weights(archive,baseline)
+    equal(_weights(work,doc),weights,"same frozen checkpoints")
+    earlier,old_slots=_sides(baseline,panels,weights,archive)
+    values,slots=_sides(doc,panels,weights,work)
+    _require(slots==old_slots,"same source-only rosters")
+    book={k:pointer_price_panel(m,lessons50,program50)for k,m in panels.items()}
+    history,delta4=_check_numeric(archive,book,old_slots,earlier,scope4)
+    prices,delta5=_check_numeric(work,book,slots,values,SCOPE)
+    equal(sorted(prices),sorted(history),"trial set")
+    compass=_orders(work["numeric"],values,book,archive["numeric"])
+    total=_paired_lean(doc,work,targets,refs,slots,values)
+    measurement=_losses(panels,book,slots,values,earlier,prices)
+    grammar=_grammar_constraints(doc,values,work["numeric"])
+    equal(len(values),120,"both cycles")
+    ag=measurement["aggregate"]
+    edits=_edit_consequences(book,slots,values,earlier,prices)
+    equal([edits["words_direct"][k]["distance"]for k in ("baseline","constrained")],
+          [ag[t]["byte_edits"]for t in ("control","candidate")],"independent edit totals")
+    return dict(development_edits=edits,checked_logical=len(doc),comparison=digest(doc["comparison.json"]),synthetic_facts=True,
+        cpu_prefix=compass,teacher_error_max=[delta4,delta5],grammar=grammar,dual=total,
+        model_reports=digest(encode(measurement)),constraints=[{k:ag[t][k]for k in
+           ("valid","missing_lines","extra_lines","byte_edits","ref_bytes","all_shape")}for t in ("control","candidate")],
+        forwarded=15060,calibration=1506,rejected=28,development_rows=45,fit_rows=206,
+        development_joint_final=0,legal_authority=False,formalized=False,heldout=False,training=False)
+
+if __name__=="__main__":
+    _require(len(sys.argv)==2,"pass the expected index SHA-256")
+    data=read_payload(Path(__file__).parent,sys.argv[1])
+    result=read_all(data)
+    sys.stdout.buffer.write(encode(dict(result,files=7,index=sys.argv[1])))

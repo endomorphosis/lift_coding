@@ -1,0 +1,2787 @@
+{
+  "all_us_code": false,
+  "checkpoints": [
+    "seed1729-literal-512.safetensors",
+    "seed1729-literal-2048.safetensors",
+    "seed1729-pointer-512.safetensors",
+    "seed1729-pointer-2048.safetensors",
+    "seed1729-literalrl-512.safetensors",
+    "seed1729-literalrl-2048.safetensors",
+    "seed1729-pointerrl-512.safetensors",
+    "seed1729-pointerrl-2048.safetensors",
+    "seed2718-literal-512.safetensors",
+    "seed2718-literal-2048.safetensors",
+    "seed2718-pointer-512.safetensors",
+    "seed2718-pointer-2048.safetensors",
+    "seed2718-literalrl-512.safetensors",
+    "seed2718-literalrl-2048.safetensors",
+    "seed2718-pointerrl-512.safetensors",
+    "seed2718-pointerrl-2048.safetensors",
+    "seed3141-literal-512.safetensors",
+    "seed3141-literal-2048.safetensors",
+    "seed3141-pointer-512.safetensors",
+    "seed3141-pointer-2048.safetensors",
+    "seed3141-literalrl-512.safetensors",
+    "seed3141-literalrl-2048.safetensors",
+    "seed3141-pointerrl-512.safetensors",
+    "seed3141-pointerrl-2048.safetensors"
+  ],
+  "control": {
+    "index": "18061b5f2f6b4f7c9e7c14fae9ff101dd646e7d3dd5a8e5576911db6acbe21ee",
+    "name": "ipfs-uscode-constitution-byte-judgment-v4",
+    "repository": "Publicus/autoformalization-artifacts",
+    "revision": "562e04a72466c7f716f5409cd1c14898dd4bc65e"
+  },
+  "documentation": {
+    "bytes": 5808,
+    "path": "USAGE.md",
+    "sha256": "fbabb082ca3c2b70147c177da090ebecfd64823e04bdd11e5cb2694c5d6ac4de",
+    "stored_bytes": 5808,
+    "stored_sha256": "fbabb082ca3c2b70147c177da090ebecfd64823e04bdd11e5cb2694c5d6ac4de"
+  },
+  "files": {
+    "InspectCopyCycle.lean": {
+      "bytes": 10497,
+      "path": "InspectCopyCycle.lean",
+      "sha256": "69a8acded7bba8be33d039bba9c1cc9904f9470f76d12d9030c1f01026602053",
+      "stored_bytes": 10497,
+      "stored_sha256": "69a8acded7bba8be33d039bba9c1cc9904f9470f76d12d9030c1f01026602053"
+    },
+    "comparison.json": {
+      "bytes": 194190,
+      "path": "comparison.json",
+      "sha256": "ffa4d5fdaaba70083650ff3229cd8910e6d24690ddeedb20f3bf09f59aafc6cc",
+      "stored_bytes": 194190,
+      "stored_sha256": "ffa4d5fdaaba70083650ff3229cd8910e6d24690ddeedb20f3bf09f59aafc6cc"
+    },
+    "control/index.json": {
+      "bytes": 85691,
+      "path": "control/index.json",
+      "sha256": "18061b5f2f6b4f7c9e7c14fae9ff101dd646e7d3dd5a8e5576911db6acbe21ee",
+      "stored_bytes": 85691,
+      "stored_sha256": "18061b5f2f6b4f7c9e7c14fae9ff101dd646e7d3dd5a8e5576911db6acbe21ee"
+    },
+    "control/results/numeric.json.gz": {
+      "bytes": 1784297,
+      "path": "control/results/numeric.json.gz",
+      "sha256": "0decca2b66d215294c431a23e13d03d14668bda8effc4ab329fdfc76728da06c",
+      "stored_bytes": 146575,
+      "stored_sha256": "6703ac556f51cea9aeb1909b08a8ce82c49e2b713b045f4c7cb202b05a825fb6"
+    },
+    "control/results/wire.json.gz": {
+      "bytes": 20251,
+      "path": "control/results/wire.json.gz",
+      "sha256": "ca027817767d0f5831887f7d4037ec776317ccffb4cc206faf49606984135769",
+      "stored_bytes": 7179,
+      "stored_sha256": "cc221b29160c47100ac5fd2f3d69c6329feac043679b3cdb1172037bc70db344"
+    },
+    "control/results/words.json.gz": {
+      "bytes": 20245,
+      "path": "control/results/words.json.gz",
+      "sha256": "b34637d90216d0564c604f74c5204b07f486ec4d99a28a1a443a0de06e7dd0a7",
+      "stored_bytes": 7203,
+      "stored_sha256": "f50f5393ce407a5c7c73a101709959e3649e690d41aef665765bc0326267497b"
+    },
+    "control/wire/decoder.py.txt": {
+      "bytes": 14783,
+      "path": "control/wire/decoder.py.txt",
+      "sha256": "6c6cb5cf5d55d5ae6dbc8ade6be8320b50d2b024f13dc95414758597dcace250",
+      "stored_bytes": 14783,
+      "stored_sha256": "6c6cb5cf5d55d5ae6dbc8ade6be8320b50d2b024f13dc95414758597dcace250"
+    },
+    "control/wire/plan.json": {
+      "bytes": 8010,
+      "path": "control/wire/plan.json",
+      "sha256": "e0f42c2b4f9c31cab44e47ffe8f59657e684090e2bbb927a0a04d940633093e0",
+      "stored_bytes": 8010,
+      "stored_sha256": "e0f42c2b4f9c31cab44e47ffe8f59657e684090e2bbb927a0a04d940633093e0"
+    },
+    "control/wire/seed1729-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 141036,
+      "path": "control/wire/seed1729-literal-2048-trained-cycle.bin.gz",
+      "sha256": "a5429b36d75f62a832f833ca4b8bcc0103a1072a98af029272c9df36a81c6598",
+      "stored_bytes": 18667,
+      "stored_sha256": "99d62e3724f9631d23073e014d1e1a76b4eeab6d48f8906538618b9947b7f5e3"
+    },
+    "control/wire/seed1729-literal-512-trained-cycle.bin.gz": {
+      "bytes": 134552,
+      "path": "control/wire/seed1729-literal-512-trained-cycle.bin.gz",
+      "sha256": "5e27c765ea06a9f1b58f06175c700f80ae5263bebb0bd7b68cdb7481c1d5dd48",
+      "stored_bytes": 20125,
+      "stored_sha256": "a6e267f4d0c3c898564aa507460e1ce18da13992f4aa1ac7f3d5a6489b536c85"
+    },
+    "control/wire/seed1729-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 146752,
+      "path": "control/wire/seed1729-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "10e3f999c86b6658a7dcd58f7a59bb4f1ce7e47cdc424ed22c9e8f821c289f68",
+      "stored_bytes": 19303,
+      "stored_sha256": "1bb4bbfd306d5e7174b1cf9a148ed7ba0e959e7b4ff46adbb4dc064edb8fdca7"
+    },
+    "control/wire/seed1729-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 190476,
+      "path": "control/wire/seed1729-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "6a273d59926d055c2f2be86e634ed549960b24ee6485f552a5f060e49bb7514d",
+      "stored_bytes": 26210,
+      "stored_sha256": "e927e2cd08add5f1ba366ecb0b5645b380e75789fe5b939bf81a222e04dae5e0"
+    },
+    "control/wire/seed1729-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 135816,
+      "path": "control/wire/seed1729-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "58fbeae89cabbef9c8eb842ded9335b2873cf593053959c3e9ad38cfabea872b",
+      "stored_bytes": 23807,
+      "stored_sha256": "8456ee52a94f7aa7da37049cd8c860fae79caf3d4799f13b1e1b95bf42c89614"
+    },
+    "control/wire/seed1729-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 143180,
+      "path": "control/wire/seed1729-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "2d6c34fd9670e7c9e26658da3db751d9cb1e299b6d88865c619be5239902282b",
+      "stored_bytes": 35358,
+      "stored_sha256": "f15bc8f6099b836bd42b211afb1ef93a97089c6933a76d0aad35f74da300ec6f"
+    },
+    "control/wire/seed1729-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 205552,
+      "path": "control/wire/seed1729-pointer-512-trained-cycle.bin.gz",
+      "sha256": "3daf80693277f4ed160ec0f2ae15089ad34e414f880de64f65097d25fef2532e",
+      "stored_bytes": 44985,
+      "stored_sha256": "e140375111bd23779dbe2e42bda667046197561e604b16ffca5213819a5eb696"
+    },
+    "control/wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 118192,
+      "path": "control/wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "c7696d8aa32c7467cf646feab2985b3fb2ac74ab4164e5e97afd42c5849a8d00",
+      "stored_bytes": 20595,
+      "stored_sha256": "9abc5df452b6b2b8afd6167e0237c5459e0f91586f13a48a3ff4f18474611de7"
+    },
+    "control/wire/seed1729-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 140980,
+      "path": "control/wire/seed1729-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "371571cab61630947f942de22b690846718a463b73a74897480923dc38e66a49",
+      "stored_bytes": 34589,
+      "stored_sha256": "477273d3c4f011762ac8ae75a575a9469c0707bc476b2b5a9db0101a7ca9323f"
+    },
+    "control/wire/seed1729-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 154320,
+      "path": "control/wire/seed1729-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "f0fa100309b6f95be044a07e3e53ff4f4ce1d27178e44d93b5e86036202b10e9",
+      "stored_bytes": 36070,
+      "stored_sha256": "b5a7d21bba343531258a785915aae1eca59b1fe0d7c7ef500954a941fed7fed1"
+    },
+    "control/wire/seed2718-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 139672,
+      "path": "control/wire/seed2718-literal-2048-trained-cycle.bin.gz",
+      "sha256": "e94caf90e9078ad8106920ec2499f73d105036f972c6d3ef22db3f67abf62334",
+      "stored_bytes": 18563,
+      "stored_sha256": "2fe0488158a151acb65775f77c9b1bd479003e5c2f086c3a27dfedf89fe6fb7f"
+    },
+    "control/wire/seed2718-literal-512-trained-cycle.bin.gz": {
+      "bytes": 177524,
+      "path": "control/wire/seed2718-literal-512-trained-cycle.bin.gz",
+      "sha256": "6312f345c16c3e01d89745069f05c3861583e5a2bf3e791ce71aa75347b3b75e",
+      "stored_bytes": 23748,
+      "stored_sha256": "24f135a29800984174edb9962b04c5bb86a346942cbc4c361fe965300fd12e5d"
+    },
+    "control/wire/seed2718-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 148056,
+      "path": "control/wire/seed2718-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "8ab68d44e484e4a271f7ca5a445c0dbf7c07d34f85e5ab85c323919e764c7ac3",
+      "stored_bytes": 19659,
+      "stored_sha256": "6afa4e26a2fb75ea466be0e7fd9194995fdb2971896858d2bd810c75fd957274"
+    },
+    "control/wire/seed2718-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 139800,
+      "path": "control/wire/seed2718-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "3d9580776076ca73eeb2286613c5c4f4216eb9640a56e8ebd4308b0e823179ee",
+      "stored_bytes": 20851,
+      "stored_sha256": "74c9f62941d913edc3c3fe872cb4fdfb12d797147cdddd4e7360927ac74d73f6"
+    },
+    "control/wire/seed2718-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 137088,
+      "path": "control/wire/seed2718-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "2aa7030b1a9033eb6e06457d63a99a967154a66122ed4e1a886ab6ea53e08874",
+      "stored_bytes": 23593,
+      "stored_sha256": "b7ba6d3f4a3260e284e285f5e5aece7156f65d00c34b2ebc6ef3a2b42510f28a"
+    },
+    "control/wire/seed2718-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 139068,
+      "path": "control/wire/seed2718-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "a8973bbae708078cea7cf04b3d0e8d8ad37eb767966c9cfe1d6975821e661207",
+      "stored_bytes": 34633,
+      "stored_sha256": "7224ec52c86465357b703ac84e12c6563ae5c92863ff7e924c55c3f744660988"
+    },
+    "control/wire/seed2718-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 121532,
+      "path": "control/wire/seed2718-pointer-512-trained-cycle.bin.gz",
+      "sha256": "8af1d4c086535de879c93e2ae4b0a39f925709594bc8c355f6ed5ff5a3fc46a9",
+      "stored_bytes": 29459,
+      "stored_sha256": "9afbb2a8d1f45ae935f467e28da0b6865383f669d2bffd123731e538f93c4d79"
+    },
+    "control/wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 148280,
+      "path": "control/wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "2d019cc67eaab69cb3fba6654eb4f69e97ab76873261a13a65d9c5668b64092c",
+      "stored_bytes": 24465,
+      "stored_sha256": "52b7f09517cda72393446661c04fc75e3870a41cdec1f4c8d49a80a6c5041990"
+    },
+    "control/wire/seed2718-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 140916,
+      "path": "control/wire/seed2718-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "82b3a1bc332f145919c0caa63280187470718f0982f146e6376fcdce391582f2",
+      "stored_bytes": 34741,
+      "stored_sha256": "71fdd65852d9854d43caef3b02e60a13c32ce3a3526b8e1df06c55d3f282dbc3"
+    },
+    "control/wire/seed2718-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 132216,
+      "path": "control/wire/seed2718-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "0c6376667a64f09ee30735059a81fbccc02dcec98522b21cde59b4a3d95ad0e0",
+      "stored_bytes": 29624,
+      "stored_sha256": "a08bf0c34dd4c3d2817b648193d092540ff8a6968014d8273227700529e0bf10"
+    },
+    "control/wire/seed3141-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 146404,
+      "path": "control/wire/seed3141-literal-2048-trained-cycle.bin.gz",
+      "sha256": "1a667eb5fdc88158a559c6b2b36b4a8bc74039b12cc1b548702edad90e27ede2",
+      "stored_bytes": 19467,
+      "stored_sha256": "7f3202961e4b87320e5fa83e7d451f3b909717bc7d08c8bf4404a8a961cc70c7"
+    },
+    "control/wire/seed3141-literal-512-trained-cycle.bin.gz": {
+      "bytes": 171052,
+      "path": "control/wire/seed3141-literal-512-trained-cycle.bin.gz",
+      "sha256": "fdf8d89c2b3ec7a6fc0740a9d206d0cd8af8e154ce5bcf1d9ca5a33ae9063b82",
+      "stored_bytes": 23287,
+      "stored_sha256": "1ecc4bd4b4fffd3764d8fd854d93ebc68e12346672a31c863d7fcaa85bb72393"
+    },
+    "control/wire/seed3141-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 152688,
+      "path": "control/wire/seed3141-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "15d2ab8fee726eeb9328c8b7c91637dda6372cdf4f8e86c10240e053a896df59",
+      "stored_bytes": 20650,
+      "stored_sha256": "48a8e6f356ace8c070ae6cdf02f6b5876193b0395ff871730ef6a524c21c7f59"
+    },
+    "control/wire/seed3141-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 150376,
+      "path": "control/wire/seed3141-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "ac946016e2dcbb1c6b7820d82e36b0c91dc7363d91281c4cc3d2a7de716e7070",
+      "stored_bytes": 21285,
+      "stored_sha256": "6e73f3f35973b71ca05baa7fe7689a301ed8c16f480db4dc2b999a206a31f24a"
+    },
+    "control/wire/seed3141-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 130692,
+      "path": "control/wire/seed3141-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "5449e0642f20d6ac3be5899e08304cc93977fffc94981824cd34804ef778f095",
+      "stored_bytes": 22896,
+      "stored_sha256": "227f0b5ece334c18d774aee07af1e5e17673da0d13425a953ebf76c6af56845a"
+    },
+    "control/wire/seed3141-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 142412,
+      "path": "control/wire/seed3141-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "03dc3afe53e3081ddc0c20b503bfaaa3bdcf98fd0118aed2955159bc1a51f152",
+      "stored_bytes": 35149,
+      "stored_sha256": "111bc6ac8d151a84a540b0c29dcd0e2589eacf153a506714b634876b08471667"
+    },
+    "control/wire/seed3141-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 153612,
+      "path": "control/wire/seed3141-pointer-512-trained-cycle.bin.gz",
+      "sha256": "4b63ee5be586a73b6b6430ddc01356b3a87dc5d515eac0b696ec12a86b337b49",
+      "stored_bytes": 34984,
+      "stored_sha256": "b07cd612cd7d57c9390c6c141c1e83881ec3f7a3d6aa9f87b20c2a198fda985f"
+    },
+    "control/wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 131404,
+      "path": "control/wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "50e167dc09a1c2db86f76c2ba1e75e98e9b7f36f883cc774a2f648b4054ba0d9",
+      "stored_bytes": 23160,
+      "stored_sha256": "201efd35826df2aa9dceeeec131f6c9d4ba505f8c01619918e55c5ff4448df4a"
+    },
+    "control/wire/seed3141-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 140848,
+      "path": "control/wire/seed3141-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "8cd1306a6928042b4913f41a40eaffb3e99eda64d3fd1ec0b752f3e8b88893b1",
+      "stored_bytes": 34747,
+      "stored_sha256": "6010dce683f112fd737c248b3c1eb63fe42c4fe4cab48f8888da7a78f8b414a4"
+    },
+    "control/wire/seed3141-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 154252,
+      "path": "control/wire/seed3141-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "c4d2bfc8cbc8cc00c531e5100fb618268ec9e12b39e307ca9c54f47f0bf23803",
+      "stored_bytes": 34707,
+      "stored_sha256": "703e29dbc24d5364e36f1df7da4addd90116e629c216361e7f29f45c1856f19f"
+    },
+    "control/words/decoder.py.txt": {
+      "bytes": 14783,
+      "path": "control/words/decoder.py.txt",
+      "sha256": "6c6cb5cf5d55d5ae6dbc8ade6be8320b50d2b024f13dc95414758597dcace250",
+      "stored_bytes": 14783,
+      "stored_sha256": "6c6cb5cf5d55d5ae6dbc8ade6be8320b50d2b024f13dc95414758597dcace250"
+    },
+    "control/words/plan.json": {
+      "bytes": 8010,
+      "path": "control/words/plan.json",
+      "sha256": "d5feeb508c03ae34b74dd6a36e0d5ae2b4a45c87cde59734e765a86cfd17f565",
+      "stored_bytes": 8010,
+      "stored_sha256": "d5feeb508c03ae34b74dd6a36e0d5ae2b4a45c87cde59734e765a86cfd17f565"
+    },
+    "control/words/seed1729-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 184302,
+      "path": "control/words/seed1729-literal-2048-trained-cycle.bin.gz",
+      "sha256": "8bc1db33b546a84e096bd4864de48af3f2876828d0a649861218790c9c4765fc",
+      "stored_bytes": 23589,
+      "stored_sha256": "a1aa67d90593ef3b09e8d86da9443bdd51b345c52e5520401e8a8175bea0f459"
+    },
+    "control/words/seed1729-literal-2048-trained-direct.bin.gz": {
+      "bytes": 141878,
+      "path": "control/words/seed1729-literal-2048-trained-direct.bin.gz",
+      "sha256": "4892e783c3b4b2c6720cc09f9ffa11b2359e8da6429e0da02c4c20a671a59b06",
+      "stored_bytes": 19066,
+      "stored_sha256": "53b74171f432f55eb9103a6dd76d8a0e04ab59edb5e432628cf0e37e72382c83"
+    },
+    "control/words/seed1729-literal-512-trained-cycle.bin.gz": {
+      "bytes": 279682,
+      "path": "control/words/seed1729-literal-512-trained-cycle.bin.gz",
+      "sha256": "ca9c7e46c13ed082a2d8e8312b0644c796ca85ccd6577206f6028a25552e96ed",
+      "stored_bytes": 33979,
+      "stored_sha256": "056eeecf84907956faec41b547c183549dcb45b9db5f9cff2bc60b01d3c12ce5"
+    },
+    "control/words/seed1729-literal-512-trained-direct.bin.gz": {
+      "bytes": 151010,
+      "path": "control/words/seed1729-literal-512-trained-direct.bin.gz",
+      "sha256": "87422e3590628754d4fc7feec82e1367fa2af5e62a50f1f299bed6ebb695882e",
+      "stored_bytes": 20561,
+      "stored_sha256": "6814530487e66cd332b164af4600a1eacea65495329072b407415c1381fb34b8"
+    },
+    "control/words/seed1729-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 180958,
+      "path": "control/words/seed1729-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "3ba30498f2c8fe227ee45c2cfd05663a0ae41fffe59e9dc450e293a28aa18e5e",
+      "stored_bytes": 23664,
+      "stored_sha256": "58c11f68795dc2705d51c15e522fdbe9364c6a7c5f6fd86ae1c025939474d899"
+    },
+    "control/words/seed1729-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 143274,
+      "path": "control/words/seed1729-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "8f9e7168df45868a433310f1ee019cf2819996872ef066600505eda358f1bb7a",
+      "stored_bytes": 19273,
+      "stored_sha256": "cee1eef61cdf5abb04adadd1d15e62fe4d96a81a90a79c49eddce2d8fb4b4f94"
+    },
+    "control/words/seed1729-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 298074,
+      "path": "control/words/seed1729-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "35fe4fef0098aeaf2ba59976e417d41f303c84db2d01b84f38ecbe9780743518",
+      "stored_bytes": 34695,
+      "stored_sha256": "a13b023c9781a2264676da3ab2641d359f140f0dd5f53944006bf53ce5ede9c6"
+    },
+    "control/words/seed1729-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 188798,
+      "path": "control/words/seed1729-literalrl-512-trained-direct.bin.gz",
+      "sha256": "5f28f796e505c281b2d55374e0bb760496df8bd4c01a0b1a6b99f7ab3af74a2b",
+      "stored_bytes": 25043,
+      "stored_sha256": "b42b64c5d3958e3696834333f5b88c4e00ace10da4962f70118e4147183e7465"
+    },
+    "control/words/seed1729-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 203206,
+      "path": "control/words/seed1729-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "0df43ac30e38f8922f1f27bce111356ecd304ac8b4e857d9f2f9bd0da9da7ded",
+      "stored_bytes": 28116,
+      "stored_sha256": "332157a7f639a166a6fe5e8721b3bc0a71642d9d74ebd963cc0bc039b515adbf"
+    },
+    "control/words/seed1729-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 152778,
+      "path": "control/words/seed1729-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "8db692fd4f056021e73859f27dfd140e8724354f74ecb97d3a1199a6457496b1",
+      "stored_bytes": 26598,
+      "stored_sha256": "d7f7e5bbf452ebb38fd2c845c5dd1a2d2ab4618a754e2d7e2be5fb5d1ba5acf0"
+    },
+    "control/words/seed1729-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 170494,
+      "path": "control/words/seed1729-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "34b00c3e1dfa5cbdaba434a822e7e46a9be25a89d5153584955c36eeaef77721",
+      "stored_bytes": 36431,
+      "stored_sha256": "a1c01da8beed4a3dcd322e3a57c5a38dc808f0602e053ca5dd153bef48db9883"
+    },
+    "control/words/seed1729-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 133830,
+      "path": "control/words/seed1729-pointer-2048-trained-direct.bin.gz",
+      "sha256": "78fe9c6252e0fffa25f00938c7eba3be9a8389a33e7ebf4a70039454446a9d6c",
+      "stored_bytes": 33074,
+      "stored_sha256": "98b3eed5c9f0a57d8d7619e20bb40adc8efd879f9183eba32447a9781efb8a84"
+    },
+    "control/words/seed1729-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 311542,
+      "path": "control/words/seed1729-pointer-512-trained-cycle.bin.gz",
+      "sha256": "eb208907b34199b50eff2d9c94d050048ada3c718f222b322feb4a245a635373",
+      "stored_bytes": 52037,
+      "stored_sha256": "9c2e0f97cff3dab7d27bb50a5edc4f692c1f54ec87cb77ff997f6bfc701b952a"
+    },
+    "control/words/seed1729-pointer-512-trained-direct.bin.gz": {
+      "bytes": 211198,
+      "path": "control/words/seed1729-pointer-512-trained-direct.bin.gz",
+      "sha256": "82e8646a32577cccd6857bc4e5524ce2b7c96ea7cc1947d178e81322984ebad1",
+      "stored_bytes": 44304,
+      "stored_sha256": "51a0bf233d1f9ad64cd7b5f4d28babbf4e83ed83e4e0ef2b0df7762fd78bab68"
+    },
+    "control/words/seed1729-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 191794,
+      "path": "control/words/seed1729-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "6b18f9cade7b2f28121711af43f75e4a56f7c1ac3337561b91f04f88c86c0d7d",
+      "stored_bytes": 26497,
+      "stored_sha256": "b89faddcf1f3095fb3d0c54509da990e97af0c3ab6ad367407c836df62cd02fc"
+    },
+    "control/words/seed1729-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 142506,
+      "path": "control/words/seed1729-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "a5650c6a3070a33169f9c5a4351f689d3edce18c3bb7f61b357891fd5186ba8c",
+      "stored_bytes": 24836,
+      "stored_sha256": "4f8560cbceca61723e0a3b5725aba66a43f8952dae7bd13241d63334ca609151"
+    },
+    "control/words/seed1729-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 172814,
+      "path": "control/words/seed1729-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "b831613d4587268edd40a4544168cde0621d2b2a89973f0a9be81b12c8477c8b",
+      "stored_bytes": 37088,
+      "stored_sha256": "9e533b49c824230bb21f4d97e00d9a379c04bd71ce135821808b5703d16bde35"
+    },
+    "control/words/seed1729-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 141342,
+      "path": "control/words/seed1729-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "2b6b623a4668b024d68968cf08be28b8e94c757044017f05e4520ae1b01d3360",
+      "stored_bytes": 34932,
+      "stored_sha256": "68392201b7289b427c108ce9e9261bb6f2b3929db4e0b56d11b4e70473ec552e"
+    },
+    "control/words/seed1729-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 232070,
+      "path": "control/words/seed1729-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "c1b25e876e302465e62cc81e4cdb530ce8b68ada3431e7adfd7c730ae4dd2cf8",
+      "stored_bytes": 41013,
+      "stored_sha256": "1189ffa74cf330decfc382200898e4cb3f3aa56cb5f1b720f2a6674ea12563a6"
+    },
+    "control/words/seed1729-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 159406,
+      "path": "control/words/seed1729-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "e62fed2ea4f94499fd3e3cbfae2d6301302b1dd935e1eb5969d980dd3148f13e",
+      "stored_bytes": 35033,
+      "stored_sha256": "693e6a6eddbd868ed4bad5a3f8f019235ddffc8f7be6bbc0ea61641634593a72"
+    },
+    "control/words/seed2718-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 172022,
+      "path": "control/words/seed2718-literal-2048-trained-cycle.bin.gz",
+      "sha256": "221207fba335b8a5d7321114d76c1de0c85b7cf960f8e2a381860706d25eefd6",
+      "stored_bytes": 21573,
+      "stored_sha256": "a4196a94ffe024a33a75c62e44fa90ace779ba0c40507bf869a192bb23a2ef36"
+    },
+    "control/words/seed2718-literal-2048-trained-direct.bin.gz": {
+      "bytes": 146298,
+      "path": "control/words/seed2718-literal-2048-trained-direct.bin.gz",
+      "sha256": "6dbcb3937c604c4b5dab4517e7cb246195a10480d6306a79cea11072f0ebb141",
+      "stored_bytes": 19616,
+      "stored_sha256": "90cb6ac12b4602860169f1088d563a7d835b5765eaab051111bb351327d9d4cb"
+    },
+    "control/words/seed2718-literal-512-trained-cycle.bin.gz": {
+      "bytes": 258666,
+      "path": "control/words/seed2718-literal-512-trained-cycle.bin.gz",
+      "sha256": "ada47c7706cfbb0d4e187160f4e87a217c146f3ff73c8fadb912dfa2757c3c5a",
+      "stored_bytes": 28447,
+      "stored_sha256": "23c5c74cfc531414057c1104102183585915e9c1f8435fe8e607d5596a453ae3"
+    },
+    "control/words/seed2718-literal-512-trained-direct.bin.gz": {
+      "bytes": 180110,
+      "path": "control/words/seed2718-literal-512-trained-direct.bin.gz",
+      "sha256": "ead7706e71f42e65987cd9a101fa928ceada121d88dec1fc2d64af5fababf587",
+      "stored_bytes": 23425,
+      "stored_sha256": "83f9adf6e6615d5b0c9ef8c6cd653c73b3bca475572a1263a3a77547d784fa43"
+    },
+    "control/words/seed2718-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 190330,
+      "path": "control/words/seed2718-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "f5f15d79f02b21ab8c97688cb37cf6cdc8c99488a8c968f61839584d23fed1d2",
+      "stored_bytes": 24149,
+      "stored_sha256": "075b599f18608b6ba3dc3d5b22d54ed687b1dff4040f78f3c9c797b636484869"
+    },
+    "control/words/seed2718-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 144966,
+      "path": "control/words/seed2718-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "cc0866b17140256638ed7b99f85ef69b45c00cf05c724162884b12c01041bb4c",
+      "stored_bytes": 19463,
+      "stored_sha256": "60c3d6a78eb433cb83f5ac78e4f535749167e67a134922c2d3918b6e134d1f74"
+    },
+    "control/words/seed2718-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 217270,
+      "path": "control/words/seed2718-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "f7cfe68aedfeb3f2ce14e18d963d2bd5a818abc6df509b9155b1540e63ac15c9",
+      "stored_bytes": 24913,
+      "stored_sha256": "0b0bb35ab4994d1cb00df43713201feb6f1aa0985171435d144f674172bfc1e8"
+    },
+    "control/words/seed2718-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 158518,
+      "path": "control/words/seed2718-literalrl-512-trained-direct.bin.gz",
+      "sha256": "7d7ae4310c015a93478aa71a887eeba2449eddeb3ab58ab403b9f979a8246ca7",
+      "stored_bytes": 21635,
+      "stored_sha256": "bd22110e06acdc8dad755c6ae9668b11397a86feeed6f82ab72f5977ef4eba01"
+    },
+    "control/words/seed2718-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 217062,
+      "path": "control/words/seed2718-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "94c7b6df5e8d7e7a9021d5faea297d98c073faaa1570d56a308f40753d555be1",
+      "stored_bytes": 29718,
+      "stored_sha256": "ec29a9c054dade558306f6a05f38700f465ef8719d13ff0b4b54ccb98bf68b54"
+    },
+    "control/words/seed2718-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 136410,
+      "path": "control/words/seed2718-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "132a954b8622aa039111b22e9e6fcdc11f4dfe6f735dae6ac4eae794a92651f6",
+      "stored_bytes": 23212,
+      "stored_sha256": "8d16fb5c9176c2661e839555a5d2e6e0acfd7d26ac28e134554f9a0595b49170"
+    },
+    "control/words/seed2718-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 179362,
+      "path": "control/words/seed2718-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "c266a7ecf30195d14bda2d36f1d2c6241598dbef8a1ad8514debb259214a5f81",
+      "stored_bytes": 38410,
+      "stored_sha256": "6d5c19df001c9028b3cadc59dc364af1fa005d277e22cab0c9e259e1a8d0fc25"
+    },
+    "control/words/seed2718-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 138134,
+      "path": "control/words/seed2718-pointer-2048-trained-direct.bin.gz",
+      "sha256": "e5f5c4194c88946dbc9aa18b8d32bc76f97ad82d964d290cebda8b8934871621",
+      "stored_bytes": 34271,
+      "stored_sha256": "4103ca36f72ca3d8dce61beab27d31563fc8166866d9ee33b5220a94aa39f61e"
+    },
+    "control/words/seed2718-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 223782,
+      "path": "control/words/seed2718-pointer-512-trained-cycle.bin.gz",
+      "sha256": "189a2d7dcde9df544538e9aeac0fc22010d0864dffe36b95011d4933b583064c",
+      "stored_bytes": 41054,
+      "stored_sha256": "dc798a67674ff6173897faf85d395f0e8d8b4810c8c19bd20f7c15f6681de015"
+    },
+    "control/words/seed2718-pointer-512-trained-direct.bin.gz": {
+      "bytes": 140810,
+      "path": "control/words/seed2718-pointer-512-trained-direct.bin.gz",
+      "sha256": "308b7fcb800f1d72a23077d28f80cc6500a4c07ac41c798c800f7a713423632c",
+      "stored_bytes": 33871,
+      "stored_sha256": "a169b59f7e4d6fb7e441c76b4b53c52a9ccf105247538394d3dabb3797830d66"
+    },
+    "control/words/seed2718-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 258538,
+      "path": "control/words/seed2718-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "140704395f05ce81f8c8b97ff9fd0fc9a5b351df86952fdfea6a4b91dc5323aa",
+      "stored_bytes": 35351,
+      "stored_sha256": "d09276b0732069c7ada833ab3447967b0021d4d30647b6fb2e731d09a9a3403e"
+    },
+    "control/words/seed2718-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 151974,
+      "path": "control/words/seed2718-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "51ee297cc4bb32ff5c24b8d1b1d992479fc36b90ba08a4b71142d357c00b7bbf",
+      "stored_bytes": 25916,
+      "stored_sha256": "7456fb6ba5e4b0a2f56ef006315756c15ffb04550a4f61fa4975bf5ffa5a64f0"
+    },
+    "control/words/seed2718-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 193586,
+      "path": "control/words/seed2718-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "0b0ab69412fcbf5c4738da63bf9cffdd3ac53888eda5d0b138654ce440ad778a",
+      "stored_bytes": 40527,
+      "stored_sha256": "530db6a851c0b816a021e265318a30793aa8817cf852c1d482d57e384fe668e4"
+    },
+    "control/words/seed2718-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 139606,
+      "path": "control/words/seed2718-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "ddb5859ab8676a387f7ae04f4228ac541c80133efe3dd206d000fa2ac027fe4c",
+      "stored_bytes": 34247,
+      "stored_sha256": "e03f8d5ed7a7f5b4f3de9808016c3923ed0d313229baede959a2f4c700a44716"
+    },
+    "control/words/seed2718-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 231326,
+      "path": "control/words/seed2718-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "d3b0b4191c66ee7afc15519726a4d8cfd5bc37c22224c0df8453c09800e8dc53",
+      "stored_bytes": 40415,
+      "stored_sha256": "44c64179853d12addc3de61090b7362d737e1098a1fdd2d950533c3c62927f79"
+    },
+    "control/words/seed2718-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 150486,
+      "path": "control/words/seed2718-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "0872f568c61136ac12a6d5b5ce6685f9038a623423d9407143fb79a748ead00b",
+      "stored_bytes": 35252,
+      "stored_sha256": "17a9293c28f48455299d7e6c9517b3bd95f4e19a1a9e4db76e801041e8e34dd7"
+    },
+    "control/words/seed3141-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 193002,
+      "path": "control/words/seed3141-literal-2048-trained-cycle.bin.gz",
+      "sha256": "170d68c85fcc9ab0d7fff220e9dc5c8dc1f16fe96ff91f4b8a675681134c43aa",
+      "stored_bytes": 24372,
+      "stored_sha256": "697ad0c62130966ebbbe0ad460315db4ccd3ce4160e8672477d5d11fbf83e32e"
+    },
+    "control/words/seed3141-literal-2048-trained-direct.bin.gz": {
+      "bytes": 148474,
+      "path": "control/words/seed3141-literal-2048-trained-direct.bin.gz",
+      "sha256": "d3eb91f02b6ab7e84b15c1bbc5c98931b9dc4a89f6d3b20e2dc39d49b5e31998",
+      "stored_bytes": 20199,
+      "stored_sha256": "356d2b5ec124cdc279f50fdf8995f36801230a4165b48120214b94afa308ce8e"
+    },
+    "control/words/seed3141-literal-512-trained-cycle.bin.gz": {
+      "bytes": 230278,
+      "path": "control/words/seed3141-literal-512-trained-cycle.bin.gz",
+      "sha256": "f4e2f82efecae384b81796470debc6596f6bf03e02bb001f47691f61b4b0f9e3",
+      "stored_bytes": 27261,
+      "stored_sha256": "87179045a2c9d68f602d09f30e64c6e3a14d241366640dcf95036485e89e4cbe"
+    },
+    "control/words/seed3141-literal-512-trained-direct.bin.gz": {
+      "bytes": 183970,
+      "path": "control/words/seed3141-literal-512-trained-direct.bin.gz",
+      "sha256": "ef039f2d0d7037615597abb49ce82c2278fd45f1b371ee36481daf60a5145b1f",
+      "stored_bytes": 23909,
+      "stored_sha256": "ec0820024afb6459ea69bdb7cd982585a1120a9e6fddbac9c148828473230bbd"
+    },
+    "control/words/seed3141-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 177970,
+      "path": "control/words/seed3141-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "9a9df1e1c9e627ce95ff9a320547d263d8749bf9c82f6f436c0a21cd43151a0c",
+      "stored_bytes": 22684,
+      "stored_sha256": "b40ab6668952a65c47480d532e9667d8101003575825c00475dcce0ef8f4092c"
+    },
+    "control/words/seed3141-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 150162,
+      "path": "control/words/seed3141-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "4d3703509dea701464898203b57fc976736353ad8c28c3e496584268ad9957db",
+      "stored_bytes": 20445,
+      "stored_sha256": "6455c8f8461b3709154f3c332ab140c966c43bc3756bdb4f3a3084469bf5ea6f"
+    },
+    "control/words/seed3141-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 233406,
+      "path": "control/words/seed3141-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "8114ab869dfccaf4376e726301db27b6a57435b0fed71496a3175cca9f413eeb",
+      "stored_bytes": 25646,
+      "stored_sha256": "aad4246ab9ab59d3fbdbf53586c5fdeea2ed0a9417ad0417e02674be9677f6d2"
+    },
+    "control/words/seed3141-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 170534,
+      "path": "control/words/seed3141-literalrl-512-trained-direct.bin.gz",
+      "sha256": "283d31eb6e13ae54d1ebc6af00772e80afa2b44de2da45c9d0f4fd13ddba450a",
+      "stored_bytes": 21756,
+      "stored_sha256": "dce10a0a3617569410ffbd95c2084dd03d29ac2f3706512c265de0d268bb6cdd"
+    },
+    "control/words/seed3141-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 185866,
+      "path": "control/words/seed3141-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "661d5bf5662a4ea18e3d219e483c9ccf623f0108cbc37ed499ab7c19418b0f43",
+      "stored_bytes": 25637,
+      "stored_sha256": "a83299ca829b5f5f9b1391d1bb2141766e3c83ba3ec98fbe67170cf1f85863a4"
+    },
+    "control/words/seed3141-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 136826,
+      "path": "control/words/seed3141-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "6005436d95fb2623f8dfb33276e407a936e8ce1f12649b92949cd9d547ce5257",
+      "stored_bytes": 23927,
+      "stored_sha256": "f83cbb9ddd813a6822be9250ca2cbd4b76a4d098e855a63412e9b145dfbd4eae"
+    },
+    "control/words/seed3141-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 176870,
+      "path": "control/words/seed3141-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "7c1447cfeb27cf8b172fe8b1e1fc434012b52abe98041e18338a79643f18db8e",
+      "stored_bytes": 38045,
+      "stored_sha256": "32136bc8b8576bd63f425dcabf66b001d968b5cab62731ea653da3f7c92866e4"
+    },
+    "control/words/seed3141-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 137954,
+      "path": "control/words/seed3141-pointer-2048-trained-direct.bin.gz",
+      "sha256": "96dde4022d0e719cfb5abd39208204613a4c4391705fed607419a7a5e267d11e",
+      "stored_bytes": 34328,
+      "stored_sha256": "84b1264fc3f929235e2691d212b2fb5601d3fb5839e1ca9b47fcf02f0782b735"
+    },
+    "control/words/seed3141-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 199298,
+      "path": "control/words/seed3141-pointer-512-trained-cycle.bin.gz",
+      "sha256": "e448323615b9bf2960e25309acee34c0bd5d982168ef5b718aca063082078a7d",
+      "stored_bytes": 37994,
+      "stored_sha256": "eb3ae704f060fae9387da82521e52a20e3f7d6852f2e8bfdc21d9902cecb44c1"
+    },
+    "control/words/seed3141-pointer-512-trained-direct.bin.gz": {
+      "bytes": 152238,
+      "path": "control/words/seed3141-pointer-512-trained-direct.bin.gz",
+      "sha256": "dfa1544a2e6838357ecc0e8ea7240bd2c9d0ceeb80da7ea12809750147a81dd2",
+      "stored_bytes": 33957,
+      "stored_sha256": "e900643ca6a6d94e49fa7a588fa34ec207b21d9a2c9331933d974b25bae00fad"
+    },
+    "control/words/seed3141-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 211930,
+      "path": "control/words/seed3141-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "8e3d21a6f404745bd1867370b6cd98a044d2a00ae26bd4a53879f739f43d3547",
+      "stored_bytes": 29152,
+      "stored_sha256": "0909089a2c4891cbfcde47356708be91c41105b1a712afd27df2225262fddc14"
+    },
+    "control/words/seed3141-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 145534,
+      "path": "control/words/seed3141-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "9805fd987ec136001e6592de51c599f8293c870650a5499ad4bcddd00c4e69e3",
+      "stored_bytes": 25150,
+      "stored_sha256": "b91086000921be6970a4bd959979ac4ad92f9902d9f21a33dc6b7494e3a7801f"
+    },
+    "control/words/seed3141-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 174366,
+      "path": "control/words/seed3141-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "11c84089be5371686a6d48ec8c0bd613c04c1d82235a823f744d524390b4e532",
+      "stored_bytes": 37369,
+      "stored_sha256": "c2a47822c2b0967438b9503d7e74056c727381948347ef79da535b815f7791f3"
+    },
+    "control/words/seed3141-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 140018,
+      "path": "control/words/seed3141-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "71298fc92f47354766d0bd56be7557eb83217c7077d73b7d680568c713b09ce3",
+      "stored_bytes": 34782,
+      "stored_sha256": "366202bdae8775ccf664abff7a78e024aa3cdb4f0f2ec1221905854071e812f8"
+    },
+    "control/words/seed3141-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 373022,
+      "path": "control/words/seed3141-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "e7ffbcda66b2006245fc25d2d867b0b1d8c997420e05daadc99b480a85fed5c4",
+      "stored_bytes": 48521,
+      "stored_sha256": "2aefdc80342498c4c1b88bc6200eaa0e1e799236b2d5a9d19c733791d4f63e7d"
+    },
+    "control/words/seed3141-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 154802,
+      "path": "control/words/seed3141-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "fc665643690c99365198e298a3e2d23c051248507c1e79d10f26426125f161a1",
+      "stored_bytes": 33886,
+      "stored_sha256": "8d5b0b5c392becd6f2a97ff1509a67545c1a7183c0b8f369f6c43e2dbb4dc75b"
+    },
+    "controls/positive.tsv.gz": {
+      "bytes": 460849,
+      "path": "controls/positive.tsv.gz",
+      "sha256": "5d60c581b24bc6d41d4e5bf3bd8a6d7fe6330c22038bbb999001b9f58439cf93",
+      "stored_bytes": 70064,
+      "stored_sha256": "760099f9f0c9b20e8a97f2a2b1b6c394a3cc65be33103b285ed3ac10bf87950e"
+    },
+    "fit/experiment.py.txt": {
+      "bytes": 33858,
+      "path": "fit/experiment.py.txt",
+      "sha256": "b2ceb8501891c55c17a6fa4488d6bd7c781cd9da51e8e0c92deeb21fb2613d34",
+      "stored_bytes": 33858,
+      "stored_sha256": "b2ceb8501891c55c17a6fa4488d6bd7c781cd9da51e8e0c92deeb21fb2613d34"
+    },
+    "fit/plan.json": {
+      "bytes": 3540,
+      "path": "fit/plan.json",
+      "sha256": "793e07dd817f037f5da9c5451f1a7d77304624f26796557f5b76267f640cc302",
+      "stored_bytes": 3540,
+      "stored_sha256": "793e07dd817f037f5da9c5451f1a7d77304624f26796557f5b76267f640cc302"
+    },
+    "library/compiled.json.gz": {
+      "bytes": 6865998,
+      "path": "library/compiled.json.gz",
+      "sha256": "695f514088e309e1cbc3f52e24ac28115cba6cead04388f34cffb901b9533927",
+      "stored_bytes": 845678,
+      "stored_sha256": "e7662140b8d8494066253ff953a16636df4203a2404506d864dda4086d295967"
+    },
+    "library/index.json.gz": {
+      "bytes": 286327,
+      "path": "library/index.json.gz",
+      "sha256": "de210f9fe7a4c89438052d6b984ee46c79e1912234915c87e91f31c0dfd4ce0d",
+      "stored_bytes": 72476,
+      "stored_sha256": "d30e6f4baa7e38bd724e47234c6efe43447247452d5115940786b13e36ba205a"
+    },
+    "native/CR1.bin.gz": {
+      "bytes": 160955,
+      "path": "native/CR1.bin.gz",
+      "sha256": "4421646f8125be32ece13cc54c4dfbb8be286f5d27144140f1149386d01da437",
+      "stored_bytes": 34846,
+      "stored_sha256": "48bd4ba622b6d15581415e306cf17dc3f30b6c60923d168e9de2e8f24b3857c0"
+    },
+    "native/examples/GatePanel0.tsv.gz": {
+      "bytes": 22774,
+      "path": "native/examples/GatePanel0.tsv.gz",
+      "sha256": "d512de33384e7eeb02791fc8fccb0d0099543388cde6b7431380851b8ab51bbb",
+      "stored_bytes": 3327,
+      "stored_sha256": "d1b008a950abeb57c1b400c7f96051fbb21ee044bedc9b7b1304bb5bda7b1ba3"
+    },
+    "native/examples/GatePanel1.tsv.gz": {
+      "bytes": 36047,
+      "path": "native/examples/GatePanel1.tsv.gz",
+      "sha256": "d64148b1ff600576b7179fcd92abbd9b31a80d700a29f421547b3f40a8dd3638",
+      "stored_bytes": 4695,
+      "stored_sha256": "d726cbd291f54ac06b2346030d92ed493decc4ae0066c89eddf69f661c407483"
+    },
+    "native/examples/GatePanel2.tsv.gz": {
+      "bytes": 41691,
+      "path": "native/examples/GatePanel2.tsv.gz",
+      "sha256": "5ac87674d5e2218eb0173c86ad8420084eb70c45c622d70db273237038d15f14",
+      "stored_bytes": 5992,
+      "stored_sha256": "edfbf5d8a8fff1644fd5c5e07e6bd20d0ff56053cf4891b43c0abd761e514e12"
+    },
+    "native/examples/GatePanel3.tsv.gz": {
+      "bytes": 42049,
+      "path": "native/examples/GatePanel3.tsv.gz",
+      "sha256": "d67b4b2b746052f4db5c4b585e1ea2ecb02eaa020c014b6d3e5a2d13ee04f5de",
+      "stored_bytes": 5871,
+      "stored_sha256": "4cae6bef8f0c63f84450b2ff50a283ad98b6df32ab32872c738b1d0ec0aa936e"
+    },
+    "native/examples/GatePanel4.tsv.gz": {
+      "bytes": 41000,
+      "path": "native/examples/GatePanel4.tsv.gz",
+      "sha256": "44d276735986912f0bc57dd32e6a82c974809b2096f8094dc3ca1bba74e5ebc1",
+      "stored_bytes": 5927,
+      "stored_sha256": "8d6776b972767a1dd58e2034f0dda4e2199ea2d1744637acf39ca34d0bc148d9"
+    },
+    "native/examples/GatePanel5.tsv.gz": {
+      "bytes": 29232,
+      "path": "native/examples/GatePanel5.tsv.gz",
+      "sha256": "1faeeb7e6fcf4380a7c23da752d2c97d4d5775f83f7e2c208024f2cf2e07a223",
+      "stored_bytes": 3545,
+      "stored_sha256": "d51f2fde39f45c4a878677a66efe7e7cb8deb786feb0e17daa32ed8fb4919122"
+    },
+    "native/examples/GatePanel6.tsv.gz": {
+      "bytes": 37717,
+      "path": "native/examples/GatePanel6.tsv.gz",
+      "sha256": "b2653e666ff6544b9d756a6ba0e38e255117f2c0f0872b2b8c0a3e3ecc888c60",
+      "stored_bytes": 4990,
+      "stored_sha256": "0c92f15c065ba52fd19519e6a00e4942b35e3f2750bc165e72edeceb3202bf2f"
+    },
+    "native/examples/GatePanel7.tsv.gz": {
+      "bytes": 40766,
+      "path": "native/examples/GatePanel7.tsv.gz",
+      "sha256": "37fa874db91b0ae36668046bcd624df6e2d57e25ac2db5f97432a728110c8ae2",
+      "stored_bytes": 5785,
+      "stored_sha256": "d2010200af58fbff3cac57ef0ffb2c608c205734b25c04e5090eeb80575e6110"
+    },
+    "native/examples/GatePanel8.tsv.gz": {
+      "bytes": 40375,
+      "path": "native/examples/GatePanel8.tsv.gz",
+      "sha256": "6c91bd6faa871487428392b8dc70b38f64f46e6c5f820095eda5da4b0880a30e",
+      "stored_bytes": 5842,
+      "stored_sha256": "08c334013b95ccf81caaa1a704868ded7db7603d2f575c63477c0d8cff719986"
+    },
+    "native/index.json": {
+      "bytes": 51928,
+      "path": "native/index.json",
+      "sha256": "af7333f5556cfc02766e1d9aea5896e248d3bc0c2a54224f18c60dbf9f5660d0",
+      "stored_bytes": 51928,
+      "stored_sha256": "af7333f5556cfc02766e1d9aea5896e248d3bc0c2a54224f18c60dbf9f5660d0"
+    },
+    "native/paragraphs.bin.gz": {
+      "bytes": 51842,
+      "path": "native/paragraphs.bin.gz",
+      "sha256": "9de816bf5217556e7f46e143d47ae897875bf78f93ac60fb6337be07c3888053",
+      "stored_bytes": 18872,
+      "stored_sha256": "acd6dee97ecbec1413b2c964eb51ebb7b03480ec99c9d2bafa7052b7c1553607"
+    },
+    "observations/native-TermCycle1.json.gz": {
+      "bytes": 1028,
+      "path": "observations/native-TermCycle1.json.gz",
+      "sha256": "c0088f607226d2236a9285c5626df37f3df32ea34871c334964cad3f72730600",
+      "stored_bytes": 561,
+      "stored_sha256": "4a60fc14053a2c4ca4632c815158e4c7fc14d09deaa288a0a91c66f264ee32f0"
+    },
+    "observations/native-TermCycle10.json.gz": {
+      "bytes": 1030,
+      "path": "observations/native-TermCycle10.json.gz",
+      "sha256": "3c3dd87bc57a2b64870e291d55071872928792bf409a92f4650345d5ad00d9cd",
+      "stored_bytes": 560,
+      "stored_sha256": "63ab485183b37f2b4dab25279389f35ecd7c0f687bbd4b8ec974ae058b89e269"
+    },
+    "observations/native-TermCycle2.json.gz": {
+      "bytes": 1028,
+      "path": "observations/native-TermCycle2.json.gz",
+      "sha256": "fbeaeaa7945f05be5789f4088c0fab6e7bba472414efe706f332d7880531ece3",
+      "stored_bytes": 561,
+      "stored_sha256": "bac4f39ffa310e5abfd7576a1fe814f58ac9f380fb409d92708eeeb2242862a9"
+    },
+    "observations/native-TermCycle3.json.gz": {
+      "bytes": 1029,
+      "path": "observations/native-TermCycle3.json.gz",
+      "sha256": "f78ab19205c5b67d94e0ac70bad644ae38bac009028b129c03cf6dae151f9d85",
+      "stored_bytes": 562,
+      "stored_sha256": "573c9cd02a281310f6f9b2b1c18a48ae1a1d6863ec8bb3ff77359cfc1bdc0ca0"
+    },
+    "observations/native-TermCycle4.json.gz": {
+      "bytes": 1028,
+      "path": "observations/native-TermCycle4.json.gz",
+      "sha256": "da1a4b377a9c2fe8d48ce33cc9d40eaa7b82ea988e4d97abceb401e2f3961c49",
+      "stored_bytes": 559,
+      "stored_sha256": "a529df21bf99eb639927ab90581c6ea3dfb5ce7efa0911a3d78e61c3d21629fc"
+    },
+    "observations/native-TermCycle5.json.gz": {
+      "bytes": 1029,
+      "path": "observations/native-TermCycle5.json.gz",
+      "sha256": "00477d5b41421baf69278712d797f936b032b1d71ff9a99f6c0441065b9b06a3",
+      "stored_bytes": 562,
+      "stored_sha256": "fd977f0efaf201cdc6fc3cb22d87a1159e1e9c19c78391c7f63793b3671a7ee9"
+    },
+    "observations/native-TermCycle6.json.gz": {
+      "bytes": 1029,
+      "path": "observations/native-TermCycle6.json.gz",
+      "sha256": "bda850b94be8c12386a3f6dacb196f649173844bc4728868429e7d1a82389600",
+      "stored_bytes": 562,
+      "stored_sha256": "a703b0d9f36ad9dafee5bc08fae38a4f79c6cafb405f6dd2210851b788dd007b"
+    },
+    "observations/native-TermCycle7.json.gz": {
+      "bytes": 1029,
+      "path": "observations/native-TermCycle7.json.gz",
+      "sha256": "2a3627e37ad76e3679a793c49c22c15565492ecfc3fd5890dbe0e28b276511ac",
+      "stored_bytes": 563,
+      "stored_sha256": "1f8a7e3cb70d2ab4d285e3a2342a965918fc9a4c06319d0cfd521959a9a25161"
+    },
+    "observations/native-TermCycle8.json.gz": {
+      "bytes": 1029,
+      "path": "observations/native-TermCycle8.json.gz",
+      "sha256": "48375bf0b7b7e36c29f1422d2550945185045146c5114ab49a356ffd1c28b089",
+      "stored_bytes": 558,
+      "stored_sha256": "d6fabcc8abae7fcbee118859667fdac9c233f240db5e9376b337a1db82932722"
+    },
+    "observations/native-TermCycle9.json.gz": {
+      "bytes": 1029,
+      "path": "observations/native-TermCycle9.json.gz",
+      "sha256": "641cd85a4658f8f2f774e899047b08214bed5cb8234f50721b986cdafe194e4a",
+      "stored_bytes": 562,
+      "stored_sha256": "697f7197ea70bf5162e9e38788649f035bf2ca35ea4cbe9c1aa9c55f8f91befe"
+    },
+    "observations/native-TermsControls.json.gz": {
+      "bytes": 1021,
+      "path": "observations/native-TermsControls.json.gz",
+      "sha256": "2027dfccab1a33fb02dc25c554be3241943d062d614f7b7c33fe0d27ca251793",
+      "stored_bytes": 558,
+      "stored_sha256": "a5ecf7db0e3d02f7796c1e1403d389caf5fbfa69ff1ddcdc2fccdfed1a7b3f7f"
+    },
+    "observations/native-TermsReject.json.gz": {
+      "bytes": 1362,
+      "path": "observations/native-TermsReject.json.gz",
+      "sha256": "965e1ace3beb3b5884f62d3540f1ce1ffd4952413a8b6519e2d532028e874115",
+      "stored_bytes": 653,
+      "stored_sha256": "7ca113f50efc87985edccfb76e22b0eb5f6f2362ca068fd24c01e4ac3f395b97"
+    },
+    "observations/native-WordCycle1.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle1.json.gz",
+      "sha256": "6b526b0d84ff851bd541a12140373fe094d15a8c6f5f888e5cf0a908f339bac3",
+      "stored_bytes": 556,
+      "stored_sha256": "8cc05e25022a50a62535c5be7bacef487a5a5514d69f89413c1079ad6fb8f4e4"
+    },
+    "observations/native-WordCycle10.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle10.json.gz",
+      "sha256": "9451e872ddc4be28bb46f413060e39a921f7d38fa748f363349d92fae1499446",
+      "stored_bytes": 559,
+      "stored_sha256": "ab26140c5b0a260b3f577da0b7cac1908f11382d9cb499248edfc69e5ba24c17"
+    },
+    "observations/native-WordCycle2.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle2.json.gz",
+      "sha256": "2894c6f61e7aa40e464c4564a1f5b1ed0cc83743079b8a9dfd791d88781e5078",
+      "stored_bytes": 558,
+      "stored_sha256": "8a009b9ca86f09b086c3d9ee512a69cae3748d6611f03b4fb9c2f6e9f09b7ab0"
+    },
+    "observations/native-WordCycle3.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle3.json.gz",
+      "sha256": "e674889f9bb2d0a1b8c0f58618aa0bbbc6d377059f7848338af90d4bcca89e84",
+      "stored_bytes": 558,
+      "stored_sha256": "9a3f98852fde4a33b2b3fd504ac103bb109fac9813e49b822b8e907aae0896c4"
+    },
+    "observations/native-WordCycle4.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle4.json.gz",
+      "sha256": "8bd23d34eca565fb834b1a96f73ad7287f0779aa85a2b1e49d5c448ef655fa15",
+      "stored_bytes": 558,
+      "stored_sha256": "7f72a5a9765c8c2f9af0c583f1750cc32d5b2fa4c2517b89c7d39a82a2d52c8b"
+    },
+    "observations/native-WordCycle5.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle5.json.gz",
+      "sha256": "02abf98da640169ef49bc29a921137ad57929f600e0bd28483755c39458d1092",
+      "stored_bytes": 558,
+      "stored_sha256": "4efb28fc8f788cd82b2c32ef173359d3b05b654676c13b4a3c0a96cc6eed48de"
+    },
+    "observations/native-WordCycle6.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle6.json.gz",
+      "sha256": "6c7ffde9c1e4aa019fc308270749b3de2ac03affd8ac47251bd2f3542806ff5e",
+      "stored_bytes": 558,
+      "stored_sha256": "700ee795b7b8f10d30c22fa22d6c350e3ab5ddd4db0edbf78273ecc1f3f916b7"
+    },
+    "observations/native-WordCycle7.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle7.json.gz",
+      "sha256": "c8ef43de536877f63a1cecde441b1eff877697b9fb9df97c6d4150adca8bc703",
+      "stored_bytes": 558,
+      "stored_sha256": "e02c2b2016a9369f230d3b70b267260d563b606811fc9df8d92dd856d2d30a27"
+    },
+    "observations/native-WordCycle8.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle8.json.gz",
+      "sha256": "1c5f9e5274a9dd27c39f56c7f89bee399ff55fbf0cee24074c63d613e3e8c1bc",
+      "stored_bytes": 556,
+      "stored_sha256": "ec4e37b85570f0b9f7363dde79748fbc99b421778e216953d7f62d9143be7d70"
+    },
+    "observations/native-WordCycle9.json.gz": {
+      "bytes": 1020,
+      "path": "observations/native-WordCycle9.json.gz",
+      "sha256": "c20f7818fce737be449cd1f0d84cd49248474e389ba4b5e890734989c6672323",
+      "stored_bytes": 559,
+      "stored_sha256": "7850c1273d4abf726e2b9f5320fcd59e26b03594fbf6ca55f39d7ccf41b7826a"
+    },
+    "observations/native-WordsControls.json.gz": {
+      "bytes": 1011,
+      "path": "observations/native-WordsControls.json.gz",
+      "sha256": "49c438b5bc3b8cacaf3824b942c812c522f5a1e62807bff9bfcb4cebb142e4fd",
+      "stored_bytes": 554,
+      "stored_sha256": "7f2aa1d85a52264682c847e7d1b27aae841108924701cd57fc39f121aea6c723"
+    },
+    "observations/native-WordsReject.json.gz": {
+      "bytes": 1353,
+      "path": "observations/native-WordsReject.json.gz",
+      "sha256": "5addeb11a3f6ba94b6018a03a085a36728274b112694be9a181b57bd3f90aae7",
+      "stored_bytes": 647,
+      "stored_sha256": "5e0cabb437c31b753b023ea1661bfb14d569a8cf923504ed5241885db6d93419"
+    },
+    "results/native.json.gz": {
+      "bytes": 934470,
+      "path": "results/native.json.gz",
+      "sha256": "1aad660d32fbbb925eb005e3ef053fde99145c77ab63b7a6a41f268f6e234b2a",
+      "stored_bytes": 419680,
+      "stored_sha256": "94b25cf1dca19101c594286e6c34c47a092a1199f3882bd22ec8da8a8112b1c7"
+    },
+    "results/numeric.json.gz": {
+      "bytes": 1790367,
+      "path": "results/numeric.json.gz",
+      "sha256": "d68aa09d5392b61bbf1a614d2ec460b7bec4be5da9508a1d3bad897fbf1703ed",
+      "stored_bytes": 148154,
+      "stored_sha256": "6202759007d84b7acfd57d37b862c48394a15601259526acd5db5483bbfe598b"
+    },
+    "results/train.json.gz": {
+      "bytes": 89371,
+      "path": "results/train.json.gz",
+      "sha256": "8cb3a77fa088d0ba37505cf34ff0a94712f255d8c61f161af566b7b8f8cfb206",
+      "stored_bytes": 22575,
+      "stored_sha256": "dc35f905516fd905f463ce0051d05f9e9e10ebda4a2922824a456886b36ad03d"
+    },
+    "results/wire.json.gz": {
+      "bytes": 20274,
+      "path": "results/wire.json.gz",
+      "sha256": "f9aa739dcab129658001ec36ae56c15e868b58636ffa162a9a272a5014a6886f",
+      "stored_bytes": 7215,
+      "stored_sha256": "36bb80c17a89998e23b903d95fa7d461a423762b829824f20064453f0832a1af"
+    },
+    "results/words.json.gz": {
+      "bytes": 20262,
+      "path": "results/words.json.gz",
+      "sha256": "9ed3295237b7e0b508dfc6b935fee0b6e9c5caba47d7a482ca9d2f8b0fad9e29",
+      "stored_bytes": 7222,
+      "stored_sha256": "6581afee25e6959c2a03e919632af0e8bc841f50e296971ca52fb2e1ed11382f"
+    },
+    "source/allocation.json.gz": {
+      "bytes": 183808,
+      "path": "source/allocation.json.gz",
+      "sha256": "2e121e6b26e4479c4876cfb4543f93660a0d33fecceca44d17c8c8b82daacbe4",
+      "stored_bytes": 55352,
+      "stored_sha256": "cd51b3e2f2be0c1e8c8e99f58bd85202336b5be73efea96ca7d047ed89c2e539"
+    },
+    "source/fit.json.gz": {
+      "bytes": 475334,
+      "path": "source/fit.json.gz",
+      "sha256": "5f66fa43fab964920a9b178e3f1b2209104ce49dbfee05959302b08805d345c8",
+      "stored_bytes": 63341,
+      "stored_sha256": "b423eefb7c2b46bfd9d10cbdd9abe5a5b955c222b5a40ca098f8a9c380e2b1ce"
+    },
+    "source/gate.json": {
+      "bytes": 1937,
+      "path": "source/gate.json",
+      "sha256": "6cb96725fa0665b8c406b2c0407a0e75e7387339cffc1901114ba69e2080c15e",
+      "stored_bytes": 1937,
+      "stored_sha256": "6cb96725fa0665b8c406b2c0407a0e75e7387339cffc1901114ba69e2080c15e"
+    },
+    "source/internal.json.gz": {
+      "bytes": 118580,
+      "path": "source/internal.json.gz",
+      "sha256": "665989c852f982336a8c72a27844da1f75c1e83459ae995131d48a6eef1c13d3",
+      "stored_bytes": 16660,
+      "stored_sha256": "d90052e8db4b86282db30002b41adc0a3cbb77a1fd7fa33d8c5322ccd1776b16"
+    },
+    "syntax/grammar.py.txt": {
+      "bytes": 11140,
+      "path": "syntax/grammar.py.txt",
+      "sha256": "e2d1e0143d0c6da58598cd3175cf51b6ac926b95c58db1b741482a03af5511ec",
+      "stored_bytes": 11140,
+      "stored_sha256": "e2d1e0143d0c6da58598cd3175cf51b6ac926b95c58db1b741482a03af5511ec"
+    },
+    "syntax/metrics.py.txt": {
+      "bytes": 12072,
+      "path": "syntax/metrics.py.txt",
+      "sha256": "19e3b4c7756cc4ca3ae984194be3f7b69d1188f57ee878ead2b23a8f60175eaa",
+      "stored_bytes": 12072,
+      "stored_sha256": "19e3b4c7756cc4ca3ae984194be3f7b69d1188f57ee878ead2b23a8f60175eaa"
+    },
+    "syntax/replay.py.txt": {
+      "bytes": 68325,
+      "path": "syntax/replay.py.txt",
+      "sha256": "dc3b1df9331d4b85552a11d617dffadf1ab4e7d92b776457ad6bdd9e4c000fd8",
+      "stored_bytes": 68325,
+      "stored_sha256": "dc3b1df9331d4b85552a11d617dffadf1ab4e7d92b776457ad6bdd9e4c000fd8"
+    },
+    "tapes/wire/TermCycle1.bin.gz": {
+      "bytes": 529163,
+      "path": "tapes/wire/TermCycle1.bin.gz",
+      "sha256": "1b6e1d92e5ae915a32b6c0c8a575274ef6b55889ca3f300035ac366fe6b2b9d2",
+      "stored_bytes": 160419,
+      "stored_sha256": "638b5c5532378adad561cf11ff0c17aede230a43970fa23894fbb058335ec22a"
+    },
+    "tapes/wire/TermCycle1.tsv.gz": {
+      "bytes": 1045451,
+      "path": "tapes/wire/TermCycle1.tsv.gz",
+      "sha256": "9fe1c70f8e6417dbb93a565918926b295fb91ed8f5f0a8e6bff3d45a0190fab1",
+      "stored_bytes": 189215,
+      "stored_sha256": "f4986ed8ac3819ce8cad3ca1fc186c98a1adf26ddf0ee62d739e02a247bb8a65"
+    },
+    "tapes/wire/TermCycle10.bin.gz": {
+      "bytes": 574573,
+      "path": "tapes/wire/TermCycle10.bin.gz",
+      "sha256": "dc76bbfb388db9ccb1239976b9b5a5ae6302e76e25e38eb4698b58a7f8fb8fc0",
+      "stored_bytes": 211569,
+      "stored_sha256": "8abf0eee274779447430549ec2b56013290fbb79e45dd0b72a038c366b3713bf"
+    },
+    "tapes/wire/TermCycle10.tsv.gz": {
+      "bytes": 1136039,
+      "path": "tapes/wire/TermCycle10.tsv.gz",
+      "sha256": "de2658d183b8166c508cafbd9192e5e99fc5ee0c8bc62f328dd816f52952079d",
+      "stored_bytes": 248014,
+      "stored_sha256": "925f40ecb911ef81ba88da635ad71e47884faba677eac56d4270dd028de01740"
+    },
+    "tapes/wire/TermCycle2.bin.gz": {
+      "bytes": 314773,
+      "path": "tapes/wire/TermCycle2.bin.gz",
+      "sha256": "4864fdb2d0eb22bf6a11db1190d6570c7e0799c06c6be5ecb7d06343a838941f",
+      "stored_bytes": 103263,
+      "stored_sha256": "ec3e50bfd0e83efcde86c2480dc9c8f35d5e5e38a8face4af493c40c8e583226"
+    },
+    "tapes/wire/TermCycle2.tsv.gz": {
+      "bytes": 616697,
+      "path": "tapes/wire/TermCycle2.tsv.gz",
+      "sha256": "2d357ee776fba4885e4a791e4efe01cb74a34c07b443c46f92acd76d5b1c2fb0",
+      "stored_bytes": 120958,
+      "stored_sha256": "90fcccfd93043d1d44630107f93e41c519c3865c56c74f7bdfc3486ef70e7481"
+    },
+    "tapes/wire/TermCycle3.bin.gz": {
+      "bytes": 536662,
+      "path": "tapes/wire/TermCycle3.bin.gz",
+      "sha256": "bdce07c52d325ecd9e43c5a7f7f2633515889aaa5af1237d698d555511e30ff2",
+      "stored_bytes": 146808,
+      "stored_sha256": "77bd2f6a741ee2f264a0bc455006f974d652a870ddf2e4ecd7856fe8ec2f7ba3"
+    },
+    "tapes/wire/TermCycle3.tsv.gz": {
+      "bytes": 1060526,
+      "path": "tapes/wire/TermCycle3.tsv.gz",
+      "sha256": "dc170413147559dc1c36028479d7415b175a68cbab2b0c6d5da3154888d6ddb3",
+      "stored_bytes": 171840,
+      "stored_sha256": "bb885992df8033c8f67e696b9fde32f3d4140e0d5b530c4be63b75166d373cb2"
+    },
+    "tapes/wire/TermCycle4.bin.gz": {
+      "bytes": 329078,
+      "path": "tapes/wire/TermCycle4.bin.gz",
+      "sha256": "fc11ce0f96e26b36b4144be50f8e89dc52593b8925fca39801c79e4447a85abf",
+      "stored_bytes": 102279,
+      "stored_sha256": "f6210e2416b366843e812efa0253800922200da56367ddce9f87991c2edeed82"
+    },
+    "tapes/wire/TermCycle4.tsv.gz": {
+      "bytes": 645299,
+      "path": "tapes/wire/TermCycle4.tsv.gz",
+      "sha256": "3b37d6ac2e2251dc981da55a5d56dcb15ef02445c8886fa8c842f6dd61597b22",
+      "stored_bytes": 119640,
+      "stored_sha256": "ca753d04d16f92c3b955e983677da9648abd55768d1e79a72d80d776d88f6c14"
+    },
+    "tapes/wire/TermCycle5.bin.gz": {
+      "bytes": 516421,
+      "path": "tapes/wire/TermCycle5.bin.gz",
+      "sha256": "4ded407370f2854a796fe9a611014ccd87903ada79422adba87e907f797dc28a",
+      "stored_bytes": 158561,
+      "stored_sha256": "eb4205ca24ee74b330607504b4c896ad1f1f3749c3a9da21d2452bd0c7654212"
+    },
+    "tapes/wire/TermCycle5.tsv.gz": {
+      "bytes": 1020015,
+      "path": "tapes/wire/TermCycle5.tsv.gz",
+      "sha256": "ba65deea0157d35c8a73e4e7927bbeacff2492b6c2a613c8a5327aa35fffb0ae",
+      "stored_bytes": 187039,
+      "stored_sha256": "f3f4c2dffd268b701799d51148e0a9ee96ef5ab7a6b48ab07049f74095c0e8b8"
+    },
+    "tapes/wire/TermCycle6.bin.gz": {
+      "bytes": 316884,
+      "path": "tapes/wire/TermCycle6.bin.gz",
+      "sha256": "47a7887105438892e7131366e04a8ac3527a0187bdc3b45f8ee42d6006cbb0ae",
+      "stored_bytes": 103985,
+      "stored_sha256": "794d83f47ad189a77ef4fd75f05dc8f9f36075deb513225f0825bae99a008d07"
+    },
+    "tapes/wire/TermCycle6.tsv.gz": {
+      "bytes": 620928,
+      "path": "tapes/wire/TermCycle6.tsv.gz",
+      "sha256": "10e9c768ee2586b91ee91ad1f7fc688221d27c364b899040196c48d45336969d",
+      "stored_bytes": 121884,
+      "stored_sha256": "83c986fb17351ea8fc39912a70b2b9dccb3213128e029d1e37a113918dee56d1"
+    },
+    "tapes/wire/TermCycle7.bin.gz": {
+      "bytes": 653327,
+      "path": "tapes/wire/TermCycle7.bin.gz",
+      "sha256": "09935484a563336dca80b380d6465be94fae6080577fd44c6cf8d665f3daf626",
+      "stored_bytes": 173164,
+      "stored_sha256": "99d373990fd8a9d2a3f5af1cb8bcb32adc2c8f92a6c10700176fa396e989eb16"
+    },
+    "tapes/wire/TermCycle7.tsv.gz": {
+      "bytes": 1293745,
+      "path": "tapes/wire/TermCycle7.tsv.gz",
+      "sha256": "f1ed34c9a46962799869a8b7162ae6c82c8d674a8635cc1f791a5c1f157edeb6",
+      "stored_bytes": 203120,
+      "stored_sha256": "a65de1be64097c419072e7465738bf68f446e8a1a125dcf4501a47a06a0f2b7b"
+    },
+    "tapes/wire/TermCycle8.bin.gz": {
+      "bytes": 338737,
+      "path": "tapes/wire/TermCycle8.bin.gz",
+      "sha256": "85adc46a5da5aa06dfe150474bd36bba29a87d35c918445d28d772e9cb06821a",
+      "stored_bytes": 102724,
+      "stored_sha256": "376932b5077521b05bee6bb908a017b549ff793a0037b3c624dd9d907a65a644"
+    },
+    "tapes/wire/TermCycle8.tsv.gz": {
+      "bytes": 664612,
+      "path": "tapes/wire/TermCycle8.tsv.gz",
+      "sha256": "f2df8fbb796708a62a93e9876d18373a5aaf3b7c23f5b0b376d1b9bab538f88d",
+      "stored_bytes": 120285,
+      "stored_sha256": "863fe1c910a86b07cbed1204ee1fadfb19c64a2657a1e1ec502a17ec7e61229d"
+    },
+    "tapes/wire/TermCycle9.bin.gz": {
+      "bytes": 576041,
+      "path": "tapes/wire/TermCycle9.bin.gz",
+      "sha256": "f6551228f6ca217dd034865bcf5ce012ce6899fc566b015a4c14371ce8824b70",
+      "stored_bytes": 210584,
+      "stored_sha256": "8e1303bd79eacc8897953d280a3d67ea62f1e7d42becdf9a910bef184f1e4de0"
+    },
+    "tapes/wire/TermCycle9.tsv.gz": {
+      "bytes": 1138988,
+      "path": "tapes/wire/TermCycle9.tsv.gz",
+      "sha256": "93bb4bb5bae63c15ab8abb59f971556caf675cb48c8f89c561e0c166c78b8042",
+      "stored_bytes": 247280,
+      "stored_sha256": "c7f7d6c563f0821ff87e3f8831d4775eb84a88a83c355f0eb1c977b51df4f5b9"
+    },
+    "tapes/wire/TermsControls.tsv.gz": {
+      "bytes": 420582,
+      "path": "tapes/wire/TermsControls.tsv.gz",
+      "sha256": "55acf1edcdd08e7f623010cc075628b6f3cf31335bfe8b4720675715ea1350d4",
+      "stored_bytes": 65716,
+      "stored_sha256": "2c710d8590f2e4b512a10473f3f49dde0fda3daa1c84018157e01dac52049cfb"
+    },
+    "tapes/wire/accept.bin.gz": {
+      "bytes": 164197,
+      "path": "tapes/wire/accept.bin.gz",
+      "sha256": "a41345691c8caae6790cb0089f6e90257f9c2db3b0ac0f59c2c6361f779a40ce",
+      "stored_bytes": 46071,
+      "stored_sha256": "3e766285d2a414d9158571fbe84eaa9da974c1ccfa58de6fa017c43b20a621ea"
+    },
+    "tapes/wire/damaged1.bin.gz": {
+      "bytes": 13688,
+      "path": "tapes/wire/damaged1.bin.gz",
+      "sha256": "64319199fbf2bd10239f449186cf99707d1c469eafc7dbc3d25417f6c2c9db8b",
+      "stored_bytes": 2263,
+      "stored_sha256": "458e0a17327c52b1a98a06962c94c89970cf8969772856189d8e046342cf8fa7"
+    },
+    "tapes/wire/damaged10.bin.gz": {
+      "bytes": 13677,
+      "path": "tapes/wire/damaged10.bin.gz",
+      "sha256": "05559588a20a8c95899298ae909c753c85714bc6f4c3d594dabe66c96c027970",
+      "stored_bytes": 2271,
+      "stored_sha256": "3179ebaaa1b26d6220d672f12c124b2cb19a422287d48ac201894e611ff1b8d4"
+    },
+    "tapes/wire/damaged11.bin.gz": {
+      "bytes": 13677,
+      "path": "tapes/wire/damaged11.bin.gz",
+      "sha256": "334fb5d42a33165e21a8c7085e5e54e883b61d4fc074adf1a8f99bcb9ba29fe2",
+      "stored_bytes": 2270,
+      "stored_sha256": "90b76f70cfabd932f16681ab64211ea614adb5eacdf672a118e72b8435dbc73d"
+    },
+    "tapes/wire/damaged12.bin.gz": {
+      "bytes": 13688,
+      "path": "tapes/wire/damaged12.bin.gz",
+      "sha256": "860e7402b6eb36951e42312ffcb058a078a534be66fa416ce9a54d2cb31e6c3f",
+      "stored_bytes": 2272,
+      "stored_sha256": "28b43fe5fd0714bb93d2be8d104d4faf17e728f09d42d99e4201dd44f7812490"
+    },
+    "tapes/wire/damaged13.bin.gz": {
+      "bytes": 13688,
+      "path": "tapes/wire/damaged13.bin.gz",
+      "sha256": "02791541294e93b336d998ae20cdabf8c5b7f387da1c576c03a2218c3341f620",
+      "stored_bytes": 2277,
+      "stored_sha256": "9ddde23927c547d58d1f670170e393d739fd986580617e24c300ce1ebd3e4436"
+    },
+    "tapes/wire/damaged14.bin.gz": {
+      "bytes": 13689,
+      "path": "tapes/wire/damaged14.bin.gz",
+      "sha256": "126f4d8ab014d6de0a710642d9bd8bd54d2ba7b87491035a063575b3d85df05c",
+      "stored_bytes": 2264,
+      "stored_sha256": "8bea3553847edf449d6d8766d74b4e9d728ced0147c72c6040ab3832b6225df9"
+    },
+    "tapes/wire/damaged2.bin.gz": {
+      "bytes": 13688,
+      "path": "tapes/wire/damaged2.bin.gz",
+      "sha256": "54318d48c8a5fec9abc865d61ba33cb6af12812a7b79ef5fd8f0035652916a9f",
+      "stored_bytes": 2263,
+      "stored_sha256": "d3efb46ba5d21d4ee37f6d752a92d47ea7f656c66c13d4bfbe5b5ea07a2bc658"
+    },
+    "tapes/wire/damaged3.bin.gz": {
+      "bytes": 13688,
+      "path": "tapes/wire/damaged3.bin.gz",
+      "sha256": "99d4e19a6f0b597649e5ea81a4dcc1aba30c80e72e1a94910c07d4e0f3eaee82",
+      "stored_bytes": 2260,
+      "stored_sha256": "197e7e4fdb6e4249f3e95893a2c3518467accbbd1e66279d40c37e5a05b8e85d"
+    },
+    "tapes/wire/damaged4.bin.gz": {
+      "bytes": 13688,
+      "path": "tapes/wire/damaged4.bin.gz",
+      "sha256": "03af63902aac8b3658b7ad34ceb7e58b218093a7ce5b3a43cef03c0a585149b0",
+      "stored_bytes": 2262,
+      "stored_sha256": "8b781c618ed36970b733f256ebca0da149525ae6b7085e8ced123568866908b0"
+    },
+    "tapes/wire/damaged5.bin.gz": {
+      "bytes": 13678,
+      "path": "tapes/wire/damaged5.bin.gz",
+      "sha256": "6dab91144ff34977cd9f3f69d6309a641cdca9742278310e7e1d51a983f84d41",
+      "stored_bytes": 2273,
+      "stored_sha256": "a1a034e6622f6e9a24385c6fba7bf2f170f8b0630538f16b79548d78d9ec6044"
+    },
+    "tapes/wire/damaged6.bin.gz": {
+      "bytes": 13670,
+      "path": "tapes/wire/damaged6.bin.gz",
+      "sha256": "36b383a08d4a01af2ded72041adf5afeebc9d0e8774ab1537caf3748b3d65c1b",
+      "stored_bytes": 2265,
+      "stored_sha256": "8d55e944292480d818d0bd5bf45453c3881f2b8fd0def6a786b564dfcb57f263"
+    },
+    "tapes/wire/damaged7.bin.gz": {
+      "bytes": 13671,
+      "path": "tapes/wire/damaged7.bin.gz",
+      "sha256": "dd6d3b3cd951108241b8cb4d0051a27e98c640eb4bc05422e946df8f46a8124f",
+      "stored_bytes": 2266,
+      "stored_sha256": "4929166828bfbb0755a779dcc73e3dd4a8bbea3a80cad1bdbcbd8642ce2660aa"
+    },
+    "tapes/wire/damaged8.bin.gz": {
+      "bytes": 20075,
+      "path": "tapes/wire/damaged8.bin.gz",
+      "sha256": "eaf74f23eca88f060ebe4f3c9f4c80ceef887eda20ac9da3e18d26141d848596",
+      "stored_bytes": 2320,
+      "stored_sha256": "f20f015cca6e587fa3ce21f32900bb3dc559f1c8fbd289d0822599d5c79e44d4"
+    },
+    "tapes/wire/damaged9.bin.gz": {
+      "bytes": 13680,
+      "path": "tapes/wire/damaged9.bin.gz",
+      "sha256": "efd37d4cc111924d583a57896779f4b8729dc5329a58fb333d4a7a3d1d5892ee",
+      "stored_bytes": 2272,
+      "stored_sha256": "029656daab1c2edb2ca50c03a01f8e9cfca51461db8bf1cf3c368bc4f0fc0bb6"
+    },
+    "tapes/wire/panels.json": {
+      "bytes": 15181,
+      "path": "tapes/wire/panels.json",
+      "sha256": "21ddda62824cc1de82f6c387d7867167f7723bff217713ab529e01c45e199bdd",
+      "stored_bytes": 15181,
+      "stored_sha256": "21ddda62824cc1de82f6c387d7867167f7723bff217713ab529e01c45e199bdd"
+    },
+    "tapes/words/WordCycle1.bin.gz": {
+      "bytes": 468627,
+      "path": "tapes/words/WordCycle1.bin.gz",
+      "sha256": "6eb1e362b991350e0f65965b07353ba8194a1c2ee25af03873f7cd11b9cc9d7e",
+      "stored_bytes": 144260,
+      "stored_sha256": "ee7fb25ac0a14b579fa55286822bbee53d573ac45316e07ff9655d86986074fc"
+    },
+    "tapes/words/WordCycle1.tsv.gz": {
+      "bytes": 924466,
+      "path": "tapes/words/WordCycle1.tsv.gz",
+      "sha256": "c7334d191dfb66061aba7db694be679c3b16122e432e04cf1ad9207a603ba0ae",
+      "stored_bytes": 169955,
+      "stored_sha256": "fc1aa3ca121a691a98b672f55dc1224490e66de40bb61a83ff2d39dfd5941d87"
+    },
+    "tapes/words/WordCycle10.bin.gz": {
+      "bytes": 586262,
+      "path": "tapes/words/WordCycle10.bin.gz",
+      "sha256": "a92cca03dfef39ab4aacbaec2d362cc651301241cddc93ee58c4711d59606f08",
+      "stored_bytes": 208635,
+      "stored_sha256": "2c66c9399a67da44a151ce8aeaf370e03215d7a41d8f4de20b022c87058d4d5c"
+    },
+    "tapes/words/WordCycle10.tsv.gz": {
+      "bytes": 1159463,
+      "path": "tapes/words/WordCycle10.tsv.gz",
+      "sha256": "58dd5ae040b1b74de92d651edf0b75f8a6dfc5b91cbf4bdfcbfb5943f70b6cfb",
+      "stored_bytes": 246992,
+      "stored_sha256": "e1c8df04d48b02653e9682e876604764b3dbf8d28691798083c9a55ca13ed166"
+    },
+    "tapes/words/WordCycle2.bin.gz": {
+      "bytes": 315081,
+      "path": "tapes/words/WordCycle2.bin.gz",
+      "sha256": "7e2df925419c660af00d69a3870b81afd18654c69590cfc70a53f9f7c5870e60",
+      "stored_bytes": 101831,
+      "stored_sha256": "d9d98bec5bcedf151c4fa2372dbb8295c39213aa00634335a70515c7c8cbc7b4"
+    },
+    "tapes/words/WordCycle2.tsv.gz": {
+      "bytes": 617310,
+      "path": "tapes/words/WordCycle2.tsv.gz",
+      "sha256": "ff9e24cd80fc1d19b29fb80c8df207b6f414d8485d587e9c2fe58724b08dba85",
+      "stored_bytes": 119159,
+      "stored_sha256": "00a357ed890a0a96cb410864ee8eaaceb34d22a6b0b69d4501e53d5d15a581e3"
+    },
+    "tapes/words/WordCycle3.bin.gz": {
+      "bytes": 472696,
+      "path": "tapes/words/WordCycle3.bin.gz",
+      "sha256": "6921336a58a34eea1f0c2ce2db66e07befb57f509f59e87d68a18d303b49f7d7",
+      "stored_bytes": 132705,
+      "stored_sha256": "452ceead5d982b16ac6f3534f898e14581b2925684697f19e61d78d0fc5fb182"
+    },
+    "tapes/words/WordCycle3.tsv.gz": {
+      "bytes": 932653,
+      "path": "tapes/words/WordCycle3.tsv.gz",
+      "sha256": "c55cc185503e759cbb964397d70576b291ef7990b22bb7311365bc4294117f2e",
+      "stored_bytes": 155230,
+      "stored_sha256": "0889a4ee4d494b3b02ae77fba658ada4fbf0056879eb4b7eb3bfb19aa8b6fe9a"
+    },
+    "tapes/words/WordCycle4.bin.gz": {
+      "bytes": 324518,
+      "path": "tapes/words/WordCycle4.bin.gz",
+      "sha256": "7e0efc366c5315a591470acb9633f4226d649489c93fdb59a545f48eefbf2de9",
+      "stored_bytes": 101888,
+      "stored_sha256": "26dfefae8f7d0746efcf1e42b590f7213ee65ba6e33a5424acaf3121e8d2ad29"
+    },
+    "tapes/words/WordCycle4.tsv.gz": {
+      "bytes": 636235,
+      "path": "tapes/words/WordCycle4.tsv.gz",
+      "sha256": "af2783eb0b69d56a9d888410f0e54d3c3251c3fa2be4beb1d8a814e6086ae8c5",
+      "stored_bytes": 119385,
+      "stored_sha256": "7a033ae87c32fd8e3b699b4aa901ea2e30d9c6b6b0466bf4b04d1a09640650e9"
+    },
+    "tapes/words/WordCycle5.bin.gz": {
+      "bytes": 482155,
+      "path": "tapes/words/WordCycle5.bin.gz",
+      "sha256": "0677578cf5334b74d62639e1fbf70ef9a13c6628d4ed753df5f2ed3efd8f6203",
+      "stored_bytes": 145563,
+      "stored_sha256": "1f28f6dbc214d585e2721cb0c4fde729a2fe616aec8d35ee6d720c1c1f7b1443"
+    },
+    "tapes/words/WordCycle5.tsv.gz": {
+      "bytes": 951573,
+      "path": "tapes/words/WordCycle5.tsv.gz",
+      "sha256": "e361aea4237d75c4137018c776bf4eaad0cf986845094b948f741e3c89486eb3",
+      "stored_bytes": 171487,
+      "stored_sha256": "5e655d553ef9816cc0c4473334228f07d264a95cf536ad705ec965685c39ebda"
+    },
+    "tapes/words/WordCycle6.bin.gz": {
+      "bytes": 310563,
+      "path": "tapes/words/WordCycle6.bin.gz",
+      "sha256": "ce70fa65f1a3b23ce5d054e5ef2fd5e7e72d7250db356833596d7ba26405b1bd",
+      "stored_bytes": 100202,
+      "stored_sha256": "ade1b2be39c8150ea90752711ac6712d714885081cb5dc0341e45b2d913c7846"
+    },
+    "tapes/words/WordCycle6.tsv.gz": {
+      "bytes": 608271,
+      "path": "tapes/words/WordCycle6.tsv.gz",
+      "sha256": "436a5b23ce0d7024b59ed2bbe9460b4e1ac922cf64c2990122f24cb25274c500",
+      "stored_bytes": 117371,
+      "stored_sha256": "aab337ac8bd171eb1a431e3dd14c04ffeddc3e8305d1a82a6e61406118592126"
+    },
+    "tapes/words/WordCycle7.bin.gz": {
+      "bytes": 559624,
+      "path": "tapes/words/WordCycle7.bin.gz",
+      "sha256": "bc251d7d55174fc8e832aa85fefffc64930361cb62de340485747bf8dcf7498c",
+      "stored_bytes": 151459,
+      "stored_sha256": "25b3fd7fd29f315ecfdba2310d69ce6c260ada8d8bf9a8e77f243287a9bd1e6a"
+    },
+    "tapes/words/WordCycle7.tsv.gz": {
+      "bytes": 1106576,
+      "path": "tapes/words/WordCycle7.tsv.gz",
+      "sha256": "f102df959d1989e87c82a4707c5a171a964d982e3e0937135e1cee6515044166",
+      "stored_bytes": 177474,
+      "stored_sha256": "4fd2652229b599cc394a9901f78315ffef9a9e428da2713357b6e5f2dee78cc5"
+    },
+    "tapes/words/WordCycle8.bin.gz": {
+      "bytes": 337222,
+      "path": "tapes/words/WordCycle8.bin.gz",
+      "sha256": "97213f10f00012c9c2c8af81175a73eb469cbdc5bcc107696acc3340e7b3e772",
+      "stored_bytes": 105535,
+      "stored_sha256": "48e0d4f1c847f4062da3eed5d0577c547743011fb8d08de5aaa8f23ecf4593a1"
+    },
+    "tapes/words/WordCycle8.tsv.gz": {
+      "bytes": 661603,
+      "path": "tapes/words/WordCycle8.tsv.gz",
+      "sha256": "d659995f7daba9b82c7385706cd48293b89c01c0b06aa5677de4b3b0d7e38581",
+      "stored_bytes": 123923,
+      "stored_sha256": "724938a0b55589f6601acd512de37b68bdd832cec04223c2402724a3fb41e1b1"
+    },
+    "tapes/words/WordCycle9.bin.gz": {
+      "bytes": 544543,
+      "path": "tapes/words/WordCycle9.bin.gz",
+      "sha256": "967a86c5a7085ee0ffa69820bbb31829d838e445f11f6f627683bc69d5d96a40",
+      "stored_bytes": 199201,
+      "stored_sha256": "8d86de1f51fe8f6c5a8cec08b7adcb5a5fa97d8db3ba4b229f3baa6a211632a8"
+    },
+    "tapes/words/WordCycle9.tsv.gz": {
+      "bytes": 1076072,
+      "path": "tapes/words/WordCycle9.tsv.gz",
+      "sha256": "8c9919b0f61a6100070bfa5937852909aa80ea4b18b12bfdf7bded2a4a7b637f",
+      "stored_bytes": 235064,
+      "stored_sha256": "15c63ada08dcd4769ccbc69261f22cc8ad5f832c42ec1cffe8ec6e282bc4dd31"
+    },
+    "tapes/words/WordsControls.tsv.gz": {
+      "bytes": 460849,
+      "path": "tapes/words/WordsControls.tsv.gz",
+      "sha256": "5d60c581b24bc6d41d4e5bf3bd8a6d7fe6330c22038bbb999001b9f58439cf93",
+      "stored_bytes": 70064,
+      "stored_sha256": "760099f9f0c9b20e8a97f2a2b1b6c394a3cc65be33103b285ed3ac10bf87950e"
+    },
+    "tapes/words/accept.bin.gz": {
+      "bytes": 164716,
+      "path": "tapes/words/accept.bin.gz",
+      "sha256": "1dd6cb34954ad6a7a92bf1a586df0ba900e7c819eed66dbb219f804535182537",
+      "stored_bytes": 46707,
+      "stored_sha256": "e988d84846b698cc45d0a0851517c92836f72b06803da66dabe4b5fec9de4582"
+    },
+    "tapes/words/damaged1.bin.gz": {
+      "bytes": 13820,
+      "path": "tapes/words/damaged1.bin.gz",
+      "sha256": "c844cc0fb5adc055109ab9a04f605e130a5ccbf2a91c359c1f53380787b8b342",
+      "stored_bytes": 2286,
+      "stored_sha256": "f345e6498a45c562d014f60ede3ec4d35dee4f73eaf2e773a67553b848f21daa"
+    },
+    "tapes/words/damaged10.bin.gz": {
+      "bytes": 13809,
+      "path": "tapes/words/damaged10.bin.gz",
+      "sha256": "7c5d188b2b4d8692b389f1976845bf3834e6f1dd5c52473ebc867eccac3b2fed",
+      "stored_bytes": 2307,
+      "stored_sha256": "371f71561f5bf1289f5ebadc42d09da61d4b666e1a4d98ad7df4853c377e7ceb"
+    },
+    "tapes/words/damaged11.bin.gz": {
+      "bytes": 13809,
+      "path": "tapes/words/damaged11.bin.gz",
+      "sha256": "f29f7dcdbe678c0c282ae22314b7d7f7316f6fc779794b64a8baefd9168d71f2",
+      "stored_bytes": 2321,
+      "stored_sha256": "c55f9eaf14f3cd09c4074029a2a486f08d9117bf4171c8508cf18b00d8071d9c"
+    },
+    "tapes/words/damaged12.bin.gz": {
+      "bytes": 13820,
+      "path": "tapes/words/damaged12.bin.gz",
+      "sha256": "aa3e0e5999eac0efee68491c7b7e131c43f6cbeaf5ca10a4bb5fa329450a761e",
+      "stored_bytes": 2318,
+      "stored_sha256": "434c742034337fa85e39febc2e62573e4ba0075682130f2c6ad50b4b32df9842"
+    },
+    "tapes/words/damaged13.bin.gz": {
+      "bytes": 13820,
+      "path": "tapes/words/damaged13.bin.gz",
+      "sha256": "c39a82019063c764a86a327ef610b9efbb9b615955a4a51c1df71420ce4b9b38",
+      "stored_bytes": 2315,
+      "stored_sha256": "25d65efd6567378622b78daee4e169f3e18a725cf55d4b634c2ccc37b8c205e5"
+    },
+    "tapes/words/damaged14.bin.gz": {
+      "bytes": 13821,
+      "path": "tapes/words/damaged14.bin.gz",
+      "sha256": "78444794c6f1d3f12d6aaac800742ea6bc14769cd53f3e0da5ba333269da93ae",
+      "stored_bytes": 2287,
+      "stored_sha256": "2f352cc5c8033fb1c6875a32683e7958799dc9619a20f9d617e4402f8f5f0edd"
+    },
+    "tapes/words/damaged2.bin.gz": {
+      "bytes": 13820,
+      "path": "tapes/words/damaged2.bin.gz",
+      "sha256": "6389a39ddd66ea7fb7f8b609094a9ee022b4f73f6f9ad9135b104d58286411e7",
+      "stored_bytes": 2304,
+      "stored_sha256": "d43bb6cfcc22e51cb23205e667a4b0a97f3d5edb5f27678de6705fc5ac851d13"
+    },
+    "tapes/words/damaged3.bin.gz": {
+      "bytes": 13820,
+      "path": "tapes/words/damaged3.bin.gz",
+      "sha256": "6b1a3dfc9fea904e124577330f2af948b28b1704e308830290f854f8884de4eb",
+      "stored_bytes": 2286,
+      "stored_sha256": "e6a0955da7b82c9d3ebe1b56bb043428a3be8f30d13858f00e4c21346c702145"
+    },
+    "tapes/words/damaged4.bin.gz": {
+      "bytes": 13820,
+      "path": "tapes/words/damaged4.bin.gz",
+      "sha256": "5b22d4ebd8d4e1a56f9dbefc5872dbb6ed5b49317264ddf7cf89df9b81f61b99",
+      "stored_bytes": 2296,
+      "stored_sha256": "3b6fa28daa1c247a7340bcae42f2ddbb60bf549b7d19b580bad0090947e7162a"
+    },
+    "tapes/words/damaged5.bin.gz": {
+      "bytes": 13810,
+      "path": "tapes/words/damaged5.bin.gz",
+      "sha256": "70f8b8e55d5372d8c55c568e4b31430844832a5d7b34e3a24d6cf03e55c00ad8",
+      "stored_bytes": 2313,
+      "stored_sha256": "abd397729daa501c1169320634fd139e675faf0b524022bc02520081927a77fb"
+    },
+    "tapes/words/damaged6.bin.gz": {
+      "bytes": 13802,
+      "path": "tapes/words/damaged6.bin.gz",
+      "sha256": "c3d37ce9db5f9b8f35788227b5b1e4d94540c9e24b8694b44cf84372a8d78a7c",
+      "stored_bytes": 2295,
+      "stored_sha256": "4c0160056a682375fc79361af919e64e068f56d4887721e418b1c62615675e2b"
+    },
+    "tapes/words/damaged7.bin.gz": {
+      "bytes": 13803,
+      "path": "tapes/words/damaged7.bin.gz",
+      "sha256": "5697e280ee046bb74003c39c7ad591ff84f1dee119baaa0977cc4d39a2401b5c",
+      "stored_bytes": 2298,
+      "stored_sha256": "e33bd92b860d9a24b86a6fa7792576b623ad444f8161667e2a263f4678cf5ab1"
+    },
+    "tapes/words/damaged8.bin.gz": {
+      "bytes": 20207,
+      "path": "tapes/words/damaged8.bin.gz",
+      "sha256": "d5b43c0ac04c35f747bf05147c05596b8c5ad447bd9ada9e966ca7cf65b47a0e",
+      "stored_bytes": 2375,
+      "stored_sha256": "c33b7a0ebd5a8cd85feed2582c2675d50734460b874240248ebbfb0fa9a28020"
+    },
+    "tapes/words/damaged9.bin.gz": {
+      "bytes": 13812,
+      "path": "tapes/words/damaged9.bin.gz",
+      "sha256": "3275cca6710f524abfb09897679169c77b00536220fe6889886118498a5eeebe",
+      "stored_bytes": 2318,
+      "stored_sha256": "eeee95a5e14c7fb523356779ae34ff3dd6316a2b5460ccf3e7f7fa2167a5e355"
+    },
+    "tapes/words/panels.json": {
+      "bytes": 15180,
+      "path": "tapes/words/panels.json",
+      "sha256": "de5c5fbf880cef8bf530f537c5972249b7282023bc360b97c6a27bd0fdd78801",
+      "stored_bytes": 15180,
+      "stored_sha256": "de5c5fbf880cef8bf530f537c5972249b7282023bc360b97c6a27bd0fdd78801"
+    },
+    "verify.py.txt": {
+      "bytes": 189148,
+      "path": "verify.py.txt",
+      "sha256": "a0dcf2ffd552fbd39658902721dc25c228b56bff6183888a8245f16723238690",
+      "stored_bytes": 189148,
+      "stored_sha256": "a0dcf2ffd552fbd39658902721dc25c228b56bff6183888a8245f16723238690"
+    },
+    "wire/decoder.py.txt": {
+      "bytes": 27347,
+      "path": "wire/decoder.py.txt",
+      "sha256": "0ee08b17b3b0e099034ff9eaf3f1bc16b59ee27246859496f46a99426c42349d",
+      "stored_bytes": 27347,
+      "stored_sha256": "0ee08b17b3b0e099034ff9eaf3f1bc16b59ee27246859496f46a99426c42349d"
+    },
+    "wire/plan.json": {
+      "bytes": 8262,
+      "path": "wire/plan.json",
+      "sha256": "a5840eaa9787a7fae066fd3cd1e7e7f55def7293fecfc7e411ba3d6b161a903f",
+      "stored_bytes": 8262,
+      "stored_sha256": "a5840eaa9787a7fae066fd3cd1e7e7f55def7293fecfc7e411ba3d6b161a903f"
+    },
+    "wire/seed1729-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 218304,
+      "path": "wire/seed1729-literal-2048-trained-cycle.bin.gz",
+      "sha256": "a2faea1aaab215a055a06975d58d507735974c7b1a5350d30d45f057afe23dfa",
+      "stored_bytes": 28942,
+      "stored_sha256": "99f70124fef02f4208a34cbc37f7bca5c4f99831d950c74f39b8dd5bf05305bd"
+    },
+    "wire/seed1729-literal-2048-trained-direct.bin.gz": {
+      "bytes": 178416,
+      "path": "wire/seed1729-literal-2048-trained-direct.bin.gz",
+      "sha256": "5baa4b6750e63a2c4f630551c1a076f01ba2ee07181efa36908658f58e2ea417",
+      "stored_bytes": 23441,
+      "stored_sha256": "2c88558d224be4828b67f5c85503849d0f5c8083867e233bdff84e6dccf8becd"
+    },
+    "wire/seed1729-literal-512-trained-cycle.bin.gz": {
+      "bytes": 422524,
+      "path": "wire/seed1729-literal-512-trained-cycle.bin.gz",
+      "sha256": "d911b4a7e81253e87c53610579abf50cb0a78a1453691d7e0ab36d828c8f0561",
+      "stored_bytes": 49090,
+      "stored_sha256": "eb9bef9874e5622ad00a766dfda3f6727d57ba33425f6ca5628f06d8e894cc14"
+    },
+    "wire/seed1729-literal-512-trained-direct.bin.gz": {
+      "bytes": 276140,
+      "path": "wire/seed1729-literal-512-trained-direct.bin.gz",
+      "sha256": "ab374b8a7d65103cdd925d7b4e64dbcac9a1ce50b48b8c3803450c8f82573376",
+      "stored_bytes": 33074,
+      "stored_sha256": "fc0c0ce9594bced822e6f2aead059734b409b002e7c4baefab0daf7f1d43f3bd"
+    },
+    "wire/seed1729-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 214084,
+      "path": "wire/seed1729-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "99b8804964b0ea84c919ec78b4ed0f1f7388b09a026a6749f5b3548b007fb46c",
+      "stored_bytes": 28069,
+      "stored_sha256": "e05f534692368200b8d5dac6cae8efd10c616e07ea371ce1284c339f3be841f7"
+    },
+    "wire/seed1729-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 183468,
+      "path": "wire/seed1729-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "78126e487aa9b2ed14cee52ebead8b76cac5da5fbe7a07bf841fb70c71da2928",
+      "stored_bytes": 23934,
+      "stored_sha256": "e5aab4797242e1d64cf2ceb0691bad134d7e16a4aa32eacd46bd6eb59d138820"
+    },
+    "wire/seed1729-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 523904,
+      "path": "wire/seed1729-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "949a8004b0b7c6a3df65500dcc6bbad7e507fabc615cc285b5114e29eca40bb1",
+      "stored_bytes": 57063,
+      "stored_sha256": "945585c786ac21f8f3125429601c54ca38141941f10f41d49a6d11f89710b0a8"
+    },
+    "wire/seed1729-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 268832,
+      "path": "wire/seed1729-literalrl-512-trained-direct.bin.gz",
+      "sha256": "251c03dec349949cb6a73fb3afd57347d96ccb5be32acfeeb2ad367a373861f7",
+      "stored_bytes": 32261,
+      "stored_sha256": "54d3577a9eaf182c7150bda9e5fdb9f0d92b44075975c1ad9d2f37ce948402fc"
+    },
+    "wire/seed1729-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 554020,
+      "path": "wire/seed1729-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "8d6f536176904e3b98916d17637e0cea3047f739e26a9683a8bcd5ea3ce10d83",
+      "stored_bytes": 69021,
+      "stored_sha256": "f2ae65d88c1032cc2ae78c3f7d964e3970514e7f43a2342de11d0eb63078439d"
+    },
+    "wire/seed1729-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 222508,
+      "path": "wire/seed1729-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "eca8d30787cb3b7f373fbb029e7ebc5ac6babbb39633fcce6dd63cef7277a96c",
+      "stored_bytes": 30961,
+      "stored_sha256": "cd97c62be416fbfb5ccfecad98a7d4506bc667c5233fe6069617f982c5fb97aa"
+    },
+    "wire/seed1729-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 218284,
+      "path": "wire/seed1729-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "796c4df9633d584ffce96b79b52816e2db5514715ce63c346102c3203a742189",
+      "stored_bytes": 42274,
+      "stored_sha256": "82b21ea6ddc06f9c7ffd30e3a40b1f3f7149dd620cc2800350271d028e60e65e"
+    },
+    "wire/seed1729-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 176316,
+      "path": "wire/seed1729-pointer-2048-trained-direct.bin.gz",
+      "sha256": "48de1d4941a595c345ffb85a29b616d3e3a0c295bf6d0264bef40308b0c52a84",
+      "stored_bytes": 38285,
+      "stored_sha256": "7d9c6487d1a708ae7498099d2d297757b8b3c322aaa99d5b4f29296bb0610600"
+    },
+    "wire/seed1729-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 486708,
+      "path": "wire/seed1729-pointer-512-trained-cycle.bin.gz",
+      "sha256": "9c211bc26161d944a05f5b6fe900c1de54298d74a9c0b60ba731676215847b84",
+      "stored_bytes": 74594,
+      "stored_sha256": "bde12705443314fe8d1ebb8acbc1f7ecfc2f883a8290dc05c9e2e5d135c37e0f"
+    },
+    "wire/seed1729-pointer-512-trained-direct.bin.gz": {
+      "bytes": 324712,
+      "path": "wire/seed1729-pointer-512-trained-direct.bin.gz",
+      "sha256": "7cabad2103615af4fa0a581a9284bf65344299e56c63daa3dd673acd24f66e4b",
+      "stored_bytes": 55359,
+      "stored_sha256": "93076ff7c7417fce781c951df8b5afa1d9c51083373d90bf772267029092c800"
+    },
+    "wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 528808,
+      "path": "wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "3ed612560fb96f12fd610e4eb7162cbc518c2d20c181e4fca79ffaa359d855d8",
+      "stored_bytes": 71011,
+      "stored_sha256": "e7f8c3d244945114b66285bc5d514096a92b4e50546ad053533f3656d8cc86f8"
+    },
+    "wire/seed1729-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 218980,
+      "path": "wire/seed1729-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "c70ababcac8d4698301c27e24ce72e03918b47ca40aa0ecfe79cd64574284592",
+      "stored_bytes": 30527,
+      "stored_sha256": "0ce6ebcf948700bfecb23505932bd97aedde685f46164f040cfbb087f6357ad4"
+    },
+    "wire/seed1729-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 259320,
+      "path": "wire/seed1729-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "4fb23b79e1d0bf10ce2327c1838167136a58c72ce5274f65ae2aabdd58192b3d",
+      "stored_bytes": 47976,
+      "stored_sha256": "c903573f9007be858b4c943b0e9ef1d97d3e27113ce0c9316b82d30a61cf5e5a"
+    },
+    "wire/seed1729-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 177540,
+      "path": "wire/seed1729-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "c71655878c80274a73e31acea15aed76831d9edbb88ca9f7af41d89e51b50dda",
+      "stored_bytes": 38303,
+      "stored_sha256": "2c9dd253c0283bcc24a69d6c754af3030651242a9bc3860e7aced3dd9fdce36e"
+    },
+    "wire/seed1729-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 480552,
+      "path": "wire/seed1729-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "b9f2c5e03fda1216e3b44582e1e2d85d686a6d237dcf0a618ca1f33f0302f4aa",
+      "stored_bytes": 69306,
+      "stored_sha256": "f936717ffae16506004a361df697e43b79e053269e5c3b539b9e57f3ccbe59c0"
+    },
+    "wire/seed1729-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 249484,
+      "path": "wire/seed1729-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "e6c20425f34306ea8fa8c38647f1e3ebf6d1db5bc7cfa5c89c41d7fcc38ddd0d",
+      "stored_bytes": 44502,
+      "stored_sha256": "ea31f1a37bf5d8d7342dd75a069f99e08f840e344d0506bcc8a2e64a6e9941c9"
+    },
+    "wire/seed2718-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 229552,
+      "path": "wire/seed2718-literal-2048-trained-cycle.bin.gz",
+      "sha256": "fc569ecad19f0cd457e21d787b1f35d7cab55d7f13847b8e1f11bbd869e84fa6",
+      "stored_bytes": 26533,
+      "stored_sha256": "2ed70dcfd17ea4f8f2c57a368e3cb49e3970c51437362b70724e6f6b0d9f8b2e"
+    },
+    "wire/seed2718-literal-2048-trained-direct.bin.gz": {
+      "bytes": 191564,
+      "path": "wire/seed2718-literal-2048-trained-direct.bin.gz",
+      "sha256": "d32bd9fe4aac6f77c4daecb2130db89a09a409c9bf8fe8977600aafada1bab4e",
+      "stored_bytes": 24509,
+      "stored_sha256": "fd3908aec0feeb5a8e1d3e9317defbe9ba68a7ffd709a2bd1fa44f5d0c4025c0"
+    },
+    "wire/seed2718-literal-512-trained-cycle.bin.gz": {
+      "bytes": 462172,
+      "path": "wire/seed2718-literal-512-trained-cycle.bin.gz",
+      "sha256": "f7183738d360f9f6ba14f209d01986189ec563ba9f2b816dddb6675f00ed2143",
+      "stored_bytes": 45615,
+      "stored_sha256": "a7d7515f8eb93cf4d7934df45cb6c695581b2e9d20a211f1a90f0eb8455c6f19"
+    },
+    "wire/seed2718-literal-512-trained-direct.bin.gz": {
+      "bytes": 256016,
+      "path": "wire/seed2718-literal-512-trained-direct.bin.gz",
+      "sha256": "3ab07d378df2449e8f7c5c338594a204ef6faf221cacb76a2f69d2d29d9205d5",
+      "stored_bytes": 28836,
+      "stored_sha256": "d06e8311cb96e957b592d017981f27f976fa113579fd9a4e2326162a34a23552"
+    },
+    "wire/seed2718-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 234120,
+      "path": "wire/seed2718-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "71f58933c47f5c95ee23ed676ee8ebab2d377054a27e7ec183093c33047656ae",
+      "stored_bytes": 26919,
+      "stored_sha256": "cc76d894797047baf08afa2bcee3b70eb6f439c15c508addd024a52c11b9d027"
+    },
+    "wire/seed2718-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 184312,
+      "path": "wire/seed2718-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "f28176f46c5fb871f728191797671541507c87d1d5a0aeacbe5805f91fe6fd8b",
+      "stored_bytes": 23760,
+      "stored_sha256": "76016242673282fc82885eafe9cc51acb78ff890db92c25da9b96b2e8c7cb411"
+    },
+    "wire/seed2718-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 400736,
+      "path": "wire/seed2718-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "db8cee84f5be854c3d1923b3276128c4dea6f097ab545ac7922a4ce3c33d23c3",
+      "stored_bytes": 41204,
+      "stored_sha256": "90410aa0d35db1a707f6652441853b263c635ef56c339bdbad11d6cc734f6ca8"
+    },
+    "wire/seed2718-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 215200,
+      "path": "wire/seed2718-literalrl-512-trained-direct.bin.gz",
+      "sha256": "d97c3a2aa1733e10d234c14e2ff962119301126fe0fb719196135a865a737464",
+      "stored_bytes": 24786,
+      "stored_sha256": "56505ac4dd5186a91cae5b2718751a0be9f3c6f26f6167e56d94bc189ebd3775"
+    },
+    "wire/seed2718-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 494416,
+      "path": "wire/seed2718-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "a0f92789c6040e958b86a120d8cd3de68d8e48dce06040dd1a901b7fea6042c9",
+      "stored_bytes": 60331,
+      "stored_sha256": "4172951817abc622639d05e2fc49421807e089981c98820bddacede347716e3e"
+    },
+    "wire/seed2718-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 215020,
+      "path": "wire/seed2718-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "dd1200dda6f94052ff9782e83c2b19b7f2408cfac9a7241f271acfc0299dedba",
+      "stored_bytes": 29637,
+      "stored_sha256": "ea35df4c3c19698aeb9c8311e41750563c19a0a3631312d5a347ef767edd5334"
+    },
+    "wire/seed2718-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 242264,
+      "path": "wire/seed2718-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "07ed15ed347bf30e150618f2262714efa030c0aa179ab8275d4ed0d584c80384",
+      "stored_bytes": 48235,
+      "stored_sha256": "2743f7222a5b1fbc6b8e77937b0d04a081d30c0239d7e461f2ebd624918b1f8a"
+    },
+    "wire/seed2718-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 184784,
+      "path": "wire/seed2718-pointer-2048-trained-direct.bin.gz",
+      "sha256": "34661ed9c4d7d5a32c0f77bb67f3c74ab2ab62e170744a7ef4b32a67c2d944d1",
+      "stored_bytes": 40256,
+      "stored_sha256": "5f29ca647ae1c2728f0e544f4147481ea8370dd8bb3a893b94c1cbb3915f71f8"
+    },
+    "wire/seed2718-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 399272,
+      "path": "wire/seed2718-pointer-512-trained-cycle.bin.gz",
+      "sha256": "141facbbf886656205320f3ce61663e3fe92528e48988983fb618c1546907579",
+      "stored_bytes": 57112,
+      "stored_sha256": "be53ab9ee0cc35f765448786d9c124c9ca163f366d2824d708a7edf1c25aeee8"
+    },
+    "wire/seed2718-pointer-512-trained-direct.bin.gz": {
+      "bytes": 222140,
+      "path": "wire/seed2718-pointer-512-trained-direct.bin.gz",
+      "sha256": "a0e7f2f1e834cc47fc01abc9317e923168e20f4baf6331247bae2c6f6dc73c66",
+      "stored_bytes": 39963,
+      "stored_sha256": "579c784e5ecf08dee045e554e033f09b8711ea8f33e89fd45a3a6c7a26b22300"
+    },
+    "wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 529572,
+      "path": "wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "2408d364dad0d6fd2e6ff3e3796cde4e2e0c755414c73de770d4d0428aeccbe8",
+      "stored_bytes": 61051,
+      "stored_sha256": "e26631bc91ac942bb7cedf508af9f98925a9cb39bc4ffc3a78e0d983edd679b8"
+    },
+    "wire/seed2718-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 282860,
+      "path": "wire/seed2718-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "a5fa95c85858780bb0d2588f38ad7c7175b72add051ad75d5e91ca01f0b6d27b",
+      "stored_bytes": 36752,
+      "stored_sha256": "479c9b05f31bb5619e53803214d5332f76676a32f2d155ecdd4032eb624fa7e8"
+    },
+    "wire/seed2718-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 253204,
+      "path": "wire/seed2718-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "afd48894e49edc349f822b0d2aa24bb319be094674e54ddddda26beabf441b4e",
+      "stored_bytes": 46555,
+      "stored_sha256": "d3db3781af61d751c925344fdd66ab9cef2db22cc34fa2079e8f26c740bdc3bb"
+    },
+    "wire/seed2718-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 185596,
+      "path": "wire/seed2718-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "5a127a60558db6a482c835ede8e7de3134edea567baf2c24882ef6c7ca57ca9b",
+      "stored_bytes": 40108,
+      "stored_sha256": "7d9c6d236f848bb5eb9573c2066c7c15a0c7ab9a2b0b3b04e063eb4cd5f14dd2"
+    },
+    "wire/seed2718-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 505568,
+      "path": "wire/seed2718-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "ad1bd9801b5576577524b8ba22061a75679cdbe9c29d09884dd9a1ebdf653051",
+      "stored_bytes": 68055,
+      "stored_sha256": "f612871087e21bf73e2d22a7454ff6afaa5c47b33a906fd4d626ee844edc37cb"
+    },
+    "wire/seed2718-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 285276,
+      "path": "wire/seed2718-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "d787d75726493ac4c9287b654c0e24b9f045972a9a4b7133542b151d959515f6",
+      "stored_bytes": 46497,
+      "stored_sha256": "1098d4bdc8f6a22d5712afbbe83433ef6ed73cdc6c68cca7ec37c12b2532d436"
+    },
+    "wire/seed3141-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 191168,
+      "path": "wire/seed3141-literal-2048-trained-cycle.bin.gz",
+      "sha256": "cbbda54cc607f427edf848d62bd870dfd82a20470f35817c44299953528ee70d",
+      "stored_bytes": 24289,
+      "stored_sha256": "ea34b6ee69fddd38c24877994481ab1b6b11184be2eaaa7bb1e3271e12cf1ee0"
+    },
+    "wire/seed3141-literal-2048-trained-direct.bin.gz": {
+      "bytes": 185744,
+      "path": "wire/seed3141-literal-2048-trained-direct.bin.gz",
+      "sha256": "7cd595d0b01ed48d9db44d665799c1023904d1655296ec18b959b2b1993787a5",
+      "stored_bytes": 24165,
+      "stored_sha256": "b9d349ad063b6132c511e5cbe3ca87b9c961952b11cdc593203ad0ded5e6b9d2"
+    },
+    "wire/seed3141-literal-512-trained-cycle.bin.gz": {
+      "bytes": 401052,
+      "path": "wire/seed3141-literal-512-trained-cycle.bin.gz",
+      "sha256": "2e76225fa4616ce10193bef73dba74a5def90f6a9c990670949701011bb04a8d",
+      "stored_bytes": 40777,
+      "stored_sha256": "a056c6420f1331f2ea908824d430938cb666ecfb33fa1f28b63e2bbb54d87ee5"
+    },
+    "wire/seed3141-literal-512-trained-direct.bin.gz": {
+      "bytes": 232616,
+      "path": "wire/seed3141-literal-512-trained-direct.bin.gz",
+      "sha256": "5447cb7fb9dab18469d249a2c6d13b7b1b3ba4071c1f0289ba159ba9d6307596",
+      "stored_bytes": 27084,
+      "stored_sha256": "b499a7411bd7173637094084be26c6ca4f7d6e36ae0317bb0332309e58c2a148"
+    },
+    "wire/seed3141-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 206836,
+      "path": "wire/seed3141-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "21fa54093a5eb0c6c88646af5caec1f89620d284701b5996583f7f38d91b8a36",
+      "stored_bytes": 26381,
+      "stored_sha256": "89937da9e5ebe02e3663b3419a2d6ce24214c8aedd56f480b6c8132dd4d1a3a1"
+    },
+    "wire/seed3141-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 180404,
+      "path": "wire/seed3141-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "91a78b5665b14881a63065e182cc07581e8b3113f32198a41bb4bd9ca8843f23",
+      "stored_bytes": 23448,
+      "stored_sha256": "cdde09ff25d96866b5b8232a8bf37c0a78f6951ca8b6914e0d9adccbe1e3a8e7"
+    },
+    "wire/seed3141-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 350612,
+      "path": "wire/seed3141-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "3f90ad55e58dd1e524c7811377653d02a828331b889da473aeebe5bc3d50b2d0",
+      "stored_bytes": 38724,
+      "stored_sha256": "69c942929a1b0a452bdc6b0d371eb0c7a72da23d47510fa6a1db0a85e00e5b37"
+    },
+    "wire/seed3141-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 236924,
+      "path": "wire/seed3141-literalrl-512-trained-direct.bin.gz",
+      "sha256": "a1d78640d6ec9f74c3ac600cff962cef197e52a8d2b2caa737b1c4933f23bfbc",
+      "stored_bytes": 27067,
+      "stored_sha256": "d436f0d3911eed645d513df4f1477f37309c8f69b88374592f9f745bbb440d71"
+    },
+    "wire/seed3141-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 488892,
+      "path": "wire/seed3141-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "c72abe70b3aebf680c8b7b24f16a70ebbbe2b8a6de0e7cbad6ae0b9672ed914a",
+      "stored_bytes": 60890,
+      "stored_sha256": "2cff5114d436412000f40ec0312e29a8f049fbe87b0818428299d604bf7a0179"
+    },
+    "wire/seed3141-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 253120,
+      "path": "wire/seed3141-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "05b01b1bb1728441218fe3ce1ce8354b086ac50b9168a8a37d12cb6b6e9b7eb2",
+      "stored_bytes": 33960,
+      "stored_sha256": "55400a9b9ef09bf13dc2b941ea05badea31b7a9319289d453ad50c8a7002251d"
+    },
+    "wire/seed3141-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 247188,
+      "path": "wire/seed3141-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "7cc341f106ea6bfccd51824904afebaf38d91fd370b47bdcfd1d089a2a480022",
+      "stored_bytes": 46127,
+      "stored_sha256": "6f7e8b5e12fa44ceab03722dbd6a63e3a27890cf646b78fdea1ad9aca57a1ce3"
+    },
+    "wire/seed3141-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 183056,
+      "path": "wire/seed3141-pointer-2048-trained-direct.bin.gz",
+      "sha256": "eb527f3e0044fb86031bddb8fafc8af48ca298ac5bae7ae09617221624ba66c0",
+      "stored_bytes": 38895,
+      "stored_sha256": "39db4c7403f8decd99a7fb12ba4116bbebfafde26c1b77e34fb2e74d9d18bf10"
+    },
+    "wire/seed3141-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 432056,
+      "path": "wire/seed3141-pointer-512-trained-cycle.bin.gz",
+      "sha256": "e51d1955d432977ebf996870c160b7c6186de6eb5dde77959298c1e4816fa9a1",
+      "stored_bytes": 56067,
+      "stored_sha256": "6785d80b23b4ec6622edb7fad9a68a2c82dae4d5cd13204f326e1c70198136a6"
+    },
+    "wire/seed3141-pointer-512-trained-direct.bin.gz": {
+      "bytes": 215660,
+      "path": "wire/seed3141-pointer-512-trained-direct.bin.gz",
+      "sha256": "6754e7ec55a1d79163a68a788b9bab0e37e63647bbd7243fa42f8149570c2d52",
+      "stored_bytes": 40614,
+      "stored_sha256": "b5fb5378123af30a9c45104ffdefd98849cc2bfb1d363f36d19a40bd85de7979"
+    },
+    "wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 413424,
+      "path": "wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "0070141a88f1e71cb5db419dd08ca52056ca4246d951580aadee3da04f9d3bc0",
+      "stored_bytes": 52065,
+      "stored_sha256": "d1ce6017b388b4c82277e9a0958fc557042f2e6c559fedcc2c8384509d1b1c7e"
+    },
+    "wire/seed3141-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 258160,
+      "path": "wire/seed3141-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "f5a78631b8cc86a03919fd11da3a1004dcced1b3e1208718bd27137c2724fe90",
+      "stored_bytes": 35424,
+      "stored_sha256": "14814b40c0a09586d527b035b61d71ae19ebd5fae4f1f5d482484cdec5e372c3"
+    },
+    "wire/seed3141-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 230340,
+      "path": "wire/seed3141-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "34cc190baa48e14063173b41675d47c52077a44282f1b6ff509efc508cea6049",
+      "stored_bytes": 43379,
+      "stored_sha256": "54bbfca0c2d20b227a24374dcf2cf6bfab033b1cdd89dac3348fa65fa624106b"
+    },
+    "wire/seed3141-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 184476,
+      "path": "wire/seed3141-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "932645ffa4f59313a5d81a841ade6e527c0fd1798b670bb2b479bfeaf46cfb54",
+      "stored_bytes": 39063,
+      "stored_sha256": "f45a245a1856426b041a8c8fc2d50c18ffe2c93b4310f249d56999774d16a0b2"
+    },
+    "wire/seed3141-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 633516,
+      "path": "wire/seed3141-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "83623999d1830008833aa7058a6b37712b063b2bbe143510fbdf258c937a88bf",
+      "stored_bytes": 77630,
+      "stored_sha256": "942773ff3a27af60b7a1910428db6114dc265bd167aed9f4ba9c15e62d8b4eed"
+    },
+    "wire/seed3141-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 393724,
+      "path": "wire/seed3141-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "97e981ed3a8a038c9d811ab6ed246783855e55094f8713a21785b1957d92ee90",
+      "stored_bytes": 54006,
+      "stored_sha256": "2b64470ff29ebb1e9baaa7d46448433edeec9acc15deb098e87e2beafd3584cf"
+    },
+    "wire/sources.json.gz": {
+      "bytes": 36602,
+      "path": "wire/sources.json.gz",
+      "sha256": "0e52c9704627e2a1e7dba253cbeba85eb715647000adbc6afe93c05ecebf0a15",
+      "stored_bytes": 10774,
+      "stored_sha256": "2765b9c8eb9e0adc9df177dd11fb4c97745cd0d46c7520c6f646f2bf5cba3425"
+    },
+    "words/decoder.py.txt": {
+      "bytes": 27347,
+      "path": "words/decoder.py.txt",
+      "sha256": "0ee08b17b3b0e099034ff9eaf3f1bc16b59ee27246859496f46a99426c42349d",
+      "stored_bytes": 27347,
+      "stored_sha256": "0ee08b17b3b0e099034ff9eaf3f1bc16b59ee27246859496f46a99426c42349d"
+    },
+    "words/plan.json": {
+      "bytes": 8262,
+      "path": "words/plan.json",
+      "sha256": "c95c05b731a734ce932b54f702fbec50681f711778dbf4fa55ec558ed07785e0",
+      "stored_bytes": 8262,
+      "stored_sha256": "c95c05b731a734ce932b54f702fbec50681f711778dbf4fa55ec558ed07785e0"
+    },
+    "words/seed1729-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 193186,
+      "path": "words/seed1729-literal-2048-trained-cycle.bin.gz",
+      "sha256": "27d472dd285c1ff439ca32535779f6879e1d09a9a550f942efa847006208d8fb",
+      "stored_bytes": 24984,
+      "stored_sha256": "ae77ba843b635f6279f61b0dfc2490f63139ac24b882baab0e0577b226a83472"
+    },
+    "words/seed1729-literal-2048-trained-direct.bin.gz": {
+      "bytes": 216990,
+      "path": "words/seed1729-literal-2048-trained-direct.bin.gz",
+      "sha256": "6c6ddea520336ad1637b2f7389afe37c3c133b8ef9dcdf736e127c2b3e966531",
+      "stored_bytes": 27060,
+      "stored_sha256": "565abfab02a165fb396819f687c904436625455cdc5eeaa9c324fa0de1413aa5"
+    },
+    "words/seed1729-literal-512-trained-cycle.bin.gz": {
+      "bytes": 290710,
+      "path": "words/seed1729-literal-512-trained-cycle.bin.gz",
+      "sha256": "9eb100ea4e2a5c27247d2e329f729561b3ce1ff77acfb199e1b3e478b3281d89",
+      "stored_bytes": 34921,
+      "stored_sha256": "1819e98237f9ec0592121edadd568d4cc67b5e489e1a2ba1383c2f4e4b3c1ecc"
+    },
+    "words/seed1729-literal-512-trained-direct.bin.gz": {
+      "bytes": 349142,
+      "path": "words/seed1729-literal-512-trained-direct.bin.gz",
+      "sha256": "a515af67d729fe010769832d8fbf8cf594c44254d2c8bc7b9292969c699c9bcc",
+      "stored_bytes": 39792,
+      "stored_sha256": "fc6552e3d48a143d8ee165f15b6d453b92141e0628a898925da7a014d2c75bf7"
+    },
+    "words/seed1729-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 188122,
+      "path": "words/seed1729-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "0212ef9856fcab6ca29a21323b7409cad3b9be91f0efb86f7924cee8411f5914",
+      "stored_bytes": 24219,
+      "stored_sha256": "92d84a7f15bbf88035ac221d24bee993b50412edc4ba67ea415235abd19f986a"
+    },
+    "words/seed1729-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 195394,
+      "path": "words/seed1729-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "a8e340640a886d078265b0f3302f1105e4093df52a9b34e3208b1ed19cd12343",
+      "stored_bytes": 25905,
+      "stored_sha256": "92ce05b56e082535ea8eef0d597930b59c79de308622d10df1a5cd8fc34396b5"
+    },
+    "words/seed1729-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 252702,
+      "path": "words/seed1729-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "ffbe379e8ec40be640d9978543bdc8b121ba755ce1de4bba9b89967c366318ad",
+      "stored_bytes": 31613,
+      "stored_sha256": "297b1ae3db1747903419c6a0a44ebf9ce7019291e1bfb247a18b99939ab47656"
+    },
+    "words/seed1729-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 496990,
+      "path": "words/seed1729-literalrl-512-trained-direct.bin.gz",
+      "sha256": "349ed9af83677e8e0c0700ce705b62fb3df3098011bbc83746ff2c229057ffa4",
+      "stored_bytes": 51552,
+      "stored_sha256": "9b34b19372e3a727d2573fa8b1998a29bca70898a3e2bf71ee79a05585d09a9b"
+    },
+    "words/seed1729-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 201862,
+      "path": "words/seed1729-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "2dd6c2f141993f74d67b2519bb7a38bbbae2a659a37e0f9a62681ccf0f52b380",
+      "stored_bytes": 28301,
+      "stored_sha256": "550bd5ebbf14124492453e0fadcbb7c4909a1415e6526bf93e6c6e9ee648c0f9"
+    },
+    "words/seed1729-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 606854,
+      "path": "words/seed1729-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "da377df31297eef93c5fa8d01970a90c0ed0ce58a71e2f18bdd3084262c104f0",
+      "stored_bytes": 74365,
+      "stored_sha256": "483042c313a67fa13c9277a35cb8d9a7110dd794670a36f049f22a932dd58b23"
+    },
+    "words/seed1729-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 173518,
+      "path": "words/seed1729-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "6bfe5eb221d57ccf5ac2ae3ccb3a9780e376f75eab59b9d6721d0573078a025a",
+      "stored_bytes": 38192,
+      "stored_sha256": "c9430461ba37b0c4ae0fb94dbe40a7fa4e1c522c2c8b1f8b78ec9d6a6add8d8b"
+    },
+    "words/seed1729-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 243982,
+      "path": "words/seed1729-pointer-2048-trained-direct.bin.gz",
+      "sha256": "fcb30a1204a8a3ef9195fdbc478c8fa87e011526f776f5a3902709060d1b9dbd",
+      "stored_bytes": 48253,
+      "stored_sha256": "bedd3a3518d16064e6164b5770e29e27b88087b3421892b18e8c20dc5849dbca"
+    },
+    "words/seed1729-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 321826,
+      "path": "words/seed1729-pointer-512-trained-cycle.bin.gz",
+      "sha256": "a591b6a989b45a2145a0397c6d0a424767954b30043c8684d4c3db08d1cb3101",
+      "stored_bytes": 57356,
+      "stored_sha256": "116249bd15be89bfda78aeb41b94cddf0219505208845a42d6b17b1c022b2df1"
+    },
+    "words/seed1729-pointer-512-trained-direct.bin.gz": {
+      "bytes": 443114,
+      "path": "words/seed1729-pointer-512-trained-direct.bin.gz",
+      "sha256": "e1b08678ee5d19c3f6e7f6484a88c2cd89580fdecab19472338033cdd1098de2",
+      "stored_bytes": 65512,
+      "stored_sha256": "b95aa50dabe74f83c903066014e058ff326b558d8fbd30f8f4152e09a636f777"
+    },
+    "words/seed1729-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 174582,
+      "path": "words/seed1729-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "df4220fc123842a81f3ceceb8a7afbc7613df4e425e1697f96a7d2d63115cbcd",
+      "stored_bytes": 25028,
+      "stored_sha256": "dc361bb485935a180aeda743cba46da9fd0d7e6e14c50865e8fdaa0155763e3e"
+    },
+    "words/seed1729-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 596282,
+      "path": "words/seed1729-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "34a6ab0845dd28e798d6d130f88d13ed9843a490124f23ced6ee365e49f85f28",
+      "stored_bytes": 73437,
+      "stored_sha256": "c07faf2c6a1d0fd8d8d89f9c175837aad430871fd81624349e4cbc297345b69f"
+    },
+    "words/seed1729-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 186202,
+      "path": "words/seed1729-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "e99b822eb07c22fb63f32471753590812f92ec877f22b4deebd960da1fb48613",
+      "stored_bytes": 40104,
+      "stored_sha256": "93eaa1b7a1e616e09717fdddb58c89b5520da02671881e9047472bc3febe3a3a"
+    },
+    "words/seed1729-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 241794,
+      "path": "words/seed1729-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "87e730bc140a04f960670e5c07cbd3769e2e3f52900af57e5074da6aee43bd0e",
+      "stored_bytes": 46768,
+      "stored_sha256": "5ad2e36cef6d715210173f4a13ad1816dc267508844efb22ba4942f4f52adeac"
+    },
+    "words/seed1729-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 238118,
+      "path": "words/seed1729-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "bd371bc5e48eb08a8c5e88a7559f6178d8132b4978f10307e6b66c661d1152ad",
+      "stored_bytes": 43745,
+      "stored_sha256": "a3a3de2f17f35e0b76c485fa7d0223c661d3719cba97ac8c9d18e10d18a63dc9"
+    },
+    "words/seed1729-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 362906,
+      "path": "words/seed1729-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "01aa1d7e035e14b2eaa6b0743f3505b6fe2a142b5539f8531c8445c43a61e8e8",
+      "stored_bytes": 53944,
+      "stored_sha256": "8193425483005220e2612869f1c6b1a2ab1bea33fc41906995a398653d441e90"
+    },
+    "words/seed2718-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 186810,
+      "path": "words/seed2718-literal-2048-trained-cycle.bin.gz",
+      "sha256": "dd6a0cea01f3ce772e75a397a48e58a4ed1f930897316de5e990368cbe992432",
+      "stored_bytes": 23442,
+      "stored_sha256": "da822ba0504d08ee9cbf7e10fecfa39178d63c5e65b223cab7ab150224c35966"
+    },
+    "words/seed2718-literal-2048-trained-direct.bin.gz": {
+      "bytes": 213418,
+      "path": "words/seed2718-literal-2048-trained-direct.bin.gz",
+      "sha256": "0f5d8298203b687f67bd9f8f3f32f4225380485a611ffa888fabe06481bc2b5d",
+      "stored_bytes": 26127,
+      "stored_sha256": "308917164b23f3b52ff4a89a8e0e9cac14130090df8ec905eba0e7c04b28448a"
+    },
+    "words/seed2718-literal-512-trained-cycle.bin.gz": {
+      "bytes": 281882,
+      "path": "words/seed2718-literal-512-trained-cycle.bin.gz",
+      "sha256": "76aa7c4571ee889add0100c6bf8ada1a3085e6577ab1c46fd0916160da3b5225",
+      "stored_bytes": 31861,
+      "stored_sha256": "168c226cba6a221aeca4453eb89d94049a707537969881ed9b3c556d340f2e4a"
+    },
+    "words/seed2718-literal-512-trained-direct.bin.gz": {
+      "bytes": 368686,
+      "path": "words/seed2718-literal-512-trained-direct.bin.gz",
+      "sha256": "285fb9b059918bafbfa441909e825d5632f32f16abdcc40d58289e9effc72802",
+      "stored_bytes": 38789,
+      "stored_sha256": "85358d3929dbaf2af5336306b37014d6dd809ebed56efbc1ca2d280fddb75862"
+    },
+    "words/seed2718-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 180982,
+      "path": "words/seed2718-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "e5072f199f92d215f5931757316e7af43f2c3c75c9f2206b33352822083e1014",
+      "stored_bytes": 23404,
+      "stored_sha256": "850a6ba535364e499c93c6dbfb9752e86796358861b08986b86008eabd72d299"
+    },
+    "words/seed2718-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 221746,
+      "path": "words/seed2718-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "4af6b4a841fe2dd2ab9bea2d06662508acb7152569894115c9ec57b464c84e9f",
+      "stored_bytes": 24364,
+      "stored_sha256": "47cca707bed31ef2497c559bd5948ba518d340477ac58a77d7eda7b8b02fcb2f"
+    },
+    "words/seed2718-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 218726,
+      "path": "words/seed2718-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "fae7dc9b0a27f565ad29bdfdc82bf61c93af602d102f220d65a7bdfbbfe95fb2",
+      "stored_bytes": 26011,
+      "stored_sha256": "36ec60d88148ba3514f120730be8d1f825d65519c94d57a037e0f7948fc8e37e"
+    },
+    "words/seed2718-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 329042,
+      "path": "words/seed2718-literalrl-512-trained-direct.bin.gz",
+      "sha256": "56af266ea53aa797aafd5c5bffd3f25f7342aa0ce5e0a35bdef6992d51395a30",
+      "stored_bytes": 35401,
+      "stored_sha256": "7d5505da1fcc959d375b4de6ceddc4db8d128e612be5294037a69bb74ebf7071"
+    },
+    "words/seed2718-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 191822,
+      "path": "words/seed2718-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "64303aec5130a16ba96eeaf1ab1459b5e94ba743f66668d43a02841451aae85e",
+      "stored_bytes": 26945,
+      "stored_sha256": "00f5324ac5ef396b397fa30faf0b29951b5883a361f69c3e43a90f7939950e80"
+    },
+    "words/seed2718-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 495618,
+      "path": "words/seed2718-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "c0963c1fae701ec7a0dff45033b274f136a603adb8fe91db4899fe7bb0e4966b",
+      "stored_bytes": 59841,
+      "stored_sha256": "1276e4a6b4c5f3d9f3fd76aa0d8c4386e4e90f36a5ead32a0cee81bce562b79d"
+    },
+    "words/seed2718-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 173154,
+      "path": "words/seed2718-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "231cbc3b5b585070c6ddf869daf7b2927b3990adaafb6970bc8065376332451c",
+      "stored_bytes": 37778,
+      "stored_sha256": "6b5907ba1e0ebcd913697999f30914fd14ad6c5e72564111cf1e773b4277fde9"
+    },
+    "words/seed2718-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 242958,
+      "path": "words/seed2718-pointer-2048-trained-direct.bin.gz",
+      "sha256": "b742bbe0a4bd3b751963c735d17eedfd147ef7a5c1080c35c03ea5add09143b4",
+      "stored_bytes": 46766,
+      "stored_sha256": "ac990b825f3e24f93feadbfde96629f1a03574f2b9873fbf40710d00ae174321"
+    },
+    "words/seed2718-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 207674,
+      "path": "words/seed2718-pointer-512-trained-cycle.bin.gz",
+      "sha256": "041339893cbe37eaff305fae4e0e26d47dc9d01ddab75ed8416e58f5ea807e9a",
+      "stored_bytes": 40813,
+      "stored_sha256": "efc4a49254bfa8e2e72bdb0ebaf42f57542659179bf75ef05cdbb225824aca22"
+    },
+    "words/seed2718-pointer-512-trained-direct.bin.gz": {
+      "bytes": 334022,
+      "path": "words/seed2718-pointer-512-trained-direct.bin.gz",
+      "sha256": "8cdbada8148739c2ad11fa4464b3307b601d933148c87e965080f623447d9679",
+      "stored_bytes": 52479,
+      "stored_sha256": "c3c43b264e94763f05e5c42b87d601e32eb8b2b4b44ac5de5464efc48dfde024"
+    },
+    "words/seed2718-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 256562,
+      "path": "words/seed2718-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "3a7a34ad482931db18277e62789618cfbff18eb787268c0746725d5940813333",
+      "stored_bytes": 34551,
+      "stored_sha256": "bf6374a202327c78f7950aaed1f7f8b7cccd6557e3a1286baa78c2604e61d73e"
+    },
+    "words/seed2718-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 564642,
+      "path": "words/seed2718-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "5ca77853fcfe51fe9c381ce9247f84bfbd33904154eeaf24e4d4fd80436f2dc6",
+      "stored_bytes": 64717,
+      "stored_sha256": "a3cec5cf800b48803c3b4bb04a60bd1798b1ecce0e302b78f41df2ad74f6a582"
+    },
+    "words/seed2718-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 190334,
+      "path": "words/seed2718-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "c0c27f5d31d8788fa267e6c1c4d1c02f64e02eeae111fe322ad0ab81df97566e",
+      "stored_bytes": 40363,
+      "stored_sha256": "cbb4f91ab2fafa52bc5537e04ff432814146b6dd4a33a74ac2463a436542f9c7"
+    },
+    "words/seed2718-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 239610,
+      "path": "words/seed2718-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "af4b90d8ddec32674084ba0917214a5a9854b4368aac4111e959dbee806ca387",
+      "stored_bytes": 48002,
+      "stored_sha256": "405cb5be9178d1465c7dfc96d923da70b787542f9d3a478ef81c37216375b064"
+    },
+    "words/seed2718-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 236978,
+      "path": "words/seed2718-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "138dd16684ce6fd05a9da1e084ff7b13ce5c3ea724c88926900826c1bcdf6999",
+      "stored_bytes": 43365,
+      "stored_sha256": "de800873bda746efd8abc0e11b9f078c51eabdd4b4705887908d468309f0838a"
+    },
+    "words/seed2718-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 391646,
+      "path": "words/seed2718-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "7c58f8c252f49bde3a8dff76f0fc144e5ff8a21f958260d94ba041ae1119b5f0",
+      "stored_bytes": 62428,
+      "stored_sha256": "8cec05922ae203a4c785b4157daf115f1d2b10ec6f2caf39fc3e756ade039514"
+    },
+    "words/seed3141-literal-2048-trained-cycle.bin.gz": {
+      "bytes": 181218,
+      "path": "words/seed3141-literal-2048-trained-cycle.bin.gz",
+      "sha256": "c733bc0d349a50be03347f357cb862d6d9a36ce359385aad6adf87005381471c",
+      "stored_bytes": 23044,
+      "stored_sha256": "f0b14a8f812d0213f6081bdbda38e1e89c36a7835ab7c11b70d3d05202bcd2c7"
+    },
+    "words/seed3141-literal-2048-trained-direct.bin.gz": {
+      "bytes": 200582,
+      "path": "words/seed3141-literal-2048-trained-direct.bin.gz",
+      "sha256": "2857591bc4b21a11f99eeb9e542271023d2950e677cc3d2f8fe29607b5f5c4ca",
+      "stored_bytes": 25005,
+      "stored_sha256": "71448cfe41ecd647dfaa2ab753af21a3119674cbb6d907751b9e9ec43707816f"
+    },
+    "words/seed3141-literal-512-trained-cycle.bin.gz": {
+      "bytes": 206254,
+      "path": "words/seed3141-literal-512-trained-cycle.bin.gz",
+      "sha256": "132e8f5e80b2a13f15bc210c35e77e639e9124394028f7921fedd20733d867e0",
+      "stored_bytes": 24518,
+      "stored_sha256": "b4a07960e9bc7bfc2d51341fd1b09d9a36e426f47369fc9e9edd65589e712777"
+    },
+    "words/seed3141-literal-512-trained-direct.bin.gz": {
+      "bytes": 309418,
+      "path": "words/seed3141-literal-512-trained-direct.bin.gz",
+      "sha256": "c21c9f0e8c9a181a2b216bcc8150bf227729d374743e4951d9faa9304c62fbf2",
+      "stored_bytes": 32345,
+      "stored_sha256": "59b42f3df16ca94779d2ec96c4263ad8c3e2065d4bee0e92c551c1ce3365b416"
+    },
+    "words/seed3141-literalrl-2048-trained-cycle.bin.gz": {
+      "bytes": 187442,
+      "path": "words/seed3141-literalrl-2048-trained-cycle.bin.gz",
+      "sha256": "ea2794d79f9f887d65f511126bec8edb0944b6555e707a19bf7e77f953689f94",
+      "stored_bytes": 23908,
+      "stored_sha256": "185f226d76efcda6e39927ffbe04c7e32673e3890156eaa5172baebf30ada858"
+    },
+    "words/seed3141-literalrl-2048-trained-direct.bin.gz": {
+      "bytes": 200454,
+      "path": "words/seed3141-literalrl-2048-trained-direct.bin.gz",
+      "sha256": "1cca4892e128c44cf6058ce67131815c2ce3c4c7ed6a66b36917089cb1482954",
+      "stored_bytes": 25670,
+      "stored_sha256": "65aeb24b96fe8785b4bf19c7677e4efa6113cac7b8b64b28926e115a97e67a0d"
+    },
+    "words/seed3141-literalrl-512-trained-cycle.bin.gz": {
+      "bytes": 244134,
+      "path": "words/seed3141-literalrl-512-trained-cycle.bin.gz",
+      "sha256": "9af092e9f5ae327aebae4918b1f49ac26a29185238d6d26191277c2371efc037",
+      "stored_bytes": 27928,
+      "stored_sha256": "9f2e7114a0f81b1f36d4b06508566d1bc125f64f0fdb338c7baf277e0b0364ee"
+    },
+    "words/seed3141-literalrl-512-trained-direct.bin.gz": {
+      "bytes": 318726,
+      "path": "words/seed3141-literalrl-512-trained-direct.bin.gz",
+      "sha256": "0bdfd104f0c28475dcca74cb6c7eeb7c82698ad0312aa9aafb389d5658afe646",
+      "stored_bytes": 31446,
+      "stored_sha256": "1eec0dda23bef82c95f4f912bc06072bfd70f4156b1d0d3728a3817cf1babd99"
+    },
+    "words/seed3141-pointer-2048-disabled-cycle.bin.gz": {
+      "bytes": 202930,
+      "path": "words/seed3141-pointer-2048-disabled-cycle.bin.gz",
+      "sha256": "979cbe4209b6c23b9cd73f6c5bb01ccc702a0e3620fd3850d5543f4f09f5fe48",
+      "stored_bytes": 27961,
+      "stored_sha256": "ceea1bf795b57e5f7b6334651b6b292f31412859d8140266738a34644896d954"
+    },
+    "words/seed3141-pointer-2048-disabled-direct.bin.gz": {
+      "bytes": 396574,
+      "path": "words/seed3141-pointer-2048-disabled-direct.bin.gz",
+      "sha256": "18c9f6d48022e4c2ce02dbdd2e3b26911febdb0b56aea51b6c19c8f6019eb510",
+      "stored_bytes": 53217,
+      "stored_sha256": "e5037ed729b5e219a4e9a0dda55675eb5b2107efbdda107da223bd64e808d3b1"
+    },
+    "words/seed3141-pointer-2048-trained-cycle.bin.gz": {
+      "bytes": 177290,
+      "path": "words/seed3141-pointer-2048-trained-cycle.bin.gz",
+      "sha256": "b897e0358277dd17d444c9718ed0b3316a4fd5b704963c0db43b5830e2ef18e0",
+      "stored_bytes": 38440,
+      "stored_sha256": "efa3445f40e40eaff28f97e8dc3d2ca15bf4a76e15b535ca43da686359573071"
+    },
+    "words/seed3141-pointer-2048-trained-direct.bin.gz": {
+      "bytes": 219118,
+      "path": "words/seed3141-pointer-2048-trained-direct.bin.gz",
+      "sha256": "4fd2f7b4629657c66ed7cd8107c5d9a61f9fb61ffc5482f22568c9a660fecfc7",
+      "stored_bytes": 44596,
+      "stored_sha256": "c934f2859adba2835e0089445e7a3b8c62ed5daaef8b00def5569efeab4d2688"
+    },
+    "words/seed3141-pointer-512-trained-cycle.bin.gz": {
+      "bytes": 197386,
+      "path": "words/seed3141-pointer-512-trained-cycle.bin.gz",
+      "sha256": "5448b0fbcf781dc4077ba8829286987497bf50b36566d7e9cc1205573fe537ed",
+      "stored_bytes": 38698,
+      "stored_sha256": "8dfc8939cfbe15e955e98bdc6adb31217ec141b14ed4491e8757b9a0e633d060"
+    },
+    "words/seed3141-pointer-512-trained-direct.bin.gz": {
+      "bytes": 318438,
+      "path": "words/seed3141-pointer-512-trained-direct.bin.gz",
+      "sha256": "19b102fcdd556e821becc7f1a119928e0c37d0b30477e9ffdffa8398b9aa0d47",
+      "stored_bytes": 47431,
+      "stored_sha256": "124c30739c79e8e077c38ed4db7c3f86b62d64fcaf35f5278b4eb321b475d1b9"
+    },
+    "words/seed3141-pointerrl-2048-disabled-cycle.bin.gz": {
+      "bytes": 236710,
+      "path": "words/seed3141-pointerrl-2048-disabled-cycle.bin.gz",
+      "sha256": "3c59e07fed8de0d62f107cf88def06abc72a97508c686f4b52a5000b6a20ddc6",
+      "stored_bytes": 32576,
+      "stored_sha256": "d0c9ae0536df8a4c568c0e5b8f35f929acc3a9fb8a0818637586a2db74fd0c63"
+    },
+    "words/seed3141-pointerrl-2048-disabled-direct.bin.gz": {
+      "bytes": 413562,
+      "path": "words/seed3141-pointerrl-2048-disabled-direct.bin.gz",
+      "sha256": "2e1800822e08201297dcce97881f7422637793c6daf2ea8cace21d1352a38c14",
+      "stored_bytes": 52757,
+      "stored_sha256": "17490d98a956117447f2979022a05acef596d665c00add7b032492865774e773"
+    },
+    "words/seed3141-pointerrl-2048-trained-cycle.bin.gz": {
+      "bytes": 185706,
+      "path": "words/seed3141-pointerrl-2048-trained-cycle.bin.gz",
+      "sha256": "ff486ece8011a6629a3363bde4fabfb44db247eaa5df83646276d8a993e40726",
+      "stored_bytes": 40328,
+      "stored_sha256": "21c6df689d1805646b7cc403a4b6a5ef702c3d36d6a0d6d873013c89923434da"
+    },
+    "words/seed3141-pointerrl-2048-trained-direct.bin.gz": {
+      "bytes": 237034,
+      "path": "words/seed3141-pointerrl-2048-trained-direct.bin.gz",
+      "sha256": "b5f2bb9b59f7fa0e71ea722cccf689c6c2f1b7721f1b19f0ec8cba41f1ac4a96",
+      "stored_bytes": 46186,
+      "stored_sha256": "6dba73663eafe439b4bd7546518e127836e14b4891bf3cc13f0f93e50299365c"
+    },
+    "words/seed3141-pointerrl-512-trained-cycle.bin.gz": {
+      "bytes": 384926,
+      "path": "words/seed3141-pointerrl-512-trained-cycle.bin.gz",
+      "sha256": "2f7fbd765ba552f44287459907ee39ff2d0303bc557dcc26df7d9c69cc8dcbec",
+      "stored_bytes": 53940,
+      "stored_sha256": "40f090f0fe72cbfe7e2ed3df1a4d94c6746bf8b46090036a2f941cb33063c8c8"
+    },
+    "words/seed3141-pointerrl-512-trained-direct.bin.gz": {
+      "bytes": 555178,
+      "path": "words/seed3141-pointerrl-512-trained-direct.bin.gz",
+      "sha256": "12e4392bd16512989725a36c55273e1f9c96f369d742e019d7595bfae57842b1",
+      "stored_bytes": 68384,
+      "stored_sha256": "c9863336e021712fe7bd2a458619e4bed30218893e00b970e9cc9ec88e675b18"
+    },
+    "words/sources.json.gz": {
+      "bytes": 43125,
+      "path": "words/sources.json.gz",
+      "sha256": "ef3c60ce98a93e9eb39d1d9ea6d7c06482cdccff2c78f78ed8474f912f2d48de",
+      "stored_bytes": 12687,
+      "stored_sha256": "7a6138af5ada9edcf34be45ed40f2a61ce1b41054fe9fdad1038f337dd0d0ded"
+    }
+  },
+  "fit": 206,
+  "frozen": {
+    "index": "04179fd111f1bf8005c09d8134efd7069454d3c02348d5f1add4049919b0d05e",
+    "layout": "ipfs-uscode-lossless-pair/v1",
+    "name": "ipfs-uscode-packed-constitution-bytes-gb10-v4",
+    "payload": "4b9c6ab0481a4ecffbd9562ad67e2b10caf8631fd98fc553e11588b9134d9609",
+    "repository": "Publicus/legal-ir-autoencoder",
+    "revision": "6f7188ce1de846f7d1d1f6d5af01ccb2377022ee"
+  },
+  "heldout": false,
+  "internal": 45,
+  "jobs": {
+    "native": {
+      "body": "1aad660d32fbbb925eb005e3ef053fde99145c77ab63b7a6a41f268f6e234b2a",
+      "closeout": "b63047c107e8798f16d72d79020e7ed1727cbb6467435638172c7354a478b225",
+      "exit": 0,
+      "gpu": false,
+      "job": "surfacedefproofcompactseriallibwidecodicildual",
+      "released": true,
+      "report": "d05dfe8774374f09697440f76f59e0be735ba13face88d182750e25ceb4a8c8d",
+      "source_unchanged": true,
+      "success": true
+    },
+    "numeric": {
+      "body": "d68aa09d5392b61bbf1a614d2ec460b7bec4be5da9508a1d3bad897fbf1703ed",
+      "closeout": "ebee350878c0f5368aac4e20ba87015514bc6f04480220249a91f2ecea03df51",
+      "exit": 0,
+      "gpu": false,
+      "job": "surfacecivicprefixcheck",
+      "released": true,
+      "report": "8a3877b4b029e530556f896b12e3447982143f24f7aef872e3410519899461cc",
+      "source_unchanged": true,
+      "success": true
+    },
+    "train": {
+      "body": "8cb3a77fa088d0ba37505cf34ff0a94712f255d8c61f161af566b7b8f8cfb206",
+      "closeout": "a94fbd501de38b1bbc46527d186357072d9b6ec09731a2d86fb7434e6f29a523",
+      "exit": 0,
+      "gpu": true,
+      "job": "surfacegpuconstitutionalpointer",
+      "released": true,
+      "report": "a8cbf71bf701e199ba4adf12699e69fbf7c2d2024527da076a517db8c0e6b76b",
+      "source_unchanged": true,
+      "success": true
+    },
+    "wire": {
+      "body": "f9aa739dcab129658001ec36ae56c15e868b58636ffa162a9a272a5014a6886f",
+      "closeout": "9133b20fcf4c00edd68b76e340abb9ac384595260888ea525f0db8250b8191d7",
+      "exit": 0,
+      "gpu": true,
+      "job": "surfacegpucivicv5wire",
+      "released": true,
+      "report": "28f9b20a3030d9bb642fe74369867a79aa3c726f2c76798df8ae205e91b0978c",
+      "source_unchanged": true,
+      "success": true
+    },
+    "words": {
+      "body": "9ed3295237b7e0b508dfc6b935fee0b6e9c5caba47d7a482ca9d2f8b0fad9e29",
+      "closeout": "b86b2e10d65d2330faf99b561f747c4770ab57374f97b10c71a494e8bfab5faa",
+      "exit": 0,
+      "gpu": true,
+      "job": "surfacegpucivicv5words",
+      "released": true,
+      "report": "e8b38198f4fe2a09c0625d90d9c6768c891c443ca6b912783760be60e54a1971",
+      "source_unchanged": true,
+      "success": true
+    }
+  },
+  "legal_authority": false,
+  "library": {
+    "build": {
+      "body": "695f514088e309e1cbc3f52e24ac28115cba6cead04388f34cffb901b9533927",
+      "closeout": "79fdb3437427cb3b2f03872f0e804db928a41c10c24f3c5ebe6bc900a9cf40b9",
+      "exit": 0,
+      "gpu": false,
+      "job": "surfacedefproofcompactseriallibwidecodicilfull",
+      "released": true,
+      "report": "94a5b19a30acfe5011a657f000f68f67f3a5ba77e0e3094719651f1be31a6ccf",
+      "source_unchanged": true,
+      "success": true
+    },
+    "index": "de210f9fe7a4c89438052d6b984ee46c79e1912234915c87e91f31c0dfd4ce0d",
+    "release": "ipfs-uscode-logic-library-v29",
+    "revision": "4009a47ab085b47fc8e6b059dc193c7f63d38388",
+    "source": {
+      "hallucinate_app": "cee35ff4a412e30d21eb0429255148bcefe4b206",
+      "ipfs_datasets_py": "1de60bd5f19047aaf5140545ffc2fa95bf71b83a",
+      "lift_coding": "112308970f644858fb46484c1f6de833d37c8cb5"
+    }
+  },
+  "model_archive": false,
+  "previously_inspected": true,
+  "proof_index": "af7333f5556cfc02766e1d9aea5896e248d3bc0c2a54224f18c60dbf9f5660d0",
+  "retained": {
+    "controls/positive.tsv.gz": "controls/positive.tsv.gz",
+    "fit/experiment.py.txt": "fit/experiment.py.txt",
+    "fit/plan.json": "fit/plan.json",
+    "native/CR1.bin.gz": "native/CR1.bin.gz",
+    "native/examples/GatePanel0.tsv.gz": "native/examples/GatePanel0.tsv.gz",
+    "native/examples/GatePanel1.tsv.gz": "native/examples/GatePanel1.tsv.gz",
+    "native/examples/GatePanel2.tsv.gz": "native/examples/GatePanel2.tsv.gz",
+    "native/examples/GatePanel3.tsv.gz": "native/examples/GatePanel3.tsv.gz",
+    "native/examples/GatePanel4.tsv.gz": "native/examples/GatePanel4.tsv.gz",
+    "native/examples/GatePanel5.tsv.gz": "native/examples/GatePanel5.tsv.gz",
+    "native/examples/GatePanel6.tsv.gz": "native/examples/GatePanel6.tsv.gz",
+    "native/examples/GatePanel7.tsv.gz": "native/examples/GatePanel7.tsv.gz",
+    "native/examples/GatePanel8.tsv.gz": "native/examples/GatePanel8.tsv.gz",
+    "native/index.json": "native/index.json",
+    "native/paragraphs.bin.gz": "native/paragraphs.bin.gz",
+    "results/numeric.json.gz": "control/results/numeric.json.gz",
+    "results/train.json.gz": "results/train.json.gz",
+    "results/wire.json.gz": "control/results/wire.json.gz",
+    "results/words.json.gz": "control/results/words.json.gz",
+    "source/allocation.json.gz": "source/allocation.json.gz",
+    "source/fit.json.gz": "source/fit.json.gz",
+    "source/gate.json": "source/gate.json",
+    "source/internal.json.gz": "source/internal.json.gz",
+    "wire/decoder.py.txt": "control/wire/decoder.py.txt",
+    "wire/plan.json": "control/wire/plan.json",
+    "wire/seed1729-literal-2048-trained-cycle.bin.gz": "control/wire/seed1729-literal-2048-trained-cycle.bin.gz",
+    "wire/seed1729-literal-2048-trained-direct.bin.gz": "wire/seed1729-literal-2048-trained-direct.bin.gz",
+    "wire/seed1729-literal-512-trained-cycle.bin.gz": "control/wire/seed1729-literal-512-trained-cycle.bin.gz",
+    "wire/seed1729-literal-512-trained-direct.bin.gz": "wire/seed1729-literal-512-trained-direct.bin.gz",
+    "wire/seed1729-literalrl-2048-trained-cycle.bin.gz": "control/wire/seed1729-literalrl-2048-trained-cycle.bin.gz",
+    "wire/seed1729-literalrl-2048-trained-direct.bin.gz": "wire/seed1729-literalrl-2048-trained-direct.bin.gz",
+    "wire/seed1729-literalrl-512-trained-cycle.bin.gz": "control/wire/seed1729-literalrl-512-trained-cycle.bin.gz",
+    "wire/seed1729-literalrl-512-trained-direct.bin.gz": "wire/seed1729-literalrl-512-trained-direct.bin.gz",
+    "wire/seed1729-pointer-2048-disabled-cycle.bin.gz": "control/wire/seed1729-pointer-2048-disabled-cycle.bin.gz",
+    "wire/seed1729-pointer-2048-disabled-direct.bin.gz": "wire/seed1729-pointer-2048-disabled-direct.bin.gz",
+    "wire/seed1729-pointer-2048-trained-cycle.bin.gz": "control/wire/seed1729-pointer-2048-trained-cycle.bin.gz",
+    "wire/seed1729-pointer-2048-trained-direct.bin.gz": "wire/seed1729-pointer-2048-trained-direct.bin.gz",
+    "wire/seed1729-pointer-512-trained-cycle.bin.gz": "control/wire/seed1729-pointer-512-trained-cycle.bin.gz",
+    "wire/seed1729-pointer-512-trained-direct.bin.gz": "wire/seed1729-pointer-512-trained-direct.bin.gz",
+    "wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz": "control/wire/seed1729-pointerrl-2048-disabled-cycle.bin.gz",
+    "wire/seed1729-pointerrl-2048-disabled-direct.bin.gz": "wire/seed1729-pointerrl-2048-disabled-direct.bin.gz",
+    "wire/seed1729-pointerrl-2048-trained-cycle.bin.gz": "control/wire/seed1729-pointerrl-2048-trained-cycle.bin.gz",
+    "wire/seed1729-pointerrl-2048-trained-direct.bin.gz": "wire/seed1729-pointerrl-2048-trained-direct.bin.gz",
+    "wire/seed1729-pointerrl-512-trained-cycle.bin.gz": "control/wire/seed1729-pointerrl-512-trained-cycle.bin.gz",
+    "wire/seed1729-pointerrl-512-trained-direct.bin.gz": "wire/seed1729-pointerrl-512-trained-direct.bin.gz",
+    "wire/seed2718-literal-2048-trained-cycle.bin.gz": "control/wire/seed2718-literal-2048-trained-cycle.bin.gz",
+    "wire/seed2718-literal-2048-trained-direct.bin.gz": "wire/seed2718-literal-2048-trained-direct.bin.gz",
+    "wire/seed2718-literal-512-trained-cycle.bin.gz": "control/wire/seed2718-literal-512-trained-cycle.bin.gz",
+    "wire/seed2718-literal-512-trained-direct.bin.gz": "wire/seed2718-literal-512-trained-direct.bin.gz",
+    "wire/seed2718-literalrl-2048-trained-cycle.bin.gz": "control/wire/seed2718-literalrl-2048-trained-cycle.bin.gz",
+    "wire/seed2718-literalrl-2048-trained-direct.bin.gz": "wire/seed2718-literalrl-2048-trained-direct.bin.gz",
+    "wire/seed2718-literalrl-512-trained-cycle.bin.gz": "control/wire/seed2718-literalrl-512-trained-cycle.bin.gz",
+    "wire/seed2718-literalrl-512-trained-direct.bin.gz": "wire/seed2718-literalrl-512-trained-direct.bin.gz",
+    "wire/seed2718-pointer-2048-disabled-cycle.bin.gz": "control/wire/seed2718-pointer-2048-disabled-cycle.bin.gz",
+    "wire/seed2718-pointer-2048-disabled-direct.bin.gz": "wire/seed2718-pointer-2048-disabled-direct.bin.gz",
+    "wire/seed2718-pointer-2048-trained-cycle.bin.gz": "control/wire/seed2718-pointer-2048-trained-cycle.bin.gz",
+    "wire/seed2718-pointer-2048-trained-direct.bin.gz": "wire/seed2718-pointer-2048-trained-direct.bin.gz",
+    "wire/seed2718-pointer-512-trained-cycle.bin.gz": "control/wire/seed2718-pointer-512-trained-cycle.bin.gz",
+    "wire/seed2718-pointer-512-trained-direct.bin.gz": "wire/seed2718-pointer-512-trained-direct.bin.gz",
+    "wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz": "control/wire/seed2718-pointerrl-2048-disabled-cycle.bin.gz",
+    "wire/seed2718-pointerrl-2048-disabled-direct.bin.gz": "wire/seed2718-pointerrl-2048-disabled-direct.bin.gz",
+    "wire/seed2718-pointerrl-2048-trained-cycle.bin.gz": "control/wire/seed2718-pointerrl-2048-trained-cycle.bin.gz",
+    "wire/seed2718-pointerrl-2048-trained-direct.bin.gz": "wire/seed2718-pointerrl-2048-trained-direct.bin.gz",
+    "wire/seed2718-pointerrl-512-trained-cycle.bin.gz": "control/wire/seed2718-pointerrl-512-trained-cycle.bin.gz",
+    "wire/seed2718-pointerrl-512-trained-direct.bin.gz": "wire/seed2718-pointerrl-512-trained-direct.bin.gz",
+    "wire/seed3141-literal-2048-trained-cycle.bin.gz": "control/wire/seed3141-literal-2048-trained-cycle.bin.gz",
+    "wire/seed3141-literal-2048-trained-direct.bin.gz": "wire/seed3141-literal-2048-trained-direct.bin.gz",
+    "wire/seed3141-literal-512-trained-cycle.bin.gz": "control/wire/seed3141-literal-512-trained-cycle.bin.gz",
+    "wire/seed3141-literal-512-trained-direct.bin.gz": "wire/seed3141-literal-512-trained-direct.bin.gz",
+    "wire/seed3141-literalrl-2048-trained-cycle.bin.gz": "control/wire/seed3141-literalrl-2048-trained-cycle.bin.gz",
+    "wire/seed3141-literalrl-2048-trained-direct.bin.gz": "wire/seed3141-literalrl-2048-trained-direct.bin.gz",
+    "wire/seed3141-literalrl-512-trained-cycle.bin.gz": "control/wire/seed3141-literalrl-512-trained-cycle.bin.gz",
+    "wire/seed3141-literalrl-512-trained-direct.bin.gz": "wire/seed3141-literalrl-512-trained-direct.bin.gz",
+    "wire/seed3141-pointer-2048-disabled-cycle.bin.gz": "control/wire/seed3141-pointer-2048-disabled-cycle.bin.gz",
+    "wire/seed3141-pointer-2048-disabled-direct.bin.gz": "wire/seed3141-pointer-2048-disabled-direct.bin.gz",
+    "wire/seed3141-pointer-2048-trained-cycle.bin.gz": "control/wire/seed3141-pointer-2048-trained-cycle.bin.gz",
+    "wire/seed3141-pointer-2048-trained-direct.bin.gz": "wire/seed3141-pointer-2048-trained-direct.bin.gz",
+    "wire/seed3141-pointer-512-trained-cycle.bin.gz": "control/wire/seed3141-pointer-512-trained-cycle.bin.gz",
+    "wire/seed3141-pointer-512-trained-direct.bin.gz": "wire/seed3141-pointer-512-trained-direct.bin.gz",
+    "wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz": "control/wire/seed3141-pointerrl-2048-disabled-cycle.bin.gz",
+    "wire/seed3141-pointerrl-2048-disabled-direct.bin.gz": "wire/seed3141-pointerrl-2048-disabled-direct.bin.gz",
+    "wire/seed3141-pointerrl-2048-trained-cycle.bin.gz": "control/wire/seed3141-pointerrl-2048-trained-cycle.bin.gz",
+    "wire/seed3141-pointerrl-2048-trained-direct.bin.gz": "wire/seed3141-pointerrl-2048-trained-direct.bin.gz",
+    "wire/seed3141-pointerrl-512-trained-cycle.bin.gz": "control/wire/seed3141-pointerrl-512-trained-cycle.bin.gz",
+    "wire/seed3141-pointerrl-512-trained-direct.bin.gz": "wire/seed3141-pointerrl-512-trained-direct.bin.gz",
+    "wire/sources.json.gz": "wire/sources.json.gz",
+    "words/decoder.py.txt": "control/words/decoder.py.txt",
+    "words/plan.json": "control/words/plan.json",
+    "words/seed1729-literal-2048-trained-cycle.bin.gz": "control/words/seed1729-literal-2048-trained-cycle.bin.gz",
+    "words/seed1729-literal-2048-trained-direct.bin.gz": "control/words/seed1729-literal-2048-trained-direct.bin.gz",
+    "words/seed1729-literal-512-trained-cycle.bin.gz": "control/words/seed1729-literal-512-trained-cycle.bin.gz",
+    "words/seed1729-literal-512-trained-direct.bin.gz": "control/words/seed1729-literal-512-trained-direct.bin.gz",
+    "words/seed1729-literalrl-2048-trained-cycle.bin.gz": "control/words/seed1729-literalrl-2048-trained-cycle.bin.gz",
+    "words/seed1729-literalrl-2048-trained-direct.bin.gz": "control/words/seed1729-literalrl-2048-trained-direct.bin.gz",
+    "words/seed1729-literalrl-512-trained-cycle.bin.gz": "control/words/seed1729-literalrl-512-trained-cycle.bin.gz",
+    "words/seed1729-literalrl-512-trained-direct.bin.gz": "control/words/seed1729-literalrl-512-trained-direct.bin.gz",
+    "words/seed1729-pointer-2048-disabled-cycle.bin.gz": "control/words/seed1729-pointer-2048-disabled-cycle.bin.gz",
+    "words/seed1729-pointer-2048-disabled-direct.bin.gz": "control/words/seed1729-pointer-2048-disabled-direct.bin.gz",
+    "words/seed1729-pointer-2048-trained-cycle.bin.gz": "control/words/seed1729-pointer-2048-trained-cycle.bin.gz",
+    "words/seed1729-pointer-2048-trained-direct.bin.gz": "control/words/seed1729-pointer-2048-trained-direct.bin.gz",
+    "words/seed1729-pointer-512-trained-cycle.bin.gz": "control/words/seed1729-pointer-512-trained-cycle.bin.gz",
+    "words/seed1729-pointer-512-trained-direct.bin.gz": "control/words/seed1729-pointer-512-trained-direct.bin.gz",
+    "words/seed1729-pointerrl-2048-disabled-cycle.bin.gz": "control/words/seed1729-pointerrl-2048-disabled-cycle.bin.gz",
+    "words/seed1729-pointerrl-2048-disabled-direct.bin.gz": "control/words/seed1729-pointerrl-2048-disabled-direct.bin.gz",
+    "words/seed1729-pointerrl-2048-trained-cycle.bin.gz": "control/words/seed1729-pointerrl-2048-trained-cycle.bin.gz",
+    "words/seed1729-pointerrl-2048-trained-direct.bin.gz": "control/words/seed1729-pointerrl-2048-trained-direct.bin.gz",
+    "words/seed1729-pointerrl-512-trained-cycle.bin.gz": "control/words/seed1729-pointerrl-512-trained-cycle.bin.gz",
+    "words/seed1729-pointerrl-512-trained-direct.bin.gz": "control/words/seed1729-pointerrl-512-trained-direct.bin.gz",
+    "words/seed2718-literal-2048-trained-cycle.bin.gz": "control/words/seed2718-literal-2048-trained-cycle.bin.gz",
+    "words/seed2718-literal-2048-trained-direct.bin.gz": "control/words/seed2718-literal-2048-trained-direct.bin.gz",
+    "words/seed2718-literal-512-trained-cycle.bin.gz": "control/words/seed2718-literal-512-trained-cycle.bin.gz",
+    "words/seed2718-literal-512-trained-direct.bin.gz": "control/words/seed2718-literal-512-trained-direct.bin.gz",
+    "words/seed2718-literalrl-2048-trained-cycle.bin.gz": "control/words/seed2718-literalrl-2048-trained-cycle.bin.gz",
+    "words/seed2718-literalrl-2048-trained-direct.bin.gz": "control/words/seed2718-literalrl-2048-trained-direct.bin.gz",
+    "words/seed2718-literalrl-512-trained-cycle.bin.gz": "control/words/seed2718-literalrl-512-trained-cycle.bin.gz",
+    "words/seed2718-literalrl-512-trained-direct.bin.gz": "control/words/seed2718-literalrl-512-trained-direct.bin.gz",
+    "words/seed2718-pointer-2048-disabled-cycle.bin.gz": "control/words/seed2718-pointer-2048-disabled-cycle.bin.gz",
+    "words/seed2718-pointer-2048-disabled-direct.bin.gz": "control/words/seed2718-pointer-2048-disabled-direct.bin.gz",
+    "words/seed2718-pointer-2048-trained-cycle.bin.gz": "control/words/seed2718-pointer-2048-trained-cycle.bin.gz",
+    "words/seed2718-pointer-2048-trained-direct.bin.gz": "control/words/seed2718-pointer-2048-trained-direct.bin.gz",
+    "words/seed2718-pointer-512-trained-cycle.bin.gz": "control/words/seed2718-pointer-512-trained-cycle.bin.gz",
+    "words/seed2718-pointer-512-trained-direct.bin.gz": "control/words/seed2718-pointer-512-trained-direct.bin.gz",
+    "words/seed2718-pointerrl-2048-disabled-cycle.bin.gz": "control/words/seed2718-pointerrl-2048-disabled-cycle.bin.gz",
+    "words/seed2718-pointerrl-2048-disabled-direct.bin.gz": "control/words/seed2718-pointerrl-2048-disabled-direct.bin.gz",
+    "words/seed2718-pointerrl-2048-trained-cycle.bin.gz": "control/words/seed2718-pointerrl-2048-trained-cycle.bin.gz",
+    "words/seed2718-pointerrl-2048-trained-direct.bin.gz": "control/words/seed2718-pointerrl-2048-trained-direct.bin.gz",
+    "words/seed2718-pointerrl-512-trained-cycle.bin.gz": "control/words/seed2718-pointerrl-512-trained-cycle.bin.gz",
+    "words/seed2718-pointerrl-512-trained-direct.bin.gz": "control/words/seed2718-pointerrl-512-trained-direct.bin.gz",
+    "words/seed3141-literal-2048-trained-cycle.bin.gz": "control/words/seed3141-literal-2048-trained-cycle.bin.gz",
+    "words/seed3141-literal-2048-trained-direct.bin.gz": "control/words/seed3141-literal-2048-trained-direct.bin.gz",
+    "words/seed3141-literal-512-trained-cycle.bin.gz": "control/words/seed3141-literal-512-trained-cycle.bin.gz",
+    "words/seed3141-literal-512-trained-direct.bin.gz": "control/words/seed3141-literal-512-trained-direct.bin.gz",
+    "words/seed3141-literalrl-2048-trained-cycle.bin.gz": "control/words/seed3141-literalrl-2048-trained-cycle.bin.gz",
+    "words/seed3141-literalrl-2048-trained-direct.bin.gz": "control/words/seed3141-literalrl-2048-trained-direct.bin.gz",
+    "words/seed3141-literalrl-512-trained-cycle.bin.gz": "control/words/seed3141-literalrl-512-trained-cycle.bin.gz",
+    "words/seed3141-literalrl-512-trained-direct.bin.gz": "control/words/seed3141-literalrl-512-trained-direct.bin.gz",
+    "words/seed3141-pointer-2048-disabled-cycle.bin.gz": "control/words/seed3141-pointer-2048-disabled-cycle.bin.gz",
+    "words/seed3141-pointer-2048-disabled-direct.bin.gz": "control/words/seed3141-pointer-2048-disabled-direct.bin.gz",
+    "words/seed3141-pointer-2048-trained-cycle.bin.gz": "control/words/seed3141-pointer-2048-trained-cycle.bin.gz",
+    "words/seed3141-pointer-2048-trained-direct.bin.gz": "control/words/seed3141-pointer-2048-trained-direct.bin.gz",
+    "words/seed3141-pointer-512-trained-cycle.bin.gz": "control/words/seed3141-pointer-512-trained-cycle.bin.gz",
+    "words/seed3141-pointer-512-trained-direct.bin.gz": "control/words/seed3141-pointer-512-trained-direct.bin.gz",
+    "words/seed3141-pointerrl-2048-disabled-cycle.bin.gz": "control/words/seed3141-pointerrl-2048-disabled-cycle.bin.gz",
+    "words/seed3141-pointerrl-2048-disabled-direct.bin.gz": "control/words/seed3141-pointerrl-2048-disabled-direct.bin.gz",
+    "words/seed3141-pointerrl-2048-trained-cycle.bin.gz": "control/words/seed3141-pointerrl-2048-trained-cycle.bin.gz",
+    "words/seed3141-pointerrl-2048-trained-direct.bin.gz": "control/words/seed3141-pointerrl-2048-trained-direct.bin.gz",
+    "words/seed3141-pointerrl-512-trained-cycle.bin.gz": "control/words/seed3141-pointerrl-512-trained-cycle.bin.gz",
+    "words/seed3141-pointerrl-512-trained-direct.bin.gz": "control/words/seed3141-pointerrl-512-trained-direct.bin.gz",
+    "words/sources.json.gz": "words/sources.json.gz"
+  },
+  "round": "v5",
+  "schema": "constitution-dual-release/v1",
+  "semantic_acceptance": false,
+  "source_checks": {
+    "author": "d203d82e584684184b013fa714a1695ef7ce92ae353376c2e2ea44f57c032b0b",
+    "bounds": "32bcdfacc53eb772c14fe10cd1a57368ca7ef9fec9f07f8eed9a2f855883dfb8",
+    "grammar": "e2d1e0143d0c6da58598cd3175cf51b6ac926b95c58db1b741482a03af5511ec",
+    "material": "1ab43741abcffa83137a4cb7450b994aa7ac7ecfac6ae70ec60106b6a297688a",
+    "metrics": "19e3b4c7756cc4ca3ae984194be3f7b69d1188f57ee878ead2b23a8f60175eaa",
+    "notes": "b3e5b165d2518c06e21ff8224e819e5063d52b92582f8c9ea665c6d89cc5746a",
+    "procedures": "6dc555759f24b520e35d1a517e7e100c146367b30083230a6ea4017f60828a15"
+  },
+  "supervisor": {
+    "manifest_sha256": "53596ab25919e3057a6f0b0174da2588f97f792aff06b721d35fe00551482de7",
+    "repo_id": "Publicus/autoformalization-artifacts",
+    "repo_type": "dataset",
+    "revision": "8d98c36c164234a8c8433256c7ece3f2a10c160b"
+  },
+  "synthetic_facts": true,
+  "training": false,
+  "weights_modified": false
+}
