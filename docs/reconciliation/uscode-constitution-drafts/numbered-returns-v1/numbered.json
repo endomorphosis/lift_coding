@@ -1,0 +1,88 @@
+{
+  "admitted": false,
+  "arms": {
+    "ordinal": {
+      "both_exact": 259,
+      "decode": {
+        "exact_both_steps": 259,
+        "extra_bytes": 7305,
+        "first_exact": 308,
+        "first_generated": 426,
+        "hidden": 1,
+        "return_exact": 260,
+        "returns_attempted": 426,
+        "returns_generated": 334
+      },
+      "encode": {
+        "exact_both_steps": 259,
+        "extra_bytes": 1198,
+        "first_exact": 289,
+        "first_generated": 365,
+        "hidden": 0,
+        "return_exact": 259,
+        "returns_attempted": 365,
+        "returns_generated": 347
+      }
+    },
+    "sorted": {
+      "both_exact": 242,
+      "decode": {
+        "exact_both_steps": 242,
+        "extra_bytes": 7879,
+        "first_exact": 270,
+        "first_generated": 446,
+        "hidden": 1,
+        "return_exact": 243,
+        "returns_attempted": 446,
+        "returns_generated": 342
+      },
+      "encode": {
+        "exact_both_steps": 242,
+        "extra_bytes": 931,
+        "first_exact": 301,
+        "first_generated": 380,
+        "hidden": 0,
+        "return_exact": 242,
+        "returns_attempted": 380,
+        "returns_generated": 378
+      }
+    }
+  },
+  "checkpoint_verified": false,
+  "correct_translation_proved": false,
+  "experiment": "numbered",
+  "formalized": false,
+  "hidden": [
+    {
+      "arm": "sorted",
+      "direction": "decode",
+      "extra_bytes": 51,
+      "first_sha256": "4957e6e6ca40f299c21d71258fe18dd43e3fa8f6587f7d9c622c8a0b46919ccc",
+      "id": "usc38.xml:10864:0",
+      "reference_sha256": "e97364843a142c1b472f636d5429246d197d76c20ca1cf8c3312d8cfea44b222",
+      "row": 332
+    },
+    {
+      "arm": "ordinal",
+      "direction": "decode",
+      "extra_bytes": 60,
+      "first_sha256": "7a42fd0f227498d69d08d0d6505a35aa19400a1c25581603a4f97a080f33c29b",
+      "id": "usc46.xml:5762:0",
+      "reference_sha256": "51be003bc024eaca29b991ea434281f223cbb2cbfa254529e05065b4b412d1a4",
+      "row": 374
+    }
+  ],
+  "inputs": {
+    "decode": "05ff6406f1c32ca86becdd356084e441f61107e1bd306a1e00d0a14b6af1e1d7",
+    "encode": "73237641ef568d887a5b7d312cc950c473f21e7984009cbed4a5cda7164887cf",
+    "subjects": "2462138341b0148a50d6bb781e3dcc6b220ddd4bd08d1bc9c862b7451d8ce4c3",
+    "terms": "d7c81eb68aa52e6409d8259a3cee2b3b9fb123fd7b0a7d7d41f837c7fd47b27d",
+    "wordings": "0e3fcfd1ef63df4283a5ac1ea6818a34d28cb22cb8230bb1c347b686035367be"
+  },
+  "legal_gold": false,
+  "proof_executed": false,
+  "review_required": false,
+  "rows": 461,
+  "source_semantics_verified": false,
+  "training_eligible": false
+}

@@ -1,0 +1,261 @@
+{
+  "admitted": false,
+  "arms": {
+    "ordinal-blend": {
+      "both_exact": 262,
+      "decode": {
+        "exact_both_steps": 262,
+        "extra_bytes": 4982,
+        "first_exact": 307,
+        "first_generated": 427,
+        "hidden": 3,
+        "return_exact": 265,
+        "returns_attempted": 427,
+        "returns_generated": 338
+      },
+      "encode": {
+        "exact_both_steps": 262,
+        "extra_bytes": 1613,
+        "first_exact": 290,
+        "first_generated": 365,
+        "hidden": 0,
+        "return_exact": 262,
+        "returns_attempted": 365,
+        "returns_generated": 354
+      }
+    },
+    "ordinal-ce": {
+      "both_exact": 262,
+      "decode": {
+        "exact_both_steps": 262,
+        "extra_bytes": 5459,
+        "first_exact": 301,
+        "first_generated": 428,
+        "hidden": 2,
+        "return_exact": 264,
+        "returns_attempted": 428,
+        "returns_generated": 340
+      },
+      "encode": {
+        "exact_both_steps": 262,
+        "extra_bytes": 480,
+        "first_exact": 293,
+        "first_generated": 360,
+        "hidden": 0,
+        "return_exact": 262,
+        "returns_attempted": 360,
+        "returns_generated": 353
+      }
+    },
+    "ordinal-reward": {
+      "both_exact": 262,
+      "decode": {
+        "exact_both_steps": 262,
+        "extra_bytes": 5583,
+        "first_exact": 310,
+        "first_generated": 428,
+        "hidden": 3,
+        "return_exact": 265,
+        "returns_attempted": 428,
+        "returns_generated": 338
+      },
+      "encode": {
+        "exact_both_steps": 262,
+        "extra_bytes": 2097,
+        "first_exact": 288,
+        "first_generated": 364,
+        "hidden": 0,
+        "return_exact": 262,
+        "returns_attempted": 364,
+        "returns_generated": 350
+      }
+    },
+    "sorted-blend": {
+      "both_exact": 250,
+      "decode": {
+        "exact_both_steps": 250,
+        "extra_bytes": 8532,
+        "first_exact": 269,
+        "first_generated": 446,
+        "hidden": 1,
+        "return_exact": 251,
+        "returns_attempted": 446,
+        "returns_generated": 336
+      },
+      "encode": {
+        "exact_both_steps": 250,
+        "extra_bytes": 1465,
+        "first_exact": 320,
+        "first_generated": 398,
+        "hidden": 0,
+        "return_exact": 250,
+        "returns_attempted": 398,
+        "returns_generated": 394
+      }
+    },
+    "sorted-ce": {
+      "both_exact": 259,
+      "decode": {
+        "exact_both_steps": 259,
+        "extra_bytes": 8577,
+        "first_exact": 277,
+        "first_generated": 448,
+        "hidden": 0,
+        "return_exact": 259,
+        "returns_attempted": 448,
+        "returns_generated": 350
+      },
+      "encode": {
+        "exact_both_steps": 259,
+        "extra_bytes": 920,
+        "first_exact": 323,
+        "first_generated": 402,
+        "hidden": 0,
+        "return_exact": 259,
+        "returns_attempted": 402,
+        "returns_generated": 398
+      }
+    },
+    "sorted-reward": {
+      "both_exact": 254,
+      "decode": {
+        "exact_both_steps": 254,
+        "extra_bytes": 8032,
+        "first_exact": 275,
+        "first_generated": 445,
+        "hidden": 2,
+        "return_exact": 256,
+        "returns_attempted": 445,
+        "returns_generated": 343
+      },
+      "encode": {
+        "exact_both_steps": 254,
+        "extra_bytes": 2205,
+        "first_exact": 310,
+        "first_generated": 391,
+        "hidden": 0,
+        "return_exact": 254,
+        "returns_attempted": 391,
+        "returns_generated": 387
+      }
+    }
+  },
+  "checkpoint_verified": false,
+  "correct_translation_proved": false,
+  "experiment": "numbered-feedback",
+  "formalized": false,
+  "hidden": [
+    {
+      "arm": "sorted-reward",
+      "direction": "decode",
+      "extra_bytes": 1,
+      "first_sha256": "711cc6aaed690e8bc9cf80cd355eb8b176032668c75924ce68daf232712cbb4d",
+      "id": "usc15.xml:23209:0",
+      "reference_sha256": "21017b57d00915a7a459e966d3b8fda0cd2e94b6b25c26ed7eaed8e393b05187",
+      "row": 87
+    },
+    {
+      "arm": "sorted-blend",
+      "direction": "decode",
+      "extra_bytes": 133,
+      "first_sha256": "949e746907a4f2f0d3f4d87a6f52cae8c694481f905a154ed43db33dad3e94f7",
+      "id": "usc20.xml:15008:0",
+      "reference_sha256": "db5296167be904e5f470233026c803a21818b2b9a6baa1370d3a4f4027eaed4a",
+      "row": 170
+    },
+    {
+      "arm": "sorted-reward",
+      "direction": "decode",
+      "extra_bytes": 133,
+      "first_sha256": "949e746907a4f2f0d3f4d87a6f52cae8c694481f905a154ed43db33dad3e94f7",
+      "id": "usc20.xml:15008:0",
+      "reference_sha256": "db5296167be904e5f470233026c803a21818b2b9a6baa1370d3a4f4027eaed4a",
+      "row": 170
+    },
+    {
+      "arm": "ordinal-blend",
+      "direction": "decode",
+      "extra_bytes": 60,
+      "first_sha256": "7a42fd0f227498d69d08d0d6505a35aa19400a1c25581603a4f97a080f33c29b",
+      "id": "usc46.xml:5762:0",
+      "reference_sha256": "51be003bc024eaca29b991ea434281f223cbb2cbfa254529e05065b4b412d1a4",
+      "row": 374
+    },
+    {
+      "arm": "ordinal-ce",
+      "direction": "decode",
+      "extra_bytes": 60,
+      "first_sha256": "7a42fd0f227498d69d08d0d6505a35aa19400a1c25581603a4f97a080f33c29b",
+      "id": "usc46.xml:5762:0",
+      "reference_sha256": "51be003bc024eaca29b991ea434281f223cbb2cbfa254529e05065b4b412d1a4",
+      "row": 374
+    },
+    {
+      "arm": "ordinal-reward",
+      "direction": "decode",
+      "extra_bytes": 60,
+      "first_sha256": "7a42fd0f227498d69d08d0d6505a35aa19400a1c25581603a4f97a080f33c29b",
+      "id": "usc46.xml:5762:0",
+      "reference_sha256": "51be003bc024eaca29b991ea434281f223cbb2cbfa254529e05065b4b412d1a4",
+      "row": 374
+    },
+    {
+      "arm": "ordinal-blend",
+      "direction": "decode",
+      "extra_bytes": 48,
+      "first_sha256": "85f33f4c972969143842ea10bbee929a19664bf7369513fd84ca56ecf8c1c7a2",
+      "id": "usc49.xml:16430:0",
+      "reference_sha256": "af9db7f26a290103bfa2e81bdecc3cd4a81ea36c70bb2632dc51eac873940324",
+      "row": 432
+    },
+    {
+      "arm": "ordinal-ce",
+      "direction": "decode",
+      "extra_bytes": 48,
+      "first_sha256": "85f33f4c972969143842ea10bbee929a19664bf7369513fd84ca56ecf8c1c7a2",
+      "id": "usc49.xml:16430:0",
+      "reference_sha256": "af9db7f26a290103bfa2e81bdecc3cd4a81ea36c70bb2632dc51eac873940324",
+      "row": 432
+    },
+    {
+      "arm": "ordinal-reward",
+      "direction": "decode",
+      "extra_bytes": 48,
+      "first_sha256": "85f33f4c972969143842ea10bbee929a19664bf7369513fd84ca56ecf8c1c7a2",
+      "id": "usc49.xml:16430:0",
+      "reference_sha256": "af9db7f26a290103bfa2e81bdecc3cd4a81ea36c70bb2632dc51eac873940324",
+      "row": 432
+    },
+    {
+      "arm": "ordinal-blend",
+      "direction": "decode",
+      "extra_bytes": 34,
+      "first_sha256": "bed97180efa487484723d1c9e092797e3ac783815de63fd8c20e40f0706c05ea",
+      "id": "usc49.xml:19364:438",
+      "reference_sha256": "42bea4478a657954b7dc70f44d28702b95809c92b51f8b39ef55cffe2d226ef5",
+      "row": 439
+    },
+    {
+      "arm": "ordinal-reward",
+      "direction": "decode",
+      "extra_bytes": 34,
+      "first_sha256": "bed97180efa487484723d1c9e092797e3ac783815de63fd8c20e40f0706c05ea",
+      "id": "usc49.xml:19364:438",
+      "reference_sha256": "42bea4478a657954b7dc70f44d28702b95809c92b51f8b39ef55cffe2d226ef5",
+      "row": 439
+    }
+  ],
+  "inputs": {
+    "decode": "23d252a2600e64730e4102a7aae44d0a1f0abad35c07bd8ebccdb9a4c7d5a158",
+    "encode": "b919d07d13a0b96ff35cd07b70d04f969d39d36b7826c9b9eefea3c62600a3ba",
+    "subjects": "2462138341b0148a50d6bb781e3dcc6b220ddd4bd08d1bc9c862b7451d8ce4c3",
+    "terms": "d7c81eb68aa52e6409d8259a3cee2b3b9fb123fd7b0a7d7d41f837c7fd47b27d",
+    "wordings": "0e3fcfd1ef63df4283a5ac1ea6818a34d28cb22cb8230bb1c347b686035367be"
+  },
+  "legal_gold": false,
+  "proof_executed": false,
+  "review_required": false,
+  "rows": 461,
+  "source_semantics_verified": false,
+  "training_eligible": false
+}
