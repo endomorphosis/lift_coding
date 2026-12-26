@@ -1,0 +1,41 @@
+{
+  "admission": false,
+  "authoritative_legal_interpretation": false,
+  "files": [
+    {
+      "bytes": 236762,
+      "file": "ProofList.lean.DATA",
+      "git_blob_sha1": "4812edf943eeeb4e4b1daab0a82f8ba51b55b2be",
+      "member": "ProofList.lean",
+      "sha256": "75bd1466203a15ae4d25671bc9b6657c373c3979397c5ff731c83b9f8f11240c",
+      "url": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/resolve/8f91a76a1bdea458bd07771601ab6b71ba7cc2e1/experiments/20261226-ipfs-uscode-logic-library-v31/ProofList.lean?download=true"
+    },
+    {
+      "bytes": 604323,
+      "file": "RuleChecks.lean.DATA",
+      "git_blob_sha1": "031e529af05d7f761ddd678ae90963a7b1538132",
+      "member": "RuleChecks.lean",
+      "sha256": "bfa0a66570604ffbbe7cb485b01b2ec6910ed97ecc530b00f6ac88c119f3a1b8",
+      "url": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/resolve/8f91a76a1bdea458bd07771601ab6b71ba7cc2e1/experiments/20261226-ipfs-uscode-logic-library-v31/RuleChecks.lean?download=true"
+    }
+  ],
+  "github_library": "https://github.com/endomorphosis/ipfs_datasets_py/tree/07d68980cc5605efc21654a56b3e5095560dc36b/ipfs_datasets_py/logic/autoformal/lean",
+  "huggingface_release": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/8f91a76a1bdea458bd07771601ab6b71ba7cc2e1/experiments/20261226-ipfs-uscode-logic-library-v31",
+  "rechecked_theorems": false,
+  "rejection_examples": {
+    "RejectCoverage.lean": {
+      "bytes": 9027,
+      "git": "https://github.com/endomorphosis/lift_coding/blob/478cb31b9246ff4b5b6041ae171048d23b556e2a/docs/reconciliation/uscode-passage-addresses/20261226-v2/generated/refusals/RejectCoverage.lean",
+      "hub": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/resolve/8f91a76a1bdea458bd07771601ab6b71ba7cc2e1/experiments/20261226-ipfs-uscode-logic-library-v31/refusals/RejectCoverage.lean",
+      "sha256": "31be5d995036104e4bed886c37b8f50867545e4f0f9cc987beca38e4ccaafd58"
+    },
+    "RejectProvisions.lean": {
+      "bytes": 2012,
+      "git": "https://github.com/endomorphosis/lift_coding/blob/478cb31b9246ff4b5b6041ae171048d23b556e2a/docs/reconciliation/uscode-passage-addresses/20261226-v2/generated/refusals/RejectProvisions.lean",
+      "hub": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/resolve/8f91a76a1bdea458bd07771601ab6b71ba7cc2e1/experiments/20261226-ipfs-uscode-logic-library-v31/refusals/RejectProvisions.lean",
+      "sha256": "9eb563a175918082aeba6ec6b22b8e89bb91a2b56822603a60c30b566a12175f"
+    }
+  },
+  "role": "archived client source",
+  "schema": "historical-ipfslogic-client-locations/v1"
+}
