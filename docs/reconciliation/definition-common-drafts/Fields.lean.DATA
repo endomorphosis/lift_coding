@@ -1,0 +1,60 @@
+import IPFSLogic.USCode.DefinitionCover
+import IPFSLogic.USCode.DefinitionMinimum
+import IPFSLogic.USCode.DefinitionCommon
+import IPFSLogic.USCode.DefinitionSiteQuery
+import IPFSLogic.USCode.DefinitionIntake
+import IPFSLogic.USCode.DefinitionUnion
+import IPFSLogic.USCode.DefinitionUnionTransport
+import IPFSLogic.USCode.DefinitionContexts
+import IPFSLogic.USCode.DefinitionPresentation
+
+#print axioms IPFSLogic.USCode.DefinitionCover.below
+#print axioms IPFSLogic.USCode.DefinitionCover.Includes
+#print axioms IPFSLogic.USCode.DefinitionCover.Subset
+#print axioms IPFSLogic.USCode.DefinitionCover.searches
+#print axioms IPFSLogic.USCode.DefinitionCover.survivors
+#print axioms IPFSLogic.USCode.DefinitionCover.add
+#print axioms IPFSLogic.USCode.DefinitionCover.reduce
+#print axioms IPFSLogic.USCode.DefinitionMinimum.Independent
+#print axioms IPFSLogic.USCode.DefinitionMinimum.Exclusive
+#print axioms IPFSLogic.USCode.DefinitionCommon.possible
+#print axioms IPFSLogic.USCode.DefinitionCommon.consequences
+#print axioms IPFSLogic.USCode.DefinitionCommon.Common
+#print axioms IPFSLogic.USCode.DefinitionCommon.Universal
+#print axioms IPFSLogic.USCode.DefinitionCommon.find
+#print axioms IPFSLogic.USCode.DefinitionCommon.query
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.select
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.alternatives
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.atSite
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.derived
+#print axioms IPFSLogic.USCode.DefinitionIntake.Start
+#print axioms IPFSLogic.USCode.DefinitionIntake.collect
+#print axioms IPFSLogic.USCode.DefinitionIntake.complete
+#print axioms IPFSLogic.USCode.DefinitionIntake.publish
+#print axioms IPFSLogic.USCode.DefinitionIntake.Sound
+#print axioms IPFSLogic.USCode.DefinitionIntake.Safe
+#print axioms IPFSLogic.USCode.DefinitionIntake.system
+#print axioms IPFSLogic.USCode.DefinitionUnion.conjunction
+#print axioms IPFSLogic.USCode.DefinitionUnion.disjunction
+#print axioms IPFSLogic.USCode.DefinitionUnion.predicate
+#print axioms IPFSLogic.USCode.DefinitionUnion.rule
+#print axioms IPFSLogic.USCode.DefinitionUnion.sentence
+#print axioms IPFSLogic.USCode.DefinitionUnion.compiled
+#print axioms IPFSLogic.USCode.DefinitionUnion.merged
+#print axioms IPFSLogic.USCode.DefinitionUnion.joined
+#print axioms IPFSLogic.USCode.DefinitionUnion.holds
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.formula
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.send
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.base
+#print axioms IPFSLogic.USCode.DefinitionContexts.implication
+#print axioms IPFSLogic.USCode.DefinitionContexts.Uniform
+#print axioms IPFSLogic.USCode.DefinitionContexts.truth
+#print axioms IPFSLogic.USCode.DefinitionPresentation.supports
+#print axioms IPFSLogic.USCode.DefinitionPresentation.sound
+#print axioms IPFSLogic.USCode.DefinitionPresentation.valid
+#print axioms IPFSLogic.USCode.DefinitionPresentation.tokens
+#print axioms IPFSLogic.USCode.DefinitionPresentation.size
+#print axioms IPFSLogic.USCode.DefinitionPresentation.floorCost
+#print axioms IPFSLogic.USCode.DefinitionPresentation.score
+#print axioms IPFSLogic.USCode.DefinitionPresentation.render
+#print axioms IPFSLogic.USCode.DefinitionPresentation.answer

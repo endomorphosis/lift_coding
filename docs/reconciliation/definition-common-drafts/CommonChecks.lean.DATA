@@ -1,0 +1,254 @@
+import IPFSLogic.USCode.DefinitionIntake
+import IPFSLogic.USCode.DefinitionContexts
+import IPFSLogic.USCode.DefinitionPresentation
+
+/- Synthetic entries. A full equivalence entails inclusion. The converse
+   fails in a one-object model. A worker must still supply both addresses. -/
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 32000
+namespace IPFSLogic.Tests.DefinitionCoverQueries
+open USCode USCode.Surface
+open USCode.DefinitionMention (View Offer)
+open USCode.DefinitionBook (Goal)
+open USCode.DefinitionCommon (query Outcome)
+open USCode.DefinitionCover (reduce)
+open USCode.DefinitionIntake (State Start collect complete publish)
+open USCode.DefinitionSiteQuery (alternatives atSite)
+
+def passage (lo : Nat) (s : String) : View :=
+  ⟨⟨"toy","first",lo,lo+s.utf8ByteSize⟩,w s⟩
+def first := passage 0 "“x” means y."
+def place := passage 22 "x."
+def other := passage 40 "“x” means z."
+def sources := [first,place,other]
+def origin : DefinitionReference.Site := ⟨place.place,0,w "x"⟩
+def law (y : String) : Goal := .simple ⟨0,.period,false,.equivalent (w "x") (.literal (w y))⟩
+def weak : Goal := .simple ⟨0,.period,false,.includesClass (w "x") (.literal (w "y"))⟩
+def a : Offer := ⟨⟨first.place,0⟩,law "y"⟩
+def b : Offer := ⟨⟨other.place,0⟩,law "z"⟩
+def c : Offer := ⟨⟨first.place,1⟩,weak⟩
+def d : Offer := ⟨⟨other.place,2⟩,weak⟩
+def partialBatch := collect Start [c]
+def doneBatch := collect partialBatch [a,a]
+
+theorem late_weaker : reduce [a,c] = [c] := by decide
+theorem early_weaker : reduce [c,a] = [c] := by decide
+theorem distinct : reduce [a,b] = [a,b] := by decide
+theorem paired : reduce [a,b,c] = [b,c] := by decide
+theorem equivalent_addresses : reduce [c,d] = [d] := by decide
+theorem preserves_input : doneBatch.raw = [c,a,a] := by decide
+theorem combines : doneBatch.basis = [c] := by decide
+theorem absent : query [] weak = .absent := by decide
+theorem all_imply : query [a,c] weak = .follows := by decide
+theorem counter : query [a,c] a.reading = .counter c [true,false,true,false] := by decide
+theorem mixed : query [a,b,c] weak ≠ .follows := by decide
+theorem site : alternatives sources origin = [a,b] := by decide
+theorem another_edition :
+    alternatives sources {origin with window := {origin.window with edition := "later"}} = [] :=
+  by decide
+theorem wrong_offset : atSite sources {origin with offset := 1} weak = .absent := by decide
+theorem lone : atSite [first,place] origin weak = .follows := by decide
+theorem unresolved : atSite sources origin weak ≠ .follows := by decide
+theorem frames : DefinitionSiteQuery.derived [] sources origin b :=
+  (DefinitionSiteQuery.indexed _).mpr (by
+    rw [site]
+    exact .tail _ (.head _))
+theorem bridge : DefinitionCommon.Universal [a,c] (fun _ => .cec) weak .dcec :=
+  (DefinitionCommon.across _ _).mpr (DefinitionCommon.exact_query.mp all_imply).2
+theorem separation : ¬ DefinitionCommon.Universal [a,c] (fun _ => .dfol) a.reading .tfol :=
+  DefinitionCommon.refutes counter _ _
+theorem premature : (publish [a,c] weak partialBatch).announced = false := by decide
+theorem posted : (publish [a,c] weak doneBatch).announced = true := by decide
+theorem duplicate_delivery : (publish [a,c] weak (collect doneBatch [c])).announced = true := by decide
+theorem extra_address : (publish [a,c] weak (collect doneBatch [d])).announced = false := by decide
+theorem reset_on_arrival : (collect (publish [a,c] weak doneBatch) [b]).announced = false := by decide
+theorem extra_comparison : (publish [a,c,b] weak (collect doneBatch [b])).announced = false := by decide
+
+end IPFSLogic.Tests.DefinitionCoverQueries
+
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.late_weaker
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.early_weaker
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.distinct
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.paired
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.equivalent_addresses
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.preserves_input
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.combines
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.absent
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.all_imply
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.counter
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.mixed
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.site
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.another_edition
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.wrong_offset
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.lone
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.unresolved
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.frames
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.bridge
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.separation
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.premature
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.posted
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.duplicate_delivery
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.extra_address
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.reset_on_arrival
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.extra_comparison
+
+/- Neither definition fits both objects. Moving the disjunction under the
+   universal quantifier would let the model switch definitions per object. -/
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 32000
+namespace IPFSLogic.Tests.DefinitionWholeChoice
+open USCode USCode.Surface
+open USCode.DefinitionMention (Offer)
+open USCode.DefinitionBook (Goal)
+open USCode.DefinitionBody (World member)
+open USCode.DefinitionAssertion (project obeys)
+open USCode.DefinitionUnion (compiled holds sentence)
+open USCode.DefinitionUnionTransport (send)
+open Fragments (accepts)
+
+def a : Offer :=
+  ⟨⟨⟨"test","private",0,12⟩,0⟩,.simple ⟨0,.period,false,.equivalent (w "x") (.literal (w "y"))⟩⟩
+def b : Offer :=
+  ⟨⟨⟨"test","private",20,32⟩,0⟩,.simple ⟨0,.period,false,.equivalent (w "x") (.literal (w "z"))⟩⟩
+def body (key : Text) (d : Bool) : Prop :=
+  if key = w "x" then True else if key = w "y" then d = true else d = false
+def scene (_ : Unit) (_ : Nat) : World Bool :=
+  ⟨⟨true,body,fun _ _ _ => False⟩,⟨false,fun _ _ => False,fun _ _ _ => False⟩⟩
+def access : Access Unit := fun _ _ _ => True
+def fits (x : Offer) (d : Bool) := obeys (member (scene () 0) d) (project x.reading)
+
+theorem first : fits a true := by
+  change True ↔ Datalog.All (member (scene () 0) true) [.localTerm (w "y")]
+  exact ⟨fun _ => (USCode.DefinitionBody.one _ _).mpr rfl,fun _ => True.intro⟩
+theorem second : fits b false := by
+  change True ↔ Datalog.All (member (scene () 0) false) [.localTerm (w "z")]
+  exact ⟨fun _ => (USCode.DefinitionBody.one _ _).mpr rfl,fun _ => True.intro⟩
+theorem pointwise : ∀ d, fits a d ∨ fits b d := by
+  intro d
+  cases d with
+  | false => exact .inr second
+  | true => exact .inl first
+theorem not_first : ¬fits a false := by
+  intro fit
+  have bad : false = true := fit.mp True.intro _ (.head _)
+  cases bad
+theorem not_second : ¬fits b true := by
+  intro fit
+  have bad : true = false := fit.mp True.intro _ (.head _)
+  cases bad
+theorem separated : DefinitionCover.reduce [a,b] = [a,b] := by decide
+theorem whole : ¬holds scene access () 0 (compiled [a,b]) := by
+  unfold compiled
+  rw [separated]
+  intro h
+  cases h with
+  | inl p => exact not_first ((USCode.DefinitionUnion.translate scene access () 0 _).mp p false)
+  | inr p =>
+    cases p with
+    | inl q => exact not_second ((USCode.DefinitionUnion.translate scene access () 0 _).mp q true)
+    | inr q =>
+      obtain ⟨_,bad⟩ := q
+      exact bad rfl
+theorem empty : ¬ holds scene access () 0 (compiled []) := by
+  rintro ⟨_,h⟩
+  exact h rfl
+theorem broad (f : Fragments.Family) : DCEC.project (send f [a,b]).term = some (compiled [a,b]) :=
+  DefinitionUnionTransport.back f _
+theorem with_time :
+    accepts .fol (.unary .always (send .tdfol [a,b]).term) = false := by decide
+theorem with_duty :
+    accepts .cec (.unary .obligatory (send .tdfol [a,b]).term) = false := by decide
+theorem event_neutral :
+    accepts .cec (.unary .always (send .tdfol [a,b]).term) = true := by decide
+theorem duty_temporal :
+    accepts .tdfol (.unary .obligatory (.unary .always (send .tdfol [a,b]).term)) = true := by decide
+
+end IPFSLogic.Tests.DefinitionWholeChoice
+
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.first
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.second
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.pointwise
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.not_first
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.not_second
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.separated
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.whole
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.empty
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.broad
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.with_time
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.with_duty
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.event_neutral
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.duty_temporal
+
+/- The cost of a short representative is only meaningful if the entire
+   source ledger has survived and the other readings are accounted for. -/
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 32000
+namespace IPFSLogic.Tests.DefinitionPresentation
+open USCode USCode.Surface
+open USCode.DefinitionMention (Offer)
+open USCode.DefinitionPresentation (answer score size floorCost)
+open USCode.DefinitionTicket (reference)
+
+def site : DefinitionReference.Site := ⟨⟨"test","source",90,98⟩,1,w "p"⟩
+def eq : Offer := ⟨⟨⟨"test","source",0,23⟩,0⟩,
+  .simple ⟨0,.period,false,.equivalent (w "p") (.literal (w "q"))⟩⟩
+def inc : Offer := ⟨⟨⟨"test","source",40,77⟩,0⟩,
+  .simple ⟨0,.period,false,.includesClass (w "p") (.literal (w "q"))⟩⟩
+def roster := [inc,eq]
+def small := answer site roster true true
+def long := answer site roster false false
+def mutant := {reference inc.reading with viaTerm := []}
+
+theorem valid : (score site roster small).isSome = true := by decide
+theorem all_modes (p c : Bool) :
+    score site roster (answer site roster p c) =
+      some (Reward.compact (floorCost roster) (size (answer site roster p c))) :=
+  USCode.DefinitionPresentation.offered site (by decide) p c
+theorem proof_saving : (size small).proof < (size long).proof := by decide
+theorem clause_saving : (size small).clause < (size long).clause := by decide
+theorem retained : small.roster.length = 2 ∧ small.ledger.length = 2 := by decide
+theorem empty : score site [] (answer site [] true true) = none := by decide
+theorem wrong_site : score {site with offset := 3} roster small = none := by decide
+theorem reordered : score site [eq,inc] small = none := by decide
+theorem no_support : score site roster {small with proofs := []} = none := by decide
+theorem strong_only : score site roster {small with proofs := [eq]} = none := by decide
+theorem missing_disjunct : score site roster {small with clauses := [eq]} = none := by decide
+theorem crossed : score site roster {small with roster := [inc,inc]} = none := by decide
+theorem false_cycle :
+    score site roster {small with ledger := [mutant,reference eq.reading]} = none := by decide
+theorem borrowed : score site roster {small with clauses :=
+    [{inc with address := eq.address}]} = none := by decide
+theorem omitted : score site roster {small with ledger := [reference inc.reading]} = none := by decide
+theorem more_proof :
+    (Reward.compact (floorCost roster) (size small)).denominator <
+      (Reward.compact (floorCost roster) (size (answer site roster false true))).denominator :=
+  (USCode.DefinitionPresentation.proof_cost (all_modes true true) (all_modes false true)
+    (by decide) (by decide)).2
+theorem more_clause :
+    (Reward.compact (floorCost roster) (size small)).denominator <
+      (Reward.compact (floorCost roster) (size (answer site roster true false))).denominator :=
+  (USCode.DefinitionPresentation.clause_cost (all_modes true true) (all_modes true false)
+    (by decide) (by decide)).2
+
+end IPFSLogic.Tests.DefinitionPresentation
+
+#print axioms IPFSLogic.Tests.DefinitionPresentation.valid
+#print axioms IPFSLogic.Tests.DefinitionPresentation.all_modes
+#print axioms IPFSLogic.Tests.DefinitionPresentation.proof_saving
+#print axioms IPFSLogic.Tests.DefinitionPresentation.clause_saving
+#print axioms IPFSLogic.Tests.DefinitionPresentation.retained
+#print axioms IPFSLogic.Tests.DefinitionPresentation.empty
+#print axioms IPFSLogic.Tests.DefinitionPresentation.wrong_site
+#print axioms IPFSLogic.Tests.DefinitionPresentation.reordered
+#print axioms IPFSLogic.Tests.DefinitionPresentation.no_support
+#print axioms IPFSLogic.Tests.DefinitionPresentation.strong_only
+#print axioms IPFSLogic.Tests.DefinitionPresentation.missing_disjunct
+#print axioms IPFSLogic.Tests.DefinitionPresentation.crossed
+#print axioms IPFSLogic.Tests.DefinitionPresentation.false_cycle
+#print axioms IPFSLogic.Tests.DefinitionPresentation.borrowed
+#print axioms IPFSLogic.Tests.DefinitionPresentation.omitted
+#print axioms IPFSLogic.Tests.DefinitionPresentation.more_proof
+#print axioms IPFSLogic.Tests.DefinitionPresentation.more_clause

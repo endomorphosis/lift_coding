@@ -1,0 +1,1534 @@
+import IPFSLogic.USCode.DefinitionWitness
+import IPFSLogic.USCode.DefinitionReference
+import IPFSLogic.USCode.DefinitionScopeFrame
+import IPFSLogic.Actions
+import IPFSLogic.USCode.DefinitionTicket
+
+/- A proof index over competing readings. If x implies y, checking y
+   suffices for a consequence required of both. Keep every original
+   address in the source table. This operation only reduces proof work. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionCover
+open DefinitionMention (Offer)
+open DefinitionComparison (entails transitive)
+open DefinitionCertificate (issue proved)
+
+def below (a b : Offer) : Prop := entails a.reading b.reading
+
+def Includes (xs ys : List Offer) : Prop :=
+  ∀ a ∈ xs, ∃ b ∈ ys, below a b
+
+def Subset (xs ys : List Offer) : Prop :=
+  ∀ a ∈ xs, a ∈ ys
+
+def searches (a : Offer) : List Offer → Bool
+  | [] => false
+  | b :: ys => if issue a.reading b.reading = none then true else searches a ys
+
+def survivors (a : Offer) : List Offer → List Offer
+  | [] => []
+  | b :: ys => if issue b.reading a.reading = none then survivors a ys
+               else b :: survivors a ys
+
+def add (a : Offer) (xs : List Offer) : List Offer :=
+  if searches a xs then xs else a :: survivors a xs
+
+def reduce : List Offer → List Offer
+  | [] => []
+  | a :: xs => add a (reduce xs)
+
+variable {xs ys zs : List Offer} {a b c : Offer}
+
+theorem itself (a : Offer) : below a a := fun _ _ _ _ h => h
+
+theorem through (h : below a b) (k : below b c) : below a c :=
+  transitive h k
+
+theorem factor (h : Includes xs ys) (k : Includes ys zs) : Includes xs zs := by
+  intro x m
+  obtain ⟨y,i,p⟩ := h x m
+  obtain ⟨z,j,q⟩ := k y i
+  exact ⟨z,j,through p q⟩
+
+theorem weaken (h : Subset xs ys) : Includes xs ys :=
+  fun a m => ⟨a,h a m,itself a⟩
+
+theorem found : searches a xs = true ↔ ∃ b ∈ xs, below a b := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro h; cases h
+    · rintro ⟨_,m,_⟩; cases m
+  | cons b bs ih =>
+    rw [searches]
+    split
+    · rename_i h
+      exact ⟨fun _ => ⟨b,.head _,proved.mp h⟩,fun _ => rfl⟩
+    · rename_i no
+      constructor
+      · intro e
+        obtain ⟨c,m,t⟩ := ih.mp e
+        exact ⟨c,.tail _ m,t⟩
+      · rintro ⟨c,m,t⟩
+        cases m with
+        | head => exact (no (proved.mpr t)).elim
+        | tail _ i => exact ih.mpr ⟨c,i,t⟩
+
+theorem kept : b ∈ survivors a xs ↔ b ∈ xs ∧ ¬ below b a := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro h; cases h
+    · intro h; cases h.1
+  | cons c cs ih =>
+    rw [survivors]
+    split
+    · rename_i p
+      constructor
+      · intro e
+        obtain ⟨h,n⟩ := ih.mp e
+        exact ⟨.tail _ h,n⟩
+      · rintro ⟨m,n⟩
+        cases m with
+        | head => exact (n (proved.mp p)).elim
+        | tail _ i => exact ih.mpr ⟨i,n⟩
+    · rename_i no
+      constructor
+      · intro e
+        cases e with
+        | head => exact ⟨.head _,fun h => no (proved.mpr h)⟩
+        | tail _ i =>
+          obtain ⟨h,n⟩ := ih.mp i
+          exact ⟨.tail _ h,n⟩
+      · rintro ⟨m,n⟩
+        cases m with
+        | head => exact .head _
+        | tail _ i => exact .tail _ (ih.mpr ⟨i,n⟩)
+
+theorem from_input : Subset (reduce xs) xs := by
+  induction xs with
+  | nil => exact fun _ m => m
+  | cons a rest ih =>
+    intro b m
+    rw [reduce,add] at m
+    split at m
+    · exact .tail _ (ih _ m)
+    · cases m with
+      | head => exact .head _
+      | tail _ i => exact .tail _ (ih _ (kept.mp i).1)
+
+theorem step (a : Offer) (xs : List Offer) : Includes (a :: xs) (add a xs) := by
+  unfold add
+  split
+  · rename_i h
+    intro x m
+    cases m with
+    | head => exact found.mp h
+    | tail _ i => exact ⟨x,i,itself x⟩
+  · intro x m
+    cases m with
+    | head => exact ⟨a,.head _,itself a⟩
+    | tail _ i =>
+      cases e : issue x.reading a.reading with
+      | none => exact ⟨a,.head _,proved.mp e⟩
+      | some bits =>
+        have n : ¬below x a := fun h => nomatch e.symm.trans (proved.mpr h)
+        exact ⟨x,.tail _ (kept.mpr ⟨i,n⟩),itself x⟩
+
+theorem covers (xs : List Offer) : Includes xs (reduce xs) := by
+  induction xs with
+  | nil => intro _ m; cases m
+  | cons a rest ih =>
+    rw [reduce]
+    refine factor ?_ (step a (reduce rest))
+    intro x m
+    cases m with
+    | head => exact ⟨a,.head _,itself a⟩
+    | tail _ i =>
+      obtain ⟨y,j,h⟩ := ih _ i
+      exact ⟨y,.tail _ j,h⟩
+
+theorem nonempty : (∃ x, x ∈ reduce xs) ↔ ∃ x, x ∈ xs := by
+  constructor
+  · rintro ⟨x,m⟩
+    exact ⟨x,from_input _ m⟩
+  · rintro ⟨x,m⟩
+    obtain ⟨y,j,_⟩ := covers xs x m
+    exact ⟨y,j⟩
+
+end IPFSLogic.USCode.DefinitionCover
+
+#print axioms IPFSLogic.USCode.DefinitionCover.itself
+#print axioms IPFSLogic.USCode.DefinitionCover.through
+#print axioms IPFSLogic.USCode.DefinitionCover.factor
+#print axioms IPFSLogic.USCode.DefinitionCover.weaken
+#print axioms IPFSLogic.USCode.DefinitionCover.found
+#print axioms IPFSLogic.USCode.DefinitionCover.kept
+#print axioms IPFSLogic.USCode.DefinitionCover.from_input
+#print axioms IPFSLogic.USCode.DefinitionCover.step
+#print axioms IPFSLogic.USCode.DefinitionCover.covers
+#print axioms IPFSLogic.USCode.DefinitionCover.nonempty
+
+/- Optimality is relative to proof covers by source offers. A fabricated
+   weak sentence could yield a shorter list and lose real consequences.
+   No claim is made about minimal formulas in an arbitrary vocabulary. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionMinimum
+open DefinitionMention (Offer)
+open DefinitionCover (below Includes searches survivors add reduce through covers kept found from_input)
+
+def Independent : List Offer → Prop
+  | [] => True
+  | x :: xs => (∀ a ∈ xs, ¬below x a ∧ ¬below a x) ∧ Independent xs
+
+variable {xs ys zs : List Offer} {a b : Offer}
+
+theorem pruning (a : Offer) (h : Independent xs) : Independent (survivors a xs) := by
+  induction xs with
+  | nil => exact True.intro
+  | cons y rest ih =>
+    rw [Independent] at h
+    rw [survivors]
+    split
+    · exact ih h.2
+    · rw [Independent]
+      exact ⟨fun b m => h.1 b (kept.mp m).1,ih h.2⟩
+
+theorem inserting (a : Offer) (h : Independent xs) : Independent (add a xs) := by
+  unfold add
+  split
+  · exact h
+  · rename_i no
+    rw [Independent]
+    exact ⟨fun b m => ⟨fun t => no (found.mpr ⟨b,(kept.mp m).1,t⟩),(kept.mp m).2⟩,pruning a h⟩
+
+theorem reduced (xs : List Offer) : Independent (reduce xs) := by
+  induction xs with
+  | nil => exact True.intro
+  | cons x rest ih => exact inserting x ih
+
+theorem apart (h : Independent xs) (m : a ∈ xs) (n : b ∈ xs) (p : below a b) : a = b := by
+  induction xs with
+  | nil => cases m
+  | cons y rest ih =>
+    rw [Independent] at h
+    cases m with
+    | head =>
+      cases n with
+      | head => rfl
+      | tail _ j => exact ((h.1 _ j).1 p).elim
+    | tail _ i =>
+      cases n with
+      | head => exact ((h.1 _ i).2 p).elim
+      | tail _ j => exact ih h.2 i j
+
+def Exclusive (xs ys : List Offer) : Prop :=
+  ∀ a ∈ xs, ∀ b ∈ xs, ∀ c ∈ ys, below a c → below b c → a = b
+
+theorem unique_owner (h : Independent xs) (p : Includes ys xs) : Exclusive xs ys := by
+  intro x m y n z i f g
+  obtain ⟨u,j,k⟩ := p z i
+  exact (apart h m j (through f k)).trans (apart h n j (through g k)).symm
+
+theorem peel (m : a ∈ ys) :
+    ∃ zs : List Offer, zs.length + 1 = ys.length ∧ DefinitionCover.Subset zs ys ∧
+      ∀ b ∈ ys, b = a ∨ b ∈ zs := by
+  induction ys with
+  | nil => cases m
+  | cons x rest ih =>
+    cases m with
+    | head =>
+      refine ⟨rest,rfl,fun _ h => .tail _ h,?_⟩
+      intro b k
+      cases k with
+      | head => exact .inl rfl
+      | tail _ t => exact .inr t
+    | tail _ i =>
+      obtain ⟨ws,len,sub,split⟩ := ih i
+      refine ⟨x :: ws,congrArg Nat.succ len,?_,?_⟩
+      · intro b k
+        cases k with
+        | head => exact .head _
+        | tail _ j => exact .tail _ (sub b j)
+      · intro b k
+        cases k with
+        | head => exact .inr (.head _)
+        | tail _ j =>
+          cases split b j with
+          | inl e => exact .inl e
+          | inr t => exact .inr (.tail _ t)
+
+theorem count (h : Independent xs) (f : Includes xs ys) (e : Exclusive xs ys) :
+    xs.length ≤ ys.length := by
+  induction xs generalizing ys with
+  | nil => exact Nat.zero_le _
+  | cons x rest ih =>
+    rw [Independent] at h
+    obtain ⟨y,j,p⟩ := f x (.head _)
+    obtain ⟨zs,len,sub,split⟩ := peel j
+    have next : Includes rest zs := by
+      intro a i
+      obtain ⟨b,t,q⟩ := f a (.tail x i)
+      cases split b t with
+      | inr k => exact ⟨b,k,q⟩
+      | inl eq =>
+        cases eq
+        have same := e x (.head _) a (.tail x i) _ j p q
+        exact ((h.1 a i).1 (same ▸ DefinitionCover.itself x)).elim
+    have ex : Exclusive rest zs :=
+      fun a i b k c l => e a (.tail x i) b (.tail x k) c (sub c l)
+    rw [← len]
+    exact Nat.succ_le_succ (ih h.2 next ex)
+
+theorem optimal (f : Includes xs ys) (p : DefinitionCover.Subset ys xs) :
+    (reduce xs).length ≤ ys.length := by
+  have back := DefinitionCover.factor (DefinitionCover.weaken p) (covers xs)
+  exact count (reduced xs) (DefinitionCover.factor (DefinitionCover.weaken from_input) f)
+    (unique_owner (reduced xs) back)
+
+theorem bounded (xs : List Offer) : (reduce xs).length ≤ xs.length :=
+  optimal (DefinitionCover.weaken (fun _ m => m)) (fun _ m => m)
+
+theorem irreducible (p : DefinitionCover.Subset ys (reduce xs))
+    (f : Includes xs ys) (m : a ∈ reduce xs) : a ∈ ys := by
+  obtain ⟨b,n,t⟩ := f a (from_input _ m)
+  have same := apart (reduced xs) m (p b n) t
+  exact same.symm ▸ n
+
+end IPFSLogic.USCode.DefinitionMinimum
+
+#print axioms IPFSLogic.USCode.DefinitionMinimum.pruning
+#print axioms IPFSLogic.USCode.DefinitionMinimum.inserting
+#print axioms IPFSLogic.USCode.DefinitionMinimum.reduced
+#print axioms IPFSLogic.USCode.DefinitionMinimum.apart
+#print axioms IPFSLogic.USCode.DefinitionMinimum.unique_owner
+#print axioms IPFSLogic.USCode.DefinitionMinimum.peel
+#print axioms IPFSLogic.USCode.DefinitionMinimum.count
+#print axioms IPFSLogic.USCode.DefinitionMinimum.optimal
+#print axioms IPFSLogic.USCode.DefinitionMinimum.bounded
+#print axioms IPFSLogic.USCode.DefinitionMinimum.irreducible
+
+/- A conditional consequence of a nonempty set of alternatives. The truth
+   of any one offered definition must suffice. No source purports to say
+   that every proposal is in force, or even that one is in force. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionCommon
+open Fragments (Family)
+open DefinitionMention (Offer)
+open DefinitionBook (Goal)
+open DefinitionBody (World)
+open DefinitionCover (Includes below covers from_input reduce)
+open DefinitionComparison (entails transitive)
+open DefinitionCertificate (issue proved)
+open DefinitionWitness (meaning transfer)
+
+abbrev Assignment := Offer → Family
+
+def possible {D W : Type} (scene : W → Nat → World D) (access : Access W) (w : W) (t : Nat)
+    (f : Assignment) (xs : List Offer) : Prop :=
+  ∃ x ∈ xs, meaning scene access w t x.reading (f x)
+
+def consequences (xs : List Offer) (g : Goal) : Prop :=
+  ∀ x ∈ xs, entails x.reading g
+
+def Common (xs : List Offer) (g : Goal) : Prop :=
+  (∃ x, x ∈ xs) ∧ consequences xs g
+
+def Universal (xs : List Offer) (f : Assignment) (g : Goal) (k : Family) : Prop :=
+  ∀ {D W : Type} (scene : W → Nat → World D) (access : Access W) (w : W) (t : Nat),
+    possible scene access w t f xs → meaning scene access w t g k
+
+variable {xs ys zs : List Offer} {g : Goal} {D W : Type}
+
+theorem lift (h : Includes xs ys) (scene : W → Nat → World D) (access : Access W) (w : W)
+    (t : Nat) (f k : Assignment) :
+    possible scene access w t f xs → possible scene access w t k ys := by
+  rintro ⟨x,m,q⟩
+  obtain ⟨y,j,r⟩ := h x m
+  exact ⟨y,j,(transfer scene access w t _ _).mpr
+    (r scene access w t ((transfer scene access w t _ _).mp q))⟩
+
+theorem disjunction (scene : W → Nat → World D) (access : Access W) (w : W)
+    (t : Nat) (f k : Assignment) (xs : List Offer) :
+    possible scene access w t f xs ↔ possible scene access w t k (reduce xs) :=
+  ⟨lift (covers xs) scene access w t f k,
+   lift (DefinitionCover.weaken from_input) scene access w t k f⟩
+
+theorem across (f : Assignment) (k : Family) :
+    Universal xs f g k ↔ consequences xs g := by
+  constructor
+  · intro u x m E V scene access w t h
+    exact (transfer scene access w t _ _).mp
+      (u scene access w t ⟨x,m,(transfer scene access w t _ _).mpr h⟩)
+  · rintro h E V scene access w t ⟨x,m,u⟩
+    exact (transfer scene access w t _ _).mpr
+      (h x m scene access w t ((transfer scene access w t _ _).mp u))
+
+theorem decrease (h : Includes xs ys) (p : consequences ys g) : consequences xs g := by
+  intro x m
+  obtain ⟨y,i,q⟩ := h x m
+  exact transitive q (p y i)
+
+theorem preserved : consequences (reduce xs) g ↔ consequences xs g :=
+  ⟨decrease (covers xs),decrease (DefinitionCover.weaken from_input)⟩
+
+theorem common_reduced : Common (reduce xs) g ↔ Common xs g :=
+  ⟨fun h => ⟨DefinitionCover.nonempty.mp h.1,preserved.mp h.2⟩,
+   fun h => ⟨DefinitionCover.nonempty.mpr h.1,preserved.mpr h.2⟩⟩
+
+theorem combine : consequences (xs ++ ys) g ↔ consequences xs g ∧ consequences ys g :=
+  ⟨fun h => ⟨fun x m => h x (ReadingIndex.joined.mpr (.inl m)),
+              fun y m => h y (ReadingIndex.joined.mpr (.inr m))⟩,
+   fun h x m => by
+     cases ReadingIndex.joined.mp m with
+     | inl i => exact h.1 x i
+     | inr i => exact h.2 x i⟩
+
+theorem parallel :
+    consequences (reduce (reduce xs ++ reduce ys)) g ↔ consequences (xs ++ ys) g := by
+  refine preserved.trans (Iff.trans ?_ combine.symm)
+  exact combine.trans
+    ⟨fun h => ⟨preserved.mp h.1,preserved.mp h.2⟩,
+     fun h => ⟨preserved.mpr h.1,preserved.mpr h.2⟩⟩
+
+def find (g : Goal) : List Offer → Option (Offer × List Bool)
+  | [] => none
+  | a :: rest =>
+    match issue a.reading g with
+    | none => find g rest
+    | some bits => some (a,bits)
+
+variable {a : Offer} {bits : List Bool}
+
+theorem exhaustion : find g xs = none ↔ consequences xs g := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro _ _ m; cases m
+    · intro _; rfl
+  | cons x rest ih =>
+    rw [find]
+    cases e : issue x.reading g with
+    | none =>
+      constructor
+      · intro ok y m
+        cases m with
+        | head => exact proved.mp e
+        | tail _ i => exact ih.mp ok y i
+      · exact fun h => ih.mpr (fun y m => h y (.tail _ m))
+    | some v =>
+      constructor
+      · intro h; cases h
+      · intro ok
+        exact nomatch e.symm.trans (proved.mpr (ok x (.head _)))
+
+theorem failure (h : find g xs = some (a,bits)) :
+    a ∈ xs ∧ issue a.reading g = some bits := by
+  induction xs with
+  | nil => cases h
+  | cons x rest ih =>
+    rw [find] at h
+    cases e : issue x.reading g with
+    | none =>
+      rw [e] at h
+      obtain ⟨m,q⟩ := ih h
+      exact ⟨.tail _ m,q⟩
+    | some v =>
+      rw [e] at h
+      cases h
+      exact ⟨.head _,e⟩
+
+inductive Outcome where
+  | absent
+  | follows
+  | counter (source : Offer) (bits : List Bool)
+  deriving Repr, DecidableEq
+
+def query (xs : List Offer) (g : Goal) : Outcome :=
+  match xs with
+  | [] => .absent
+  | _ :: _ =>
+    match find g (reduce xs) with
+    | none => .follows
+    | some (a,bits) => .counter a bits
+
+theorem empty : query xs g = .absent ↔ xs = [] := by
+  cases xs with
+  | nil => exact ⟨fun _ => rfl,fun _ => rfl⟩
+  | cons x rest =>
+    constructor
+    · intro h
+      rw [query] at h
+      split at h <;> cases h
+    · intro h; cases h
+
+theorem exact_query : query xs g = .follows ↔ Common xs g := by
+  cases xs with
+  | nil =>
+    constructor
+    · intro h; cases h
+    · rintro ⟨⟨_,m⟩,_⟩; cases m
+  | cons x rest =>
+    rw [query]
+    split
+    · rename_i e
+      exact ⟨fun _ => ⟨⟨x,.head _⟩,preserved.mp (exhaustion.mp e)⟩,fun _ => rfl⟩
+    · rename_i e
+      constructor
+      · intro h; cases h
+      · intro ok
+        exact nomatch e.symm.trans (exhaustion.mpr (preserved.mpr ok.2))
+
+theorem returned (h : query xs g = .counter a bits) :
+    a ∈ reduce xs ∧ issue a.reading g = some bits := by
+  cases xs with
+  | nil => cases h
+  | cons x rest =>
+    rw [query] at h
+    split at h
+    · cases h
+    · rename_i e
+      cases h
+      exact failure e
+
+theorem witnessed (h : query xs g = .counter a bits) (f : Assignment) (k : Family) :
+    a ∈ xs ∧ ∃ u, DefinitionCertificate.restore a.reading g bits = some u ∧
+      DefinitionWitness.sample u a.reading (f a) ∧ ¬ DefinitionWitness.sample u g k := by
+  obtain ⟨m,e⟩ := returned h
+  obtain ⟨u,i,_⟩ := DefinitionCertificate.given e
+  exact ⟨from_input _ m,u,i,DefinitionWitness.separates i _ _⟩
+
+theorem refutes (h : query xs g = .counter a bits) (f : Assignment) (k : Family) :
+    ¬Universal xs f g k := by
+  intro u
+  obtain ⟨m,e⟩ := returned h
+  exact nomatch e.symm.trans (proved.mpr ((across f k).mp u a (from_input a m)))
+
+end IPFSLogic.USCode.DefinitionCommon
+
+#print axioms IPFSLogic.USCode.DefinitionCommon.lift
+#print axioms IPFSLogic.USCode.DefinitionCommon.disjunction
+#print axioms IPFSLogic.USCode.DefinitionCommon.across
+#print axioms IPFSLogic.USCode.DefinitionCommon.decrease
+#print axioms IPFSLogic.USCode.DefinitionCommon.preserved
+#print axioms IPFSLogic.USCode.DefinitionCommon.common_reduced
+#print axioms IPFSLogic.USCode.DefinitionCommon.combine
+#print axioms IPFSLogic.USCode.DefinitionCommon.parallel
+#print axioms IPFSLogic.USCode.DefinitionCommon.exhaustion
+#print axioms IPFSLogic.USCode.DefinitionCommon.failure
+#print axioms IPFSLogic.USCode.DefinitionCommon.empty
+#print axioms IPFSLogic.USCode.DefinitionCommon.exact_query
+#print axioms IPFSLogic.USCode.DefinitionCommon.returned
+#print axioms IPFSLogic.USCode.DefinitionCommon.witnessed
+#print axioms IPFSLogic.USCode.DefinitionCommon.refutes
+
+/- Join on a physical mention, never just on a string. A result uses all
+   matching offers, even offers with pending scope. A legal application
+   would still need an independent scope decision and an interpretation
+   in which a relevant offered statement actually holds. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionSiteQuery
+open DefinitionMention (Offer View)
+open DefinitionReference (Site Link calls)
+open DefinitionBook (Goal)
+open DefinitionBody (World)
+open DefinitionCommon (Assignment possible consequences Common Universal query Outcome)
+open DefinitionWitness (meaning)
+open DefinitionCover (reduce from_input)
+open DefinitionDispatch (Review)
+open ReadingIndex (slot frames Object)
+open Fragments (Family)
+
+def select (s : Site) : List Link → List Offer
+  | [] => []
+  | l :: ls =>
+    if l.source = s then l.reading :: select s ls else select s ls
+
+def alternatives (vs : List View) (s : Site) := select s (calls vs)
+
+def atSite (vs : List View) (s : Site) (g : Goal) :=
+  query (alternatives vs s) g
+
+def derived (os : List (Object Site Offer)) (vs : List View) (s : Site) (a : Offer) :=
+  Datalog.Derives (frames (calls vs)) (FrameProgram.program os (frames (calls vs))) (slot ⟨s,a⟩)
+
+variable {s : Site} {ls : List Link} {vs : List View} {g : Goal} {x : Offer} {bits : List Bool}
+
+theorem present : x ∈ select s ls ↔ (⟨s,x⟩ : Link) ∈ ls := by
+  induction ls with
+  | nil =>
+    constructor <;> intro h <;> cases h
+  | cons y rest ih =>
+    obtain ⟨t,a⟩ := y
+    change x ∈ (if t = s then a :: select s rest else select s rest) ↔ _
+    split
+    · rename_i eq
+      subst t
+      constructor
+      · intro h
+        cases h with
+        | head => exact .head _
+        | tail _ m => exact .tail _ (ih.mp m)
+      · intro h
+        cases h with
+        | head => exact .head _
+        | tail _ m => exact .tail _ (ih.mpr m)
+    · rename_i no
+      constructor
+      · exact fun h => .tail _ (ih.mp h)
+      · intro h
+        cases h with
+        | head => exact (no rfl).elim
+        | tail _ m => exact ih.mpr m
+
+theorem indexed (os : List (Object Site Offer)) :
+    derived os vs s x ↔ x ∈ alternatives vs s :=
+  (ReadingIndex.compiled_iff os).trans (ReadingIndex.frame_iff.trans present.symm)
+
+theorem physical (m : x ∈ reduce (alternatives vs s)) :
+    x.address.place.edition = s.window.edition ∧
+    x.address.place.source = s.window.source ∧ x.address.place ≠ s.window :=
+  DefinitionReference.same_record (present.mp (from_input _ m))
+
+theorem spelling (m : x ∈ reduce (alternatives vs s)) :
+    ∃ v ∈ vs, v.place = s.window ∧
+      (v.body.drop s.offset).take s.key.length = DefinitionMention.heading x.reading ∧
+      s.key ≠ [] :=
+  DefinitionReference.exact_text (present.mp (from_input _ m))
+
+theorem all_frames (os : List (Object Site Offer)) (f : Assignment) (k : Family) :
+    atSite vs s g = .follows ↔
+      (∃ a, derived os vs s a) ∧ ∀ a, derived os vs s a →
+        DefinitionWitness.implies (f a) k a.reading g := by
+  refine DefinitionCommon.exact_query.trans ?_
+  constructor
+  · rintro ⟨⟨x,m⟩,h⟩
+    exact ⟨⟨x,(indexed os).mpr m⟩,fun a j =>
+      (DefinitionWitness.iff_certified _ _).mpr
+        (DefinitionCertificate.proved.mpr (h a ((indexed os).mp j)))⟩
+  · rintro ⟨⟨x,m⟩,h⟩
+    exact ⟨⟨x,(indexed os).mp m⟩,fun a j => DefinitionCertificate.proved.mp
+      ((DefinitionWitness.iff_certified _ _).mp (h a ((indexed os).mpr j)))⟩
+
+theorem counter (os : List (Object Site Offer)) (f : Assignment) (k : Family)
+    (h : atSite vs s g = .counter x bits) :
+    derived os vs s x ∧ ∃ u, DefinitionCertificate.restore x.reading g bits = some u ∧
+      DefinitionWitness.sample u x.reading (f x) ∧ ¬DefinitionWitness.sample u g k := by
+  obtain ⟨m,v⟩ := DefinitionCommon.witnessed h f k
+  exact ⟨(indexed os).mpr m,v⟩
+
+theorem applicable {D W : Type} (scene : W → Nat → World D) (access : Access W) (w : W) (t : Nat)
+    (f : Assignment) (k : Family) {r : Review} {os : List (Object Site Offer)}
+    (h : atSite r.views r.query.site g = .follows)
+    (checked : DefinitionScopeFrame.Derivable os r ⟨r.query.site,x⟩)
+    (realized : meaning scene access w t x.reading (f x)) :
+    meaning scene access w t g k := by
+  have m := (DefinitionScopeFrame.compiled.mp checked).1.1
+  have member : x ∈ alternatives r.views r.query.site := present.mpr m
+  have consequence := (DefinitionCommon.exact_query.mp h).2
+  exact (DefinitionCommon.across f k).mpr consequence scene access w t ⟨x,member,realized⟩
+
+end IPFSLogic.USCode.DefinitionSiteQuery
+
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.present
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.indexed
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.physical
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.spelling
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.all_frames
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.counter
+#print axioms IPFSLogic.USCode.DefinitionSiteQuery.applicable
+
+/- Parallel workers can reduce their own batch. A short list of
+   representatives can answer proof queries but cannot replace the
+   complete roster of physical offers. A new input revokes publication. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionIntake
+open DefinitionMention (Offer View)
+open DefinitionReference (Site)
+open DefinitionBook (Goal)
+open DefinitionCommon (Common query Outcome)
+open DefinitionCover (reduce Includes factor from_input covers)
+open DefinitionMinimum (Independent reduced)
+open ReadingIndex (joined)
+open Datalog (ready premises ready_of_all)
+open DefaultQuery (both)
+
+structure State where
+  raw : List Offer
+  basis : List Offer
+  announced : Bool
+  deriving Repr, DecidableEq
+
+def Start : State := ⟨[],[],false⟩
+
+def collect (s : State) (news : List Offer) : State :=
+  ⟨s.raw ++ news,reduce (s.basis ++ reduce news),false⟩
+
+def complete (wanted raw : List Offer) : Bool :=
+  ready raw wanted && ready wanted raw
+
+def publish (wanted : List Offer) (g : Goal) (s : State) : State :=
+  ⟨s.raw,s.basis,if complete wanted s.raw = true ∧ query s.basis g = .follows
+                  then true else false⟩
+
+def Sound (s : State) : Prop :=
+  DefinitionCover.Subset s.basis s.raw ∧ Includes s.raw s.basis ∧ Independent s.basis
+
+def Safe (wanted : List Offer) (g : Goal) (s : State) : Prop :=
+  Sound s ∧ (s.announced = true → complete wanted s.raw = true ∧ Common wanted g)
+
+inductive Step (wanted : List Offer) (g : Goal) : State → State → Prop where
+  | receive (s : State) (news : List Offer) : Step wanted g s (collect s news)
+  | check (s : State) : Step wanted g s (publish wanted g s)
+  | restart (s : State) : Step wanted g s Start
+
+def system (wanted : List Offer) (g : Goal) : TLA.System State State where
+  initial := fun s => s = Start
+  step := Step wanted g
+  view := id
+
+variable {s : State} {news wanted : List Offer} {g : Goal}
+
+theorem joined_sound (h : Sound s) (news : List Offer) : Sound (collect s news) := by
+  refine ⟨?_,?_,reduced _⟩
+  · intro x m
+    have member : x ∈ s.basis ++ reduce news := from_input x m
+    refine joined.mpr ?_
+    cases joined.mp member with
+    | inl i => exact .inl (h.1 x i)
+    | inr j => exact .inr (from_input _ j)
+  · refine factor ?_ (covers (s.basis ++ reduce news))
+    intro x m
+    cases joined.mp m with
+    | inl i =>
+      obtain ⟨y,j,v⟩ := h.2.1 x i
+      exact ⟨y,joined.mpr (.inl j),v⟩
+    | inr i =>
+      obtain ⟨y,j,v⟩ := covers news x i
+      exact ⟨y,joined.mpr (.inr j),v⟩
+
+theorem accounted {raw : List Offer} : complete wanted raw = true ↔
+    DefinitionCover.Subset wanted raw ∧ DefinitionCover.Subset raw wanted :=
+  (both _ _).trans ⟨fun h => ⟨premises h.1,premises h.2⟩,
+                     fun h => ⟨ready_of_all h.1,ready_of_all h.2⟩⟩
+
+theorem represented (h : Sound s) (m : complete wanted s.raw = true) :
+    Common s.basis g ↔ Common wanted g := by
+  obtain ⟨left,right⟩ := accounted.mp m
+  have cover := factor (DefinitionCover.weaken left) h.2.1
+  have source : DefinitionCover.Subset s.basis wanted := fun x i => right x (h.1 x i)
+  constructor
+  · rintro ⟨⟨x,i⟩,p⟩
+    exact ⟨⟨x,source x i⟩,DefinitionCommon.decrease cover p⟩
+  · rintro ⟨⟨x,i⟩,p⟩
+    obtain ⟨y,j,_⟩ := cover x i
+    exact ⟨⟨y,j⟩,fun a u => p a (source a u)⟩
+
+theorem precise (h : Sound s) :
+    (publish wanted g s).announced = true ↔ complete wanted s.raw = true ∧ Common wanted g := by
+  unfold publish
+  split
+  · rename_i p
+    exact ⟨fun _ => ⟨p.1,(represented h p.1).mp (DefinitionCommon.exact_query.mp p.2)⟩,fun _ => rfl⟩
+  · rename_i no
+    constructor
+    · intro eq; cases eq
+    · intro p
+      exact (no ⟨p.1,DefinitionCommon.exact_query.mpr ((represented h p.1).mpr p.2)⟩).elim
+
+theorem initial (wanted : List Offer) (g : Goal) : Safe wanted g Start := by
+  refine ⟨⟨fun _ m => m,?_,True.intro⟩,?_⟩
+  · intro _ m; cases m
+  · intro e; cases e
+
+theorem invariant (wanted : List Offer) (g : Goal) :
+    TLA.Inductive (system wanted g) (Safe wanted g) where
+  base := by
+    intro a e
+    change a = Start at e
+    cases e
+    exact initial wanted g
+  step := by
+    intro a b ok op
+    change Step wanted g a b at op
+    cases op with
+    | receive news =>
+      refine ⟨joined_sound ok.1 news,?_⟩
+      intro eq; cases eq
+    | check => exact ⟨ok.1,(precise ok.1).mp⟩
+    | restart => exact initial wanted g
+  stutter := by
+    intro a b ok e
+    change b = a at e
+    cases e
+    exact ok
+
+theorem trace (wanted : List Offer) (g : Goal) :
+    Entails (TLA.spec (system wanted g)) (always (TLA.lift (Safe wanted g))) :=
+  TLA.safety (invariant wanted g)
+
+variable {path : TLA.Behavior State} {t n : Nat} {x : Offer}
+
+theorem missing (run : TLA.spec (system wanted g) path t) (later : t ≤ n)
+    (m : x ∈ wanted) (no : x ∉ (path n).raw) : (path n).announced ≠ true :=
+  fun e => no ((accounted.mp (((trace wanted g path t run n later).2 e).1)).1 x m)
+
+theorem foreign (run : TLA.spec (system wanted g) path t) (later : t ≤ n)
+    (m : x ∈ (path n).raw) (no : x ∉ wanted) : (path n).announced ≠ true :=
+  fun e => no ((accounted.mp (((trace wanted g path t run n later).2 e).1)).2 x m)
+
+theorem at_location {vs : List View} {whereAt : Site}
+    (run : TLA.spec (system (DefinitionSiteQuery.alternatives vs whereAt) g) path t)
+    (later : t ≤ n) (posted : (path n).announced = true) :
+    DefinitionSiteQuery.atSite vs whereAt g = .follows :=
+  DefinitionCommon.exact_query.mpr (((trace _ _ path t run n later).2 posted).2)
+
+end IPFSLogic.USCode.DefinitionIntake
+
+#print axioms IPFSLogic.USCode.DefinitionIntake.joined_sound
+#print axioms IPFSLogic.USCode.DefinitionIntake.accounted
+#print axioms IPFSLogic.USCode.DefinitionIntake.represented
+#print axioms IPFSLogic.USCode.DefinitionIntake.precise
+#print axioms IPFSLogic.USCode.DefinitionIntake.initial
+#print axioms IPFSLogic.USCode.DefinitionIntake.invariant
+#print axioms IPFSLogic.USCode.DefinitionIntake.trace
+#print axioms IPFSLogic.USCode.DefinitionIntake.missing
+#print axioms IPFSLogic.USCode.DefinitionIntake.foreign
+#print axioms IPFSLogic.USCode.DefinitionIntake.at_location
+
+/- Synthetic entries. A full equivalence entails inclusion. The converse
+   fails in a one-object model. A worker must still supply both addresses. -/
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 32000
+namespace IPFSLogic.Tests.DefinitionCoverQueries
+open USCode USCode.Surface
+open USCode.DefinitionMention (View Offer)
+open USCode.DefinitionBook (Goal)
+open USCode.DefinitionCommon (query Outcome)
+open USCode.DefinitionCover (reduce)
+open USCode.DefinitionIntake (State Start collect complete publish)
+open USCode.DefinitionSiteQuery (alternatives atSite)
+
+def passage (lo : Nat) (s : String) : View :=
+  ⟨⟨"toy","first",lo,lo+s.utf8ByteSize⟩,w s⟩
+def first := passage 0 "“x” means y."
+def place := passage 22 "x."
+def other := passage 40 "“x” means z."
+def sources := [first,place,other]
+def origin : DefinitionReference.Site := ⟨place.place,0,w "x"⟩
+def law (y : String) : Goal := .simple ⟨0,.period,false,.equivalent (w "x") (.literal (w y))⟩
+def weak : Goal := .simple ⟨0,.period,false,.includesClass (w "x") (.literal (w "y"))⟩
+def a : Offer := ⟨⟨first.place,0⟩,law "y"⟩
+def b : Offer := ⟨⟨other.place,0⟩,law "z"⟩
+def c : Offer := ⟨⟨first.place,1⟩,weak⟩
+def d : Offer := ⟨⟨other.place,2⟩,weak⟩
+def partialBatch := collect Start [c]
+def doneBatch := collect partialBatch [a,a]
+
+theorem late_weaker : reduce [a,c] = [c] := by decide
+theorem early_weaker : reduce [c,a] = [c] := by decide
+theorem distinct : reduce [a,b] = [a,b] := by decide
+theorem paired : reduce [a,b,c] = [b,c] := by decide
+theorem equivalent_addresses : reduce [c,d] = [d] := by decide
+theorem preserves_input : doneBatch.raw = [c,a,a] := by decide
+theorem combines : doneBatch.basis = [c] := by decide
+theorem absent : query [] weak = .absent := by decide
+theorem all_imply : query [a,c] weak = .follows := by decide
+theorem counter : query [a,c] a.reading = .counter c [true,false,true,false] := by decide
+theorem mixed : query [a,b,c] weak ≠ .follows := by decide
+theorem site : alternatives sources origin = [a,b] := by decide
+theorem another_edition :
+    alternatives sources {origin with window := {origin.window with edition := "later"}} = [] :=
+  by decide
+theorem wrong_offset : atSite sources {origin with offset := 1} weak = .absent := by decide
+theorem lone : atSite [first,place] origin weak = .follows := by decide
+theorem unresolved : atSite sources origin weak ≠ .follows := by decide
+theorem frames : DefinitionSiteQuery.derived [] sources origin b :=
+  (DefinitionSiteQuery.indexed _).mpr (by
+    rw [site]
+    exact .tail _ (.head _))
+theorem bridge : DefinitionCommon.Universal [a,c] (fun _ => .cec) weak .dcec :=
+  (DefinitionCommon.across _ _).mpr (DefinitionCommon.exact_query.mp all_imply).2
+theorem separation : ¬ DefinitionCommon.Universal [a,c] (fun _ => .dfol) a.reading .tfol :=
+  DefinitionCommon.refutes counter _ _
+theorem premature : (publish [a,c] weak partialBatch).announced = false := by decide
+theorem posted : (publish [a,c] weak doneBatch).announced = true := by decide
+theorem duplicate_delivery : (publish [a,c] weak (collect doneBatch [c])).announced = true := by decide
+theorem extra_address : (publish [a,c] weak (collect doneBatch [d])).announced = false := by decide
+theorem reset_on_arrival : (collect (publish [a,c] weak doneBatch) [b]).announced = false := by decide
+theorem extra_comparison : (publish [a,c,b] weak (collect doneBatch [b])).announced = false := by decide
+
+end IPFSLogic.Tests.DefinitionCoverQueries
+
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.late_weaker
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.early_weaker
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.distinct
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.paired
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.equivalent_addresses
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.preserves_input
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.combines
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.absent
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.all_imply
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.counter
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.mixed
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.site
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.another_edition
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.wrong_offset
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.lone
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.unresolved
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.frames
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.bridge
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.separation
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.premature
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.posted
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.duplicate_delivery
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.extra_address
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.reset_on_arrival
+#print axioms IPFSLogic.Tests.DefinitionCoverQueries.extra_comparison
+
+/- A single typed sentence for competing readings. Its disjunction is
+   OUTSIDE each universal quantifier. Different individuals cannot pick
+   different readings of one clause. The sum vocabulary keeps a simple
+   phrase distinct from a list entry with the same text. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionUnion
+open DefinitionBody (Label Shape World member)
+open DefinitionAssertion (Rule obeys project)
+open DefinitionBook (Goal)
+open DefinitionMention (Offer)
+open DefinitionFirstOrder (Plain)
+open TDFOL (Sentence)
+open Description (Concept)
+
+abbrev Lang := Description.language Label Empty
+abbrev ClassExpr := Concept Label Empty
+
+def conjunction : List Label → ClassExpr
+  | [] => .top
+  | a :: xs => .and (.name a) (conjunction xs)
+
+def disjunction : List Label → ClassExpr
+  | [] => .bottom
+  | a :: xs => .or (.name a) (disjunction xs)
+
+def predicate (s : Shape) : ClassExpr :=
+  if s.all then conjunction s.labels else disjunction s.labels
+
+def rule (r : Rule) : Sentence Lang :=
+  match r.kind with
+  | .equivalent => Description.definition (.name r.subject) (predicate r.body)
+  | .inclusion => Description.inclusion (predicate r.body) (.name r.subject)
+  | .exclusion => Description.exclusion (.name r.subject) (predicate r.body)
+
+def sentence : List Offer → Sentence Lang
+  | [] => .some .object (.unary .negate (.equal (.var .here) (.var .here)))
+  | a :: xs => .binary .either (rule (project a.reading)) (sentence xs)
+
+def compiled (xs : List Offer) := sentence (DefinitionCover.reduce xs)
+
+theorem rule_plain (r : Rule) : Plain (rule r) := by
+  unfold rule
+  cases r.kind with
+  | equivalent => exact DefinitionFirstOrder.definition _ _
+  | inclusion => exact DefinitionFirstOrder.inclusion _ _
+  | exclusion => exact DefinitionFirstOrder.exclusion _ _
+
+theorem ordinary (xs : List Offer) : Plain (sentence xs) := by
+  induction xs with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons a rest ih => exact DefinitionFirstOrder.pair .either rfl (rule_plain _) ih
+
+variable {D W : Type}
+
+def merged (u : World D) : Description.Model D Label Empty :=
+  ⟨u.short.witness, fun name d => member u d name,fun e => nomatch e⟩
+
+theorem all_terms (u : World D) (d : D) (xs : List Label) :
+    Description.holds (merged u) (conjunction xs) d ↔
+      Datalog.All (member u d) xs := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro _ _ i; cases i
+    · intro _; exact True.intro
+  | cons x rest ih =>
+    constructor
+    · intro h a m
+      cases m with
+      | head => exact h.1
+      | tail _ i => exact ih.mp h.2 a i
+    · intro h
+      exact ⟨h x (.head _),ih.mpr (fun a i => h a (.tail _ i))⟩
+
+theorem any_term (u : World D) (d : D) (xs : List Label) :
+    Description.holds (merged u) (disjunction xs) d ↔
+      ∃ a ∈ xs, member u d a := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro h; cases h
+    · rintro ⟨_,m,_⟩; cases m
+  | cons x rest ih =>
+    constructor
+    · intro h
+      cases h with
+      | inl v => exact ⟨x,.head _,v⟩
+      | inr v =>
+        obtain ⟨y,m,p⟩ := ih.mp v
+        exact ⟨y,.tail _ m,p⟩
+    · rintro ⟨y,m,v⟩
+      cases m with
+      | head => exact .inl v
+      | tail _ i => exact .inr (ih.mpr ⟨y,i,v⟩)
+
+theorem expression (u : World D) (d : D) (s : Shape) :
+    Description.holds (merged u) (predicate s) d ↔ DefinitionBody.meaning (member u d) s := by
+  cases s with
+  | mk k xs =>
+    cases k with
+    | true => exact all_terms _ _ _
+    | false => exact any_term _ _ _
+
+variable (scene : W → Nat → World D) (ideal : Access W) (w : W) (t : Nat)
+
+def joined (scene : W → Nat → World D) : Description.Scene W D Label Empty :=
+  fun w t => merged (scene w t)
+
+def holds (p : Sentence Lang) : Prop :=
+  TDFOL.holds (Description.interpret (joined scene) ideal) TDFOL.empty p w t
+
+theorem translate (r : Rule) :
+    holds scene ideal w t (rule r) ↔ ∀ d, obeys (member (scene w t) d) r := by
+  cases r with
+  | mk q s kind =>
+    have body := fun d => expression (scene w t) d s
+    cases kind with
+    | equivalent =>
+      refine (Description.definition_iff (joined scene) ideal w t (.name q) (predicate s)).trans ?_
+      constructor
+      · intro h d
+        exact ⟨fun a => (body d).mp (h.1 d a),fun b => h.2 d ((body d).mpr b)⟩
+      · intro h
+        exact ⟨fun d a => (body d).mpr ((h d).mp a),fun d b => (h d).mpr ((body d).mp b)⟩
+    | inclusion =>
+      refine (Description.inclusion_iff (joined scene) ideal w t (predicate s) (.name q)).trans ?_
+      exact ⟨fun h d b => h d ((body d).mpr b),fun h d b => h d ((body d).mp b)⟩
+    | exclusion =>
+      refine (Description.exclusion_iff (joined scene) ideal w t (.name q) (predicate s)).trans ?_
+      exact ⟨fun h d b a => h d a ((body d).mpr b),fun h d a b => h d ((body d).mp b) a⟩
+
+theorem branch (g : Goal) (k : Fragments.Family) :
+    holds scene ideal w t (rule (project g)) ↔ DefinitionWitness.meaning scene ideal w t g k :=
+  (translate scene ideal w t _).trans ((DefinitionAssertion.for_all scene ideal w t g).symm.trans
+    (DefinitionWitness.transfer scene ideal w t g k).symm)
+
+theorem choice (xs : List Offer) (f : DefinitionCommon.Assignment) :
+    holds scene ideal w t (sentence xs) ↔ DefinitionCommon.possible scene ideal w t f xs := by
+  induction xs with
+  | nil =>
+    constructor
+    · rintro ⟨x,h⟩; exact (h rfl).elim
+    · rintro ⟨_,m,_⟩; cases m
+  | cons x rest ih =>
+    constructor
+    · intro h
+      cases h with
+      | inl p => exact ⟨x,.head _,(branch scene ideal w t _ _).mp p⟩
+      | inr p =>
+        obtain ⟨a,m,q⟩ := ih.mp p
+        exact ⟨a,.tail _ m,q⟩
+    · rintro ⟨a,m,q⟩
+      cases m with
+      | head => exact .inl ((branch scene ideal w t _ _).mpr q)
+      | tail _ i => exact .inr (ih.mpr ⟨a,i,q⟩)
+
+theorem compact (xs : List Offer) (f : DefinitionCommon.Assignment) :
+    holds scene ideal w t (compiled xs) ↔ DefinitionCommon.possible scene ideal w t f xs :=
+  (choice scene ideal w t _ f).trans (DefinitionCommon.disjunction scene ideal w t f f xs).symm
+
+end IPFSLogic.USCode.DefinitionUnion
+
+#print axioms IPFSLogic.USCode.DefinitionUnion.rule_plain
+#print axioms IPFSLogic.USCode.DefinitionUnion.ordinary
+#print axioms IPFSLogic.USCode.DefinitionUnion.all_terms
+#print axioms IPFSLogic.USCode.DefinitionUnion.any_term
+#print axioms IPFSLogic.USCode.DefinitionUnion.expression
+#print axioms IPFSLogic.USCode.DefinitionUnion.translate
+#print axioms IPFSLogic.USCode.DefinitionUnion.branch
+#print axioms IPFSLogic.USCode.DefinitionUnion.choice
+#print axioms IPFSLogic.USCode.DefinitionUnion.compact
+
+/- The joint formula remains in the first-order fragment. It also has a
+   meaning in arbitrary event and cognitive histories with this same base.
+   The transport is local to each world and time. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionUnionTransport
+open TDFOL Fragments FirstOrder
+open DefinitionMention (Offer)
+open DefinitionUnion (Lang compiled joined compact)
+open DefinitionBody (World)
+open DefinitionCommon (Assignment possible)
+open DefinitionCover (reduce)
+
+def formula (xs : List Offer) : FOL Lang [] :=
+  ⟨compiled xs,DefinitionUnion.ordinary (reduce xs)⟩
+
+theorem accepts_all (xs : List Offer) (f : Family) :
+    accepts f (DCEC.embed (compiled xs)) = true := by
+  have ordinary := DefinitionUnion.ordinary (reduce xs)
+  unfold compiled
+  cases f with
+  | fol =>
+    refine (first_order (DefinitionUnion.sentence (reduce xs))).trans ?_
+    exact (DefaultQuery.both _ _).mpr ordinary
+  | dfol => exact (deontic _).trans ordinary.1
+  | tfol => exact (Fragments.temporal _).trans ordinary.2
+  | tdfol => exact tdfol _
+  | cec => exact (factual _).trans ((CEC.embedding _).trans ordinary.2)
+  | dcec => rfl
+
+def send (f : Family) (xs : List Offer) : InFamily f Lang [] :=
+  ⟨DCEC.embed (compiled xs),accepts_all xs f⟩
+
+theorem back (f : Family) (xs : List Offer) :
+    DCEC.project (send f xs).term = some (compiled xs) := DCEC.recover _
+
+theorem lowered (f : Family) (xs : List Offer) :
+    RelationalFO.fromDCEC (send f xs).term = some (RelationalFO.translate (compiled xs)) :=
+  RelationalFO.commute _
+
+variable {D W : Type} (scene : W → Nat → World D) (ideal : Access W)
+  (f : Assignment) (xs : List Offer) (w : W) (t : Nat)
+
+def base (scene : W → Nat → World D) (ideal : Access W) := Description.interpret (joined scene) ideal
+
+theorem aligned : Extensional (base scene ideal) :=
+  DefinitionTransport.positional _ _
+
+theorem plain (u : W) (n : Nat) :
+    holds (atHistory (atInstant (base scene ideal) t) w) empty (formula xs).val u n ↔
+      possible scene ideal w t f xs :=
+  (FirstOrder.point _ (aligned scene ideal) empty (formula xs) w u t n).trans
+    (compact scene ideal w t xs f)
+
+theorem deontic_point (n : Nat) :
+    holds (atInstant (base scene ideal) t) empty (asDFOL (formula xs)).val w n ↔
+      possible scene ideal w t f xs :=
+  (FirstOrder.instant _ (aligned scene ideal) t empty (compiled xs)
+    (DefinitionUnion.ordinary _).1 w n).trans (compact scene ideal w t xs f)
+
+theorem temporal_point (u : W) :
+    holds (atHistory (base scene ideal) w) empty (asTFOL (formula xs)).val u t ↔
+      possible scene ideal w t f xs :=
+  (FirstOrder.history _ (aligned scene ideal) w empty (compiled xs)
+    (DefinitionUnion.ordinary _).2 u t).trans (compact scene ideal w t xs f)
+
+variable (d : DCEC.Scenario Lang W) (same : d.base = base scene ideal)
+include same
+
+theorem direct :
+    holds d.base empty (compiled xs) w t ↔ possible scene ideal w t f xs := by
+  rw [same]
+  exact compact scene ideal w t xs f
+
+theorem event :
+    CEC.interpret (CEC.forget d) empty (CEC.fromTemporal (asTFOL (formula xs))) w t ↔
+      possible scene ideal w t f xs := by
+  have ex : Extensional d.base := same.symm ▸ aligned scene ideal
+  exact (CEC.temporal_meaning d ex empty (asTFOL (formula xs)) w t).trans
+    (direct scene ideal f xs w t d same)
+
+theorem cognitive :
+    DCEC.denotes d empty (send .dcec xs).term w t ↔ possible scene ideal w t f xs :=
+  (DCEC.semantics d empty (compiled xs) w t).trans (direct scene ideal f xs w t d same)
+
+theorem relational :
+    RelationalFO.evaluates (RelationalFO.reduct d) empty
+        (RelationalFO.translate (compiled xs)) w t ↔ possible scene ideal w t f xs :=
+  (RelationalFO.at_pair (RelationalFO.event_exact d empty (send .dcec xs).term
+    (lowered .dcec xs)) w t).trans (cognitive scene ideal f xs w t d same)
+
+end IPFSLogic.USCode.DefinitionUnionTransport
+
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.accepts_all
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.back
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.lowered
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.aligned
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.plain
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.deontic_point
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.temporal_point
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.direct
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.event
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.cognitive
+#print axioms IPFSLogic.USCode.DefinitionUnionTransport.relational
+
+/- Transfer a common consequence UNDER an asserted operator. This never
+   adds an obligation, belief or actual event to a bare definition.
+   Negation and prohibition reverse the direction of implication. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionContexts
+open DefinitionMention (Offer)
+open DefinitionBook (Goal)
+open DefinitionBody (World)
+open DefinitionCommon (query Common)
+open DefinitionUnion (Lang compiled rule holds compact branch)
+open DefinitionUnionTransport (base)
+open DefinitionAssertion (project)
+open TDFOL (Sentence)
+
+variable {xs : List Offer} {g : Goal}
+
+def implication (xs : List Offer) (g : Goal) : Sentence Lang :=
+  .binary .implies (compiled xs) (rule (project g))
+
+def Uniform (xs : List Offer) (g : Goal) : Prop :=
+  ∀ {D W : Type} (scene : W → Nat → World D) (ideal : Access W),
+    Valid (TDFOL.holds (base scene ideal) TDFOL.empty (implication xs g))
+
+theorem consequence : Uniform xs g ↔ DefinitionCommon.consequences xs g := by
+  let f : DefinitionCommon.Assignment := fun _ => .tdfol
+  refine Iff.trans ?_ (DefinitionCommon.across f .tdfol)
+  constructor
+  · intro h D W scene ideal w t p
+    exact (branch scene ideal w t g .tdfol).mp
+      (h scene ideal w t ((compact scene ideal w t xs f).mpr p))
+  · intro h D W scene ideal w t p
+    exact (branch scene ideal w t g .tdfol).mpr
+      (h scene ideal w t ((compact scene ideal w t xs f).mp p))
+
+theorem exact_result :
+    query xs g = .follows ↔ (∃ a, a ∈ xs) ∧ Uniform xs g :=
+  DefinitionCommon.exact_query.trans
+    ⟨fun h => ⟨h.1,consequence.mpr h.2⟩,fun h => ⟨h.1,consequence.mp h.2⟩⟩
+
+variable {D W : Type} (scene : W → Nat → World D) (ideal : Access W)
+
+def truth (p : Sentence Lang) : Claim W :=
+  TDFOL.holds (base scene ideal) TDFOL.empty p
+
+theorem direct (h : query xs g = .follows) :
+    Entails (truth scene ideal (compiled xs)) (truth scene ideal (rule (project g))) :=
+  (exact_result.mp h).2 scene ideal
+
+theorem next (h : query xs g = .follows) :
+    Entails (truth scene ideal (.unary .next (compiled xs)))
+      (truth scene ideal (.unary .next (rule (project g)))) :=
+  fun w t => direct scene ideal h w (t+1)
+
+theorem always_after (h : query xs g = .follows) :
+    Entails (truth scene ideal (.unary .always (compiled xs)))
+      (truth scene ideal (.unary .always (rule (project g)))) :=
+  fun w _ p t e => direct scene ideal h w t (p t e)
+
+theorem through_event (h : query xs g = .follows) (endEvent : Claim W) :
+    Entails (untilAt (truth scene ideal (compiled xs)) endEvent)
+      (untilAt (truth scene ideal (rule (project g))) endEvent) := by
+  rintro w t ⟨u,le,stop,prior⟩
+  exact ⟨u,le,stop,fun v i j => direct scene ideal h w v (prior v i j)⟩
+
+theorem permission (h : query xs g = .follows) :
+    Entails (truth scene ideal (.unary .permissible (compiled xs)))
+      (truth scene ideal (.unary .permissible (rule (project g)))) := by
+  rintro w t ⟨v,a,p⟩
+  exact ⟨v,a,direct scene ideal h v t p⟩
+
+theorem prohibition (h : query xs g = .follows) :
+    Entails (truth scene ideal (.unary .forbidden (rule (project g))))
+      (truth scene ideal (.unary .forbidden (compiled xs))) :=
+  fun _ t p v e a => p v e (direct scene ideal h v t a)
+
+theorem future_duty (h : query xs g = .follows) :
+    Entails (truth scene ideal (.unary .obligatory (.unary .always (compiled xs))))
+      (truth scene ideal (.unary .obligatory (.unary .always (rule (project g))))) :=
+  fun _ t h' v e => always_after scene ideal h v t (h' v e)
+
+theorem attitude {Agent : Type} (m : DCEC.Mind W Agent) (op : DCEC.Cognitive) (agent : Agent)
+    (h : query xs g = .follows) :
+    Entails (DCEC.attitude m op agent (truth scene ideal (compiled xs)))
+      (DCEC.attitude m op agent (truth scene ideal (rule (project g)))) :=
+  fun _ t p v e => direct scene ideal h v t (p v e)
+
+theorem event_guard (d : DCEC.Scenario Lang W) (e : d.base.domain .event)
+    (h : query xs g = .follows) :
+    Entails (conj (d.history.happens e) (truth scene ideal (compiled xs)))
+      (conj (d.history.happens e) (truth scene ideal (rule (project g)))) :=
+  fun w t p => ⟨p.1,direct scene ideal h w t p.2⟩
+
+end IPFSLogic.USCode.DefinitionContexts
+
+#print axioms IPFSLogic.USCode.DefinitionContexts.consequence
+#print axioms IPFSLogic.USCode.DefinitionContexts.exact_result
+#print axioms IPFSLogic.USCode.DefinitionContexts.direct
+#print axioms IPFSLogic.USCode.DefinitionContexts.next
+#print axioms IPFSLogic.USCode.DefinitionContexts.always_after
+#print axioms IPFSLogic.USCode.DefinitionContexts.through_event
+#print axioms IPFSLogic.USCode.DefinitionContexts.permission
+#print axioms IPFSLogic.USCode.DefinitionContexts.prohibition
+#print axioms IPFSLogic.USCode.DefinitionContexts.future_duty
+#print axioms IPFSLogic.USCode.DefinitionContexts.attitude
+#print axioms IPFSLogic.USCode.DefinitionContexts.event_guard
+
+/- Neither definition fits both objects. Moving the disjunction under the
+   universal quantifier would let the model switch definitions per object. -/
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 32000
+namespace IPFSLogic.Tests.DefinitionWholeChoice
+open USCode USCode.Surface
+open USCode.DefinitionMention (Offer)
+open USCode.DefinitionBook (Goal)
+open USCode.DefinitionBody (World member)
+open USCode.DefinitionAssertion (project obeys)
+open USCode.DefinitionUnion (compiled holds sentence)
+open USCode.DefinitionUnionTransport (send)
+open Fragments (accepts)
+
+def a : Offer :=
+  ⟨⟨⟨"test","private",0,12⟩,0⟩,.simple ⟨0,.period,false,.equivalent (w "x") (.literal (w "y"))⟩⟩
+def b : Offer :=
+  ⟨⟨⟨"test","private",20,32⟩,0⟩,.simple ⟨0,.period,false,.equivalent (w "x") (.literal (w "z"))⟩⟩
+def body (key : Text) (d : Bool) : Prop :=
+  if key = w "x" then True else if key = w "y" then d = true else d = false
+def scene (_ : Unit) (_ : Nat) : World Bool :=
+  ⟨⟨true,body,fun _ _ _ => False⟩,⟨false,fun _ _ => False,fun _ _ _ => False⟩⟩
+def access : Access Unit := fun _ _ _ => True
+def fits (x : Offer) (d : Bool) := obeys (member (scene () 0) d) (project x.reading)
+
+theorem first : fits a true := by
+  change True ↔ Datalog.All (member (scene () 0) true) [.localTerm (w "y")]
+  exact ⟨fun _ => (USCode.DefinitionBody.one _ _).mpr rfl,fun _ => True.intro⟩
+theorem second : fits b false := by
+  change True ↔ Datalog.All (member (scene () 0) false) [.localTerm (w "z")]
+  exact ⟨fun _ => (USCode.DefinitionBody.one _ _).mpr rfl,fun _ => True.intro⟩
+theorem pointwise : ∀ d, fits a d ∨ fits b d := by
+  intro d
+  cases d with
+  | false => exact .inr second
+  | true => exact .inl first
+theorem not_first : ¬fits a false := by
+  intro fit
+  have bad : false = true := fit.mp True.intro _ (.head _)
+  cases bad
+theorem not_second : ¬fits b true := by
+  intro fit
+  have bad : true = false := fit.mp True.intro _ (.head _)
+  cases bad
+theorem separated : DefinitionCover.reduce [a,b] = [a,b] := by decide
+theorem whole : ¬holds scene access () 0 (compiled [a,b]) := by
+  unfold compiled
+  rw [separated]
+  intro h
+  cases h with
+  | inl p => exact not_first ((USCode.DefinitionUnion.translate scene access () 0 _).mp p false)
+  | inr p =>
+    cases p with
+    | inl q => exact not_second ((USCode.DefinitionUnion.translate scene access () 0 _).mp q true)
+    | inr q =>
+      obtain ⟨_,bad⟩ := q
+      exact bad rfl
+theorem empty : ¬ holds scene access () 0 (compiled []) := by
+  rintro ⟨_,h⟩
+  exact h rfl
+theorem broad (f : Fragments.Family) : DCEC.project (send f [a,b]).term = some (compiled [a,b]) :=
+  DefinitionUnionTransport.back f _
+theorem with_time :
+    accepts .fol (.unary .always (send .tdfol [a,b]).term) = false := by decide
+theorem with_duty :
+    accepts .cec (.unary .obligatory (send .tdfol [a,b]).term) = false := by decide
+theorem event_neutral :
+    accepts .cec (.unary .always (send .tdfol [a,b]).term) = true := by decide
+theorem duty_temporal :
+    accepts .tdfol (.unary .obligatory (.unary .always (send .tdfol [a,b]).term)) = true := by decide
+
+end IPFSLogic.Tests.DefinitionWholeChoice
+
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.first
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.second
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.pointwise
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.not_first
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.not_second
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.separated
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.whole
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.empty
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.broad
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.with_time
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.with_duty
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.event_neutral
+#print axioms IPFSLogic.Tests.DefinitionWholeChoice.duty_temporal
+
+/- Two kinds of repetition may be removed independently. Proof checks
+   can share a representative and a disjunction can omit a stronger
+   branch. Every original address, term, prose field and reconstruction
+   stays mandatory. Prices compare presentations of one fixed task. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionPresentation
+open DefinitionMention (Offer)
+open DefinitionReference (Site)
+open DefinitionBook (Goal)
+open DefinitionCover (Includes searches found reduce covers from_input)
+open DefinitionTicket (Line reference loss)
+open DefinitionUnion (sentence holds)
+open Reward (Cost Fraction compact)
+
+structure Display where
+  site : Site
+  roster : List Offer
+  ledger : List Line
+  proofs : List Offer
+  clauses : List Offer
+  deriving Repr, DecidableEq
+
+def supports (ys : List Offer) : List Offer → Bool
+  | [] => true
+  | x :: xs => searches x ys && supports ys xs
+
+def sound (xs ys : List Offer) : Bool := Datalog.ready xs ys && supports ys xs
+
+def valid (s : Site) (xs : List Offer) (d : Display) : Prop :=
+  xs ≠ [] ∧ d.site = s ∧ d.roster = xs ∧ loss (xs.map Offer.reading) d.ledger = 0 ∧
+    sound xs d.proofs = true ∧ sound xs d.clauses = true
+
+instance check (s : Site) (xs : List Offer) (d : Display) : Decidable (valid s xs d) := by
+  unfold valid
+  infer_instance
+
+def tokens : List Offer → Nat
+  | [] => 0
+  | x :: xs => tokens xs + 1 + (DefinitionWire.encode x.reading).length
+
+def size (d : Display) : Cost := ⟨d.proofs.length+1,tokens d.clauses+1⟩
+
+/- The denominator uses a certified floor. The proof cost counts reusable
+   branch references. The clause cost counts one tag per disjunct plus
+   every byte of its wire term. Both have a fixed one-token header. -/
+def floorCost (xs : List Offer) : Cost :=
+  ⟨(reduce xs).length+1,(reduce xs).length+1⟩
+
+def score (s : Site) (xs : List Offer) (d : Display) : Option Fraction :=
+  if valid s xs d then some (compact (floorCost xs) (size d)) else none
+
+def render (xs : List Offer) (keep : Bool) := if keep then reduce xs else xs
+
+def answer (s : Site) (xs : List Offer) (proof clause : Bool) : Display :=
+  ⟨s,xs,(xs.map Offer.reading).map reference,render xs proof,render xs clause⟩
+
+variable {s : Site} {xs ys : List Offer} {d e : Display} {a b : Fraction}
+
+theorem checked : supports ys xs = true ↔ Includes xs ys := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro _ _ m; cases m
+    · intro _; rfl
+  | cons x rest ih =>
+    rw [supports]
+    refine (DefaultQuery.both _ _).trans ?_
+    constructor
+    · intro h z m
+      cases m with
+      | head => exact found.mp h.1
+      | tail _ i => exact ih.mp h.2 _ i
+    · exact fun h => ⟨found.mpr (h x (.head _)),ih.mpr (fun y i => h y (.tail _ i))⟩
+
+theorem certified : sound xs ys = true ↔ DefinitionCover.Subset ys xs ∧ Includes xs ys :=
+  (DefaultQuery.both _ _).trans ⟨fun h => ⟨Datalog.premises h.1,checked.mp h.2⟩,
+    fun h => ⟨Datalog.ready_of_all h.1,checked.mpr h.2⟩⟩
+
+theorem choice (xs : List Offer) (keep : Bool) : sound xs (render xs keep) = true := by
+  apply certified.mpr
+  cases keep with
+  | false => exact ⟨fun _ m => m,DefinitionCover.weaken (fun _ m => m)⟩
+  | true => exact ⟨from_input,covers xs⟩
+
+theorem minimum (ok : sound xs ys = true) : (reduce xs).length ≤ ys.length :=
+  DefinitionMinimum.optimal (certified.mp ok).2 (certified.mp ok).1
+
+theorem tally (xs : List Offer) : xs.length ≤ tokens xs := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x rest ih =>
+    rw [tokens]
+    exact Nat.le_trans (Nat.succ_le_succ ih) (Nat.le_add_right _ _)
+
+theorem offered (s : Site) (h : xs ≠ []) (proof clause : Bool) :
+    score s xs (answer s xs proof clause) =
+      some (compact (floorCost xs) (size (answer s xs proof clause))) := by
+  have ok : valid s xs (answer s xs proof clause) :=
+    ⟨h,rfl,rfl,DefinitionTicket.exact_ledger.mpr rfl,choice xs proof,choice xs clause⟩
+  exact ite_eq_left ok
+
+theorem paid (h : score s xs d = some a) :
+    valid s xs d ∧ a = compact (floorCost xs) (size d) := by
+  unfold score at h
+  split at h
+  · rename_i ok
+    cases h
+    exact ⟨ok,rfl⟩
+  · cases h
+
+theorem exact_source (h : score s xs d = some a) :
+    xs ≠ [] ∧ d.site = s ∧ d.roster = xs ∧ d.ledger = (xs.map Offer.reading).map reference := by
+  obtain ⟨⟨p,q,r,z,_⟩,_⟩ := paid h
+  exact ⟨p,q,r,DefinitionTicket.exact_ledger.mp z⟩
+
+theorem proof_replay (h : score s xs d = some a) (g : Goal) :
+    DefinitionCommon.consequences d.proofs g ↔ DefinitionCommon.consequences xs g := by
+  obtain ⟨sub,all⟩ := certified.mp (paid h).1.2.2.2.2.1
+  exact ⟨DefinitionCommon.decrease all,DefinitionCommon.decrease (DefinitionCover.weaken sub)⟩
+
+theorem clause_replay (h : score s xs d = some a) {D W : Type}
+    (sc : W → Nat → DefinitionBody.World D) (ideal : Access W) (w : W) (t : Nat) :
+    holds sc ideal w t (sentence d.clauses) ↔ holds sc ideal w t (sentence xs) := by
+  let f : DefinitionCommon.Assignment := fun _ => .tdfol
+  obtain ⟨sub,all⟩ := certified.mp (paid h).1.2.2.2.2.2
+  refine (DefinitionUnion.choice sc ideal w t _ f).trans
+    (Iff.trans ?_ (DefinitionUnion.choice sc ideal w t _ f).symm)
+  exact ⟨DefinitionCommon.lift (DefinitionCover.weaken sub) sc ideal w t f f,
+    DefinitionCommon.lift all sc ideal w t f f⟩
+
+theorem floor_positive (xs : List Offer) : (floorCost xs).positive :=
+  ⟨Nat.zero_lt_succ _,Nat.zero_lt_succ _⟩
+
+theorem bounded (h : score s xs d = some a) :
+    0 < a.numerator ∧ a.numerator ≤ a.denominator := by
+  obtain ⟨⟨_,_,_,_,p,c⟩,eq⟩ := paid h
+  rw [eq]
+  exact Reward.unit_bound (floor_positive xs)
+    ⟨Nat.succ_le_succ (minimum p),Nat.succ_le_succ (Nat.le_trans (minimum c) (tally _))⟩
+
+theorem proof_cost (h : score s xs d = some a) (j : score s xs e = some b)
+    (x : (size d).proof < (size e).proof) (y : (size d).clause ≤ (size e).clause) :
+    a.numerator = b.numerator ∧ a.denominator < b.denominator := by
+  rw [(paid h).2,(paid j).2]
+  exact Reward.longer_proof (floor_positive xs) x y
+
+theorem clause_cost (h : score s xs d = some a) (j : score s xs e = some b)
+    (x : (size d).proof ≤ (size e).proof) (y : (size d).clause < (size e).clause) :
+    a.numerator = b.numerator ∧ a.denominator < b.denominator := by
+  rw [(paid h).2,(paid j).2]
+  exact Reward.longer_clause (floor_positive xs) x y
+
+end IPFSLogic.USCode.DefinitionPresentation
+
+#print axioms IPFSLogic.USCode.DefinitionPresentation.checked
+#print axioms IPFSLogic.USCode.DefinitionPresentation.certified
+#print axioms IPFSLogic.USCode.DefinitionPresentation.choice
+#print axioms IPFSLogic.USCode.DefinitionPresentation.minimum
+#print axioms IPFSLogic.USCode.DefinitionPresentation.tally
+#print axioms IPFSLogic.USCode.DefinitionPresentation.offered
+#print axioms IPFSLogic.USCode.DefinitionPresentation.paid
+#print axioms IPFSLogic.USCode.DefinitionPresentation.exact_source
+#print axioms IPFSLogic.USCode.DefinitionPresentation.proof_replay
+#print axioms IPFSLogic.USCode.DefinitionPresentation.clause_replay
+#print axioms IPFSLogic.USCode.DefinitionPresentation.floor_positive
+#print axioms IPFSLogic.USCode.DefinitionPresentation.bounded
+#print axioms IPFSLogic.USCode.DefinitionPresentation.proof_cost
+#print axioms IPFSLogic.USCode.DefinitionPresentation.clause_cost
