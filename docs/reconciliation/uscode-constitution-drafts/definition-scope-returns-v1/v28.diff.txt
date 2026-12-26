@@ -1,0 +1,9 @@
+--- DefinitionScopeReturn.lean.DATA
++++ DefinitionScopeReturn.lean
+@@ -58,5 +58,5 @@
+     cases e : program z x with
+     | none => rw [missing e] at h; cases h
+-    | some doc => exact ⟨⟨doc,e⟩,(exact_price e).symm.trans h⟩
++    | some doc => exact ⟨⟨doc,rfl⟩,(exact_price e).symm.trans h⟩
+   · rintro ⟨⟨doc,e⟩,k⟩
+     exact (exact_price e).trans k
