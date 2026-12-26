@@ -2,6 +2,12 @@
 
 Start from a trusted Git checkout of this repository. The Python 3 commands below use the standard library on Linux. They need neither a running scheduler nor credentials. Use a private destination on a persistent disk so another agent cannot change its directories during a download.
 
+To recover the related U.S. Code and Constitution studies together, see [Verify the consolidated releases](autoformalization-bundle.md). This command previews the 14 selected releases and six pinned Lean source versions offline.
+
+```sh
+python3 -BIS scripts/autoformalization_bundle.py
+```
+
 ## Find an immutable release
 
 ```sh
@@ -12,6 +18,17 @@ python3 -BIS scripts/autoformalization_catalog.py list hub/model/
 The columns give the registry name, file count, byte count and Hugging Face link at the recorded commit. The catalog in `docs/autoformalization-hub.json` records public readbacks from `Publicus/autoformalization-artifacts` and `Publicus/legal-ir-autoencoder`. It omits credentials, local paths and releases without public byte verification. The JSON and its companion digest travel together. Your trusted checkout or a separately trusted digest provides the reference for verification.
 
 ## Current pinned recovery snapshot
+
+Snapshot `751c1ef9a7621a414b2abf5e495efb5147788ebda7157029831f6fc65390ff3f` contains **319 releases** across 216 datasets and 103 model archives. The 25,962 member records total 9,398,816,470 bytes across revisions. The catalog SHA-256 is `1f25e72e8761d0b663d4e72ed760fa2f646268bef0d01c131e6835850d06477b`.
+
+All 254 previous entries are unchanged. The additional 65 include the [definition references](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/442e05b8b5801d09fca12f41e95a5a3dbbd200e7/experiments/20261226-ipfs-uscode-definition-references-v1) and 64 previously published archives. Fresh anonymous readback verified every one of the 1,578 files in those 64 archives by size, SHA-256 and Git blob identity. The 453 files in the definition archive matched its separate public readback. Two independent empty stores each restored all 319 receipts, added zero on a second pass and reopened the exact receipt bytes. The scope is limited to the recorded public revisions. Private restore points and later releases are outside this snapshot.
+
+The two native Lean v13 caches have separate scopes. Use their full names with `fetch` to keep their source and evaluation boundaries intact.
+
+- [Kernel cache](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/0088eed2e0a67ccb23829b2ec4c75b68de3b6ac2/experiments/20261225-native-lean-v13-kernel-cache-49af6a4d-v1) has 12 files under `hub/dataset/archive-20261225-native-lean-v13-kernel-cache-49af6a4d-v1-0088eed2e0`.
+- [Translation cache](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/0ad05c868915b609acb798b620fc701b210b70c3/experiments/20261226-native-lean-v13-translation-cache-6dc3e832-v1) has 6 files under `hub/dataset/archive-20261226-native-lean-v13-translation-cache-6dc3e832-v1-0ad05c8689`.
+
+### Previous 254-release snapshot
 
 Registry snapshot `692c2f49805b3ad697dd0168be24f9d2f5c80af638058d472ceefbf4fae04443` contains **162 dataset releases and 92 model releases**. Its 23,931 member records total 9,061,314,704 bytes across immutable revisions. Repeated paths across releases are not unique corpus or proof counts. The catalog SHA-256 is `3218426fa94c4b96003e7c5499452c6d0958387c1d3a8f6297ab98df0f6fec1f`.
 

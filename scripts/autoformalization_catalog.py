@@ -293,72 +293,108 @@ def _existing(path, expected):
         _transfer(existing, expected)
 
 
+def _save(stream, path, expected):
+    """Install one independently verified copy without replacing an existing file."""
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        tmp = Path(f.name)
+        try:
+            _transfer(stream, expected, f)
+            f.flush()
+            os.fsync(f.fileno())
+            try:
+                os.link(tmp, path)
+            except FileExistsError:
+                pass
+            fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        finally:
+            tmp.unlink(missing_ok=True)
+    _existing(path, expected)
+
+
 def _get(opener, link, path, expected):
     # No shell, account token, cookies, proxy, model loading or code execution.
     for attempt in range(3):
         try:
-            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
-                tmp = Path(f.name)
-                try:
-                    with opener.open(link, timeout=40) as response:
-                        av.require(response.status == 200, "download not available")
-                        _transfer(response, expected, f)
-                    f.flush()
-                    os.fsync(f.fileno())
-                    try:
-                        os.link(tmp, path)
-                    except FileExistsError:
-                        pass
-                    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
-                    try:
-                        os.fsync(fd)
-                    finally:
-                        os.close(fd)
-                finally:
-                    tmp.unlink(missing_ok=True)
-            break
+            with opener.open(link, timeout=40) as response:
+                av.require(response.status == 200, "download not available")
+                _save(response, path, expected)
+            return
         except (URLError, HTTPException, TimeoutError, ConnectionError):
             if attempt == 2:
                 raise ValueError("download failed for " + expected["path"]) from None
             time.sleep(attempt + 1)
-    _existing(path, expected)
 
 
-def fetch(catalog, name, directory, *, verify_only=False):
-    entry = catalog["releases"][name]
-    receipt = _receipt(name, entry)
+def fetch_many(catalog, names, directory, *, verify_only=False):
+    """Share verified transfers across immutable revisions, keeping separate files."""
+    names = list(names)
+    av.require(names and len(set(names)) == len(names), "select distinct releases")
+    selected = {name: catalog["releases"][name] for name in names}
+    _check(dict(catalog, releases=selected))
     base = Path(directory).expanduser().absolute()
     av.require(base.resolve() == base, "redirected recovery directory")
-    root = base / entry["repo_type"] / entry["repo_id"] / entry["revision"]
-    acquire = (
-        "https://huggingface.co/"
-        + TOP[entry["repo_type"]]
-        + entry["repo_id"]
-        + "/resolve/"
-        + entry["revision"]
-        + "/"
-    )
+    reports, verified, pending = {}, {}, {}
+    # Check every existing member first. A partial recovery can supply bytes for
+    # an earlier revision, and corrupt destinations fail before network access.
+    for name, entry in selected.items():
+        receipt = _receipt(name, entry)
+        root = base / entry["repo_type"] / entry["repo_id"] / entry["revision"]
+        reports[name] = dict(
+            name=name,
+            directory=str(root / entry["prefix"]),
+            revision=entry["revision"],
+            files=len(receipt["files"]),
+            bytes=receipt["verified_bytes"],
+            downloaded=0,
+            downloaded_bytes=0,
+            copied=0,
+            copied_bytes=0,
+        )
+        for member in receipt["files"]:
+            path = root / member["path"]
+            av.require(path.resolve() == path, "redirected recovery destination")
+            key = member["bytes"], member["sha256"], member["git_blob_sha1"]
+            if path.exists() or verify_only:
+                _existing(path, member)
+                verified.setdefault(key, path)
+            else:
+                pending.setdefault(path, (name, key, member))
+
     opener = None
-    saved = 0
-    for member in receipt["files"]:
-        path = root / member["path"]
+    for path, (name, key, member) in pending.items():
         av.require(path.resolve() == path, "redirected recovery destination")
-        if path.exists() or verify_only:
+        if path.exists():
             _existing(path, member)
+            verified.setdefault(key, path)
+            continue
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if key in verified:
+            source = verified[key]
+            av.require(source.resolve(strict=True) == source and source.is_file(), "copy changed")
+            with source.open("rb") as stream:
+                _save(stream, path, member)
+            action = "copied"
         else:
             if opener is None:
                 opener = build_opener(ProxyHandler({}), _Redirect())
-            path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-            _get(opener, acquire + member["path"], path, member)
-            saved += 1
-    return dict(
-        name=name,
-        directory=str(root / entry["prefix"]),
-        revision=entry["revision"],
-        files=len(receipt["files"]),
-        bytes=receipt["verified_bytes"],
-        downloaded=saved,
-    )
+            entry = selected[name]
+            repo = TOP[entry["repo_type"]] + entry["repo_id"]
+            url = f"https://huggingface.co/{repo}/resolve/{entry['revision']}/{member['path']}"
+            _get(opener, url, path, member)
+            verified[key] = path
+            action = "downloaded"
+        reports[name][action] += 1
+        reports[name][action + "_bytes"] += member["bytes"]
+    return reports
+
+
+def fetch(catalog, name, directory, *, verify_only=False):
+    report = fetch_many(catalog, [name], directory, verify_only=verify_only)[name]
+    return {k: report[k] for k in ("name", "directory", "revision", "files", "bytes", "downloaded")}
 
 
 def main(argv=None):

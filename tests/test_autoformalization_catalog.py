@@ -325,6 +325,74 @@ class CatalogTests(unittest.TestCase):
                 cat.fetch(q, self.key, out)
             self.assertEqual(p.read_bytes(), b"other")
 
+    def two_releases(self):
+        other = "hub/dataset/continued"
+        self.record(
+            self.store,
+            other,
+            revision="b",
+            members=[
+                ("experiments/v2/shared.lean", b"sample"),
+                ("experiments/v2/checked.lean", b"second"),
+            ],
+        )
+        return cat.build(self.store, [self.hub]), [self.key, other]
+
+    def test_shared_transfer_preserves_both_revisions_and_independent_copies(self):
+        table, names = self.two_releases()
+        out = self.root / "out"
+        with patch.object(cat, "build_opener") as fake:
+            fake.return_value.open.side_effect = [Response(b"sample"), Response(b"second")]
+            a, b = cat.fetch_many(table, names, out).values()
+            self.assertEqual(fake.return_value.open.call_count, 2)
+        self.assertEqual((a["downloaded"], b["downloaded"], b["copied"]), (1, 1, 1))
+        self.assertEqual((b["downloaded_bytes"], b["copied_bytes"]), (6, 6))
+        first = Path(a["directory"]) / "checked.lean"
+        shared = Path(b["directory"]) / "shared.lean"
+        self.assertFalse(first.samefile(shared))
+        self.assertEqual(first.read_bytes(), shared.read_bytes())
+        self.assertEqual((Path(b["directory"]) / "checked.lean").read_bytes(), b"second")
+        with patch.object(cat, "build_opener", side_effect=AssertionError):
+            verified = cat.fetch_many(table, names, out, verify_only=True)
+            self.assertTrue(all(not r["copied"] and not r["downloaded"] for r in verified.values()))
+            first.unlink()
+            with self.assertRaises(ValueError):
+                cat.fetch_many(table, names, out, verify_only=True)
+            self.assertFalse(first.exists())
+            resumed = cat.fetch_many(table, names, out)
+            self.assertEqual(resumed[self.key]["copied"], 1)
+            first.write_bytes(b"broken")
+            self.assertEqual(shared.read_bytes(), b"sample")
+            with self.assertRaises(ValueError):
+                cat.fetch_many(table, names, out)
+            self.assertEqual(first.read_bytes(), b"broken")
+
+    def test_group_rejects_duplicates_conflicts_and_changed_source_before_copy(self):
+        table, names = self.two_releases()
+        out = self.root / "out"
+        with patch.object(cat, "build_opener", side_effect=AssertionError):
+            for bad in ([], names * 2):
+                with self.assertRaises(ValueError):
+                    cat.fetch_many(table, bad, out)
+            wrong = copy.deepcopy(table)
+            wrong["releases"][names[-1]]["files"][0][3] = "0" * 40
+            with self.assertRaises(ValueError):
+                cat.fetch_many(wrong, names, out)
+            self.assertFalse(out.exists())
+        with patch.object(cat, "build_opener") as fake:
+            fake.return_value.open.return_value = Response(b"sample")
+            report = cat.fetch(table, self.key, out)
+        first = Path(report["directory"]) / "checked.lean"
+        original = cat._save
+
+        def changing(stream, path, expected):
+            first.write_bytes(b"broken")
+            original(stream, path, expected)
+
+        with patch.object(cat, "_save", changing), self.assertRaises(ValueError):
+            cat.fetch_many(table, names, out)
+        self.assertEqual([f for f in out.rglob("*") if f.is_file()], [first])
+
     def test_transient_downloads_are_bounded_and_partial_http_refused(self):
         out = self.root / "cache"
         with patch.object(cat, "build_opener") as fake, patch.object(cat.time, "sleep"):
