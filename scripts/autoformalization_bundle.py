@@ -121,12 +121,12 @@ def _inventory(root, members, *, partial=False):
     require(partial or found == set(members), "incomplete release directory")
 
 
-def _payloads(data, role, pin):
+def _payloads(data, role, pin, *, schema=None, packed=()):
     """Compare each stored and expanded member with the archived inner index."""
     meta = data.document(role, "index.json")
     members = data.members[role]
     require(
-        members["index.json"][1] == pin["index"] and meta["schema"] == SCHEMAS[role],
+        members["index.json"][1] == pin["index"] and meta["schema"] == (schema or SCHEMAS[role]),
         f"wrong index for {role}",
     )
     files = meta["files"]
@@ -135,15 +135,19 @@ def _payloads(data, role, pin):
         and set(members) == set(files) | {"index.json", "USAGE.md"},
         f"inner inventory differs for {role}",
     )
+    require(set(packed) <= files.keys(), "missing precompressed member")
     for path, desc in {**files, "USAGE.md": meta["documentation"]}.items():
         body = data.read(role, path)
         size, sha256 = members[path]
+        # Early indexes describe a few already compressed input streams. Their
+        # inner identity is the verified stored stream, even after bounded expansion.
+        packed_input = path in packed
         same(
             desc,
             dict(
                 path=path,
-                bytes=len(body),
-                sha256=av.sha(body),
+                bytes=size if packed_input else len(body),
+                sha256=sha256 if packed_input else av.sha(body),
                 stored_bytes=size,
                 stored_sha256=sha256,
             ),
@@ -1070,21 +1074,17 @@ def check(selection, roles, data, manifest):
     )
 
 
-def recover(selection, table, directory=None, *, download=False, lean_source=None):
-    releases = table["releases"]
-    roles = resolve(selection, releases)
-    sources = av.parse(SOURCES.read_bytes())
-    inventories = _source_sets(sources, roles, releases)
+def _report(schema, selection, table, roles):
     names = [pin["name"] for pin in roles.values()]
+    releases = table["releases"]
     unique = {tuple(f[1:]) for name in names for f in releases[name]["files"]}
-    result = dict(
-        schema="autoformalization-bundle-report/v1",
+    return dict(
+        schema=schema,
         snapshot=table["snapshot"],
         selection=av.sha(av.encode(selection)),
         source=selection["source"],
         manifest=selection["manifest"],
         roles=roles,
-        source_releases=sources["libraries"],
         files=sum(pin["files"] for pin in roles.values()),
         bytes=sum(pin["bytes"] for pin in roles.values()),
         distinct_files=len(unique),
@@ -1100,12 +1100,11 @@ def recover(selection, table, directory=None, *, download=False, lean_source=Non
         formalized=False,
         full_profile_parity=False,
     )
-    require(directory is not None or not download, "explicit directory required to fetch")
-    if lean_source is not None:
-        version, count = check_checkout(lean_source, inventories, sources["paragraphs_sha256"])
-        result.update(checkout_version=f"0.{version}.0", checkout_files_checked=count)
-    if directory is None:
-        return result
+
+
+def _open(table, roles, directory, download):
+    releases = table["releases"]
+    names = [pin["name"] for pin in roles.values()]
     root = Path(directory).expanduser().absolute()
     for name in names:
         e = releases[name]
@@ -1113,11 +1112,28 @@ def recover(selection, table, directory=None, *, download=False, lean_source=Non
         _inventory(folder, {f[0] for f in e["files"]}, partial=download)
     transfers = catalog.fetch_many(table, names, root, verify_only=not download)
     folders = {k: Path(transfers[r["name"]]["directory"]) for k, r in roles.items()}
-    checks = check(selection, roles, cohort.Contents(releases, roles, folders), sources)
     totals = {
         k: sum(r[k] for r in transfers.values())
         for k in ("downloaded", "downloaded_bytes", "copied", "copied_bytes")
     }
+    return cohort.Contents(releases, roles, folders), totals
+
+
+def recover(selection, table, directory=None, *, download=False, lean_source=None):
+    releases = table["releases"]
+    roles = resolve(selection, releases)
+    sources = av.parse(SOURCES.read_bytes())
+    inventories = _source_sets(sources, roles, releases)
+    result = _report("autoformalization-bundle-report/v1", selection, table, roles)
+    result["source_releases"] = sources["libraries"]
+    require(directory is not None or not download, "explicit directory required to fetch")
+    if lean_source is not None:
+        version, count = check_checkout(lean_source, inventories, sources["paragraphs_sha256"])
+        result.update(checkout_version=f"0.{version}.0", checkout_files_checked=count)
+    if directory is None:
+        return result
+    data, totals = _open(table, roles, directory, download)
+    checks = check(selection, roles, data, sources)
     return dict(result, files_checked=True, checks=checks, transfers=totals)
 
 

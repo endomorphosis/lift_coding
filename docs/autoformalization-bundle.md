@@ -47,7 +47,7 @@ The [selection](autoformalization-bundle.json) pins each receipt, revision and a
 | Training integrity V20 and grammar V20–V22 | Panel hashes, train-only allocation, plans, programs, numeric receipts and all 81 weight files | Historical GPU studies |
 | Constitution proof paths, policy and readout | Paragraphs, proposed readings, shared components, nine signed panels, 10,948 certificate rows and 36 weight files | Previously inspected examples with synthetic cases |
 
-The GraphRAG edition is `justicedao/ipfs_uscode@91ca1838853ac82d7a12dd4ab47d9686f47667f9` at `us/pl/119/102`. The structural archives cover 62,931 physical records and 541,565 views. They record 33,678 candidate definition readings and 157,328 lexical links at 113,545 locations, including 26,590 with competing readings. The portable check reconciles archived addresses and totals. Recomputing the candidates from original view tapes is a separate source replay.
+The GraphRAG edition is `justicedao/ipfs_uscode@91ca1838853ac82d7a12dd4ab47d9686f47667f9` at `us/pl/119/102`. The structural archives cover 62,931 physical records and 541,565 views. They record 33,678 candidate definition readings and 157,328 lexical links at 113,545 locations, including 26,590 with competing readings. The bundle reconciles archived addresses and totals. [Replay the source and account for gaps](autoformalization-coverage.md) to reconstruct the original view tapes, definition candidates and lexical links from the wording archive. Both commands can share the same recovery directory.
 
 | Partition | Physical records | Views |
 | --- | ---: | ---: |
