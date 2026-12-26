@@ -1,0 +1,137 @@
+"""Recover original checkpoint bytes without importing a training package."""
+import argparse
+import collections
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import zipfile
+
+EXPECTED = "836cb0bae028d80cb9763120284326ca9f00c158e05880b32e9bd4f2eb3f031b"
+LIMIT = 6_000_000
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def fingerprint(value):
+    return digest(json.dumps(value, sort_keys=True, separators=(",", ":")).encode())
+
+
+def relative(path):
+    require(type(path) is str and 0 < len(path) <= 255 and
+            all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", part)
+                for part in path.split("/")), "invalid relative path")
+    return path
+
+
+def read(path, limit):
+    require(path.is_file() and path.resolve() == path, "unexpected file or link")
+    with path.open("rb") as handle:
+        data = handle.read(limit + 1)
+    require(0 < len(data) <= limit, "invalid member size")
+    return data
+
+
+def inspect_storage(body, row):
+    """Read ZIP storage as byte strings. Never deserialize data.pkl."""
+    tensors, metadata, prefixes = {}, {}, set()
+    with zipfile.ZipFile(io.BytesIO(body)) as archive:
+        names = archive.namelist()
+        require(len(set(names)) == len(names) == row["archive_entries"] <= 256, "archive count")
+        for entry in archive.infolist():
+            root, name = entry.filename.split("/", 1)
+            require(re.fullmatch("[A-Za-z0-9_-]+", root) and
+                    entry.compress_type == zipfile.ZIP_STORED and
+                    entry.file_size <= (1 << 20) and not entry.flag_bits & 1, "storage format")
+            prefixes.add(root)
+            data = archive.read(entry)
+            if re.fullmatch(r"data/[0-9]+", name):
+                tensors[int(name[5:])] = [len(data), digest(data)]
+            else:
+                require(name in {"data.pkl", ".format_version", ".storage_alignment", "byteorder",
+                                 "version", ".data/serialization_id"}, "unknown member")
+                metadata[name] = digest(data)
+    require(len(prefixes) == 1 and "data.pkl" in metadata, "storage metadata")
+    require(set(tensors) == set(range(row["tensor_blocks"])), "storage layout")
+    require(sum(t[0] for t in tensors.values()) == row["tensor_bytes"], "storage total")
+    require(fingerprint([tensors[i] for i in range(len(tensors))]) == row["tensor_blocks_sha256"]
+            and fingerprint(metadata) == row["opaque_metadata_sha256"], "storage identity")
+
+
+def verify(root, destination=None):
+    header = read(root / "states.json", 150000)
+    require(digest(header) == EXPECTED, "study map digest")
+    mapping = json.loads(header)
+    records, blobs, pairs = mapping["states"], mapping["blobs"], mapping["pairs"]
+    require(len(records) == 66 and len(blobs) == 64 and len(pairs) == 11, "roster")
+    require(mapping["historical_only"] is True and mapping["admission"] is False
+            and mapping["review_decisions"] == 0, "archive scope")
+    raw = {}
+    for key, spec in blobs.items():
+        require(re.fullmatch("[0-9a-f]{64}", key) and 0 < spec["bytes"] < LIMIT, "object id")
+        name = relative(spec["member"])
+        suffix = ".pt.DATA" if spec["category"] in ("learned_model", "learned_optimizer") else ".json"
+        require(name == "objects/" + key + suffix, "extension")
+        data = read(root / (name + ".gz"), LIMIT)
+        with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+            body = stream.read(spec["bytes"] + 1)
+        require(len(body) == spec["bytes"] and digest(body) == key, "state digest")
+        raw[key] = body
+    require(sum(map(len, raw.values())) == 46322666, "distinct size")
+    paths, matched = {}, set()
+    for name, record in records.items():
+        fact = record["facts"]
+        key = fact["sha256"]
+        require(record["reports"] and set(record["reports"]) <= set(mapping["reports"]), "study")
+        require(blobs[key]["category"] == fact["category"] and
+                blobs[key]["bytes"] == fact["bytes"], "state metadata")
+        original = relative(name)
+        if name.endswith(".pt"):
+            inspect_storage(raw[key], fact)
+        else:
+            require(name.endswith(".json") and type(json.loads(raw[key])) is dict, "JSON state")
+        matched.add(key)
+        paths[original] = raw[key]
+    require(set(raw) == matched, "unreferenced state")
+    selected = set()
+    for pair in pairs:
+        require(set(pair["links"]) == {"model_state", "optimizer_state"}, "state pair")
+        for role, name in pair["links"].items():
+            row = records[name]["facts"]
+            category = {"model_state": "learned_model", "optimizer_state": "learned_optimizer"}[role]
+            require(row["category"] == category and row["arm"] == pair["arm"] and
+                    row["steps"] == pair["steps"] and name not in selected, "pair identity")
+            selected.add(name)
+    require(selected == {name for name in paths if name.endswith(".pt")}, "unpaired state")
+    require(collections.Counter(b["category"] for b in blobs.values()) == mapping["categories"], "counts")
+    if destination is not None:
+        require(destination.parent.resolve(strict=True) == destination.parent, "destination parent")
+        destination.mkdir(mode=0o700)
+        for name, body in paths.items():
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            require(target.parent.resolve() == target.parent, "destination link")
+            with target.open("xb") as stream:
+                os.fchmod(stream.fileno(), 0o600)
+                stream.write(body)
+            require(read(target, LIMIT) == body, "restored file")
+    return dict(states=len(raw), original_paths=len(paths), unique_bytes=sum(map(len, raw.values())),
+                staged_pairs=len(pairs), manifest=EXPECTED, admission=False, tensors_loaded=False)
+
+
+if __name__ == "__main__":
+    arg = argparse.ArgumentParser(description=__doc__)
+    arg.add_argument("--restore", type=Path)
+    args = arg.parse_args()
+    print(json.dumps(verify(Path(__file__).resolve().parent,
+                            None if args.restore is None else args.restore.absolute()), sort_keys=True))

@@ -1,0 +1,2188 @@
+{
+ "admission": false,
+ "blobs": {
+  "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761": {
+   "bytes": 5886422,
+   "category": "grounded_span",
+   "member": "objects/0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761.json"
+  },
+  "071f27324921f7c9ee883b876d9c6ca7b8ae93d745e79371a37dd8ebc61cb90d": {
+   "bytes": 485980,
+   "category": "quoted",
+   "member": "objects/071f27324921f7c9ee883b876d9c6ca7b8ae93d745e79371a37dd8ebc61cb90d.json"
+  },
+  "0a51407aca0fd48e99f3272831e256012b3ab836f584954174cc0dc3e9e22192": {
+   "bytes": 1033661,
+   "category": "quoted",
+   "member": "objects/0a51407aca0fd48e99f3272831e256012b3ab836f584954174cc0dc3e9e22192.json"
+  },
+  "0c72d9bed46581cb4772ace269c1efaa61629a4bd085b37ecee83c3507784a6e": {
+   "bytes": 1945236,
+   "category": "span",
+   "member": "objects/0c72d9bed46581cb4772ace269c1efaa61629a4bd085b37ecee83c3507784a6e.json"
+  },
+  "0d8ce07d0c315e0f569716c8673265b2847bfb486794f20d2204ab2a5cdaf764": {
+   "bytes": 434413,
+   "category": "quoted",
+   "member": "objects/0d8ce07d0c315e0f569716c8673265b2847bfb486794f20d2204ab2a5cdaf764.json"
+  },
+  "0f282eb734502e18dcc5898df5110b6816b1e3d407f98cd6b952318f959b70c8": {
+   "bytes": 27126,
+   "category": "modality_heads",
+   "member": "objects/0f282eb734502e18dcc5898df5110b6816b1e3d407f98cd6b952318f959b70c8.json"
+  },
+  "1d3aaff9bc171cd47d62d34c1b1859e406b7ca206078ea05ac7d7d2091d55cbd": {
+   "bytes": 27088,
+   "category": "modality_heads",
+   "member": "objects/1d3aaff9bc171cd47d62d34c1b1859e406b7ca206078ea05ac7d7d2091d55cbd.json"
+  },
+  "1e0c0c9ea4ab6d6a1fd357f78d78de79c393f885df4802c07ec67366fe2e45b7": {
+   "bytes": 1178897,
+   "category": "span",
+   "member": "objects/1e0c0c9ea4ab6d6a1fd357f78d78de79c393f885df4802c07ec67366fe2e45b7.json"
+  },
+  "1ebab92e078f02625915acf163ca040b84cc8cb3d02655dbe4d6c7399ef60ced": {
+   "bytes": 7739,
+   "category": "residual_ranker",
+   "member": "objects/1ebab92e078f02625915acf163ca040b84cc8cb3d02655dbe4d6c7399ef60ced.json"
+  },
+  "21ee566e3901aaf7156779184be8147ad91ef3d7a0a828e3128d7bcac9d40a16": {
+   "bytes": 92144,
+   "category": "learned_model",
+   "member": "objects/21ee566e3901aaf7156779184be8147ad91ef3d7a0a828e3128d7bcac9d40a16.pt.DATA"
+  },
+  "2aa1919adc7810d3a1b24f399f8adba8f0a48b61d6b3bc76b75743904c3afe8d": {
+   "bytes": 4912,
+   "category": "residual_ranker",
+   "member": "objects/2aa1919adc7810d3a1b24f399f8adba8f0a48b61d6b3bc76b75743904c3afe8d.json"
+  },
+  "2b024f6e04779e04ef3ce0c3e2af958aa2cff073274266d554f4b9b96acc790c": {
+   "bytes": 190599,
+   "category": "learned_optimizer",
+   "member": "objects/2b024f6e04779e04ef3ce0c3e2af958aa2cff073274266d554f4b9b96acc790c.pt.DATA"
+  },
+  "2e2f80075f8cd3f23ec65d83061396d8f8d3206391f5f51ed18b44f5b7e7064b": {
+   "bytes": 1176733,
+   "category": "span",
+   "member": "objects/2e2f80075f8cd3f23ec65d83061396d8f8d3206391f5f51ed18b44f5b7e7064b.json"
+  },
+  "2ffdf6db515b1d456481cf12f15c0c7f0338e8ecdcd6c47f52d36214a0498a66": {
+   "bytes": 3894135,
+   "category": "natural_span",
+   "member": "objects/2ffdf6db515b1d456481cf12f15c0c7f0338e8ecdcd6c47f52d36214a0498a66.json"
+  },
+  "3683593d15745b14bdae83f4b29a28ed3d33b94c6b04fb124e7e98dea039c3a0": {
+   "bytes": 190599,
+   "category": "learned_optimizer",
+   "member": "objects/3683593d15745b14bdae83f4b29a28ed3d33b94c6b04fb124e7e98dea039c3a0.pt.DATA"
+  },
+  "3d820a7a0b0e36665f4eb975e28567df74d624a16d3c1b68621039133d77f410": {
+   "bytes": 1945103,
+   "category": "span",
+   "member": "objects/3d820a7a0b0e36665f4eb975e28567df74d624a16d3c1b68621039133d77f410.json"
+  },
+  "42767d8e58c260bda7ffc8f4e0b26aae7965b598dfaef02362c1440410cf3f4c": {
+   "bytes": 4812,
+   "category": "residual_ranker",
+   "member": "objects/42767d8e58c260bda7ffc8f4e0b26aae7965b598dfaef02362c1440410cf3f4c.json"
+  },
+  "4339ec517556a36cb5cf96789b1cc2af1d765b1df23377cb3e1ac39ac0b30f74": {
+   "bytes": 434484,
+   "category": "quoted",
+   "member": "objects/4339ec517556a36cb5cf96789b1cc2af1d765b1df23377cb3e1ac39ac0b30f74.json"
+  },
+  "45100ad6abd0ce03462fb478db6e2216a23d4da7a6313f676bd8c4a51994789d": {
+   "bytes": 1176854,
+   "category": "span",
+   "member": "objects/45100ad6abd0ce03462fb478db6e2216a23d4da7a6313f676bd8c4a51994789d.json"
+  },
+  "49c61741aff68cf1437d3f440d9d6906fefdbccb2b0ef5230f94a5f519bb55cb": {
+   "bytes": 27101,
+   "category": "modality_heads",
+   "member": "objects/49c61741aff68cf1437d3f440d9d6906fefdbccb2b0ef5230f94a5f519bb55cb.json"
+  },
+  "4c9ec69a5b242f12fdb5dad82d89f98cc671fce149a7434798f8456a0f270bcc": {
+   "bytes": 4807,
+   "category": "residual_ranker",
+   "member": "objects/4c9ec69a5b242f12fdb5dad82d89f98cc671fce149a7434798f8456a0f270bcc.json"
+  },
+  "52f631a0836a30ed96d4fd768b5cbaae557949bb3c77ca6e5bb732a813977f8d": {
+   "bytes": 509381,
+   "category": "quoted",
+   "member": "objects/52f631a0836a30ed96d4fd768b5cbaae557949bb3c77ca6e5bb732a813977f8d.json"
+  },
+  "53e80a07f770da0d9c5c807a533b83dab7c1b07ddcd07dc41b3eec798f8e961c": {
+   "bytes": 183984,
+   "category": "learned_model",
+   "member": "objects/53e80a07f770da0d9c5c807a533b83dab7c1b07ddcd07dc41b3eec798f8e961c.pt.DATA"
+  },
+  "540ccbf47b51a8b5a610fcc2701840014b2fb2bba0e3ea12e126c82e193b71b7": {
+   "bytes": 49978,
+   "category": "modality_heads",
+   "member": "objects/540ccbf47b51a8b5a610fcc2701840014b2fb2bba0e3ea12e126c82e193b71b7.json"
+  },
+  "5d6923b9db3153a431d3650f11ebe0a38e7eddace4d8972f96e901f1159ee480": {
+   "bytes": 1176950,
+   "category": "span",
+   "member": "objects/5d6923b9db3153a431d3650f11ebe0a38e7eddace4d8972f96e901f1159ee480.json"
+  },
+  "6018a16f3d5b96ebedca7701e2588dc1eac5ff20e76c31ac2432b50881d374b9": {
+   "bytes": 7736,
+   "category": "residual_ranker",
+   "member": "objects/6018a16f3d5b96ebedca7701e2588dc1eac5ff20e76c31ac2432b50881d374b9.json"
+  },
+  "60637f023eb3ad66aec0a921b720ce343fff4d9d6288a3df89b9722618fe46fc": {
+   "bytes": 374791,
+   "category": "learned_optimizer",
+   "member": "objects/60637f023eb3ad66aec0a921b720ce343fff4d9d6288a3df89b9722618fe46fc.pt.DATA"
+  },
+  "60d7b9fe10f76439bf59fa493c0ef616116f7cb2df4b0a733845fce3983decf7": {
+   "bytes": 27135,
+   "category": "modality_heads",
+   "member": "objects/60d7b9fe10f76439bf59fa493c0ef616116f7cb2df4b0a733845fce3983decf7.json"
+  },
+  "631a86955abf6680d9aa1f836131af69adb27c7bce291323f6b8c23b48694296": {
+   "bytes": 52408,
+   "category": "qualifier_heads",
+   "member": "objects/631a86955abf6680d9aa1f836131af69adb27c7bce291323f6b8c23b48694296.json"
+  },
+  "64e0f3621627feb9b43737128201a491c744df51ee5bb2823025351252f0f9b2": {
+   "bytes": 50047,
+   "category": "modality_heads",
+   "member": "objects/64e0f3621627feb9b43737128201a491c744df51ee5bb2823025351252f0f9b2.json"
+  },
+  "6dd8dab7419481abf3f578464a1c8a207663e14695b49d830495225126c58127": {
+   "bytes": 1177242,
+   "category": "span",
+   "member": "objects/6dd8dab7419481abf3f578464a1c8a207663e14695b49d830495225126c58127.json"
+  },
+  "703fa2ce98e01391d3f364d9b5000214ac2849ceb093284bbdcfd14623b25a76": {
+   "bytes": 92144,
+   "category": "learned_model",
+   "member": "objects/703fa2ce98e01391d3f364d9b5000214ac2849ceb093284bbdcfd14623b25a76.pt.DATA"
+  },
+  "7059bd6e94d893a79e1961094273f3484f382d7a8803c1f102d1babcff40b7f8": {
+   "bytes": 374791,
+   "category": "learned_optimizer",
+   "member": "objects/7059bd6e94d893a79e1961094273f3484f382d7a8803c1f102d1babcff40b7f8.pt.DATA"
+  },
+  "713cbbe86c588ea1c9b50dd2adf725c180662b05a794ec560387fa176d98b8dd": {
+   "bytes": 190599,
+   "category": "learned_optimizer",
+   "member": "objects/713cbbe86c588ea1c9b50dd2adf725c180662b05a794ec560387fa176d98b8dd.pt.DATA"
+  },
+  "7358ef2c582d47f0484cce57cc0983ed821d18f0daedc1069b77ab9b72172b7f": {
+   "bytes": 1178939,
+   "category": "span",
+   "member": "objects/7358ef2c582d47f0484cce57cc0983ed821d18f0daedc1069b77ab9b72172b7f.json"
+  },
+  "7476b31bc5ad52fa7114676b7f2c6fe259714ab9506cf52cc0390db8975c1ba5": {
+   "bytes": 92144,
+   "category": "learned_model",
+   "member": "objects/7476b31bc5ad52fa7114676b7f2c6fe259714ab9506cf52cc0390db8975c1ba5.pt.DATA"
+  },
+  "7bc4f111d4d63f2c715794050b6c4d0f00359773f6b84f139e14c17ae38c7541": {
+   "bytes": 190599,
+   "category": "learned_optimizer",
+   "member": "objects/7bc4f111d4d63f2c715794050b6c4d0f00359773f6b84f139e14c17ae38c7541.pt.DATA"
+  },
+  "7cbb014eeefde121e5ab9090148a88ff11f45be1fee754f8235f02c26ae2d0ef": {
+   "bytes": 183984,
+   "category": "learned_model",
+   "member": "objects/7cbb014eeefde121e5ab9090148a88ff11f45be1fee754f8235f02c26ae2d0ef.pt.DATA"
+  },
+  "7de774a5817b2dfb90333e6b8104346a0f0faaee6a6aecfb2d90934e20efb49f": {
+   "bytes": 13969,
+   "category": "kernel_heads",
+   "member": "objects/7de774a5817b2dfb90333e6b8104346a0f0faaee6a6aecfb2d90934e20efb49f.json"
+  },
+  "7ffe1f2c5fc58a17f42085ec6a550191f52c3a38e988195fdf7fbee857bff260": {
+   "bytes": 92144,
+   "category": "learned_model",
+   "member": "objects/7ffe1f2c5fc58a17f42085ec6a550191f52c3a38e988195fdf7fbee857bff260.pt.DATA"
+  },
+  "84cc1009440a26db25606fc7fe5ad68e0e9748eb5956f8f69d2ebbe9ea763d36": {
+   "bytes": 467281,
+   "category": "quoted",
+   "member": "objects/84cc1009440a26db25606fc7fe5ad68e0e9748eb5956f8f69d2ebbe9ea763d36.json"
+  },
+  "88b03c02756b30cafe92b133b8486fa2559daa27d363a452b048b965064afd9b": {
+   "bytes": 190599,
+   "category": "learned_optimizer",
+   "member": "objects/88b03c02756b30cafe92b133b8486fa2559daa27d363a452b048b965064afd9b.pt.DATA"
+  },
+  "8c3c169c2947ef84097e131ab89e325c17ef4e504747e4140063c5804c3377ba": {
+   "bytes": 183984,
+   "category": "learned_model",
+   "member": "objects/8c3c169c2947ef84097e131ab89e325c17ef4e504747e4140063c5804c3377ba.pt.DATA"
+  },
+  "90a419319784caafe1460b07afd09846373bfc97cc935f4f3fe32de70db1cb9d": {
+   "bytes": 4514,
+   "category": "residual_ranker",
+   "member": "objects/90a419319784caafe1460b07afd09846373bfc97cc935f4f3fe32de70db1cb9d.json"
+  },
+  "97a5e954e1bb9d5a2bc782295dd878afc6f684eaf7260e0f52fbfb40eb1138ba": {
+   "bytes": 374791,
+   "category": "learned_optimizer",
+   "member": "objects/97a5e954e1bb9d5a2bc782295dd878afc6f684eaf7260e0f52fbfb40eb1138ba.pt.DATA"
+  },
+  "992d7748ef330535ac661f63737a6272695456c57b363e242b1553a8bdfa0f72": {
+   "bytes": 27112,
+   "category": "modality_heads",
+   "member": "objects/992d7748ef330535ac661f63737a6272695456c57b363e242b1553a8bdfa0f72.json"
+  },
+  "9a42f4e27652c992b588b824b142ee883c9c6fa0f3d5bae382d71a83a4bd3488": {
+   "bytes": 52521,
+   "category": "qualifier_heads",
+   "member": "objects/9a42f4e27652c992b588b824b142ee883c9c6fa0f3d5bae382d71a83a4bd3488.json"
+  },
+  "9f0e295547317b11f1d44df72286f0b465b0ea550ea6cc3ad8b70d257ab52ea0": {
+   "bytes": 1094036,
+   "category": "boundary_legacy",
+   "member": "objects/9f0e295547317b11f1d44df72286f0b465b0ea550ea6cc3ad8b70d257ab52ea0.json"
+  },
+  "9f6fdd4e8c72789d279f66445b9f4b58f4929d14b0eac0c5ee2aeda1a7c2571a": {
+   "bytes": 1176402,
+   "category": "span",
+   "member": "objects/9f6fdd4e8c72789d279f66445b9f4b58f4929d14b0eac0c5ee2aeda1a7c2571a.json"
+  },
+  "a41070fc23e7b659b438cec1e44a754e53a0908020d0d19202b644ce52d66dd0": {
+   "bytes": 7320,
+   "category": "residual_ranker",
+   "member": "objects/a41070fc23e7b659b438cec1e44a754e53a0908020d0d19202b644ce52d66dd0.json"
+  },
+  "a638339ccfe562e8740bc3e9cf6e0bb2f97d479d6c56a7c2e93b33b13034e65f": {
+   "bytes": 27048,
+   "category": "modality_heads",
+   "member": "objects/a638339ccfe562e8740bc3e9cf6e0bb2f97d479d6c56a7c2e93b33b13034e65f.json"
+  },
+  "a735209c02007e7b133eb66346b4dbd37e8602aaa82693b40404a86ad93de255": {
+   "bytes": 92144,
+   "category": "learned_model",
+   "member": "objects/a735209c02007e7b133eb66346b4dbd37e8602aaa82693b40404a86ad93de255.pt.DATA"
+  },
+  "aec4fd6f53c6956b53ba1efe00309904a83526b9c8287073d74025a89b92813c": {
+   "bytes": 5853714,
+   "category": "grounded_span",
+   "member": "objects/aec4fd6f53c6956b53ba1efe00309904a83526b9c8287073d74025a89b92813c.json"
+  },
+  "b20d1880e5c304591d0a09676be821a76c3f23c6fe614de44724470983f174dd": {
+   "bytes": 3890889,
+   "category": "natural_span",
+   "member": "objects/b20d1880e5c304591d0a09676be821a76c3f23c6fe614de44724470983f174dd.json"
+  },
+  "ca748774c51206901d4c22f5b24e230013b7d6413d214f0fab07d9ff92d6000a": {
+   "bytes": 1176096,
+   "category": "span",
+   "member": "objects/ca748774c51206901d4c22f5b24e230013b7d6413d214f0fab07d9ff92d6000a.json"
+  },
+  "d1d6813fc623637a2af2b6f22e9d7dcd033c91c5ea95ef1f0ed36573d68fdb27": {
+   "bytes": 92144,
+   "category": "learned_model",
+   "member": "objects/d1d6813fc623637a2af2b6f22e9d7dcd033c91c5ea95ef1f0ed36573d68fdb27.pt.DATA"
+  },
+  "d37ab07863ccb6042d82ec86697842e8eb76fb7b535451eec2e98e7cefbad85a": {
+   "bytes": 3000,
+   "category": "standalone_policy",
+   "member": "objects/d37ab07863ccb6042d82ec86697842e8eb76fb7b535451eec2e98e7cefbad85a.json"
+  },
+  "d9bfe19b460f1da240e8b77bd33162544bb0d9cac05f622cae38ab3121826216": {
+   "bytes": 190599,
+   "category": "learned_optimizer",
+   "member": "objects/d9bfe19b460f1da240e8b77bd33162544bb0d9cac05f622cae38ab3121826216.pt.DATA"
+  },
+  "dad1c2594566bb542844cc6463e5da09e11e09c367e001bf75deb207a784a185": {
+   "bytes": 2588960,
+   "category": "zero_step_source_parent",
+   "member": "objects/dad1c2594566bb542844cc6463e5da09e11e09c367e001bf75deb207a784a185.json"
+  },
+  "e40d5c9e662bba115c82e47681b785afa20e01ef35204601789b47a9a2b96d2a": {
+   "bytes": 1177322,
+   "category": "span",
+   "member": "objects/e40d5c9e662bba115c82e47681b785afa20e01ef35204601789b47a9a2b96d2a.json"
+  },
+  "effa2f5670fdbe85344af3c961199cda74861d0e580faf5fc9dce3c14ee8ee5a": {
+   "bytes": 1177385,
+   "category": "span",
+   "member": "objects/effa2f5670fdbe85344af3c961199cda74861d0e580faf5fc9dce3c14ee8ee5a.json"
+  },
+  "f08ec8f2bcd41ff721ce412435d6bfdbefdf835b885f27f51804846d07f22fbb": {
+   "bytes": 190599,
+   "category": "learned_optimizer",
+   "member": "objects/f08ec8f2bcd41ff721ce412435d6bfdbefdf835b885f27f51804846d07f22fbb.pt.DATA"
+  },
+  "fa65adc0523b2d92db486efb64ceee82f54b3aa10e8cc6d3b3c56f14a82c3756": {
+   "bytes": 92144,
+   "category": "learned_model",
+   "member": "objects/fa65adc0523b2d92db486efb64ceee82f54b3aa10e8cc6d3b3c56f14a82c3756.pt.DATA"
+  },
+  "fb0c84c53cd2985e5b22792e27fe8a6d4033fde5b8f3a10951fcb6ccac598b1d": {
+   "bytes": 4252,
+   "category": "residual_ranker",
+   "member": "objects/fb0c84c53cd2985e5b22792e27fe8a6d4033fde5b8f3a10951fcb6ccac598b1d.json"
+  }
+ },
+ "categories": {
+  "boundary_legacy": 1,
+  "grounded_span": 2,
+  "kernel_heads": 1,
+  "learned_model": 10,
+  "learned_optimizer": 10,
+  "modality_heads": 8,
+  "natural_span": 2,
+  "qualifier_heads": 2,
+  "quoted": 6,
+  "residual_ranker": 8,
+  "span": 12,
+  "standalone_policy": 1,
+  "zero_step_source_parent": 1
+ },
+ "historical_only": true,
+ "pairs": [
+  {
+   "arm": "supervised",
+   "links": {
+    "model_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised-model_state.pt",
+    "optimizer_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 25445,
+    "path": "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/frozen-generations.json",
+    "sha256": "04bd8035cf843d9724f93275cb325b12f4333bf10966e37d37b106c62843395f"
+   },
+   "start": 160,
+   "steps": 640
+  },
+  {
+   "arm": "supervised_plus_checked_feedback",
+   "links": {
+    "model_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised_plus_checked_feedback-model_state.pt",
+    "optimizer_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised_plus_checked_feedback-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 25445,
+    "path": "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/frozen-generations.json",
+    "sha256": "04bd8035cf843d9724f93275cb325b12f4333bf10966e37d37b106c62843395f"
+   },
+   "start": 160,
+   "steps": 640
+  },
+  {
+   "arm": "supervised",
+   "links": {
+    "model_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised-model_state.pt",
+    "optimizer_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 35725,
+    "path": "checked-proof-token-cache-augmentation-qmlQSKcM/fit/frozen-generations.json",
+    "sha256": "03a1ef90360f388a43ce902d35341c8a33fbf5e34dc44306d41778fd23e763ba"
+   },
+   "start": 0,
+   "steps": 160
+  },
+  {
+   "arm": "supervised_plus_checked_feedback",
+   "links": {
+    "model_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised_plus_checked_feedback-model_state.pt",
+    "optimizer_state": "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised_plus_checked_feedback-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 35725,
+    "path": "checked-proof-token-cache-augmentation-qmlQSKcM/fit/frozen-generations.json",
+    "sha256": "03a1ef90360f388a43ce902d35341c8a33fbf5e34dc44306d41778fd23e763ba"
+   },
+   "start": 0,
+   "steps": 160
+  },
+  {
+   "arm": "supervised",
+   "links": {
+    "model_state": "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised-model_state.pt",
+    "optimizer_state": "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 3531,
+    "path": "fresh-matched-proof-model-ranking-WL1Lug8E/fit/frozen-generations.json",
+    "sha256": "ca2f03afc2787a3a9974a5dcaad6c148072e1995ec03e0db4a66fed4678fcafa"
+   },
+   "start": 0,
+   "steps": 160
+  },
+  {
+   "arm": "supervised_plus_checked_feedback",
+   "links": {
+    "model_state": "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised_plus_checked_feedback-model_state.pt",
+    "optimizer_state": "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised_plus_checked_feedback-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 3531,
+    "path": "fresh-matched-proof-model-ranking-WL1Lug8E/fit/frozen-generations.json",
+    "sha256": "ca2f03afc2787a3a9974a5dcaad6c148072e1995ec03e0db4a66fed4678fcafa"
+   },
+   "start": 0,
+   "steps": 160
+  },
+  {
+   "arm": "checked_feedback_width16",
+   "links": {
+    "model_state": "proof-hidden-width16-train-mFsN7m02/fit/checked_feedback_width16-model_state.pt",
+    "optimizer_state": "proof-hidden-width16-train-mFsN7m02/fit/checked_feedback_width16-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 3992,
+    "path": "proof-hidden-width16-train-mFsN7m02/fit/frozen-generations.json",
+    "sha256": "3a704e41d65c6f9fead9d538fc86a8d262e93ba744df210b855d65044999c846"
+   },
+   "start": 0,
+   "steps": 160
+  },
+  {
+   "arm": "checked_feedback",
+   "links": {
+    "model_state": "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback-model_state.pt",
+    "optimizer_state": "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 6020,
+    "path": "proof-positive-prefix-train-TbJKRTZX/fit/frozen-generations.json",
+    "sha256": "36e111448c7ff0c3cb9efcf67689f9c2f1d60f36de8a17d27fa72a61f2aac397"
+   },
+   "start": 0,
+   "steps": 160
+  },
+  {
+   "arm": "checked_feedback_plus_prefix_ce",
+   "links": {
+    "model_state": "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback_plus_prefix_ce-model_state.pt",
+    "optimizer_state": "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback_plus_prefix_ce-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 6020,
+    "path": "proof-positive-prefix-train-TbJKRTZX/fit/frozen-generations.json",
+    "sha256": "36e111448c7ff0c3cb9efcf67689f9c2f1d60f36de8a17d27fa72a61f2aac397"
+   },
+   "start": 0,
+   "steps": 160
+  },
+  {
+   "arm": "checked_feedback_original_four",
+   "links": {
+    "model_state": "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_original_four-model_state.pt",
+    "optimizer_state": "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_original_four-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 11413,
+    "path": "proof-width16-rejected-rollout-bfTp6AxG/fit/frozen-continuations.json",
+    "sha256": "2cd5aeb32ec982a178ed5e8de2d123eb9ca24922b64bcb8e46f177b84baa6311"
+   },
+   "start": 160,
+   "steps": 192
+  },
+  {
+   "arm": "checked_feedback_with_checked_self_rejections",
+   "links": {
+    "model_state": "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_with_checked_self_rejections-model_state.pt",
+    "optimizer_state": "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_with_checked_self_rejections-optimizer_state.pt"
+   },
+   "report": {
+    "bytes": 11413,
+    "path": "proof-width16-rejected-rollout-bfTp6AxG/fit/frozen-continuations.json",
+    "sha256": "2cd5aeb32ec982a178ed5e8de2d123eb9ca24922b64bcb8e46f177b84baa6311"
+   },
+   "start": 160,
+   "steps": 192
+  }
+ ],
+ "reports": {
+  "078f7dfb1e01b005b2d688dd50afc5bbb47bd978a9dad338e4b7da1c8bf28489": {
+   "caption": "Training and independent DEV evidence",
+   "heading": "Compare two widths on source-conditioned quoted-rule actions",
+   "restorable": "studies/078f7dfb1e01b005b2d688dd50afc5bbb47bd978a9dad338e4b7da1c8bf28489.json"
+  },
+  "094c1e8ba22c7e8fde4321f688b20f29e470f2c667f1948f40e675a7b96a75e2": {
+   "caption": "Checkpoints, frozen scores, retained-panel metrics, and Lean controls",
+   "heading": "Natural-prose span continuation and compatible readout",
+   "restorable": "studies/094c1e8ba22c7e8fde4321f688b20f29e470f2c667f1948f40e675a7b96a75e2.json"
+  },
+  "1a95df438dc6524276bbfb265ad03e416e3dbfd5d336f93bea2379724b439133": {
+   "caption": "Exact TRAIN fit, frozen choices, and retained outcomes",
+   "heading": "Fit checked boundary contrasts on the existing local router",
+   "restorable": "studies/1a95df438dc6524276bbfb265ad03e416e3dbfd5d336f93bea2379724b439133.json"
+  },
+  "1fb47e01ce627ef73337fd89ee21198c98c12fec167ebf8ddd3d4ebbca57eeb7": {
+   "caption": "Local training, prediction, checked proofs and reverse outputs",
+   "heading": "Copying unseen multiword actor and object spans",
+   "restorable": "studies/1fb47e01ce627ef73337fd89ee21198c98c12fec167ebf8ddd3d4ebbca57eeb7.json"
+  },
+  "2f738d84859113a0a8b4092993269d4ed7df6ab0490f929efc538e5772e1cc74": {
+   "caption": "TRAIN fit, isolated reference scores, and archived comparison inputs",
+   "heading": "Compare bounded role-boundary weight edits on two frozen panels",
+   "restorable": "studies/2f738d84859113a0a8b4092993269d4ed7df6ab0490f929efc538e5772e1cc74.json"
+  },
+  "32bff6d904a9d45dc063197e5edddd49c24a98b6733be98884a3ff3f05f951da": {
+   "caption": "Frozen fits, independently authored references, and checked comparison",
+   "heading": "Learn object presence from checked alternatives",
+   "restorable": "studies/32bff6d904a9d45dc063197e5edddd49c24a98b6733be98884a3ff3f05f951da.json"
+  },
+  "34d6da411d81be7646a853a6a3887ddd670b0efb18de6b241267b6081c13fdc5": {
+   "caption": "Closed factored training and installed Lean qualification",
+   "heading": "Learn quoted-rule actions one clause at a time",
+   "restorable": "studies/34d6da411d81be7646a853a6a3887ddd670b0efb18de6b241267b6081c13fdc5.json"
+  },
+  "3a0647351762e3662f28258c736892da7a893dbfaa41a563ce52beebae81e70c": {
+   "caption": "Local fit, inference, Lean and compiled-only reverse evidence",
+   "heading": "Combining role augmentation with Lean feedback",
+   "restorable": "studies/3a0647351762e3662f28258c736892da7a893dbfaa41a563ce52beebae81e70c.json"
+  },
+  "3f347d83d8612f6a2b33846d0c032a64623049b450a851be5e2987afbab5c563": {
+   "caption": "Per-case evidence",
+   "heading": "Learn quoted-rule actions one clause at a time",
+   "restorable": "studies/3f347d83d8612f6a2b33846d0c032a64623049b450a851be5e2987afbab5c563.json"
+  },
+  "4c5afcd262777e50f9f20d87771f3d550ab7b92f315532b02a02d6336fe673f9": {
+   "caption": "Matched fits, frozen predictions, and compiled readback",
+   "heading": "Scaling the recurrent span encoder",
+   "restorable": "studies/4c5afcd262777e50f9f20d87771f3d550ab7b92f315532b02a02d6336fe673f9.json"
+  },
+  "51c6c0ad915fa19738f7f537e663b72a8c8c652aa91eb10037c19e3960b05b3b": {
+   "caption": "Matched heads, Lean rewards, fresh and retention verification",
+   "heading": "Repairing modality after action phrase training",
+   "restorable": "studies/51c6c0ad915fa19738f7f537e663b72a8c8c652aa91eb10037c19e3960b05b3b.json"
+  },
+  "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059": {
+   "caption": "Frozen training and native scoring",
+   "heading": "Train a small local proof model with checked length feedback",
+   "restorable": "studies/57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059.json"
+  },
+  "5931752da82bf26c0c4c3057c773cc7c59e4ee5da18e2a835f036976473ea817": {
+   "caption": "Frozen fresh panel and compiled results",
+   "heading": "Test a capitalized action and object split on a fresh panel",
+   "restorable": "studies/5931752da82bf26c0c4c3057c773cc7c59e4ee5da18e2a835f036976473ea817.json"
+  },
+  "5c2de921ff49495c50cc587f0b6207e548eb43e3d5452ec54b5a36d98ac0e83d": {
+   "caption": "Train ledger, fitted residuals, and independent results",
+   "heading": "Offline ranking with native readback and independent TRAIN targets",
+   "restorable": "studies/5c2de921ff49495c50cc587f0b6207e548eb43e3d5452ec54b5a36d98ac0e83d.json"
+  },
+  "5ccbaa77fe905d51ef904832551ec739062573f8e9e176b4dc47710473917cf7": {
+   "caption": "Training, checkpoint, and independent evaluation evidence",
+   "heading": "Refit the existing clause-boundary decoder",
+   "restorable": "studies/5ccbaa77fe905d51ef904832551ec739062573f8e9e176b4dc47710473917cf7.json"
+  },
+  "5e3a806c762224a0f0f0f094cf538ede487240a7edeebd21660d3f190ff2cdd8": {
+   "caption": "Frozen fits, source-only outputs, and native receipts",
+   "heading": "Learning to copy complete action phrases",
+   "restorable": "studies/5e3a806c762224a0f0f0f094cf538ede487240a7edeebd21660d3f190ff2cdd8.json"
+  },
+  "5e77be25794197a0e85e774d4740ac64a9b890116a544586699ad72af0c1a7f6": {
+   "caption": "Local run, closed processes, and exact evidence",
+   "heading": "Kernel-reward training of a modality head",
+   "restorable": "studies/5e77be25794197a0e85e774d4740ac64a9b890116a544586699ad72af0c1a7f6.json"
+  },
+  "76159318b6c811830a9e79dd90d6949dd2ab8b5f8a6f197db77f923376b1d053": {
+   "caption": "Matched numerical runs and Lean comparison",
+   "heading": "Test whether wider coverage improves quoted-rule decoding",
+   "restorable": "studies/76159318b6c811830a9e79dd90d6949dd2ab8b5f8a6f197db77f923376b1d053.json"
+  },
+  "77385754e536018a396835703bc7f43c47e379d4b2f13fbbbae9930c5ae858fd": {
+   "caption": "Native receipts, split audit, and matched checkpoints",
+   "heading": "Compare the frozen recipe rankers and fit an expanded candidate bank",
+   "restorable": "studies/77385754e536018a396835703bc7f43c47e379d4b2f13fbbbae9930c5ae858fd.json"
+  },
+  "8994d19c02e0aa7e3976e5e0fed1430f97668a2d721f29ee065542b1ca47639b": {
+   "caption": "Frozen choices, proof lengths and exact native receipts",
+   "heading": "Measure four frozen proof candidates on fresh Lean goals",
+   "restorable": "studies/8994d19c02e0aa7e3976e5e0fed1430f97668a2d721f29ee065542b1ca47639b.json"
+  },
+  "9230d71516585a010806796e0a8eb06b531b152a6ff60ca63ce521d7464a2ee1": {
+   "caption": "Training custody, frozen decisions, compiled readback and scores",
+   "heading": "Fit a local ranker on wider checked rosters",
+   "restorable": "studies/9230d71516585a010806796e0a8eb06b531b152a6ff60ca63ce521d7464a2ee1.json"
+  },
+  "93ee3ccb47b1f46eba6cdb092c0bb94a9652b3b56d89c59fa028a7225d930a83": {
+   "caption": "Matched qualifier fits and source-to-Lean evidence",
+   "heading": "Copying complete conditions and exceptions",
+   "restorable": "studies/93ee3ccb47b1f46eba6cdb092c0bb94a9652b3b56d89c59fa028a7225d930a83.json"
+  },
+  "b8fbddac6a145360d72cb80353ec6ac01df626752dd16aefc1345d98265fae32": {
+   "caption": "Exact fits, predictions, qualifier diagnostics and Lean receipts",
+   "heading": "Lean feedback on the wider span encoder",
+   "restorable": "studies/b8fbddac6a145360d72cb80353ec6ac01df626752dd16aefc1345d98265fae32.json"
+  },
+  "ba221bad070593a6e0f22e09dbb1e41be10f98e8f0198b4ae300887c7d8c311b": {
+   "caption": "Local paired training, Lean checks, and restart handoff",
+   "heading": "Training role copying with lexical replacement",
+   "restorable": "studies/ba221bad070593a6e0f22e09dbb1e41be10f98e8f0198b4ae300887c7d8c311b.json"
+  },
+  "c03d37bd4a1024db8f1710c313970b4ce55b380fcd803ec62117d27772bbc327": {
+   "caption": "Training, blind build, independent evaluation, and source-withheld readback",
+   "heading": "Matched source-grounding fit and artifact-only reverse pass",
+   "restorable": "studies/c03d37bd4a1024db8f1710c313970b4ce55b380fcd803ec62117d27772bbc327.json"
+  },
+  "ccc46e052ff696e4f0a19255f0f42cc37aad85d3bc5a78afd9e3658123afe209": {
+   "caption": "Proof-strategy training and held-out proof lengths",
+   "heading": "Rank source-conditioned candidates using checked feedback",
+   "restorable": "studies/ccc46e052ff696e4f0a19255f0f42cc37aad85d3bc5a78afd9e3658123afe209.json"
+  },
+  "d3bf37d8b564979d0695573d01be7e97a9b0b09abd471c0212b8a1669e2f13d1": {
+   "caption": "Fitted weights and resource receipt",
+   "heading": "Test a capitalized action and object split on a fresh panel",
+   "restorable": "studies/d3bf37d8b564979d0695573d01be7e97a9b0b09abd471c0212b8a1669e2f13d1.json"
+  },
+  "de3655dcc4cb502d30ef0d6c03143dbd0135360f7a2bb51103885d2295b7ade0": {
+   "caption": "Exact checked TRAIN replay",
+   "heading": "Test a capitalized action and object split on a fresh panel",
+   "restorable": "studies/de3655dcc4cb502d30ef0d6c03143dbd0135360f7a2bb51103885d2295b7ade0.json"
+  },
+  "eec2a0b3b30648970e69cee07c3bd9bedd1225cf989d1639faa4d30b3acaf2c1": {
+   "caption": "Matched training, frozen predictions and Lean checks",
+   "heading": "Test whether positive proof-prefix supervision improves free generation",
+   "restorable": "studies/eec2a0b3b30648970e69cee07c3bd9bedd1225cf989d1639faa4d30b3acaf2c1.json"
+  },
+  "f0a46d1e82dcf44c44ab541497fc433bf1ccc557f866a7a49e819e762d3e42c9": {
+   "caption": "Ranker weights, frozen selections, test receipt, and loss readback",
+   "heading": "Rank source-conditioned candidates using checked feedback",
+   "restorable": "studies/f0a46d1e82dcf44c44ab541497fc433bf1ccc557f866a7a49e819e762d3e42c9.json"
+  },
+  "fa8f57272a0234f4f786a01881f1672caff42d88ffb843bbd663d0bf614eb235": {
+   "caption": "Width comparison, native feedback, and independent controls",
+   "heading": "Compare hidden widths with the same checked proof feedback",
+   "restorable": "studies/fa8f57272a0234f4f786a01881f1672caff42d88ffb843bbd663d0bf614eb235.json"
+  }
+ },
+ "reports_git": "https://github.com/endomorphosis/lift_coding/blob/121591b90ad24ac1043b3b61476d046ea1d958ad/docs/reconciliation/usc-structured-drafts/calendar-training-recovery-v1",
+ "reports_hub": "https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/1c09e8c9e4fde636fdff3dc933813e08ae20f9c7/releases/20261226-recovered-legalir-calendars-and-studies-v1",
+ "reports_index_sha256": "c8487bbff95b6cb6c45d190464ee93729d75b1e516f13067ac9cbb6d68df793f",
+ "review_decisions": 0,
+ "schema": "recovered-legalir-checkpoints/v1",
+ "states": {
+  "action-object-boundary-train-slice-n4lg9u_2/actual-checked-contrast-training/exact-existing-one-cpu-fit/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 28,
+      "step": 96,
+      "trainable": 3,
+      "weight_sha256": "9ad35fa02508be565f6c5ee56387dc85b73fdab4f5b92b57ecf8df1bd1a12385"
+     },
+     "supervised": {
+      "parameters": 28,
+      "step": 96,
+      "trainable": 3,
+      "weight_sha256": "a0010ef5b0e5149854b86b7b40f1e98acadfd6ab9769a53873228afa664441c0"
+     }
+    },
+    "base_local": [
+     [
+      "retained-role-roster-attribution-tAJ7aWNb/ranker-train/fit-execution/fit.json",
+      "expected_checked_reward"
+     ]
+    ],
+    "base_weight_sha256": "456b7d641ce3e5f01962b44b77269ba3f6e8df6b4b6fb34a959d16e063a27d10",
+    "bytes": 4807,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "parent_local": [],
+    "sha256": "4c9ec69a5b242f12fdb5dad82d89f98cc671fce149a7434798f8456a0f270bcc"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "1a95df438dc6524276bbfb265ad03e416e3dbfd5d336f93bea2379724b439133"
+   ]
+  },
+  "augmented-kernel-reward-transfer-vF6uoh5b/augmented-1729-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "frozen": 197,
+     "kernel_binary": 197,
+     "kernel_length": 197,
+     "supervised": 197
+    },
+    "bytes": 27126,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "1e0c0c9ea4ab6d6a1fd357f78d78de79c393f885df4802c07ec67366fe2e45b7",
+    "parent_local": [
+     "role-vocabulary-augmentation-CrxfXCDo/augmented-1729-fit/checkpoint.json"
+    ],
+    "parent_state": "45abe59ce00b3cccfe4e69f56844f21275df400b92348775f9016a705d18af56",
+    "sha256": "0f282eb734502e18dcc5898df5110b6816b1e3d407f98cd6b952318f959b70c8"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "3a0647351762e3662f28258c736892da7a893dbfaa41a563ce52beebae81e70c"
+   ]
+  },
+  "augmented-kernel-reward-transfer-vF6uoh5b/augmented-1733-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "frozen": 197,
+     "kernel_binary": 197,
+     "kernel_length": 197,
+     "supervised": 197
+    },
+    "bytes": 27088,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "7358ef2c582d47f0484cce57cc0983ed821d18f0daedc1069b77ab9b72172b7f",
+    "parent_local": [
+     "role-vocabulary-augmentation-CrxfXCDo/augmented-1733-fit/checkpoint.json"
+    ],
+    "parent_state": "caca32392e3c3ba42f029271c5bd813a6053d0f1c2031dc5d61f8020f5d7a0b9",
+    "sha256": "1d3aaff9bc171cd47d62d34c1b1859e406b7ca206078ea05ac7d7d2091d55cbd"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "3a0647351762e3662f28258c736892da7a893dbfaa41a563ce52beebae81e70c"
+   ]
+  },
+  "augmented-kernel-reward-transfer-vF6uoh5b/plain-1729-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "frozen": 197,
+     "kernel_binary": 197,
+     "kernel_length": 197,
+     "supervised": 197
+    },
+    "bytes": 27112,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "ca748774c51206901d4c22f5b24e230013b7d6413d214f0fab07d9ff92d6000a",
+    "parent_local": [
+     "role-vocabulary-augmentation-CrxfXCDo/plain-1729-fit/checkpoint.json"
+    ],
+    "parent_state": "b72a5fd1f13900c12a4ecc95b858ec0197ce675d4118c405e67d5702da09c02e",
+    "sha256": "992d7748ef330535ac661f63737a6272695456c57b363e242b1553a8bdfa0f72"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "3a0647351762e3662f28258c736892da7a893dbfaa41a563ce52beebae81e70c"
+   ]
+  },
+  "augmented-kernel-reward-transfer-vF6uoh5b/plain-1733-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "frozen": 197,
+     "kernel_binary": 197,
+     "kernel_length": 197,
+     "supervised": 197
+    },
+    "bytes": 27135,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "9f6fdd4e8c72789d279f66445b9f4b58f4929d14b0eac0c5ee2aeda1a7c2571a",
+    "parent_local": [
+     "role-vocabulary-augmentation-CrxfXCDo/plain-1733-fit/checkpoint.json"
+    ],
+    "parent_state": "a949dc0790add5e536b9e40cef03492634ad6232a5bd0b4e5978ff314d696e74",
+    "sha256": "60d7b9fe10f76439bf59fa493c0ef616116f7cb2df4b0a733845fce3983decf7"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "3a0647351762e3662f28258c736892da7a893dbfaa41a563ce52beebae81e70c"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "supervised",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "30eb493432979fb574238d067a8c7dd7945b27ab795b9e1a95d6f776252030dd",
+    "sha256": "7476b31bc5ad52fa7114676b7f2c6fe259714ab9506cf52cc0390db8975c1ba5",
+    "steps": 640,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "8d61941a44e62e23b6d725a4e628ab05ab9d4e4cf2af7565fc72674ff13217ec",
+    "tensor_bytes": 85728
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "supervised",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "100a454410f8d9509144d5b264bcbc6686dcdeba5ec3a5b47403a80327833d19",
+    "sha256": "7bc4f111d4d63f2c715794050b6c4d0f00359773f6b84f139e14c17ae38c7541",
+    "steps": 640,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "d412bf874966dd17a7330717799258efd4e6508ce9860850b8e559d2b6377d58",
+    "tensor_bytes": 176580
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised_plus_checked_feedback-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "supervised_plus_checked_feedback",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "d7102e6fd68d32c099856b57b53460fb612b3252bdad90e689cb0f265e1f0a2f",
+    "sha256": "a735209c02007e7b133eb66346b4dbd37e8602aaa82693b40404a86ad93de255",
+    "steps": 640,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "e79b9b671fe344b13b333f4e447a664cbf4451aba310eabfd954705a9ca15a6b",
+    "tensor_bytes": 85728
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit-640/supervised_plus_checked_feedback-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "supervised_plus_checked_feedback",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "d59ccd3c14c4bc3447fd7521b4f071456d9439e1cb6e347b1511348064db0b98",
+    "sha256": "f08ec8f2bcd41ff721ce412435d6bfdbefdf835b885f27f51804846d07f22fbb",
+    "steps": 640,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "97a72d910b6b00a6cc496ecd81e7fa1a045068922805489bb647f488282ee44a",
+    "tensor_bytes": 176580
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "supervised",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "01c6db27c9da842d63ecf187aa2505965e0b7a9e85575fbae5e68d2d11be5519",
+    "sha256": "703fa2ce98e01391d3f364d9b5000214ac2849ceb093284bbdcfd14623b25a76",
+    "steps": 160,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "c3e303ae60c052bee85f8e3ee09ae96820693781680b957f5950e326809f4a7a",
+    "tensor_bytes": 85728
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "supervised",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "396f610a1d8371acd14a366c001c3bcb50f5482e3ff499c6beee594c7e2d2f41",
+    "sha256": "88b03c02756b30cafe92b133b8486fa2559daa27d363a452b048b965064afd9b",
+    "steps": 160,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "74ed00b6ea4152bd7e832590307d5a357bbb5860a1320fe22da5dbd3db9dcfa4",
+    "tensor_bytes": 176580
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised_plus_checked_feedback-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "supervised_plus_checked_feedback",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "f115cf2b8f99c61e15b29cf4b0c27100ef6a04473e752fbdb5282f6155d9be70",
+    "sha256": "d1d6813fc623637a2af2b6f22e9d7dcd033c91c5ea95ef1f0ed36573d68fdb27",
+    "steps": 160,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "459254e0869adbd2d126e4b41ea7e16bbd8cef0b1f92eed4a0097da660e06c1c",
+    "tensor_bytes": 85728
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-proof-token-cache-augmentation-qmlQSKcM/fit/supervised_plus_checked_feedback-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "supervised_plus_checked_feedback",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "4fa9e5c2024bbf9eb12ea90f7a7b999380dd9f6fd61cb89b2da5511969013ddd",
+    "sha256": "3683593d15745b14bdae83f4b29a28ed3d33b94c6b04fb124e7e98dea039c3a0",
+    "steps": 160,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "fca139e44827cd1a66d0eceafe7c20b6e37dd1c09effb05bee5f6403de6e8d28",
+    "tensor_bytes": 176580
+   },
+   "relation": "same study directory",
+   "reports": [
+    "57d1fb7a6df00600a4a50a9a1fbd15389649e9f354edeed428f98b5a79987059"
+   ]
+  },
+  "checked-roster-local-reranker-MCySrYf4/fit-execution-with-user-site/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 13,
+      "step": 96,
+      "trainable": 13,
+      "weight_sha256": "6fe5ef55b43e28974d338cec10fb0e47d6406a3a2c1e43fc4d46927c095b1c95"
+     },
+     "supervised": {
+      "parameters": 13,
+      "step": 96,
+      "trainable": 13,
+      "weight_sha256": "3a2d25bf10a1f88306cc7c01621563e587fa1ba5911c94c05b8f6e39053b1331"
+     }
+    },
+    "base_weight_sha256": null,
+    "bytes": 4514,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "parent_local": [],
+    "sha256": "90a419319784caafe1460b07afd09846373bfc97cc935f4f3fe32de70db1cb9d"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "5c2de921ff49495c50cc587f0b6207e548eb43e3d5452ec54b5a36d98ac0e83d"
+   ]
+  },
+  "conditioned-proof-feedback-ranker-lcPnDfUG/refit_boundary/fit-execution/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 24,
+      "step": 96,
+      "trainable": 24,
+      "weight_sha256": "7fb667cc787c0b12a160901e63244e0543e8bf60fae71e1acdeb74068c03c1e9"
+     },
+     "supervised": {
+      "parameters": 24,
+      "step": 96,
+      "trainable": 24,
+      "weight_sha256": "28c91dd671577a4c2f21285c2f95c2384ffde101e29b87dc12b8f55d336fd008"
+     }
+    },
+    "base_weight_sha256": null,
+    "bytes": 7320,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "parent_local": [],
+    "sha256": "a41070fc23e7b659b438cec1e44a754e53a0908020d0d19202b644ce52d66dd0"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "f0a46d1e82dcf44c44ab541497fc433bf1ccc557f866a7a49e819e762d3e42c9"
+   ]
+  },
+  "conditioned-proof-feedback-ranker-lcPnDfUG/refit_original/fit-execution/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 13,
+      "step": 96,
+      "trainable": 13,
+      "weight_sha256": "770130e6510162281724bf5862901306671b9c3e6d90b5d5e45a24c347d2399c"
+     },
+     "supervised": {
+      "parameters": 13,
+      "step": 96,
+      "trainable": 13,
+      "weight_sha256": "66f5058b95b75c2c5d032c0d18c80fbbc9d04ff8ec1ce4fc9e4563ed0f166cec"
+     }
+    },
+    "base_weight_sha256": null,
+    "bytes": 4252,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "parent_local": [],
+    "sha256": "fb0c84c53cd2985e5b22792e27fe8a6d4033fde5b8f3a10951fcb6ccac598b1d"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "f0a46d1e82dcf44c44ab541497fc433bf1ccc557f866a7a49e819e762d3e42c9"
+   ]
+  },
+  "contextual-boundary-ranker-train-5mSOLHZm/same-owner-normal-affinity-fit/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 28,
+      "step": 96,
+      "trainable": 3,
+      "weight_sha256": "3c5cac419a8e3b2e9c154e540eb1f92d4bb9a924094f8452e8ea5a71ef418065"
+     },
+     "supervised": {
+      "parameters": 28,
+      "step": 96,
+      "trainable": 3,
+      "weight_sha256": "e632d9ad4f70a094724429f50bcd08960debf2b8008a665daeac5e27eec48045"
+     }
+    },
+    "bytes": 4812,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "sha256": "42767d8e58c260bda7ffc8f4e0b26aae7965b598dfaef02362c1440410cf3f4c"
+   },
+   "relation": "referenced input",
+   "reports": [
+    "de3655dcc4cb502d30ef0d6c03143dbd0135360f7a2bb51103885d2295b7ade0",
+    "2f738d84859113a0a8b4092993269d4ed7df6ab0490f929efc538e5772e1cc74"
+   ]
+  },
+  "detached-calendar-qualifiers-gFqgofnN/width48-1729-fit/qualifier-overlays.json": {
+   "facts": {
+    "arm_scalars": {
+     "ordinary_replay": 776,
+     "qualifier_mix": 776
+    },
+    "bytes": 52521,
+    "category": "qualifier_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "3d820a7a0b0e36665f4eb975e28567df74d624a16d3c1b68621039133d77f410",
+    "parent_local": [
+     "matched-span-width-iYLea6Ay/width48-1729-fit/checkpoint.json"
+    ],
+    "parent_state": "4ddac1cfd59b6b11117a31e9fefe7ba688347a1b9ad76fa1e0d1f90cf1bb0abf",
+    "sha256": "9a42f4e27652c992b588b824b142ee883c9c6fa0f3d5bae382d71a83a4bd3488"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "93ee3ccb47b1f46eba6cdb092c0bb94a9652b3b56d89c59fa028a7225d930a83"
+   ]
+  },
+  "detached-calendar-qualifiers-gFqgofnN/width48-1733-fit/qualifier-overlays.json": {
+   "facts": {
+    "arm_scalars": {
+     "ordinary_replay": 776,
+     "qualifier_mix": 776
+    },
+    "bytes": 52408,
+    "category": "qualifier_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "0c72d9bed46581cb4772ace269c1efaa61629a4bd085b37ecee83c3507784a6e",
+    "parent_local": [
+     "matched-span-width-iYLea6Ay/width48-1733-fit/checkpoint.json"
+    ],
+    "parent_state": "25598f6a1633bcafc799b4d0005d039cca1d1a19ef4dbbbebd3861572b68fc42",
+    "sha256": "631a86955abf6680d9aa1f836131af69adb27c7bce291323f6b8c23b48694296"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "93ee3ccb47b1f46eba6cdb092c0bb94a9652b3b56d89c59fa028a7225d930a83"
+   ]
+  },
+  "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "supervised",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "5b350edc8bd7024ac6ea9866db7443e1ae5dc8c60b55bb58e77434109a698b2c",
+    "sha256": "fa65adc0523b2d92db486efb64ceee82f54b3aa10e8cc6d3b3c56f14a82c3756",
+    "steps": 160,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "a998d361c500cf3efcd904aaafda309110d5d0bc474916b758f7f86a30ed164f",
+    "tensor_bytes": 85728
+   },
+   "relation": "same study directory",
+   "reports": [
+    "77385754e536018a396835703bc7f43c47e379d4b2f13fbbbae9930c5ae858fd"
+   ]
+  },
+  "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "supervised",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "977cd7433d85dc94e340b9c48c77fdff40062dab034d98f7302fdd57f5dc03a1",
+    "sha256": "713cbbe86c588ea1c9b50dd2adf725c180662b05a794ec560387fa176d98b8dd",
+    "steps": 160,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "18f87aaec0e2b7fadce2650c38a007d8e597a186fe25db2bd0d87e9f28ee0b76",
+    "tensor_bytes": 176580
+   },
+   "relation": "same study directory",
+   "reports": [
+    "77385754e536018a396835703bc7f43c47e379d4b2f13fbbbae9930c5ae858fd"
+   ]
+  },
+  "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised_plus_checked_feedback-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "supervised_plus_checked_feedback",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "d334c94b5aa8141820b18986968ca361839e1cef974c805a839703f9b38d5e23",
+    "sha256": "21ee566e3901aaf7156779184be8147ad91ef3d7a0a828e3128d7bcac9d40a16",
+    "steps": 160,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "bff8002ae1f3f00a02e16942b281a49c6785e8e4276854d218f44a30977b24ea",
+    "tensor_bytes": 85728
+   },
+   "relation": "same study directory",
+   "reports": [
+    "77385754e536018a396835703bc7f43c47e379d4b2f13fbbbae9930c5ae858fd"
+   ]
+  },
+  "fresh-matched-proof-model-ranking-WL1Lug8E/fit/supervised_plus_checked_feedback-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "supervised_plus_checked_feedback",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "c0467554139f1053f73b4e605410737df9fc97f892340744bf87d0065770eb9a",
+    "sha256": "2b024f6e04779e04ef3ce0c3e2af958aa2cff073274266d554f4b9b96acc790c",
+    "steps": 160,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "0ed74bb95b09e5f2daa858b0937546fdf0245db32fda66edac6f9270c389ba71",
+    "tensor_bytes": 176580
+   },
+   "relation": "same study directory",
+   "reports": [
+    "77385754e536018a396835703bc7f43c47e379d4b2f13fbbbae9930c5ae858fd"
+   ]
+  },
+  "kernel-reward-modality-head-9DkSHcpm/fit-actual/kernel-overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "kernel_binary": 197,
+     "kernel_length": 197
+    },
+    "bytes": 13969,
+    "category": "kernel_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "ca748774c51206901d4c22f5b24e230013b7d6413d214f0fab07d9ff92d6000a",
+    "parent_local": [
+     "role-vocabulary-augmentation-CrxfXCDo/plain-1729-fit/checkpoint.json"
+    ],
+    "parent_state": "b72a5fd1f13900c12a4ecc95b858ec0197ce675d4118c405e67d5702da09c02e",
+    "sha256": "7de774a5817b2dfb90333e6b8104346a0f0faaee6a6aecfb2d90934e20efb49f"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "5e77be25794197a0e85e774d4740ac64a9b890116a544586699ad72af0c1a7f6"
+   ]
+  },
+  "learned-action-phrase-En73SA2N/mixed_action_phrases-1729-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1176733,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22456,
+     "path": "learned-action-phrase-En73SA2N/mixed_action_phrases-1729-fit/fit-result.json",
+     "sha256": "1905465c98c93e74f82bc36b099aa3952929e02c68e69de53771da6e5c7e2747"
+    },
+    "parent_checkpoint": "91133b110c294d9d3f33c143e506da11c6141f50d05bc800e331123065cf68c4",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "2e2f80075f8cd3f23ec65d83061396d8f8d3206391f5f51ed18b44f5b7e7064b",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "727f73900f373c5e11bfd4b2cfcceec40cb80d0e00a3b46b6cb2400b2ef938c8"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "5e3a806c762224a0f0f0f094cf538ede487240a7edeebd21660d3f190ff2cdd8"
+   ]
+  },
+  "learned-action-phrase-En73SA2N/mixed_action_phrases-1733-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1177385,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22721,
+     "path": "learned-action-phrase-En73SA2N/mixed_action_phrases-1733-fit/fit-result.json",
+     "sha256": "6201d9bdf2c5288d39144cc7f0ec3005963ff005377626ce3a6e76465825f7ea"
+    },
+    "parent_checkpoint": "6b50ea7a9bbeba68d7704bc77625636bcfb473db4f4398efad1b2221cca2ca6f",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "effa2f5670fdbe85344af3c961199cda74861d0e580faf5fc9dce3c14ee8ee5a",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "5bbce70bc2378bfa2a2628e3dd50ced19a7daf2c808dcc7a445f676c6ad77e57"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "5e3a806c762224a0f0f0f094cf538ede487240a7edeebd21660d3f190ff2cdd8"
+   ]
+  },
+  "legal-capitalized-boundary-feature-M04ywKWv/checked-one-coordinate-actual-fit/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 29,
+      "step": 96,
+      "trainable": 1,
+      "weight_sha256": "9e7c11816847bf11d0c0dda71acc660681beddf60217b612529be0ec596d45cc"
+     },
+     "supervised": {
+      "parameters": 29,
+      "step": 96,
+      "trainable": 1,
+      "weight_sha256": "af2d3f2066357acf8b594fcaa53e17e0900e81fa7638cb4e49ebdeecca66ec2d"
+     }
+    },
+    "base_local": [],
+    "base_weight_sha256": "3c5cac419a8e3b2e9c154e540eb1f92d4bb9a924094f8452e8ea5a71ef418065",
+    "bytes": 4912,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "parent_local": [],
+    "sha256": "2aa1919adc7810d3a1b24f399f8adba8f0a48b61d6b3bc76b75743904c3afe8d"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "de3655dcc4cb502d30ef0d6c03143dbd0135360f7a2bb51103885d2295b7ade0",
+    "d3bf37d8b564979d0695573d01be7e97a9b0b09abd471c0212b8a1669e2f13d1",
+    "5931752da82bf26c0c4c3057c773cc7c59e4ee5da18e2a835f036976473ea817"
+   ]
+  },
+  "matched-natural-grounding-replay-dDBb9iT0/received/disabled-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     480
+    ],
+    "bytes": 5853714,
+    "category": "grounded_span",
+    "parent_checkpoint": "16a42bdcf10767c392b172d901dcbf2e7e36c61265914acf5298e7b112638c72",
+    "schema": "mixed-replay-grounded-span-checkpoint/v1",
+    "sha256": "aec4fd6f53c6956b53ba1efe00309904a83526b9c8287073d74025a89b92813c",
+    "shapes_sha256": "72f5d74bc946dcd5818175d5cff2466d9f3f2a4452da80d4fabf87e2f7c0e55e",
+    "steps": 480,
+    "tensors": 25,
+    "values": 32238,
+    "weights_sha256": "43e396af427018c60c41f421bfea375d17fa56b5f76f11f640dd78a62ad477a0"
+   },
+   "relation": "referenced input",
+   "reports": [
+    "c03d37bd4a1024db8f1710c313970b4ce55b380fcd803ec62117d27772bbc327"
+   ]
+  },
+  "matched-natural-grounding-replay-dDBb9iT0/received/enabled-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     480
+    ],
+    "bytes": 5886422,
+    "category": "grounded_span",
+    "parent_checkpoint": "66d1b8fe8606052448842f9b4edc70cfae698cd3da5318ac3487092558afb6b1",
+    "schema": "mixed-replay-grounded-span-checkpoint/v1",
+    "sha256": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "shapes_sha256": "72f5d74bc946dcd5818175d5cff2466d9f3f2a4452da80d4fabf87e2f7c0e55e",
+    "steps": 480,
+    "tensors": 25,
+    "values": 32238,
+    "weights_sha256": "9c0b27cf503492064068f17a4218ffd4b7ace419f6686ff9b69bed38b2ebe6b5"
+   },
+   "relation": "referenced input",
+   "reports": [
+    "c03d37bd4a1024db8f1710c313970b4ce55b380fcd803ec62117d27772bbc327"
+   ]
+  },
+  "matched-natural-span-continuation-DJDFMpnZ/received/mixed-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     384
+    ],
+    "bytes": 3894135,
+    "category": "natural_span",
+    "parent_checkpoint": "41f82992213871ae4480627224e2bcab93990a46d661284641d0886bb1849c44",
+    "schema": "native-dimensional-source-span-checkpoint/v1",
+    "sha256": "2ffdf6db515b1d456481cf12f15c0c7f0338e8ecdcd6c47f52d36214a0498a66",
+    "shapes_sha256": "62d2e68415f1f07dcb7e193c5b628cd03e7734a4c91da432cc89195d515364d1",
+    "steps": 384,
+    "tensors": 19,
+    "values": 31559,
+    "weights_sha256": "488501975cfbba7a83d63980a9dde433377eed19b3b96647eca8a675494bf6b6"
+   },
+   "relation": "referenced input",
+   "reports": [
+    "094c1e8ba22c7e8fde4321f688b20f29e470f2c667f1948f40e675a7b96a75e2"
+   ]
+  },
+  "matched-natural-span-continuation-DJDFMpnZ/received/ordinary-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     384
+    ],
+    "bytes": 3890889,
+    "category": "natural_span",
+    "parent_checkpoint": "4136145dd6be4372cdd93e930a08f3c56be5a5dad0cfb6c2a35384e951cb74e8",
+    "schema": "native-dimensional-source-span-checkpoint/v1",
+    "sha256": "b20d1880e5c304591d0a09676be821a76c3f23c6fe614de44724470983f174dd",
+    "shapes_sha256": "62d2e68415f1f07dcb7e193c5b628cd03e7734a4c91da432cc89195d515364d1",
+    "steps": 384,
+    "tensors": 19,
+    "values": 31559,
+    "weights_sha256": "1682ea4e935a7ccabfbe5797bbd638704f66868945845206162632b3915ea92f"
+   },
+   "relation": "referenced input",
+   "reports": [
+    "c03d37bd4a1024db8f1710c313970b4ce55b380fcd803ec62117d27772bbc327",
+    "094c1e8ba22c7e8fde4321f688b20f29e470f2c667f1948f40e675a7b96a75e2"
+   ]
+  },
+  "matched-span-width-iYLea6Ay/width48-1729-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1945103,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22790,
+     "path": "matched-span-width-iYLea6Ay/width48-1729-fit/fit-result.json",
+     "sha256": "7952d166fbe6ddde958cc1840b37139084c8001548110e3894d72c47233d6ec5"
+    },
+    "parent_checkpoint": "08f0ab3bc620d4a9812a0f7e04b8f789e0cfe8f37e9c87a0a053fa71a1b4de7a",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "3d820a7a0b0e36665f4eb975e28567df74d624a16d3c1b68621039133d77f410",
+    "shapes_sha256": "62d2e68415f1f07dcb7e193c5b628cd03e7734a4c91da432cc89195d515364d1",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 31559,
+    "weights_sha256": "4aa947f06fcf283e3b5d99ad235724f66be7dc6c370c0ee0aeb7b860090f3851"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "4c5afcd262777e50f9f20d87771f3d550ab7b92f315532b02a02d6336fe673f9"
+   ]
+  },
+  "matched-span-width-iYLea6Ay/width48-1733-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1945236,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22749,
+     "path": "matched-span-width-iYLea6Ay/width48-1733-fit/fit-result.json",
+     "sha256": "3fa72ecd5e71e9bb2485862c729454160f20b1581a8a08849570e07b5263abf1"
+    },
+    "parent_checkpoint": "be9c469dad2cde6cdf8b588b5eb4d7b964d52ba297b78d0a4739c623203da30e",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "0c72d9bed46581cb4772ace269c1efaa61629a4bd085b37ecee83c3507784a6e",
+    "shapes_sha256": "62d2e68415f1f07dcb7e193c5b628cd03e7734a4c91da432cc89195d515364d1",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 31559,
+    "weights_sha256": "2386faa73804cdd49726bfe5544e0d95e09b202dab5d647cc225356d5f496d48"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "4c5afcd262777e50f9f20d87771f3d550ab7b92f315532b02a02d6336fe673f9"
+   ]
+  },
+  "multiword-role-augmentation-hs1kyBwB/mixed_word_count-1729-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1176854,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22572,
+     "path": "multiword-role-augmentation-hs1kyBwB/mixed_word_count-1729-fit/fit-result.json",
+     "sha256": "bf649ff041ee985a36a157b6190c4c5fe4a66eeb027e0029c3773433ba028c8e"
+    },
+    "parent_checkpoint": "8081bfca3bba60a69ffbcf0f6908981c056697c8c75f88966d37e2d2033655f0",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "45100ad6abd0ce03462fb478db6e2216a23d4da7a6313f676bd8c4a51994789d",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "38838a7eeac5ef7650cd3eab0570657e43a741e3ea4bad07dd885cbc95051866"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "1fb47e01ce627ef73337fd89ee21198c98c12fec167ebf8ddd3d4ebbca57eeb7"
+   ]
+  },
+  "multiword-role-augmentation-hs1kyBwB/mixed_word_count-1733-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1177242,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22704,
+     "path": "multiword-role-augmentation-hs1kyBwB/mixed_word_count-1733-fit/fit-result.json",
+     "sha256": "697cb8602248a303385d410f97688e598490cfc4fcdd8c4cbbc3823534477fbb"
+    },
+    "parent_checkpoint": "864d69bf95f3dab8872677b231a2d043c443833ba522e10485da1968d77eb53c",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "6dd8dab7419481abf3f578464a1c8a207663e14695b49d830495225126c58127",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "b5fe27e642e06d064909c00b02e5057702bc37c6134ef7f0ead2dc3554006da0"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "1fb47e01ce627ef73337fd89ee21198c98c12fec167ebf8ddd3d4ebbca57eeb7"
+   ]
+  },
+  "multiword-role-augmentation-hs1kyBwB/single_diverse-1729-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1176950,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22611,
+     "path": "multiword-role-augmentation-hs1kyBwB/single_diverse-1729-fit/fit-result.json",
+     "sha256": "e538a465101406e0df1b25185fe44ac915706edbf3b6a5ff56c452bc006a56d5"
+    },
+    "parent_checkpoint": "c5a9efb326b8f84bc11ce30109a2243ab90117629c9c23687ef775c528563153",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "5d6923b9db3153a431d3650f11ebe0a38e7eddace4d8972f96e901f1159ee480",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "96fb8522d494356c3e7cfb2d7d73d85026020d7f8162ae245278f96a455c7ffd"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "1fb47e01ce627ef73337fd89ee21198c98c12fec167ebf8ddd3d4ebbca57eeb7"
+   ]
+  },
+  "multiword-role-augmentation-hs1kyBwB/single_diverse-1733-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1177322,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22807,
+     "path": "multiword-role-augmentation-hs1kyBwB/single_diverse-1733-fit/fit-result.json",
+     "sha256": "461d29d432f04d042c3610da8321f827cdf523cb243b62bd667671da24c3fc1c"
+    },
+    "parent_checkpoint": "1c746fe3efbe6b8063d1fad0f50cf905e44a6a59c13d036069f15b022855ddd2",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "e40d5c9e662bba115c82e47681b785afa20e01ef35204601789b47a9a2b96d2a",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "ebcca08cd6328689bd23a6b553321c7711c8ae0e7a8f5f8d0b3026c113176b7d"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "1fb47e01ce627ef73337fd89ee21198c98c12fec167ebf8ddd3d4ebbca57eeb7"
+   ]
+  },
+  "object-presence-lean-trial-9725yEpg/alternate-fit/fit-execution/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 25,
+      "step": 96,
+      "trainable": 25,
+      "weight_sha256": "544c4d32128a6eed76f97699cd475d00fffc1bd7cc15919c8cdb932d9928335f"
+     },
+     "supervised": {
+      "parameters": 25,
+      "step": 96,
+      "trainable": 25,
+      "weight_sha256": "b0b50f69bf21413194e72eff08826fb2c4281a3b6aa87d6dc699b5e8e99b4d80"
+     }
+    },
+    "base_weight_sha256": null,
+    "bytes": 7739,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "parent_local": [],
+    "sha256": "1ebab92e078f02625915acf163ca040b84cc8cb3d02655dbe4d6c7399ef60ced"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "32bff6d904a9d45dc063197e5edddd49c24a98b6733be98884a3ff3f05f951da"
+   ]
+  },
+  "original-boundary-fit-corrected-hzgwJLmO/received/actual/checkpoint-200.json": {
+   "facts": {
+    "bytes": 1094036,
+    "category": "boundary_legacy",
+    "optimizer": "explicitly unsupported",
+    "sha256": "9f0e295547317b11f1d44df72286f0b465b0ea550ea6cc3ad8b70d257ab52ea0",
+    "steps": 200,
+    "tensors": 13,
+    "values": 37059
+   },
+   "relation": "referenced input",
+   "reports": [
+    "5ccbaa77fe905d51ef904832551ec739062573f8e9e176b4dc47710473917cf7"
+   ]
+  },
+  "original-boundary-fit-corrected-hzgwJLmO/received/dimensional-source-only-parent.json": {
+   "facts": {
+    "bytes": 2588960,
+    "category": "zero_step_source_parent",
+    "optimizer": "empty mapping at zero steps",
+    "parent_checkpoint": null,
+    "schema": "native-dimensional-source-span-checkpoint/v1",
+    "sha256": "dad1c2594566bb542844cc6463e5da09e11e09c367e001bf75deb207a784a185",
+    "steps": 0,
+    "tensors": 19,
+    "values": 31559
+   },
+   "relation": "referenced input",
+   "reports": [
+    "094c1e8ba22c7e8fde4321f688b20f29e470f2c667f1948f40e675a7b96a75e2",
+    "5ccbaa77fe905d51ef904832551ec739062573f8e9e176b4dc47710473917cf7"
+   ]
+  },
+  "phrase-modality-repair-1te7nVCg/mixed_action_phrases-1729-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "frozen": 197,
+     "kernel_binary": 197,
+     "kernel_length": 197,
+     "supervised": 197
+    },
+    "bytes": 27048,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "2e2f80075f8cd3f23ec65d83061396d8f8d3206391f5f51ed18b44f5b7e7064b",
+    "parent_local": [
+     "learned-action-phrase-En73SA2N/mixed_action_phrases-1729-fit/checkpoint.json"
+    ],
+    "parent_state": "289867aa61942543b3fb9a0b087a2e08b199503450690eb19a1aab84daaa5cc4",
+    "sha256": "a638339ccfe562e8740bc3e9cf6e0bb2f97d479d6c56a7c2e93b33b13034e65f"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "51c6c0ad915fa19738f7f537e663b72a8c8c652aa91eb10037c19e3960b05b3b"
+   ]
+  },
+  "phrase-modality-repair-1te7nVCg/mixed_action_phrases-1733-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "frozen": 197,
+     "kernel_binary": 197,
+     "kernel_length": 197,
+     "supervised": 197
+    },
+    "bytes": 27101,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "effa2f5670fdbe85344af3c961199cda74861d0e580faf5fc9dce3c14ee8ee5a",
+    "parent_local": [
+     "learned-action-phrase-En73SA2N/mixed_action_phrases-1733-fit/checkpoint.json"
+    ],
+    "parent_state": "cc170375ebd3b449be6bc7a9baf2de34b90e6ffdea85e95b5ea66cd61bbd7308",
+    "sha256": "49c61741aff68cf1437d3f440d9d6906fefdbccb2b0ef5230f94a5f519bb55cb"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "51c6c0ad915fa19738f7f537e663b72a8c8c652aa91eb10037c19e3960b05b3b"
+   ]
+  },
+  "proof-hidden-width16-train-mFsN7m02/fit/checked_feedback_width16-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "checked_feedback_width16",
+    "bytes": 183984,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "6a194f91007dfed200ad6e24802ff47ed38570141358c058bcf204488d745398",
+    "sha256": "53e80a07f770da0d9c5c807a533b83dab7c1b07ddcd07dc41b3eec798f8e961c",
+    "steps": 160,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "dcb8642f64763c1b183b9dfe5340878d5ae32c9af3eb95449dd2dcc6af4a48e2",
+    "tensor_bytes": 177600
+   },
+   "relation": "referenced input",
+   "reports": [
+    "fa8f57272a0234f4f786a01881f1672caff42d88ffb843bbd663d0bf614eb235"
+   ]
+  },
+  "proof-hidden-width16-train-mFsN7m02/fit/checked_feedback_width16-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "checked_feedback_width16",
+    "bytes": 374791,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "68dcedb104401d347ab4f1eb67581b461857cd4abc25766bf6d94743e83b3820",
+    "sha256": "97a5e954e1bb9d5a2bc782295dd878afc6f684eaf7260e0f52fbfb40eb1138ba",
+    "steps": 160,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "82a50a11fe0d9b5ea781347181b87ece607c8a632d50f0bd9ae7a7f86f538621",
+    "tensor_bytes": 360324
+   },
+   "relation": "referenced input",
+   "reports": [
+    "fa8f57272a0234f4f786a01881f1672caff42d88ffb843bbd663d0bf614eb235"
+   ]
+  },
+  "proof-policy-four-fictional-obligations-m57ob0mK/frozen-policy-before-holdout.json": {
+   "facts": {
+    "bytes": 3000,
+    "category": "standalone_policy",
+    "optimizer": "policy snapshot, no Adam state",
+    "parameters": 2,
+    "sha256": "d37ab07863ccb6042d82ec86697842e8eb76fb7b535451eec2e98e7cefbad85a",
+    "steps": 2
+   },
+   "relation": "same study directory",
+   "reports": [
+    "ccc46e052ff696e4f0a19255f0f42cc37aad85d3bc5a78afd9e3658123afe209"
+   ]
+  },
+  "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "checked_feedback",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "d334c94b5aa8141820b18986968ca361839e1cef974c805a839703f9b38d5e23",
+    "sha256": "21ee566e3901aaf7156779184be8147ad91ef3d7a0a828e3128d7bcac9d40a16",
+    "steps": 160,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "bff8002ae1f3f00a02e16942b281a49c6785e8e4276854d218f44a30977b24ea",
+    "tensor_bytes": 85728
+   },
+   "relation": "referenced input",
+   "reports": [
+    "eec2a0b3b30648970e69cee07c3bd9bedd1225cf989d1639faa4d30b3acaf2c1"
+   ]
+  },
+  "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "checked_feedback",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "c0467554139f1053f73b4e605410737df9fc97f892340744bf87d0065770eb9a",
+    "sha256": "2b024f6e04779e04ef3ce0c3e2af958aa2cff073274266d554f4b9b96acc790c",
+    "steps": 160,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "0ed74bb95b09e5f2daa858b0937546fdf0245db32fda66edac6f9270c389ba71",
+    "tensor_bytes": 176580
+   },
+   "relation": "referenced input",
+   "reports": [
+    "eec2a0b3b30648970e69cee07c3bd9bedd1225cf989d1639faa4d30b3acaf2c1"
+   ]
+  },
+  "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback_plus_prefix_ce-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "checked_feedback_plus_prefix_ce",
+    "bytes": 92144,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "ec0a9679b5bfb3b0242ebf6c6e86427309f3ced159f502e86d6a33fab379a1c3",
+    "sha256": "7ffe1f2c5fc58a17f42085ec6a550191f52c3a38e988195fdf7fbee857bff260",
+    "steps": 160,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "73230d76b6e21b35d102fe59ad33005a7964bb62ff6ba432d39bc88e55f66d9c",
+    "tensor_bytes": 85728
+   },
+   "relation": "referenced input",
+   "reports": [
+    "eec2a0b3b30648970e69cee07c3bd9bedd1225cf989d1639faa4d30b3acaf2c1"
+   ]
+  },
+  "proof-positive-prefix-train-TbJKRTZX/fit/checked_feedback_plus_prefix_ce-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "checked_feedback_plus_prefix_ce",
+    "bytes": 190599,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "28d64f00aed74d3dcd27d5a7404818e962724be74103ad871e3498358bcd76cd",
+    "sha256": "d9bfe19b460f1da240e8b77bd33162544bb0d9cac05f622cae38ab3121826216",
+    "steps": 160,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "224f28a047f3fc1b911909c6e50c885b0c6cbafa056df0db0c4bf107211b515f",
+    "tensor_bytes": 176580
+   },
+   "relation": "referenced input",
+   "reports": [
+    "eec2a0b3b30648970e69cee07c3bd9bedd1225cf989d1639faa4d30b3acaf2c1"
+   ]
+  },
+  "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_original_four-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "checked_feedback_original_four",
+    "bytes": 183984,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "6eae9f8cbd777ca619b94a4d54b0cc8621b10a1dac8cf4a8563960d88948bb1b",
+    "sha256": "8c3c169c2947ef84097e131ab89e325c17ef4e504747e4140063c5804c3377ba",
+    "steps": 192,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "d838146c2ba3b23213b8f56682b5a5b7f6e841c8eb806cdef7b402d583020e6c",
+    "tensor_bytes": 177600
+   },
+   "relation": "referenced input",
+   "reports": [
+    "8994d19c02e0aa7e3976e5e0fed1430f97668a2d721f29ee065542b1ca47639b"
+   ]
+  },
+  "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_original_four-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "checked_feedback_original_four",
+    "bytes": 374791,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "83daf19a11b3910e9bca714d804890371787ad1c2250ed5a7116983bfcccbbee",
+    "sha256": "60637f023eb3ad66aec0a921b720ce343fff4d9d6288a3df89b9722618fe46fc",
+    "steps": 192,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "367d4e917a551b896923cdd9fb3046fe515f9cb36c610158d6d25120ec65cb7c",
+    "tensor_bytes": 360324
+   },
+   "relation": "referenced input",
+   "reports": [
+    "8994d19c02e0aa7e3976e5e0fed1430f97668a2d721f29ee065542b1ca47639b"
+   ]
+  },
+  "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_with_checked_self_rejections-model_state.pt": {
+   "facts": {
+    "archive_entries": 23,
+    "arm": "checked_feedback_with_checked_self_rejections",
+    "bytes": 183984,
+    "category": "learned_model",
+    "opaque_metadata_sha256": "626e9b47fff4647954d01ae2e1b6e221f0a06cbfa637af5a47af75156361846a",
+    "sha256": "7cbb014eeefde121e5ab9090148a88ff11f45be1fee754f8235f02c26ae2d0ef",
+    "steps": 192,
+    "tensor_blocks": 17,
+    "tensor_blocks_sha256": "c2aa25ef9c13268ff7b37fed54d2f4d6c7ec46b67adfa3c384d77dd40ef68fa7",
+    "tensor_bytes": 177600
+   },
+   "relation": "referenced input",
+   "reports": [
+    "8994d19c02e0aa7e3976e5e0fed1430f97668a2d721f29ee065542b1ca47639b"
+   ]
+  },
+  "proof-width16-rejected-rollout-bfTp6AxG/fit/checked_feedback_with_checked_self_rejections-optimizer_state.pt": {
+   "facts": {
+    "archive_entries": 58,
+    "arm": "checked_feedback_with_checked_self_rejections",
+    "bytes": 374791,
+    "category": "learned_optimizer",
+    "opaque_metadata_sha256": "cfae283a39906ec3065e2f7249d786f82f339d1c23c9edf65bcd5bd2eedf9fe2",
+    "sha256": "7059bd6e94d893a79e1961094273f3484f382d7a8803c1f102d1babcff40b7f8",
+    "steps": 192,
+    "tensor_blocks": 52,
+    "tensor_blocks_sha256": "830eb54dbc22d5d86832b37170cf089e42f1345dc4a521c849f04900da1ace99",
+    "tensor_bytes": 360324
+   },
+   "relation": "referenced input",
+   "reports": [
+    "8994d19c02e0aa7e3976e5e0fed1430f97668a2d721f29ee065542b1ca47639b"
+   ]
+  },
+  "quoted-compositional-learning-A31m1gF6/actual-fit-v01/authored-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     240
+    ],
+    "bytes": 485980,
+    "category": "quoted",
+    "recipe": "e478c43cad33e38210ec22725f304e9e0451205e42f5bc8c29276885963f06f1",
+    "sha256": "071f27324921f7c9ee883b876d9c6ca7b8ae93d745e79371a37dd8ebc61cb90d",
+    "shapes_sha256": "0dd66dd7ff4d7b54d90260252e331c6e08626f11fffe075012192a3c7bc2f84c",
+    "tensors": 12,
+    "values": 8295,
+    "weights_sha256": "a9a61610822cd6b2696b31707bb3e50de246ef4ff80c1d422d7d9db81ff0a838"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "34d6da411d81be7646a853a6a3887ddd670b0efb18de6b241267b6081c13fdc5",
+    "3f347d83d8612f6a2b33846d0c032a64623049b450a851be5e2987afbab5c563",
+    "76159318b6c811830a9e79dd90d6949dd2ab8b5f8a6f197db77f923376b1d053"
+   ]
+  },
+  "quoted-compositional-learning-A31m1gF6/actual-fit-v01/expanded-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     240
+    ],
+    "bytes": 509381,
+    "category": "quoted",
+    "recipe": "e478c43cad33e38210ec22725f304e9e0451205e42f5bc8c29276885963f06f1",
+    "sha256": "52f631a0836a30ed96d4fd768b5cbaae557949bb3c77ca6e5bb732a813977f8d",
+    "shapes_sha256": "0dd66dd7ff4d7b54d90260252e331c6e08626f11fffe075012192a3c7bc2f84c",
+    "tensors": 12,
+    "values": 8295,
+    "weights_sha256": "ea850f15d4a972864643bff469055d11a1594309fc50be418eea59644c035e22"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "34d6da411d81be7646a853a6a3887ddd670b0efb18de6b241267b6081c13fdc5",
+    "3f347d83d8612f6a2b33846d0c032a64623049b450a851be5e2987afbab5c563",
+    "76159318b6c811830a9e79dd90d6949dd2ab8b5f8a6f197db77f923376b1d053"
+   ]
+  },
+  "quoted-compositional-learning-A31m1gF6/factored/actual-fit-v01/authored-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     240
+    ],
+    "bytes": 434413,
+    "category": "quoted",
+    "recipe": "ac0a1afe5e5996bc112a2813bf41c5264f10bbd4a51b3ca309c5bd26982c6d34",
+    "sha256": "0d8ce07d0c315e0f569716c8673265b2847bfb486794f20d2204ab2a5cdaf764",
+    "shapes_sha256": "b71dbf1e024f44a29af8b9de02ed1679988d0e487d4f95070d29951b95f3449a",
+    "tensors": 12,
+    "values": 7143,
+    "weights_sha256": "ed487a5191af481fa28209ecf4ebbcafadc2f9c64ba1c2a510e9bc4b1a7f0bf1"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "34d6da411d81be7646a853a6a3887ddd670b0efb18de6b241267b6081c13fdc5",
+    "3f347d83d8612f6a2b33846d0c032a64623049b450a851be5e2987afbab5c563",
+    "76159318b6c811830a9e79dd90d6949dd2ab8b5f8a6f197db77f923376b1d053"
+   ]
+  },
+  "quoted-compositional-learning-A31m1gF6/factored/actual-fit-v01/expanded-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     240
+    ],
+    "bytes": 434484,
+    "category": "quoted",
+    "recipe": "ac0a1afe5e5996bc112a2813bf41c5264f10bbd4a51b3ca309c5bd26982c6d34",
+    "sha256": "4339ec517556a36cb5cf96789b1cc2af1d765b1df23377cb3e1ac39ac0b30f74",
+    "shapes_sha256": "b71dbf1e024f44a29af8b9de02ed1679988d0e487d4f95070d29951b95f3449a",
+    "tensors": 12,
+    "values": 7143,
+    "weights_sha256": "47f41a69ec43de69c7674d9a352a2fc153d791a12dc8bbc3d288461fd22ce092"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "34d6da411d81be7646a853a6a3887ddd670b0efb18de6b241267b6081c13fdc5",
+    "3f347d83d8612f6a2b33846d0c032a64623049b450a851be5e2987afbab5c563",
+    "76159318b6c811830a9e79dd90d6949dd2ab8b5f8a6f197db77f923376b1d053"
+   ]
+  },
+  "quoted-token-local-learning-eyIBIcHt/actual-fit-v01/width-16-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     240
+    ],
+    "bytes": 467281,
+    "category": "quoted",
+    "recipe": "5808599c2a4bbe264587f8d7598679c2172d9dde087d8f4e9dcb3f9e247e160f",
+    "sha256": "84cc1009440a26db25606fc7fe5ad68e0e9748eb5956f8f69d2ebbe9ea763d36",
+    "shapes_sha256": "43785242df6cd190a97159d0eac1c61162a66bb1158b2a910b8175860ded3317",
+    "tensors": 12,
+    "values": 7655,
+    "weights_sha256": "75afa9617711ae2287b0f62f29028c7d702e7f5cbc8235c09c0266ddc0113068"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "078f7dfb1e01b005b2d688dd50afc5bbb47bd978a9dad338e4b7da1c8bf28489"
+   ]
+  },
+  "quoted-token-local-learning-eyIBIcHt/actual-fit-v01/width-32-checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     240
+    ],
+    "bytes": 1033661,
+    "category": "quoted",
+    "recipe": "5808599c2a4bbe264587f8d7598679c2172d9dde087d8f4e9dcb3f9e247e160f",
+    "sha256": "0a51407aca0fd48e99f3272831e256012b3ab836f584954174cc0dc3e9e22192",
+    "shapes_sha256": "bf7e0d6e5c0661f0937e17c672b571cd781d7089214fc90494536523b228319f",
+    "tensors": 12,
+    "values": 16263,
+    "weights_sha256": "8cdc0d370cd4356718c73e690f496d6a32aa8efd3be111a099ac0e9d00322931"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "078f7dfb1e01b005b2d688dd50afc5bbb47bd978a9dad338e4b7da1c8bf28489"
+   ]
+  },
+  "retained-role-roster-attribution-tAJ7aWNb/ranker-train/fit-execution/fit.json": {
+   "facts": {
+    "arms": {
+     "expected_checked_reward": {
+      "parameters": 25,
+      "step": 96,
+      "trainable": 25,
+      "weight_sha256": "456b7d641ce3e5f01962b44b77269ba3f6e8df6b4b6fb34a959d16e063a27d10"
+     },
+     "supervised": {
+      "parameters": 25,
+      "step": 96,
+      "trainable": 25,
+      "weight_sha256": "ad63d40eec4d6dc9288f034f823bf9fef5b8dde7e1e438864b2b1d47f03c64fa"
+     }
+    },
+    "base_weight_sha256": null,
+    "bytes": 7736,
+    "category": "residual_ranker",
+    "parent_checkpoint": "0072db89b09d58f34c0a48b65ca103fd5664845a4d82297f60f166e31d90a761",
+    "parent_local": [],
+    "sha256": "6018a16f3d5b96ebedca7701e2588dc1eac5ff20e76c31ac2432b50881d374b9"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "9230d71516585a010806796e0a8eb06b531b152a6ff60ca63ce521d7464a2ee1"
+   ]
+  },
+  "role-vocabulary-augmentation-CrxfXCDo/augmented-1729-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1178897,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22611,
+     "path": "role-vocabulary-augmentation-CrxfXCDo/augmented-1729-fit/fit-result.json",
+     "sha256": "a8e76a4bd6810ee218af5c74d72f106615de682aae096ec50fb146371935703c"
+    },
+    "parent_checkpoint": "11abb87d12fcb26ad85346d4e37dc6c3f1280eaadc85474fe05500c280559258",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "1e0c0c9ea4ab6d6a1fd357f78d78de79c393f885df4802c07ec67366fe2e45b7",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "273040992ea5c6974bcd5a9d1aeb6aa51c344d89303ad18173b7fc67e7406809"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "ba221bad070593a6e0f22e09dbb1e41be10f98e8f0198b4ae300887c7d8c311b"
+   ]
+  },
+  "role-vocabulary-augmentation-CrxfXCDo/augmented-1733-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1178939,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22717,
+     "path": "role-vocabulary-augmentation-CrxfXCDo/augmented-1733-fit/fit-result.json",
+     "sha256": "811de1bfcb214d03dcbef5f4f7c95fbc6367fa3f25ea00bbd56fa4fa63be4b0a"
+    },
+    "parent_checkpoint": "b33bd1370b249baac9b2c3e2938041aec6a48647a95781534fffd1ca9dc187ae",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "7358ef2c582d47f0484cce57cc0983ed821d18f0daedc1069b77ab9b72172b7f",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "3390826c01ecdd01cc0f76c2d8d83964649e89e9781d4f869a4affcfd34e2811"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "ba221bad070593a6e0f22e09dbb1e41be10f98e8f0198b4ae300887c7d8c311b"
+   ]
+  },
+  "role-vocabulary-augmentation-CrxfXCDo/plain-1729-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1176096,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22595,
+     "path": "role-vocabulary-augmentation-CrxfXCDo/plain-1729-fit/fit-result.json",
+     "sha256": "96d1a1c43da4c3509f3447dee55ee84c48179de301a43d944ff7670856f137e7"
+    },
+    "parent_checkpoint": "900a2c568b10c34dbc79afd20fdcb00b24bac4b0e6ffbe81b72834e88cfbf0e4",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "ca748774c51206901d4c22f5b24e230013b7d6413d214f0fab07d9ff92d6000a",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "fe5e27be444440ed371c5f1c0a2538aa1dc3d9e11aafc41c4b1ae4b1896ed639"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "ba221bad070593a6e0f22e09dbb1e41be10f98e8f0198b4ae300887c7d8c311b"
+   ]
+  },
+  "role-vocabulary-augmentation-CrxfXCDo/plain-1733-fit/checkpoint.json": {
+   "facts": {
+    "adam_steps": [
+     768
+    ],
+    "bytes": 1176402,
+    "category": "span",
+    "fit_evidence": {
+     "bytes": 22768,
+     "path": "role-vocabulary-augmentation-CrxfXCDo/plain-1733-fit/fit-result.json",
+     "sha256": "5871eb34a08ccf545450c2869e0811670582e76449d8ae08061095899f94043c"
+    },
+    "parent_checkpoint": "7059eb71d45c7319ed8b4eeb91aa99b19ba0073cb92f4a55b266eb26971e7099",
+    "parent_local": [],
+    "progress": {
+     "epochs_completed": 45,
+     "optimizer_steps": 768,
+     "row_cursor": 48
+    },
+    "progress_matches": true,
+    "sha256": "9f6fdd4e8c72789d279f66445b9f4b58f4929d14b0eac0c5ee2aeda1a7c2571a",
+    "shapes_sha256": "54fbf97c30ef33916c2db3f3476f1e54e3096d57efdd56227163f90ae0559ddb",
+    "tensors": 19,
+    "training_count": 264,
+    "tuning_count": 24,
+    "values": 19879,
+    "weights_sha256": "f6afb372f687058c121d4cc8d6c443fa1fb6be711ac35466014ad45ab6b542b5"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "ba221bad070593a6e0f22e09dbb1e41be10f98e8f0198b4ae300887c7d8c311b"
+   ]
+  },
+  "wide-span-lean-feedback-Pa2QCBpO/width48-1729-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "analytic_rank_two": 293,
+     "frozen": 293,
+     "kernel_binary": 293,
+     "kernel_length": 293,
+     "supervised": 293
+    },
+    "bytes": 50047,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "3d820a7a0b0e36665f4eb975e28567df74d624a16d3c1b68621039133d77f410",
+    "parent_local": [
+     "matched-span-width-iYLea6Ay/width48-1729-fit/checkpoint.json"
+    ],
+    "parent_state": "4ddac1cfd59b6b11117a31e9fefe7ba688347a1b9ad76fa1e0d1f90cf1bb0abf",
+    "sha256": "64e0f3621627feb9b43737128201a491c744df51ee5bb2823025351252f0f9b2"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "b8fbddac6a145360d72cb80353ec6ac01df626752dd16aefc1345d98265fae32"
+   ]
+  },
+  "wide-span-lean-feedback-Pa2QCBpO/width48-1733-fit/overlay.json": {
+   "facts": {
+    "arm_scalars": {
+     "analytic_rank_two": 293,
+     "frozen": 293,
+     "kernel_binary": 293,
+     "kernel_length": 293,
+     "supervised": 293
+    },
+    "bytes": 49978,
+    "category": "modality_heads",
+    "optimizer": "not serialized in this overlay",
+    "parent_checkpoint": "0c72d9bed46581cb4772ace269c1efaa61629a4bd085b37ecee83c3507784a6e",
+    "parent_local": [
+     "matched-span-width-iYLea6Ay/width48-1733-fit/checkpoint.json"
+    ],
+    "parent_state": "25598f6a1633bcafc799b4d0005d039cca1d1a19ef4dbbbebd3861572b68fc42",
+    "sha256": "540ccbf47b51a8b5a610fcc2701840014b2fb2bba0e3ea12e126c82e193b71b7"
+   },
+   "relation": "same study directory",
+   "reports": [
+    "b8fbddac6a145360d72cb80353ec6ac01df626752dd16aefc1345d98265fae32"
+   ]
+  }
+ }
+}
