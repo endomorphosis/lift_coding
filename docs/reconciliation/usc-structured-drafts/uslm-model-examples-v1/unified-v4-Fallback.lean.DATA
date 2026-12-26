@@ -1,0 +1,34 @@
+-- USLM candidate data only. No legal interpretation is certified.
+set_option autoImplicit false
+namespace USLMExampleCitation
+
+inductive Role where
+  | application | breach | condition | domain | exception | governing | necessary | pointer | priority | referenceMeaning | requirement | restriction | saving | topic
+  deriving DecidableEq, Repr
+
+inductive Locator where
+  | present | anaphor | previous | nested | numbered
+  deriving DecidableEq, Repr
+
+structure Link where
+  before : String
+  spelling : String
+  label : String
+  role : Role
+  loc : Locator
+
+abbrev cite := Link.mk
+
+structure Packet where
+  links : List Link
+  ending : String
+
+abbrev citations := Packet.mk
+
+def Link.words (l : Link) := l.before ++ l.spelling ++ l.label
+
+def Packet.words (p : Packet) := String.join (p.links.map Link.words) ++ p.ending
+
+def candidate := citations [cite "No assignment, release, or commutation of compensation or benefits due or payable " "under " "this chapter" .governing .present, cite ", " "except as provided by " "this chapter" .exception .present] ", shall be valid, and such compensation and benefits shall be exempt from all claims of creditors and from levy, execution, and attachment or other remedy for recovery or collection of a debt, which exemption may not be waived."
+
+end USLMExampleCitation

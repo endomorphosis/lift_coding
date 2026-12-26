@@ -1,0 +1,37 @@
+-- USLM candidate data only. No legal interpretation is certified.
+set_option autoImplicit false
+namespace USLMExampleChain
+
+inductive Mode where
+  | obligation | permission | negObligationCue | negPermissionCue
+  | negativeMay | negativeShall | negativeMust | negativeRequired | unresolved
+  deriving DecidableEq, Repr
+
+inductive Site where
+  | stated | shared | parameter
+  deriving DecidableEq
+inductive Edge where
+  | coordination | relative | resumed | unsplit | final
+  deriving DecidableEq
+
+structure Bound where
+  lead : String
+  subject : String
+  cue : String
+  act : String
+  site : Site
+  mode : Mode
+  edge : Edge
+
+structure Packet where
+  sites : List Bound
+  ending : String
+
+def bindAt (l s c a : String) (b : Site) (m : Mode) (e : Edge) : Bound :=
+  ⟨l,s,c,a,b,m,e⟩
+
+def sequenceOf (sites : List Bound) (ending : String) : Packet := ⟨sites,ending⟩
+
+def candidate := sequenceOf [bindAt "" "No clerk " "is required to" " file a report" .stated .negativeRequired .final] "."
+
+end USLMExampleChain

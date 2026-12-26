@@ -1,0 +1,39 @@
+-- USLM candidate data only. No legal interpretation is certified.
+set_option autoImplicit false
+namespace USLMExampleAttribution
+
+inductive Mode where
+  | obligation | permission | negObligationCue | negPermissionCue
+  | negativeMay | negativeShall | negativeMust | negativeRequired | unresolved
+  deriving DecidableEq, Repr
+
+inductive Relation where
+  | application | membership | extent | treatment | deeming | consideration | regard
+  | construction | interpretation | designation | commencement
+  deriving DecidableEq, Repr
+
+inductive Status where
+  | inclusion | exclusion | equivalence | unresolved
+  deriving DecidableEq, Repr
+
+inductive Role where
+  | available | absent
+  deriving DecidableEq, Repr
+
+structure Packet where
+  lead : String
+  argument : String
+  cue : String
+  mode : Mode
+  verb : String
+  relation : Relation
+  status : Status
+  role : Role
+  target : String
+  ending : String
+
+abbrev attributeOf := Packet.mk
+
+def candidate := attributeOf "Nothing in " "this section" "shall" .negativeShall "be construed" .construction .exclusion .absent "to require consent" "."
+
+end USLMExampleAttribution

@@ -1,0 +1,34 @@
+-- USLM candidate data only. No legal interpretation is certified.
+set_option autoImplicit false
+namespace USLMExampleFinite
+
+inductive Role where
+  | adverse | attribute | ban | counterexample | denyBan | denyDuty | denyLeave | denyStatus | duty | dutyExistence | dutyExistenceNegative | dutyNegative | dutyStatus | dutyStatusNegative | excluded | existence | leave | leaveExistence | leaveExistenceNegative | leaveNegative | leaveStatus | leaveStatusNegative | modalExistence | negativeObject | nestedNegative | noExistence | noLeave | noRequirement | predicated | qualified | universal | witness
+  deriving DecidableEq, Repr
+
+inductive VerbForm where
+  | application | authorization | canForm | commencement | composition | constitution | couldForm | determination | didForm | doForm | establishment | exception | finding | hadForm | hasForm | haveForm | inclusion | mayForm | meaning | mustForm | past | permission | present | prohibition | provision | reference | requirement | shallForm | shouldForm | willForm | wouldForm
+  deriving DecidableEq, Repr
+
+structure Link where
+  before : String
+  subject : String
+  predicate : String
+  role : Role
+  form : VerbForm
+
+abbrev verb := Link.mk
+
+structure Packet where
+  links : List Link
+  ending : String
+
+abbrev finiteClauses := Packet.mk
+
+def Link.words (l : Link) := l.before ++ l.subject ++ l.predicate
+
+def Packet.words (p : Packet) := String.join (p.links.map Link.words) ++ p.ending
+
+def candidate := finiteClauses [verb "(a) The Eastern District " "" "comprises" .attribute .composition] " three divisions."
+
+end USLMExampleFinite
