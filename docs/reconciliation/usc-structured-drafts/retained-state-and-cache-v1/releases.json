@@ -1,0 +1,83 @@
+{
+  "artifacts": {
+    "direct-lean": {
+      "files": [
+        {
+          "bytes": 147195,
+          "git_blob_sha1": "ace5d4b2a56171410dd9ed0517888d650ef69266",
+          "path": "experiments/20261226-legalir-legacy-lean-caches-v1/index.json",
+          "sha256": "acb6521df7f5ab85402e136059ac37fc62337ba86d24df80215b3ceb3b9b11e8"
+        },
+        {
+          "bytes": 2508616,
+          "git_blob_sha1": "d4ee8dce0d7cf898e1a0dc48911c1c89c697d550",
+          "path": "experiments/20261226-legalir-legacy-lean-caches-v1/payload.zip",
+          "sha256": "f7d15efc6fc8048031fea437edd500727bcc7f8b3b8d32840c367ccc45fba0f0"
+        }
+      ],
+      "manifest_sha256": "d688456eba2233b88cf8cb42300f1ce83799844f824353970d2a0a59843dec53",
+      "readback": "Anonymous HTTPS bytes, SHA-256 and Git blob identities matched.",
+      "repository": "Publicus/autoformalization-artifacts",
+      "result": {
+        "artifact_types": {
+          "control": 49,
+          "header": 111
+        },
+        "authority": false,
+        "historical_source_archive_verified": false,
+        "index_sha256": "acb6521df7f5ab85402e136059ac37fc62337ba86d24df80215b3ceb3b9b11e8",
+        "members": 227,
+        "module_facts": {
+          "control": 366,
+          "header": 32,
+          "missing": 22
+        },
+        "owner_originals_verified": false,
+        "records": 65,
+        "sources": 37
+      },
+      "revision": "a23dbf9dff06919a096a263064e00b63b9c9d39d",
+      "type": "dataset"
+    },
+    "states": {
+      "files": [
+        {
+          "bytes": 181002,
+          "git_blob_sha1": "f292ccc6b113f931cac37967a5da7fac34af4999",
+          "path": "experiments/20261226-legalir-recovered-state-controls-v1/index.json",
+          "sha256": "218e0d575aa6c6c95fdd98c16186726f590abad3109633a208fdae3403a8f3a5"
+        },
+        {
+          "bytes": 12582885,
+          "git_blob_sha1": "e4898914c0914179d8bd70058079f89e0aec0f8f",
+          "path": "experiments/20261226-legalir-recovered-state-controls-v1/payload.zip",
+          "sha256": "bd96584bf7fdf864bc7b5799f91402724646a0f2c2e2ff9510675b3c90f77c98"
+        }
+      ],
+      "manifest_sha256": "d272b72d7af1d64c013fe6d142b5d5445c692133c9f74e60f676f5414f05b125",
+      "readback": "Anonymous HTTPS bytes, SHA-256 and Git blob identities matched.",
+      "repository": "Publicus/legal-ir-autoencoder",
+      "result": {
+        "authority": false,
+        "decoder_descriptors": 30,
+        "index_sha256": "218e0d575aa6c6c95fdd98c16186726f590abad3109633a208fdae3403a8f3a5",
+        "members": 247,
+        "states": 245,
+        "types": {
+          "authored-marker": 1,
+          "decoder-fixture": 30,
+          "empty-control": 2,
+          "paired-initializer": 2,
+          "recorded-head-probe": 2,
+          "recorded-numerical-probe": 1,
+          "test-or-diagnostic": 207
+        },
+        "unique_linked_fixture_files": 24
+      },
+      "revision": "a60f715b4ffddc1b0d5af2f0f3ef8542e956fdfc",
+      "type": "model"
+    }
+  },
+  "authority": false,
+  "schema": "legalir-archive-companions/v1"
+}

@@ -1,0 +1,3897 @@
+{
+  "authority": false,
+  "category": "states",
+  "documents": {
+    "USAGE.md": {
+      "bytes": 2964,
+      "git_blob_sha1": "4a263a0f0440e3f8ae3428ed02bf4170d2e463b1",
+      "sha256": "8f2004d615538721fb5278c09f5c546784034daa14ab64c7d4925d0d8e2c643e"
+    },
+    "verify.py.txt": {
+      "bytes": 14554,
+      "git_blob_sha1": "3aa05109038466be63e5e16c37df5695e56d94b5",
+      "sha256": "0cbf7f8f342c1187c7cf0b83d16e9a8c9fe83c54010a4923913f5cfe5cdd1491"
+    }
+  },
+  "index": {
+    "all_training_and_approval_claims_withheld": true,
+    "decoder_links": {
+      "0cd22600c5dfc3f9a487122383f8b49e3d1a5c875717915171ff979491000247": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 4,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d",
+        "optimizer_sha256": "4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706",
+        "original_descriptor": {
+          "bytes": 32583,
+          "git_blob_sha1": "4fb757154478112a7b3708194eb8bbab62e4feaf",
+          "sha256": "0cd22600c5dfc3f9a487122383f8b49e3d1a5c875717915171ff979491000247"
+        },
+        "parent_checkpoint_sha256": "c88933c52ebf9080074f2e675d7d81eb7aa731383369adf0fd972b14447444ba",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "105d32751b519f37f2595eb2bf9f3b759ecb20a3af08f260e47c96dd01d1a025": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b",
+        "optimizer_sha256": "bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649",
+        "original_descriptor": {
+          "bytes": 18272,
+          "git_blob_sha1": "3650ae2d3336993354a992c1c0aab1253131304b",
+          "sha256": "105d32751b519f37f2595eb2bf9f3b759ecb20a3af08f260e47c96dd01d1a025"
+        },
+        "parent_checkpoint_sha256": "83bdfa9a02e19efc279adb723cc1cc441fe39d387c65bf1f3f49278262b0dff4",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "1e144fd77b46bfda4f2b89abecd92ae4c1dd6a857b843231c06899747f455342": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "456b7a39c69478226acfaa4815e964da82347162c1c4ceff6a8522242e80bf0f",
+        "optimizer_sha256": "4a84262d863d1f43053dd9a575b84510c694b59eda84495e90f9489a3166e02a",
+        "original_descriptor": {
+          "bytes": 32605,
+          "git_blob_sha1": "56075829bc06f1ce554b28a317733239b88bb787",
+          "sha256": "1e144fd77b46bfda4f2b89abecd92ae4c1dd6a857b843231c06899747f455342"
+        },
+        "parent_checkpoint_sha256": "72e5e7ce3da5b25918888b171aa45c135239e18b72daa8b7d36587006774bdff",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "260c42727beb7f73a0cf664e489ae57a49bf832adcb636f73f8a1914ada2dc34": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b",
+        "optimizer_sha256": "bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649",
+        "original_descriptor": {
+          "bytes": 18272,
+          "git_blob_sha1": "6c8d8c60e6d54242dd0018bf1bd4684fe2a11bf6",
+          "sha256": "260c42727beb7f73a0cf664e489ae57a49bf832adcb636f73f8a1914ada2dc34"
+        },
+        "parent_checkpoint_sha256": "c3c86d94752293a8ef2e7fb4039106c7816b92e9f092104fadd69ca8b4799300",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "2e8951240bf76fa12588a45ef7e8e65171d28d397fdf55327b432919583b509c": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "63146d4055f8c0fdaaf520f94e6b6221f0226965aafcc32d246fa3e8b15460af",
+        "optimizer_sha256": "1db8a8566c067f2056cee8765008665ae087e2ab95564aca612473b9602c7d9c",
+        "original_descriptor": {
+          "bytes": 18256,
+          "git_blob_sha1": "4475dda67fb08035d09dfd5da046b0d82fb0d012",
+          "sha256": "2e8951240bf76fa12588a45ef7e8e65171d28d397fdf55327b432919583b509c"
+        },
+        "parent_checkpoint_sha256": "43d5781d06be815ecff6dc34f2d287bf4651ea09900deb940ca370ac271d8887",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 2,
+          "row_cursor": 2
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "33025f230809050738c6725eb93bf9881f55c5d09e9f33579add2270cd6d5150": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 4,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d",
+        "optimizer_sha256": "4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706",
+        "original_descriptor": {
+          "bytes": 32562,
+          "git_blob_sha1": "97842b7ddbd306f2978bf8ef4dbf75ee32e634f3",
+          "sha256": "33025f230809050738c6725eb93bf9881f55c5d09e9f33579add2270cd6d5150"
+        },
+        "parent_checkpoint_sha256": "77cab71925d0bc0b31258eea97e0cf359a79ba6ac676127cf10bf4f242e4d2e5",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "33ee6142b1dd67e1ac13ddf65670a534519549576694677fbd527606ac370526": {
+        "backend": "torch-complete-reviewed-decoder/v2:83550fe9b7dbb860cfe3327736ae0bd18cc432d0c32cb643c39238953c41b956",
+        "batch_size": 2,
+        "fixture_only": true,
+        "mode": "torch-weights-only-complete-reviewed-state-pair/v2",
+        "model_sha256": "d7be040201689bc8546f01f9f789b3634afb01cb422e5bf8b94b2fdc17627885",
+        "optimizer_sha256": "2fffc2f8c4759ad2bb91babe8c815e326ee3c8306c8b81ef61c1f4ae6420a471",
+        "original_descriptor": {
+          "bytes": 20345,
+          "git_blob_sha1": "d8fb1002679546290f1f910b0892a71c55abed8a",
+          "sha256": "33ee6142b1dd67e1ac13ddf65670a534519549576694677fbd527606ac370526"
+        },
+        "parent_checkpoint_sha256": "eba77f842fa511d0157b98b88c9430fdf9d99daa314f0fabadb531b8b191f301",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "43d5781d06be815ecff6dc34f2d287bf4651ea09900deb940ca370ac271d8887": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b",
+        "optimizer_sha256": "bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649",
+        "original_descriptor": {
+          "bytes": 18264,
+          "git_blob_sha1": "b914b29589f87280c112850279b89d481dc4f740",
+          "sha256": "43d5781d06be815ecff6dc34f2d287bf4651ea09900deb940ca370ac271d8887"
+        },
+        "parent_checkpoint_sha256": "9b763d70cdc003ce91349a3d178442ae07f6ab9c741a62a0882c400d6f7764dd",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "4a95fbd400d9b5e6bcdee6e8b151a36768f5c9befadb244bde95f2705bab946f": {
+        "backend": "torch-complete-reviewed-decoder/v2:f442fcca24901f31025dc664b56573b76cb76e68e83ccf7f4c057532c5e19bca",
+        "batch_size": 2,
+        "fixture_only": true,
+        "mode": "torch-weights-only-complete-reviewed-state-pair/v2",
+        "model_sha256": "5d90ccd9e200ffd4a3f93b063fe7c6bee455c8a210114d6d11ee13c8566790d1",
+        "optimizer_sha256": "9243ce3586872a4bbc2cf349abc8e141050c2c842f01987971c697a4e05541e9",
+        "original_descriptor": {
+          "bytes": 20896,
+          "git_blob_sha1": "8cb41f116edba57d5901b97aefd331e5019963cb",
+          "sha256": "4a95fbd400d9b5e6bcdee6e8b151a36768f5c9befadb244bde95f2705bab946f"
+        },
+        "parent_checkpoint_sha256": "5b356f7d6fc627f4ef9c1f312c9162eb5c90692aa766710babaf545964bc4606",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "557ac1acc73d0c594a67224ad19ce26709ea06c8cea2a6bbcf9ba9008cb92201": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "63146d4055f8c0fdaaf520f94e6b6221f0226965aafcc32d246fa3e8b15460af",
+        "optimizer_sha256": "1db8a8566c067f2056cee8765008665ae087e2ab95564aca612473b9602c7d9c",
+        "original_descriptor": {
+          "bytes": 18268,
+          "git_blob_sha1": "dcbd946dec8e8cfc96f5f1cec844ab5b8d9798c1",
+          "sha256": "557ac1acc73d0c594a67224ad19ce26709ea06c8cea2a6bbcf9ba9008cb92201"
+        },
+        "parent_checkpoint_sha256": "9b763d70cdc003ce91349a3d178442ae07f6ab9c741a62a0882c400d6f7764dd",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 2,
+          "row_cursor": 2
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "5aaef14f792d3a60552b342b5f85b3faa28736bd0390ac74d70197c828fa783b": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 4,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d",
+        "optimizer_sha256": "4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706",
+        "original_descriptor": {
+          "bytes": 32558,
+          "git_blob_sha1": "1fbcedd8b598d30c593a7ddb4713ae9e6509fed1",
+          "sha256": "5aaef14f792d3a60552b342b5f85b3faa28736bd0390ac74d70197c828fa783b"
+        },
+        "parent_checkpoint_sha256": "90c3f36deea5cf53f48eb24b474c95689a2d4d08ea6be9627d6e8f22f8e97620",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "60bf05cd4dd33e176a340282711bc70e81ac7fb96233b2071c085b77c81e4ab4": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b",
+        "optimizer_sha256": "bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649",
+        "original_descriptor": {
+          "bytes": 18297,
+          "git_blob_sha1": "ee886ffc9909fdab7fbd5beeebdca31dba09c730",
+          "sha256": "60bf05cd4dd33e176a340282711bc70e81ac7fb96233b2071c085b77c81e4ab4"
+        },
+        "parent_checkpoint_sha256": "6176931603173cbac401b1f3818a3f77d3f75cac52d86ab8ca9cb0ec2cef382b",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "6ab26eb8469f1cc86b9d4639c17dbd31d106a77e6470328b7bc07c501ef51382": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "456b7a39c69478226acfaa4815e964da82347162c1c4ceff6a8522242e80bf0f",
+        "optimizer_sha256": "4a84262d863d1f43053dd9a575b84510c694b59eda84495e90f9489a3166e02a",
+        "original_descriptor": {
+          "bytes": 32580,
+          "git_blob_sha1": "e6395f283496f3f389405bfbdaa6cea666cee713",
+          "sha256": "6ab26eb8469f1cc86b9d4639c17dbd31d106a77e6470328b7bc07c501ef51382"
+        },
+        "parent_checkpoint_sha256": "82153ba36d8d8de9d7a1ba62fc576842bb88eca553765c50db0255118fdaf6bf",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "7735730822b3aa550f6c607d274088cfdfd320973fe59165e19f4694cc5cf6f1": {
+        "backend": "torch-complete-reviewed-decoder/v2:f442fcca24901f31025dc664b56573b76cb76e68e83ccf7f4c057532c5e19bca",
+        "batch_size": 2,
+        "fixture_only": true,
+        "mode": "torch-weights-only-complete-reviewed-state-pair/v2",
+        "model_sha256": "5d90ccd9e200ffd4a3f93b063fe7c6bee455c8a210114d6d11ee13c8566790d1",
+        "optimizer_sha256": "9243ce3586872a4bbc2cf349abc8e141050c2c842f01987971c697a4e05541e9",
+        "original_descriptor": {
+          "bytes": 20900,
+          "git_blob_sha1": "43c39861b8b5206439b9e68e03006515b18f3185",
+          "sha256": "7735730822b3aa550f6c607d274088cfdfd320973fe59165e19f4694cc5cf6f1"
+        },
+        "parent_checkpoint_sha256": "e02ed299289cb98ad8a64597bbb1ca743a67de3f7c0e5c93fcd6ba712a8b5683",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "7761892359c9cfc174be2751e1a7c13ed971375bb3349dcda4cd1d4a26480085": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "5819ec158e1d1de64807b66997dc2c0d9325d72c90d847c8ca79d4a6537821f8",
+        "optimizer_sha256": "ac3bb9d487f8e213606b54de0845a8573ad57e949028cf28bda5b20736969803",
+        "original_descriptor": {
+          "bytes": 32639,
+          "git_blob_sha1": "dbe691040f4a71ee2100f6b04e3ffd41841cfd33",
+          "sha256": "7761892359c9cfc174be2751e1a7c13ed971375bb3349dcda4cd1d4a26480085"
+        },
+        "parent_checkpoint_sha256": "eb1b0c2143a4f6597e8e9753801f49866bc7f5ff5382b7ded1ba338207be8044",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "77cab71925d0bc0b31258eea97e0cf359a79ba6ac676127cf10bf4f242e4d2e5": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 4,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "b8c00f7a839377e99cd888c41bc5ea4ecebc18975c2947e2eaa2581509aa0d1b",
+        "optimizer_sha256": "1f065b2fac69b063acadf046563a129474f2e7f687a93624616c1d000f27057a",
+        "original_descriptor": {
+          "bytes": 32558,
+          "git_blob_sha1": "849b9ba125193cb47debed9d3f3ed82f56fb4109",
+          "sha256": "77cab71925d0bc0b31258eea97e0cf359a79ba6ac676127cf10bf4f242e4d2e5"
+        },
+        "parent_checkpoint_sha256": "90c3f36deea5cf53f48eb24b474c95689a2d4d08ea6be9627d6e8f22f8e97620",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 4
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "809939d9cc5f523683349e74a692f66b9fe72f14ec7a1da2d4c0a22b45db8688": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 4,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "b8c00f7a839377e99cd888c41bc5ea4ecebc18975c2947e2eaa2581509aa0d1b",
+        "optimizer_sha256": "1f065b2fac69b063acadf046563a129474f2e7f687a93624616c1d000f27057a",
+        "original_descriptor": {
+          "bytes": 32583,
+          "git_blob_sha1": "01475ef2e5a794a54dd51194b67181e9e372f0bd",
+          "sha256": "809939d9cc5f523683349e74a692f66b9fe72f14ec7a1da2d4c0a22b45db8688"
+        },
+        "parent_checkpoint_sha256": "c88933c52ebf9080074f2e675d7d81eb7aa731383369adf0fd972b14447444ba",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 4
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "8111f24d8c5af43bf6d2f0cbc3977c8fe077eae9e90e9fef6f81a7e2b4e813ac": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "456b7a39c69478226acfaa4815e964da82347162c1c4ceff6a8522242e80bf0f",
+        "optimizer_sha256": "4a84262d863d1f43053dd9a575b84510c694b59eda84495e90f9489a3166e02a",
+        "original_descriptor": {
+          "bytes": 32401,
+          "git_blob_sha1": "b8614fedc8565c475058d9174db2f02f41c194b3",
+          "sha256": "8111f24d8c5af43bf6d2f0cbc3977c8fe077eae9e90e9fef6f81a7e2b4e813ac"
+        },
+        "parent_checkpoint_sha256": "1768e2c087dfd7f1428d0770f99d2fca7c3e7977d3967d764b546e1eaef09957",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "93d67751e9670e3ab7d1b0eefd4f238be464f36adb782c1dd9af1eb50752616b": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "5819ec158e1d1de64807b66997dc2c0d9325d72c90d847c8ca79d4a6537821f8",
+        "optimizer_sha256": "ac3bb9d487f8e213606b54de0845a8573ad57e949028cf28bda5b20736969803",
+        "original_descriptor": {
+          "bytes": 32843,
+          "git_blob_sha1": "0840443ef30953395f5841e639edfba923e3bb15",
+          "sha256": "93d67751e9670e3ab7d1b0eefd4f238be464f36adb782c1dd9af1eb50752616b"
+        },
+        "parent_checkpoint_sha256": "4fd5d517bae019fc1dd318f7e81c6d47065876d9bb88843a8792c3e4370851ef",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "97a16fd34e115a3128403905a72af9c7b0999d5e684434a8b43a08de26b93b01": {
+        "backend": "torch-complete-reviewed-decoder/v2:83550fe9b7dbb860cfe3327736ae0bd18cc432d0c32cb643c39238953c41b956",
+        "batch_size": 2,
+        "fixture_only": true,
+        "mode": "torch-weights-only-complete-reviewed-state-pair/v2",
+        "model_sha256": "d7be040201689bc8546f01f9f789b3634afb01cb422e5bf8b94b2fdc17627885",
+        "optimizer_sha256": "2fffc2f8c4759ad2bb91babe8c815e326ee3c8306c8b81ef61c1f4ae6420a471",
+        "original_descriptor": {
+          "bytes": 20349,
+          "git_blob_sha1": "0adbe6969603e17ada875ad9f47cf6d50384643d",
+          "sha256": "97a16fd34e115a3128403905a72af9c7b0999d5e684434a8b43a08de26b93b01"
+        },
+        "parent_checkpoint_sha256": "e0e710320741fbc9e4865dd2c017c1d630925e9a5f20ae2ff56f5daa8965a338",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "af637a1c6d8c9792291c77563abb2fa7732efd6822648da3e63edd83db68aa4d": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b",
+        "optimizer_sha256": "bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649",
+        "original_descriptor": {
+          "bytes": 17965,
+          "git_blob_sha1": "743b6888352c81255dab94f13d71bce0e128a50b",
+          "sha256": "af637a1c6d8c9792291c77563abb2fa7732efd6822648da3e63edd83db68aa4d"
+        },
+        "parent_checkpoint_sha256": "9e54e76918e08f5ee6f9a62027bcd7543adb5ec77ccd45b0f4fd5ad214553dbb",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "b6716ae8ff9d82516bab7c6e2d80915064f507b8e24f6569a49fb63ea72577e0": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 4,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d",
+        "optimizer_sha256": "4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706",
+        "original_descriptor": {
+          "bytes": 32587,
+          "git_blob_sha1": "b8f47c31d475e8669a84afa51b9637362c82968e",
+          "sha256": "b6716ae8ff9d82516bab7c6e2d80915064f507b8e24f6569a49fb63ea72577e0"
+        },
+        "parent_checkpoint_sha256": "809939d9cc5f523683349e74a692f66b9fe72f14ec7a1da2d4c0a22b45db8688",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "b92256328056b28911459d2444e312318429e1a7bf0654f2f6671b88f1672cf7": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "5819ec158e1d1de64807b66997dc2c0d9325d72c90d847c8ca79d4a6537821f8",
+        "optimizer_sha256": "ac3bb9d487f8e213606b54de0845a8573ad57e949028cf28bda5b20736969803",
+        "original_descriptor": {
+          "bytes": 32843,
+          "git_blob_sha1": "a15622902e560e6e2d9a17b538eebb5463e26a05",
+          "sha256": "b92256328056b28911459d2444e312318429e1a7bf0654f2f6671b88f1672cf7"
+        },
+        "parent_checkpoint_sha256": "1935a44bf624ebf2ca7bc8d36b9ce5ce790472a3244d8aac873f5b9171d3263d",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "b9c4e1044da2cec00ff9267c128d57a2a4658df2cd003784c6c62be964be555e": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 6,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "05f809abdd344da7a317b8a174e222a33b74f0678a43372086df97a09359a9df",
+        "optimizer_sha256": "58feb700a818022b6d86dac1521d21b0f0fae65be4f5242a96e2f7387686bb13",
+        "original_descriptor": {
+          "bytes": 32639,
+          "git_blob_sha1": "35bee282a2fd65823cfd92f268b5aa8db7b26a82",
+          "sha256": "b9c4e1044da2cec00ff9267c128d57a2a4658df2cd003784c6c62be964be555e"
+        },
+        "parent_checkpoint_sha256": "499ad6f54f5f6e9d9cd828b5339ca6bf7b9bc7b7895d31f62cf79b835fd544f3",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 1,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "c6b71c474b39d75efc9f8d7ff2f6fe3eef96f4a33a170d8d636d6138db5cd506": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 1,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "5819ec158e1d1de64807b66997dc2c0d9325d72c90d847c8ca79d4a6537821f8",
+        "optimizer_sha256": "ac3bb9d487f8e213606b54de0845a8573ad57e949028cf28bda5b20736969803",
+        "original_descriptor": {
+          "bytes": 32639,
+          "git_blob_sha1": "bc0b5eb0ea8cfb264865941b1b2d1d8a6e4f980b",
+          "sha256": "c6b71c474b39d75efc9f8d7ff2f6fe3eef96f4a33a170d8d636d6138db5cd506"
+        },
+        "parent_checkpoint_sha256": "5cd00564d97f569a0f7114a29eb7d49cae84ed055e29c71482c2bbcb37643eb0",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 1
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "cc5c68fb2752312e707c770d23a322c66bb3c569799b9f68c232ebf773a54446": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 6,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "ce7b06b154aab7f07d3b0e59643dac98bbed72e86f4b21ada22f94f6e54b9fd2",
+        "optimizer_sha256": "9dce6d9026c9736aa9850b9788f046f854c451fd397eda3b668a5792904eeac2",
+        "original_descriptor": {
+          "bytes": 32580,
+          "git_blob_sha1": "f37ad2bd4ef39b14e438e0f91a125fb86dd259ca",
+          "sha256": "cc5c68fb2752312e707c770d23a322c66bb3c569799b9f68c232ebf773a54446"
+        },
+        "parent_checkpoint_sha256": "c775ef4e6ccfd2b57ad4c1e4d73d6af2c0b69c0a8fad6b65c7e444301496ff50",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 1,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "e02ed299289cb98ad8a64597bbb1ca743a67de3f7c0e5c93fcd6ba712a8b5683": {
+        "backend": "torch-complete-reviewed-decoder/v2:f442fcca24901f31025dc664b56573b76cb76e68e83ccf7f4c057532c5e19bca",
+        "batch_size": 2,
+        "fixture_only": true,
+        "mode": "torch-weights-only-complete-reviewed-state-pair/v2",
+        "model_sha256": "ef0660d7f55f189ee3d40f60709fdeeb10da87f48a3997eecf072488df63cc05",
+        "optimizer_sha256": "6e011d1344fcf93236dc0ba725dcba444f3aa48a74ae542998a6c917112d6e6a",
+        "original_descriptor": {
+          "bytes": 20896,
+          "git_blob_sha1": "1b0954a421106da716acf20439c1e81294cf5cba",
+          "sha256": "e02ed299289cb98ad8a64597bbb1ca743a67de3f7c0e5c93fcd6ba712a8b5683"
+        },
+        "parent_checkpoint_sha256": "5b356f7d6fc627f4ef9c1f312c9162eb5c90692aa766710babaf545964bc4606",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 2
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "e0cd732911a8e719f158c4eddaceb453c43dc464893a81fa8409004ffecffd5f": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 4,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d",
+        "optimizer_sha256": "4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706",
+        "original_descriptor": {
+          "bytes": 32743,
+          "git_blob_sha1": "7b390a18b5c873377b14135a3d00c1ebba17b4ba",
+          "sha256": "e0cd732911a8e719f158c4eddaceb453c43dc464893a81fa8409004ffecffd5f"
+        },
+        "parent_checkpoint_sha256": "0e6f858b2ddec8562475a8bb5cd41c6e187c5962a82479d4edba2acb1008337f",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "e0e710320741fbc9e4865dd2c017c1d630925e9a5f20ae2ff56f5daa8965a338": {
+        "backend": "torch-complete-reviewed-decoder/v2:83550fe9b7dbb860cfe3327736ae0bd18cc432d0c32cb643c39238953c41b956",
+        "batch_size": 2,
+        "fixture_only": true,
+        "mode": "torch-weights-only-complete-reviewed-state-pair/v2",
+        "model_sha256": "ffd0634eb0efe86758456198cfa9bd501d6b9c36c7061bad471b249ea4db20f3",
+        "optimizer_sha256": "b87419ccf6fd20490f0630a918a1053a8dcc196e1b11e8fd2441ebc99b802e55",
+        "original_descriptor": {
+          "bytes": 20345,
+          "git_blob_sha1": "fe52123c93b483f05d7de7e6c2ce475b7afedcea",
+          "sha256": "e0e710320741fbc9e4865dd2c017c1d630925e9a5f20ae2ff56f5daa8965a338"
+        },
+        "parent_checkpoint_sha256": "eba77f842fa511d0157b98b88c9430fdf9d99daa314f0fabadb531b8b191f301",
+        "progress": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 2
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      },
+      "fb64922c3463d2f7cec73d5d36b9f4685c878a862268b5b19909edda8d5dd816": {
+        "backend": "fixture:complete-reviewed-analytic-softmax-sgd/v1",
+        "batch_size": 6,
+        "fixture_only": true,
+        "mode": "fixture:finite-softmax-and-momentum-json/v1",
+        "model_sha256": "05f809abdd344da7a317b8a174e222a33b74f0678a43372086df97a09359a9df",
+        "optimizer_sha256": "58feb700a818022b6d86dac1521d21b0f0fae65be4f5242a96e2f7387686bb13",
+        "original_descriptor": {
+          "bytes": 32843,
+          "git_blob_sha1": "0dbb2588e82820417b113cb6fe44a6debc93781f",
+          "sha256": "fb64922c3463d2f7cec73d5d36b9f4685c878a862268b5b19909edda8d5dd816"
+        },
+        "parent_checkpoint_sha256": "5635facd2ebed41e5e98d304b0c30407ddd467306ad0dad3807c65682f34bf85",
+        "progress": {
+          "epochs_completed": 1,
+          "optimizer_steps": 1,
+          "row_cursor": 0
+        },
+        "promotion_performed": false,
+        "qualified": false,
+        "schema": "reviewed-legal-ir-decoder-checkpoint/v1",
+        "seed": 1729
+      }
+    },
+    "objects": {
+      "0028c0a82e28a2d6af609a0c1ff9ada6b71122863b7cdfa73a4870ad5f4b1a83": {
+        "bytes": 206161,
+        "format": "json",
+        "git_blob_sha1": "ec28f707c61a112e6cb568e968d3a77984e339a9",
+        "kind": "state-record",
+        "local_occurrences": 97,
+        "member": "states/0028c0a82e28a2d6af609a0c1ff9ada6b71122863b7cdfa73a4870ad5f4b1a83.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 32,
+          "row_cursor": 48
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "0028c0a82e28a2d6af609a0c1ff9ada6b71122863b7cdfa73a4870ad5f4b1a83"
+      },
+      "006bfbaab5b77d8f2ce3a8bb7def24445092659117a2e7f1826ed4ea54a580bd": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "e253afe992297b4a5b5d14684f94e850481230ec",
+        "kind": "optimizer",
+        "local_occurrences": 21,
+        "member": "states/006bfbaab5b77d8f2ce3a8bb7def24445092659117a2e7f1826ed4ea54a580bd.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "006bfbaab5b77d8f2ce3a8bb7def24445092659117a2e7f1826ed4ea54a580bd"
+      },
+      "010384e5fec2be8fa68c3976af75f47511a66c4b49d405c1493daa86d77c89b2": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "00e75d55cb09c82a4b6b35821aa3c5d27072cfa6",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/010384e5fec2be8fa68c3976af75f47511a66c4b49d405c1493daa86d77c89b2.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "010384e5fec2be8fa68c3976af75f47511a66c4b49d405c1493daa86d77c89b2"
+      },
+      "01e459d1abfb91265d71ef56a865b5acbc9dae6e8a74fbf88e08d66e240ac521": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "83c65d23ad0eecaf1f559bbd57f6f164502b9721",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/01e459d1abfb91265d71ef56a865b5acbc9dae6e8a74fbf88e08d66e240ac521.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "01e459d1abfb91265d71ef56a865b5acbc9dae6e8a74fbf88e08d66e240ac521"
+      },
+      "01fffbbf6539985010b749f1bbbf6e68aa42c7bc9bb92535574fa15681aa486b": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "04d5884dc0ad386588d62bcc2ba6bd25972cc550",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/01fffbbf6539985010b749f1bbbf6e68aa42c7bc9bb92535574fa15681aa486b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "01fffbbf6539985010b749f1bbbf6e68aa42c7bc9bb92535574fa15681aa486b"
+      },
+      "03385ddfa2d6abdfc4c10d90585b3470852e609c16e071334bf2692ab83359fc": {
+        "bytes": 221697,
+        "format": "json",
+        "git_blob_sha1": "151232614b3e4db9b2e50e184c0aa02f33fca072",
+        "kind": "state-record",
+        "local_occurrences": 3,
+        "member": "states/03385ddfa2d6abdfc4c10d90585b3470852e609c16e071334bf2692ab83359fc.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "03385ddfa2d6abdfc4c10d90585b3470852e609c16e071334bf2692ab83359fc"
+      },
+      "058b7020476a0486f69bf6abe021f37ff6c2ab9bcf8e0b81e548088a9aeebf32": {
+        "bytes": 163775,
+        "format": "json",
+        "git_blob_sha1": "0d64c6aeab467c3e20ca800c4f9e766f7a66b13e",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/058b7020476a0486f69bf6abe021f37ff6c2ab9bcf8e0b81e548088a9aeebf32.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "legal-counted-content-head-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "058b7020476a0486f69bf6abe021f37ff6c2ab9bcf8e0b81e548088a9aeebf32"
+      },
+      "05f809abdd344da7a317b8a174e222a33b74f0678a43372086df97a09359a9df": {
+        "bytes": 6138,
+        "format": "json",
+        "git_blob_sha1": "b48e2930c2398b2468febe792f4c206657ac78d5",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/05f809abdd344da7a317b8a174e222a33b74f0678a43372086df97a09359a9df.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "05f809abdd344da7a317b8a174e222a33b74f0678a43372086df97a09359a9df"
+      },
+      "0617e473e12882ee727632834e1ae6115452fc1017e8a89a0d2caf8de9e9ceb1": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "947e2d59ceb0a539d6d8fe80711fc87d5b282b90",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/0617e473e12882ee727632834e1ae6115452fc1017e8a89a0d2caf8de9e9ceb1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "0617e473e12882ee727632834e1ae6115452fc1017e8a89a0d2caf8de9e9ceb1"
+      },
+      "06e7e1bb7db6b91775ae453b81b8f45737bf66a61df6f95100df5983e4dcc21f": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "89be3ec0d04e9195acd3d48dd17d5efde803ca78",
+        "kind": "model",
+        "local_occurrences": 21,
+        "member": "states/06e7e1bb7db6b91775ae453b81b8f45737bf66a61df6f95100df5983e4dcc21f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "06e7e1bb7db6b91775ae453b81b8f45737bf66a61df6f95100df5983e4dcc21f"
+      },
+      "07f6770189cece759f5929e1fa1362758baf355178c0b157f5c1f221d2761b1a": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "4147155ae549646b28e510e6ec08f48deb16bee4",
+        "kind": "model",
+        "local_occurrences": 4,
+        "member": "states/07f6770189cece759f5929e1fa1362758baf355178c0b157f5c1f221d2761b1a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "07f6770189cece759f5929e1fa1362758baf355178c0b157f5c1f221d2761b1a"
+      },
+      "08c3ae924769cf0ee5c8b81834c747d82b6d3d601ec41068feff8a43e2cfaee0": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "6f439e7805a5a8ea954346cd4750d7cb1b8f82a3",
+        "kind": "model",
+        "local_occurrences": 5,
+        "member": "states/08c3ae924769cf0ee5c8b81834c747d82b6d3d601ec41068feff8a43e2cfaee0.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "08c3ae924769cf0ee5c8b81834c747d82b6d3d601ec41068feff8a43e2cfaee0"
+      },
+      "0a99462501fb5d3d6c5f32b0ee86f78237ad282ead22a7b98a76289083e5d0ad": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "e38611513335cf7499befaa21b35ff879bf9c95a",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/0a99462501fb5d3d6c5f32b0ee86f78237ad282ead22a7b98a76289083e5d0ad.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "0a99462501fb5d3d6c5f32b0ee86f78237ad282ead22a7b98a76289083e5d0ad"
+      },
+      "0ac5aff466e81cb0f79bd65eec49a4a3ce0cd957a471813e7a059599a7000b93": {
+        "bytes": 206161,
+        "format": "json",
+        "git_blob_sha1": "efc23599a616e1afe871d11b15beef83fb6a901a",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/0ac5aff466e81cb0f79bd65eec49a4a3ce0cd957a471813e7a059599a7000b93.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 32,
+          "row_cursor": 48
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "0ac5aff466e81cb0f79bd65eec49a4a3ce0cd957a471813e7a059599a7000b93"
+      },
+      "0bba79c700590c408ad25fc01ec99e569d4678182a1ebe21d564f76bbb9f0f22": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "875cb22ea0d9fe1e91b4b65f91420c6a8d20840e",
+        "kind": "optimizer",
+        "local_occurrences": 56,
+        "member": "states/0bba79c700590c408ad25fc01ec99e569d4678182a1ebe21d564f76bbb9f0f22.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "0bba79c700590c408ad25fc01ec99e569d4678182a1ebe21d564f76bbb9f0f22"
+      },
+      "0d35ca6bec9cd9b86564b156a5aecdce91ec4fa476a0cab6d9797e472ef37289": {
+        "bytes": 206162,
+        "format": "json",
+        "git_blob_sha1": "803fe885839d93c79850d5c2d33ef8928a3b2164",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/0d35ca6bec9cd9b86564b156a5aecdce91ec4fa476a0cab6d9797e472ef37289.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 32,
+          "row_cursor": 48
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "0d35ca6bec9cd9b86564b156a5aecdce91ec4fa476a0cab6d9797e472ef37289"
+      },
+      "0f6af87d1e2c9fc29a420ed92dd11d17b73b41c8dac83e1777d0adf4d2efd057": {
+        "bytes": 108246,
+        "format": "json",
+        "git_blob_sha1": "e0f3a973713e4511476c5f8b8e96cfa90ad8075b",
+        "kind": "state-record",
+        "local_occurrences": 8,
+        "member": "states/0f6af87d1e2c9fc29a420ed92dd11d17b73b41c8dac83e1777d0adf4d2efd057.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "0f6af87d1e2c9fc29a420ed92dd11d17b73b41c8dac83e1777d0adf4d2efd057"
+      },
+      "0fd3b55ef82e3604f5cb928b758815ba4b8839bc21fcd9358aea2af6f33d4a1c": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "583d866a0e4cadd0643ff18b9153a7e48927362a",
+        "kind": "model",
+        "local_occurrences": 6,
+        "member": "states/0fd3b55ef82e3604f5cb928b758815ba4b8839bc21fcd9358aea2af6f33d4a1c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "0fd3b55ef82e3604f5cb928b758815ba4b8839bc21fcd9358aea2af6f33d4a1c"
+      },
+      "130bfacf21ac41d812ab3f82d5fae4ba79d371e31d6207ff3052b666d4957138": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "7a4fc44f85c840c90534e5d5be7cd059313fdc30",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/130bfacf21ac41d812ab3f82d5fae4ba79d371e31d6207ff3052b666d4957138.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "130bfacf21ac41d812ab3f82d5fae4ba79d371e31d6207ff3052b666d4957138"
+      },
+      "132cdc91d0d61c395629d55d6a90343e12c926add05b2805441804a77dd69d1e": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "f81a42b0c3c77d68271757e712962e8e69c05ade",
+        "kind": "optimizer",
+        "local_occurrences": 19,
+        "member": "states/132cdc91d0d61c395629d55d6a90343e12c926add05b2805441804a77dd69d1e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "132cdc91d0d61c395629d55d6a90343e12c926add05b2805441804a77dd69d1e"
+      },
+      "17c33db9bf60e802bfaa8e96243458eaaaa7a8dd0e3f880afe98b5170a9fb679": {
+        "bytes": 1056,
+        "format": "json",
+        "git_blob_sha1": "91cf0756ea62289351545c65a5a6d9b8cd181bca",
+        "kind": "optimizer",
+        "local_occurrences": 16,
+        "member": "states/17c33db9bf60e802bfaa8e96243458eaaaa7a8dd0e3f880afe98b5170a9fb679.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "17c33db9bf60e802bfaa8e96243458eaaaa7a8dd0e3f880afe98b5170a9fb679"
+      },
+      "182c4f62e99a410f1d2811c765329f8f32125e9779b6b6af98a1e1ed2ccfaeda": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "1c3d7cfb16b89b3ca8c1993343a1925fdd34ebd9",
+        "kind": "optimizer",
+        "local_occurrences": 3,
+        "member": "states/182c4f62e99a410f1d2811c765329f8f32125e9779b6b6af98a1e1ed2ccfaeda.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "182c4f62e99a410f1d2811c765329f8f32125e9779b6b6af98a1e1ed2ccfaeda"
+      },
+      "1980022205a8cfa51fedce0d1af7cd055a8cef9a93623d1a15a1b64de84f1bd7": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "efafb03960a6035da56d77fa4f3d0cc9f549be94",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/1980022205a8cfa51fedce0d1af7cd055a8cef9a93623d1a15a1b64de84f1bd7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "1980022205a8cfa51fedce0d1af7cd055a8cef9a93623d1a15a1b64de84f1bd7"
+      },
+      "19b6d0b241ee23db7c1ee575b7ce029cad28f1e590484f36105f04846dcb74b2": {
+        "bytes": 5852,
+        "format": "json",
+        "git_blob_sha1": "638aaa2aff755e05ec038fbe7602188180e1b049",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/19b6d0b241ee23db7c1ee575b7ce029cad28f1e590484f36105f04846dcb74b2.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "empty-control",
+        "sha256": "19b6d0b241ee23db7c1ee575b7ce029cad28f1e590484f36105f04846dcb74b2"
+      },
+      "1ae41871f4f539ac8139a11e003f4e9cbfe543a4aca1a216d9f5ae0c513491fc": {
+        "bytes": 206094,
+        "format": "json",
+        "git_blob_sha1": "b29491f718545111db976f7d81d51b516e1dca39",
+        "kind": "state-record",
+        "local_occurrences": 96,
+        "member": "states/1ae41871f4f539ac8139a11e003f4e9cbfe543a4aca1a216d9f5ae0c513491fc.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "1ae41871f4f539ac8139a11e003f4e9cbfe543a4aca1a216d9f5ae0c513491fc"
+      },
+      "1b9ae245af11c818ba1a92bfa3d4d7304c6a60236229cb7e99e0280e78f260f7": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "946d3634ee4904f11e84b892cd8ad3521be19803",
+        "kind": "optimizer",
+        "local_occurrences": 39,
+        "member": "states/1b9ae245af11c818ba1a92bfa3d4d7304c6a60236229cb7e99e0280e78f260f7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "1b9ae245af11c818ba1a92bfa3d4d7304c6a60236229cb7e99e0280e78f260f7"
+      },
+      "1bb08f5b369f3ebaacd95b9f39428af53a952f7fef00b8a75634bbebe8dd76de": {
+        "bytes": 25878,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b107aa32b5d204a4f4deb3e977cc350446ebf959",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/1bb08f5b369f3ebaacd95b9f39428af53a952f7fef00b8a75634bbebe8dd76de.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "1bb08f5b369f3ebaacd95b9f39428af53a952f7fef00b8a75634bbebe8dd76de"
+      },
+      "1db8a8566c067f2056cee8765008665ae087e2ab95564aca612473b9602c7d9c": {
+        "bytes": 5697,
+        "format": "json",
+        "git_blob_sha1": "3235a5bdfe55460ea31ba612641cb704c774f8fe",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/1db8a8566c067f2056cee8765008665ae087e2ab95564aca612473b9602c7d9c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "1db8a8566c067f2056cee8765008665ae087e2ab95564aca612473b9602c7d9c"
+      },
+      "1df63df7ce6c6c8bbd2616b02b1781da5bc6d0d8cd5f8ef2ffcaf91570dd969c": {
+        "bytes": 162925,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "49228460c6e852f6d25765c9bd6626ea4a6b71c3",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/1df63df7ce6c6c8bbd2616b02b1781da5bc6d0d8cd5f8ef2ffcaf91570dd969c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "1df63df7ce6c6c8bbd2616b02b1781da5bc6d0d8cd5f8ef2ffcaf91570dd969c"
+      },
+      "1f065b2fac69b063acadf046563a129474f2e7f687a93624616c1d000f27057a": {
+        "bytes": 5697,
+        "format": "json",
+        "git_blob_sha1": "436e35a9a04945b498acdceeb38c15cfeb53a0ac",
+        "kind": "optimizer",
+        "local_occurrences": 3,
+        "member": "states/1f065b2fac69b063acadf046563a129474f2e7f687a93624616c1d000f27057a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "1f065b2fac69b063acadf046563a129474f2e7f687a93624616c1d000f27057a"
+      },
+      "1f3389a48fce74b2a2304e477473540097ce85542d4220325191ab46cdcc423f": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "acd6aafc712bad333f225f26a63abf7b53d82785",
+        "kind": "optimizer",
+        "local_occurrences": 15,
+        "member": "states/1f3389a48fce74b2a2304e477473540097ce85542d4220325191ab46cdcc423f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "1f3389a48fce74b2a2304e477473540097ce85542d4220325191ab46cdcc423f"
+      },
+      "202ea4fa71a8556fefa32fd4cf658d2d4cd5f74b5cebd65d480823f4902aab08": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "4a92718d49dd287ca3d3daed8a4e493a8351202f",
+        "kind": "optimizer",
+        "local_occurrences": 3,
+        "member": "states/202ea4fa71a8556fefa32fd4cf658d2d4cd5f74b5cebd65d480823f4902aab08.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "202ea4fa71a8556fefa32fd4cf658d2d4cd5f74b5cebd65d480823f4902aab08"
+      },
+      "22d1a1288ed557af3fcb00fff01c8a3b5cd49931b054bcf9a02adc34a5864976": {
+        "bytes": 788370,
+        "format": "json",
+        "git_blob_sha1": "7f86965380904d8874a2c2efb9f5e829a3e6b047",
+        "kind": "state-record",
+        "local_occurrences": 11,
+        "member": "states/22d1a1288ed557af3fcb00fff01c8a3b5cd49931b054bcf9a02adc34a5864976.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "private-native-dimension-source-state/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "22d1a1288ed557af3fcb00fff01c8a3b5cd49931b054bcf9a02adc34a5864976"
+      },
+      "23451ed2ba83a7b8d4d0b43682e30bf53b90d3d60ef8ba83b2ae19ebb1faa22f": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "346b10213c675913ae3e0621363688964e81d49d",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/23451ed2ba83a7b8d4d0b43682e30bf53b90d3d60ef8ba83b2ae19ebb1faa22f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "23451ed2ba83a7b8d4d0b43682e30bf53b90d3d60ef8ba83b2ae19ebb1faa22f"
+      },
+      "237eecb392608f33628a9fd22f827e162ba0e6487fae0b039b4866a88471b860": {
+        "bytes": 1580,
+        "format": "json",
+        "git_blob_sha1": "f425a6e36057ee6715d4cb9cf61df4c1ab2a62f9",
+        "kind": "state-record",
+        "local_occurrences": 34,
+        "member": "states/237eecb392608f33628a9fd22f827e162ba0e6487fae0b039b4866a88471b860.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "modal-autoencoder-state-v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "237eecb392608f33628a9fd22f827e162ba0e6487fae0b039b4866a88471b860"
+      },
+      "24c3d846241cd37230d2cf6e1a8bb4aee98f876fa4f2c8576c16fcd27cd4a7bc": {
+        "bytes": 221697,
+        "format": "json",
+        "git_blob_sha1": "d23a527b15d14eb721f4af848e92bc8b995e5356",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/24c3d846241cd37230d2cf6e1a8bb4aee98f876fa4f2c8576c16fcd27cd4a7bc.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "24c3d846241cd37230d2cf6e1a8bb4aee98f876fa4f2c8576c16fcd27cd4a7bc"
+      },
+      "290f8e52c0f859662ecf3cee75f414618dd578714d0eaffe8465a2604cbc215f": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "af9b7a962f57ae141d547cef12e1cd028966faae",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/290f8e52c0f859662ecf3cee75f414618dd578714d0eaffe8465a2604cbc215f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "290f8e52c0f859662ecf3cee75f414618dd578714d0eaffe8465a2604cbc215f"
+      },
+      "29a92b4c2d30c12fcde4383d2d1ea5535b74ccded32467635039baedbc870a9e": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "e5918d0656264f12092dbbe881ca59df5d1e6486",
+        "kind": "optimizer",
+        "local_occurrences": 5,
+        "member": "states/29a92b4c2d30c12fcde4383d2d1ea5535b74ccded32467635039baedbc870a9e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "29a92b4c2d30c12fcde4383d2d1ea5535b74ccded32467635039baedbc870a9e"
+      },
+      "2f52ae8ef3b4770e6ed984de7ca18b32aa0b8ce082e879f8ef92e3a0695ba868": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "511b696f444624552e1d58f9153d331da9f9b82f",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/2f52ae8ef3b4770e6ed984de7ca18b32aa0b8ce082e879f8ef92e3a0695ba868.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "2f52ae8ef3b4770e6ed984de7ca18b32aa0b8ce082e879f8ef92e3a0695ba868"
+      },
+      "2f996f731ded4db8eac00fc7a51f8d821ba424225cf8ba8ace09cc28b61495c9": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "88037394da629399e23f1f6ace480791e1b6d648",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/2f996f731ded4db8eac00fc7a51f8d821ba424225cf8ba8ace09cc28b61495c9.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "2f996f731ded4db8eac00fc7a51f8d821ba424225cf8ba8ace09cc28b61495c9"
+      },
+      "2fffc2f8c4759ad2bb91babe8c815e326ee3c8306c8b81ef61c1f4ae6420a471": {
+        "bytes": 56701,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "00517d4f99dbeb301bd5601f8eab5c820dfb5d64",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/2fffc2f8c4759ad2bb91babe8c815e326ee3c8306c8b81ef61c1f4ae6420a471.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "2fffc2f8c4759ad2bb91babe8c815e326ee3c8306c8b81ef61c1f4ae6420a471"
+      },
+      "314e9c3c5378693869b7681aeaae6202d63423ca3153605558ed200b1a6ea710": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "2081ac05259d8b8d4946e4178f613148cca4c993",
+        "kind": "model",
+        "local_occurrences": 3,
+        "member": "states/314e9c3c5378693869b7681aeaae6202d63423ca3153605558ed200b1a6ea710.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "314e9c3c5378693869b7681aeaae6202d63423ca3153605558ed200b1a6ea710"
+      },
+      "32262aa65b0e9b1179b6cf8774693804819fd99bf49e09d2911856b00c978c95": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "20e5c3176f26105b0d7013aa4dfa89dffda56a8f",
+        "kind": "model",
+        "local_occurrences": 7,
+        "member": "states/32262aa65b0e9b1179b6cf8774693804819fd99bf49e09d2911856b00c978c95.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "32262aa65b0e9b1179b6cf8774693804819fd99bf49e09d2911856b00c978c95"
+      },
+      "341ce08a3f2945c208136334aa44b78c1541fc131c6e91095d3b525d7aaafa1a": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "371daab931227a04855673d436304be874844f12",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/341ce08a3f2945c208136334aa44b78c1541fc131c6e91095d3b525d7aaafa1a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "341ce08a3f2945c208136334aa44b78c1541fc131c6e91095d3b525d7aaafa1a"
+      },
+      "3544bebc90410d93bf404ed96acfa677342162f7b8f6be2dd56aff27b586cb93": {
+        "bytes": 739031,
+        "format": "json",
+        "git_blob_sha1": "716bfc2dc214894082b28f6c2467e4997834827a",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/3544bebc90410d93bf404ed96acfa677342162f7b8f6be2dd56aff27b586cb93.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "3544bebc90410d93bf404ed96acfa677342162f7b8f6be2dd56aff27b586cb93"
+      },
+      "3545c5fc3859ba1d9a325140514a16b923f1b21435d59dbc820584ee87813da8": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "228f5885ef3551c2569b2d9d731da9d6f6661a70",
+        "kind": "model",
+        "local_occurrences": 17,
+        "member": "states/3545c5fc3859ba1d9a325140514a16b923f1b21435d59dbc820584ee87813da8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "3545c5fc3859ba1d9a325140514a16b923f1b21435d59dbc820584ee87813da8"
+      },
+      "36a7a79685da722de1b4429ce803a19d610a23431b67f4769f2f3393fdd4ca21": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "3d42c24907d9c7090b8f2d57e6bb5ac620f94dcf",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/36a7a79685da722de1b4429ce803a19d610a23431b67f4769f2f3393fdd4ca21.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "36a7a79685da722de1b4429ce803a19d610a23431b67f4769f2f3393fdd4ca21"
+      },
+      "37c2e43a6d4d6ac7bb45d743088915091cf9f1030e8720d05181563137c50a76": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "1a652c90fa75e1af4aca144a9a90d28d3fc40646",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/37c2e43a6d4d6ac7bb45d743088915091cf9f1030e8720d05181563137c50a76.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "37c2e43a6d4d6ac7bb45d743088915091cf9f1030e8720d05181563137c50a76"
+      },
+      "3c4417671e960482d3f369700f963337d8d7c1f2e078b1b3b3d2ddf15c92578d": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "70ca9a758cbe0e7570d8f459c3ea4b8697095270",
+        "kind": "optimizer",
+        "local_occurrences": 20,
+        "member": "states/3c4417671e960482d3f369700f963337d8d7c1f2e078b1b3b3d2ddf15c92578d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "3c4417671e960482d3f369700f963337d8d7c1f2e078b1b3b3d2ddf15c92578d"
+      },
+      "3d573788a14deb43934495337faa5e68bdf57a5e4c55a7a3d2a07ca3f6a5c5f8": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "93a68b5ffe85afa710865510225b65336cb3885d",
+        "kind": "optimizer",
+        "local_occurrences": 18,
+        "member": "states/3d573788a14deb43934495337faa5e68bdf57a5e4c55a7a3d2a07ca3f6a5c5f8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "3d573788a14deb43934495337faa5e68bdf57a5e4c55a7a3d2a07ca3f6a5c5f8"
+      },
+      "3de28f9e457ca0a881926c2dcbe3f9400042763c3933e65057c052aa2a2a27d2": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "2d1c843b2c7068aa1e9703bf3a948f7929fe6a51",
+        "kind": "optimizer",
+        "local_occurrences": 26,
+        "member": "states/3de28f9e457ca0a881926c2dcbe3f9400042763c3933e65057c052aa2a2a27d2.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "3de28f9e457ca0a881926c2dcbe3f9400042763c3933e65057c052aa2a2a27d2"
+      },
+      "3f20607bc5d5e5c568fe7d5e005650e6b26e0e2208b974c997fb883f820dc611": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8ebb3d02e2d10593d69cf11667aca64c135140e2",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/3f20607bc5d5e5c568fe7d5e005650e6b26e0e2208b974c997fb883f820dc611.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "3f20607bc5d5e5c568fe7d5e005650e6b26e0e2208b974c997fb883f820dc611"
+      },
+      "407292b23f5560153ece8375ec6b8ae854f0f579785f9deaf7c12e33992d079e": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "115f815ce91a5993beee87a894627d753663777a",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/407292b23f5560153ece8375ec6b8ae854f0f579785f9deaf7c12e33992d079e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "407292b23f5560153ece8375ec6b8ae854f0f579785f9deaf7c12e33992d079e"
+      },
+      "41542940b7003f2301a2a7df9ed03ce2f0963ce7d995a2219d0e78fa6072006d": {
+        "bytes": 375854,
+        "format": "json",
+        "git_blob_sha1": "0756341036661897ad1b193758f8089d79a2e654",
+        "kind": "state-record",
+        "local_occurrences": 3,
+        "member": "states/41542940b7003f2301a2a7df9ed03ce2f0963ce7d995a2219d0e78fa6072006d.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "native-dimensional-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "41542940b7003f2301a2a7df9ed03ce2f0963ce7d995a2219d0e78fa6072006d"
+      },
+      "41c8ae14a686bbcc6e29522e4454fc156706aba91c3ca4ccf3d151e819c3dff8": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "186e066a173dda7da84ff90f1c1e981c68218650",
+        "kind": "model",
+        "local_occurrences": 3,
+        "member": "states/41c8ae14a686bbcc6e29522e4454fc156706aba91c3ca4ccf3d151e819c3dff8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "41c8ae14a686bbcc6e29522e4454fc156706aba91c3ca4ccf3d151e819c3dff8"
+      },
+      "434e45ec8cbd281ab5a6cd3a03e7b63f356aea11e6d9c75516cf7acd4e9fc762": {
+        "bytes": 738720,
+        "format": "json",
+        "git_blob_sha1": "895fe2bcab00e65d2421b3184bf36f0acd823cf7",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/434e45ec8cbd281ab5a6cd3a03e7b63f356aea11e6d9c75516cf7acd4e9fc762.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 1,
+          "optimizer_steps": 1,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "434e45ec8cbd281ab5a6cd3a03e7b63f356aea11e6d9c75516cf7acd4e9fc762"
+      },
+      "44b90d392d8920ea3185821bb421eef7a8ea160883ae525f7457015fecbb8bea": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b05420f9d41a23d535f4b7b9d60e4a1f73e462eb",
+        "kind": "optimizer",
+        "local_occurrences": 13,
+        "member": "states/44b90d392d8920ea3185821bb421eef7a8ea160883ae525f7457015fecbb8bea.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "44b90d392d8920ea3185821bb421eef7a8ea160883ae525f7457015fecbb8bea"
+      },
+      "4565480d8dc74fdffdc5d1535b9b79a683fdfd77b3ac821fd813ca48a43301ca": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "d433de59cfaefeef7ab0cbc0fe757d39c3f2684a",
+        "kind": "optimizer",
+        "local_occurrences": 35,
+        "member": "states/4565480d8dc74fdffdc5d1535b9b79a683fdfd77b3ac821fd813ca48a43301ca.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "4565480d8dc74fdffdc5d1535b9b79a683fdfd77b3ac821fd813ca48a43301ca"
+      },
+      "456b7a39c69478226acfaa4815e964da82347162c1c4ceff6a8522242e80bf0f": {
+        "bytes": 6131,
+        "format": "json",
+        "git_blob_sha1": "b9210052f195ba8ceb7a3788b512005d13074869",
+        "kind": "model",
+        "local_occurrences": 3,
+        "member": "states/456b7a39c69478226acfaa4815e964da82347162c1c4ceff6a8522242e80bf0f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "456b7a39c69478226acfaa4815e964da82347162c1c4ceff6a8522242e80bf0f"
+      },
+      "457ad4fc901c6bc51bd59874304be1ad22d4e18a214960ce962c139663fc6c6d": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "402c50e0c6a6fc310840735a43ea70f1d152497b",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/457ad4fc901c6bc51bd59874304be1ad22d4e18a214960ce962c139663fc6c6d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "457ad4fc901c6bc51bd59874304be1ad22d4e18a214960ce962c139663fc6c6d"
+      },
+      "45d030ae692fde5c693257943e929dc485c17e66be158bb8b7b0613d053538d8": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "f345ac6690ec4829b29c44f1f3146a15a6ab7d38",
+        "kind": "optimizer",
+        "local_occurrences": 19,
+        "member": "states/45d030ae692fde5c693257943e929dc485c17e66be158bb8b7b0613d053538d8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "45d030ae692fde5c693257943e929dc485c17e66be158bb8b7b0613d053538d8"
+      },
+      "46b8c3a8e7e77492cfb1687e2da65af342176f03f0dcb65fec6d954b46cb43bc": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "79def4064a1b24846a06384a0dd5931d7b4f3536",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/46b8c3a8e7e77492cfb1687e2da65af342176f03f0dcb65fec6d954b46cb43bc.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "46b8c3a8e7e77492cfb1687e2da65af342176f03f0dcb65fec6d954b46cb43bc"
+      },
+      "488b4057a0b7bb46ca61d38f697d75eaedc6abc4fe3b4564feb2dabbcfa0138a": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0a3db04c2883af73c9d1d51cd1f2ce5bb58aea0b",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/488b4057a0b7bb46ca61d38f697d75eaedc6abc4fe3b4564feb2dabbcfa0138a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "488b4057a0b7bb46ca61d38f697d75eaedc6abc4fe3b4564feb2dabbcfa0138a"
+      },
+      "49666dfecb000f99cde5c7cfb57b0cc4e0757a917d4ebc8248b5e5a3603ed681": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c982c708c429dd3934942e6dc1d37a8ff1ccbcc3",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/49666dfecb000f99cde5c7cfb57b0cc4e0757a917d4ebc8248b5e5a3603ed681.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "49666dfecb000f99cde5c7cfb57b0cc4e0757a917d4ebc8248b5e5a3603ed681"
+      },
+      "49e9929ba64bea850f4a0e263314ec7c7fdc53d898dea8220131ee288a49cde4": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "7b032a559ab0a9356703f71a04961ebd08cbe3c0",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/49e9929ba64bea850f4a0e263314ec7c7fdc53d898dea8220131ee288a49cde4.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "49e9929ba64bea850f4a0e263314ec7c7fdc53d898dea8220131ee288a49cde4"
+      },
+      "4a745a600415b16685968a206102f4afeebe321802a435921a2783b449c2d4d5": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "881d23370887d86ee92152bd807c63ff029fb09e",
+        "kind": "model",
+        "local_occurrences": 21,
+        "member": "states/4a745a600415b16685968a206102f4afeebe321802a435921a2783b449c2d4d5.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "4a745a600415b16685968a206102f4afeebe321802a435921a2783b449c2d4d5"
+      },
+      "4a84262d863d1f43053dd9a575b84510c694b59eda84495e90f9489a3166e02a": {
+        "bytes": 5483,
+        "format": "json",
+        "git_blob_sha1": "750af16df5993d8db519f149baad1be6318f9b42",
+        "kind": "optimizer",
+        "local_occurrences": 3,
+        "member": "states/4a84262d863d1f43053dd9a575b84510c694b59eda84495e90f9489a3166e02a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "4a84262d863d1f43053dd9a575b84510c694b59eda84495e90f9489a3166e02a"
+      },
+      "4ae30bbb6814fb97b8b9fb88ce25e1d1343c41fe59a429917bf65fabdd203c1b": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "fc4ced02ddc4f492ce5bcc04339988fe4588f3c2",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/4ae30bbb6814fb97b8b9fb88ce25e1d1343c41fe59a429917bf65fabdd203c1b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "4ae30bbb6814fb97b8b9fb88ce25e1d1343c41fe59a429917bf65fabdd203c1b"
+      },
+      "4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706": {
+        "bytes": 5703,
+        "format": "json",
+        "git_blob_sha1": "d6a0eb39fc124055861e7ed209b3461a2b518cff",
+        "kind": "optimizer",
+        "local_occurrences": 5,
+        "member": "states/4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "4ba576a019b18ec1e19f1924ae06c8293827feb59c14603adfa651e8fa28c706"
+      },
+      "4eb171462a198e00924c21a605d73a57c6e42176b29ca55d75575119aca56f94": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0d3eb606498c2625173b17bffb47f3f06e566a6f",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/4eb171462a198e00924c21a605d73a57c6e42176b29ca55d75575119aca56f94.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "4eb171462a198e00924c21a605d73a57c6e42176b29ca55d75575119aca56f94"
+      },
+      "4f658742ad2d8ab2f2f0a2160f280bead129c74f0da64cd8ec6dd25adb0e7a3a": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "4467b79daa6cfc33b8206d0e8faf391dd766c64c",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/4f658742ad2d8ab2f2f0a2160f280bead129c74f0da64cd8ec6dd25adb0e7a3a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "4f658742ad2d8ab2f2f0a2160f280bead129c74f0da64cd8ec6dd25adb0e7a3a"
+      },
+      "4f74bd7c6a96862e6837cd538b636f78a098d40e8862e4241da389baace0c6f6": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "43c505fe89fa86eafa1779f2c476ab267e41132c",
+        "kind": "optimizer",
+        "local_occurrences": 20,
+        "member": "states/4f74bd7c6a96862e6837cd538b636f78a098d40e8862e4241da389baace0c6f6.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "4f74bd7c6a96862e6837cd538b636f78a098d40e8862e4241da389baace0c6f6"
+      },
+      "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8": {
+        "bytes": 7204344,
+        "format": "json",
+        "git_blob_sha1": "d5606cd23473c3741425f4f7299473794e97a714",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "modal-autoencoder-state-v1",
+        "scope": "recorded-head-probe",
+        "sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8"
+      },
+      "4ff64ee86992b8e5ebb681b5de12a2a7107c32f6ee084b3c11c6a1275b3d55bd": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "46e7632dfed4f89842b1d12119251f016e331e97",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/4ff64ee86992b8e5ebb681b5de12a2a7107c32f6ee084b3c11c6a1275b3d55bd.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "4ff64ee86992b8e5ebb681b5de12a2a7107c32f6ee084b3c11c6a1275b3d55bd"
+      },
+      "5195d2500b1cc01951d0c077e381e92c18a0c59e231650fb73b1ef015f86bbe4": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "34f980c5046519e3cd6d74a5b7e0b6990d7016cb",
+        "kind": "model",
+        "local_occurrences": 28,
+        "member": "states/5195d2500b1cc01951d0c077e381e92c18a0c59e231650fb73b1ef015f86bbe4.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5195d2500b1cc01951d0c077e381e92c18a0c59e231650fb73b1ef015f86bbe4"
+      },
+      "52436649c44cf2aa90ca71fec42ab3082c5c2c0ecadc5b3731f18e325544f3fc": {
+        "bytes": 34387,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "a4509a4504313a11b7cc6fe2c04836dd34e184a4",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/52436649c44cf2aa90ca71fec42ab3082c5c2c0ecadc5b3731f18e325544f3fc.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "52436649c44cf2aa90ca71fec42ab3082c5c2c0ecadc5b3731f18e325544f3fc"
+      },
+      "5576f819c6e41c32b61d04cc7bc6cfa2df05de6cc333ef2f4e872530b50ceaf7": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "7ade77d21fbb83b5c2e9e1cd11ca95f56671d554",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/5576f819c6e41c32b61d04cc7bc6cfa2df05de6cc333ef2f4e872530b50ceaf7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5576f819c6e41c32b61d04cc7bc6cfa2df05de6cc333ef2f4e872530b50ceaf7"
+      },
+      "56d7b06364ac81bbce92bc38ce77f7f2a135dcc63a6fe38aa0d88b017ae127b1": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "f83b46ca2c4ce8ed6d050df426e91341ecd65e97",
+        "kind": "model",
+        "local_occurrences": 12,
+        "member": "states/56d7b06364ac81bbce92bc38ce77f7f2a135dcc63a6fe38aa0d88b017ae127b1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "56d7b06364ac81bbce92bc38ce77f7f2a135dcc63a6fe38aa0d88b017ae127b1"
+      },
+      "5739734f6ba375caba513210d67f62a382163747eb362987dd63d6f662cb09c0": {
+        "bytes": 221697,
+        "format": "json",
+        "git_blob_sha1": "c220acdd0a8abade8f9033ccc8cfb82aeb40afd2",
+        "kind": "state-record",
+        "local_occurrences": 3,
+        "member": "states/5739734f6ba375caba513210d67f62a382163747eb362987dd63d6f662cb09c0.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "5739734f6ba375caba513210d67f62a382163747eb362987dd63d6f662cb09c0"
+      },
+      "5819ec158e1d1de64807b66997dc2c0d9325d72c90d847c8ca79d4a6537821f8": {
+        "bytes": 5943,
+        "format": "json",
+        "git_blob_sha1": "8c1b728ce389534489321b2c255d70059b27c4df",
+        "kind": "model",
+        "local_occurrences": 4,
+        "member": "states/5819ec158e1d1de64807b66997dc2c0d9325d72c90d847c8ca79d4a6537821f8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "5819ec158e1d1de64807b66997dc2c0d9325d72c90d847c8ca79d4a6537821f8"
+      },
+      "581a0e15ccde60ba4c16018d0779d328aefaa7694c3c5127a7a6aefc366a19f1": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b220c493af23d20e1030c40bf9e51591a1773f79",
+        "kind": "optimizer",
+        "local_occurrences": 6,
+        "member": "states/581a0e15ccde60ba4c16018d0779d328aefaa7694c3c5127a7a6aefc366a19f1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "581a0e15ccde60ba4c16018d0779d328aefaa7694c3c5127a7a6aefc366a19f1"
+      },
+      "58feb700a818022b6d86dac1521d21b0f0fae65be4f5242a96e2f7387686bb13": {
+        "bytes": 5704,
+        "format": "json",
+        "git_blob_sha1": "407e8774ca8bd2656b58ea38d78fb9bcd74b2588",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/58feb700a818022b6d86dac1521d21b0f0fae65be4f5242a96e2f7387686bb13.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "58feb700a818022b6d86dac1521d21b0f0fae65be4f5242a96e2f7387686bb13"
+      },
+      "5a7b2de01a8b6c80a93413f3085e46ce4c95de87d4a442e90c384488e7f2b979": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "30db6e3a8cb7e9fea246ebbd8f4b3a125a160494",
+        "kind": "model",
+        "local_occurrences": 33,
+        "member": "states/5a7b2de01a8b6c80a93413f3085e46ce4c95de87d4a442e90c384488e7f2b979.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5a7b2de01a8b6c80a93413f3085e46ce4c95de87d4a442e90c384488e7f2b979"
+      },
+      "5a8cddf69364f5403723b14d262bea4fb72532ab0dfaeb3b51b6a1245cd8efa3": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0b941fcb5a279b46a22205fd9b50d59346262c0e",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/5a8cddf69364f5403723b14d262bea4fb72532ab0dfaeb3b51b6a1245cd8efa3.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5a8cddf69364f5403723b14d262bea4fb72532ab0dfaeb3b51b6a1245cd8efa3"
+      },
+      "5ace9222f5bf49b5ad26c5ac74f69183dff8d16c77f395fde14af1dc3b33499a": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "a9152784c8355df86e8a8f3bc63f8ae5d5a77f66",
+        "kind": "model",
+        "local_occurrences": 25,
+        "member": "states/5ace9222f5bf49b5ad26c5ac74f69183dff8d16c77f395fde14af1dc3b33499a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5ace9222f5bf49b5ad26c5ac74f69183dff8d16c77f395fde14af1dc3b33499a"
+      },
+      "5ae76c24fdd18a9f0ea585ec3f8fec7ed85284119e24147de73160e289a0c89f": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "9e289db60ada06f5367ed480b6e0bf3b11cea036",
+        "kind": "optimizer",
+        "local_occurrences": 5,
+        "member": "states/5ae76c24fdd18a9f0ea585ec3f8fec7ed85284119e24147de73160e289a0c89f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5ae76c24fdd18a9f0ea585ec3f8fec7ed85284119e24147de73160e289a0c89f"
+      },
+      "5b6a735d9d6b9f31f5690516a0f51cb9b246cedc6660558827ea032364594ee2": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "88b3db2d933ef4631562fd1cf0658a9b3e0b8dc6",
+        "kind": "optimizer",
+        "local_occurrences": 28,
+        "member": "states/5b6a735d9d6b9f31f5690516a0f51cb9b246cedc6660558827ea032364594ee2.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5b6a735d9d6b9f31f5690516a0f51cb9b246cedc6660558827ea032364594ee2"
+      },
+      "5bf67b8cde2d4c34beb297cabf2fdd7317049567c3001ed9829cc52755f2c3e6": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "503aae2ae54b85735c1bf949239487c4a242688f",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/5bf67b8cde2d4c34beb297cabf2fdd7317049567c3001ed9829cc52755f2c3e6.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5bf67b8cde2d4c34beb297cabf2fdd7317049567c3001ed9829cc52755f2c3e6"
+      },
+      "5d90ccd9e200ffd4a3f93b063fe7c6bee455c8a210114d6d11ee13c8566790d1": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "1732570d076d97fcb2b9cc14205d659d65aebe78",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/5d90ccd9e200ffd4a3f93b063fe7c6bee455c8a210114d6d11ee13c8566790d1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "5d90ccd9e200ffd4a3f93b063fe7c6bee455c8a210114d6d11ee13c8566790d1"
+      },
+      "5e225e1b48c126d9f6536bfd6bdfc1927005ecfbf1cc557118df63b9a7b005a1": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "2307c73df2bc75db5f59ab257aaa3164266a4f4a",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/5e225e1b48c126d9f6536bfd6bdfc1927005ecfbf1cc557118df63b9a7b005a1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "5e225e1b48c126d9f6536bfd6bdfc1927005ecfbf1cc557118df63b9a7b005a1"
+      },
+      "60c2dd43d67e4613a4c2b46ef90037d2f046ab07f56399fb452cce79f947bb2d": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "305b4c3270162f29ba3628fa6cdfbf0d4bd85cca",
+        "kind": "optimizer",
+        "local_occurrences": 28,
+        "member": "states/60c2dd43d67e4613a4c2b46ef90037d2f046ab07f56399fb452cce79f947bb2d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "60c2dd43d67e4613a4c2b46ef90037d2f046ab07f56399fb452cce79f947bb2d"
+      },
+      "6111450426252b12f168526fa3605165c3456a62cdefaacba1ec7e16c62ce287": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "219a3da7495842e8ee2d3dd937019cc2f81d28e6",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/6111450426252b12f168526fa3605165c3456a62cdefaacba1ec7e16c62ce287.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "6111450426252b12f168526fa3605165c3456a62cdefaacba1ec7e16c62ce287"
+      },
+      "63146d4055f8c0fdaaf520f94e6b6221f0226965aafcc32d246fa3e8b15460af": {
+        "bytes": 6134,
+        "format": "json",
+        "git_blob_sha1": "9e3367e5391c8078463ddacb592c8d3960d58ac3",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/63146d4055f8c0fdaaf520f94e6b6221f0226965aafcc32d246fa3e8b15460af.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "63146d4055f8c0fdaaf520f94e6b6221f0226965aafcc32d246fa3e8b15460af"
+      },
+      "646b2569351a347c85d6320825f4de4a93852058204dc6e7a0e78370f9ed10e8": {
+        "bytes": 162925,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "a64ec10bbe231ee8c7c8b57b1311642ed9e4f77d",
+        "kind": "optimizer",
+        "local_occurrences": 3,
+        "member": "states/646b2569351a347c85d6320825f4de4a93852058204dc6e7a0e78370f9ed10e8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "646b2569351a347c85d6320825f4de4a93852058204dc6e7a0e78370f9ed10e8"
+      },
+      "64eedc9f64411724859efe002d68fc7b86cf17a37f434a8d67774c8436af5a10": {
+        "bytes": 788371,
+        "format": "json",
+        "git_blob_sha1": "245870f097073df48d5b0958016c946f191d19c9",
+        "kind": "state-record",
+        "local_occurrences": 11,
+        "member": "states/64eedc9f64411724859efe002d68fc7b86cf17a37f434a8d67774c8436af5a10.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "private-native-dimension-source-state/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "64eedc9f64411724859efe002d68fc7b86cf17a37f434a8d67774c8436af5a10"
+      },
+      "67244882675c73976d001a27ed31794b0a314cca70abcfab91bd359d47975ed5": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8d38a45860073efe2ebaf2a0407b5fab64ebe8b5",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/67244882675c73976d001a27ed31794b0a314cca70abcfab91bd359d47975ed5.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "67244882675c73976d001a27ed31794b0a314cca70abcfab91bd359d47975ed5"
+      },
+      "67bcb2bed31b389472ce1f1cf23fcc8237c7db6da3bdbd06c35db01de0248460": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b225aeaa6e2ade2f2ada01cf205255e0421a08a8",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/67bcb2bed31b389472ce1f1cf23fcc8237c7db6da3bdbd06c35db01de0248460.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "67bcb2bed31b389472ce1f1cf23fcc8237c7db6da3bdbd06c35db01de0248460"
+      },
+      "68640566d71356a262a08fd018baaa59ec04f9edcd3940888118956a0715194d": {
+        "bytes": 206162,
+        "format": "json",
+        "git_blob_sha1": "7874d74aff08353461ce825d151ff175b93f7a1b",
+        "kind": "state-record",
+        "local_occurrences": 3,
+        "member": "states/68640566d71356a262a08fd018baaa59ec04f9edcd3940888118956a0715194d.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 32,
+          "row_cursor": 48
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "68640566d71356a262a08fd018baaa59ec04f9edcd3940888118956a0715194d"
+      },
+      "68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b": {
+        "bytes": 6140,
+        "format": "json",
+        "git_blob_sha1": "63035328951546c6ff11fa953e286e5bb124463d",
+        "kind": "model",
+        "local_occurrences": 5,
+        "member": "states/68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "68d3ea9443ee833549f0e365f6168a10f296fe5397d3daf5d2cde4aefee9724b"
+      },
+      "6a5dab7b27b8deb7e10b6c9dbfec230a1be33f7f5be226a01ef2c79d57498a3e": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "dbde5e34234fbb4820484d181bdf3aae27b96de5",
+        "kind": "model",
+        "local_occurrences": 6,
+        "member": "states/6a5dab7b27b8deb7e10b6c9dbfec230a1be33f7f5be226a01ef2c79d57498a3e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "6a5dab7b27b8deb7e10b6c9dbfec230a1be33f7f5be226a01ef2c79d57498a3e"
+      },
+      "6ab5daa881cf3658df04a4bb909bfc27541f9faf5746112ed59adb42cb24878d": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "1595ba4902d38fb150bdde089d8a59b08f8955b4",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/6ab5daa881cf3658df04a4bb909bfc27541f9faf5746112ed59adb42cb24878d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "6ab5daa881cf3658df04a4bb909bfc27541f9faf5746112ed59adb42cb24878d"
+      },
+      "6b6b8c8db87d00ee7e473875b1b2509318a52ff27bebe59fe4f176bf40981105": {
+        "bytes": 206162,
+        "format": "json",
+        "git_blob_sha1": "c97bfbf283648b326b11bf7113719e09fcc2ba10",
+        "kind": "state-record",
+        "local_occurrences": 89,
+        "member": "states/6b6b8c8db87d00ee7e473875b1b2509318a52ff27bebe59fe4f176bf40981105.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 32,
+          "row_cursor": 48
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "6b6b8c8db87d00ee7e473875b1b2509318a52ff27bebe59fe4f176bf40981105"
+      },
+      "6c58ca2f9cbd8e114b79b9402e88e6259e31a8f0ac509602c138417047ac2359": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "82707b9172214b52ff0c62a06456c8ba02520406",
+        "kind": "model",
+        "local_occurrences": 3,
+        "member": "states/6c58ca2f9cbd8e114b79b9402e88e6259e31a8f0ac509602c138417047ac2359.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "6c58ca2f9cbd8e114b79b9402e88e6259e31a8f0ac509602c138417047ac2359"
+      },
+      "6c5cd93b4f2da3c694966b7d0a9ff163d592ffb41a870ba5148edb526cf1a391": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "f1bf76cb0d8af3727604276750747ff4b2e17b5f",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/6c5cd93b4f2da3c694966b7d0a9ff163d592ffb41a870ba5148edb526cf1a391.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "6c5cd93b4f2da3c694966b7d0a9ff163d592ffb41a870ba5148edb526cf1a391"
+      },
+      "6e011d1344fcf93236dc0ba725dcba444f3aa48a74ae542998a6c917112d6e6a": {
+        "bytes": 56701,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "43128f9ebcf8a8b204c47e59bd04714dbf953272",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/6e011d1344fcf93236dc0ba725dcba444f3aa48a74ae542998a6c917112d6e6a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "6e011d1344fcf93236dc0ba725dcba444f3aa48a74ae542998a6c917112d6e6a"
+      },
+      "7116251f43016ffd15738d34074094de865bc7c28fe90223041044890520244c": {
+        "bytes": 233058,
+        "format": "json",
+        "git_blob_sha1": "c1370df0034bfcee1294f0094a0e028b061f0171",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/7116251f43016ffd15738d34074094de865bc7c28fe90223041044890520244c.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 1,
+          "row_cursor": 12
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "recorded-numerical-probe",
+        "sha256": "7116251f43016ffd15738d34074094de865bc7c28fe90223041044890520244c"
+      },
+      "724574df9ab6401361d51f8cd24ce25372a1a6117d972d9ba4278123e3888e7d": {
+        "bytes": 79826,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "cf41e3ceb6ecbd86c35bff1ba01a8368e1e55273",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/724574df9ab6401361d51f8cd24ce25372a1a6117d972d9ba4278123e3888e7d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "724574df9ab6401361d51f8cd24ce25372a1a6117d972d9ba4278123e3888e7d"
+      },
+      "73eb9c65da56d776af4369e971146fe119dd6fde35c6eb2fb8bc06f28b62382e": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "d69ef9cd0f5a4110b1e1bcd30264c82ce0bd200b",
+        "kind": "optimizer",
+        "local_occurrences": 5,
+        "member": "states/73eb9c65da56d776af4369e971146fe119dd6fde35c6eb2fb8bc06f28b62382e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "73eb9c65da56d776af4369e971146fe119dd6fde35c6eb2fb8bc06f28b62382e"
+      },
+      "741f49296a549f6cea054cf75a0f2d0a813f5f65386e8736f1008cea0ca803b0": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0e414766afbd0bf2ca32ee6ff1482aa2b52b3fee",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/741f49296a549f6cea054cf75a0f2d0a813f5f65386e8736f1008cea0ca803b0.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "741f49296a549f6cea054cf75a0f2d0a813f5f65386e8736f1008cea0ca803b0"
+      },
+      "742ef0e26b7f57dcf2049ee5f435e3b0e7ee9150d7bf21aee95a6e9e80eca405": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "95eae8820fbede383f293a2ed2f6a1385454a262",
+        "kind": "optimizer",
+        "local_occurrences": 8,
+        "member": "states/742ef0e26b7f57dcf2049ee5f435e3b0e7ee9150d7bf21aee95a6e9e80eca405.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "742ef0e26b7f57dcf2049ee5f435e3b0e7ee9150d7bf21aee95a6e9e80eca405"
+      },
+      "75a7b5d8e9d5c13be8c069f71cdcd2aa69f2c635949e4690a6d7c3ccb210b404": {
+        "bytes": 7048,
+        "format": "json",
+        "git_blob_sha1": "fa7b9ab4cadd38703faba5ef9096eaa62abda4eb",
+        "kind": "state-record",
+        "local_occurrences": 10,
+        "member": "states/75a7b5d8e9d5c13be8c069f71cdcd2aa69f2c635949e4690a6d7c3ccb210b404.DATA",
+        "progress_as_recorded": {
+          "optimizer_steps": 32
+        },
+        "recorded_schema": null,
+        "scope": "authored-marker",
+        "sha256": "75a7b5d8e9d5c13be8c069f71cdcd2aa69f2c635949e4690a6d7c3ccb210b404"
+      },
+      "76708776e5926bb7758c3ddea46d9ba6a0043fb831579bbfa84a909ea89a02aa": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c5b6c2ee09409bd45a9aa94247b084a0cd8eeee6",
+        "kind": "model",
+        "local_occurrences": 16,
+        "member": "states/76708776e5926bb7758c3ddea46d9ba6a0043fb831579bbfa84a909ea89a02aa.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "76708776e5926bb7758c3ddea46d9ba6a0043fb831579bbfa84a909ea89a02aa"
+      },
+      "77531c7d0ebc0440af30634acb3a59fd0001fc4ccd9a46d0dec8454c67e7dd8c": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "413d117b7eb67827bc281d9f96395ab19d7dcc45",
+        "kind": "model",
+        "local_occurrences": 56,
+        "member": "states/77531c7d0ebc0440af30634acb3a59fd0001fc4ccd9a46d0dec8454c67e7dd8c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "77531c7d0ebc0440af30634acb3a59fd0001fc4ccd9a46d0dec8454c67e7dd8c"
+      },
+      "775f4759192e364feedb391659dfd1d525396d016d02866e62cfb113e3b7126b": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "e7b947ab5456599ce35acbc7c374ac78a6f6762b",
+        "kind": "model",
+        "local_occurrences": 14,
+        "member": "states/775f4759192e364feedb391659dfd1d525396d016d02866e62cfb113e3b7126b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "775f4759192e364feedb391659dfd1d525396d016d02866e62cfb113e3b7126b"
+      },
+      "7a1409f1953f8654cdd5d6bf2b4972da85bb947b267baa1059d71c85caf844cf": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "bd76502d8c8ee90770ab90799e5c8496e52fe3e5",
+        "kind": "optimizer",
+        "local_occurrences": 6,
+        "member": "states/7a1409f1953f8654cdd5d6bf2b4972da85bb947b267baa1059d71c85caf844cf.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "7a1409f1953f8654cdd5d6bf2b4972da85bb947b267baa1059d71c85caf844cf"
+      },
+      "7a481eaa9a697458c5f5fa4e24d213623c5a0812e7c74ae6f8ebc7ffe5264abe": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8eb3222a962290be48c112545b4471b2e740bf81",
+        "kind": "model",
+        "local_occurrences": 38,
+        "member": "states/7a481eaa9a697458c5f5fa4e24d213623c5a0812e7c74ae6f8ebc7ffe5264abe.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "7a481eaa9a697458c5f5fa4e24d213623c5a0812e7c74ae6f8ebc7ffe5264abe"
+      },
+      "7b24d610bdf32f8a48a18527bc1a961d32497b31fff0ed6d2921ef2ae8a5fb24": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "594e29790fa085e4f0049948250dc5fb1e504568",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/7b24d610bdf32f8a48a18527bc1a961d32497b31fff0ed6d2921ef2ae8a5fb24.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "7b24d610bdf32f8a48a18527bc1a961d32497b31fff0ed6d2921ef2ae8a5fb24"
+      },
+      "7b2a125bc1a95d29e34550e5594553d24963ca4ad66447b09ae8fc91659118bb": {
+        "bytes": 108246,
+        "format": "json",
+        "git_blob_sha1": "eb0c1eb57fbecf5e909e0def33a5b1809cceae50",
+        "kind": "state-record",
+        "local_occurrences": 3,
+        "member": "states/7b2a125bc1a95d29e34550e5594553d24963ca4ad66447b09ae8fc91659118bb.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "7b2a125bc1a95d29e34550e5594553d24963ca4ad66447b09ae8fc91659118bb"
+      },
+      "7b7b2bffa50f32b2580f166c72b453de63c3bd25eafbb1b2ad48a84fa756923a": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "adc08335135b4399a9bb13c22d5f2ac496c04040",
+        "kind": "model",
+        "local_occurrences": 28,
+        "member": "states/7b7b2bffa50f32b2580f166c72b453de63c3bd25eafbb1b2ad48a84fa756923a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "7b7b2bffa50f32b2580f166c72b453de63c3bd25eafbb1b2ad48a84fa756923a"
+      },
+      "7c679bb0efc9f7e06808dbf67fbde0c20c7356648bb025dd11ba20f2efd5f372": {
+        "bytes": 431251,
+        "format": "json",
+        "git_blob_sha1": "c5c770a39497c52374f85e0d5de6eb50b2ec8073",
+        "kind": "state-record",
+        "local_occurrences": 11,
+        "member": "states/7c679bb0efc9f7e06808dbf67fbde0c20c7356648bb025dd11ba20f2efd5f372.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "private-native-dimension-source-state/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "7c679bb0efc9f7e06808dbf67fbde0c20c7356648bb025dd11ba20f2efd5f372"
+      },
+      "7c81eb22a37808a2f96a65a5a1e367fcbe0cf956028a6b8fa8fe0e1c4317839a": {
+        "bytes": 431250,
+        "format": "json",
+        "git_blob_sha1": "d18eaad8a5c90a370572a4067575422e0b09a76e",
+        "kind": "state-record",
+        "local_occurrences": 203,
+        "member": "states/7c81eb22a37808a2f96a65a5a1e367fcbe0cf956028a6b8fa8fe0e1c4317839a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "private-native-dimension-source-state/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "7c81eb22a37808a2f96a65a5a1e367fcbe0cf956028a6b8fa8fe0e1c4317839a"
+      },
+      "7e70e67bcafd96b8d3d30158595e8cf1b8178387842735cd7d6cd3a610e1dc2e": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "18568c6b7bb874029ca84ee84ae8f065f7bfe161",
+        "kind": "optimizer",
+        "local_occurrences": 56,
+        "member": "states/7e70e67bcafd96b8d3d30158595e8cf1b8178387842735cd7d6cd3a610e1dc2e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "7e70e67bcafd96b8d3d30158595e8cf1b8178387842735cd7d6cd3a610e1dc2e"
+      },
+      "7fb949ad006a0bf88fda3e517dd171d034fdf9b448bef07d10193f0ee72422db": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "5d9760895e9a7d2b48dd18a43c52b15fee6989d7",
+        "kind": "optimizer",
+        "local_occurrences": 13,
+        "member": "states/7fb949ad006a0bf88fda3e517dd171d034fdf9b448bef07d10193f0ee72422db.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "7fb949ad006a0bf88fda3e517dd171d034fdf9b448bef07d10193f0ee72422db"
+      },
+      "82441c950ad0663b5b5b73e8189869fff02a5810e31737dd001063041605cfb8": {
+        "bytes": 25878,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "82a848006a1f14fc0fb040d84268fc2f994247c4",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/82441c950ad0663b5b5b73e8189869fff02a5810e31737dd001063041605cfb8.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "82441c950ad0663b5b5b73e8189869fff02a5810e31737dd001063041605cfb8"
+      },
+      "83221f803d1965a541e0d14d0496245b3218bdf6ecda2c3a13b31f8c35662828": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "11a480426add9fa6dbb865e0700f985bbd22354b",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/83221f803d1965a541e0d14d0496245b3218bdf6ecda2c3a13b31f8c35662828.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "83221f803d1965a541e0d14d0496245b3218bdf6ecda2c3a13b31f8c35662828"
+      },
+      "8492f4f491f74560556fe69da3cd532582ef21906580f56cc7fc2e50b33a0bab": {
+        "bytes": 34387,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c0c87eed16af0231f0fb290a0bc991bfabd7d430",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/8492f4f491f74560556fe69da3cd532582ef21906580f56cc7fc2e50b33a0bab.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "8492f4f491f74560556fe69da3cd532582ef21906580f56cc7fc2e50b33a0bab"
+      },
+      "853215eca2d9071c62f1d56012fb5e85684c3f4f0eee3a51db9cd4a9cd8bab7c": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8d15b0d0e255d6611e5fee63354c6aab04057afe",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/853215eca2d9071c62f1d56012fb5e85684c3f4f0eee3a51db9cd4a9cd8bab7c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "853215eca2d9071c62f1d56012fb5e85684c3f4f0eee3a51db9cd4a9cd8bab7c"
+      },
+      "87f67bf8fb3452199060bb301740b05a31a9c3bd30dac64655e4fda0f1a6e411": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "cb7b26a826e4b2c6fbe2988f352a3c4dd3ed5f61",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/87f67bf8fb3452199060bb301740b05a31a9c3bd30dac64655e4fda0f1a6e411.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "87f67bf8fb3452199060bb301740b05a31a9c3bd30dac64655e4fda0f1a6e411"
+      },
+      "8c70427326ef54db479884645f6583355245d6fa109e93b4ce8a3a841b621eec": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "d4d9faf3c87d009ce7d0bb4529299b314637f9ac",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/8c70427326ef54db479884645f6583355245d6fa109e93b4ce8a3a841b621eec.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "8c70427326ef54db479884645f6583355245d6fa109e93b4ce8a3a841b621eec"
+      },
+      "8db99adba5e130e7f10e701ff1aa10c59f7b7f2ef7db675734af08d982fd1b1b": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "fe5be5c2e4caa61d9a33dbf2670163ec50112610",
+        "kind": "optimizer",
+        "local_occurrences": 16,
+        "member": "states/8db99adba5e130e7f10e701ff1aa10c59f7b7f2ef7db675734af08d982fd1b1b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "8db99adba5e130e7f10e701ff1aa10c59f7b7f2ef7db675734af08d982fd1b1b"
+      },
+      "8f3c9ed147fcffdf13975be1b11cd0ef7a5c9ff4b01af5cf01609ae0d98a1432": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "374783062b6932e024559431fa8162888f17b237",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/8f3c9ed147fcffdf13975be1b11cd0ef7a5c9ff4b01af5cf01609ae0d98a1432.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "8f3c9ed147fcffdf13975be1b11cd0ef7a5c9ff4b01af5cf01609ae0d98a1432"
+      },
+      "8fab50f3913aa50a88b9b46594a29bec9d7de7c0689a0ea01f5e2a20ca8b3065": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "66b742c86fee9a3472e842df66e4d8b5b85cfe5b",
+        "kind": "optimizer",
+        "local_occurrences": 26,
+        "member": "states/8fab50f3913aa50a88b9b46594a29bec9d7de7c0689a0ea01f5e2a20ca8b3065.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "8fab50f3913aa50a88b9b46594a29bec9d7de7c0689a0ea01f5e2a20ca8b3065"
+      },
+      "911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d": {
+        "bytes": 6134,
+        "format": "json",
+        "git_blob_sha1": "159eb27b2ed43b8f103f212d2c0187ec0832d779",
+        "kind": "model",
+        "local_occurrences": 5,
+        "member": "states/911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "911aa30fdb6bb80906b5ab417a1d722da5190950362bbf10d16228926bd8c31d"
+      },
+      "91ff4569c72edee0847b67127ba29e37bb5898cca1caa9a26b2ad6f943a373f9": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "bfdbcf42ae44444073c229dec15cd93b8fcc7ff4",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/91ff4569c72edee0847b67127ba29e37bb5898cca1caa9a26b2ad6f943a373f9.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "91ff4569c72edee0847b67127ba29e37bb5898cca1caa9a26b2ad6f943a373f9"
+      },
+      "9243ce3586872a4bbc2cf349abc8e141050c2c842f01987971c697a4e05541e9": {
+        "bytes": 56701,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c8d256ad5122e0499bb67d2726b012008fc7be1f",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/9243ce3586872a4bbc2cf349abc8e141050c2c842f01987971c697a4e05541e9.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "9243ce3586872a4bbc2cf349abc8e141050c2c842f01987971c697a4e05541e9"
+      },
+      "934db77b863fef7c2a88f1d2f98975da5b71ad4aeb41c28cb2f1cd110da758fb": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "ae10791140cc32d767e55e7d4ef4068f27bf2746",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/934db77b863fef7c2a88f1d2f98975da5b71ad4aeb41c28cb2f1cd110da758fb.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "934db77b863fef7c2a88f1d2f98975da5b71ad4aeb41c28cb2f1cd110da758fb"
+      },
+      "960e0d72b6f0db1b0c4f726135bbafe3646bf5acbd93ccc0b1f593ff969603cb": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "3aa1f05f02debec02cd663c1122725566177cbad",
+        "kind": "model",
+        "local_occurrences": 5,
+        "member": "states/960e0d72b6f0db1b0c4f726135bbafe3646bf5acbd93ccc0b1f593ff969603cb.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "960e0d72b6f0db1b0c4f726135bbafe3646bf5acbd93ccc0b1f593ff969603cb"
+      },
+      "960f391f38a39333ee896a0a0aee17aa675e45819244b4d4a09b94b7f185941c": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "802ae934f03ef44692bf40482934cd8ca4dfa11b",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/960f391f38a39333ee896a0a0aee17aa675e45819244b4d4a09b94b7f185941c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "960f391f38a39333ee896a0a0aee17aa675e45819244b4d4a09b94b7f185941c"
+      },
+      "966a79bcb1a3e1659eb427628cc174116841e22cb3f3d9074e3b633ce49d7127": {
+        "bytes": 122250,
+        "format": "json",
+        "git_blob_sha1": "d85895b1510aba77ca65b493e7a590b5c976f69a",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/966a79bcb1a3e1659eb427628cc174116841e22cb3f3d9074e3b633ce49d7127.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v1",
+        "scope": "paired-initializer",
+        "sha256": "966a79bcb1a3e1659eb427628cc174116841e22cb3f3d9074e3b633ce49d7127"
+      },
+      "97c3705d6396f73dde12b3cc495ec866dbed481628fd549ce78fd6df3be4f32a": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "82d01e0a26283b6d00e03baaad2fe501fcb2a709",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/97c3705d6396f73dde12b3cc495ec866dbed481628fd549ce78fd6df3be4f32a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "97c3705d6396f73dde12b3cc495ec866dbed481628fd549ce78fd6df3be4f32a"
+      },
+      "98696a4ed7b1534b3a564cbf9b1a7001125183c2851e15e312d3f2fe80ca61ef": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b94e7cbdfe6fa7315aaa2a6a51c31d7ce0dba17f",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/98696a4ed7b1534b3a564cbf9b1a7001125183c2851e15e312d3f2fe80ca61ef.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "98696a4ed7b1534b3a564cbf9b1a7001125183c2851e15e312d3f2fe80ca61ef"
+      },
+      "98e32d1cad638694e85e3fcfd1fee342df98f48c320c54cff011f919c3b9a5fa": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "dff55ec6a1b435ef896fb5a8dbeb9c0d35f6c42d",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/98e32d1cad638694e85e3fcfd1fee342df98f48c320c54cff011f919c3b9a5fa.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "98e32d1cad638694e85e3fcfd1fee342df98f48c320c54cff011f919c3b9a5fa"
+      },
+      "994cfbbb1c8fb63c098341e0143a20b238f173d5d3160053737435d39c741521": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "6ed22475e594e244e8f9152747818dfb2dacabf0",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/994cfbbb1c8fb63c098341e0143a20b238f173d5d3160053737435d39c741521.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "994cfbbb1c8fb63c098341e0143a20b238f173d5d3160053737435d39c741521"
+      },
+      "994ee5ba198be041c374cd306bba47c88c2db6f4857355e7d63fe9b3b87f8a03": {
+        "bytes": 206093,
+        "format": "json",
+        "git_blob_sha1": "ab84bd8df9e24d0ecfb44b533b9167fba9ddd39c",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/994ee5ba198be041c374cd306bba47c88c2db6f4857355e7d63fe9b3b87f8a03.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "994ee5ba198be041c374cd306bba47c88c2db6f4857355e7d63fe9b3b87f8a03"
+      },
+      "995a6c7382ce4d049acdb9fca4174fad27783079376d28d936fe7312f49b9663": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c809c0e11952228ebf4abc252f0c0d1638f30482",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/995a6c7382ce4d049acdb9fca4174fad27783079376d28d936fe7312f49b9663.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "995a6c7382ce4d049acdb9fca4174fad27783079376d28d936fe7312f49b9663"
+      },
+      "99d9d6aa3c5f05f3a7d2575f730e179e8e8339bfc45ca27514b2624eef2f083f": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "226fd68669d5e752c6759dde9b98a621b3c11917",
+        "kind": "model",
+        "local_occurrences": 6,
+        "member": "states/99d9d6aa3c5f05f3a7d2575f730e179e8e8339bfc45ca27514b2624eef2f083f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "99d9d6aa3c5f05f3a7d2575f730e179e8e8339bfc45ca27514b2624eef2f083f"
+      },
+      "9a66c80961e018eb838c5bdb296ab002b8bceed9c48b409b77807f8fbf37db8d": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "f4795538a1a4e223253dce43a50c1652337a11b3",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/9a66c80961e018eb838c5bdb296ab002b8bceed9c48b409b77807f8fbf37db8d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "9a66c80961e018eb838c5bdb296ab002b8bceed9c48b409b77807f8fbf37db8d"
+      },
+      "9a76331e434d4442246d94f667fa37e2d142921d9887e60749cf6dada4a0987c": {
+        "bytes": 739025,
+        "format": "json",
+        "git_blob_sha1": "e0786c4f009b5698a5be11abab4618e5c4104140",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/9a76331e434d4442246d94f667fa37e2d142921d9887e60749cf6dada4a0987c.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "9a76331e434d4442246d94f667fa37e2d142921d9887e60749cf6dada4a0987c"
+      },
+      "9bf8e1db52baeda702ff312828d67341f4c48e56a48370c5cba49d9ea351794d": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "7b3aa9ae7b07e686592111918173c426b2b49876",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/9bf8e1db52baeda702ff312828d67341f4c48e56a48370c5cba49d9ea351794d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "9bf8e1db52baeda702ff312828d67341f4c48e56a48370c5cba49d9ea351794d"
+      },
+      "9ca6c21dd70d6e139bbe56e323c2b5021ed85043c0a27df056bd35bcd6c8c5c7": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "6508411fa794d8f9e6c6fbcb873decdcd4b19c89",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/9ca6c21dd70d6e139bbe56e323c2b5021ed85043c0a27df056bd35bcd6c8c5c7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "9ca6c21dd70d6e139bbe56e323c2b5021ed85043c0a27df056bd35bcd6c8c5c7"
+      },
+      "9d54442a8f48626c982ac199a50ee5de94fb2071f2446cf09df72a928ea9faa9": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "09f50fb55d1fe89b5602ebe93b0350315666eebf",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/9d54442a8f48626c982ac199a50ee5de94fb2071f2446cf09df72a928ea9faa9.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "9d54442a8f48626c982ac199a50ee5de94fb2071f2446cf09df72a928ea9faa9"
+      },
+      "9d931a97833e187b37a930b209ae2ad009748e940f76568868d722331b5d5791": {
+        "bytes": 196404,
+        "format": "json",
+        "git_blob_sha1": "b3ea219b69250fb897c2cf64b61e11a1ff4c4e43",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/9d931a97833e187b37a930b209ae2ad009748e940f76568868d722331b5d5791.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "legal-transferred-counted-content-head-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "9d931a97833e187b37a930b209ae2ad009748e940f76568868d722331b5d5791"
+      },
+      "9dce6d9026c9736aa9850b9788f046f854c451fd397eda3b668a5792904eeac2": {
+        "bytes": 5699,
+        "format": "json",
+        "git_blob_sha1": "d099930e17a63d72333697e1f48b8906d2a7ae61",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/9dce6d9026c9736aa9850b9788f046f854c451fd397eda3b668a5792904eeac2.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "9dce6d9026c9736aa9850b9788f046f854c451fd397eda3b668a5792904eeac2"
+      },
+      "a1083d4225aef48192cff2a998640ce93d1f300ffcabb1e4073ac13943de9ed2": {
+        "bytes": 428696,
+        "format": "json",
+        "git_blob_sha1": "22babe3e16b2c321c8be6cefc77fc6c586ecd82f",
+        "kind": "state-record",
+        "local_occurrences": 3,
+        "member": "states/a1083d4225aef48192cff2a998640ce93d1f300ffcabb1e4073ac13943de9ed2.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 1,
+          "optimizer_steps": 1,
+          "row_cursor": 0
+        },
+        "recorded_schema": "modal-latent-formula-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "a1083d4225aef48192cff2a998640ce93d1f300ffcabb1e4073ac13943de9ed2"
+      },
+      "a2c407fa1c0cccaf434eb5796948057ea4e4c4acba07e204ed3e3acfabc5207c": {
+        "bytes": 739031,
+        "format": "json",
+        "git_blob_sha1": "2d2acf65147189692a1ff33a916454a5989a61db",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/a2c407fa1c0cccaf434eb5796948057ea4e4c4acba07e204ed3e3acfabc5207c.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "a2c407fa1c0cccaf434eb5796948057ea4e4c4acba07e204ed3e3acfabc5207c"
+      },
+      "a5f6e5635ea161bb240c01e5d450725673d712abf52d27f2a6d75ee6241edf25": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "a14e44ec227d1524f05173f72724bff7c23c419f",
+        "kind": "model",
+        "local_occurrences": 19,
+        "member": "states/a5f6e5635ea161bb240c01e5d450725673d712abf52d27f2a6d75ee6241edf25.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "a5f6e5635ea161bb240c01e5d450725673d712abf52d27f2a6d75ee6241edf25"
+      },
+      "a62b8d2a7ebad3d993cefbfb0069f63aa46ab8ec71524ca4bc9b6d9f65a3d4e1": {
+        "bytes": 122251,
+        "format": "json",
+        "git_blob_sha1": "26091a58d51e3da164c4976984e11265234dad4d",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/a62b8d2a7ebad3d993cefbfb0069f63aa46ab8ec71524ca4bc9b6d9f65a3d4e1.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v1",
+        "scope": "paired-initializer",
+        "sha256": "a62b8d2a7ebad3d993cefbfb0069f63aa46ab8ec71524ca4bc9b6d9f65a3d4e1"
+      },
+      "a6a6ca572406f4a90daf0773598bd824094b4d0ea1a534f3004dfddc7886442e": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "d08b7d13b7ccc97155e64621ce994c68a51ad799",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/a6a6ca572406f4a90daf0773598bd824094b4d0ea1a534f3004dfddc7886442e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "a6a6ca572406f4a90daf0773598bd824094b4d0ea1a534f3004dfddc7886442e"
+      },
+      "a74eea3706155d50b310febbc15a2a936936b6c84246d28c2b98fb6fa50c17a1": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c1f3b6e50d4f844bca49626616299d7d7a93c99b",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/a74eea3706155d50b310febbc15a2a936936b6c84246d28c2b98fb6fa50c17a1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "a74eea3706155d50b310febbc15a2a936936b6c84246d28c2b98fb6fa50c17a1"
+      },
+      "a8fc3ca79cbb8ad4aa7f8df6933e9ed4abdff14f9509608c874ff168845ddb0b": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "93552260975f47fb01281db3d8fdb186e19979c3",
+        "kind": "model",
+        "local_occurrences": 14,
+        "member": "states/a8fc3ca79cbb8ad4aa7f8df6933e9ed4abdff14f9509608c874ff168845ddb0b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "a8fc3ca79cbb8ad4aa7f8df6933e9ed4abdff14f9509608c874ff168845ddb0b"
+      },
+      "a96c5c75751078f169327ff8f99f89205ee3fe67e3549b9a621f6774b02db247": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "382f8695f0c0fa012755d2026c5452fd0cb53ec5",
+        "kind": "model",
+        "local_occurrences": 31,
+        "member": "states/a96c5c75751078f169327ff8f99f89205ee3fe67e3549b9a621f6774b02db247.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "a96c5c75751078f169327ff8f99f89205ee3fe67e3549b9a621f6774b02db247"
+      },
+      "a982efa537439c30a74f72df3b0e314adac7b7283ce2a633d5e7dc5cd4451df2": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "ea0f311e29d8e30891a7a1fd5a65ef20dc7e6ef6",
+        "kind": "optimizer",
+        "local_occurrences": 26,
+        "member": "states/a982efa537439c30a74f72df3b0e314adac7b7283ce2a633d5e7dc5cd4451df2.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "a982efa537439c30a74f72df3b0e314adac7b7283ce2a633d5e7dc5cd4451df2"
+      },
+      "a9f93db061eba6f5d7ecb166faf3d12602c8675ab342ee40864d24abffebcc3f": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "129363bf1ac67b441431878c799279d166efce71",
+        "kind": "optimizer",
+        "local_occurrences": 4,
+        "member": "states/a9f93db061eba6f5d7ecb166faf3d12602c8675ab342ee40864d24abffebcc3f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "a9f93db061eba6f5d7ecb166faf3d12602c8675ab342ee40864d24abffebcc3f"
+      },
+      "aa918a11fc5092483b4b31e715e364cc023a4c226b4177e809d06ecc79a5360c": {
+        "bytes": 293044,
+        "format": "json",
+        "git_blob_sha1": "7ca61f5dbbbe020561bbc9105c35bee643e5f5c2",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/aa918a11fc5092483b4b31e715e364cc023a4c226b4177e809d06ecc79a5360c.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 32,
+          "row_cursor": 48
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "aa918a11fc5092483b4b31e715e364cc023a4c226b4177e809d06ecc79a5360c"
+      },
+      "ac3bb9d487f8e213606b54de0845a8573ad57e949028cf28bda5b20736969803": {
+        "bytes": 5696,
+        "format": "json",
+        "git_blob_sha1": "e5a7c0c6621bb8c29bd2e834b76bf41b8a5b50a8",
+        "kind": "optimizer",
+        "local_occurrences": 4,
+        "member": "states/ac3bb9d487f8e213606b54de0845a8573ad57e949028cf28bda5b20736969803.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "ac3bb9d487f8e213606b54de0845a8573ad57e949028cf28bda5b20736969803"
+      },
+      "acf18d03186313ed4cf2568fe625d802d01a80642630ee4ba0472d1193430954": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "e333049b4be3ad143c7fc11468d4941f6261a0b8",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/acf18d03186313ed4cf2568fe625d802d01a80642630ee4ba0472d1193430954.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "acf18d03186313ed4cf2568fe625d802d01a80642630ee4ba0472d1193430954"
+      },
+      "ad08b04d9539fd588672b213235fd6a920753120902d0709f72264e697ad8619": {
+        "bytes": 739031,
+        "format": "json",
+        "git_blob_sha1": "16eed4625e153f95cb7fe8050ed6492046bcb3f5",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/ad08b04d9539fd588672b213235fd6a920753120902d0709f72264e697ad8619.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "ad08b04d9539fd588672b213235fd6a920753120902d0709f72264e697ad8619"
+      },
+      "adb4d686d0f7f3299152e55ba59b7954464960397bf1221c2c6c5067d041683c": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "016c05803ed37f3eee9cf53bf6a6dcfa8fd2e9e0",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/adb4d686d0f7f3299152e55ba59b7954464960397bf1221c2c6c5067d041683c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "adb4d686d0f7f3299152e55ba59b7954464960397bf1221c2c6c5067d041683c"
+      },
+      "af773259523c2f8c025c2ae0f294374bfe7a99b955e7b673c4ed2d96c88e6cc4": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "525db117a3e5b6b5eb46e6d89cb92117478bbe27",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/af773259523c2f8c025c2ae0f294374bfe7a99b955e7b673c4ed2d96c88e6cc4.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "af773259523c2f8c025c2ae0f294374bfe7a99b955e7b673c4ed2d96c88e6cc4"
+      },
+      "b0f26b1e707415635a84419bd3884ecf391b57612d721074d054c76b7f9bb5ec": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c469d7a95a77fecd1e8d4b19eb2dc407f4103188",
+        "kind": "model",
+        "local_occurrences": 17,
+        "member": "states/b0f26b1e707415635a84419bd3884ecf391b57612d721074d054c76b7f9bb5ec.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "b0f26b1e707415635a84419bd3884ecf391b57612d721074d054c76b7f9bb5ec"
+      },
+      "b29092add46be7725bc72dedb7c033b71f1ca7c584f8aaf17ba5cb3660621665": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "91553462a866e8e7ece99d6ab5024bcc04ba3afc",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/b29092add46be7725bc72dedb7c033b71f1ca7c584f8aaf17ba5cb3660621665.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "b29092add46be7725bc72dedb7c033b71f1ca7c584f8aaf17ba5cb3660621665"
+      },
+      "b322376d32ad5dd786008c7d1e033c505a0f03a006a71c783de7cc66ae672ec7": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c9513f55d214ef4b000d3203c569809e4ed3ab2c",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/b322376d32ad5dd786008c7d1e033c505a0f03a006a71c783de7cc66ae672ec7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "b322376d32ad5dd786008c7d1e033c505a0f03a006a71c783de7cc66ae672ec7"
+      },
+      "b6ab4751dd5c19064529ceab07ba922f7d6a895290f4581f49b31ba5163294d4": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "6b82fdb3d4c5138a76b206320b0d9c0abce19feb",
+        "kind": "model",
+        "local_occurrences": 24,
+        "member": "states/b6ab4751dd5c19064529ceab07ba922f7d6a895290f4581f49b31ba5163294d4.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "b6ab4751dd5c19064529ceab07ba922f7d6a895290f4581f49b31ba5163294d4"
+      },
+      "b87419ccf6fd20490f0630a918a1053a8dcc196e1b11e8fd2441ebc99b802e55": {
+        "bytes": 56701,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8f662a73f0517481365670cacfba125f29d2ee21",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/b87419ccf6fd20490f0630a918a1053a8dcc196e1b11e8fd2441ebc99b802e55.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "b87419ccf6fd20490f0630a918a1053a8dcc196e1b11e8fd2441ebc99b802e55"
+      },
+      "b8c00f7a839377e99cd888c41bc5ea4ecebc18975c2947e2eaa2581509aa0d1b": {
+        "bytes": 6126,
+        "format": "json",
+        "git_blob_sha1": "f8c7621b1423c6ebe3b3f380e2e68a27d894e995",
+        "kind": "model",
+        "local_occurrences": 3,
+        "member": "states/b8c00f7a839377e99cd888c41bc5ea4ecebc18975c2947e2eaa2581509aa0d1b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "b8c00f7a839377e99cd888c41bc5ea4ecebc18975c2947e2eaa2581509aa0d1b"
+      },
+      "b94313872aac0321f2ced02ba0ff003b74a6f53c104ecffd913e2fd01c7c09bc": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c75f0330771aecaa0b07887df061c60e458e26a0",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/b94313872aac0321f2ced02ba0ff003b74a6f53c104ecffd913e2fd01c7c09bc.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "b94313872aac0321f2ced02ba0ff003b74a6f53c104ecffd913e2fd01c7c09bc"
+      },
+      "ba7d2f728e1625e935b003f02c7394c63f8cb41b62d0809a0535a95651f1808e": {
+        "bytes": 431251,
+        "format": "json",
+        "git_blob_sha1": "5d6428218a15ef31ad003275886e2c291568de45",
+        "kind": "state-record",
+        "local_occurrences": 10,
+        "member": "states/ba7d2f728e1625e935b003f02c7394c63f8cb41b62d0809a0535a95651f1808e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "private-native-dimension-source-state/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "ba7d2f728e1625e935b003f02c7394c63f8cb41b62d0809a0535a95651f1808e"
+      },
+      "bb035a430849c90cbe719dc4e91389c760c30ef20d44bf188e660b1a424381ac": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "327e4fd426bf4926deb38974fceead0305ab211e",
+        "kind": "model",
+        "local_occurrences": 8,
+        "member": "states/bb035a430849c90cbe719dc4e91389c760c30ef20d44bf188e660b1a424381ac.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "bb035a430849c90cbe719dc4e91389c760c30ef20d44bf188e660b1a424381ac"
+      },
+      "bbb39efb913c86fbadbd71a8252d360e60a86d71146519870e88d066776fcf19": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "78245e07f653d415a20e70955f4fa9ace5e4e047",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/bbb39efb913c86fbadbd71a8252d360e60a86d71146519870e88d066776fcf19.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "bbb39efb913c86fbadbd71a8252d360e60a86d71146519870e88d066776fcf19"
+      },
+      "bca9b7edb676030e3c9906276c0bd16681116b074a3270b72eb1b4251e02230d": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "5bc5e1ad3c57f3e5ef6a05294a93b530aafe70e1",
+        "kind": "model",
+        "local_occurrences": 19,
+        "member": "states/bca9b7edb676030e3c9906276c0bd16681116b074a3270b72eb1b4251e02230d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "bca9b7edb676030e3c9906276c0bd16681116b074a3270b72eb1b4251e02230d"
+      },
+      "bce827659697b594464cb5a0e046f3b74ca04f97c86e3a77e69106aca8b74d2f": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "63f6408ad13ee93eb7bd85475a7b0083b886f329",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/bce827659697b594464cb5a0e046f3b74ca04f97c86e3a77e69106aca8b74d2f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "bce827659697b594464cb5a0e046f3b74ca04f97c86e3a77e69106aca8b74d2f"
+      },
+      "bd0a51b07f5ddcdc6a3ab9f215b3f3776986cab6ef346337a9fff95713627894": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "6eac3ee7c60753b56b45a216349a0e6457c70b1b",
+        "kind": "optimizer",
+        "local_occurrences": 14,
+        "member": "states/bd0a51b07f5ddcdc6a3ab9f215b3f3776986cab6ef346337a9fff95713627894.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "bd0a51b07f5ddcdc6a3ab9f215b3f3776986cab6ef346337a9fff95713627894"
+      },
+      "bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649": {
+        "bytes": 5503,
+        "format": "json",
+        "git_blob_sha1": "90e34a81791dc07b476ca3abcc47e85dbf7d481b",
+        "kind": "optimizer",
+        "local_occurrences": 5,
+        "member": "states/bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "bded4333528719ab9b34149574ca1537ad02bba8c08ec052ca5894ec5d166649"
+      },
+      "be1d1475f363510858bb9ad415f9c77e790cf1e7df95e9e43f24eaff2c7a0c05": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "7947ae5c0cd26270ca4d9dcb5b1314be0054c50a",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/be1d1475f363510858bb9ad415f9c77e790cf1e7df95e9e43f24eaff2c7a0c05.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "be1d1475f363510858bb9ad415f9c77e790cf1e7df95e9e43f24eaff2c7a0c05"
+      },
+      "be459c05c7058b7892f0bd46ee51fae4af52ae303775ed0eb3241453eb6ec247": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "e950f8f3f0ff41680662b236973f1e7a69d97a4a",
+        "kind": "model",
+        "local_occurrences": 19,
+        "member": "states/be459c05c7058b7892f0bd46ee51fae4af52ae303775ed0eb3241453eb6ec247.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "be459c05c7058b7892f0bd46ee51fae4af52ae303775ed0eb3241453eb6ec247"
+      },
+      "bff94eb15f396287ff269d9147df053a9eb2379a3bb65915c190b5056c277f2c": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "958ca98b77afa81ea9be9c9d1f2e88c808ce704e",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/bff94eb15f396287ff269d9147df053a9eb2379a3bb65915c190b5056c277f2c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "bff94eb15f396287ff269d9147df053a9eb2379a3bb65915c190b5056c277f2c"
+      },
+      "c0d67be237419a3ed87e8f2a354e2158f9628169231c54e812264182ec19e316": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "67054507a78312386378cdbc3d8023366ccbeb47",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/c0d67be237419a3ed87e8f2a354e2158f9628169231c54e812264182ec19e316.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c0d67be237419a3ed87e8f2a354e2158f9628169231c54e812264182ec19e316"
+      },
+      "c156d12662043ea23bceb5795b92d5309eae185ae4e2996571c0434111cd7c77": {
+        "bytes": 34387,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "df56d288697aec06c10aac3fff6fef1c58d6468e",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/c156d12662043ea23bceb5795b92d5309eae185ae4e2996571c0434111cd7c77.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c156d12662043ea23bceb5795b92d5309eae185ae4e2996571c0434111cd7c77"
+      },
+      "c15ecc73f2b8e8bf34a1bf307a9d9bb80c69ea83c741d93f08c5d8f804ea57e4": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0d70549cb9e8b9cc1258056459a45473af79c716",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/c15ecc73f2b8e8bf34a1bf307a9d9bb80c69ea83c741d93f08c5d8f804ea57e4.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c15ecc73f2b8e8bf34a1bf307a9d9bb80c69ea83c741d93f08c5d8f804ea57e4"
+      },
+      "c4dcbfd788c332861e667ac947418bd645097d62bfb5373b742fd3e278b90047": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "963013c90560b96d7fbc08712143cc7ca3fb4202",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/c4dcbfd788c332861e667ac947418bd645097d62bfb5373b742fd3e278b90047.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c4dcbfd788c332861e667ac947418bd645097d62bfb5373b742fd3e278b90047"
+      },
+      "c54280bf71a6e545b819a291e0d4050d52c8c1bb95cc2f0614d1733392b01091": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8350ff519c4bc4063d988eb2b49d0dfa306e7233",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/c54280bf71a6e545b819a291e0d4050d52c8c1bb95cc2f0614d1733392b01091.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c54280bf71a6e545b819a291e0d4050d52c8c1bb95cc2f0614d1733392b01091"
+      },
+      "c5a5e4e1a3192f4a9a19d0c3445810f5910a065e05f9604ec29a43c01a5895cb": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "cdb07bf911d5706b92bae50c082807fa5554ffa5",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/c5a5e4e1a3192f4a9a19d0c3445810f5910a065e05f9604ec29a43c01a5895cb.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c5a5e4e1a3192f4a9a19d0c3445810f5910a065e05f9604ec29a43c01a5895cb"
+      },
+      "c62812ae0660970a4bff4d22140f5e0894c206e87bd8cb1b50375d3bce8f4f20": {
+        "bytes": 6886,
+        "format": "json",
+        "git_blob_sha1": "b2c3c1dba2dbef4a24e4a2cb4fb123c799f4df81",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/c62812ae0660970a4bff4d22140f5e0894c206e87bd8cb1b50375d3bce8f4f20.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "empty-control",
+        "sha256": "c62812ae0660970a4bff4d22140f5e0894c206e87bd8cb1b50375d3bce8f4f20"
+      },
+      "c7d957dd894f8fb62a9f7aa7704b01aae7318826fb8abff68c02b0447d0f50e9": {
+        "bytes": 203120,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b60bc296c02f3ca86d6e5385aa9db55adf7d9ca8",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/c7d957dd894f8fb62a9f7aa7704b01aae7318826fb8abff68c02b0447d0f50e9.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c7d957dd894f8fb62a9f7aa7704b01aae7318826fb8abff68c02b0447d0f50e9"
+      },
+      "c8b40bc5cf94ee3d201fe1129dc31335445333fb16dc6f4b7fba2cea0ffb3a2c": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8ac670b7193cd3db4387c8a5285f9db6d8f04b25",
+        "kind": "model",
+        "local_occurrences": 13,
+        "member": "states/c8b40bc5cf94ee3d201fe1129dc31335445333fb16dc6f4b7fba2cea0ffb3a2c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "c8b40bc5cf94ee3d201fe1129dc31335445333fb16dc6f4b7fba2cea0ffb3a2c"
+      },
+      "cb860cd0d7689cad604faef1afd6a9600a0189796e6f44a732b1c829897994d3": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "bdb7ff340a86c2e4d1faaa603e81bf5ac77d6076",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/cb860cd0d7689cad604faef1afd6a9600a0189796e6f44a732b1c829897994d3.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "cb860cd0d7689cad604faef1afd6a9600a0189796e6f44a732b1c829897994d3"
+      },
+      "cbe2d6175f54af6e0bea07abf75ecf3cbcdc3179e2f913326fc7b66d6baacd7b": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "3afe491b391079490ff74faf3a5f3631703d825e",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/cbe2d6175f54af6e0bea07abf75ecf3cbcdc3179e2f913326fc7b66d6baacd7b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "cbe2d6175f54af6e0bea07abf75ecf3cbcdc3179e2f913326fc7b66d6baacd7b"
+      },
+      "cbe371ec68f6083fd6c1127274f0e598f985c2ddf798d0f948ff640cc4c93f6e": {
+        "bytes": 206094,
+        "format": "json",
+        "git_blob_sha1": "70988383eac936edeeb3f0535cd614d2b7ea94f0",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/cbe371ec68f6083fd6c1127274f0e598f985c2ddf798d0f948ff640cc4c93f6e.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "cbe371ec68f6083fd6c1127274f0e598f985c2ddf798d0f948ff640cc4c93f6e"
+      },
+      "cbf979e906a48cf4f1443fecf7dcb608fe46badcfe388f7613d96efc41a9e9be": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "da4995fcb16d9cde25462d97b652259df5e96076",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/cbf979e906a48cf4f1443fecf7dcb608fe46badcfe388f7613d96efc41a9e9be.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "cbf979e906a48cf4f1443fecf7dcb608fe46badcfe388f7613d96efc41a9e9be"
+      },
+      "cc8ef09b436647dcf34719f7b3703c1a92fd6ea3fb80a6c8a90d2ea0dcf991d0": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "4193410a817c67e8a9d17316d26c4f1e9307498a",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/cc8ef09b436647dcf34719f7b3703c1a92fd6ea3fb80a6c8a90d2ea0dcf991d0.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "cc8ef09b436647dcf34719f7b3703c1a92fd6ea3fb80a6c8a90d2ea0dcf991d0"
+      },
+      "cd557f17f980d822da4f12a7b421a84f425e6d9421aa7066cd78424c601edc9d": {
+        "bytes": 100022,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "110d547a6233b2c15354e73f3c2d6e484811f00c",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/cd557f17f980d822da4f12a7b421a84f425e6d9421aa7066cd78424c601edc9d.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "cd557f17f980d822da4f12a7b421a84f425e6d9421aa7066cd78424c601edc9d"
+      },
+      "cd666ba3d494424eae47e414c030c18b7b8b36a77bab41aae45f245886b9a3a7": {
+        "bytes": 25878,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "ae12d4e16b6ddfda694cf77c80d743ce11dce1c8",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/cd666ba3d494424eae47e414c030c18b7b8b36a77bab41aae45f245886b9a3a7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "cd666ba3d494424eae47e414c030c18b7b8b36a77bab41aae45f245886b9a3a7"
+      },
+      "ce7b06b154aab7f07d3b0e59643dac98bbed72e86f4b21ada22f94f6e54b9fd2": {
+        "bytes": 6129,
+        "format": "json",
+        "git_blob_sha1": "de8e0e632dc1f79ee800937f49e02d3887289f39",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/ce7b06b154aab7f07d3b0e59643dac98bbed72e86f4b21ada22f94f6e54b9fd2.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "ce7b06b154aab7f07d3b0e59643dac98bbed72e86f4b21ada22f94f6e54b9fd2"
+      },
+      "d005b7566aaccb806e4c6cfd54d1e9deab066f304af4b20df6ce836e029a71c7": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "10f714c94a58c8e2366c4f0ae94b6cb0aa94975c",
+        "kind": "model",
+        "local_occurrences": 19,
+        "member": "states/d005b7566aaccb806e4c6cfd54d1e9deab066f304af4b20df6ce836e029a71c7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d005b7566aaccb806e4c6cfd54d1e9deab066f304af4b20df6ce836e029a71c7"
+      },
+      "d2cee6c22ffd62fc14dac024734c7ed5057754381da8bcc282f06ae7e6ca320b": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8d36d99cff3178137e6e7a492de44eedc5b7e36c",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/d2cee6c22ffd62fc14dac024734c7ed5057754381da8bcc282f06ae7e6ca320b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d2cee6c22ffd62fc14dac024734c7ed5057754381da8bcc282f06ae7e6ca320b"
+      },
+      "d2e5765a55c868aa5ac62f4c7c1a244415e3115f096996ee3ae0031c3a1341a7": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "bd6384f327f0936bc8bad1b52bc810b13ea119b4",
+        "kind": "optimizer",
+        "local_occurrences": 21,
+        "member": "states/d2e5765a55c868aa5ac62f4c7c1a244415e3115f096996ee3ae0031c3a1341a7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d2e5765a55c868aa5ac62f4c7c1a244415e3115f096996ee3ae0031c3a1341a7"
+      },
+      "d3df2dae9a47c6598cfd6939ed83b343c4052cbf64501cf72fe67a63e1bdeefe": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "d8733f10cfd3d5dc9e3f11c8ce083e960e00e4e9",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/d3df2dae9a47c6598cfd6939ed83b343c4052cbf64501cf72fe67a63e1bdeefe.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d3df2dae9a47c6598cfd6939ed83b343c4052cbf64501cf72fe67a63e1bdeefe"
+      },
+      "d459a4bfadc00e892890f8d7c574db924c121482e3c5ca4550a37e974b309c3e": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "325fa910722fbe8fff32c8320824a7076df4b09a",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/d459a4bfadc00e892890f8d7c574db924c121482e3c5ca4550a37e974b309c3e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d459a4bfadc00e892890f8d7c574db924c121482e3c5ca4550a37e974b309c3e"
+      },
+      "d55e7a78078bf1097307eb39d32f47b2e580438ee529712d88cd5022168caca2": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "927eb021d1995a381cf07665a6b1b1a58c32961b",
+        "kind": "model",
+        "local_occurrences": 12,
+        "member": "states/d55e7a78078bf1097307eb39d32f47b2e580438ee529712d88cd5022168caca2.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d55e7a78078bf1097307eb39d32f47b2e580438ee529712d88cd5022168caca2"
+      },
+      "d77ee574e129ef8ea63735561860de8934b4241727afc9de520334dd785692fa": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "d91c6e1be06c756ea2d40591791873c4fc29a9ad",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/d77ee574e129ef8ea63735561860de8934b4241727afc9de520334dd785692fa.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d77ee574e129ef8ea63735561860de8934b4241727afc9de520334dd785692fa"
+      },
+      "d7a44d6f07ab578369e2bce8b0f5ce33020c37e943489a63807bcd4f52806f2c": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0d30eaba0820db89372acdf7ce5abbcafc47d2d7",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/d7a44d6f07ab578369e2bce8b0f5ce33020c37e943489a63807bcd4f52806f2c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d7a44d6f07ab578369e2bce8b0f5ce33020c37e943489a63807bcd4f52806f2c"
+      },
+      "d7acc2b068382f857ec09e6c3fbfad56fa3a6901355b10903a57472e02cf9843": {
+        "bytes": 206093,
+        "format": "json",
+        "git_blob_sha1": "ad020526c05b5acab54bc90e466241cb165a9181",
+        "kind": "state-record",
+        "local_occurrences": 97,
+        "member": "states/d7acc2b068382f857ec09e6c3fbfad56fa3a6901355b10903a57472e02cf9843.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v2",
+        "scope": "test-or-diagnostic",
+        "sha256": "d7acc2b068382f857ec09e6c3fbfad56fa3a6901355b10903a57472e02cf9843"
+      },
+      "d7be040201689bc8546f01f9f789b3634afb01cb422e5bf8b94b2fdc17627885": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "ae4f57395bf747fe64b4b351f8bd4458c77444ae",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/d7be040201689bc8546f01f9f789b3634afb01cb422e5bf8b94b2fdc17627885.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "d7be040201689bc8546f01f9f789b3634afb01cb422e5bf8b94b2fdc17627885"
+      },
+      "d8708293560811667fe5dcfa34723eddf9659c8ef77203c15d453d945669e7bd": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "e84dfa706680aa491d864957d36f7a67d4e77348",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/d8708293560811667fe5dcfa34723eddf9659c8ef77203c15d453d945669e7bd.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d8708293560811667fe5dcfa34723eddf9659c8ef77203c15d453d945669e7bd"
+      },
+      "d9d96fb3689963cc894bc86ed320e9030b90d8df0201d3997071d87157c5ae33": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "3ee537cf829e07dcf617d136910ecd829287fc7a",
+        "kind": "optimizer",
+        "local_occurrences": 7,
+        "member": "states/d9d96fb3689963cc894bc86ed320e9030b90d8df0201d3997071d87157c5ae33.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "d9d96fb3689963cc894bc86ed320e9030b90d8df0201d3997071d87157c5ae33"
+      },
+      "d9f9d839d12085a458947db87b053f5defa0902838c39cd56957bde246d67daa": {
+        "bytes": 738726,
+        "format": "json",
+        "git_blob_sha1": "4da90c3c6a1f36601c34b36ab9e2b98a54d55352",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/d9f9d839d12085a458947db87b053f5defa0902838c39cd56957bde246d67daa.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 1,
+          "optimizer_steps": 1,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "d9f9d839d12085a458947db87b053f5defa0902838c39cd56957bde246d67daa"
+      },
+      "dadf1964dc6dbf9c89dbe360dd06908e24d299b5f80f5b6e2014967361932312": {
+        "bytes": 13402647,
+        "format": "json",
+        "git_blob_sha1": "4f1da98e5127b7b441753ed5e2380edd789bef60",
+        "kind": "state-record",
+        "local_occurrences": 3,
+        "member": "states/dadf1964dc6dbf9c89dbe360dd06908e24d299b5f80f5b6e2014967361932312.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "modal-autoencoder-state-v1",
+        "scope": "recorded-head-probe",
+        "sha256": "dadf1964dc6dbf9c89dbe360dd06908e24d299b5f80f5b6e2014967361932312"
+      },
+      "dafc2922cd74a257a5cf5f14cb3aca822fb789f7e5a2c7d83045ae345c77eb2e": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "beed22303d7a8f0866c6a5a45c6c9b1bd121735a",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/dafc2922cd74a257a5cf5f14cb3aca822fb789f7e5a2c7d83045ae345c77eb2e.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "dafc2922cd74a257a5cf5f14cb3aca822fb789f7e5a2c7d83045ae345c77eb2e"
+      },
+      "dd72cd2eca4436c9ea4f17106dcbe27fda3a88620a784ab685aaa66c7033c517": {
+        "bytes": 739031,
+        "format": "json",
+        "git_blob_sha1": "b0fbfaa01dfa4bbf3f530f79cd83804a83f67a01",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/dd72cd2eca4436c9ea4f17106dcbe27fda3a88620a784ab685aaa66c7033c517.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "dd72cd2eca4436c9ea4f17106dcbe27fda3a88620a784ab685aaa66c7033c517"
+      },
+      "de9b075ee11bd44877bc4b6d168c3e6106b45c44742b10aadb01b362678b0337": {
+        "bytes": 72045,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "52fb9edc15ac756f8fe7163bc0655a64eb855e88",
+        "kind": "optimizer",
+        "local_occurrences": 18,
+        "member": "states/de9b075ee11bd44877bc4b6d168c3e6106b45c44742b10aadb01b362678b0337.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "de9b075ee11bd44877bc4b6d168c3e6106b45c44742b10aadb01b362678b0337"
+      },
+      "deab0c6c815e4390bef717b3dc5cc6446667d0d0f66518f39ed11cd3199c907b": {
+        "bytes": 108246,
+        "format": "json",
+        "git_blob_sha1": "a0781a214ff3d5d0ab971fbdb6f0bf1ccc554902",
+        "kind": "state-record",
+        "local_occurrences": 4,
+        "member": "states/deab0c6c815e4390bef717b3dc5cc6446667d0d0f66518f39ed11cd3199c907b.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 0,
+          "optimizer_steps": 0,
+          "row_cursor": 0
+        },
+        "recorded_schema": "conditions-fullspan-f18-four-tensor-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "deab0c6c815e4390bef717b3dc5cc6446667d0d0f66518f39ed11cd3199c907b"
+      },
+      "df480ee4d1676bdf0628cb3c541c0b5eec31cd28570f16e862aa78197d28e88b": {
+        "bytes": 738726,
+        "format": "json",
+        "git_blob_sha1": "20a98d63ff238d99a6095caec0f3b389d429a3be",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/df480ee4d1676bdf0628cb3c541c0b5eec31cd28570f16e862aa78197d28e88b.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 1,
+          "optimizer_steps": 1,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "df480ee4d1676bdf0628cb3c541c0b5eec31cd28570f16e862aa78197d28e88b"
+      },
+      "dfbc3a8faf2d2cd15f1c0d561296360744c9b39212f23a2092eea5a3c6328cb0": {
+        "bytes": 79826,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "5d2505b956f444a17f826f0754f2627cfa83530e",
+        "kind": "model",
+        "local_occurrences": 3,
+        "member": "states/dfbc3a8faf2d2cd15f1c0d561296360744c9b39212f23a2092eea5a3c6328cb0.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "dfbc3a8faf2d2cd15f1c0d561296360744c9b39212f23a2092eea5a3c6328cb0"
+      },
+      "e207ac873719050fc6f0205bb76424e651d118ef7a0bebfcdb23787c3e07e935": {
+        "bytes": 7145,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "9bb5bbbed8e9fe8493a4d3efa4a388bc32e89872",
+        "kind": "optimizer",
+        "local_occurrences": 17,
+        "member": "states/e207ac873719050fc6f0205bb76424e651d118ef7a0bebfcdb23787c3e07e935.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "e207ac873719050fc6f0205bb76424e651d118ef7a0bebfcdb23787c3e07e935"
+      },
+      "e972ac1d6cc1102126d81f32c6a6903ff50ab0ed49137379ea64e2b8c474f5b7": {
+        "bytes": 196496,
+        "format": "json",
+        "git_blob_sha1": "a7eba28891d04badc672b75e7f5c6ef18a5f6661",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/e972ac1d6cc1102126d81f32c6a6903ff50ab0ed49137379ea64e2b8c474f5b7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": "legal-transferred-counted-content-head-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "e972ac1d6cc1102126d81f32c6a6903ff50ab0ed49137379ea64e2b8c474f5b7"
+      },
+      "e97ae397571221dd13119d44d2b1a3dcfe15cc7a54c5b9b517d83a27881bf21a": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "2dcb6bed18d344fa5fc896c4920b94f9a79336c4",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/e97ae397571221dd13119d44d2b1a3dcfe15cc7a54c5b9b517d83a27881bf21a.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "e97ae397571221dd13119d44d2b1a3dcfe15cc7a54c5b9b517d83a27881bf21a"
+      },
+      "e9f9edb3424d35ebac608479dc133a1f581952c26bea835ab8a04dbf0891d552": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "55d159bff02b587a3a04fc3179f43514e3fe476e",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/e9f9edb3424d35ebac608479dc133a1f581952c26bea835ab8a04dbf0891d552.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "e9f9edb3424d35ebac608479dc133a1f581952c26bea835ab8a04dbf0891d552"
+      },
+      "eabc9d18315091731167e5fc9526ceaf2a057d1aa5ffa4039163d70f6af24d6f": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "a742f7aa756a958c240331edcd8f4ca09f3755d0",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/eabc9d18315091731167e5fc9526ceaf2a057d1aa5ffa4039163d70f6af24d6f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "eabc9d18315091731167e5fc9526ceaf2a057d1aa5ffa4039163d70f6af24d6f"
+      },
+      "ead223eacb53f43a0b24aae774a607548402773d6db5fe1cbbb604058643b5fa": {
+        "bytes": 48597,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8c98af51494f5c6dcf89d2df877560ea18186467",
+        "kind": "model",
+        "local_occurrences": 56,
+        "member": "states/ead223eacb53f43a0b24aae774a607548402773d6db5fe1cbbb604058643b5fa.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "ead223eacb53f43a0b24aae774a607548402773d6db5fe1cbbb604058643b5fa"
+      },
+      "ec88e616618c64c84d336e44b35548c016ca6d63ed39ab245df914000db378e5": {
+        "bytes": 34386,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b8bfc5621f205bc97382a24ceb60beb285547409",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/ec88e616618c64c84d336e44b35548c016ca6d63ed39ab245df914000db378e5.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "ec88e616618c64c84d336e44b35548c016ca6d63ed39ab245df914000db378e5"
+      },
+      "ed1a4c6d4ca16b4f0008abf95efbaead3f27dfd527864e6cd77ad0dea12e17c1": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "afb293e08ae4718292730e265ae17b0bb5043086",
+        "kind": "optimizer",
+        "local_occurrences": 2,
+        "member": "states/ed1a4c6d4ca16b4f0008abf95efbaead3f27dfd527864e6cd77ad0dea12e17c1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "ed1a4c6d4ca16b4f0008abf95efbaead3f27dfd527864e6cd77ad0dea12e17c1"
+      },
+      "ee85ec4e9c36af6f0e63b85ca669371edb2507013ed7a7c101d7d028e6d11bb0": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "cd38f28c0204fb41154cf51f648a9497feb20760",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/ee85ec4e9c36af6f0e63b85ca669371edb2507013ed7a7c101d7d028e6d11bb0.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "ee85ec4e9c36af6f0e63b85ca669371edb2507013ed7a7c101d7d028e6d11bb0"
+      },
+      "ef0660d7f55f189ee3d40f60709fdeeb10da87f48a3997eecf072488df63cc05": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "b16c6c77b4acb00fad2f705c831b2b04a54f480d",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/ef0660d7f55f189ee3d40f60709fdeeb10da87f48a3997eecf072488df63cc05.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "ef0660d7f55f189ee3d40f60709fdeeb10da87f48a3997eecf072488df63cc05"
+      },
+      "efdf1bb986372bc5c0434d7356feaa281ef0ea1f19f8bec47112d51ee66dd0d1": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "66d44fe50982961260041a631e7751e6cb4b68fe",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/efdf1bb986372bc5c0434d7356feaa281ef0ea1f19f8bec47112d51ee66dd0d1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "efdf1bb986372bc5c0434d7356feaa281ef0ea1f19f8bec47112d51ee66dd0d1"
+      },
+      "effd0e3dd9f47457068adcf9aec178cfbc629e9803ddab767fdcd40a8d7dffe7": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "c742689b859de6be5632b08f7f3ffe2f867684d3",
+        "kind": "model",
+        "local_occurrences": 26,
+        "member": "states/effd0e3dd9f47457068adcf9aec178cfbc629e9803ddab767fdcd40a8d7dffe7.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "effd0e3dd9f47457068adcf9aec178cfbc629e9803ddab767fdcd40a8d7dffe7"
+      },
+      "f194f9dc43d119a8dd67ed32e736637ce8ab94a4436583a929cf3bca70955579": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "1ce33d5360a591d311a82cae53153cf731f7eca1",
+        "kind": "model",
+        "local_occurrences": 2,
+        "member": "states/f194f9dc43d119a8dd67ed32e736637ce8ab94a4436583a929cf3bca70955579.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "f194f9dc43d119a8dd67ed32e736637ce8ab94a4436583a929cf3bca70955579"
+      },
+      "f28e671b9b3a6c42454dddbe288493f206baf2271311dba9661f244133bcd14b": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "3cdcb999bd315304ebbcdd3f2c0f382bdd2984c8",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/f28e671b9b3a6c42454dddbe288493f206baf2271311dba9661f244133bcd14b.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "f28e671b9b3a6c42454dddbe288493f206baf2271311dba9661f244133bcd14b"
+      },
+      "f3a24e2e81c22d7f5c8197a18d83320ce10594f74b8d57ea5851e93cf066fc36": {
+        "bytes": 412551,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "884840d1f6bd1c0ce58de7cc1e7da433b718d287",
+        "kind": "optimizer",
+        "local_occurrences": 1,
+        "member": "states/f3a24e2e81c22d7f5c8197a18d83320ce10594f74b8d57ea5851e93cf066fc36.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "f3a24e2e81c22d7f5c8197a18d83320ce10594f74b8d57ea5851e93cf066fc36"
+      },
+      "f6e09dec7817e81154b11693a9282a378eb2f1758d6caeaec0b607dbf5fd3fdf": {
+        "bytes": 25877,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "7adca8a45d492912f3be78f5d59610d7af3ed8f5",
+        "kind": "model",
+        "local_occurrences": 3,
+        "member": "states/f6e09dec7817e81154b11693a9282a378eb2f1758d6caeaec0b607dbf5fd3fdf.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "f6e09dec7817e81154b11693a9282a378eb2f1758d6caeaec0b607dbf5fd3fdf"
+      },
+      "f88f3181a1b966238c955ed450cf3e19bd4cc650799a56c0788752d1c40837ef": {
+        "bytes": 92144,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0ca512cdf846428ca22a69e0a0d20d97b99be7b3",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/f88f3181a1b966238c955ed450cf3e19bd4cc650799a56c0788752d1c40837ef.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "f88f3181a1b966238c955ed450cf3e19bd4cc650799a56c0788752d1c40837ef"
+      },
+      "f9b89c218668a92c183bb4a488978b10382a6e2b89ec288c5d720512f18e785f": {
+        "bytes": 1045,
+        "format": "json",
+        "git_blob_sha1": "e3320edefb42d06d7488a6398b0cd06c5b14ac6a",
+        "kind": "model",
+        "local_occurrences": 23,
+        "member": "states/f9b89c218668a92c183bb4a488978b10382a6e2b89ec288c5d720512f18e785f.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "f9b89c218668a92c183bb4a488978b10382a6e2b89ec288c5d720512f18e785f"
+      },
+      "f9e20c8870aa9e5a9c26f761cdc3db3ace9fd033b0a6e0429ff193e92da6389c": {
+        "bytes": 190599,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "5a5dda2cf7aaf2f332921817889b1a68d1fe7cd8",
+        "kind": "optimizer",
+        "local_occurrences": 31,
+        "member": "states/f9e20c8870aa9e5a9c26f761cdc3db3ace9fd033b0a6e0429ff193e92da6389c.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "f9e20c8870aa9e5a9c26f761cdc3db3ace9fd033b0a6e0429ff193e92da6389c"
+      },
+      "fd94344be34ff5790bf7776498b3dd936fb093d588ab778f260588cba730c4f1": {
+        "bytes": 54582,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "8a39403ca13916e00a4425a11aef435312341df2",
+        "kind": "optimizer",
+        "local_occurrences": 3,
+        "member": "states/fd94344be34ff5790bf7776498b3dd936fb093d588ab778f260588cba730c4f1.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "test-or-diagnostic",
+        "sha256": "fd94344be34ff5790bf7776498b3dd936fb093d588ab778f260588cba730c4f1"
+      },
+      "fe460d09cf0f23e1fa3e6d598d49c446d74d7f1e0580278bfe27d5b3fa42b6fb": {
+        "bytes": 739025,
+        "format": "json",
+        "git_blob_sha1": "2ad7cb45a15a1971da87519dffd2c0f39af2441a",
+        "kind": "state-record",
+        "local_occurrences": 1,
+        "member": "states/fe460d09cf0f23e1fa3e6d598d49c446d74d7f1e0580278bfe27d5b3fa42b6fb.DATA",
+        "progress_as_recorded": {
+          "epochs_completed": 2,
+          "optimizer_steps": 2,
+          "row_cursor": 0
+        },
+        "recorded_schema": "bound-native4096-source-span-checkpoint/v1",
+        "scope": "test-or-diagnostic",
+        "sha256": "fe460d09cf0f23e1fa3e6d598d49c446d74d7f1e0580278bfe27d5b3fa42b6fb"
+      },
+      "ffd0634eb0efe86758456198cfa9bd501d6b9c36c7061bad471b249ea4db20f3": {
+        "bytes": 25154,
+        "format": "torch-storage-zip",
+        "git_blob_sha1": "0d1bfc23cad861d5257a3e82e01152a05bf8a470",
+        "kind": "model",
+        "local_occurrences": 1,
+        "member": "states/ffd0634eb0efe86758456198cfa9bd501d6b9c36c7061bad471b249ea4db20f3.DATA",
+        "progress_as_recorded": null,
+        "recorded_schema": null,
+        "scope": "decoder-fixture",
+        "sha256": "ffd0634eb0efe86758456198cfa9bd501d6b9c36c7061bad471b249ea4db20f3"
+      }
+    },
+    "probe_reports": [
+      {
+        "arms": [
+          {
+            "candidate_sha256": "dadf1964dc6dbf9c89dbe360dd06908e24d299b5f80f5b6e2014967361932312",
+            "name": "structural",
+            "state_changed": true
+          },
+          {
+            "candidate_sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8",
+            "name": "global_view",
+            "state_changed": false
+          },
+          {
+            "candidate_sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8",
+            "name": "feature_view",
+            "state_changed": false
+          }
+        ],
+        "local_report": {
+          "bytes": 493485,
+          "git_blob_sha1": "51bfb4b0ffa7725e1b65193919c095af0aa167f4",
+          "sha256": "4b701084aaa5b8cccd5c3bb4c3001e07df2364487d730352c119c0106f61ee1b"
+        },
+        "reported": {
+          "admitted": false,
+          "checkpoint_modified": false,
+          "formalized": false,
+          "model_qualified": false,
+          "optimizer_accepted_epochs": 1,
+          "promotion_performed": false,
+          "schema": "existing-native-uscode-384-matched-head-probe/v1",
+          "semantic_qualified": false,
+          "training_count": 6,
+          "training_executed": true,
+          "validation_count": 2
+        },
+        "starting_state_sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8"
+      },
+      {
+        "arms": [
+          {
+            "candidate_sha256": "dadf1964dc6dbf9c89dbe360dd06908e24d299b5f80f5b6e2014967361932312",
+            "name": "feature_smoke",
+            "state_changed": true
+          }
+        ],
+        "local_report": {
+          "bytes": 186198,
+          "git_blob_sha1": "406ff54f07963b3031301612a7f7caae723d927c",
+          "sha256": "596830b3e758bc13d7d4c76b68da3cdcedc6ebd545509ac58769b1f387e0b06b"
+        },
+        "reported": {
+          "admitted": false,
+          "checkpoint_modified": false,
+          "formalized": false,
+          "model_qualified": false,
+          "optimizer_accepted_epochs": 1,
+          "promotion_performed": false,
+          "schema": "existing-native-uscode-384-feature-smoke/v1",
+          "semantic_qualified": false,
+          "training_count": 6,
+          "training_executed": true,
+          "validation_count": 2
+        },
+        "starting_state_sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8"
+      },
+      {
+        "arms": [
+          {
+            "candidate_sha256": "dadf1964dc6dbf9c89dbe360dd06908e24d299b5f80f5b6e2014967361932312",
+            "name": "structural",
+            "state_changed": true
+          },
+          {
+            "candidate_sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8",
+            "name": "global_view",
+            "state_changed": false
+          },
+          {
+            "candidate_sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8",
+            "name": "feature_view",
+            "state_changed": false
+          }
+        ],
+        "local_report": {
+          "bytes": 524534,
+          "git_blob_sha1": "d7d60c1f18bc0745e1739bf7ecb8291f3164ba6a",
+          "sha256": "05d535650100b0d90872ff8299d115d990c7a2c878fe3e212a420cbe95a7c9a3"
+        },
+        "reported": {
+          "admitted": false,
+          "checkpoint_modified": false,
+          "formalized": false,
+          "model_qualified": false,
+          "optimizer_accepted_epochs": 1,
+          "promotion_performed": false,
+          "schema": "existing-native-uscode-384-fixed-view-matched-head-probe/v1",
+          "semantic_qualified": false,
+          "training_count": 6,
+          "training_executed": true,
+          "validation_count": 2
+        },
+        "starting_state_sha256": "4fe1c0038018dec32e6a92aa76f90607039b8f86b7740a1719f15d1cb50619e8"
+      }
+    ]
+  },
+  "path": "experiments/20261226-legalir-recovered-state-controls-v1",
+  "payload": {
+    "bytes": 12582885,
+    "git_blob_sha1": "e4898914c0914179d8bd70058079f89e0aec0f8f",
+    "sha256": "bd96584bf7fdf864bc7b5799f91402724646a0f2c2e2ff9510675b3c90f77c98"
+  },
+  "repo_id": "Publicus/legal-ir-autoencoder",
+  "schema": "legalir-historical-recovery/v1"
+}
