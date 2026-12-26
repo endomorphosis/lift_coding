@@ -1,0 +1,9 @@
+import LegalCalendar.Prelude
+namespace LegalCalendar.Candidate0000
+def effectiveFromActive_0 : Nat → Prop := fun t => 1 ≤ t ∧ 741867 ≤ t
+def qualifiedLegalFormula_0 {Entity Agent : Type} (i : Interpretation Entity Agent) : Nat → Prop := (fun t => 1 ≤ t ∧ (effectiveFromActive_0 t → ((fun t => (((fun t => i.atom "inspection completed" [] t) t) ∧ (¬ (((fun t => i.atom "extension authorized" [] t) t)))) → (fun t => ∀ triggerTick, t ≤ triggerTick → ((fun t => i.atom "legal_notice_received" [] t) triggerTick) → (i.modal "deontic:O" [] (some "explicit-calendar:proleptic-gregorian-day1") (fun _ => ∃ responseTick, triggerTick ≤ responseTick ∧ responseTick ≤ triggerTick + 7 ∧ (fun t => i.atom "publish bulletin" [i.constant "Alpha board", i.constant "dispatch"] t) responseTick)) triggerTick) t)) t))
+def originalFormulaProvenance_0 : String := "{\"citation\":null,\"end_char\":444,\"source_id\":\"authored:two-independent-effective-events\",\"start_char\":0}"
+def effectiveFromActive_1 : Nat → Prop := fun t => 1 ≤ t ∧ 741867 ≤ t
+def qualifiedLegalFormula_1 {Entity Agent : Type} (i : Interpretation Entity Agent) : Nat → Prop := (fun t => 1 ≤ t ∧ (effectiveFromActive_1 t → ((fun t => (((fun t => i.atom "application submitted" [] t) t) ∧ (¬ (((fun t => i.atom "emergency declared" [] t) t)))) → (fun t => ∀ triggerTick, t ≤ triggerTick → ((fun t => i.atom "legal_notice_received" [] t) triggerTick) → (i.modal "deontic:O" [] (some "explicit-calendar:proleptic-gregorian-day1") (fun _ => ∃ responseTick, triggerTick ≤ responseTick ∧ responseTick ≤ triggerTick + 7 ∧ (fun t => i.atom "archive ledger" [i.constant "Zéta agency", i.constant "récord"] t) responseTick)) triggerTick) t)) t))
+def originalFormulaProvenance_1 : String := "{\"citation\":null,\"end_char\":444,\"source_id\":\"authored:two-independent-effective-events\",\"start_char\":0}"
+end LegalCalendar.Candidate0000

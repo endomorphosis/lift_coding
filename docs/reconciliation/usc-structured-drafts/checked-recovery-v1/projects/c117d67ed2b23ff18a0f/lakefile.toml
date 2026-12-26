@@ -1,0 +1,6 @@
+name = "legal_native_ast_preservation"
+version = "0.1.0"
+
+[[lean_lib]]
+name = "legal"
+roots = ["LegalMixedRelationalAstPreservation"]
