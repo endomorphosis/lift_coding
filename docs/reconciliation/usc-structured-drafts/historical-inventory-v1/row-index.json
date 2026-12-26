@@ -1,0 +1,3570 @@
+{
+  "archives": {
+    "entities": {
+      "bytes": 5900021,
+      "git_blob_sha1": "2fbe422a367a125dd19ea048dbce5880f0098998",
+      "sha256": "faa2cfcb87aca00883b634d6fa7b62efdaf3ddd3139cb62f034e7a8e2f4ab443"
+    },
+    "sections": {
+      "bytes": 78463755,
+      "git_blob_sha1": "b7bf9e5f089659f885a4dbb014b871127ce1a888",
+      "sha256": "1c0784eec3a40d083b3b9fa2cc6ed3f06aeb2dab12bd65ac9ed6aa4bd4ecac10"
+    },
+    "spans": {
+      "bytes": 77832541,
+      "git_blob_sha1": "06988157c6a3ce2ac32f1df0f33fbc934803e001",
+      "sha256": "75501fd205adc19522b676d43522e307e183c54bc4ecd573cfa54ede731eacee"
+    }
+  },
+  "authority": false,
+  "receipt_dataset_revision": "11f45a9f45c1d80de477253656152bf5c53a84fe",
+  "receipt_github_revision": "5d084fd62c77d153392092918c22a2afd72e72ec",
+  "receipt_index_sha256": "7813a8a02b16edcfef53cb084f29a387deebe84b4bd86c652317506d2c00930a",
+  "repository": "endomorphosis/ipfs_datasets_py",
+  "revision": "b81c99e7c6b86450b18a87a2afbfb5ba269972a8",
+  "schema": "usc-inventory-files/v1",
+  "tasks": {
+    "LIRAE-USC-T01": {
+      "entities": {
+        "bytes": 4045,
+        "git_blob_sha1": "e42f7768e49bc262074054fa8f98bf2fc78ca613",
+        "inside": {
+          "bytes": 13052,
+          "git_blob_sha1": "2176c4a68558ed2ed377a5ac6dd95155887c9b79",
+          "sha256": "e2b5a91824ccf50a26fdde0df3ea1585c016f94515dae7d1741b7733cd140bdb"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t01/entities.zip",
+        "rows": 39,
+        "sha256": "b990b43ee3a64e5cf486b128ba99b559dada0a56aa9fcf317208e12f1bdea258"
+      },
+      "sections": {
+        "bytes": 29952,
+        "git_blob_sha1": "1f5a076a7afdcb2a80469cf76c692f17c941db7a",
+        "inside": {
+          "bytes": 147226,
+          "git_blob_sha1": "7481549dfcd84216dbc91090db255b5778b34e48",
+          "sha256": "f0ea7ceab268e650fc989fb74eb255e0586a8805887f64abb1739f007d0af83f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t01/sections.zip",
+        "rows": 39,
+        "sha256": "68547984dcd577681e9ec8e651fca8cf3d1c9749cfadbea1350058e0ace66df6"
+      },
+      "spans": {
+        "bytes": 29998,
+        "git_blob_sha1": "2e558cbd2dd4fb40ca6ed3864520c917a541f14c",
+        "inside": {
+          "bytes": 147226,
+          "git_blob_sha1": "34cba12c6f8a85f79e7ac31d4fed6f1cebf0d5d8",
+          "sha256": "e093f3609b3a7351f91691f56b76a2cd02b0a3a828e50da3b4027d2bed415ea4"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t01/spans.zip",
+        "rows": 39,
+        "sha256": "2d655d75c995a2b0cf2c389c100e0e940e609e5f2f47eff17817e67c1d72c581"
+      }
+    },
+    "LIRAE-USC-T02-P01": {
+      "entities": {
+        "bytes": 97586,
+        "git_blob_sha1": "45fd6cd7c4be3f21fa24e92b67f847b781ff4722",
+        "inside": {
+          "bytes": 346582,
+          "git_blob_sha1": "862fd38040fb367deab61ce2f67a808723d6ecb4",
+          "sha256": "c5caa83cbc24cb34d30859765e8593f62421df1ab81e152ad6e4682b6e6e311e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t02-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "7ccd959b97509eccbdfcfdefae24bd0f11ede15651c6d9ebfa9f079248cb6ec8"
+      },
+      "sections": {
+        "bytes": 639762,
+        "git_blob_sha1": "11b59ae641c73226606edee0ebdcd93f142d9bd6",
+        "inside": {
+          "bytes": 3001037,
+          "git_blob_sha1": "1d3a76f4f579be1f8922cdc10ec95fcdf233cc2f",
+          "sha256": "a052940a7034a5269d00936a622fe121257be069eff0a9c761f530758b336c5b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t02-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "6f7202400d21a015b332a763867c67b986d96b9b94e6e1afa5fa3a2350f078dd"
+      },
+      "spans": {
+        "bytes": 640726,
+        "git_blob_sha1": "95f8be2a2bacbddf3262a7bc6f423de999531386",
+        "inside": {
+          "bytes": 2999930,
+          "git_blob_sha1": "e568e9eed83694c8c0d650b8dea634f774397eb8",
+          "sha256": "1376764eace26527c64170a0a8dacc57a02cbe547b3b9d69abc64c01b561aa11"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t02-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "b29ed59d79c4d45241c0be5eec4e022682efd229262c62249fa7483e5288ac3a"
+      }
+    },
+    "LIRAE-USC-T02-P02": {
+      "entities": {
+        "bytes": 59581,
+        "git_blob_sha1": "7652fc7930d8fff23f40d3baba38361e6e0a6b52",
+        "inside": {
+          "bytes": 211163,
+          "git_blob_sha1": "905a3158f6e874a17b04d8a3dd8fd24c53dc88ad",
+          "sha256": "16a82c84f873eff61cfcd08a63f2f276be616eaac8b7303d4e3051fdb4c24f2f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t02-p02/entities.zip",
+        "rows": 609,
+        "sha256": "88eb9fced15db9b6cab8785e554269dfa2880d0b3150c3c39216bd7092d6ec4c"
+      },
+      "sections": {
+        "bytes": 374005,
+        "git_blob_sha1": "6f5ea316363467bc519695da90151a5a9eae1641",
+        "inside": {
+          "bytes": 1791227,
+          "git_blob_sha1": "352111580da0aa0877e3ce186bc017494aec0820",
+          "sha256": "fe2eef910b656055b6374e5edcdf6c7bfbc6f94f74fd4aac1258c9826f21d02c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t02-p02/sections.zip",
+        "rows": 609,
+        "sha256": "1752898086c456dfa31306dc15abdf38ea63e68ea34282c8e7573e9570b56b4d"
+      },
+      "spans": {
+        "bytes": 374302,
+        "git_blob_sha1": "71ae45800d724f6348ec07e367a5d61cb7679c9e",
+        "inside": {
+          "bytes": 1790452,
+          "git_blob_sha1": "9fd1f7d39d6aa1c01f70de29c2dcbde601602083",
+          "sha256": "3dbb24c783aa4758777655d3426f74bcd52381d3b6e8296ac6d4e4051d53388c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t02-p02/spans.zip",
+        "rows": 609,
+        "sha256": "4d038fe75eb3ee137a802905080350e281f1ed4c5de567ae1f5feb2e6d1f10bd"
+      }
+    },
+    "LIRAE-USC-T03": {
+      "entities": {
+        "bytes": 6463,
+        "git_blob_sha1": "5bbacffe36cb67561d7094284e2df079a91bafa7",
+        "inside": {
+          "bytes": 22020,
+          "git_blob_sha1": "cb0a6597f35c35e017c8481e3240480a7c5489c7",
+          "sha256": "8ef5b61f1ae067da7c69f0e447685a76d3f3a35910b99781ff762565123872f9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t03/entities.zip",
+        "rows": 64,
+        "sha256": "16b6a9b5e0b64da48535df6e017e10278775d57e979090f7123da5706cdcb8bf"
+      },
+      "sections": {
+        "bytes": 95198,
+        "git_blob_sha1": "77cd00d68751688e5bc06bde6ea08fd0444a13e4",
+        "inside": {
+          "bytes": 421836,
+          "git_blob_sha1": "9679fb221d2707eb582589cde9babe95e61c283d",
+          "sha256": "0cd2b8d2e9fe84ff459e0a3cd9abd64474dfc9eec159937b465d8dbbb9d6c85e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t03/sections.zip",
+        "rows": 64,
+        "sha256": "23a98d041349121b741a5055cd383ad97c9796bcc52d0765a4244b70dd3d4ea9"
+      },
+      "spans": {
+        "bytes": 95305,
+        "git_blob_sha1": "e3e9548af5f0ebbd00746559cb1c4b8d6478efa9",
+        "inside": {
+          "bytes": 421856,
+          "git_blob_sha1": "1b86e9facf14092a4a45430797bcafbb42be876b",
+          "sha256": "05f77978fb1c54c7147426a18e730c06fd5e4742f9577386ccf109646dcd5296"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t03/spans.zip",
+        "rows": 64,
+        "sha256": "600a05126891ed967c098e7ae9bdd32da5b6762bc09dd18d2aabcd9692418462"
+      }
+    },
+    "LIRAE-USC-T04": {
+      "entities": {
+        "bytes": 17790,
+        "git_blob_sha1": "b5cd16ebef656b692988f37651fadc97340d10a3",
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t04/entities.json",
+        "rows": 47,
+        "sha256": "4b9602e34d15785a13f12ef8594509b93a6db87b895106ae24bfc557e76c2f50"
+      },
+      "sections": {
+        "bytes": 147538,
+        "git_blob_sha1": "5694bf105996705bbbe5253ab4603f6673f24945",
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t04/sections.json",
+        "rows": 47,
+        "sha256": "0c2cb63698edf933a132b8ca7d84c1056a0f05111bb0285c141d83bbd13b6dc8"
+      },
+      "spans": {
+        "bytes": 147106,
+        "git_blob_sha1": "f90b42990b27556f7ab9dfdac86d436fa14200b7",
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t04/spans.json",
+        "rows": 47,
+        "sha256": "7d343a780865f89404f4c0c57a79a2d7e799161085761a2040722c5d4c705957"
+      }
+    },
+    "LIRAE-USC-T05-P01": {
+      "entities": {
+        "bytes": 97527,
+        "git_blob_sha1": "d40e452034f7a5c2479be36f586fa63fe5755348",
+        "inside": {
+          "bytes": 346944,
+          "git_blob_sha1": "93a5cf6c81d910dcb97487d01a962720800dd5ef",
+          "sha256": "5a00db0e62aa62125d3c3b59195a197c0492addbad7de70eadbfc228c04063a4"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t05-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "14d83b16ae615fa084061b28199840b9e72eb0fc8e2da14212c038d96b8dfc6c"
+      },
+      "sections": {
+        "bytes": 1819461,
+        "git_blob_sha1": "47caad4677772c6007c1bf0c5ff874526df71731",
+        "inside": {
+          "bytes": 8137062,
+          "git_blob_sha1": "2d30816804941c8c437df86a5aaa0dab447acc57",
+          "sha256": "c95d81e97a36151037dd43f420ca810a23c9ec0d45c03ed926b57da0d9707f35"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t05-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "4f87f62687a9bc5b2e6c9f350ece5bc246a204af8870e07bb78413b89e649644"
+      },
+      "spans": {
+        "bytes": 1821124,
+        "git_blob_sha1": "69f90c512f91bf0ed484094a67f9483a0039e6f3",
+        "inside": {
+          "bytes": 8136178,
+          "git_blob_sha1": "e635193e53b41f71a6fb04844e24aa94512afe0f",
+          "sha256": "ff1c8910974aa206654437faba6daf03224ae3616cd7af141bb1cfb29997a328"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t05-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "2fc76f1e163d9868b6052ac770b47195323cb725694a496036c8dde28831d216"
+      }
+    },
+    "LIRAE-USC-T05-P02": {
+      "entities": {
+        "bytes": 12311,
+        "git_blob_sha1": "4548b2c89e0b93964a9ff5013068ca36009c1427",
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t05-p02/entities.json",
+        "rows": 179,
+        "sha256": "f29e7015f993fdab634290cd64c307715a3244523c8c6679ec4248a5aa84f5fa"
+      },
+      "sections": {
+        "bytes": 1050949,
+        "git_blob_sha1": "87a029a7d99bd81dcd10b1b14b5ff2e34efc0bb0",
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t05-p02/sections.json",
+        "rows": 179,
+        "sha256": "2b0433a90cff7d9dcefe434f82942c6b5765c1815b85ce88bcec913759adafae"
+      },
+      "spans": {
+        "bytes": 335052,
+        "git_blob_sha1": "b8987518337172cfa12c7021aa40942a58c47bcf",
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t05-p02/spans.json",
+        "rows": 179,
+        "sha256": "cd98adc524887c9f12613e14ada292c55d19b216d76c50d68f5ad08ee83b8364"
+      }
+    },
+    "LIRAE-USC-T06": {
+      "entities": {
+        "bytes": 55661,
+        "git_blob_sha1": "db86315ecf2215def625217a2695d6e2d697e4d9",
+        "inside": {
+          "bytes": 196392,
+          "git_blob_sha1": "a7dc8b859873a5d823f3a271f2401773eb73cb2a",
+          "sha256": "dea2ab26d0c8a557d5d0662dcd23e1273e35cb2c1f724eb202d59058b9781be7"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t06/entities.zip",
+        "rows": 568,
+        "sha256": "993b3a5c7ac68c6f5ab28592d1e433dbe9db76f8f36388868864594053755448"
+      },
+      "sections": {
+        "bytes": 722768,
+        "git_blob_sha1": "7fab5cd167edd94355090538f4241133ae8fd704",
+        "inside": {
+          "bytes": 3161496,
+          "git_blob_sha1": "41e8964a5d2b8807dd7594edd4dff2567cab8969",
+          "sha256": "7fbb33d04d01e28f0415a853698e0e2e77025cc6fb3bb20e80fa56d31382bddc"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t06/sections.zip",
+        "rows": 568,
+        "sha256": "982ac9390aa6dc20bf58bb3769e3dad5432c9e43ed399e25b2f65fe210e93c1d"
+      },
+      "spans": {
+        "bytes": 723679,
+        "git_blob_sha1": "5d9ec66c9b70ed423f32de02510c7c83bbe48e4d",
+        "inside": {
+          "bytes": 3161277,
+          "git_blob_sha1": "f46ef8fcb2731d7f138b158743a9423e4046c5e3",
+          "sha256": "72c4ccfcb98384a009157aeac1942390258d9755c39157976acc7ae821f50fee"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t06/spans.zip",
+        "rows": 568,
+        "sha256": "fb2c5ab650cc909191d4d3121c3a7c167d253aa662ba5ebaf825c5e131117840"
+      }
+    },
+    "LIRAE-USC-T07-P01": {
+      "entities": {
+        "bytes": 97669,
+        "git_blob_sha1": "ea404f4c1f47d0424870a5d8135750b4a0ba885b",
+        "inside": {
+          "bytes": 348156,
+          "git_blob_sha1": "33401c1b1dc369643e0b452961f167f3ec511f82",
+          "sha256": "429024c9c28f71d332cdad12b07b02f2adeea475c6fd01c9955a813013e911e9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "6dbd22f7f8cdebe6ced2bad837283f09c6c00ca6c17aafe45acc02d57f3ef6ee"
+      },
+      "sections": {
+        "bytes": 1588539,
+        "git_blob_sha1": "6bc60b5b5b04737f36d32fad109c5efce3935df7",
+        "inside": {
+          "bytes": 7175755,
+          "git_blob_sha1": "1a07a5feb3cfee22a618c124083499b225eac347",
+          "sha256": "cd793e0730644fbbeb284fe1e111a6c0a27b62c1b3c8f4f9e15676412ee74c02"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "6cf70b58a7128de18bc1e47eda8c9c53f04e6e9903da277a79611fb8751bca08"
+      },
+      "spans": {
+        "bytes": 1590240,
+        "git_blob_sha1": "959889a318ace7e586507e5b5af1fc3063cc07ca",
+        "inside": {
+          "bytes": 7174146,
+          "git_blob_sha1": "6101d260777c8f6fb10a86fe1e7188dfd72db3c2",
+          "sha256": "274f27ce12d5c49fb049cc2a65ffa7fa30c698e7c4b2779260fa06288856f81e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "604cfbe06dc398a463369fe39767946677568ebb293c71488be36aff765944a7"
+      }
+    },
+    "LIRAE-USC-T07-P02": {
+      "entities": {
+        "bytes": 97753,
+        "git_blob_sha1": "8ba3873123609bfcd1a77c7b120b4966c68ff002",
+        "inside": {
+          "bytes": 346870,
+          "git_blob_sha1": "af9dcba6bb7fae2ab622a4a74209a388d064ae44",
+          "sha256": "82951df48044c945b0dea353ba72db2d876cc90bc848d75d3659c276ba1cf873"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "7958e4de21a3daf0584e14a01e4990800dd29a10499a0dddd3ca8bb284ef309b"
+      },
+      "sections": {
+        "bytes": 732057,
+        "git_blob_sha1": "1491b879abfea857f37069cef33513608c82788f",
+        "inside": {
+          "bytes": 3185690,
+          "git_blob_sha1": "aa687ae25e7f2729b7e21b31efa981513b27ec00",
+          "sha256": "c3907490c33db871d0f7b0576e683fb4d50ad5611f3484262b64159be4ae5b1f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "4ba7b8be4c9e8b7f8afaa7826e8e0cd565df5494e78f7628c8bfc18e01bffc93"
+      },
+      "spans": {
+        "bytes": 733401,
+        "git_blob_sha1": "24c013d17340b77e6e123ea87ab36a98fca5333f",
+        "inside": {
+          "bytes": 3184496,
+          "git_blob_sha1": "13a7d6d3c54f3f8aaa86fff5aae194f20f3daba0",
+          "sha256": "1cc67cb137c2f46765a751589fc7d583447cc1d550dc4ad1777ece3a9b0a915b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "4f7cf5f02edff99783d29eefd4bec16aee335c2176a704b4659d2e35b395558b"
+      }
+    },
+    "LIRAE-USC-T07-P03": {
+      "entities": {
+        "bytes": 90285,
+        "git_blob_sha1": "e98780a125436d82b0336b63de62dcc791952ee5",
+        "inside": {
+          "bytes": 320699,
+          "git_blob_sha1": "b9fd00d0a6e050acc23ffaf7db146c38263e5951",
+          "sha256": "f55c5e36ae09ab99641f379d18c2ec65037f8d0ebb7f3ddaef00af4eab45f48f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p03/entities.zip",
+        "rows": 925,
+        "sha256": "066889d001b342dbe56774b337dcb91b74269f056d4fc96cad63f22df04c8556"
+      },
+      "sections": {
+        "bytes": 1039606,
+        "git_blob_sha1": "839c51b8a397f8d03bf678177664bca794913b5e",
+        "inside": {
+          "bytes": 4587993,
+          "git_blob_sha1": "ee498d2d8535b27cf1220a1ea4b2002b0a9c7fe7",
+          "sha256": "8c1875449b34a703e217fe9d1df79f47b3db25ab14c239b2e3d087380dc84e02"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p03/sections.zip",
+        "rows": 925,
+        "sha256": "e851f2845f3d1007eaae418482d2c674c55a1b756795815fabc62175959d1da7"
+      },
+      "spans": {
+        "bytes": 1041101,
+        "git_blob_sha1": "387822ee1b28bc0cfac4b616f2bf07db67faf64d",
+        "inside": {
+          "bytes": 4587121,
+          "git_blob_sha1": "052a5cf47b94a8968a9e89bde25a508ef6682e19",
+          "sha256": "3ff8f9577bed4bb307f31c744890c06b162dd465bcf9301c1455d1fdb9fcdc4c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t07-p03/spans.zip",
+        "rows": 925,
+        "sha256": "724607dfdcc667fed497a06779cfd15268bcb7affdd59af13dbed29deaa90744"
+      }
+    },
+    "LIRAE-USC-T08": {
+      "entities": {
+        "bytes": 35392,
+        "git_blob_sha1": "57443bc3d67c93d8267c1d01bab136e98d653206",
+        "inside": {
+          "bytes": 124896,
+          "git_blob_sha1": "c51484ff6417938c84c4162daff8cecdfdd8d4d8",
+          "sha256": "fa19d9d20d2330e83b42912e3a5f85749a96f523f5d1592ab3b8249f2b74bdcf"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t08/entities.zip",
+        "rows": 360,
+        "sha256": "77d0b33e44279459c6a7011bff36838af8a2f3b23db9c74eff5f383ad2dff619"
+      },
+      "sections": {
+        "bytes": 894697,
+        "git_blob_sha1": "db6a0803aad5f3f9da52400e74c74573be93d801",
+        "inside": {
+          "bytes": 4041272,
+          "git_blob_sha1": "df0d39984337e6a32fbb63f9ee1070c7c8a7710d",
+          "sha256": "a380fc3b5979466e94ca6bf7a97905ab94dca256e6317794e0ee9da5273b3e0a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t08/sections.zip",
+        "rows": 360,
+        "sha256": "e3ed4df8c247cba4b50e1bcbaaa46d1872919b81c36b4d430f11f7d73a94ac22"
+      },
+      "spans": {
+        "bytes": 895234,
+        "git_blob_sha1": "17bd95c27bda5f77c496058daa20856876cb6d8e",
+        "inside": {
+          "bytes": 4040948,
+          "git_blob_sha1": "5a1fb5c32465e91f6a70478f1cc58cd1db55da5b",
+          "sha256": "db77389154a22838c4af8c9fe0fd9e1252ce93961666f8d90fa74aae3d72d2fc"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t08/spans.zip",
+        "rows": 360,
+        "sha256": "c9d20cb66af0bcf95c11edcb7ef1a99a14a5935fad27ff01fa873a3428ade6bc"
+      }
+    },
+    "LIRAE-USC-T09": {
+      "entities": {
+        "bytes": 3472,
+        "git_blob_sha1": "053050d8301e403f468ff9b135ad5ab985c8cd42",
+        "inside": {
+          "bytes": 11337,
+          "git_blob_sha1": "af7643a479c0548059ac245f257dd34dbb8a915e",
+          "sha256": "e8d67c3b43235e1e02f41d9b34ecfb6cae41f2ed2fc010c68573a18edb13fea7"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t09/entities.zip",
+        "rows": 33,
+        "sha256": "a179fa870ab6552de28e2f5005bb5a44a6b8c646302bb12686395450cd44532b"
+      },
+      "sections": {
+        "bytes": 13282,
+        "git_blob_sha1": "f414830078e25ef85f9f2cc3b118590aef301635",
+        "inside": {
+          "bytes": 56663,
+          "git_blob_sha1": "2df174622fde8d1273d3900ed8d7688d6cd4713b",
+          "sha256": "f018cdd87c06861fd0968a202e7d6cae4ec04e60f05ebec838e4d7a5bc9a0794"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t09/sections.zip",
+        "rows": 33,
+        "sha256": "a844bf04261580e2566d54c11fef9f21f9b689d595d09905df5b148cb1081359"
+      },
+      "spans": {
+        "bytes": 13318,
+        "git_blob_sha1": "d69ba6ed1d52027c60d43350cbfa23f1443fec7a",
+        "inside": {
+          "bytes": 56681,
+          "git_blob_sha1": "6c06abdb69ef5a817b192307faf22bb557d76a8b",
+          "sha256": "b8637710b2eff168198255010a58338bc275d8713f8c681700175d140bd89f7f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t09/spans.zip",
+        "rows": 33,
+        "sha256": "410884e2f0f399e2f7141485c0d381c9ad587192f77b096c851c46b999078c32"
+      }
+    },
+    "LIRAE-USC-T10-P01": {
+      "entities": {
+        "bytes": 97694,
+        "git_blob_sha1": "19c4baa19408b6dcdb062bc2615f908c312ec6f6",
+        "inside": {
+          "bytes": 346977,
+          "git_blob_sha1": "a796e0278bd214fe67a1bfc4fa76e3d97df44b83",
+          "sha256": "0bf1f5070160c7cf44898eca0b23de5ec9c1ca2ea89bfd261958f86d21331c31"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "a6412f5e02dd1b70647346049fe6991816053b46f34de744b6d683a964f4d8c7"
+      },
+      "sections": {
+        "bytes": 1831574,
+        "git_blob_sha1": "dcb53e79a040806312f9a0ab0b50beb28c4cef6e",
+        "inside": {
+          "bytes": 8398680,
+          "git_blob_sha1": "ec9e8cff9620242005a6528998789c78b6a6af0a",
+          "sha256": "43c4dbae025233627e64ce055b8966ffad0173d635588d6a5cee4c9a5fbbf5b1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "bfdef1386ca6f07ee64e62aa7c493aca77b768a8d0ffcde533f3c79663697e2b"
+      },
+      "spans": {
+        "bytes": 1833207,
+        "git_blob_sha1": "97341122c1b522a7e76cc18f6e426fe0213a16ab",
+        "inside": {
+          "bytes": 8396409,
+          "git_blob_sha1": "deec994ee2fb13afd255a80dc60676464194cd59",
+          "sha256": "bbf28bee3553d654c4b95b02e922a2698457528f4328f735a507658569cfa404"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "27e7210e3d89ec3fd5820b6aedc8cad73d53893a92fd9f996fc981bd5418d9c1"
+      }
+    },
+    "LIRAE-USC-T10-P02": {
+      "entities": {
+        "bytes": 97516,
+        "git_blob_sha1": "a72c093c0c500280ece3751e8a034d0872807135",
+        "inside": {
+          "bytes": 347150,
+          "git_blob_sha1": "ad47d740d4437159db38bb59676e964fa6e8146d",
+          "sha256": "e2a46d9c75d908fef3946635eb7e6f522de33eb02f3825de08e64356f89ca836"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "2f7f1c838bce194b3ffacb0eb55de515cd95878fd08aafe4d77d3aa5a4061356"
+      },
+      "sections": {
+        "bytes": 1282272,
+        "git_blob_sha1": "3fb0f65cb4d432c46f30e73a32fcf363e9190fd3",
+        "inside": {
+          "bytes": 5748480,
+          "git_blob_sha1": "1c247b1ace2d7a01e845cbc2ce8777511fbbd8e6",
+          "sha256": "368fd8b2962faeeba82ad6046ce18227b776e5b7daf9c9f647eaf067b8bd2e77"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "ce5a7eba157369f95635aae7928b51be2ff2e09725e14c1a1a5fb32dee2fe3d8"
+      },
+      "spans": {
+        "bytes": 1283179,
+        "git_blob_sha1": "a55a3258e3be1d1dc1501d644c7cdad076a88eee",
+        "inside": {
+          "bytes": 5746078,
+          "git_blob_sha1": "2728cdacb2a57e2ccf18449adaa8e7d602a26eb3",
+          "sha256": "23e50ddb38b6ab645c708e41b49675ee09c393d098fc8a04c5455ef7e7adcf60"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "abc7dd7fcadb091842f78f864624bde28fe25b5f6f187cd4187f68d93f5431d8"
+      }
+    },
+    "LIRAE-USC-T10-P03": {
+      "entities": {
+        "bytes": 97601,
+        "git_blob_sha1": "7f92cd8cd13345fd02dc518aec5c6a626c684421",
+        "inside": {
+          "bytes": 345287,
+          "git_blob_sha1": "a7baa52307c61780969f05df18166c119c86080c",
+          "sha256": "43b00992ec390b5c552388d38b30614ebf59c25337d7df8475cc1f53a706a19e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p03/entities.zip",
+        "rows": 1000,
+        "sha256": "b13dd24789bf393403058292e23d65ae9bcc1556dfd19d73fb4144680e2dce6f"
+      },
+      "sections": {
+        "bytes": 1518863,
+        "git_blob_sha1": "33f376f5abdd1aaf1ede4af1c02d4588bc8091d8",
+        "inside": {
+          "bytes": 7186883,
+          "git_blob_sha1": "6d8ae308e0f4c7e1c57aa6be30ad192a7a4ab0c8",
+          "sha256": "6006933d75b80609556bd257ed7bd6925f73e7660c74a033b650786b6f9488e8"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p03/sections.zip",
+        "rows": 1000,
+        "sha256": "5379d125c89c522cd49fd25eb550cb969992bb1eb65f248082bf6e0de90e4451"
+      },
+      "spans": {
+        "bytes": 1520468,
+        "git_blob_sha1": "9b2bf61895620857bcc3202b8279c63961ca1aea",
+        "inside": {
+          "bytes": 7185257,
+          "git_blob_sha1": "3ebb80e558f9690604a75098010ddc720c5a9257",
+          "sha256": "66eb74fd69fe73b9d69d9d36410b2d7cd9e758205208e3f5285c72720020a1b9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p03/spans.zip",
+        "rows": 1000,
+        "sha256": "f7b5584077b0665b3755873a6b97d5db9d800d3f94668347f2c8ebfc721b65c7"
+      }
+    },
+    "LIRAE-USC-T10-P04": {
+      "entities": {
+        "bytes": 82848,
+        "git_blob_sha1": "945ee00b7de24a50b67c511fe87be76b77202931",
+        "inside": {
+          "bytes": 292873,
+          "git_blob_sha1": "91749d4d117d94192f6791e1b8931df7dcb0865a",
+          "sha256": "38a3f81c2a4a7f9e62b3b26ac208640033bce7667f3c128fe70fd760cd97b847"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p04/entities.zip",
+        "rows": 847,
+        "sha256": "d759c1501052fa1932a5e92ca808cfbadabeb0845abf106a0b2644fea6b6e597"
+      },
+      "sections": {
+        "bytes": 809623,
+        "git_blob_sha1": "88085b4422ae1de29c8b9e756d7fe60af7c57657",
+        "inside": {
+          "bytes": 3794504,
+          "git_blob_sha1": "2c58797567f3adfb4740cf54d4b8a77f8da60a48",
+          "sha256": "4cda6eb5b78b8ebd08ed4ac6d9ace9c6e2606a36d34561de53e838accd2837f5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p04/sections.zip",
+        "rows": 847,
+        "sha256": "bab2fbc1e267c7006af485d5f9f1b11cdf9a69d7addcafb050ae54ffbea6a260"
+      },
+      "spans": {
+        "bytes": 811045,
+        "git_blob_sha1": "0f2305886f0d79b4854f2f41c6d70586af5f0be4",
+        "inside": {
+          "bytes": 3792926,
+          "git_blob_sha1": "6aeecaba5309bd62982d855307e75d7a6ec9d6bb",
+          "sha256": "8d5daa9fad16679877c9110214006c9c2e6cb1d3243b15c2c5235ddf281ad245"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t10-p04/spans.zip",
+        "rows": 847,
+        "sha256": "5432173dbe73cf4fdd0d117680781d0abb53003d62d2df7350e2d0558556b8d4"
+      }
+    },
+    "LIRAE-USC-T11": {
+      "entities": {
+        "bytes": 27458,
+        "git_blob_sha1": "f151ab077d607d8d93ca778cd681482d219a01a5",
+        "inside": {
+          "bytes": 96862,
+          "git_blob_sha1": "87767689fd599b45e9e24b5d46ab81d1d31c8d96",
+          "sha256": "09aaa00d9c41a6b779e062e66b063013bcaac9f004c9ef7d91d4f3a554aeeeb1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t11/entities.zip",
+        "rows": 280,
+        "sha256": "d83de658a135d8cf028b978290a1d745eb3eb830db85b933803b7cfef803a4a4"
+      },
+      "sections": {
+        "bytes": 509512,
+        "git_blob_sha1": "7bc5cc3275ce392cb40dcfa75923987f3123d78e",
+        "inside": {
+          "bytes": 2288658,
+          "git_blob_sha1": "6dfb1d447fbd1c56060396f9c3afff0ddda73e7b",
+          "sha256": "26f6de7bef4cfbd4d470d324373f31fdc0984c50818845ad2c01d58654d9f3c6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t11/sections.zip",
+        "rows": 280,
+        "sha256": "8f5462e34529e8d977efc65f93854e6993f8b63ed9724a7449b4e5e175e507e9"
+      },
+      "spans": {
+        "bytes": 509940,
+        "git_blob_sha1": "caa93cc2c7044a4708c0f670099727991c9cba86",
+        "inside": {
+          "bytes": 2288278,
+          "git_blob_sha1": "63e6fc8d45edc321a92321a510512176b86fc18d",
+          "sha256": "86af28cb24bba3e053e590a13bc72b483298dfdbbc05edca9916e8e2679546dc"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t11/spans.zip",
+        "rows": 280,
+        "sha256": "fdaf43f312d47471b9cbf5fb3f4c5580847dd95569a76a411f307673df5877a0"
+      }
+    },
+    "LIRAE-USC-T12-P01": {
+      "entities": {
+        "bytes": 97555,
+        "git_blob_sha1": "30a9e062ebfcf46150f9dd3e6c96907da864d3c5",
+        "inside": {
+          "bytes": 348640,
+          "git_blob_sha1": "39ad64f2e998791fb4f65c7f62d94057afd352fb",
+          "sha256": "0fcde3c3e6b4929e37cfa670e39f96d20b4aae1246f12308e6a0003fa06d7fed"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t12-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "c36c6d92569d777ae4784c4f289218edc55b1eb085f857305493251ef920a6a7"
+      },
+      "sections": {
+        "bytes": 1899021,
+        "git_blob_sha1": "9302b678322c2e4d1ffea073a0173aaeb525f344",
+        "inside": {
+          "bytes": 8360764,
+          "git_blob_sha1": "cfa5e1d6412c4aedf16acfa6d22569b59c7b96af",
+          "sha256": "4e88e002ca8d939ecbff9544079b96bd65c2b87c9324a9ce8c807dc519a34826"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t12-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "acd2a981c4646becc11b439fc258022a09f2090c6edfce4a1a5bf14f9da8c777"
+      },
+      "spans": {
+        "bytes": 1900420,
+        "git_blob_sha1": "99c8c192801f3909ae15af95868c005d77438781",
+        "inside": {
+          "bytes": 8357935,
+          "git_blob_sha1": "1a670f38b7cf1075502d2599ebe3ec483be11ca6",
+          "sha256": "45de223f793d98585dfafa49a448112ea42c4eb6d9aeff2af984ae5db070d473"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t12-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "0fcd1ad9418cb97b68abc920f9ee6ec6efa4af64a0842f9e27ff92351b8b060a"
+      }
+    },
+    "LIRAE-USC-T12-P02": {
+      "entities": {
+        "bytes": 95655,
+        "git_blob_sha1": "836ca5f9f9638cabe3e9a23008fd8d94db3fb4b4",
+        "inside": {
+          "bytes": 339518,
+          "git_blob_sha1": "05b24d33fb9a7c4382957c051ec2cc637e701bcc",
+          "sha256": "f1f368c6e4134dae73cb81529fa9d3cf2cd8b8c54cd64aa82ab3cdf098723b28"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t12-p02/entities.zip",
+        "rows": 980,
+        "sha256": "50b60a01c875360bb6bf14e103e0965e3d8041ea5e033673a26b23beea57d4d2"
+      },
+      "sections": {
+        "bytes": 1060660,
+        "git_blob_sha1": "97d3da326cb10ecd52038204d464742d695600d7",
+        "inside": {
+          "bytes": 4832219,
+          "git_blob_sha1": "be2d2bf7bbdd007d13228f12812e756dd00276d1",
+          "sha256": "c984fbc20c0605b5c43e46f51dca1c2fa6f35c3adbf007bce702577a5a581d5a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t12-p02/sections.zip",
+        "rows": 980,
+        "sha256": "1052d8a8690652a6feb7c3473ed3c6fcea3364f84b306232d848c3549661fc82"
+      },
+      "spans": {
+        "bytes": 1062164,
+        "git_blob_sha1": "43debd9a11c5898efd8513fc69acc6a53d076e3b",
+        "inside": {
+          "bytes": 4830484,
+          "git_blob_sha1": "f410403992048a8cdb5a05c79633337bb6e4cecd",
+          "sha256": "9f043a0136b1bd875387fa212a66ea7b35235fce7cfd0aa475fa3fa200ec38d5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t12-p02/spans.zip",
+        "rows": 980,
+        "sha256": "fa0f0fa72ab3ec1eb77f78415f1c077077a796cae3d82eea48cafa4a538bcfad"
+      }
+    },
+    "LIRAE-USC-T13": {
+      "entities": {
+        "bytes": 7068,
+        "git_blob_sha1": "63d8f723217f6e74b84b5ab62c4c91dd3f9b0533",
+        "inside": {
+          "bytes": 24070,
+          "git_blob_sha1": "2fa08ea58712b9de065bb8a11a995e3d46ef80d2",
+          "sha256": "6be8b93ddf46f2e433a51dd7eb51fa98e3767c5d633f04b1be61fb023d0e1ef6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t13/entities.zip",
+        "rows": 70,
+        "sha256": "0b3b25318fecdcb08cbaf53edaa5b5981754fedaafb890c1bab4493617a753f9"
+      },
+      "sections": {
+        "bytes": 64226,
+        "git_blob_sha1": "04e5c104be464990ff6acac8268623be649142ae",
+        "inside": {
+          "bytes": 272781,
+          "git_blob_sha1": "e983c3143de28e048c946a19956c3fa98581376d",
+          "sha256": "6b230337f9e52217e078df46a6cc0fcc9e8fed7075cc796521b6863befabde95"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t13/sections.zip",
+        "rows": 70,
+        "sha256": "5701e584813c9e2177d1909352b2e918142f9f121cef736db907f04ccea4048a"
+      },
+      "spans": {
+        "bytes": 64321,
+        "git_blob_sha1": "8894ca2dcde366d4ebe2355b415c25f59c7954fa",
+        "inside": {
+          "bytes": 272741,
+          "git_blob_sha1": "46c8d07a6dcf6855f818b59a8a4a56531a374839",
+          "sha256": "2692bff73a0ea166bb7c029c65952b50a7939847732ffb384cb646977ce0cee5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t13/spans.zip",
+        "rows": 70,
+        "sha256": "dc4085cb231eb346db68f4fa6ff60ca109b1ccae5febcc25c7fa044f0734b3d0"
+      }
+    },
+    "LIRAE-USC-T14": {
+      "entities": {
+        "bytes": 40872,
+        "git_blob_sha1": "5553b26d543eca01910c3b923577dfadaa6ba5c2",
+        "inside": {
+          "bytes": 144467,
+          "git_blob_sha1": "141f3620391a4702e18462bb1289cfd706662dee",
+          "sha256": "29bfb21179a82ee302ed29d0c58d3494d58a9be26dc4ff0db28d3781ef3d7d92"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t14/entities.zip",
+        "rows": 417,
+        "sha256": "4a3c949a4b7a850abe9b9f09936a6a8d4b8ec74b5f5a995ccc92d7ee87726ad8"
+      },
+      "sections": {
+        "bytes": 354940,
+        "git_blob_sha1": "6dea8f31d7aa121328d0e58de83f08226a1b82b6",
+        "inside": {
+          "bytes": 1593750,
+          "git_blob_sha1": "2d945527c131d64c408b52d94b2e60eba2bbb83b",
+          "sha256": "bf512a65690a23a45514b71d162db20a347f0c88d29824fb409ab0e34d26950a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t14/sections.zip",
+        "rows": 417,
+        "sha256": "9896c9857a0e7360721d9aecc994fef719b3a994cf0e4f5044b5b3c658245a3e"
+      },
+      "spans": {
+        "bytes": 355515,
+        "git_blob_sha1": "2b031d2612df08814596c2c9760637a3d852b6e9",
+        "inside": {
+          "bytes": 1593017,
+          "git_blob_sha1": "00e5785096bf98f84bba8c47a4d8bd832af64d75",
+          "sha256": "b6d187e2aa1a87d3c2ff0f3c95240c5c6ad6a566bf823e90df3d0a4b92bb616e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t14/spans.zip",
+        "rows": 417,
+        "sha256": "5fa832391b60dbb0f35d7ce379190a9510d4bc1f0c6d0c1801c4f0646bdf6cb3"
+      }
+    },
+    "LIRAE-USC-T15-P01": {
+      "entities": {
+        "bytes": 97656,
+        "git_blob_sha1": "34e0404936a0d788ad8ca006178ca02281c8b972",
+        "inside": {
+          "bytes": 347196,
+          "git_blob_sha1": "73a00d06a83dcdccd81f669841c91107a9a6634e",
+          "sha256": "623bb3cf83b1568228f30972337d7d2596c6bb53694a3fac24c58c164c53eddb"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "95adccc3b03d7be48ed9ede8a8e94cec65c577ce87073ce0e1498a2596e24f94"
+      },
+      "sections": {
+        "bytes": 1242018,
+        "git_blob_sha1": "3491048acf14ff7b118183019aa4a1ba99267698",
+        "inside": {
+          "bytes": 5449500,
+          "git_blob_sha1": "8b2a72b5a5e53356bd9b32cf79bb37df3e34a557",
+          "sha256": "566ad377e38af7695618dc296737ff138c4c605f3d972169954c0c6561e89e84"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "063c8e70d02fb34d8f17362bd95fb2ef6f78f12dc646cf0251e33771051cde03"
+      },
+      "spans": {
+        "bytes": 1243642,
+        "git_blob_sha1": "8034cb5af80ea5617cba46b86b56cc5298033642",
+        "inside": {
+          "bytes": 5447355,
+          "git_blob_sha1": "3bf77113497005dd010ca9d5ecec099cbe50dc2a",
+          "sha256": "08aa433c6de206db953ceceb78562cee54b365f1a57c2c21b97cf2eccce585d0"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "5bc63af4006f00a97aeda1bb99b36de5060856abeb4e7e579a60e3587993d64f"
+      }
+    },
+    "LIRAE-USC-T15-P02": {
+      "entities": {
+        "bytes": 97680,
+        "git_blob_sha1": "d0b19fad5f6834f6632385be98030844ecac8a6a",
+        "inside": {
+          "bytes": 346722,
+          "git_blob_sha1": "02da6ac329ce3eacd207fbbbfe6518aa30c99f13",
+          "sha256": "7512f9a3953af43609668b0dd614964c6402454b5423d5d92d659d16cea9a688"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "609801fc66171a47245d914f6fb9aa1f273570851aa798e0fbf8818d6a249475"
+      },
+      "sections": {
+        "bytes": 1477212,
+        "git_blob_sha1": "354638e33b4f2f8a6515bc2b303771b3f5ef4429",
+        "inside": {
+          "bytes": 6287036,
+          "git_blob_sha1": "45bbef3ddd2396bbe7509622c26ed280f1219c1c",
+          "sha256": "927b893a2ef2a416091e676ac93db9bbd1f4a73d7becdd86c42449e1660943f1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "cde953f5ffcd58f5b8dc8b4ebd115b4bd0d1a70bd7e28945ae45efb5090f5af1"
+      },
+      "spans": {
+        "bytes": 1478797,
+        "git_blob_sha1": "ba3a60124d79779dbb0f9c024f2d3c59a73ef180",
+        "inside": {
+          "bytes": 6285105,
+          "git_blob_sha1": "2a2a6b3e7169047069b1226ee03336107f3e6bbd",
+          "sha256": "eb8e92a38ae5b498541670f2c6a28d3d4a0e7043e8ae63b6a8cc30c37e91af40"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "46667efa3404b3b987c145c1952958e8f1d5257d64fd344937758a291e69a18b"
+      }
+    },
+    "LIRAE-USC-T15-P03": {
+      "entities": {
+        "bytes": 68513,
+        "git_blob_sha1": "89c1e880970935a594254dd58ac07c97108bc6f8",
+        "inside": {
+          "bytes": 243633,
+          "git_blob_sha1": "80178097d46e34fd9538c82a1defd8ffce57f8e1",
+          "sha256": "23193c2520b45d85fc810a46374be2473bf2e2eede060dc269f5dd9c67312eef"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p03/entities.zip",
+        "rows": 701,
+        "sha256": "8974e38451196e43514d1e4b06ef214d341749602c732627c8bb3eaaf271679e"
+      },
+      "sections": {
+        "bytes": 1152489,
+        "git_blob_sha1": "ccd4a8a0ceb87574df7ad3eba34e694deb7f84bb",
+        "inside": {
+          "bytes": 5149394,
+          "git_blob_sha1": "f3eea6e8ce1e9d283049b86221a4ba01333fe0bd",
+          "sha256": "8a8046eaac8335a60600b4573421df45ede6d0caf65a5725b1d4cbb2aae1b701"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p03/sections.zip",
+        "rows": 701,
+        "sha256": "756eb2af47c32d6104fe9430f0b6517793602b8f2bf59938ae45a65a025bdc2d"
+      },
+      "spans": {
+        "bytes": 1153648,
+        "git_blob_sha1": "16297628ad39393180c94ea7f6d14e06da6e1e23",
+        "inside": {
+          "bytes": 5147845,
+          "git_blob_sha1": "4f2e7e7ca67b8154a7ef3f33fde6eb9dc2579081",
+          "sha256": "fb0a00e44832e9d5b04d74ace6de8bb48d57c95b4c1932a92c8e8ba783dde0ab"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t15-p03/spans.zip",
+        "rows": 701,
+        "sha256": "43883dc1f74d7af57137284645a2011d01fbbd2d5e995b6302c40af0818b1e98"
+      }
+    },
+    "LIRAE-USC-T16-P01": {
+      "entities": {
+        "bytes": 97772,
+        "git_blob_sha1": "877a7dcb1ca0ae1d0ca134bbd58ff1e2427deb4d",
+        "inside": {
+          "bytes": 349592,
+          "git_blob_sha1": "5eea67603f571d77373214aa18581ca020272480",
+          "sha256": "bcfc54338c7f9df19d3996d3e68e727737907a1f927460c019fc984853f81e9d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "0a6cd5e7dcae3851300ae7809a45c648c4f32c395bfeadd09ba90bf8010d161d"
+      },
+      "sections": {
+        "bytes": 1186816,
+        "git_blob_sha1": "35e308b7480bf5d73ceb7dc97bee5732cf5691e6",
+        "inside": {
+          "bytes": 5156843,
+          "git_blob_sha1": "9a53da955497b5dc160d5bea423c4174fb1f3812",
+          "sha256": "8461c91fa2383b56885552e9a09ca79691574c2cf559c7918cbaa66bd79f847e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "7809d6473eb8b31d72928423b0a2dc204f73404a46592f2e5af20da273b936d9"
+      },
+      "spans": {
+        "bytes": 1188266,
+        "git_blob_sha1": "564ffa3385a8b641c0d36227759aeba9b8518353",
+        "inside": {
+          "bytes": 5154726,
+          "git_blob_sha1": "40ed264616419c58ffca3f185bf83fec166cd6d0",
+          "sha256": "a91964155cb8b84828e8cbada7fd9fa5889fe19d745b1a5ef6b6935b903de32b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "e85a6d40535d2701c5375273a9202fdbc13a3d22c6310d93f485b3f134f7e78e"
+      }
+    },
+    "LIRAE-USC-T16-P02": {
+      "entities": {
+        "bytes": 97526,
+        "git_blob_sha1": "1184cd96bab058a64a4a57f8a571c325182b0873",
+        "inside": {
+          "bytes": 352322,
+          "git_blob_sha1": "193824d60f40c0f3ce0395693276059e71d3d024",
+          "sha256": "01ac6d7de0e1cf3130482914e7ab1d13746ef0c036b86e80819dd771fda1430b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "88b4b84a70369854c99d4728fb21d09dbedfab6fe5ccb15d754159a1c9a06ee4"
+      },
+      "sections": {
+        "bytes": 840317,
+        "git_blob_sha1": "b2a459afe955fba913de2fdbe064c29664bbd226",
+        "inside": {
+          "bytes": 3725227,
+          "git_blob_sha1": "d467f447d0b1b12ee94d136b18fe35ccb5a92f11",
+          "sha256": "0624be86fcc7450a9a34d6a1f1aac65c591b273d5f99d76cace207b0a771a583"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "ab210741df0433c9898be4130607817da712985a5e0f0e17355553776553a454"
+      },
+      "spans": {
+        "bytes": 841858,
+        "git_blob_sha1": "9b80f75324c94d275df7088ac39d654f4a80997b",
+        "inside": {
+          "bytes": 3721541,
+          "git_blob_sha1": "7f1244beb0813e839cb32e2ebad22df93947d319",
+          "sha256": "341b5c575444ab07dd59e06f6dc48b2b7fbd9405aba3aa24b4a5970896d62909"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "ebc7623e8f336830d3a01aa0ce848b42b83459a07b7342d62c1e3c7c8ac53ac5"
+      }
+    },
+    "LIRAE-USC-T16-P03": {
+      "entities": {
+        "bytes": 97622,
+        "git_blob_sha1": "756d8b98a426a032db46b808d9642ed07da63b1c",
+        "inside": {
+          "bytes": 353358,
+          "git_blob_sha1": "c541a0392f41e3f3aac2e7001356ab270c5d0570",
+          "sha256": "6765426041a3b0962a032a2af5248c002aefded854c4d82ad4d347f946e462a2"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p03/entities.zip",
+        "rows": 1000,
+        "sha256": "0582b676fd1c5742327e981c10550691245b6d7923bbf92b97cf61603932bd16"
+      },
+      "sections": {
+        "bytes": 651681,
+        "git_blob_sha1": "3e7246374dbfc333e25ff7998df5ac44c5d432e9",
+        "inside": {
+          "bytes": 2880874,
+          "git_blob_sha1": "c7690a6ff7c04e8fb0b41b44a6b54eb51e888235",
+          "sha256": "e93ccf3b19db61a6d70faf8a047a846f08f516ebf861f5aa3ac6e498b3b9ce34"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p03/sections.zip",
+        "rows": 1000,
+        "sha256": "20747e58cdbe276dac0389d32fa3cbe9a031b25e825473fa820b618de2494ee4"
+      },
+      "spans": {
+        "bytes": 652944,
+        "git_blob_sha1": "5f9e0a33a6cf1f2c00a94c5b135a171d2120c98c",
+        "inside": {
+          "bytes": 2876652,
+          "git_blob_sha1": "e91a5ccdc59096142df6ac51b85d0698cdad8ff9",
+          "sha256": "180d8b42737be7e9c2921b041856ac076f1b90c66a0d4b7f79e03b2b1022bcf6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p03/spans.zip",
+        "rows": 1000,
+        "sha256": "948086ed52ef67410d90eba3957b7667cf3456463db6055d7a5dae0483fd5860"
+      }
+    },
+    "LIRAE-USC-T16-P04": {
+      "entities": {
+        "bytes": 97799,
+        "git_blob_sha1": "20d2b0081a5b17fd1c8a832da1ef0a4f18a45bc6",
+        "inside": {
+          "bytes": 350748,
+          "git_blob_sha1": "c343fd92bc06c9d4f4273d9b4d525ba5900cf2e0",
+          "sha256": "5db94efdcc81726640674362116d9858cd06810ebda997a234e28b8cd4dbcaf1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p04/entities.zip",
+        "rows": 1000,
+        "sha256": "ce4a2386872bfa3df29b46d139c231b5402aea623c65fb259a15096fdab16742"
+      },
+      "sections": {
+        "bytes": 713360,
+        "git_blob_sha1": "d778b7f2c711ac3a04f6980b114cef32ab5b253d",
+        "inside": {
+          "bytes": 3057434,
+          "git_blob_sha1": "1653e4bdd287f21c6073d51bef98591c16926c76",
+          "sha256": "4b5c1058450b32e173deb59c26511a0fb455a55620a8af91a4cf0186d893f47f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p04/sections.zip",
+        "rows": 1000,
+        "sha256": "f13ca3aa18d973758d789183cf4874587a6f7a37a2b501c0eb479966d50af21b"
+      },
+      "spans": {
+        "bytes": 714701,
+        "git_blob_sha1": "d738212fc0de5570c689ef7328a973ca2b169996",
+        "inside": {
+          "bytes": 3054669,
+          "git_blob_sha1": "2972f5e0c32ba4ae38af82d9e7ae30fc1d6ea975",
+          "sha256": "1551c05bb22608b1d893d2698cac9b8129bebe379694db651e48f0f28ec55e4e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p04/spans.zip",
+        "rows": 1000,
+        "sha256": "2666d68face7b73015ec8c609e4df8b2369b8f8c7a1d680e40fab52f1602a0ba"
+      }
+    },
+    "LIRAE-USC-T16-P05": {
+      "entities": {
+        "bytes": 97694,
+        "git_blob_sha1": "b02510b44069e64d6554d74915d4a45b722e4602",
+        "inside": {
+          "bytes": 349931,
+          "git_blob_sha1": "80410d64502d56bc3d879b6b42a2059d8eb866bc",
+          "sha256": "580fb09b5f20fa45797d45aa0d22e1deb75944cb02086f435b4de754b0f0406f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p05/entities.zip",
+        "rows": 1000,
+        "sha256": "8c1b1feb608eb0c2b4230bcd9229c5adc336419e1ccbf126657ed3fc25f4415d"
+      },
+      "sections": {
+        "bytes": 908123,
+        "git_blob_sha1": "de14c3dd2eb9f81f5bf401eb389f8d79a7d4ea7d",
+        "inside": {
+          "bytes": 3952167,
+          "git_blob_sha1": "d1a6fbe248adf11d319264000203d338b878143c",
+          "sha256": "23420539da557a2a6b37ef0476e86253f48ce28f86f09e5b346b96ab7eee0cd1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p05/sections.zip",
+        "rows": 1000,
+        "sha256": "e0bb13bda6dbc43cd24cd8e1a3aae496b73e07bb04f944a62f1fb0ddd0394ec3"
+      },
+      "spans": {
+        "bytes": 909584,
+        "git_blob_sha1": "9536cccc5044f80a4566bf8652202c4c845de92d",
+        "inside": {
+          "bytes": 3950007,
+          "git_blob_sha1": "d00d35c11f227e79cb6f7d95c72cbd66a88d5319",
+          "sha256": "4a5dc3e577e48e84878d30fb5ae766d6832cb6240d3f99d3e97cf07bc5bc6348"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p05/spans.zip",
+        "rows": 1000,
+        "sha256": "e0d68c23fef09ceb5d1a9fa95d6c3d86874f7b37505762d8cf83d97636378b87"
+      }
+    },
+    "LIRAE-USC-T16-P06": {
+      "entities": {
+        "bytes": 9079,
+        "git_blob_sha1": "089537777213ecbd17aa7d184a86a6b21d9047cc",
+        "inside": {
+          "bytes": 31411,
+          "git_blob_sha1": "94971e780458f44cf57c749df3c35f4d14d8f787",
+          "sha256": "f222c1ae83fe021c0a2d7cc3cbf5544d6c0b67ec2141dbb338c3274fc0723b0c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p06/entities.zip",
+        "rows": 90,
+        "sha256": "5ba79515feff33556e547266e10289334f96ac3b4216074e8a22b46360a53ed4"
+      },
+      "sections": {
+        "bytes": 67824,
+        "git_blob_sha1": "f93d2e19e6ff297f3489aa309a59df19d61db881",
+        "inside": {
+          "bytes": 277312,
+          "git_blob_sha1": "0e86b5167362a1dd72ce87d5c0409fef03c279a5",
+          "sha256": "84df862259b095bc255559846101ed19e4f70f7e042efc7a389ba0ffc717c6dd"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p06/sections.zip",
+        "rows": 90,
+        "sha256": "a35470c422a0b3efba275b621b74f007d55f851c63ec386d3dfe4f02ec021d66"
+      },
+      "spans": {
+        "bytes": 67927,
+        "git_blob_sha1": "fd55823deaa77d574542faa1e4532bac0ef80924",
+        "inside": {
+          "bytes": 277152,
+          "git_blob_sha1": "e77c1bf6b6d58c38e565be521376b47023ca206f",
+          "sha256": "a117f67d84210d90483324a689794c1cdd7f12ff4c7a84e8356c5118b738487f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t16-p06/spans.zip",
+        "rows": 90,
+        "sha256": "c770695609a7fd171c5927c312f97ff412bd0e309c8e2b17bcbafe169d99d749"
+      }
+    },
+    "LIRAE-USC-T17": {
+      "entities": {
+        "bytes": 15180,
+        "git_blob_sha1": "67e13922dadb4830173c0287c0eaf892840ef579",
+        "inside": {
+          "bytes": 53374,
+          "git_blob_sha1": "ddc528011c7b759a772bf30e6a8d57e3612f2547",
+          "sha256": "0f210713db4d9ac1d56111952a9144c1c74bd0cc0f94fa15d795be576cb6fad3"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t17/entities.zip",
+        "rows": 153,
+        "sha256": "cb28af49dbe6d609a64af222264a9ea5b688ba6113861792fc0b22a7aaca29fa"
+      },
+      "sections": {
+        "bytes": 396384,
+        "git_blob_sha1": "03dca38503377c3a8bec71783f5370ccdd6ac41c",
+        "inside": {
+          "bytes": 1669163,
+          "git_blob_sha1": "93be2b8933bcdf3a7cf9a1804d6671f53c4bba34",
+          "sha256": "54b254773c39d132b665850f37697348bf7a942a9d72d5fade394563832cf274"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t17/sections.zip",
+        "rows": 153,
+        "sha256": "51a24528890506a85b93ee7b01ccaa79911b608caf2172ddbca4e96ded906627"
+      },
+      "spans": {
+        "bytes": 396652,
+        "git_blob_sha1": "60fabb52e827f0ddc9acf824dcd3bff55f208a95",
+        "inside": {
+          "bytes": 1668960,
+          "git_blob_sha1": "85cefaf14a0d22e571b6daa427d5a5e2ac632898",
+          "sha256": "74589cfdde50cb52afd02bf29dae32069aa6330e723f686608c857063b0afee4"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t17/spans.zip",
+        "rows": 153,
+        "sha256": "da6aa1d0ec60913b8426e862dd74be7250f0504a73f3cc4762b8fa0954707430"
+      }
+    },
+    "LIRAE-USC-T18-P01": {
+      "entities": {
+        "bytes": 97676,
+        "git_blob_sha1": "35206c29abe7e522e248c1d0c7ac7b67984bec33",
+        "inside": {
+          "bytes": 349776,
+          "git_blob_sha1": "4107942672df09abe14a21b2079b6528d241a7c0",
+          "sha256": "cebeb3f6b1d8a933b83c83f475a5073074bb898e6dd8f55124438d83e4e845a7"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t18-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "838e1fa188c348357ae0615f48f5b61e045f249577c7b55139580d2d989437bb"
+      },
+      "sections": {
+        "bytes": 1030916,
+        "git_blob_sha1": "de99a799346aacb914cc2e77aedef82fe7ac31cb",
+        "inside": {
+          "bytes": 4590250,
+          "git_blob_sha1": "654e6fbccc620e79b389d8cbd684fa73b6cb1468",
+          "sha256": "96c03bfb26273641c51c15a4d85d248b383c8c58f45986d01b4c72132ed073d5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t18-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "15e8301fd4508b38ebcf008f129fe6857b4a264a2444b3aa9499dac20a71a3ae"
+      },
+      "spans": {
+        "bytes": 1032369,
+        "git_blob_sha1": "0ec6a9c340169d68f4ecf2e43526b3bb56664ee8",
+        "inside": {
+          "bytes": 4588274,
+          "git_blob_sha1": "04e10dd0d68358a0e3509aa0f258e4e23c750e44",
+          "sha256": "3524a5d5e5db7d65a603568cf2c7d56cb8f8e336215fdf5a7f93cffd06acbe45"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t18-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "cdefe355b75a9346a67a766d00d0650efff76b5eb7cde4783595c21e632ab0e4"
+      }
+    },
+    "LIRAE-USC-T18-P02": {
+      "entities": {
+        "bytes": 41614,
+        "git_blob_sha1": "e0802bbf1e39e389e470a4e8689b3903c6024635",
+        "inside": {
+          "bytes": 147748,
+          "git_blob_sha1": "ca91d29f8fe2cf2e0d5b5fe85ef158b27039d393",
+          "sha256": "730379c660d9952cb8bc10d641170c4d57d0689e377903c0880aa3b4e358324f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t18-p02/entities.zip",
+        "rows": 424,
+        "sha256": "60724a3d2d427761260524cd938c49737a5e3838a080af5987e89f65e3a5aff6"
+      },
+      "sections": {
+        "bytes": 475795,
+        "git_blob_sha1": "887a5b60f2d52a2b32a93fc8b0965124f664e30b",
+        "inside": {
+          "bytes": 2084209,
+          "git_blob_sha1": "3b7881e2d733f3f9cc7b2446a5cc50b49f9cf78c",
+          "sha256": "fdad4c3cbb5f75fa8f1db5b474a5c9062dcea86e2b3c1f4198933fd3f9af75e6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t18-p02/sections.zip",
+        "rows": 424,
+        "sha256": "583f8b0a12d8227f6a7059f416f39c45b15fd9e022c29fc31b32e9cff87e0876"
+      },
+      "spans": {
+        "bytes": 476465,
+        "git_blob_sha1": "16eea6833f365ca378e50296ace0116529d2cc8f",
+        "inside": {
+          "bytes": 2083676,
+          "git_blob_sha1": "67d82b1bc35a7ad9d62aed4cdd0a1cc45c050d9b",
+          "sha256": "ff7b724e0d67013410deaf8f38dae3985d812070468a73616c7778c7c74f5e12"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t18-p02/spans.zip",
+        "rows": 424,
+        "sha256": "f5015d373182112ba77d44ec71196b08af568d731afee12c25fdf6caaaf4570a"
+      }
+    },
+    "LIRAE-USC-T19-P01": {
+      "entities": {
+        "bytes": 97681,
+        "git_blob_sha1": "bf4308219508bf5e91ae08d5bff02268c93f48dc",
+        "inside": {
+          "bytes": 350006,
+          "git_blob_sha1": "0ebdb65e16044e3d1c14a7892d8310a8e3e90d7a",
+          "sha256": "d5f7c6d9cb443f7ca0333c888d2fc8b26bca88b951735a5322d8eb07a209403b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t19-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "e5a828a2f226b9abff32465a5729867ad1be668b77c7c259c63328884668e826"
+      },
+      "sections": {
+        "bytes": 1595051,
+        "git_blob_sha1": "de369a0ff591c9e8d99c28c52be0828a94151387",
+        "inside": {
+          "bytes": 7467481,
+          "git_blob_sha1": "1ce40253950b391d2ad8e8ecbf246cca726308f6",
+          "sha256": "a02af5de809b61824f9018a95e258cb89214628a26ed17d123acfcd2b577b75f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t19-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "efab2bcb784c75c7d076b1d45c34b210a6641873fbe0a5785eb9afb207122efe"
+      },
+      "spans": {
+        "bytes": 1596592,
+        "git_blob_sha1": "54f8d86c7c9166f4ca7b8dc072fc04c8388c8551",
+        "inside": {
+          "bytes": 7465455,
+          "git_blob_sha1": "ad331982c9efa4cbea962c88a6421ce450b0b8e9",
+          "sha256": "d55d5f220f6cbafbc7c6b6ff6654f4123d13159e3d5a7f88df2b69b36c36e015"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t19-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "53407f1451f344512c768f755c50cd1bf515bd8b5f1585f9b3e1a04a6f0226cc"
+      }
+    },
+    "LIRAE-USC-T19-P02": {
+      "entities": {
+        "bytes": 11096,
+        "git_blob_sha1": "97e20d61293eeca4aee34f959555baccc8d193ac",
+        "inside": {
+          "bytes": 38620,
+          "git_blob_sha1": "decbe37a873a1e7c46372315ef99fd1510f7dcd1",
+          "sha256": "0a5ba228247007cebef6e6ca4b4bda833ad65b09022606f5bedb0a451a46183c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t19-p02/entities.zip",
+        "rows": 111,
+        "sha256": "752607de0dd6a6f5a6a179c25a535c19b068c8e6879419d40b02b618a13582cd"
+      },
+      "sections": {
+        "bytes": 80614,
+        "git_blob_sha1": "cffd1688248936ef3717a61c3563e5de4c1fcbcd",
+        "inside": {
+          "bytes": 361580,
+          "git_blob_sha1": "6c25be9609bfad7d49c6879c968a7203192589c7",
+          "sha256": "a5115d8da93272c6f2d8c74e714fcfed89b6d1ee7ef5e3a650541e7bba4abb12"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t19-p02/sections.zip",
+        "rows": 111,
+        "sha256": "ec1b0bc01cd3e53aeb7345ad0dedde70d851a33e9b9cc4440ff3068c338457e2"
+      },
+      "spans": {
+        "bytes": 80745,
+        "git_blob_sha1": "8af4a6abbf2a1429c9e839fb569b930e82efbe0c",
+        "inside": {
+          "bytes": 361422,
+          "git_blob_sha1": "a7ebb8dcff979db52a6cbf2574aa3220c28036a3",
+          "sha256": "980ac3f38d5a678b6f69e474098c4b7dd7b32337764d9b6f4a8849e38622ae87"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t19-p02/spans.zip",
+        "rows": 111,
+        "sha256": "1463292593c2141f45bf36d3e740d674d025f483e78c7496ad090204f4842430"
+      }
+    },
+    "LIRAE-USC-T20-P01": {
+      "entities": {
+        "bytes": 97728,
+        "git_blob_sha1": "fa6329a553844b271fc94f32b271951c847f6c07",
+        "inside": {
+          "bytes": 351368,
+          "git_blob_sha1": "52475c053af5afd6a6a02302735aaadb9912d1cc",
+          "sha256": "c3f90616a543ddc48dd0d89e6f0b4e5400d1ea49619cb9e1806adc5904915573"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "f1aead290108c0a71dd4b515c22bdacfa1a6fedda140a696ad28b6cc2b0c996a"
+      },
+      "sections": {
+        "bytes": 1473140,
+        "git_blob_sha1": "032f5c04d4d62c6b8313835f135a88131ce12a85",
+        "inside": {
+          "bytes": 6940581,
+          "git_blob_sha1": "00ac7f39c58e855f263f2b4830a1fbe0879bccbd",
+          "sha256": "012e926e005fed89fd861ce61c2604e056d534cef5bddad2fbb0f516c7cc336c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "ec248bd3e7c4e2bff551bbf765f7437431c045d11f372a488904d3624c403d18"
+      },
+      "spans": {
+        "bytes": 1474746,
+        "git_blob_sha1": "b095f4d4fb4bc7e7b15522435282b57517f6426b",
+        "inside": {
+          "bytes": 6937937,
+          "git_blob_sha1": "0a6d0f30ce593abd38c001b0f055707ed0a2f473",
+          "sha256": "e0e66b1077dbbd5897331872a55a9fd80ce168c0921d54834bb5c35232a2b0bd"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "4d4fd5dc2c0149cc5a0606654ef8aa55d896fcb7fa81d9c763e945f0088a37ae"
+      }
+    },
+    "LIRAE-USC-T20-P02": {
+      "entities": {
+        "bytes": 97802,
+        "git_blob_sha1": "316fa281633c8094676c54a6b364b4248659fe27",
+        "inside": {
+          "bytes": 349718,
+          "git_blob_sha1": "5b6551efd2c5a4e16224d0bde05e19b72401a4bd",
+          "sha256": "71c93503b086031f553aedc7c20ac4bc956d58d3a6e9ca5ef74e6b8b007051f3"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "f03de4ba53c4e8f0b8be85fa834ac761ad59f534d7a61ad7aa710672bfa1303f"
+      },
+      "sections": {
+        "bytes": 956231,
+        "git_blob_sha1": "6d2a3e27069ef7412ef2718a3cc9367217f7c861",
+        "inside": {
+          "bytes": 4484732,
+          "git_blob_sha1": "8806025e6074d386229755ac085a9af412a136e2",
+          "sha256": "bcfaee15275b07e2815dbf21b4df89d60236166dd20d390e087d52d593af9daf"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "9eb5417b237ad09313e4b3f2ab51c35c51a79144022b49ae15971f979120f3b9"
+      },
+      "spans": {
+        "bytes": 957855,
+        "git_blob_sha1": "ec56392c75c06995cc4efa44f68c4904b910d641",
+        "inside": {
+          "bytes": 4482793,
+          "git_blob_sha1": "8ad677020ba0c8f89ae3c147e270a63d15a5b64b",
+          "sha256": "caf24ce158971ebb1ec5761e3f578c32905d74188cf4397f40ef52b1069ac404"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "b04dfc02b933909d66b3ae66723f3c35b6518c495297fd0bb519a15ce63d911c"
+      }
+    },
+    "LIRAE-USC-T20-P03": {
+      "entities": {
+        "bytes": 3287,
+        "git_blob_sha1": "a8483998b6156bcb4846714dfb40ef42426d87a2",
+        "inside": {
+          "bytes": 10836,
+          "git_blob_sha1": "1e125cc0011c596b7f87ace614a5ad6a255a44dd",
+          "sha256": "6ec7120795b5a69e40abe16b4e2e3fdb7c3b6d652d5c49ff2ad633a275464606"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p03/entities.zip",
+        "rows": 31,
+        "sha256": "94ea44926b2a40edcaef75e86af4e54d6cbe8b4d1b217b5d6a4e37ee503bcbe0"
+      },
+      "sections": {
+        "bytes": 27291,
+        "git_blob_sha1": "89c9f3c02989ffc3e08e2b4efdc43b4092733b5a",
+        "inside": {
+          "bytes": 113273,
+          "git_blob_sha1": "83e79d70167cda8015a95c5ec3412a3358c1fd29",
+          "sha256": "dfd09c4330d2499bd9e7dd5157908e4f186576344069eab462521b53e0cda168"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p03/sections.zip",
+        "rows": 31,
+        "sha256": "1bf3827b4875e3c0c78cdbff8236114e835ddb361804246f717fbbfe5a6602e2"
+      },
+      "spans": {
+        "bytes": 27336,
+        "git_blob_sha1": "cd7d4b8736a035aaed53f5451d01f050bd2b4281",
+        "inside": {
+          "bytes": 113213,
+          "git_blob_sha1": "7bd57ec5fb8216cc21725ec54e1d215fc66b09c7",
+          "sha256": "f7f42b9ff3bafcaa802d6d66b562d16870b136eeddc1e57b0d4bb15d57f4a0c1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t20-p03/spans.zip",
+        "rows": 31,
+        "sha256": "b1619a1ea06a3c7d1e3615f567e28664ca1093f5c5230003b031a7c301b605e8"
+      }
+    },
+    "LIRAE-USC-T21": {
+      "entities": {
+        "bytes": 74005,
+        "git_blob_sha1": "39ad22d2441dc7e051302d7dd933d32c8af0aa5c",
+        "inside": {
+          "bytes": 264598,
+          "git_blob_sha1": "8cfa0425625ea457e6e263948c78b9a0382718cd",
+          "sha256": "0c339219639f6732c60a0c6b46f07638c290ad72e84e8d53e48b0b164da06fbe"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t21/entities.zip",
+        "rows": 756,
+        "sha256": "7d1e5ff75d841f1872dfd0626049687c4c5c725f0abaed283d3b5a1783fc9b6c"
+      },
+      "sections": {
+        "bytes": 1468617,
+        "git_blob_sha1": "c5f27ac70db8e22708d8ebb9283bca7de724bbe6",
+        "inside": {
+          "bytes": 6584439,
+          "git_blob_sha1": "676863984cf4f46e152d240d77512b2945a91c34",
+          "sha256": "5489aca01c711b5ee158938e0be9fb49532a7d5dcb247fc94032f883915903b9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t21/sections.zip",
+        "rows": 756,
+        "sha256": "134c60cda6348fa3dee5de4d501c97196d4ca8c9eb9470faa59977d20122db87"
+      },
+      "spans": {
+        "bytes": 1469904,
+        "git_blob_sha1": "f017518d7f784908a87ce0cd14fe7d28328de32f",
+        "inside": {
+          "bytes": 6582992,
+          "git_blob_sha1": "ce4da447c345f074ee3a486d1ab951410b940499",
+          "sha256": "d2851565b44e6d8972f15905ca7b393de2d2107f1c2a54969d42885dfeef60d3"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t21/spans.zip",
+        "rows": 756,
+        "sha256": "e9edac8e0a272bc871b58845c38bb584333cba8017ccccf3ddbfa129fa849853"
+      }
+    },
+    "LIRAE-USC-T22-P01": {
+      "entities": {
+        "bytes": 97718,
+        "git_blob_sha1": "d32f53a4fce9de7a6608ed3a6341e53da417e0fc",
+        "inside": {
+          "bytes": 351108,
+          "git_blob_sha1": "3def0c7e64e0a864d75ecf040751223a4d5c50df",
+          "sha256": "d3d870fd7b1a87d7ac59792069645c2fd6256e1ee27816b62a7cccb2da985d54"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "42a1b5b7bc196764c6537b0d52d37bb6e8ceb61cdf9b4fbb5f82a5128e51e0d2"
+      },
+      "sections": {
+        "bytes": 1224079,
+        "git_blob_sha1": "fc6304fed5d624e755ce4dccaa94263a95234cf6",
+        "inside": {
+          "bytes": 5334374,
+          "git_blob_sha1": "0cc2865c914a10acd88635fbae8f9c0e60602ec2",
+          "sha256": "59f9fc5e4584018dc2b63b034ef8eb0aef04821265d0e95a2962cbde598b0328"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "f717d41a46974798ec8806b9c91c9544b3689d8f1711cd7be12e2450b2d24555"
+      },
+      "spans": {
+        "bytes": 1225339,
+        "git_blob_sha1": "3a97810796196a612e4a970cf8c9c719adafd17e",
+        "inside": {
+          "bytes": 5331719,
+          "git_blob_sha1": "2cbd8feb388832d8e4c8a9c52d2d287057a1fc35",
+          "sha256": "b7ccbe1cad76bb20fff868d69ce816db104fad45316127b036ee188cdca01a5b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "b0cc5523b1ce88987742d94932c5dba32d138d73eb922a7c7425954d9b1edcb5"
+      }
+    },
+    "LIRAE-USC-T22-P02": {
+      "entities": {
+        "bytes": 97383,
+        "git_blob_sha1": "342eb68e9d78ef60a63bf6a01f9b4e088cae1c34",
+        "inside": {
+          "bytes": 351586,
+          "git_blob_sha1": "7b50ed1b0fb9149ed8e9f336958b117fa79b2349",
+          "sha256": "40c23606beb061e55d7d755d15930203e6fc04c430da2eff943b3f391d8f8fa7"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "502d5172e1fcb68e9a6bd059a703e26c6af66abc06fd14e520106e06c778e25c"
+      },
+      "sections": {
+        "bytes": 967255,
+        "git_blob_sha1": "144471d6fb4fe0de5d3a77cf4fbef2056dff7e21",
+        "inside": {
+          "bytes": 4243460,
+          "git_blob_sha1": "b1ca9d27cf0ed554e1a61f73b9f8e24ad3e758bb",
+          "sha256": "330ac8852689fb517a5d401c24f68abfb51b6c716f81a5f9fae0b8291f39fb23"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "99b652c8c6544b3dfd23341967c70be691e89ba8a030c4c57b8bccee7a381644"
+      },
+      "spans": {
+        "bytes": 968618,
+        "git_blob_sha1": "3a8da1e1a8be68c1704b4ae4076237164a720f9c",
+        "inside": {
+          "bytes": 4240548,
+          "git_blob_sha1": "181670e5559e140aa42b92a5ed2b19a2dc72fb0a",
+          "sha256": "37ae970705cf669291e59f3b164a3b9e34a4b42164aee8ff8c0b37dc5a1eda00"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "ef02c4b412440201480ab022e83c81503c2e1cdedd7a1999493684c0e0f6e106"
+      }
+    },
+    "LIRAE-USC-T22-P03": {
+      "entities": {
+        "bytes": 97627,
+        "git_blob_sha1": "affcb8eb5a28cf59d2c33ef7de22a52ef729d6d4",
+        "inside": {
+          "bytes": 350000,
+          "git_blob_sha1": "5c677a1dac08ad0288cc0c58cf0032e1f13f9c9b",
+          "sha256": "13c2fddfd2c762391038fdc9b5123c9bce6109cb1a2197bc8ed4e3f82f8b8f11"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p03/entities.zip",
+        "rows": 1000,
+        "sha256": "0cf596737fc150838c3122887c9334d03d4a2d708b0ed6c776d0526adaa8c0fb"
+      },
+      "sections": {
+        "bytes": 1032178,
+        "git_blob_sha1": "a48ba9eff980bc0a5e24c72743c17cd46bb6b9d1",
+        "inside": {
+          "bytes": 4498334,
+          "git_blob_sha1": "2d12a12f0f13f6f4217ff482cb7cf5ed8d88470d",
+          "sha256": "c3c13c0694f19c1831c5d781f88030b3790a45903a41c19257abfb2f64287d11"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p03/sections.zip",
+        "rows": 1000,
+        "sha256": "4b0522830f6378c1bc4d5c0bee6b4a5651ec9e94c6e319a951921cd0af96e661"
+      },
+      "spans": {
+        "bytes": 1033626,
+        "git_blob_sha1": "335b2be1f25b3d65812015132b0c039a5cb6835d",
+        "inside": {
+          "bytes": 4496270,
+          "git_blob_sha1": "ab72e038a6d2467ae41d3fd268864608b64b08c6",
+          "sha256": "7e72211412324e27c47a875ece85ca72ddc1ad33ba10cc96de427007f997fefc"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p03/spans.zip",
+        "rows": 1000,
+        "sha256": "e729d4c04ed2ec7b09ab7faf92bad85ec7470b4959214fb831e2ad3bf57eb0d2"
+      }
+    },
+    "LIRAE-USC-T22-P04": {
+      "entities": {
+        "bytes": 44346,
+        "git_blob_sha1": "65d03e2d11f1a7ac076418c9887b8d17415e2544",
+        "inside": {
+          "bytes": 158120,
+          "git_blob_sha1": "f4bf8f8bc0678832623ae4bc3eb352f565f1fe4e",
+          "sha256": "1e87ac4b57e57dfa6c409fe21fd9bf1894d3c98830167ff5924f135de04cf327"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p04/entities.zip",
+        "rows": 452,
+        "sha256": "1975215e95842ecb7c40ca5da2a8984cdab42809bec660ccb0cc9056715489a2"
+      },
+      "sections": {
+        "bytes": 474115,
+        "git_blob_sha1": "3aea0add4de2affad847759f973392c0c005af6a",
+        "inside": {
+          "bytes": 2094104,
+          "git_blob_sha1": "c10573e59c663cb15bad968784c28fe87c5e77b9",
+          "sha256": "d8f2b629fe329b9506c2663fe7c9bc1256ab2ea816220c1a3ef5422bb8e11072"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p04/sections.zip",
+        "rows": 452,
+        "sha256": "b2d221011eca1174b3654fba1486f191ea03f930515ad133e684e002f07103b3"
+      },
+      "spans": {
+        "bytes": 474809,
+        "git_blob_sha1": "78ddbc814310673a471c8c2eb9af7cb70fd2c95e",
+        "inside": {
+          "bytes": 2093215,
+          "git_blob_sha1": "095c918b23dbd690a0b9ecb3b6ca98a41f1d5d71",
+          "sha256": "c1469dd4fd47dd8133a9813c5db7f0669d106eb8e79e28989ce11c119fd92e4a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t22-p04/spans.zip",
+        "rows": 452,
+        "sha256": "ced0373d9e1858089ca645c6f0810335d8ceeab492375c2999fb1bfdc15a0962"
+      }
+    },
+    "LIRAE-USC-T23": {
+      "entities": {
+        "bytes": 16953,
+        "git_blob_sha1": "b971c62445ccd61c4ca640763ae728036e1d7a5d",
+        "inside": {
+          "bytes": 59858,
+          "git_blob_sha1": "5a36a3428d9056f70d20909972b9a19fdf9c7d4e",
+          "sha256": "649170f154a828cba807f84141deb61457899280ad84fc77ab9e4be6f3722f9b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t23/entities.zip",
+        "rows": 172,
+        "sha256": "06055e6832e7b7c98f4c4d6297479f45add1e4ff3b2ab2806314a3a06874d882"
+      },
+      "sections": {
+        "bytes": 736808,
+        "git_blob_sha1": "a7fa151b04b41f3d2e96741b62d21589c4b6022b",
+        "inside": {
+          "bytes": 3228479,
+          "git_blob_sha1": "ee8f08185af104a0c009c62d8586664758a44e8e",
+          "sha256": "b5a31b1af7397bc0f58ae63cdbfc3d10b099b47961cf6e2024427504dc79aafd"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t23/sections.zip",
+        "rows": 172,
+        "sha256": "477117ddc808bfa2913a6bc3308d8e9b7ff88b6e434cdc3fce53e2d6f2533b36"
+      },
+      "spans": {
+        "bytes": 737034,
+        "git_blob_sha1": "59b2b49e493403480e5e66515436a1a646fef100",
+        "inside": {
+          "bytes": 3228369,
+          "git_blob_sha1": "3da300c5f8b037c62e7e1c5970f95a6d040154d4",
+          "sha256": "e169fb7a7393779f23f92ddb570ee68359d00189569e1cb5b3decf5b2a2a0915"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t23/spans.zip",
+        "rows": 172,
+        "sha256": "a18b491530da179b8c10b252d6e097022aa580e7aa7b05972d0fb320fb470d35"
+      }
+    },
+    "LIRAE-USC-T24": {
+      "entities": {
+        "bytes": 16063,
+        "git_blob_sha1": "ba10d2dbbcb5f00a70f45b1666563e6e7f36cbfa",
+        "inside": {
+          "bytes": 56322,
+          "git_blob_sha1": "18b040b5aa6649bb213040ec689d1c4e4bac0ebd",
+          "sha256": "db9710ee3d9891aefde07059e2de91148d716d2883c406363c2c1c17e4e873d1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t24/entities.zip",
+        "rows": 162,
+        "sha256": "75ea40b582824c1c81dfcec96a337e3b8750b3b1bcf9c631ca1a3d4298f5dec8"
+      },
+      "sections": {
+        "bytes": 83663,
+        "git_blob_sha1": "7eba739cbe941837195dc1776f9a0fa152888d5c",
+        "inside": {
+          "bytes": 385287,
+          "git_blob_sha1": "e256bda7983dc2c47a184098054b6bb39c6bc7d2",
+          "sha256": "59157e556e328b47356af4a4063e93b9a851437bef2bbcd895e3138ed40712a1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t24/sections.zip",
+        "rows": 162,
+        "sha256": "8de26ecf7af129ee1de6f2494fe15a55075abfa52ea19ec380d73ef9ee0ca1ef"
+      },
+      "spans": {
+        "bytes": 83747,
+        "git_blob_sha1": "5be2979d60e72a363bf659ad99b96fbe51480201",
+        "inside": {
+          "bytes": 385077,
+          "git_blob_sha1": "3137d6e008a242e0a954f521b5d3fe6c8b460c2c",
+          "sha256": "cfc34f379799f17572a27c6fc0371682557bd8afc136cbd54a7bd51932dfe883"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t24/spans.zip",
+        "rows": 162,
+        "sha256": "e04b9d132cd05ace65f1730b77b374d70398315cdc048ea3613b7fff17873db6"
+      }
+    },
+    "LIRAE-USC-T25-P01": {
+      "entities": {
+        "bytes": 97609,
+        "git_blob_sha1": "f550dcd45689778d7aecc7effd853010a4cd6339",
+        "inside": {
+          "bytes": 350848,
+          "git_blob_sha1": "d92eb6c62d35eaf218be0fe2372a209f50992457",
+          "sha256": "8094142e0e6fcd524a3bf1711e087447badfdb132e815e5169bd7cb7c9519aba"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "d289d1b409fb5d1432eca87d15bb9739fc59b5d48ec327beed991d21031e1532"
+      },
+      "sections": {
+        "bytes": 540388,
+        "git_blob_sha1": "aad1131633379c22c31191b446804417532d2d01",
+        "inside": {
+          "bytes": 2515646,
+          "git_blob_sha1": "6097cba7b8e508ad77435921439241a76740bbb6",
+          "sha256": "0a7d10f0ef16e41ce0fbca4e6f83935cd256317ad711211505671d212ab7067b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "ed7ee69f443903d805a3aa49339667566ca99295e52b0eee28c53aca8dd77c9e"
+      },
+      "spans": {
+        "bytes": 541469,
+        "git_blob_sha1": "c03ac687a150a05814dd795fef8db693dd7f7e60",
+        "inside": {
+          "bytes": 2512697,
+          "git_blob_sha1": "20fc2eb77938f319cde3381680210757622f5de4",
+          "sha256": "545c122f73cbe1e07ecb0d35a1e863bd70067b4312cfbf8c56525928a1cee64e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "6d7d3b19b994134facdf06b5d7e8c56baf41fe30eddb8264e5a988f69b2db696"
+      }
+    },
+    "LIRAE-USC-T25-P02": {
+      "entities": {
+        "bytes": 97721,
+        "git_blob_sha1": "e7c068df471dc1de5724c2f24de1487de9f31d21",
+        "inside": {
+          "bytes": 349722,
+          "git_blob_sha1": "d4b5b9cbd74431f2d37db9d93edb0758b12403b3",
+          "sha256": "6dae7c0021ef60fce4e96b5e17efe2f8e6a2a99501a91f1f85e6692507971937"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "5f70c9187c0908e18da785ef70e99cab37eaeb916b1912a63132cec8d6536649"
+      },
+      "sections": {
+        "bytes": 651465,
+        "git_blob_sha1": "38817e55522ba4c3991ab2aa31179867dd075c86",
+        "inside": {
+          "bytes": 2848186,
+          "git_blob_sha1": "ef54b4487c1832a308783ebf3a776ab12186dcd6",
+          "sha256": "706b4bdf271a68d9aa2472fdde1b180084dba65ee79387d9e055dd9d052577b5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "087dc25623073da3f6bcfc07ea56ec48538d2b3efafb57b9d97124ab15f41eb2"
+      },
+      "spans": {
+        "bytes": 652272,
+        "git_blob_sha1": "c33472ce0f8664a757cc61a2d4c314a2f30ea395",
+        "inside": {
+          "bytes": 2845895,
+          "git_blob_sha1": "166a79ebfa6aec70fc7be2dc23cbebec8032f7e5",
+          "sha256": "38bf4e2406687ed29263df762277c8cfdd970de69043319ae979e7b5a96180f2"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "0fcf6f20658b97e01d7db3a817428d9732a2750fc9aebd3c682c4fc380cac551"
+      }
+    },
+    "LIRAE-USC-T25-P03": {
+      "entities": {
+        "bytes": 38864,
+        "git_blob_sha1": "4bc2a85d4232454cfe1a39ff777d9676be970646",
+        "inside": {
+          "bytes": 138166,
+          "git_blob_sha1": "a5eda7855feef964c3ac9c0c1f780f9a222971fa",
+          "sha256": "937f743587faded8c118172d14a62b9b0bb9786a0486de8de2ea57c26873f703"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p03/entities.zip",
+        "rows": 396,
+        "sha256": "2ef367ee4af11be100848cccfcff4afaf055499ff0da0744485d08c0174f0113"
+      },
+      "sections": {
+        "bytes": 73997,
+        "git_blob_sha1": "b25a5f5abb503d05016680dec53f816e49ca4205",
+        "inside": {
+          "bytes": 398309,
+          "git_blob_sha1": "41d246090eb0fe8b226b05d17c7d8bb4d1ba8fe7",
+          "sha256": "856688960a75d26738a517ea0f1abafdf8e2fb1b76ff6eeff56e9ed0687adb06"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p03/sections.zip",
+        "rows": 396,
+        "sha256": "c5fdf077453702202a0edc75dabd4bdb9671619548cd351820c212eb147a9037"
+      },
+      "spans": {
+        "bytes": 74176,
+        "git_blob_sha1": "671e163a7081a1576479056e7c103bfcd6481a41",
+        "inside": {
+          "bytes": 397369,
+          "git_blob_sha1": "01dc411ca3f24dfca66cf8fe3cf1d4595c990cbb",
+          "sha256": "d7923b21953c8ed4e30eee831386145e39d359f38d5731ecd0fe48104ec855b9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t25-p03/spans.zip",
+        "rows": 396,
+        "sha256": "e14350890ddecf1edde560584b652e4f579df16e72deb73012558801b90cc444"
+      }
+    },
+    "LIRAE-USC-T26-P01": {
+      "entities": {
+        "bytes": 97810,
+        "git_blob_sha1": "3ac13527c3fa702190c5956fe9ca6c2e571b54bc",
+        "inside": {
+          "bytes": 349284,
+          "git_blob_sha1": "82c078185263693d4e6e14c7e357944376837e4d",
+          "sha256": "1e3d88c3a625c3d06e4474b182782e36ac1bd2d1812a2b4acee9de5a8d8c33a9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "97f361c57ddba49e2daf7fa0d95f64a9dece0b357ae0b2b8b955200208b175d7"
+      },
+      "sections": {
+        "bytes": 3314794,
+        "git_blob_sha1": "7e7e71e667fecd58384a927d16dbd56d81c0b120",
+        "inside": {
+          "bytes": 15972528,
+          "git_blob_sha1": "71067844863e289750caa893bca58d12e20c0e45",
+          "sha256": "c5ec61945b8271c95f32c41b774c00111bbaba312b7daedcabe08ae5de35f302"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "375bc5aebf91c0336a79737a2290855b95ac3321070cbaedafcd2bf514ca18ee"
+      },
+      "spans": {
+        "bytes": 3316298,
+        "git_blob_sha1": "50fa9b31140536b9a80de300bebdb0cc44479d83",
+        "inside": {
+          "bytes": 15971192,
+          "git_blob_sha1": "635971d09ad6944d313705aff32b8f25d2da0b23",
+          "sha256": "0afe72fb60c151936341847d10a8005a511970f8d7b20b03210f0d77377c8a97"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "d7e2b06bffd1a360bf873f79aee1f231a9ffdc805ca4ad3f3139f3d8f3c848e7"
+      }
+    },
+    "LIRAE-USC-T26-P02": {
+      "entities": {
+        "bytes": 97545,
+        "git_blob_sha1": "9f50112bd553fb573eab0446ecf43f5642edbc5b",
+        "inside": {
+          "bytes": 349654,
+          "git_blob_sha1": "fff759a5339903cd815a518ac8fcc8570364c898",
+          "sha256": "5e66d31bd907a97b3d2da655d8150469d9ba0147df0e6cd3cd6639d11dbb2980"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "ebd9d21dd9897c8ab92617130abe2cf660042e3d87f2c1b98a650e6ffc095f2a"
+      },
+      "sections": {
+        "bytes": 1847260,
+        "git_blob_sha1": "d5f030b412179b0ac352cebf9c9431ef755632e8",
+        "inside": {
+          "bytes": 8896542,
+          "git_blob_sha1": "49efa056aebd32b549568eee26ed8c3ac9bdc16f",
+          "sha256": "b746c2d44e48aa0bf94bd7ba02fa64bfc01644121fbf9e0edee793925090fb6a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "3d93e38eff722bcc7b4e4e75c3ec76262342da4e178a3dbcef91707a37b31aa7"
+      },
+      "spans": {
+        "bytes": 1848888,
+        "git_blob_sha1": "92e0a7766575d71f7c7640ba16c4bd35e45b337c",
+        "inside": {
+          "bytes": 8894862,
+          "git_blob_sha1": "70135595a318b67492e1be1a0016ba1f539bfd3f",
+          "sha256": "a721245126c2c8f64f35096742ba8b1eff63d0302fbd9f3da804b29b61394a8a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "5f34d1a913630ff290705ad6b221a6ac59c56092b84cec6653160006637d8fe4"
+      }
+    },
+    "LIRAE-USC-T26-P03": {
+      "entities": {
+        "bytes": 14117,
+        "git_blob_sha1": "5408c86ffd7b816c564b352fa3b4193985371d80",
+        "inside": {
+          "bytes": 49566,
+          "git_blob_sha1": "ff154864aed127c08ffb552ccc67f8ae37d4699e",
+          "sha256": "bd5fbd00519a68af0268fbd73a393cde916c8412ef1a484157aba14fad379db0"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p03/entities.zip",
+        "rows": 142,
+        "sha256": "79b75034a1572b0e0c339de3afc06a22fe296710377577db763363a95c6363be"
+      },
+      "sections": {
+        "bytes": 354620,
+        "git_blob_sha1": "dd8482f71643869da4241c55870c63c9887c5a2c",
+        "inside": {
+          "bytes": 1772677,
+          "git_blob_sha1": "1f8133ef592db1e66cf1af62df3aea7bd57bc845",
+          "sha256": "71d89c297be1720db62dc26015ea657ed135e52dd42737a0f1b00070b8bd99a3"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p03/sections.zip",
+        "rows": 142,
+        "sha256": "bc74922db6e7d0afd0f7ec8738eeb6f730ca1bb1d4b1874926d3b74cb3736078"
+      },
+      "spans": {
+        "bytes": 354824,
+        "git_blob_sha1": "70f97575de5038e6128a86a4719ce37e330e4a6b",
+        "inside": {
+          "bytes": 1772497,
+          "git_blob_sha1": "ad2051d97871e5427326d5b3abe83e4fc0547827",
+          "sha256": "e6f03a6f5729c9d32011df40a78fb8624fda1ee3bfc1a06dc2ae4d6a30226a86"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t26-p03/spans.zip",
+        "rows": 142,
+        "sha256": "07f8a53f94dc377968ad6731acebf2376d84562fe42f703cdd1e414d691f6f74"
+      }
+    },
+    "LIRAE-USC-T27": {
+      "entities": {
+        "bytes": 4642,
+        "git_blob_sha1": "e0a9015ff8e05acb4b3457711b46a473ff69fb5e",
+        "inside": {
+          "bytes": 15650,
+          "git_blob_sha1": "956bcf959112681d6525a235db3bf4389e1d6f78",
+          "sha256": "df90fabd2e3aceb58e9c7835ce81a64ea0a346cdd8120619afa65544b004d7bc"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t27/entities.zip",
+        "rows": 45,
+        "sha256": "d5ffd5c9b8ff64b3151c4867fb2328d4d8d859e551134d0d2db8a8a8c1394265"
+      },
+      "sections": {
+        "bytes": 34414,
+        "git_blob_sha1": "5ea5b9e9d0b79b6c1d59f2d7c22ffcaefc88960d",
+        "inside": {
+          "bytes": 144593,
+          "git_blob_sha1": "b3a9a409fd4c075d8b4bcbb3f218b0f945d304b4",
+          "sha256": "a1c77687b927cbecea3dd41f8f98457341120593f1d0364143ceb3b6fd121031"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t27/sections.zip",
+        "rows": 45,
+        "sha256": "532ac259b7afb62329ac8339037c3a5fc2cc70d6d43cd9ee03d40641808026d3"
+      },
+      "spans": {
+        "bytes": 34480,
+        "git_blob_sha1": "acdc0eafea232888be4f0670a9088a1aad7da3ae",
+        "inside": {
+          "bytes": 144541,
+          "git_blob_sha1": "be8719540baf92441c191581029274a415f3defd",
+          "sha256": "0fcbae0d799ba7fc2265613749d69b607f860ac154b27077f269ffb6284bcf14"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t27/spans.zip",
+        "rows": 45,
+        "sha256": "157c4156d552b98fe274f88a8feca93a977d92440ba2a383aeb797b0b7e7345f"
+      }
+    },
+    "LIRAE-USC-T28": {
+      "entities": {
+        "bytes": 78996,
+        "git_blob_sha1": "8c5120afe55c0e81bda60fadd33063c2a8df6b67",
+        "inside": {
+          "bytes": 282080,
+          "git_blob_sha1": "c6a69d335ddf5fb9d76e59ae7d13313a93396c43",
+          "sha256": "eaf360b1aa221c43441688bab23782cd13dd024905bd98194b494726a45e6463"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t28/entities.zip",
+        "rows": 808,
+        "sha256": "01c0586d619d1d2b951948b32c0779aef2e679f3ab7dd74e3b1dcb0f0a9efde8"
+      },
+      "sections": {
+        "bytes": 1026799,
+        "git_blob_sha1": "5974261f80480177fcfa26c90b6010c351e9c25a",
+        "inside": {
+          "bytes": 4463707,
+          "git_blob_sha1": "fd840c0e5204a9bbb18343fd961db35ec18844d9",
+          "sha256": "f441d610f9e9516e64f2eabe3767c13a3cefb2673b631f2529a8898fc7473ba5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t28/sections.zip",
+        "rows": 808,
+        "sha256": "60df90db45ba0e671f412c02cdd3ad68573e4ec710371e0ae0727242942aed47"
+      },
+      "spans": {
+        "bytes": 1027982,
+        "git_blob_sha1": "73b5aea8c12e7107f7aadc84a1dc85b2dfb747c0",
+        "inside": {
+          "bytes": 4462441,
+          "git_blob_sha1": "ff9442b4a68da55c57039dcbe24db07ba3027496",
+          "sha256": "ef027a7626dffb92ba5a1130ecb836c069e6c123076c1db97082e4ce9e518a4c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t28/spans.zip",
+        "rows": 808,
+        "sha256": "71d83fda6d02d303a5a080f40a260a43d40243046990c14efb044599bf729e06"
+      }
+    },
+    "LIRAE-USC-T29": {
+      "entities": {
+        "bytes": 82314,
+        "git_blob_sha1": "5c89aee1e50f70b7b596fd9e5c6845a25bb00d46",
+        "inside": {
+          "bytes": 294134,
+          "git_blob_sha1": "978a94c775193faf5ad0356fd6612cace10ad5c1",
+          "sha256": "98805089a809d68d5a7c00f9df9835776ac36bc547ea0a509f0005a8f1c14d3e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t29/entities.zip",
+        "rows": 842,
+        "sha256": "6af820bbb9dfd2ca3532c23c01cef67478c0932df8e19e5c0ffa73a7378e8b24"
+      },
+      "sections": {
+        "bytes": 1346513,
+        "git_blob_sha1": "602bf6f15c83bd5424a9f5b072b1df431c624b04",
+        "inside": {
+          "bytes": 6149590,
+          "git_blob_sha1": "476b7f47e3c156fb810a215d6b014b71e87a44c2",
+          "sha256": "d05e4adb62de5fce6306e59a8eda46619f04daa6e735361d00ac2210aa63daca"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t29/sections.zip",
+        "rows": 842,
+        "sha256": "a6301b8db34ac9fe044edb6b71c54fa611bb93de11e71b502ee74c1a2928d897"
+      },
+      "spans": {
+        "bytes": 1347769,
+        "git_blob_sha1": "218bc3b3c71e2c006a65352e2d6a2e61e75f0424",
+        "inside": {
+          "bytes": 6148220,
+          "git_blob_sha1": "29d421a15a1f151d46258d46d61201aa4ab32ee6",
+          "sha256": "62896f30d74746f57dde4d50dbae1db87583558d4b86d3f7b1d8e90b2305557d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t29/spans.zip",
+        "rows": 842,
+        "sha256": "a658c1010a75478b2fafd09adf4473bf0700ce090421f667affd1cfa4033f33e"
+      }
+    },
+    "LIRAE-USC-T30": {
+      "entities": {
+        "bytes": 61268,
+        "git_blob_sha1": "8338d0b81de43aafa69d1f48268433d3f1415027",
+        "inside": {
+          "bytes": 218280,
+          "git_blob_sha1": "ff3b56cd70320e9fcdfe073523ed22388d432fdb",
+          "sha256": "5c9079755a3c3fd2fc62f8218b25690b304b48bdd97d4ca789674b398712d59e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t30/entities.zip",
+        "rows": 626,
+        "sha256": "786e49f665a4004f12d0686d22fd03f16e451ce9f243cf0ffbbfba9fb8ce3008"
+      },
+      "sections": {
+        "bytes": 628133,
+        "git_blob_sha1": "d97fa88a16b559e127347119d2bc0cd64b315d33",
+        "inside": {
+          "bytes": 2663286,
+          "git_blob_sha1": "a41d4772baa77ee0399c8380d3761c1807b2bf11",
+          "sha256": "bd3f52ece03ebdefd658a75dc910f1e75169d1995c8bc758e687e2ef64efada9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t30/sections.zip",
+        "rows": 626,
+        "sha256": "70952d8c9a43fc81a13082e91211c4e611c290cb355e67b125238dfd6864f282"
+      },
+      "spans": {
+        "bytes": 629038,
+        "git_blob_sha1": "71a4258675b8f8e2b14f087a9e9e6c3661e7110d",
+        "inside": {
+          "bytes": 2662365,
+          "git_blob_sha1": "10ea8aba7fb159d0de7ceb969da1fa63a9dfa265",
+          "sha256": "b0e85cc1ea9aaacdcebc701fd8332c27857f0201974b309819491767eff312ec"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t30/spans.zip",
+        "rows": 626,
+        "sha256": "e742163478661a3ed6236ffeb4b06c5eb49bd678ccc33295c160b60dad0a1af8"
+      }
+    },
+    "LIRAE-USC-T31": {
+      "entities": {
+        "bytes": 48794,
+        "git_blob_sha1": "61873b60a9024409e77e304c111678ea3793804a",
+        "inside": {
+          "bytes": 174146,
+          "git_blob_sha1": "8f1a698972a6c471787bcdcc6d3a28296303bfe1",
+          "sha256": "9374d9b3db4a2ccb791b005ec66dc5117080ac7757db2e0afcc104a39638eb00"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t31/entities.zip",
+        "rows": 498,
+        "sha256": "980f5fb4e74fad29c388a6db64499aef54bb241499654e60767d7ed9a58bac0f"
+      },
+      "sections": {
+        "bytes": 904795,
+        "git_blob_sha1": "a4b22415ee1008f6b69b838d92dccfcad4b2bc75",
+        "inside": {
+          "bytes": 3927859,
+          "git_blob_sha1": "06cbf099bf54f45fc7ea35d75cbdf4cd5b04f5b9",
+          "sha256": "0e6ecec0f48284951578d74c97a87c8dd81702f5d7a3d54b4d8d681fc26a5f98"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t31/sections.zip",
+        "rows": 498,
+        "sha256": "529907c553b9a9df6c9983ed7ec5cb30adcf71d90d9b795b6113d79ffde1f686"
+      },
+      "spans": {
+        "bytes": 905601,
+        "git_blob_sha1": "d5ab76fbe4d8ca2a90cfb254ae71ee8c547779d5",
+        "inside": {
+          "bytes": 3926998,
+          "git_blob_sha1": "b0bdb2a3f91c62da6eb145e9a2aa61997051ff3a",
+          "sha256": "ea0a98ae189a1cf566b5c6f8a393ba1937719968692385fb0c3ae03fb2797b24"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t31/spans.zip",
+        "rows": 498,
+        "sha256": "e948e7ca572c434fbadb7dc52ba3db4cd9c3a7983bfac91dffd663bf48c7f77f"
+      }
+    },
+    "LIRAE-USC-T32": {
+      "entities": {
+        "bytes": 7756,
+        "git_blob_sha1": "842ff014ebd87fdf0ab2d3eae280e9c1fa3da827",
+        "inside": {
+          "bytes": 26798,
+          "git_blob_sha1": "9c931ddfc2a0a9c74311e530e39261a665d5c906",
+          "sha256": "1bf417fefd28c609fc4c61dd187e97069b0f30ce068017ed14cfc9f1e9a4bae4"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t32/entities.zip",
+        "rows": 77,
+        "sha256": "da466dcddcf3b98f4daed00d0f1f3af5556b19a3ab034393b5c0e58ff171d600"
+      },
+      "sections": {
+        "bytes": 90537,
+        "git_blob_sha1": "cfdd58d34d86949302a28d6c313d420c5d5e1c73",
+        "inside": {
+          "bytes": 390333,
+          "git_blob_sha1": "7b19d3998d55c6df46759d9779b3821b3ec3b885",
+          "sha256": "6643351b32967e91e8c15fbcd06c2670ba1a092fe3e8140fdae8f972aaed135e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t32/sections.zip",
+        "rows": 77,
+        "sha256": "75f8a703850b57c281d109862a2134992d08705bfeb0d7ea3c190859e0656054"
+      },
+      "spans": {
+        "bytes": 90644,
+        "git_blob_sha1": "72744bc57cff8dae12517f9078a1bda92b986adf",
+        "inside": {
+          "bytes": 390255,
+          "git_blob_sha1": "8198e9f282562bfce7e99b153876258178f21bdb",
+          "sha256": "a1c2ea117ffe68a722db08e26932c8c0b8b8c747f1d574303367068bc943bed2"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t32/spans.zip",
+        "rows": 77,
+        "sha256": "5b8a305b02228a94c1c7bfad2b4556a2f344f275e88362bad81a2783bd25675d"
+      }
+    },
+    "LIRAE-USC-T33-P01": {
+      "entities": {
+        "bytes": 97558,
+        "git_blob_sha1": "fa314128ea7b9a01e9c044ec89c7e68d1d39a92f",
+        "inside": {
+          "bytes": 349862,
+          "git_blob_sha1": "7fe3d387171d7299e1f8e6a037ef09cb4fa2aae6",
+          "sha256": "9d736b9f032a7a9a385d7a5f70547786c5d3c9f2fa53993f7cc0beaa592042fc"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t33-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "d1d48f500a6037eb59c6a5d7977c87ed6efad323e23553f00e269629a8151bb8"
+      },
+      "sections": {
+        "bytes": 1200327,
+        "git_blob_sha1": "008d2a1776c8b9153d5c4ee65a20303dfb01a530",
+        "inside": {
+          "bytes": 5290478,
+          "git_blob_sha1": "dd3d98318517e798bd5a0a8f7f680553546dbf51",
+          "sha256": "dfc9d1b38dbe85a280524d70a701adb49ec7d0eda2c3f6d22e4ea5c2bd21451b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t33-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "6a0d07e37cf7c9bb54ed2500e5d1889402db0a419991c785ab17313e16fcab18"
+      },
+      "spans": {
+        "bytes": 1201676,
+        "git_blob_sha1": "1cf1c78bd67b6512c7f9b3f1b90c7fd26dcd35ff",
+        "inside": {
+          "bytes": 5288488,
+          "git_blob_sha1": "840c8b13f38bd6da18cef36e8a6a95d4fd088d17",
+          "sha256": "db6b6005b1bbabf4c244540d5189f1bc30efb8c13c96f0e937c477924599740c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t33-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "baf5cf5a0d8c8a2139fceb0531c997261acbb9b6fd916c2769cdd6bb81d52db8"
+      }
+    },
+    "LIRAE-USC-T33-P02": {
+      "entities": {
+        "bytes": 55198,
+        "git_blob_sha1": "fe1d430fee0887580db1d30e85efc46ebb375760",
+        "inside": {
+          "bytes": 197482,
+          "git_blob_sha1": "086d90537f075252767a162b402bd14d27206602",
+          "sha256": "9c42484f7c2ce696f29b91f97e0b7cd270cbd54622d65a9f3a532165b127d912"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t33-p02/entities.zip",
+        "rows": 565,
+        "sha256": "1df76c7b5987762517166ad265718b95375a5f17b10e4f84f90fa5aa982478bf"
+      },
+      "sections": {
+        "bytes": 376767,
+        "git_blob_sha1": "1c16e0bd3ef2825a32f1910f7f45c68bfdbb027b",
+        "inside": {
+          "bytes": 1696530,
+          "git_blob_sha1": "b1f9bd506a8565876c131e4f5e73b74abce5bfce",
+          "sha256": "997ef9ddd606c555b03f2274ded08e295ae50933876452f6b911d3f7ff3d8b27"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t33-p02/sections.zip",
+        "rows": 565,
+        "sha256": "9c18e4848a7f2c1d599a807567df93dfe9e2eb64b133043ca24a7e694e47911a"
+      },
+      "spans": {
+        "bytes": 377468,
+        "git_blob_sha1": "976e3293f159491d40fdd30dfafe9874e8a3b788",
+        "inside": {
+          "bytes": 1695381,
+          "git_blob_sha1": "6b52d93456abf4f47907b4e73ed86bada01427c1",
+          "sha256": "50133f8c218018cb46b014db0a19a552212801ec5a1e83a7d79a7aecd36eccc6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t33-p02/spans.zip",
+        "rows": 565,
+        "sha256": "a4e4f0b219a8b0c4aa5a6b2d9081b69ae9690e66e46963e1df3671c5c4f0f04d"
+      }
+    },
+    "LIRAE-USC-T34": {
+      "entities": {
+        "bytes": 77456,
+        "git_blob_sha1": "d29926dbe825176a45c6d3b8941fd5d3dcb72914",
+        "inside": {
+          "bytes": 279150,
+          "git_blob_sha1": "28c1f0e26c303858a74a110993875b46e13c9fe3",
+          "sha256": "e4b33071e27e6e0e2cd695d56d138df1cd09ed0c4952a346243f5360c88e5e7c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t34/entities.zip",
+        "rows": 793,
+        "sha256": "92cdf8b1a8be5460f9a11403fc4e85510e60480594bf6e1ddc6fbac827335e8c"
+      },
+      "sections": {
+        "bytes": 931659,
+        "git_blob_sha1": "3587af66f0ca31d8aaf2236cf2908d805695bc0c",
+        "inside": {
+          "bytes": 4285875,
+          "git_blob_sha1": "7b0cd6d4fe13e8ee07ed32c1210fd833f10f6b99",
+          "sha256": "ce199d0e1fca406c66688f13f5fd65473c49ac65c9a8ac2989f93d776e9c7bc9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t34/sections.zip",
+        "rows": 793,
+        "sha256": "5c5522546513251be19662c62290e0d8982dd7c0522e522340a313d9bab99738"
+      },
+      "spans": {
+        "bytes": 932791,
+        "git_blob_sha1": "ffa8abde3bd71bf5bc1f420a2cb43063b9ff52f2",
+        "inside": {
+          "bytes": 4283533,
+          "git_blob_sha1": "2778d4822bc4a531e510dc25c750641673ae0cc6",
+          "sha256": "12c5ad26a3596d5bb5b1d3ac45a6f2272fb92cfaf15e17cbf74b4d460c4b347b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t34/spans.zip",
+        "rows": 793,
+        "sha256": "a72f9a2b1defc60b1f53a622f39dbf49759e0536f54f585bc3b57b7222acc240"
+      }
+    },
+    "LIRAE-USC-T35": {
+      "entities": {
+        "bytes": 17374,
+        "git_blob_sha1": "3eca760e763f93812b6885d6da2d0fa034067743",
+        "inside": {
+          "bytes": 60830,
+          "git_blob_sha1": "e2eebdbbda58ceaf8fc2c374562d61aeaadf91fc",
+          "sha256": "bf454d674f3ca1705c781fb80625ef05b2ff3928f30ddb033e3349c1d37d62f4"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t35/entities.zip",
+        "rows": 175,
+        "sha256": "02fc3896be6a9ca3e4a689e45c71b1a74857c992ff50246135ae819f01fe4208"
+      },
+      "sections": {
+        "bytes": 209640,
+        "git_blob_sha1": "d1b9dc3617740dc6754aa94dd85d20e217bf040d",
+        "inside": {
+          "bytes": 1020066,
+          "git_blob_sha1": "1f5de4cbfb912c217910eea9d51c9f72246665d9",
+          "sha256": "2bf1bde47fb83f5cb33a151a2533af7c121239e021ebf3b2f68a9c3ef34385b2"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t35/sections.zip",
+        "rows": 175,
+        "sha256": "b99761edf3461565bacaefb05dff027488ad18cacc5eea86df61292562e042c0"
+      },
+      "spans": {
+        "bytes": 209946,
+        "git_blob_sha1": "9b11f143d8acfcbff7e59ca4ed4ff9add04b4015",
+        "inside": {
+          "bytes": 1019935,
+          "git_blob_sha1": "235d9b44461071b2ff15dc9a28364afe678c557e",
+          "sha256": "4a4ba802884719e5b5b9040fce03887fa82b21405549422b70161e3157150a4b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t35/spans.zip",
+        "rows": 175,
+        "sha256": "e8299e8d7d9dde432168dbe8d2e74c22e7cd917bb6d4cb43aca9224e3492b7e9"
+      }
+    },
+    "LIRAE-USC-T36-P01": {
+      "entities": {
+        "bytes": 97402,
+        "git_blob_sha1": "c4a2f82e9ad6f9cdf5fe72a2416632ced1c750f7",
+        "inside": {
+          "bytes": 353014,
+          "git_blob_sha1": "01fdf4e308ab974aad09a9e7a47856a8e188c0d6",
+          "sha256": "b0e3117a7f48efa0f53f9d9c7786686e8f4032ff80710ec7aad0d068d061031f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t36-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "f685fa4d23cbe305fed07b7489dca89ef9d6708741bd02b6239d361e30b8141e"
+      },
+      "sections": {
+        "bytes": 404723,
+        "git_blob_sha1": "865ca6cf3df37b6b47b4fe7f4829c924e6af2f43",
+        "inside": {
+          "bytes": 2099792,
+          "git_blob_sha1": "b15e974b7a0a8ba8cffdae6eb942ccf69faf6efd",
+          "sha256": "49cd73b2273fd5438f8d4891f85bd95ec6523c1c031721b3bfd09b54ec553046"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t36-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "927cd8852ddcea72ded3ed9310b668e0dd3c95a82a96c423c93a640fb14f1dda"
+      },
+      "spans": {
+        "bytes": 405630,
+        "git_blob_sha1": "bb8fcf23fdee193a54a4b600130d477e626a9b1d",
+        "inside": {
+          "bytes": 2096036,
+          "git_blob_sha1": "96e79afa53981df5b837cc343767da027c954bfb",
+          "sha256": "a57f47e38288b324b87c3d0432c56231fc46699a472131a9311c91f983db4c3d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t36-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "fa7d8a44768e2d8549585d50d8752518fafe8b03e26d35a2a2ce79cfdd08301c"
+      }
+    },
+    "LIRAE-USC-T36-P02": {
+      "entities": {
+        "bytes": 17140,
+        "git_blob_sha1": "b9495f6dfbe96a2978c0aba19a311399d20f9a32",
+        "inside": {
+          "bytes": 60826,
+          "git_blob_sha1": "a2da8c3e62ed6794fad7ddeb52ce4108d838c098",
+          "sha256": "6cb3bdbdfe1584255ed2496ce6536c2e89b81922c32a8da030b70ab2d2fa5372"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t36-p02/entities.zip",
+        "rows": 173,
+        "sha256": "f227603a654fe04f81da73ba9594d48fa10ef0145df8215c76747b6d94108ec4"
+      },
+      "sections": {
+        "bytes": 71970,
+        "git_blob_sha1": "a82405efb0bd10622d9866b14798494d5f3a222b",
+        "inside": {
+          "bytes": 359726,
+          "git_blob_sha1": "b58084ff66f667e839a5ba97252645f892e79e21",
+          "sha256": "a133cc12ccf641e382fab14c5a40d5cde725d2e9c37b375a8866a460cc2ecca6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t36-p02/sections.zip",
+        "rows": 173,
+        "sha256": "02efc2487bae81e893df7d6df6e3727181e0350aae880d7dbd17e1067d5a6b99"
+      },
+      "spans": {
+        "bytes": 72177,
+        "git_blob_sha1": "b4ba0cab9392a7f0c2d90a77e7050b75295fb0f9",
+        "inside": {
+          "bytes": 359204,
+          "git_blob_sha1": "ee4e37e768dbb6bd2e9233359afcaeb74d45d949",
+          "sha256": "f5bcfdb2bad0ab5ef0a43b1e29a26cf357bbd911ebccb363545bc2ed0d7789e3"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t36-p02/spans.zip",
+        "rows": 173,
+        "sha256": "e20435071bb1f9d00e6abcc5b9a25565667a4844c68f318aebd2f826b521fb0a"
+      }
+    },
+    "LIRAE-USC-T37": {
+      "entities": {
+        "bytes": 22935,
+        "git_blob_sha1": "f8eb75fd04edb7bfcfa61d9ca4e05e764ae04c1a",
+        "inside": {
+          "bytes": 81250,
+          "git_blob_sha1": "308b2f7559991a06a3ce6a7d87af130addb4591e",
+          "sha256": "31ec88a5b164031c0b22091056af3921c66d2a24b6b92e3e6918ce569d4d79d5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t37/entities.zip",
+        "rows": 233,
+        "sha256": "8d1592609c00900ac9365bd9a1b97d6188b61c02dfedffad4f1e0fb97f6db739"
+      },
+      "sections": {
+        "bytes": 337185,
+        "git_blob_sha1": "98051f970b7a19ed51dc3e11c869aae3572cde41",
+        "inside": {
+          "bytes": 1726374,
+          "git_blob_sha1": "d191ae12361479a629acc90860927ef815aec742",
+          "sha256": "ceb076bb27a404b79ba45c6b3b33ab89786e1911fa5353684a0440d90591b652"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t37/sections.zip",
+        "rows": 233,
+        "sha256": "2931429e55a13c88cfd751d1675c9f344d1289ea482427e2a5257729c098f6bd"
+      },
+      "spans": {
+        "bytes": 337463,
+        "git_blob_sha1": "45dd039469c435f5b121b6d9c418d1b85cb8a905",
+        "inside": {
+          "bytes": 1726067,
+          "git_blob_sha1": "8a806ddd4a40fa1c47b3b71953be30b6740eb635",
+          "sha256": "735c19ef55ff35c4ba3c2724c4d7ef73234789c86ace3c58ed0c1a459a779ee2"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t37/spans.zip",
+        "rows": 233,
+        "sha256": "f2ae2bd538af078158c6be5d7d6525763a594862bfab9e88e31a4717ba5ea936"
+      }
+    },
+    "LIRAE-USC-T38-P01": {
+      "entities": {
+        "bytes": 97623,
+        "git_blob_sha1": "9b4331fac267833ccf10c9a1ec5f0339a06357f0",
+        "inside": {
+          "bytes": 350030,
+          "git_blob_sha1": "a3610d5378b9505386430af2791248c7f729e7a0",
+          "sha256": "48772e21bfe8e578e5558048c168c667afd7ed483d083ac412423d75528227cb"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t38-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "04252ded88ae84e87ef2fcc88010df171af449d341fed72ef4770a63a7703b60"
+      },
+      "sections": {
+        "bytes": 1802590,
+        "git_blob_sha1": "c7f861e6e45964682210cd74dba268856398a60e",
+        "inside": {
+          "bytes": 8479540,
+          "git_blob_sha1": "f6cfb8e2320e1ba5b6976b0f3d41370e5e29b873",
+          "sha256": "12bb02631181fafdb7daa41ab309ddf2a0df7581d8e20194c7072c247df1d046"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t38-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "7e4e97864c91fae404cf218723d201b8547882819020939cd30fb82b23a7114d"
+      },
+      "spans": {
+        "bytes": 1804235,
+        "git_blob_sha1": "755c63c33060e19975b320911ce0ca92bcc3f0bb",
+        "inside": {
+          "bytes": 8477693,
+          "git_blob_sha1": "29fd483e82650421f82b37109eecccfd367c8c7d",
+          "sha256": "90d311e8cdbefcf7a6daab10ace0c6c083875fc861d3e5662c738b4ef1844c36"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t38-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "7629a564c9495545b52dcb3dea799a5bbdba13649a0ade30918e895228d953d1"
+      }
+    },
+    "LIRAE-USC-T38-P02": {
+      "entities": {
+        "bytes": 19271,
+        "git_blob_sha1": "a14c2efdb3d2c1403d0db1493d70cc1fa73c68ab",
+        "inside": {
+          "bytes": 68254,
+          "git_blob_sha1": "c94485ed93e12af21d5cf1b077244ff56d2734da",
+          "sha256": "57b7a0f38ef9aadada055947e83bd4767bae12de1800db526eef44f688995c16"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t38-p02/entities.zip",
+        "rows": 195,
+        "sha256": "e0cb6c8eab55744fe6ef22cabca7bd86e5eec05fa52715dc94248985377c6ebc"
+      },
+      "sections": {
+        "bytes": 216128,
+        "git_blob_sha1": "9f4e8926cf50afd8254a33e1f3955801013caf86",
+        "inside": {
+          "bytes": 1017493,
+          "git_blob_sha1": "7e66b998fab94a90f9e69b86e8fbb9069726d258",
+          "sha256": "f544b955bdecace050c7c6cb70c101ea0b44ffaac803b7a268e6c46cdd411467"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t38-p02/sections.zip",
+        "rows": 195,
+        "sha256": "02b844c0888ab8ed28f58f4242eee6a63d4ecba17a5859826915527b56c5e8a6"
+      },
+      "spans": {
+        "bytes": 216200,
+        "git_blob_sha1": "f59501a806c19ab7275da44259e6f17f2d032605",
+        "inside": {
+          "bytes": 1017109,
+          "git_blob_sha1": "65949fdff18d519ff8147faf77c2f9b88c8f2c5f",
+          "sha256": "0345aa7ad4941c61245a0bed9ff98388817b65050b3d87155ffeb20d2f1bdfad"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t38-p02/spans.zip",
+        "rows": 195,
+        "sha256": "1fabc9b2b284050886c64cec8f60e370198db131202ae5068447195c3a1e9686"
+      }
+    },
+    "LIRAE-USC-T39": {
+      "entities": {
+        "bytes": 17906,
+        "git_blob_sha1": "e4b1d370f7057a40279120d4aa574608b329edec",
+        "inside": {
+          "bytes": 63282,
+          "git_blob_sha1": "c7a9a0a4c43402abef359fa977ca29fdd7e34703",
+          "sha256": "026ba176a1773ddf38b42790ded8405a38f12faabf59a6992214e9478a2c0e1b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t39/entities.zip",
+        "rows": 181,
+        "sha256": "82512719728bac7b6b96960f9ab99f312257a71765f02a404ea4a8fc59197f02"
+      },
+      "sections": {
+        "bytes": 206682,
+        "git_blob_sha1": "f45c1588e3f9179a2286562dd82be47438da2b9d",
+        "inside": {
+          "bytes": 885578,
+          "git_blob_sha1": "8b363301eb9595392304b25f8b40e5c1e834f954",
+          "sha256": "c7845cd6c410a6f0145f6943b0a854e91d5dd320899cc5320527832a323b5cd7"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t39/sections.zip",
+        "rows": 181,
+        "sha256": "2c68810f1b3280c6dab3cdd5a7aee739d2e0b8523882df3c43e31c06abaabce7"
+      },
+      "spans": {
+        "bytes": 206965,
+        "git_blob_sha1": "53f506c2b48f26ad3ecdd2598605895526e63149",
+        "inside": {
+          "bytes": 885239,
+          "git_blob_sha1": "6eabac74dfab74d4e41640e03b0be315cf0db523",
+          "sha256": "5de50b11cb82b0415c60a919806ec5e5b35f597482c8710986eda1a5ffd35af8"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t39/spans.zip",
+        "rows": 181,
+        "sha256": "ddad7f06d76d92eb9c35e8c33d1f8ca35742b6ea77aa61544127474d0ebd2122"
+      }
+    },
+    "LIRAE-USC-T40": {
+      "entities": {
+        "bytes": 44986,
+        "git_blob_sha1": "e9fffd67bb1da70deb247c3b17e4f8b6a743aa4a",
+        "inside": {
+          "bytes": 160732,
+          "git_blob_sha1": "4a8b80f9b37276465ca438d3df3aed9c24e14661",
+          "sha256": "1beec99f65ee0c99847d12cd5433110fa00f182cfcb1c924846d752d52336bc2"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t40/entities.zip",
+        "rows": 459,
+        "sha256": "c56e72ddc22d24f9102dd74c0bf627eb1883ed7b400e42f7c51205f77c0d33dc"
+      },
+      "sections": {
+        "bytes": 461163,
+        "git_blob_sha1": "e5756fd9cd740b9814b2c3240cc816dfc91b3304",
+        "inside": {
+          "bytes": 1981898,
+          "git_blob_sha1": "bd901fd2307043e8408fcc0e5d010d67ae2e278c",
+          "sha256": "a8be114b5deff8fef55faf2e705d53214bdddee0c56719d915cc09b7a220e9eb"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t40/sections.zip",
+        "rows": 459,
+        "sha256": "aebbbee2ab3012c4c69187e4b40771b470fceed43825a071694727d740a0c04f"
+      },
+      "spans": {
+        "bytes": 461785,
+        "git_blob_sha1": "ef964404ae080cdd1586f4bb920b3b728594f2f6",
+        "inside": {
+          "bytes": 1980932,
+          "git_blob_sha1": "34fa3d41d0c9b56c1df1e3e08fe80b7b69855eec",
+          "sha256": "9b304c53bc94eacbf9267f709340a3062f94bf49950162cd832d841370632f1f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t40/spans.zip",
+        "rows": 459,
+        "sha256": "28d4cbb519bb341da8df8514feed419947e60c7455a5a208ee537b877e79c3a3"
+      }
+    },
+    "LIRAE-USC-T41": {
+      "entities": {
+        "bytes": 23692,
+        "git_blob_sha1": "1c435224c65ff6e544444d6934cd4660fd4c5f25",
+        "inside": {
+          "bytes": 84306,
+          "git_blob_sha1": "d4d24758f3673054788cc70e4fc76d64bb8f6faa",
+          "sha256": "87e82471e8dc6052e8546a3e5fd4fe22ff474245c1aed617553357a00066e6e5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t41/entities.zip",
+        "rows": 241,
+        "sha256": "8ae17568569f02f76cd09bda02c880142e2e92e1b2f5fed0a27336ea417bbdf3"
+      },
+      "sections": {
+        "bytes": 299002,
+        "git_blob_sha1": "c797d865921e08152da3f75a1239c9e5f3c07b68",
+        "inside": {
+          "bytes": 1287806,
+          "git_blob_sha1": "f864872b1e5a1176bdb03b7a47e990e127d65808",
+          "sha256": "362e7f4ce02ecb90874a8cf9b5d48a8d9ee01589ae2805b10a36207dd1b4b4a3"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t41/sections.zip",
+        "rows": 241,
+        "sha256": "9b9bda141656b396ab8a55a7d695c5b7c4f24034f6012b4c2003ad00a9e500d5"
+      },
+      "spans": {
+        "bytes": 299341,
+        "git_blob_sha1": "8c5c85bad86a91b48b273675a6aa74ab589cf666",
+        "inside": {
+          "bytes": 1287352,
+          "git_blob_sha1": "9db800c1c753d98c8ab7b9ad4f0379d28107cedf",
+          "sha256": "fbc2f4cb95945bc9ae71ad5040317c2093e7bbe10bf296249e70c27196db6196"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t41/spans.zip",
+        "rows": 241,
+        "sha256": "1a350fba7216d19a0a920b0d7d14e7b50fc50fd417f3bb00186a7f8b91ddd04a"
+      }
+    },
+    "LIRAE-USC-T42-P01": {
+      "entities": {
+        "bytes": 97204,
+        "git_blob_sha1": "8504e2856d8f74019a5d42bf0140b457393ecc55",
+        "inside": {
+          "bytes": 354014,
+          "git_blob_sha1": "88548f35215e91377d3375c1609343995c2653fa",
+          "sha256": "a42ead3bc4198e5cf37ec11ca0f0cce8fa2d30f636cb17feeaa94570df7875f7"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "1bd187e3aa79281e82e38cf408e34ad6c0e2753a32258e1bc870099abf7872cf"
+      },
+      "sections": {
+        "bytes": 1245109,
+        "git_blob_sha1": "a5ca621b546baa030b98702176bf80fbda1169ff",
+        "inside": {
+          "bytes": 5382543,
+          "git_blob_sha1": "0b5e24e320c45d4e44180a6ac542d3fb1ca431b1",
+          "sha256": "7b2f56aac238a93d18f81324f3d2fab223753f8ed247ca4186bf7f5a874615a9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "3a705febecfe84043511ca64e1c9a96af28da2e2af457fed29b93c6e1e4ef0d1"
+      },
+      "spans": {
+        "bytes": 1246662,
+        "git_blob_sha1": "c04c16f649875311e347a9790b345cec7457bf12",
+        "inside": {
+          "bytes": 5378415,
+          "git_blob_sha1": "e3c98180a7bf5dd89dacac30424e4638d91b38ce",
+          "sha256": "2138106ed092e393938fab620fd310823e5eadd53fd205096ff7883b0cc29e66"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "557f8f85de70f8f2f1366e4dd09abf2048a0ebbd2704f62ecbd06f8fcbdaf7ac"
+      }
+    },
+    "LIRAE-USC-T42-P02": {
+      "entities": {
+        "bytes": 97091,
+        "git_blob_sha1": "7a613b3e1f00c873b802f64919b11054de5a793f",
+        "inside": {
+          "bytes": 354144,
+          "git_blob_sha1": "c74d679f4dc3ee40d7da0126558c576a8416335c",
+          "sha256": "18692e88e6b7f5c0512d2c0f1e2c9213d9fba2a8366279ce60f2e034978c4e8a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p02/entities.zip",
+        "rows": 1000,
+        "sha256": "db811e850f5c3896828056af7f5f1daba6fff1ca43d77d05a39b57824aee0e8e"
+      },
+      "sections": {
+        "bytes": 3034967,
+        "git_blob_sha1": "47d6df0fcb467b4ca0f454642994beddf93d3728",
+        "inside": {
+          "bytes": 13761996,
+          "git_blob_sha1": "474e7e82037e78f01b4113d2d681110a5bfe1b64",
+          "sha256": "b7884f832a23650bd229410a9a029b50dcadabe41f5b0179b8d63aaf2fd02c85"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p02/sections.zip",
+        "rows": 1000,
+        "sha256": "6e1920d9f8e09b65f29b2be9ad01e64b64e91e9a96ef8ace74a9f1a52ebae625"
+      },
+      "spans": {
+        "bytes": 3035442,
+        "git_blob_sha1": "b2d1c2cb4e9ac84e120727e9b6be2c9d6f451935",
+        "inside": {
+          "bytes": 13757713,
+          "git_blob_sha1": "c936c1f8aec4128a83d77d062a5c93ec05d1a350",
+          "sha256": "80b93c2c384cb977236670afb80e8f4fddb94016f786608dd2934ebc5cba52e0"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p02/spans.zip",
+        "rows": 1000,
+        "sha256": "b3ff12338dfe2432de388b44c54f42a2045bdaff3017dc8cd5b6d4946728a6d8"
+      }
+    },
+    "LIRAE-USC-T42-P03": {
+      "entities": {
+        "bytes": 97636,
+        "git_blob_sha1": "b35067270243c29f040b5b7af658fb84e3877a81",
+        "inside": {
+          "bytes": 354068,
+          "git_blob_sha1": "39dc7d3c810ddfa932eefeaee7637be36b558392",
+          "sha256": "403ca0b8ffeaeabc25db91da89525a915885593a8d8412b849f19bfe167bc86e"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p03/entities.zip",
+        "rows": 1000,
+        "sha256": "ef80d1095caad7c8ded20e08d6a8dd63a0464f81c9bcd028b97680657b8d0e48"
+      },
+      "sections": {
+        "bytes": 1143142,
+        "git_blob_sha1": "d7cd06c9ba8d1e5676ce19a2c987ccdff08518f2",
+        "inside": {
+          "bytes": 4802519,
+          "git_blob_sha1": "8fb45aa7391d9309a682d06ee00bad1cab9df7a7",
+          "sha256": "51b6d713a2c6f86fe9038de16815ec39e84209c99d3988dea539b9fd1d5422bc"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p03/sections.zip",
+        "rows": 1000,
+        "sha256": "e715f39f91bc82f78d0dc349e29b660f1d64b63ada439bf2846a7e68a5791345"
+      },
+      "spans": {
+        "bytes": 1144306,
+        "git_blob_sha1": "98d8ccae439b88f4fecf0bceca90297cfbb9bc0a",
+        "inside": {
+          "bytes": 4798275,
+          "git_blob_sha1": "a0016fa708837278ce88cf6e92388e1f6bef14a3",
+          "sha256": "1f58846cd39ca876b9ca2803c2f729f95e120c3d2b9a858c0e1c443feb1b25fe"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p03/spans.zip",
+        "rows": 1000,
+        "sha256": "7b7593ce34dced2f2bf9716342aba2cd342b3a6e7aa95c3026277777a9397b52"
+      }
+    },
+    "LIRAE-USC-T42-P04": {
+      "entities": {
+        "bytes": 96888,
+        "git_blob_sha1": "c7d8df6b6527c57956695a70caa6a882ca5e456f",
+        "inside": {
+          "bytes": 353136,
+          "git_blob_sha1": "3881cdc2d950b6f99b20f1882035e6b51512ac8e",
+          "sha256": "3f19f07f401d1666e3238be289886bf2079490b214cfe12e5b12633f2d84b3d0"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p04/entities.zip",
+        "rows": 1000,
+        "sha256": "e5fe4a870887c195c45ac941192b418c83c8c9e43b5c7c43dbc964cf326460a0"
+      },
+      "sections": {
+        "bytes": 1171212,
+        "git_blob_sha1": "9816e603f0ffc06955f1ba2887cab540172f8d4e",
+        "inside": {
+          "bytes": 4891499,
+          "git_blob_sha1": "048a8bb965f53bcf0a43ff2dc9ec892ded47901d",
+          "sha256": "f147a876f2868b555b68a49a8ab54fe02d65e53c55a5ebe280609d44be484c94"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p04/sections.zip",
+        "rows": 1000,
+        "sha256": "f05552593a3e9a8c3414fb5d3d36d438aa7d4a5a28301460ee3d9f41eb740356"
+      },
+      "spans": {
+        "bytes": 1173173,
+        "git_blob_sha1": "bb8a58bf99fcd890befaf902cfdcc8bae44a38f0",
+        "inside": {
+          "bytes": 4887749,
+          "git_blob_sha1": "71cc0564e5424e0bd467f96e3dddfb7a1b062721",
+          "sha256": "0a0ff9d61b4ba240f97098c7570e94c97f05de7728a3df95a29b3acff7954a7b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p04/spans.zip",
+        "rows": 1000,
+        "sha256": "eb906b721a6ca28a892d19376f7c5d308c6b0fedf4af527f5e79eba4f8b36be3"
+      }
+    },
+    "LIRAE-USC-T42-P05": {
+      "entities": {
+        "bytes": 95848,
+        "git_blob_sha1": "04edd6861e8853d8ab03146c53c42fd30a832549",
+        "inside": {
+          "bytes": 352196,
+          "git_blob_sha1": "170041b870715e99224aa909ceba90a6933e00cd",
+          "sha256": "6d7e7da7ccc4f6034eed60d0d4b51907274ca1ba60e87ca66cc4a34762d17328"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p05/entities.zip",
+        "rows": 1000,
+        "sha256": "b119d904ce792ca54cad9db2ebcd0031c5126f3808532e8f67c0a3199baeb85f"
+      },
+      "sections": {
+        "bytes": 1513670,
+        "git_blob_sha1": "ada597c4c94928f20b25d31558038b3dc5a236a3",
+        "inside": {
+          "bytes": 6460898,
+          "git_blob_sha1": "bd7cb07340ec8035f1ee1694c516df928d296c13",
+          "sha256": "88ab6b77110c946f39f989051ec7025a8f6a34d91371d7d9eca9c30966bcb906"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p05/sections.zip",
+        "rows": 1000,
+        "sha256": "4ea9c4713a45b86c3fbb0296fedca6af8b20a552e806ad0043c0641e2ea06b8e"
+      },
+      "spans": {
+        "bytes": 1516587,
+        "git_blob_sha1": "576fdc8561e7863259392c214a79e0fef666a2f2",
+        "inside": {
+          "bytes": 6457769,
+          "git_blob_sha1": "d27841a96be28c1a3ea071c47a51f1439d700e7c",
+          "sha256": "92dc73c0c6c030aa8c41cc0da4b22d1cc894207c3c70afaee45502070508ee55"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p05/spans.zip",
+        "rows": 1000,
+        "sha256": "22003f7d93c4a0e3e5e79c5a4c3e7c3b7da27f4ec3b74f2be2e6df0dcab4f0a7"
+      }
+    },
+    "LIRAE-USC-T42-P06": {
+      "entities": {
+        "bytes": 94751,
+        "git_blob_sha1": "074c8d5656959a2d3c033abcb2cfa104b27bd169",
+        "inside": {
+          "bytes": 352172,
+          "git_blob_sha1": "a25002e3f189e196bf91622b156310115df5fb92",
+          "sha256": "aba9737cad8adc7ae2ff87edbd174e720082f74dda8440890d2f8cf0a51475f9"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p06/entities.zip",
+        "rows": 1000,
+        "sha256": "25246d2bc0308a3d01097b66273b94e2228cf5365bae77c78d153f3412cf2183"
+      },
+      "sections": {
+        "bytes": 1286076,
+        "git_blob_sha1": "52a0da6531b23e41e65fbfbd3b142f87eec55679",
+        "inside": {
+          "bytes": 5695441,
+          "git_blob_sha1": "3b85b77308681254f303203f56a0d53d4bee84ee",
+          "sha256": "1835d25381788dcb9924c182dbadcddb7c8c9cb820be9f8970c2a2e526221dce"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p06/sections.zip",
+        "rows": 1000,
+        "sha256": "f1a64efdf429f07c1643e9a1e3aec0b27e47998084872dd64498d7f90e4ca683"
+      },
+      "spans": {
+        "bytes": 1289139,
+        "git_blob_sha1": "dd9ba840808eabc1d3bd0abcdc5059cf71209bdb",
+        "inside": {
+          "bytes": 5692264,
+          "git_blob_sha1": "eebfa9a3fcf6787633336051131a604fc5c8e266",
+          "sha256": "7af017b2aed178c6e7298e92889bb0e07973e2cfe68357308a7b61fe9a0061fd"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p06/spans.zip",
+        "rows": 1000,
+        "sha256": "8011194e477a502f8bee26da638325b2a7111d55d9dea0bf081b25f8c5be8b62"
+      }
+    },
+    "LIRAE-USC-T42-P07": {
+      "entities": {
+        "bytes": 97534,
+        "git_blob_sha1": "f948c07342b9ef72b48f06ee2f208ad51b007264",
+        "inside": {
+          "bytes": 352870,
+          "git_blob_sha1": "ac641dec2d2d739872c8734a5d51bd4f53621c24",
+          "sha256": "031d09a5b7a293c2475d46d502d3f5552f003dd594d37e7a3f5c752a8597b0e8"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p07/entities.zip",
+        "rows": 1000,
+        "sha256": "e4ad6c057a41f8125d471173d1383a1bd29177a22f2b15d73a3d495286744ed9"
+      },
+      "sections": {
+        "bytes": 1608263,
+        "git_blob_sha1": "bbfca43c9c5082b12f01fbb29726ad0069d4339c",
+        "inside": {
+          "bytes": 7269246,
+          "git_blob_sha1": "76c6f57ecd4f90661344ca5a93c257dc2fe1a3bc",
+          "sha256": "ddf511046659201e7ed6da7d0c099096a13653aaf34f741fa7625d9d5e168eb5"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p07/sections.zip",
+        "rows": 1000,
+        "sha256": "f845fb5fa974cdce8d6e748dbba5642dacc346ceafcd776a0a0a6b92846e19d2"
+      },
+      "spans": {
+        "bytes": 1609157,
+        "git_blob_sha1": "5b0b11cfe1a330272c40edd282a1a8961143a06e",
+        "inside": {
+          "bytes": 7265555,
+          "git_blob_sha1": "a5b605fb62ff6a152e3b9b49ac44fbf18128d860",
+          "sha256": "cfafb1d4ad37053f293c6fc1d48e8e38a17a296cbc314d42bcd64d6b3d782946"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p07/spans.zip",
+        "rows": 1000,
+        "sha256": "42481f170952b913677d92dccf0415fdfcb1382b0b6dcb700eff519cca769f06"
+      }
+    },
+    "LIRAE-USC-T42-P08": {
+      "entities": {
+        "bytes": 97779,
+        "git_blob_sha1": "ad4715c562336c50b5b94c2e4da46e693c86069f",
+        "inside": {
+          "bytes": 352794,
+          "git_blob_sha1": "ed8781d37f9557899f1db53f8faaf4dc21ca27bb",
+          "sha256": "8288f20724b5f250c346c3219d29b5622d66159c6c4f4e4d2351a0313d6c032b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p08/entities.zip",
+        "rows": 1000,
+        "sha256": "053e365d59281cf4e44b7862d52be68ee3473a8d27d3fb3a6b6e8626222654cd"
+      },
+      "sections": {
+        "bytes": 1679243,
+        "git_blob_sha1": "8640243c916f103da75fb31542776c2c7a707c52",
+        "inside": {
+          "bytes": 7151291,
+          "git_blob_sha1": "c5346334235c85e7508d489b01673c7e1e73d04e",
+          "sha256": "8d026af99b2ad6732920f656356007b9342fd3209f0b449d997e30f441da726d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p08/sections.zip",
+        "rows": 1000,
+        "sha256": "d61cb98e94e095380640d1973648e2433f47829f11936a47073d056a84e95797"
+      },
+      "spans": {
+        "bytes": 1680855,
+        "git_blob_sha1": "c29305c38622bdd529ae266f9bfe4968d6d52ffb",
+        "inside": {
+          "bytes": 7147859,
+          "git_blob_sha1": "d946caebd50eaeace18320919afebc5b0afb1b57",
+          "sha256": "7c20b1df49e4fa56d1d3bab8e8015775d5e53b81a04c16f07f6164aead2b7aab"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p08/spans.zip",
+        "rows": 1000,
+        "sha256": "8c4cf0df78ed0e2754d5eeeace0c4d71ab7e697854e63c37167b8360b0500a9d"
+      }
+    },
+    "LIRAE-USC-T42-P09": {
+      "entities": {
+        "bytes": 43567,
+        "git_blob_sha1": "b96a7cee305a3dec61377983cff586529c7df993",
+        "inside": {
+          "bytes": 156344,
+          "git_blob_sha1": "5c62978cc45100484460cb43f80717c572e30906",
+          "sha256": "e62f0733e6629091cc24e3a24793dd62d75ffdb7d6867b774a693035185d6d67"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p09/entities.zip",
+        "rows": 443,
+        "sha256": "166bf128c62a5161f6fc5d714c94d4a114116e6b1036f6f84b1631d5d844f865"
+      },
+      "sections": {
+        "bytes": 619883,
+        "git_blob_sha1": "b00cd4f35fd49eb6df2ed6085105c74cb2ac6e5c",
+        "inside": {
+          "bytes": 2610532,
+          "git_blob_sha1": "d83ae83aec26697ad8110c4cc2da3752f50c5885",
+          "sha256": "1ef6a9df22c28297fcc4043f3718d35bef3996e8c5935b3066340c9162eb8c26"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p09/sections.zip",
+        "rows": 443,
+        "sha256": "41b40ff0deb81adc8c751e089c99591de04acda12d5aaa3d170b646dfccff678"
+      },
+      "spans": {
+        "bytes": 620485,
+        "git_blob_sha1": "fadf6837033cae9684f2511e1770f25da478d1a8",
+        "inside": {
+          "bytes": 2608964,
+          "git_blob_sha1": "cec61f2d4d2b944c5eba18eff5ed146c9ef4fa79",
+          "sha256": "b845eee6f3c484b7e11ee73439d8732e015a85302e4ed1afed523aa81865aa3f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t42-p09/spans.zip",
+        "rows": 443,
+        "sha256": "2c5fb0c7941d163dc1b5edabf8bcd34dce44ba8a62b9a2e96444e21672b59d40"
+      }
+    },
+    "LIRAE-USC-T43-P01": {
+      "entities": {
+        "bytes": 97421,
+        "git_blob_sha1": "ed4f8ada8c27fa4405d454c0dc279183e532fcbd",
+        "inside": {
+          "bytes": 351958,
+          "git_blob_sha1": "9b5e7bc777b80ef28e48ca5a5ae9c31473bfeab9",
+          "sha256": "4844ff90a75262bb3a25d4514d7b207e228d4c3f64115324db84086f4248691d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t43-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "e1c2db65af73b8f75042c83a19f4814ee6fb9e17cc3034daa229ffea652473a9"
+      },
+      "sections": {
+        "bytes": 828633,
+        "git_blob_sha1": "efb0dd80390597e8d334c7f83599530827de721c",
+        "inside": {
+          "bytes": 3328785,
+          "git_blob_sha1": "0eb901609f61b47cc11f37eb7ce45491bca3933c",
+          "sha256": "ac9e5d5634bd2952e6f0638beb87e00a63a571324ace785c39827df986073918"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t43-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "0aba6f716b8ede3dae59014c71f1c8660535727ba44173ec0c33c545bcebfb03"
+      },
+      "spans": {
+        "bytes": 830202,
+        "git_blob_sha1": "dc3a26b2c55d2ab4f6fb4fee2ca45a1f5db75ea5",
+        "inside": {
+          "bytes": 3325472,
+          "git_blob_sha1": "b5958de388c7b46d03fd63b6afda0c3220249cfd",
+          "sha256": "08e5a4f3e1e7632f2afcdb770e9646c7eb6f50c40e95e38185e91ba78979bfce"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t43-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "cedf633cb16506bfcb553e7fe0707c3d1a359c0014f1c85325ce0c4fc4e7678c"
+      }
+    },
+    "LIRAE-USC-T43-P02": {
+      "entities": {
+        "bytes": 45400,
+        "git_blob_sha1": "e24585f213406fbbbf89b355aa0b7296af5689a1",
+        "inside": {
+          "bytes": 162452,
+          "git_blob_sha1": "7d782f685edda70ef4bce362839ef8f7c775afba",
+          "sha256": "e2b4a2f24590d2d764a58b5ad0579d6911f225fad3e8a9b422b68e50ab4cce60"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t43-p02/entities.zip",
+        "rows": 461,
+        "sha256": "a49ba5c2b22e648849f6aa8c0775590404f5d080a8a19fe1909b2d6b1900cff4"
+      },
+      "sections": {
+        "bytes": 246884,
+        "git_blob_sha1": "e33d11fc4fbfd86f6c980f306b55cf80f04d7a18",
+        "inside": {
+          "bytes": 1009317,
+          "git_blob_sha1": "85d457b851e8bd2c443f21bb51c392dc803e4360",
+          "sha256": "f49ec2a20c71a6e24f9e1b4cee769813dd6ed6abd3dd542a6a91341d6e640c57"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t43-p02/sections.zip",
+        "rows": 461,
+        "sha256": "e820666ea9c5f6f5132ab7e64f713338f6aa4019ca992079755571d6f3ec055c"
+      },
+      "spans": {
+        "bytes": 247390,
+        "git_blob_sha1": "f9b7f2c54f33ffae3e8059c50674629c571eff5f",
+        "inside": {
+          "bytes": 1007665,
+          "git_blob_sha1": "aeaceb88668bd116cb78b2ae43d6c2567e330a32",
+          "sha256": "ab013ecee9ea318b51e1bd2ab2c78eed7a5580e74c90ecc35e62711575341234"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t43-p02/spans.zip",
+        "rows": 461,
+        "sha256": "3d342a1728b7aebe985665e8865669def00ee89ca3dfe127ee8425b02eea4e6f"
+      }
+    },
+    "LIRAE-USC-T44": {
+      "entities": {
+        "bytes": 34218,
+        "git_blob_sha1": "601cfd342aabe8a15aca5814e7b92c9598f98239",
+        "inside": {
+          "bytes": 122678,
+          "git_blob_sha1": "28897f13489774d0939fcb5c7edda9d8ced9cacc",
+          "sha256": "14071bc412fa1316b0606ec945ea486d93ee501dc74e996455581e81ceedbdb6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t44/entities.zip",
+        "rows": 349,
+        "sha256": "e985a7ddf21af6f05e45a2d09c9c01a7195327a0a6f42368c3502590033f70cc"
+      },
+      "sections": {
+        "bytes": 320676,
+        "git_blob_sha1": "4e8c2032822885c03f54bb52a02c5860b2d2a3f8",
+        "inside": {
+          "bytes": 1375574,
+          "git_blob_sha1": "c068e0573b1eea9c75d9294b95855587a7c99b4f",
+          "sha256": "06cc266d7263d1eb243a4872d68212c5a0b57e671d1f9f17a2db16773a33e45c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t44/sections.zip",
+        "rows": 349,
+        "sha256": "6b35fbdfe5f7ff57674c200bc57f700ab56b120df9f4992b9a02bcac7d21810a"
+      },
+      "spans": {
+        "bytes": 321066,
+        "git_blob_sha1": "8460b7933b7771622a3a580ea919edb523f429f1",
+        "inside": {
+          "bytes": 1374522,
+          "git_blob_sha1": "d83afcb2ab66ac126038bd1d57a43d2a944c7e0d",
+          "sha256": "ab52cd2b76e07d21f2bf6b6094de6d552449977fd0f72d79f9beaa3917028db1"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t44/spans.zip",
+        "rows": 349,
+        "sha256": "3faa9eb873615dc47b4b4376dc45c4d14fca4cedbcf2aab8fe270f5cc789b6a4"
+      }
+    },
+    "LIRAE-USC-T45": {
+      "entities": {
+        "bytes": 29067,
+        "git_blob_sha1": "17b1fc17fdc8b4a259e7ad0c7e7d8697e4bd4f23",
+        "inside": {
+          "bytes": 103462,
+          "git_blob_sha1": "51681be937b6abd4791505cac2142ebc79a82d9c",
+          "sha256": "fad57d0438b3ddbe9447a427091a0ffd48efedf844e18072356972c484aca6e8"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t45/entities.zip",
+        "rows": 294,
+        "sha256": "5256c75afb63f6f65f8439d19f5bb4900ee35c2ec4b00cf2b56e9d48f3352382"
+      },
+      "sections": {
+        "bytes": 403604,
+        "git_blob_sha1": "0d99510ff05e7d587ef4dd5199de84a054330fa1",
+        "inside": {
+          "bytes": 1806407,
+          "git_blob_sha1": "19a5e08d8cf95f1ab17abfe5c17e8dbc6e2d32b6",
+          "sha256": "7900858c70ac142c0cb3b72513230d88fe9e9539c86dbbbe90977781744b9263"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t45/sections.zip",
+        "rows": 294,
+        "sha256": "7ae6d8add1f9b2d47b39b75a17011887b541c7766c2def762fb2f07f57f0535f"
+      },
+      "spans": {
+        "bytes": 403990,
+        "git_blob_sha1": "6ba7c9669316e3558bbd828c952cc1de9ab1d922",
+        "inside": {
+          "bytes": 1805482,
+          "git_blob_sha1": "fdeb52e72ad3971ecad949446a224f17370c5d19",
+          "sha256": "54bfdb887d7d0413ebc94a5af0f75883c492785fc0bf1600c2bbf05c61af701a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t45/spans.zip",
+        "rows": 294,
+        "sha256": "3da87475405eaa57d183d72bd5fbde1277cce355f3844941f7d431dc0cbdd0b4"
+      }
+    },
+    "LIRAE-USC-T46": {
+      "entities": {
+        "bytes": 97193,
+        "git_blob_sha1": "43d7fd134e0156f442cd4262f0fca7a9207a8822",
+        "inside": {
+          "bytes": 352412,
+          "git_blob_sha1": "7d8bfbd0a8e6a1b358417ecd67626e4e2bc9e0ef",
+          "sha256": "64c02cf2c3056d1f98c8e76dcd86df0696d44c5945d42e28928693877071bcd2"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t46/entities.zip",
+        "rows": 997,
+        "sha256": "705ed0c6480110be121454b9d68e04c22d0b8a75bebfd7b62d2a3998d5376135"
+      },
+      "sections": {
+        "bytes": 871610,
+        "git_blob_sha1": "34a0e11f9f34d12b18dcd052e0ca6e4ec096c60f",
+        "inside": {
+          "bytes": 3692191,
+          "git_blob_sha1": "563fc84249df9410e9496414d203caf1cd44df0c",
+          "sha256": "744ad326a681d96856eea8888425e8fb0c59170e1ac90e3e6e2faf3e1f68bc8f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t46/sections.zip",
+        "rows": 997,
+        "sha256": "2af96101bc95d902ad848322d7f91d793003828471a83c8880d94dc7f65d6d45"
+      },
+      "spans": {
+        "bytes": 873004,
+        "git_blob_sha1": "64c9eba69675e144bb7160f9b69d7d4bb02de66b",
+        "inside": {
+          "bytes": 3688289,
+          "git_blob_sha1": "e298767c1df70cca029d6b0fbfda26239b2da95b",
+          "sha256": "7ccf1b9bd0f9dd77366818aada28073fbe88862ad43dff1eec54b3604674659c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t46/spans.zip",
+        "rows": 997,
+        "sha256": "c40c5f4fc808b53a1581845a4a650ef3ba85caefb387abd8d166290fb41742a2"
+      }
+    },
+    "LIRAE-USC-T47": {
+      "entities": {
+        "bytes": 42313,
+        "git_blob_sha1": "9a05a67a6b1e8f01f9028072a7a9c1d0f1237f7d",
+        "inside": {
+          "bytes": 151164,
+          "git_blob_sha1": "8c45cc5536842ad85e159200d0b7f8b32d6d4a7e",
+          "sha256": "5725b1c702efe936fff018c67ebd034764149777a672024ea0eb4432cdb9b02b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t47/entities.zip",
+        "rows": 431,
+        "sha256": "9bace3ff3d9e0e0b68cdc2b049b9a562e1807b7b3a3840115dda0ee98868c008"
+      },
+      "sections": {
+        "bytes": 734405,
+        "git_blob_sha1": "ccac0bd3efdde56ac5bf88cc370b46b1bd493278",
+        "inside": {
+          "bytes": 3050422,
+          "git_blob_sha1": "b4d126adfa34511d662c40a77ce8bb9f5bc060fe",
+          "sha256": "74e0d95a59061cfdc93afb10b7e26890c7c3e934ee3389a0fcd0c9c94518408d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t47/sections.zip",
+        "rows": 431,
+        "sha256": "29ca2f77397763c1c80576e1eb3207cc09f99e2285ead069c27bd724d5fd7af4"
+      },
+      "spans": {
+        "bytes": 735094,
+        "git_blob_sha1": "4332aa3598a8be2fa7dd32b7c9827e304d8bbfa6",
+        "inside": {
+          "bytes": 3049399,
+          "git_blob_sha1": "a1e26ced63eb1e3b2d764484596fb3555333edec",
+          "sha256": "ba821d7876f4b074d1a754e5e09308894dd28b84109b78a6e38084066109c277"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t47/spans.zip",
+        "rows": 431,
+        "sha256": "72bde5aa137cae63c85a7d06051476c62d95f7b9de5f5cbec08e4ca4e4ab13c1"
+      }
+    },
+    "LIRAE-USC-T48": {
+      "entities": {
+        "bytes": 65388,
+        "git_blob_sha1": "15d0d5710a79d43d3bde2347a1b87fa568ae278f",
+        "inside": {
+          "bytes": 234184,
+          "git_blob_sha1": "af6c85075e2bbcad9b44a1f039b9f527b32a616f",
+          "sha256": "1a10904670d0a807d262bbb957fdb0c3e600a45c081747ec9642d26d0256c6bf"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t48/entities.zip",
+        "rows": 661,
+        "sha256": "d4b574cb86da0a5d0a27ea9d7dd5db9c44e50687dd1b0ea780e212a122ec7871"
+      },
+      "sections": {
+        "bytes": 562654,
+        "git_blob_sha1": "99fa440ad3a9af9f81cd4f6424524a0ee8aa2178",
+        "inside": {
+          "bytes": 2406882,
+          "git_blob_sha1": "a1360c3ee3b6b0157ce37c9cdf3b50f37766c343",
+          "sha256": "48db2d43a7c6b47e46fde638f4f778d382865aa12d3746991a41ff2df6da4177"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t48/sections.zip",
+        "rows": 661,
+        "sha256": "8db971b727cebc02d9426c7017c22b0ac98d2990bdbea18e14602321492d2baa"
+      },
+      "spans": {
+        "bytes": 563208,
+        "git_blob_sha1": "84bda81431e59d1245cd302af8905e7e61350719",
+        "inside": {
+          "bytes": 2403874,
+          "git_blob_sha1": "b1c1e204bcf3f15598bdb4c132064ea9b7d1024a",
+          "sha256": "7444581ee216af061cff66c1a2ea3651b45f780ce75fd96095003d650dcf1808"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t48/spans.zip",
+        "rows": 661,
+        "sha256": "e96ddcc02893b9496cdaa1996432f984d992a759ac48722aede3ab6b362ebb86"
+      }
+    },
+    "LIRAE-USC-T49-P01": {
+      "entities": {
+        "bytes": 97454,
+        "git_blob_sha1": "b27442676369fb8a1b603dacfccbd04812af1c81",
+        "inside": {
+          "bytes": 353736,
+          "git_blob_sha1": "43fcaec99a1c4b65191725cb86b2814df67db054",
+          "sha256": "569a34b231d049bd3476f1d5dcfceccc3bf4c8e5743756b636142cfbdbd59438"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t49-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "9ee622c90735143dc1ca2c1dcc2dbd1058f5bd6a369f1f437885e3f5fcca232b"
+      },
+      "sections": {
+        "bytes": 2010495,
+        "git_blob_sha1": "2a87ba49348aa104f0f4f2edf68b5010df187fed",
+        "inside": {
+          "bytes": 8633745,
+          "git_blob_sha1": "b668d16a50402402cf9a1727e5cc0c9e1b14c800",
+          "sha256": "dc19b5e2d201a8fc9ddb7da5739665cbf0c2b872e017fab341dfda6a79e1b80b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t49-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "2b46903e7baa6e1adc7d840e0ebeac3cd01efcb641b5380f271ab5a4c35e0648"
+      },
+      "spans": {
+        "bytes": 2012078,
+        "git_blob_sha1": "4e3129b0359e91c6aa3567b84b7c245cdf365165",
+        "inside": {
+          "bytes": 8630012,
+          "git_blob_sha1": "1f14abb870b12eef86c4056af3994a1cd62e005a",
+          "sha256": "0d05c84c6a434de983f0fe4d497e01f2e16b8c2799073cc98c7b0fa7e3ed744a"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t49-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "a229d3bd5359497169854fb5a0d1278d73fbaeb5a2c63bcc248b6a6905d31128"
+      }
+    },
+    "LIRAE-USC-T49-P02": {
+      "entities": {
+        "bytes": 30858,
+        "git_blob_sha1": "2fa8434d7c24918ff48fe29158f7a7ade39459f6",
+        "inside": {
+          "bytes": 110884,
+          "git_blob_sha1": "4e8c24d2a5a04e311a95576a902521b74e5eb472",
+          "sha256": "24ea12492c08b22d2687f7e087bfcdf9e033bb44128d95d45ad6f9d179e2476f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t49-p02/entities.zip",
+        "rows": 314,
+        "sha256": "a911b959bf21be348e4628959a18b5c2b990f3c7ca7b8a3431ec94597aec6ec9"
+      },
+      "sections": {
+        "bytes": 643532,
+        "git_blob_sha1": "9521622a30448dbcdd1e37a2a252a7eb3d6444c5",
+        "inside": {
+          "bytes": 2926089,
+          "git_blob_sha1": "f053ff2e65eeb24e0dc34b63e7ce0e02fa99f0c0",
+          "sha256": "1bc8518bb6039a0b2341bc4701b2b83782af9bcf0885f5b601e203001f8f915b"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t49-p02/sections.zip",
+        "rows": 314,
+        "sha256": "0c06f09862bdd42981dfe68f66f24892467492eadb8d1c5e61a7e63cefd95d43"
+      },
+      "spans": {
+        "bytes": 644038,
+        "git_blob_sha1": "c9ed5550ff41f2997c234ab55d8c21165193ad4c",
+        "inside": {
+          "bytes": 2925022,
+          "git_blob_sha1": "d314c24048fa198800d4980f9b3576163717da43",
+          "sha256": "41ac85ad972af48cab5f7174f47b27e17781fe58525e1fd81a489a1b2996a985"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t49-p02/spans.zip",
+        "rows": 314,
+        "sha256": "dcc03b16d2167e98f17efdfdd34bb1bce5ab44d034ec368c81624e54013c8dd2"
+      }
+    },
+    "LIRAE-USC-T50-P01": {
+      "entities": {
+        "bytes": 97767,
+        "git_blob_sha1": "1d9e501793a888a815c7714afa2f758c8d7108b0",
+        "inside": {
+          "bytes": 352606,
+          "git_blob_sha1": "3e846d28d1729859f2b83699eb6f254cd9c11bb7",
+          "sha256": "8e0739386abb1388d276a928a56aeb726f69f5a71edeef066172524ee1621bed"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t50-p01/entities.zip",
+        "rows": 1000,
+        "sha256": "76521b3e1b2dc2c6fd13f2cb350f563cf7f98db34947cc71935dbc1fbddaacf6"
+      },
+      "sections": {
+        "bytes": 1336215,
+        "git_blob_sha1": "a12175c7b1a1ff35c8e2bb0831e6278e4204689b",
+        "inside": {
+          "bytes": 5979956,
+          "git_blob_sha1": "e3fac92cfa5554a57a053663deea3b16d0b27dc8",
+          "sha256": "c38211843e180d06d2ade126af9c54d1e247163210195f7a273e13a639866cdd"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t50-p01/sections.zip",
+        "rows": 1000,
+        "sha256": "e56391b1128fd77ab97671287135caa2508cd6ddbc3ece940c90cd0f27fc159b"
+      },
+      "spans": {
+        "bytes": 1337531,
+        "git_blob_sha1": "3882b6cd8a113bcf3ef0bfbad0b70ebcdc8fb928",
+        "inside": {
+          "bytes": 5976534,
+          "git_blob_sha1": "0d3ed49e6606a40f2b20e31ce956b5482924dedc",
+          "sha256": "a0c371890c517d8e84617fa0104a2788fae4b21c50f8a8bd871f0c08518d6c6c"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t50-p01/spans.zip",
+        "rows": 1000,
+        "sha256": "7029208a4815064cbf3b099f90a6e72a197a900c2bf51a3176f7becc59eaf57c"
+      }
+    },
+    "LIRAE-USC-T50-P02": {
+      "entities": {
+        "bytes": 41286,
+        "git_blob_sha1": "9f580bb2c24285efb2bbe77afd6aaf3706e18c70",
+        "inside": {
+          "bytes": 147834,
+          "git_blob_sha1": "7ad5cfd896a13b9f4ce4595c8318ba08fc273bd6",
+          "sha256": "611ed2c11fb72ae558c76d4ca0eaa9c208f7de2c87255c297af6d11e3b27909f"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t50-p02/entities.zip",
+        "rows": 420,
+        "sha256": "b24193f9903f1ba7f49d31686d9dd629fc8c35b8df633e56307f298f10f597ae"
+      },
+      "sections": {
+        "bytes": 383824,
+        "git_blob_sha1": "1d2aa4dfdd6a321f65e9af426a35190cc393f3e4",
+        "inside": {
+          "bytes": 1678468,
+          "git_blob_sha1": "b100099d2b1b03f5419a060fe5f8527d6512a025",
+          "sha256": "619084826b3d35df1bc392ac8d3b5986ea76ab6d6579888f6227c3b772efb587"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t50-p02/sections.zip",
+        "rows": 420,
+        "sha256": "fb1a47babf592e707cd99841a2094dd0b30b3f37fdd8b1c71dc9d972c71db82e"
+      },
+      "spans": {
+        "bytes": 384149,
+        "git_blob_sha1": "1a9a887e86fd3544725f51591e21f416c7676152",
+        "inside": {
+          "bytes": 1677048,
+          "git_blob_sha1": "d848bad25aeb6e4c0d8c1019f26860f95667511d",
+          "sha256": "15b8278557c12e6f22d62a526780864177fcacdd2acb9c6a28a2e288b8b9649d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t50-p02/spans.zip",
+        "rows": 420,
+        "sha256": "84861ea35cec864b9104bb2f910355f96b2b74f034fcaac2294a5679061f73c4"
+      }
+    },
+    "LIRAE-USC-T51": {
+      "entities": {
+        "bytes": 24056,
+        "git_blob_sha1": "6e38e12bfb7801fecd974a064c9865f0c32ab92a",
+        "inside": {
+          "bytes": 86732,
+          "git_blob_sha1": "6ced71969278100fee508e6ce1eb0e78e12e9082",
+          "sha256": "ed4194c9791a333e7a0454d16624040578cc77b4a53766262c32241fd17b0bb6"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t51/entities.zip",
+        "rows": 245,
+        "sha256": "45862d4afe0b4eb3dbfe4726388e69cef08a8f4605c9c49f803c4a7388504f39"
+      },
+      "sections": {
+        "bytes": 284121,
+        "git_blob_sha1": "e0a20b4f9485b35666d8e65ad439f4c0b6545855",
+        "inside": {
+          "bytes": 1145616,
+          "git_blob_sha1": "21f89a1d2ac8b12369e0b12e6e6f10a859de0ad9",
+          "sha256": "456aa47d42e241052317b31339a4d1c8367502110a3de093ba1e0f57175c70de"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t51/sections.zip",
+        "rows": 245,
+        "sha256": "1c1923f173d1cf54ad5ddf273ade1649d8029a7e2b1c4d53d84a9774c742253b"
+      },
+      "spans": {
+        "bytes": 284434,
+        "git_blob_sha1": "86703512f1afe51d197f811644df695fcc55a70b",
+        "inside": {
+          "bytes": 1144596,
+          "git_blob_sha1": "e0f6b1f64adc588d318ad12c2b654311c11fa981",
+          "sha256": "d3f6de9303e0aef1ca0c9594a9bd03bde320cadf025689d145b8b5eb4a4ea56d"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t51/spans.zip",
+        "rows": 245,
+        "sha256": "02f67966e6d6f4fa04f09f15a397b28e2ed478391378968f0aebed151f48a9ac"
+      }
+    },
+    "LIRAE-USC-T52": {
+      "entities": {
+        "bytes": 16910,
+        "git_blob_sha1": "7fd136345a11b6745d99d673542e47b6e52488fe",
+        "inside": {
+          "bytes": 60540,
+          "git_blob_sha1": "2dc5257b43d3200788fbf8165690c02811ed46bb",
+          "sha256": "df985b6394eb6380d3df43213975c786f073c8d4a17fc5b89efa3e3216c62cf7"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t52/entities.zip",
+        "rows": 171,
+        "sha256": "af0bc4c45eb37d619ccc6651da1c9921d83a7c17c0cc073610adaac8717785dd"
+      },
+      "sections": {
+        "bytes": 180856,
+        "git_blob_sha1": "a83e35167c8f6990c31e31b5ab219f0e1dbf1415",
+        "inside": {
+          "bytes": 837648,
+          "git_blob_sha1": "2b161d7ef4c611c2a73eb3ea3f2057e5c3160a06",
+          "sha256": "69efa170f8a756b6eb0ed0cf603b93d301e1d34936ff842cfd11f452cdcc8333"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t52/sections.zip",
+        "rows": 171,
+        "sha256": "8045f72bb06aeacbba07c20ccda2822ba118229aba0de88f58a45d490762b27e"
+      },
+      "spans": {
+        "bytes": 181080,
+        "git_blob_sha1": "8313a8b891edbdd409ff35bf8294930c61ac7ae2",
+        "inside": {
+          "bytes": 836931,
+          "git_blob_sha1": "727cf937998403e4741b0dbf981136c641ffaa0a",
+          "sha256": "c284a2f0bcca52ef4e10c4ee55538fbac3ba3878f777f62f4ee879a4479e7136"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t52/spans.zip",
+        "rows": 171,
+        "sha256": "d5532568b7903c2bf560ee1031f21c2257de794ae6e9dde46305e602069c2a00"
+      }
+    },
+    "LIRAE-USC-T54": {
+      "entities": {
+        "bytes": 35542,
+        "git_blob_sha1": "2074dfae911962034ec6fe98251cb45722c7a0a2",
+        "inside": {
+          "bytes": 129230,
+          "git_blob_sha1": "3b97fc52d0948e5988b986b81ba8b277e309020b",
+          "sha256": "11a2fe93dc6afec8396523fdd8a8dd6e5ccfc261c4bcde9b011d0b44967e8403"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t54/entities.zip",
+        "rows": 363,
+        "sha256": "2de2f9bbca906e407a6476a580a1572fb38acd46e3555f3178b9599e652a6e5f"
+      },
+      "sections": {
+        "bytes": 258881,
+        "git_blob_sha1": "9205d5324d15cc67996723224db38189064f4268",
+        "inside": {
+          "bytes": 1025157,
+          "git_blob_sha1": "f72e161dca85d3ae21d09f10eb2b0095fd55f7af",
+          "sha256": "d66440bb8c81f027a69a0853db965484795286ce35b6ee65ae0722e7361f76ac"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t54/sections.zip",
+        "rows": 363,
+        "sha256": "5755d9a283746369cdeedba79288c1e8e70fa3b559ed023573aa4338765f21d6"
+      },
+      "spans": {
+        "bytes": 259303,
+        "git_blob_sha1": "9c9e32b54d2599ca5cff6c9d31d0686cf0250623",
+        "inside": {
+          "bytes": 1023222,
+          "git_blob_sha1": "b86a038db061d9789d392f49bcffd47ecdb170e6",
+          "sha256": "3967dee35a61ff0c990872dcdac13d4e4c29e463403c4d0fb75a9d0dd47364ef"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-t54/spans.zip",
+        "rows": 363,
+        "sha256": "0e2defd03e3e36c9280b711bc7a76d48f171b6b1c5a702e591087e11a2e7df7d"
+      }
+    },
+    "LIRAE-USC-TNA": {
+      "entities": {
+        "bytes": 129,
+        "git_blob_sha1": "fa9cc9ea07b4370dedbc6cb4489fad83b3b0a447",
+        "inside": {
+          "bytes": 3,
+          "git_blob_sha1": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-tna/entities.zip",
+        "rows": 0,
+        "sha256": "d9193c7b027bc92191dc2c9f8a3d87b3bf7a660cd857c5cbb64a5002f12e0588"
+      },
+      "sections": {
+        "bytes": 325,
+        "git_blob_sha1": "e68791d250c5d9c429165ee6138abbcba8b1aa12",
+        "inside": {
+          "bytes": 2081,
+          "git_blob_sha1": "aecd2f6b9ca64f89f28f09a482aa4e3adf8971ac",
+          "sha256": "8582e9e01ddd77a9f5f440784beb15dad4cb44027693f5cfc2b5229b1d3724bd"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-tna/sections.zip",
+        "rows": 9,
+        "sha256": "500c3fb6427c948c6f637bac40ace36a99e95a22315cbf0ccc5458e92e2751c1"
+      },
+      "spans": {
+        "bytes": 123,
+        "git_blob_sha1": "6f1ad5798030f6faabdfc75a9039828be08c1a6d",
+        "inside": {
+          "bytes": 3,
+          "git_blob_sha1": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "path": "docs/implementation/reports/evidence/legal_ir_autoencoder/lirae-usc-tna/spans.zip",
+        "rows": 0,
+        "sha256": "9323809385f7786c3c3dfcaa70fb24dccac33be680e8f2151516391debea5ad7"
+      }
+    }
+  }
+}
