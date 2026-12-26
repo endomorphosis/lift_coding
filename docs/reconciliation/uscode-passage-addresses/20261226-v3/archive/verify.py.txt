@@ -1,0 +1,523 @@
+"""Read the pinned source history without running any code it contains."""
+
+import argparse
+import hashlib
+import io
+import json
+import re
+import stat
+import zipfile
+from pathlib import Path
+
+SNAPSHOT = "9c07f2ba5a604722c61e951ddd6ec4ea0454c107c9d532dc1df1fc2794e599e8"
+CHECKS = ("payload.zip", "verify.py.txt")
+SCHEMA = "occurrence-history/v1"
+LIMIT = 12_000_000
+STAMP = (2026, 12, 26, 0, 0, 0)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def read(p, cap=LIMIT):
+    require(p.resolve(strict=True) == p.absolute(), "symlink in input path")
+    st = p.stat()
+    require(stat.S_ISREG(st.st_mode) and st.st_size <= cap, "invalid input file")
+    with p.open("rb") as src:
+        data = src.read(cap + 1)
+    require(len(data) == st.st_size and st == p.stat(), "file changed")
+    return data
+
+
+def pairs(items):
+    value = dict(items)
+    require(len(value) == len(items), "duplicate JSON key")
+    return value
+
+
+def parse(raw):
+    return json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=pairs,
+        parse_constant=lambda _: require(False, "non-finite number"),
+    )
+
+
+def member(name):
+    require(
+        len(name) <= 176
+        and re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*", name)
+        and not {"..", "."}.intersection(name.split("/")),
+        "invalid relative path",
+    )
+    return name
+
+
+def match(data, rec):
+    oid = hashlib.sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
+    require(
+        len(data) == rec["bytes"] and sha(data) == rec["sha256"] and oid == rec["git_blob"],
+        "file identity",
+    )
+
+
+def build_zip(files):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", allowZip64=False) as out:
+        for key in sorted(files):
+            zi = zipfile.ZipInfo(member(key), date_time=STAMP)
+            zi.create_system = 3
+            zi.external_attr = 0o100644 << 16
+            out.writestr(zi, files[key], compress_type=zipfile.ZIP_STORED)
+    return stream.getvalue()
+
+
+def unpack(payload, records):
+    require(
+        len(payload) <= LIMIT and sum(m["bytes"] for m in records.values()) <= LIMIT,
+        "archive limit",
+    )
+    files = {}
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        infos = z.infolist()
+        require(
+            not z.comment and [q.filename for q in infos] == sorted(records), "member inventory"
+        )
+        for zi in infos:
+            key = member(zi.filename)
+            size = records[key]["bytes"]
+            require(
+                zi.file_size == zi.compress_size == size
+                and zi.compress_type == zipfile.ZIP_STORED
+                and zi.external_attr == 0o100644 << 16
+                and zi.orig_filename == key
+                and not zi.flag_bits
+                and not zi.extra
+                and not zi.comment
+                and zi.date_time == STAMP,
+                "unexpected ZIP layout",
+            )
+            data = z.read(zi)
+            match(data, records[key])
+            files[key] = data
+    require(build_zip(files) == payload, "noncanonical archive")
+    return files
+
+
+def encoded(x):
+    return (
+        json.dumps(x, sort_keys=True, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+    ).encode()
+
+
+def pin_blob(b):
+    return {"bytes": len(b), "sha256": sha(b)}
+
+
+def transport(name, b):
+    return {
+        "path": name,
+        "sha256": sha(b),
+        "stored_sha256": sha(b),
+        "bytes": len(b),
+        "stored_bytes": len(b),
+    }
+
+
+def metadata(snap, payload, verifier, usage):
+    return {
+        "schema": SCHEMA,
+        "inventory": snap,
+        "snapshot_sha256": sha(encoded(snap)),
+        "files": {
+            "payload.zip": transport("payload.zip", payload),
+            "verify.py.txt": transport("verify.py.txt", verifier),
+        },
+        "documentation": transport("USAGE.md", usage),
+    }
+
+
+def check_history(snap, files):
+    policy = {
+        "structural_only": True,
+        "includes_holdout": True,
+        "model_execution": False,
+        "training_authorized": False,
+        "legal_authority": False,
+        "source_origin_authenticated": False,
+        "semantic_acceptance": False,
+        "formalized": False,
+        "lean_executed": False,
+        "heldout_evaluated": False,
+    }
+    require(
+        snap["schema"] == "occurrence-sources/v1" and encoded(snap["policy"]) == encoded(policy),
+        "scope",
+    )
+    require(len(files) == 49 and sum(k.endswith(".py") for k in files) == 24, "inventory counts")
+    require(len(snap["derived_by_reversing_edits"]) == 4, "edit history")
+    source = "91ca1838853ac82d7a12dd4ab47d9686f47667f9"
+    runs = ["real-0" + str(i) for i in range(1, 5)]
+    plans = snap["plans"]
+    require(set(plans) == set(runs + ["staged", "published"]), "build plans")
+    for tag, plan in plans.items():
+        require(len(plan) == (12 if tag in runs else 17), "plan shape")
+        for n, k in plan.items():
+            member(n)
+            if n == "docs/autoformalization-hub.json":
+                require(
+                    k == ("@published" if tag == "published" else "@historical"), "catalog version"
+                )
+                cat = snap["catalogs"][k[1:]]
+                require(
+                    cat["path"] == n
+                    and files[plan[n[:-4] + "sha256"]] == (cat["sha256"] + "\n").encode(),
+                    "catalog pin",
+                )
+            else:
+                require(k in files, "linked input")
+    reports = []
+    for tag in runs:
+        root = "checks/" + tag + "/"
+        lines = files[root + "sources.sha256"].decode("ascii").splitlines()
+        require(len(lines) == 11, "checksum count")
+        names = set()
+        for line in lines:
+            h, n = line.split("  ")
+            require(n not in names and n in plans[tag], "repeated or unknown name")
+            names.add(n)
+            k = plans[tag][n]
+            require(
+                h
+                == (
+                    snap["catalogs"]["historical"]["sha256"]
+                    if k == "@historical"
+                    else sha(files[k])
+                ),
+                "draft revision",
+            )
+        require(
+            names == set(plans[tag]) - {"docs/autoformalization-hub.sha256"}, "missing run input"
+        )
+        body = files[root + "report.json"]
+        require(pin_blob(body) == snap["historical"][tag]["report"], "original report")
+        reports.append(parse(body))
+    report_name = "docs/autoformalization-occurrences-report.json"
+    reports.extend(
+        [parse(files[plans["published"][report_name]]), parse(files["checks/bound.json"])]
+    )
+    sequence = ["portable", "portable", "bound", "portable", "portable", "bound"]
+    require([r["view_input"] for r in reports] == sequence, "view versions")
+    latest = reports[-2]["checks"]
+    modes = {"exact_contiguous": 178892, "nonspace_support": 363460, "unicode_support": 837}
+    for i, r in enumerate(reports):
+        c = r["checks"]
+        label = sequence[i]
+        require(
+            r["source"] == source == c["source"]
+            and r["files_checked"] is True
+            and r["manifest"] == "0c6c05582fda19f36c75b166c5c1afecdab156241ce73728f564802b52eacac6",
+            "edition",
+        )
+        require(
+            all(
+                r[q] is False
+                for q in (
+                    "formalized",
+                    "full_profile_parity",
+                    "heldout_evaluated",
+                    "lean_executed",
+                    "legal_authority",
+                    "model_loaded",
+                    "semantic_acceptance",
+                    "source_origin_authenticated",
+                    "training_authorized",
+                    "xml_file_byte_offsets",
+                )
+            ),
+            "unsupported claim",
+        )
+        require(
+            all(
+                c[q] is False
+                for q in (
+                    "ap1_terms_regenerated",
+                    "heldout_evaluated",
+                    "legal_authority",
+                    "raw_source_wording_output",
+                    "semantic_acceptance",
+                    "source_origin_authenticated",
+                    "training_authorized",
+                    "unicode_relation_invertibility_proved",
+                    "xml_file_byte_offsets",
+                )
+            ),
+            "unsupported claim in checks",
+        )
+        require(
+            all(
+                c[q] is True
+                for q in ("includes_holdout", "structural_only", "parsed_section_text_offsets")
+            ),
+            "scope of addresses",
+        )
+        require(
+            c["house_zip"] == snap["external"]["house"]
+            and c["coverage_ledger"] == snap["external"][label]
+            and c["coverage_term_fingerprint_rows"] == (541565 if label == "bound" else 0),
+            "input versions",
+        )
+        require(
+            c["roles"] == {"canary": 3193, "holdout": 3092, "train": 50406, "validation": 6240},
+            "physical assignments",
+        )
+        require(
+            c["records"] == 62931 == c["unambiguous_records"] + 137
+            and c["ambiguous_records"] == 137
+            and c["unresolved_records"] == 0,
+            "records",
+        )
+        require(
+            c["views"] == 541565 == c["unambiguous_views"] + 597
+            and c["ambiguous_views"] == 597
+            and c["unresolved_views"] == 0,
+            "views",
+        )
+        require(
+            (
+                c["counts"]["sites"],
+                c["counts"]["sites_without_records"],
+                c["counts"]["record_target_pairs"],
+            )
+            == (65709, 2778, 63321),
+            "sites",
+        )
+        require(
+            [c["ledgers"][q]["rows"] for q in ("records", "targets", "views")]
+            == [62931, 65709, 543189],
+            "ledger denominators",
+        )
+        require(
+            all(c["ledgers"][k] == latest["ledgers"][k] for k in ("records", "targets")),
+            "changed source ledger",
+        )
+        ap = c["passages"]
+        require(
+            [ap[q] for q in ("offered", "ambiguous", "unresolved", "large")]
+            == [187099, 23372, 354394, 72],
+            "grammar denominator",
+        )
+        if i == 0:
+            require(
+                c["unicode_trace"]["refusal_counts"] == {"input-character-limit": 6115}
+                and c["view_target_modes"]["unicode_projection_only"] == 6115,
+                "historical refusals",
+            )
+        else:
+            require(
+                c["ledgers"] == latest["ledgers"]
+                and c["view_target_modes"] == modes
+                and c["unicode_trace"]["refusal_counts"] == {},
+                "ledger disagreement",
+            )
+            require(
+                c["unicode_trace"]["character_limit"]
+                == c["unicode_trace"]["decomposition_limit"]
+                == 1000000,
+                "trace limits",
+            )
+    require(reports[1] == reports[3], "two portable reports")
+    for older, newer in ((reports[3], reports[4]), (reports[2], reports[5])):
+        new = newer["checks"]
+        require(
+            older["checks"]
+            == {
+                k: v
+                for k, v in new.items()
+                if k not in {"ambiguity", "members_without_sections", "site_contexts"}
+            },
+            "changed comparisons",
+        )
+    require(
+        {k for k in latest if reports[-1]["checks"].get(k) != latest[k]}
+        == {
+            "coverage_header_sha256",
+            "coverage_ledger",
+            "coverage_stream",
+            "coverage_term_fingerprint_rows",
+        },
+        "changed bound result",
+    )
+    a = latest["ambiguity"]
+    groups = {int(k): n for k, n in a["by_site_count"].items()}
+    require(
+        sum(groups.values()) == a["groups"] == a["isolated_equal_sides"] == 45
+        and sum(k * v for k, v in groups.items()) == a["records"] == 137
+        and sum(k * k * v for k, v in groups.items()) == a["record_target_pairs"] == 527
+        and a["views"] == 597
+        and a["view_target_links"] == 2221,
+        "lost alternatives",
+    )
+    require(
+        latest["members_without_sections"] == ["usc11a.xml", "usc28a.xml", "usc50A.xml"],
+        "missing archive members",
+    )
+    controls = parse(files["checks/controls.json"])
+    require(
+        controls["passed"] is True and controls["count"] == len(controls["refusals"]) == 22,
+        "refusals",
+    )
+    independent = parse(files["checks/real-02/independent.json"])
+    extents = parse(files["checks/real-02/extents.json"])
+    require(
+        extents["checks_passed"] is independent["all_checks_passed"] is True
+        and extents["links"] == sum(extents["by_member"].values()) == 543189
+        and independent["modes"] == extents["modes"] == modes
+        and independent["unique"] == latest["unambiguous_view_target_modes"]
+        and independent["roles"] == latest["roles"]
+        and independent["rows"] == 541565,
+        "independent reports",
+    )
+    require(
+        parse(files["checks/scalar-check.json"])
+        == {"changed": 4928, "disagreements": 0, "scalars": 1112064, "unicode": "15.0.0"},
+        "scalar check",
+    )
+    replay = parse(files["checks/replay.json"])
+    require(
+        replay["snapshot_sha256"] == snap["basis_sha256"]
+        and replay["observed_inputs"] == snap["external"]
+        and replay["independent_inputs"] is False
+        and replay["historical_scripts_checked"] == 4
+        and replay["source_revisions_checked"] == 16,
+        "replay inputs",
+    )
+    require(
+        all(
+            replay[k] is False
+            for k in (
+                "training_authorized",
+                "semantic_acceptance",
+                "legal_authority",
+                "heldout_evaluated",
+            )
+        ),
+        "replay scope",
+    )
+    for i, (run, r) in enumerate(zip(runs, replay["runs"], strict=True)):
+        old = reports[i]
+        names = "checks/" + run + "/"
+        require(
+            r
+            == {
+                "run": run,
+                "exit": 0,
+                "downloaded": 0,
+                "source_sha256": sha(files[names + "sources.sha256"]),
+                "report_sha256": sha(files[names + "report.json"]),
+                "view_input": sequence[i],
+                "checked_ledger_files": {
+                    k: v["sha256"] for k, v in old["checks"]["ledgers"].items()
+                }
+                if i < 2
+                else {},
+            },
+            "replay mismatch",
+        )
+    return {
+        "archived_files": len(files),
+        "python_files": 24,
+        "reconstructed_scripts": 4,
+        "reports_checked": len(reports),
+        "recorded_reruns": 4,
+        "historical_refusals": 6115,
+        "archived_negative_checks": 22,
+        "records": 62931,
+        "views": 541565,
+        "ambiguous_records": 137,
+        "ambiguous_views": 597,
+        "sites_without_records": 2778,
+        "executed_payload": False,
+        "legal_authority": False,
+        "training_authorized": False,
+        "formalized": False,
+    }
+
+
+def verify(root, pin, *, restore=None, version=None, catalog=None):
+    require(root.is_dir() and root.resolve() == root.absolute(), "archive directory")
+    raw = read(root / "index.json", 262144)
+    require(sha(raw) == pin, "external index digest")
+    meta = parse(raw)
+    require(
+        {x.name for x in root.iterdir()} == set(CHECKS) | {"USAGE.md", "index.json"},
+        "unexpected files",
+    )
+    snap = meta["inventory"]
+    require(sha(encoded(snap)) == SNAPSHOT, "snapshot pin")
+    payload = read(root / "payload.zip")
+    require(
+        raw
+        == encoded(metadata(snap, payload, read(root / "verify.py.txt"), read(root / "USAGE.md"))),
+        "transport",
+    )
+    files = unpack(payload, snap["files"])
+    checked = check_history(snap, files)
+    require(
+        (version is None) == (catalog is None) and (restore is not None or version is None),
+        "restore arguments",
+    )
+    if version is not None:
+        require(version in snap["plans"], "unknown version")
+        layout = {}
+        for name, k in snap["plans"][version].items():
+            if k.startswith("@"):
+                layout[name] = read(catalog)
+                match(layout[name], snap["catalogs"][k[1:]])
+            else:
+                layout[name] = files[k]
+        files = layout
+    if restore is not None:
+        require(
+            restore.absolute() == restore.resolve() and restore.parent.is_dir(), "output parent"
+        )
+        restore.mkdir(mode=0o700, exist_ok=False)
+        for name, body in sorted(files.items()):
+            target = restore / member(name)
+            target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            with target.open("xb") as dst:
+                dst.write(body)
+            require(read(target) == body, "write failed")
+    return dict(checked, restored=len(files) if restore is not None else 0, version=version)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("index_sha256")
+    parser.add_argument("--restore", type=Path)
+    parser.add_argument("--version")
+    parser.add_argument("--catalog", type=Path)
+    cli = parser.parse_args()
+    print(
+        json.dumps(
+            verify(
+                cli.directory,
+                cli.index_sha256,
+                restore=cli.restore,
+                version=cli.version,
+                catalog=cli.catalog,
+            ),
+            sort_keys=True,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

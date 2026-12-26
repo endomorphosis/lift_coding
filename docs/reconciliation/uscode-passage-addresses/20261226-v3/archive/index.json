@@ -1,0 +1,462 @@
+{
+  "documentation": {
+    "bytes": 4556,
+    "path": "USAGE.md",
+    "sha256": "6874702c669b5dcb906f2032fef965212febd3963151447df74a9588f44b9506",
+    "stored_bytes": 4556,
+    "stored_sha256": "6874702c669b5dcb906f2032fef965212febd3963151447df74a9588f44b9506"
+  },
+  "files": {
+    "payload.zip": {
+      "bytes": 788780,
+      "path": "payload.zip",
+      "sha256": "15ba9eab3c4d62bc11d4664c57c0edb6bc8fbf17df71a22f65967075cce1a354",
+      "stored_bytes": 788780,
+      "stored_sha256": "15ba9eab3c4d62bc11d4664c57c0edb6bc8fbf17df71a22f65967075cce1a354"
+    },
+    "verify.py.txt": {
+      "bytes": 17827,
+      "path": "verify.py.txt",
+      "sha256": "cedbc9244ead654824cb3e860d8a189f7a44e914c1d0c6b974adf3ccb3aded84",
+      "stored_bytes": 17827,
+      "stored_sha256": "cedbc9244ead654824cb3e860d8a189f7a44e914c1d0c6b974adf3ccb3aded84"
+    }
+  },
+  "inventory": {
+    "basis_sha256": "885ec046468b18db5f518bbf2ea549299755164f8cb69be3c8eebf08968b7098",
+    "catalogs": {
+      "historical": {
+        "bytes": 4657748,
+        "commit": "0fa8b13fdbe1502fedd3e7b5a9e169141db08e54",
+        "git_blob": "3b674f06fdfbd26a39abef908aeb612a13af2a7e",
+        "path": "docs/autoformalization-hub.json",
+        "sha256": "ac26bc144930c2ae106186ed2dc0cb32d359e23728a9deb75bd2840d5a85d1fc"
+      },
+      "published": {
+        "bytes": 5645508,
+        "commit": "34987aabc7592a0861d9121c1d3b837a781e8373",
+        "git_blob": "6bc73b5db312e05ce266dea41e8aea051b982fbb",
+        "path": "docs/autoformalization-hub.json",
+        "sha256": "b2b3e720ae0aab71e09d3e803ba3c03e4243b63b028172ce1ac9d49310dccd13"
+      }
+    },
+    "derived_by_reversing_edits": [
+      "real-01/scripts/autoformalization_occurrences.py",
+      "real-01/scripts/autoformalization_provenance_join.py",
+      "real-01/scripts/autoformalization_unicode.py",
+      "real-02/scripts/autoformalization_provenance_join.py"
+    ],
+    "earlier": "701e0716d152303087a2c6a3ba0484103c146789",
+    "earlier_hub": "fb6e5b8d95ad6334d537f8a710bd32d906b0dfbb",
+    "external": {
+      "bound": {
+        "bytes": 38968714,
+        "sha256": "cb1b3c3c9e8c47ddf87a90a6838e5599748cae24e8865aaabff7c57ff78e6bb0"
+      },
+      "house": {
+        "bytes": 108610077,
+        "sha256": "55c8d19543c4a972a33e33532b592ac3984c83fdcb04de9f5a64ef1f8483d300"
+      },
+      "portable": {
+        "bytes": 30190463,
+        "sha256": "db85e6b26175a249d323c938c430ebb38bd758bf8d3682814a44715ba436520c"
+      }
+    },
+    "files": {
+      "checks/all-tests-01.log": {
+        "bytes": 51500,
+        "git_blob": "096cf9fb5224efa331bb8f0239d1d70bd20f925e",
+        "sha256": "e66df062caba023571791181330df3919081ca0f87499c06e6e33a65409dae2b"
+      },
+      "checks/bound.json": {
+        "bytes": 26429,
+        "git_blob": "ac5b69e7dfb995e0b4dede67779320a20c94cc78",
+        "sha256": "36b85f35071b96cf194c55183d42112ca5ce1d064d8e9cac93195e7e394de9b4"
+      },
+      "checks/check-extents.py": {
+        "bytes": 3550,
+        "git_blob": "c7c86ed4736b130837da2ecaed2840fe42b752d0",
+        "sha256": "14388f7d99dc0cc9abf629dbcf386518eb0322c3e5134e3a8900d2c53878cc97"
+      },
+      "checks/controls.json": {
+        "bytes": 1649,
+        "git_blob": "8e637a21d75162834633b75a221053a189ba013b",
+        "sha256": "2c4660f23ab8b6cf0e58506ab87a9da0bf3fb4385786ecf9a23720dcc74a7358"
+      },
+      "checks/negative.py": {
+        "bytes": 4540,
+        "git_blob": "267d68725e162a3abdead9a949490864e563fdf7",
+        "sha256": "2c73dd23d9d9ba02ac4b2e2cc7f23023e727c4fa9185f1013f038bd656b5ecea"
+      },
+      "checks/new-tests-03.log": {
+        "bytes": 11473,
+        "git_blob": "9daaacbe395ccb91ece4df1bcbdeddfbf3cae42e",
+        "sha256": "2a0f83482bb064d8074f2b059ab7f0f42a8c53ef7ca79b0d31e03a70e3e2dc96"
+      },
+      "checks/real-01/report.json": {
+        "bytes": 26129,
+        "git_blob": "c06f616652fadbbe631c87241e2fd434abae6a47",
+        "sha256": "1642f07dd25d5d65590200d6200d84d217a3b36628fd3203f2dca01ae7423622"
+      },
+      "checks/real-01/sources.sha256": {
+        "bytes": 1143,
+        "git_blob": "48711b67cf87ba20e567cbd68d68978456632c8d",
+        "sha256": "b416eea730d9768f8d78f88ce1594a51514a15fa9d7b7cfc83d362d80b1c8b3d"
+      },
+      "checks/real-02/extents.json": {
+        "bytes": 1371,
+        "git_blob": "3e79936a507dd3f484f5281186ff532be2f6e474",
+        "sha256": "e57cc07d769113d0ae459bc780ef2003de26ce7f6c5437ab52b23d81c9f9004e"
+      },
+      "checks/real-02/independent.json": {
+        "bytes": 555,
+        "git_blob": "5f9a33cf57dcd6b85ab0ebd78a7c6581ed41a947",
+        "sha256": "d5a1b0d3eb17da81ff6a24298e78e1c2d7eb08d7dd0114d765711545384fc442"
+      },
+      "checks/real-02/report.json": {
+        "bytes": 25943,
+        "git_blob": "7c316e6e8c5581d378cac76b371af8b10202feb3",
+        "sha256": "f52814c472145afcd9c363666f2d8195aab91b4170f7218fecf5b89adef9cc43"
+      },
+      "checks/real-02/sources.sha256": {
+        "bytes": 1143,
+        "git_blob": "80b716286a90bde3fcb2143225a54ec85150d6ee",
+        "sha256": "f8e0bf17b5150aea958a4cad0a1d1a53a392445d254780e18bf490ae6070e588"
+      },
+      "checks/real-03/report.json": {
+        "bytes": 25950,
+        "git_blob": "321fecab9458376838119e6b75a1e051a04b6188",
+        "sha256": "55db1059e77e4247a16d314ae93fb57fd549586a1018cbb96e66ec06ed2c3f56"
+      },
+      "checks/real-03/sources.sha256": {
+        "bytes": 1143,
+        "git_blob": "e63076dc313b6d76fbad90ad519876153a129396",
+        "sha256": "e97878b13809d03232f7d2103bd9a65fe6273d859091e1095a3a1f987e4cc4ed"
+      },
+      "checks/real-04/report.json": {
+        "bytes": 25943,
+        "git_blob": "7c316e6e8c5581d378cac76b371af8b10202feb3",
+        "sha256": "f52814c472145afcd9c363666f2d8195aab91b4170f7218fecf5b89adef9cc43"
+      },
+      "checks/real-04/sources.sha256": {
+        "bytes": 1143,
+        "git_blob": "9502f23c9d8c3d815636263f04e03c74af1892b1",
+        "sha256": "f2266d91027e97b122f749dc05f6c2b8e47602175e86644edfc3d1dd3967d1d0"
+      },
+      "checks/replay.json": {
+        "bytes": 2149,
+        "git_blob": "d627c67ffee7999db9366c83a05cf745474d6efd",
+        "sha256": "99f1b486ba8864dc8b45cdf8022c5cf15ed8414347d881af74ddfd29af1d2525"
+      },
+      "checks/scalar-check.json": {
+        "bytes": 79,
+        "git_blob": "3d30e3363766a92da4950fc1bae86124ec1cf620",
+        "sha256": "fc69594421bb6f88dd4a4939a5187d7fd42017c4776a83530bcfc34172864172"
+      },
+      "checks/validate.py": {
+        "bytes": 5215,
+        "git_blob": "483ed311a3194fe7633eb4accf9fcedcd20f34f1",
+        "sha256": "e9fef9690b59db7c4cca2e418ff4d0a1cfad6f3f7ad11b19b4d0e103a3e517fc"
+      },
+      "prototype/scalar-validation.json": {
+        "bytes": 247,
+        "git_blob": "950489e7ceccf01e060d401de6e2d056aa03dfb6",
+        "sha256": "07bf821da1b86131c9f84717bc417bad18f54be6fc1cf95b960e9a4ece82729f"
+      },
+      "prototype/test_unicode_correspondence.py": {
+        "bytes": 7984,
+        "git_blob": "d5c8b5f3cf8626fc0a82b72c522d2c7e0d69e25d",
+        "sha256": "50f330334ead6568efb5907690ab23f6b9433be043e647cc7ac1fe452571f76c"
+      },
+      "prototype/unicode_correspondence.py": {
+        "bytes": 10333,
+        "git_blob": "679775b500c3635e63e2e877fae3ebb18fecf239",
+        "sha256": "8ad87f64cba3548dff45f488316a35d7492143c33e9892e0f04b5320c17de62d"
+      },
+      "prototype/unit-tests.txt": {
+        "bytes": 3663,
+        "git_blob": "027f59e51b7316266d15451446f3801951b067e3",
+        "sha256": "c0ff7d784fe8e165e84d323d31268d203988295a8906ac1edb552c5b62e23503"
+      },
+      "published/docs/autoformalization-coverage.json": {
+        "bytes": 2057,
+        "git_blob": "9d0e88fe65ef0206de15d235e6ea9c5219d91cd7",
+        "sha256": "23fc29c27b28146d8a076b4f57aa2d1d59b0d9a26ea36b38cd2369e3a480f62d"
+      },
+      "published/docs/autoformalization-hub.sha256": {
+        "bytes": 65,
+        "git_blob": "de22a90ce14fafd3f1759cee4072533ab38366aa",
+        "sha256": "d83e32fe7b2525e8bb60191358efd9a6cf0e5a0ebd27d15f3eb264d451769bd5"
+      },
+      "published/docs/autoformalization-occurrences-report.json": {
+        "bytes": 26422,
+        "git_blob": "9b30dda452e49068341a0f4740f5b8b852b1606d",
+        "sha256": "9ee7242c93c50691643c422664864b3fcd8f8f42d2d962470ac08b01a81d656b"
+      },
+      "published/docs/autoformalization-occurrences.json": {
+        "bytes": 1180,
+        "git_blob": "d2c343b590b480e4673ab49b7f663a3560fb30f8",
+        "sha256": "250dfba5d3622a7094a480413f6f10918657f4d2c56112011209c5041b068f63"
+      },
+      "published/docs/autoformalization-occurrences.md": {
+        "bytes": 9450,
+        "git_blob": "53fc47b248c10483c811c36983509331fbb8f85e",
+        "sha256": "55f5f7316553df9515cc00d249ec023e0f775790ce246a13de21b8b85ff42252"
+      },
+      "published/scripts/autoformalization_bundle.py": {
+        "bytes": 45708,
+        "git_blob": "fb2dfc2e8c3fbaf885a9b73038bdd9e6f999037d",
+        "sha256": "0661cd479181d7b6369b3304b033e7e133bf407d89c20359c96e9a84143ee1dd"
+      },
+      "published/scripts/autoformalization_catalog.py": {
+        "bytes": 17674,
+        "git_blob": "e9a463146636f7ae50091f9813bc85832dcaea33",
+        "sha256": "a4a7959e3330d0f0ceaaf805f47055e64393b510447be9bfa0599d8a20afef3a"
+      },
+      "published/scripts/autoformalization_cohort.py": {
+        "bytes": 20320,
+        "git_blob": "001feb179cac9e0c20a19fddd1f76e356649fff9",
+        "sha256": "840813f3953725c475a151b579d8f8f5b35b3f4355067a16596dd53f48308847"
+      },
+      "published/scripts/autoformalization_coverage.py": {
+        "bytes": 58971,
+        "git_blob": "c39aa6fe2997895d0aca4234acd1ab8e733f895e",
+        "sha256": "5f2d4f2d566f0b4d334bb78eefea0e29e686a6b738fc3e166d0a4c3cbb3188ec"
+      },
+      "published/scripts/autoformalization_occurrences.py": {
+        "bytes": 16522,
+        "git_blob": "957fbf72aa41973a050038cabbbf43fb031ecae6",
+        "sha256": "f996fa5216da04d9fbb1bec5d43a39e8fca9411e00cfb068bf4eefcbc8c8f5d5"
+      },
+      "published/scripts/autoformalization_provenance_join.py": {
+        "bytes": 44661,
+        "git_blob": "371d3ce33fb67b7fefc0d4c1559eee1ee3a824a0",
+        "sha256": "582d05930ceb3a3c628067a6e59bd6d437fef78ff6710f072d690f2edd13aad7"
+      },
+      "published/scripts/autoformalization_unicode.py": {
+        "bytes": 10314,
+        "git_blob": "563322f78d182a96101283637332151e6d52094b",
+        "sha256": "7fd3823996d97db7ae3ad82123b44d5700b404f78b90a3f6380ad4eb34878165"
+      },
+      "published/scripts/autoformalization_versions.py": {
+        "bytes": 21834,
+        "git_blob": "6f62cd219cbeba2452665d5889f21a7dfb477eff",
+        "sha256": "7bab4c28b7540ade8f7bac7a3617de841cb1a20308e3704aa97a4d9eebd094c7"
+      },
+      "published/tests/test_autoformalization_occurrences.py": {
+        "bytes": 15847,
+        "git_blob": "034c15a12ee9e174477ff195685a2d48b4b1308c",
+        "sha256": "069b2bdc4651979936db417a9ac506deb4e3fffdcebbccf071b888cfc97b0bd2"
+      },
+      "published/tests/test_autoformalization_provenance_join.py": {
+        "bytes": 29985,
+        "git_blob": "ae3e0ab054aa99b95726ac99744e3c51735ab79f",
+        "sha256": "ce1990ecb2f2bfd7b5d0c54d23b95118c24fc6d521ecb2228978a593fb2809c2"
+      },
+      "published/tests/test_autoformalization_unicode.py": {
+        "bytes": 7977,
+        "git_blob": "0e24054bc4d06579ae77a1dbd8bb30e833f247e8",
+        "sha256": "cd29ce2903ad761ae48030cf3b39dfbc5e49b9cb7fdcf71643b959bb1abac485"
+      },
+      "real-01/scripts/autoformalization_occurrences.py": {
+        "bytes": 14406,
+        "git_blob": "fb0984b29ded0a293dee12c04e2ef5a9a1d56144",
+        "sha256": "d4b9f3171f934a51b590b5c12815bce664689dc700dd2f36286a426e2a917b71"
+      },
+      "real-01/scripts/autoformalization_provenance_join.py": {
+        "bytes": 40944,
+        "git_blob": "f92d2ace7432bed9f06342d0aee8fba11140adde",
+        "sha256": "8b8b00362461f4d7db42104fe21611c29c287246020111605481fb20228d307c"
+      },
+      "real-01/scripts/autoformalization_unicode.py": {
+        "bytes": 10339,
+        "git_blob": "03a286911375bad3270d555305dca8e11dea68ad",
+        "sha256": "f63f9f9b7882cec487e9d8c6b7ed172d503464e235c2724aaf8ad2ea7dc299dc"
+      },
+      "real-02/scripts/autoformalization_provenance_join.py": {
+        "bytes": 41401,
+        "git_blob": "7d4f98112ea2c1dd98566f61ece7eaa96355abea",
+        "sha256": "6923eae73958c4181fb1e571912669329456a0ead38976717a1c3c082fffb0e4"
+      },
+      "staged/docs/autoformalization-hub.sha256": {
+        "bytes": 65,
+        "git_blob": "adbac7835dd400d0d6b0ae136e05524273526bfe",
+        "sha256": "8b1808d2fcfd572b0dbeaaba3d56fd8c6726f6f26f6f57575120f5f9d075c6d8"
+      },
+      "staged/docs/autoformalization-occurrences.md": {
+        "bytes": 7585,
+        "git_blob": "e5700c009f385425ad0bf38a2372e876d2ab6704",
+        "sha256": "d55d6b312d064fa6a4832a72a8369e449fc6cd55b4dfbd56c742cf8066a54b1d"
+      },
+      "staged/scripts/autoformalization_occurrences.py": {
+        "bytes": 15219,
+        "git_blob": "1bf7431172bd29c34c1b4847c0fd9f9070ba5035",
+        "sha256": "8859f2d9b7e5526925d40254e471e47965f566ba3541aa228a01af8bf4ffa6ac"
+      },
+      "staged/scripts/autoformalization_provenance_join.py": {
+        "bytes": 41395,
+        "git_blob": "7bcee89a834c441b692f753f9598c211e9d096b5",
+        "sha256": "81cc85b98c5bcf236f2a22ff76ab484150adddfbc9a62436fd076ce3dac2aea9"
+      },
+      "staged/tests/test_autoformalization_occurrences.py": {
+        "bytes": 14479,
+        "git_blob": "3e93c6501caedc4c813e56dc704a885d9a90dc25",
+        "sha256": "f4d42b87a254debb6e7c37017a7fae99629b1fdc32f0ba4e611283af961b78bd"
+      },
+      "staged/tests/test_autoformalization_provenance_join.py": {
+        "bytes": 27230,
+        "git_blob": "b1910818f64686687f14bac7fafdca33bbddedae",
+        "sha256": "9a4c7ddd6deb41aa651603bb482fee39d06a988df5545235236d4554ccd2ecd9"
+      }
+    },
+    "historical": {
+      "real-01": {
+        "end": "2026-12-26T04:36:31Z",
+        "report": {
+          "bytes": 26129,
+          "sha256": "1642f07dd25d5d65590200d6200d84d217a3b36628fd3203f2dca01ae7423622"
+        },
+        "start": "2026-12-26T04:34:00Z",
+        "view_input": "portable"
+      },
+      "real-02": {
+        "end": "2026-12-26T04:41:14Z",
+        "report": {
+          "bytes": 25943,
+          "sha256": "f52814c472145afcd9c363666f2d8195aab91b4170f7218fecf5b89adef9cc43"
+        },
+        "start": "2026-12-26T04:38:35Z",
+        "view_input": "portable"
+      },
+      "real-03": {
+        "end": "2026-12-26T04:44:42Z",
+        "report": {
+          "bytes": 25950,
+          "sha256": "55db1059e77e4247a16d314ae93fb57fd549586a1018cbb96e66ec06ed2c3f56"
+        },
+        "start": "2026-12-26T04:42:08Z",
+        "view_input": "bound"
+      },
+      "real-04": {
+        "end": "2026-12-26T04:51:09Z",
+        "report": {
+          "bytes": 25943,
+          "sha256": "f52814c472145afcd9c363666f2d8195aab91b4170f7218fecf5b89adef9cc43"
+        },
+        "start": "2026-12-26T04:48:28Z",
+        "view_input": "portable"
+      }
+    },
+    "plans": {
+      "published": {
+        "docs/autoformalization-coverage.json": "published/docs/autoformalization-coverage.json",
+        "docs/autoformalization-hub.json": "@published",
+        "docs/autoformalization-hub.sha256": "published/docs/autoformalization-hub.sha256",
+        "docs/autoformalization-occurrences-report.json": "published/docs/autoformalization-occurrences-report.json",
+        "docs/autoformalization-occurrences.json": "published/docs/autoformalization-occurrences.json",
+        "docs/autoformalization-occurrences.md": "published/docs/autoformalization-occurrences.md",
+        "scripts/autoformalization_bundle.py": "published/scripts/autoformalization_bundle.py",
+        "scripts/autoformalization_catalog.py": "published/scripts/autoformalization_catalog.py",
+        "scripts/autoformalization_cohort.py": "published/scripts/autoformalization_cohort.py",
+        "scripts/autoformalization_coverage.py": "published/scripts/autoformalization_coverage.py",
+        "scripts/autoformalization_occurrences.py": "published/scripts/autoformalization_occurrences.py",
+        "scripts/autoformalization_provenance_join.py": "published/scripts/autoformalization_provenance_join.py",
+        "scripts/autoformalization_unicode.py": "published/scripts/autoformalization_unicode.py",
+        "scripts/autoformalization_versions.py": "published/scripts/autoformalization_versions.py",
+        "tests/test_autoformalization_occurrences.py": "published/tests/test_autoformalization_occurrences.py",
+        "tests/test_autoformalization_provenance_join.py": "published/tests/test_autoformalization_provenance_join.py",
+        "tests/test_autoformalization_unicode.py": "published/tests/test_autoformalization_unicode.py"
+      },
+      "real-01": {
+        "docs/autoformalization-coverage.json": "published/docs/autoformalization-coverage.json",
+        "docs/autoformalization-hub.json": "@historical",
+        "docs/autoformalization-hub.sha256": "staged/docs/autoformalization-hub.sha256",
+        "docs/autoformalization-occurrences.json": "published/docs/autoformalization-occurrences.json",
+        "scripts/autoformalization_bundle.py": "published/scripts/autoformalization_bundle.py",
+        "scripts/autoformalization_catalog.py": "published/scripts/autoformalization_catalog.py",
+        "scripts/autoformalization_cohort.py": "published/scripts/autoformalization_cohort.py",
+        "scripts/autoformalization_coverage.py": "published/scripts/autoformalization_coverage.py",
+        "scripts/autoformalization_occurrences.py": "real-01/scripts/autoformalization_occurrences.py",
+        "scripts/autoformalization_provenance_join.py": "real-01/scripts/autoformalization_provenance_join.py",
+        "scripts/autoformalization_unicode.py": "real-01/scripts/autoformalization_unicode.py",
+        "scripts/autoformalization_versions.py": "published/scripts/autoformalization_versions.py"
+      },
+      "real-02": {
+        "docs/autoformalization-coverage.json": "published/docs/autoformalization-coverage.json",
+        "docs/autoformalization-hub.json": "@historical",
+        "docs/autoformalization-hub.sha256": "staged/docs/autoformalization-hub.sha256",
+        "docs/autoformalization-occurrences.json": "published/docs/autoformalization-occurrences.json",
+        "scripts/autoformalization_bundle.py": "published/scripts/autoformalization_bundle.py",
+        "scripts/autoformalization_catalog.py": "published/scripts/autoformalization_catalog.py",
+        "scripts/autoformalization_cohort.py": "published/scripts/autoformalization_cohort.py",
+        "scripts/autoformalization_coverage.py": "published/scripts/autoformalization_coverage.py",
+        "scripts/autoformalization_occurrences.py": "real-01/scripts/autoformalization_occurrences.py",
+        "scripts/autoformalization_provenance_join.py": "real-02/scripts/autoformalization_provenance_join.py",
+        "scripts/autoformalization_unicode.py": "real-01/scripts/autoformalization_unicode.py",
+        "scripts/autoformalization_versions.py": "published/scripts/autoformalization_versions.py"
+      },
+      "real-03": {
+        "docs/autoformalization-coverage.json": "published/docs/autoformalization-coverage.json",
+        "docs/autoformalization-hub.json": "@historical",
+        "docs/autoformalization-hub.sha256": "staged/docs/autoformalization-hub.sha256",
+        "docs/autoformalization-occurrences.json": "published/docs/autoformalization-occurrences.json",
+        "scripts/autoformalization_bundle.py": "published/scripts/autoformalization_bundle.py",
+        "scripts/autoformalization_catalog.py": "published/scripts/autoformalization_catalog.py",
+        "scripts/autoformalization_cohort.py": "published/scripts/autoformalization_cohort.py",
+        "scripts/autoformalization_coverage.py": "published/scripts/autoformalization_coverage.py",
+        "scripts/autoformalization_occurrences.py": "staged/scripts/autoformalization_occurrences.py",
+        "scripts/autoformalization_provenance_join.py": "real-02/scripts/autoformalization_provenance_join.py",
+        "scripts/autoformalization_unicode.py": "real-01/scripts/autoformalization_unicode.py",
+        "scripts/autoformalization_versions.py": "published/scripts/autoformalization_versions.py"
+      },
+      "real-04": {
+        "docs/autoformalization-coverage.json": "published/docs/autoformalization-coverage.json",
+        "docs/autoformalization-hub.json": "@historical",
+        "docs/autoformalization-hub.sha256": "staged/docs/autoformalization-hub.sha256",
+        "docs/autoformalization-occurrences.json": "published/docs/autoformalization-occurrences.json",
+        "scripts/autoformalization_bundle.py": "published/scripts/autoformalization_bundle.py",
+        "scripts/autoformalization_catalog.py": "published/scripts/autoformalization_catalog.py",
+        "scripts/autoformalization_cohort.py": "published/scripts/autoformalization_cohort.py",
+        "scripts/autoformalization_coverage.py": "published/scripts/autoformalization_coverage.py",
+        "scripts/autoformalization_occurrences.py": "staged/scripts/autoformalization_occurrences.py",
+        "scripts/autoformalization_provenance_join.py": "staged/scripts/autoformalization_provenance_join.py",
+        "scripts/autoformalization_unicode.py": "published/scripts/autoformalization_unicode.py",
+        "scripts/autoformalization_versions.py": "published/scripts/autoformalization_versions.py"
+      },
+      "staged": {
+        "docs/autoformalization-coverage.json": "published/docs/autoformalization-coverage.json",
+        "docs/autoformalization-hub.json": "@historical",
+        "docs/autoformalization-hub.sha256": "staged/docs/autoformalization-hub.sha256",
+        "docs/autoformalization-occurrences-report.json": "checks/real-04/report.json",
+        "docs/autoformalization-occurrences.json": "published/docs/autoformalization-occurrences.json",
+        "docs/autoformalization-occurrences.md": "staged/docs/autoformalization-occurrences.md",
+        "scripts/autoformalization_bundle.py": "published/scripts/autoformalization_bundle.py",
+        "scripts/autoformalization_catalog.py": "published/scripts/autoformalization_catalog.py",
+        "scripts/autoformalization_cohort.py": "published/scripts/autoformalization_cohort.py",
+        "scripts/autoformalization_coverage.py": "published/scripts/autoformalization_coverage.py",
+        "scripts/autoformalization_occurrences.py": "staged/scripts/autoformalization_occurrences.py",
+        "scripts/autoformalization_provenance_join.py": "staged/scripts/autoformalization_provenance_join.py",
+        "scripts/autoformalization_unicode.py": "published/scripts/autoformalization_unicode.py",
+        "scripts/autoformalization_versions.py": "published/scripts/autoformalization_versions.py",
+        "tests/test_autoformalization_occurrences.py": "staged/tests/test_autoformalization_occurrences.py",
+        "tests/test_autoformalization_provenance_join.py": "staged/tests/test_autoformalization_provenance_join.py",
+        "tests/test_autoformalization_unicode.py": "published/tests/test_autoformalization_unicode.py"
+      }
+    },
+    "policy": {
+      "formalized": false,
+      "heldout_evaluated": false,
+      "includes_holdout": true,
+      "lean_executed": false,
+      "legal_authority": false,
+      "model_execution": false,
+      "semantic_acceptance": false,
+      "source_origin_authenticated": false,
+      "structural_only": true,
+      "training_authorized": false
+    },
+    "schema": "occurrence-sources/v1"
+  },
+  "schema": "occurrence-history/v1",
+  "snapshot_sha256": "9c07f2ba5a604722c61e951ddd6ec4ea0454c107c9d532dc1df1fc2794e599e8"
+}
