@@ -1,0 +1,865 @@
+import IPFSLogic.USCode.DefinitionScopeAccounting
+import IPFSLogic.USCode.DefinitionScopeReward
+
+/- The model proposes one octet per physical start in the excerpt.
+   Zero means no heading. Positive values select a complete spelling.
+   Addresses come from the ordered starts and never from a learned offset.
+   Recompute candidate attachments for those predictions before comparing
+   with the independent exhaustive record. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionScopeDecode
+open DefinitionScope
+open DefinitionScopeSite (Mark starts scan point)
+open DefinitionMention (View offers)
+open DefinitionScopeProgram (Line Program line labels rows check build)
+open Surface (Text)
+
+def index (h : Heading) : Nat :=
+  ((leadCode h.opening - 65) * 16 + (levelCode h.unit - 65)) * 3 +
+    (endingCode h.separator - 65)
+
+def symbol (i : Nat) : Option Heading :=
+  decode [65 + i / 48,65 + (i / 3) % 16,65 + i % 3]
+
+theorem exact_symbol (h : Heading) : symbol (index h) = some h := by
+  cases h with
+  | mk a b c => cases a <;> cases b <;> cases c <;> rfl
+
+theorem unique {a b : Heading} (e : index a = index b) : a = b :=
+  Option.some.inj ((exact_symbol a).symm.trans
+    ((congrArg symbol e).trans (exact_symbol b)))
+
+def unpack : List Nat → Text → Option (List Mark)
+  | [], [] => some []
+  | [], _ :: _ => none
+  | _ :: _, [] => none
+  | _ :: is, 0 :: body => unpack is body
+  | i :: is, (k + 1) :: body => do
+    let h ← symbol k
+    let tail ← unpack is body
+    return ⟨i,h⟩ :: tail
+
+theorem width {slots tape : List Nat} {ms : List Mark}
+    (h : unpack slots tape = some ms) : slots.length = tape.length := by
+  induction slots generalizing tape ms with
+  | nil => cases tape <;> cases h <;> rfl
+  | cons i is ih =>
+    cases tape with
+    | nil => cases h
+    | cons k body =>
+      cases k with
+      | zero => exact congrArg Nat.succ (ih h)
+      | succ k =>
+        rw [unpack] at h
+        cases c : symbol k with
+        | none => rw [c] at h; cases h
+        | some a =>
+          rw [c] at h
+          cases u : unpack is body with
+          | none => rw [u] at h; cases h
+          | some other => exact congrArg Nat.succ (ih u)
+
+def forecast (s : Text) (i : Nat) : Nat :=
+  match recognize (s.drop i) with
+  | some h => index h + 1
+  | none => 0
+
+def target (v : View) := (starts v.body).map (forecast v.body)
+
+theorem unpacked (s : Text) (is : List Nat) :
+    unpack is (is.map (forecast s)) = some (is.flatMap (point s)) := by
+  induction is with
+  | nil => rfl
+  | cons i is ih =>
+    change unpack (i::is) (forecast s i :: is.map (forecast s)) =
+      some (point s i ++ is.flatMap (point s))
+    rw [forecast,point]
+    cases recognize (s.drop i) with
+    | none => exact ih
+    | some h =>
+      change unpack (i :: is) ((index h+1) :: is.map (forecast s)) = _
+      rw [unpack,exact_symbol,ih]
+      rfl
+
+def expand (v : View) (ms : List Mark) : List Line :=
+  let ps := ms.flatMap fun m => (offers v).flatMap (DefinitionScopePair.entries v m)
+  ms.map (line ps)
+
+def generate (v : View) (tape : Text) : Option (List Line) :=
+  (unpack (starts v.body) tape).map (expand v)
+
+def submit (v : View) (tape : Text) : Option Program :=
+  (generate v tape).bind (check v)
+
+theorem complete (v : View) : generate v (target v) = some (rows v) := by
+  unfold generate target
+  rw [unpacked,DefinitionScopeAccounting.layout]
+  rfl
+
+theorem baseline (v : View) : submit v (target v) = build v := by
+  unfold submit
+  rw [complete]
+  rfl
+
+variable {v : View} {tape : Text} {p : Program}
+
+theorem submitted (h : submit v tape = some p) :
+    generate v tape = some (rows v) ∧ check v (rows v) = some p := by
+  unfold submit at h
+  cases e : generate v tape with
+  | none => rw [e] at h; cases h
+  | some xs =>
+    rw [e] at h
+    change check v xs = some p at h
+    have same := (DefinitionScopeProgram.faithful h).1
+    exact ⟨congrArg some same,same ▸ h⟩
+
+theorem no_padding (h : submit v tape = some p) : (starts v.body).length = tape.length := by
+  have e := (submitted h).1
+  unfold generate at e
+  cases a : unpack (starts v.body) tape with
+  | none => rw [a] at e; cases e
+  | some ms => exact width a
+
+theorem no_fallback (h : generate v tape ≠ some (rows v)) : submit v tape = none := by
+  cases b : submit v tape with
+  | none => rfl
+  | some _ => exact False.elim (h (submitted b).1)
+
+end IPFSLogic.USCode.DefinitionScopeDecode
+
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.exact_symbol
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.unique
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.width
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.unpacked
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.complete
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.baseline
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.submitted
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.no_padding
+#print axioms IPFSLogic.USCode.DefinitionScopeDecode.no_fallback
+
+/- Replay consumes only a reverse table and the decoded program, including
+   explicit gaps. The spelling used by a unique attachment is predicted in
+   exactly the same way as the spelling of a standalone heading. A different
+   code cannot pass by reconstructing a gap instead of the missing clause. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionScopeReadback
+open Surface (Text)
+open DefinitionScope (Heading decode encode)
+open DefinitionMention (View)
+open DefinitionScopeDecode (index symbol submit)
+open DefinitionScopeProgram
+
+def wellFormed (bank : Text) : Bool :=
+  bank.length == 192 && bank.all (fun i => 0 < i && i ≤ 192)
+
+def fetch : Text → Nat → Option Nat
+  | [], _ => none
+  | x::_, 0 => some x
+  | _::xs, i+1 => fetch xs i
+
+def predict (bank : Text) (h : Heading) : Option Heading := do
+  let i ← fetch bank (index h)
+  match i with
+  | 0 => none
+  | j+1 => symbol j
+
+def transform (bank : Text) (a : Action) : Option Action := do
+  let h ← decode (a.term.take 3)
+  let k ← predict bank h
+  return {a with term := encode k ++ a.term.drop 3}
+
+def rewriteAll (bank : Text) : List Action → Option (List Action)
+  | [] => some []
+  | a::xs => do
+    let b ← transform bank a
+    let tail ← rewriteAll bank xs
+    return b :: tail
+
+def rewrite (bank : Text) (x : Line) : Option Line := do
+  let a ← transform bank x.label
+  let bs ← rewriteAll bank x.alternatives
+  return ⟨a,bs⟩
+
+def interpret (bank : Text) (x : Line) : Option Text :=
+  match rewrite bank x with
+  | none => none
+  | some y => if y = x then read (action y) else none
+
+def restore (bank : Text) : Program → Option Text
+  | .tail rest => some rest
+  | .step gap row next => do
+    let words ← interpret bank row
+    let tail ← restore bank next
+    return gap ++ (words ++ tail)
+
+variable {bank s : Text} {x : Line} {p : Program}
+
+theorem same_line (h : interpret bank x = some s) :
+    rewrite bank x = some x ∧ read (action x) = some s := by
+  unfold interpret at h
+  cases k : rewrite bank x with
+  | none => rw [k] at h; cases h
+  | some y =>
+    rw [k] at h
+    change (if y = x then read (action y) else none) = some s at h
+    by_cases same : y = x
+    · rw [ite_eq_left same] at h
+      exact ⟨congrArg some same,same ▸ h⟩
+    · rw [ite_eq_right same] at h
+      cases h
+
+theorem agrees (e : restore bank p = some s) :
+    inverse p = some s ∧ ∀ y ∈ labels p, rewrite bank y = some y := by
+  induction p generalizing s with
+  | tail t =>
+    cases e
+    exact ⟨rfl,fun _ h => nomatch h⟩
+  | step gap row rest ih =>
+    rw [restore] at e
+    cases a : interpret bank row with
+    | none => rw [a] at e; cases e
+    | some words =>
+      rw [a] at e
+      cases b : restore bank rest with
+      | none => rw [b] at e; cases e
+      | some t =>
+        rw [b] at e
+        cases e
+        have tail := ih b
+        constructor
+        · rw [inverse,(same_line a).2,tail.1]; rfl
+        · intro y member
+          cases member with
+          | head => exact (same_line a).1
+          | tail _ z => exact tail.2 y z
+
+def accept (v : View) (tape bank : Text) : Option Program :=
+  if wellFormed bank then
+    match submit v tape with
+    | none => none
+    | some doc => if (restore bank doc).isSome then some doc else none
+  else none
+
+variable {v : View} {tape : Text}
+
+theorem evidence (e : accept v tape bank = some p) :
+    wellFormed bank = true ∧ submit v tape = some p ∧
+    restore bank p = some v.body ∧ ∀ y ∈ labels p, rewrite bank y = some y := by
+  unfold accept at e
+  split at e
+  · rename_i wf
+    cases q : submit v tape with
+    | none => rw [q] at e; cases e
+    | some p' =>
+      rw [q] at e
+      change (if (restore bank p').isSome then some p' else none) = some p at e
+      cases r : restore bank p' with
+      | none => rw [r] at e; cases e
+      | some t =>
+        rw [r] at e
+        change some p' = some p at e
+        cases e
+        have u := (faithful (DefinitionScopeDecode.submitted q).2).2.1
+        have eq := Option.some.inj ((agrees r).1.symm.trans u)
+        exact ⟨wf,rfl,r.trans (congrArg some eq),(agrees r).2⟩
+  · cases e
+
+theorem all_bytes (e : accept v tape bank = some p) :
+    unparsed p + DefinitionScopeAccounting.represented p = v.body.length :=
+  DefinitionScopeAccounting.counts (DefinitionScopeDecode.submitted (evidence e).2.1).2
+
+theorem alternatives (e : accept v tape bank = some p) {a : DefinitionScopePair.Pair}
+    (mem : a ∈ DefinitionScopePair.all v) :
+    ∃ y ∈ labels p, y.label = header a.scope ∧ direct a ∈ y.alternatives ∧
+      rewrite bank y = some y := by
+  have t := evidence e
+  obtain ⟨y,i,j,k⟩ := DefinitionScopeAccounting.covers (DefinitionScopeDecode.submitted t.2.1).2 mem
+  exact ⟨y,i,j,k,t.2.2.2 y i⟩
+
+theorem shared_output {w : View} {other : Text}
+    (a : accept v tape bank = some p) (b : accept w other bank = some p) :
+    v.body = w.body :=
+  Option.some.inj ((evidence a).2.2.1.symm.trans (evidence b).2.2.1)
+
+end IPFSLogic.USCode.DefinitionScopeReadback
+
+#print axioms IPFSLogic.USCode.DefinitionScopeReadback.same_line
+#print axioms IPFSLogic.USCode.DefinitionScopeReadback.agrees
+#print axioms IPFSLogic.USCode.DefinitionScopeReadback.evidence
+#print axioms IPFSLogic.USCode.DefinitionScopeReadback.all_bytes
+#print axioms IPFSLogic.USCode.DefinitionScopeReadback.alternatives
+#print axioms IPFSLogic.USCode.DefinitionScopeReadback.shared_output
+
+/- Project an attachment produced by the decoder to a typed TDFOL
+   statement. Its ordinal, scope and spelling choices are provenance.
+   Multiple readings are alternatives, never an instruction to conjoin.
+   Enforcing a statement at a particular use needs its own scope ruling. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionScopeFormula
+open Surface (Text)
+open DefinitionScopeSite (Mark stop)
+open DefinitionScopePair (Pair Connector joinText)
+open DefinitionMention (View)
+open DefinitionBook (Goal Statement translate prose)
+open DefinitionScopeProgram (Action Program direct header labels)
+open DefinitionScopeReadback (accept)
+
+structure Reading where
+  mark : Mark
+  ordinal : Nat
+  link : Connector
+  statement : Statement
+
+def lower (p : Pair) : Reading :=
+  ⟨p.scope,p.offer.address.ordinal,p.connector,translate p.offer.reading⟩
+
+def extract : Action → Option Reading
+  | ⟨i,some n,a::b::c::d::xs⟩ => do
+    let h ← DefinitionScope.decode [a,b,c]
+    let glue ← DefinitionScopePair.readJoin d
+    let m : Mark := ⟨i,h⟩
+    let g ← DefinitionWire.parse (stop m + (joinText glue).length) xs
+    return ⟨m,n,glue,translate g⟩
+  | _ => none
+
+def reify (r : Reading) : Option Action := do
+  let g ← DefinitionBook.read r.statement
+  return ⟨r.mark.start,some r.ordinal,
+    DefinitionScope.encode r.mark.phrase ++
+    DefinitionScopePair.joinCode r.link :: DefinitionWire.encode g⟩
+
+def words (r : Reading) : Option Text := do
+  let body ← DefinitionBook.restore r.statement
+  return DefinitionScope.spell r.mark.phrase ++ joinText r.link ++ body
+
+theorem no_bare_claim (m : Mark) : extract (header m) = none := rfl
+
+theorem back (p : Pair) : reify (lower p) = some (direct p) := by
+  unfold reify lower
+  dsimp only
+  rw [DefinitionBook.retract]
+  rfl
+
+theorem unique {p q : Pair} (h : lower p = lower q) : direct p = direct q :=
+  Option.some.inj ((back p).symm.trans ((congrArg reify h).trans (back q)))
+
+variable {p : Pair} {v : View}
+
+theorem decoded (e : p ∈ DefinitionScopePair.all v) :
+    extract (direct p) = some (lower p) := by
+  have src := DefinitionScopePair.full.mp e
+  have ok := DefinitionWire.readback (DefinitionMention.issued src.2.1).2
+  have start := src.2.2.2.1
+  change (DefinitionScope.decode (DefinitionScope.encode p.scope.phrase)).bind
+    (fun h => (DefinitionScopePair.readJoin (DefinitionScopePair.joinCode p.connector)).bind
+      (fun c => (DefinitionWire.parse (stop ⟨p.scope.start,h⟩ + (joinText c).length)
+        (DefinitionWire.encode p.offer.reading)).bind
+          (fun g => some (Reading.mk ⟨p.scope.start,h⟩ p.offer.address.ordinal c (translate g))))) = _
+  rw [DefinitionScope.roundtrip,DefinitionScopePair.decodeJoin]
+  change (DefinitionWire.parse (stop p.scope + (joinText p.connector).length)
+    (DefinitionWire.encode p.offer.reading)).bind _ = _
+  rw [← start,ok]
+  rfl
+
+theorem excerpt (e : p ∈ DefinitionScopePair.all v) :
+    words (lower p) = some (DefinitionScopePair.fragment v p) := by
+  have ok := DefinitionScopePair.full.mp e
+  unfold words lower DefinitionBook.restore
+  dsimp only
+  rw [DefinitionBook.retract,ok.2.2.2.2]
+  rfl
+
+/-- The actual program must expose *every* direct reading as a
+    reversible formula. The extractor takes no oracle or text input. -/
+theorem retained {f r : Text} {doc : Program}
+    (e : accept v f r = some doc) (m : p ∈ DefinitionScopePair.all v) :
+    ∃ y ∈ labels doc, ∃ a ∈ y.alternatives,
+      extract a = some (lower p) ∧ reify (lower p) = some a ∧
+      words (lower p) = some (DefinitionScopePair.fragment v p) := by
+  obtain ⟨y,j,_,k,_⟩ := DefinitionScopeReadback.alternatives e m
+  exact ⟨y,j,direct p,k,decoded m,back p,excerpt m⟩
+
+end IPFSLogic.USCode.DefinitionScopeFormula
+
+#print axioms IPFSLogic.USCode.DefinitionScopeFormula.no_bare_claim
+#print axioms IPFSLogic.USCode.DefinitionScopeFormula.back
+#print axioms IPFSLogic.USCode.DefinitionScopeFormula.unique
+#print axioms IPFSLogic.USCode.DefinitionScopeFormula.decoded
+#print axioms IPFSLogic.USCode.DefinitionScopeFormula.excerpt
+#print axioms IPFSLogic.USCode.DefinitionScopeFormula.retained
+
+/- The observed score for a given reply factors through *verified*
+   bilateral decoding. A checked proof and an otherwise useful cache
+   cannot rescue a rejected transcript. Independent peers, the question
+   and the governing docket are still supplied by the caller. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionScopeReturn
+open Surface (Text)
+open DefinitionScopeProgram (Program labels rows)
+open DefinitionScopeReward (Task Attempt passage session score)
+open DefinitionScopeReadback (accept restore)
+open DefinitionScopeFormula (Reading lower extract)
+open DefinitionTicket (Reply)
+open DefinitionMention (Offer)
+open Reward (Fraction)
+
+structure Output where
+  forward : Text
+  reverse : Text
+  reply : Reply
+
+def program (z : Task) (x : Output) :=
+  accept (passage z) x.forward x.reverse
+
+def submit (z : Task) (x : Output) : Option Fraction := do
+  let p ← program z x
+  let prose ← restore x.reverse p
+  score z ⟨labels p,prose,x.reply⟩
+
+def fixed (z : Task) (y : Reply) : Attempt :=
+  ⟨rows (passage z),z.request.text,y⟩
+
+variable {z : Task} {x y : Output} {a b : Fraction} {p : Program}
+
+theorem missing (h : program z x = none) : submit z x = none := by
+  unfold submit
+  rw [h]
+  rfl
+
+theorem exact_price (h : program z x = some p) :
+    submit z x = score z (fixed z x.reply) := by
+  have ok := DefinitionScopeReadback.evidence h
+  have done := (DefinitionScopeProgram.faithful
+    (DefinitionScopeDecode.submitted ok.2.1).2).2.2
+  unfold submit
+  rw [h]
+  change (restore x.reverse p).bind (fun s => score z ⟨labels p,s,x.reply⟩) = _
+  rw [ok.2.2.1,done]
+  rfl
+
+theorem iff_paid : submit z x = some a ↔
+    (∃ doc, program z x = some doc) ∧ score z (fixed z x.reply) = some a := by
+  constructor
+  · intro h
+    cases e : program z x with
+    | none => rw [missing e] at h; cases h
+    | some doc => exact ⟨⟨doc,rfl⟩,(exact_price e).symm.trans h⟩
+  · rintro ⟨⟨doc,e⟩,k⟩
+    exact (exact_price e).trans k
+
+theorem consensus (ok : submit z x = some a)
+    (objects : List (ReadingIndex.Object DefinitionReference.Site Offer)) :
+    DefinitionScopeFrame.Derivable objects (session z) z.request.link ∧
+      ∃ b, DefinitionDispatch.resolve (session z)
+        (DefinitionReward.packet (session z) z.request x.reply :: z.peers) = some b := by
+  have k := DefinitionReward.issued.mp
+    (DefinitionScopeReward.acceptance.mp (iff_paid.mp ok).2).2
+  exact ⟨DefinitionScopeFrame.compiled.mpr k.1,k.2.1⟩
+
+theorem issued (ok : submit z x = some a) (built : program z x = some p) :
+    ∃ y ∈ labels p, ∃ u ∈ y.alternatives, ∃ r : Reading,
+      extract u = some r ∧ DefinitionScopeFormula.reify r = some u ∧
+      r.ordinal = z.request.link.reading.address.ordinal ∧
+      r.statement = DefinitionBook.translate z.request.link.reading.reading := by
+  obtain ⟨r,c,_,same⟩ := DefinitionScopeReward.bound (iff_paid.mp ok).2
+  obtain ⟨_,⟨_,_,_,_,_,_,_,valid,eq,_⟩,_⟩ := c
+  rw [same] at valid
+  obtain ⟨row,i,u,j,m,n,_⟩ := DefinitionScopeFormula.retained built valid
+  refine ⟨row,i,u,j,lower r.pair,m,n,?_,?_⟩
+  · exact congrArg (fun e : Offer => e.address.ordinal) eq
+  · exact congrArg (fun e : Offer => DefinitionBook.translate e.reading) eq
+
+theorem bounded (h : submit z x = some a) : 0 < a.numerator ∧ a.numerator ≤ a.denominator :=
+  DefinitionReward.bounded (DefinitionScopeReward.acceptance.mp (iff_paid.mp h).2).2
+
+theorem proof_cost (h : submit z x = some a) (k : submit z y = some b)
+    (hp : (GateCredit.cost x.reply.proof).proof < (GateCredit.cost y.reply.proof).proof)
+    (hc : (GateCredit.cost x.reply.proof).clause ≤ (GateCredit.cost y.reply.proof).clause) :
+    a.numerator = b.numerator ∧ a.denominator < b.denominator :=
+  DefinitionScopeReward.shorter_proof (iff_paid.mp h).2 (iff_paid.mp k).2 hp hc
+
+theorem clause_cost (h : submit z x = some a) (k : submit z y = some b)
+    (hp : (GateCredit.cost x.reply.proof).proof ≤ (GateCredit.cost y.reply.proof).proof)
+    (hc : (GateCredit.cost x.reply.proof).clause < (GateCredit.cost y.reply.proof).clause) :
+    a.numerator = b.numerator ∧ a.denominator < b.denominator :=
+  DefinitionScopeReward.shorter_clause (iff_paid.mp h).2 (iff_paid.mp k).2 hp hc
+
+end IPFSLogic.USCode.DefinitionScopeReturn
+
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.missing
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.exact_price
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.iff_paid
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.consensus
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.issued
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.bounded
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.proof_cost
+#print axioms IPFSLogic.USCode.DefinitionScopeReturn.clause_cost
+
+/- The source-to-logic claim is deliberately conditional. A correct
+   readback recovers the exact typed sentence, but cannot establish its
+   truth, authenticate the docket, ground the vocabulary or supply an
+   observation about any person. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionScopeMeaning
+open DefinitionScopeProgram (Program labels)
+open DefinitionScopeReward (Task session)
+open DefinitionScopeReturn (Output submit program)
+open DefinitionScopeFormula (Reading lower extract)
+open DefinitionBody (World member shape meaning direction)
+open DefinitionCase (valid target)
+open DefinitionConsensus (point)
+open Conditions (Probe Supports observed)
+open DefinitionReturns (importAll)
+open DefinitionBook (translate)
+open Reward (Fraction)
+
+variable {D W : Type} {z : Task} {x : Output} {a : Fraction} {p : Program}
+
+def inbox (z : Task) (x : Output) :=
+  DefinitionReward.packet (session z) z.request x.reply :: z.peers
+
+/-- A generated formula makes the same quantified assertion as its source
+    reading under each supplied class interpretation at each point. -/
+theorem quantified (sc : W → Nat → World D) (ideal : Access W) (w : W) (i : Nat)
+    (q : DefinitionScopePair.Pair) :
+    valid sc ideal w i (lower q).statement ↔
+    ∀ who, DefinitionUse.condition (target (sc w i) who q.offer.reading)
+      (meaning (member (sc w i) who) (shape q.offer.reading))
+      (direction q.offer.reading) :=
+  DefinitionCase.condition_iff sc ideal w i q.offer.reading
+
+def Selected (z : Task) (p : Program) (r : Reading) :=
+  (∃ y ∈ labels p, ∃ u ∈ y.alternatives, extract u = some r) ∧
+    r.ordinal = z.request.link.reading.address.ordinal ∧
+    r.statement = translate z.request.link.reading.reading
+
+theorem claim (ok : submit z x = some a) (e : program z x = some p) :
+    ∃ r, Selected z p r := by
+  obtain ⟨y,i,u,j,r,l,_,o,m⟩ := DefinitionScopeReturn.issued ok e
+  exact ⟨r,⟨y,i,u,j,l⟩,o,m⟩
+
+theorem conditional (sc : Nat → Nat → World D) (ideal : Access Nat) (who : Nat → D)
+    (ok : submit z x = some a) (e : program z x = some p)
+    {truthFor : Probe → Prop}
+    (trusted : ∀ item, importAll z.source (inbox z x) z.query z.request.link = some item →
+      GateReports.Trusted (point z.query z.request.link item) item.reports truthFor)
+    (grounded : ReportAny.Aligned truthFor
+      (member (sc z.query.world z.query.instant) (who z.query.person))
+      (shape z.request.link.reading.reading).labels)
+    (law : ∀ r, Selected z p r → valid sc ideal z.query.world z.query.instant r.statement)
+    {intended : Prop}
+    (refers : target (sc z.query.world z.query.instant)
+      (who z.query.person) z.request.link.reading.reading ↔ intended) :
+    ∃ b, DefinitionDispatch.resolve (session z) (inbox z x) = some b ∧
+      Supports intended (observed b) := by
+  obtain ⟨r,selected⟩ := claim ok e
+  have sentence := law r selected
+  rw [selected.2.2] at sentence
+  obtain ⟨trace,b,agree⟩ := DefinitionScopeReturn.consensus ok []
+  exact ⟨b,agree,DefinitionScopeFrame.consequence sc ideal who agree trace
+    trusted grounded sentence refers⟩
+
+theorem no_unresolved_peer {l : DefinitionReference.Link}
+    (present : l ∈ DefinitionReference.calls z.views) (here : l.source = z.query.site)
+    (pending : DefinitionScopeDocket.judge z.source z.views z.review z.query l = .pending) :
+    submit z x = none := by
+  cases e : submit z x with
+  | none => rfl
+  | some price =>
+    obtain ⟨_,_,yes⟩ := DefinitionScopeReturn.consensus e []
+    have no : DefinitionDispatch.resolve (session z) (inbox z x) = none :=
+      DefinitionScopeFrame.blocked present here pending
+    exact nomatch no.symm.trans yes
+
+end IPFSLogic.USCode.DefinitionScopeMeaning
+
+#print axioms IPFSLogic.USCode.DefinitionScopeMeaning.quantified
+#print axioms IPFSLogic.USCode.DefinitionScopeMeaning.claim
+#print axioms IPFSLogic.USCode.DefinitionScopeMeaning.conditional
+#print axioms IPFSLogic.USCode.DefinitionScopeMeaning.no_unresolved_peer
+
+/- Sufficient margins for edits to copies of a prefix policy.
+   All gain and cost terms are measured in thousandths. The implementation
+   must separately establish the bounds on residuals and rounding. -/
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option backward.match.sparseCases false
+namespace IPFSLogic.USCode.DefinitionScopeMargin
+open Surface (Text)
+
+structure Value where
+  gain : Nat
+  cost : Nat
+  deriving DecidableEq, Repr
+
+def leads (x y : Value) (m : Nat) :=
+  y.gain + x.cost + m ≤ x.gain + y.cost
+
+def add (x y : Value) : Value := ⟨x.gain + y.gain,x.cost + y.cost⟩
+def small (x : Value) (k : Nat) := x.gain ≤ k ∧ x.cost ≤ k
+
+theorem cross (a b c d k : Nat) :
+    a + b + (c+d) + k = a + c + k + (b+d) := by
+  rw [← Nat.add_assoc, Nat.add_right_comm a b c, Nat.add_assoc (a+c) b d,
+      Nat.add_right_comm (a+c)]
+
+theorem stable {x y r s : Value} {k m : Nat}
+    (a : small r k) (b : small s k) (win : leads x y (m + (k+k))) :
+    leads (add x r) (add y s) m := by
+  unfold leads add
+  dsimp only
+  rw [cross,← Nat.add_assoc (x.gain+r.gain) y.cost s.cost, Nat.add_right_comm x.gain r.gain y.cost,
+      Nat.add_assoc (x.gain+y.cost)]
+  have hi := Nat.add_le_add_left (Nat.add_le_add b.1 a.2) (y.gain+x.cost+m)
+  refine Nat.le_trans hi ?_
+  rw [Nat.add_assoc (y.gain+x.cost)]
+  exact Nat.le_trans win (Nat.le_add_right _ _)
+
+def total : List Value → Value
+  | [] => ⟨0,0⟩
+  | x::xs => add x (total xs)
+
+theorem residual (xs : List Value) (h : ∀ x ∈ xs, small x 2) :
+    small (total xs) (xs.length * 2) := by
+  induction xs with
+  | nil => exact ⟨Nat.le_refl _,Nat.le_refl _⟩
+  | cons x xs ih =>
+    have a := h x (.head _)
+    have b := ih (fun y k => h y (.tail _ k))
+    change small (add x (total xs)) ((xs.length + 1) * 2)
+    rw [Nat.succ_mul,Nat.add_comm]
+    exact ⟨Nat.add_le_add a.1 b.1,Nat.add_le_add a.2 b.2⟩
+
+def differences : Text → Text → Nat
+  | [], _ => 0
+  | _::xs, [] => xs.length+1
+  | x::xs, y::ys => (if x=y then 0 else 1) + differences xs ys
+
+theorem copied (s t : Text) : differences s (s++t) = 0 := by
+  induction s with
+  | nil => rfl
+  | cons x xs ih =>
+    change differences (x::xs) (x::(xs++t)) = 0
+    rw [differences,ite_eq_left rfl,ih]
+
+theorem strict {s t : Text} (miss : ¬ ∃ suffix, t = s ++ suffix) :
+    1 ≤ differences s t := by
+  induction s generalizing t with
+  | nil => exact (miss ⟨t,rfl⟩).elim
+  | cons x xs ih =>
+    cases t with
+    | nil => exact Nat.succ_le_succ (Nat.zero_le _)
+    | cons y ys =>
+      rw [differences]
+      by_cases e : x = y
+      · cases e
+        rw [ite_eq_left rfl,Nat.zero_add]
+        apply ih
+        rintro ⟨t,g⟩
+        exact miss ⟨t,congrArg (List.cons x) g⟩
+      · rw [ite_eq_right e]
+        exact Nat.le_add_right _ _
+
+def zero : Value := ⟨0,0⟩
+def candidate (s t : Text) : Value := ⟨8000,16000 * differences s t⟩
+def inverse (s t : Text) : Value := ⟨0,16000 * differences s t⟩
+
+theorem bounded_width (h : DefinitionScope.Heading) :
+    (DefinitionScope.spell h).length + 1 ≤ 41 := by
+  cases h with
+  | mk a b c => cases a <;> cases b <;> cases c <;> decide
+
+theorem above_null (s t : Text) {r : Value} (a : small r 82) :
+    leads (add (candidate s (s++t)) r) zero 7918 := by
+  unfold leads add candidate zero
+  dsimp only
+  rw [copied,Nat.mul_zero,Nat.zero_add,Nat.zero_add]
+  exact Nat.le_trans (Nat.add_le_add_right a.2 7918) (Nat.le_add_right _ _)
+
+theorem below_null {s t : Text} (miss : ¬ ∃ suffix, t = s ++ suffix)
+    {r : Value} (a : small r 82) :
+    leads zero (add (candidate s t) r) 7918 := by
+  unfold leads add candidate zero
+  dsimp only
+  rw [Nat.add_zero,Nat.zero_add]
+  exact Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_left a.1 8000) 7918)
+    (Nat.le_trans (Nat.mul_le_mul_left 16000 (strict miss)) (Nat.le_add_right _ _))
+
+theorem reverse_margin (s : Text) {t : Text} (miss : ¬ ∃ suffix, t = s ++ suffix)
+    {r u : Value} (a : small r 6) (b : small u 6) :
+    leads (add (inverse s s) r) (add (inverse s t) u) 15988 := by
+  apply stable a b
+  have perfect : differences s s = 0 := by
+    have exactCopy (u : Text) : differences u u = 0 := by
+      induction u with
+      | nil => rfl
+      | cons a rest ih => rw [differences,ite_eq_left rfl,ih]
+    exact exactCopy s
+  unfold leads inverse
+  dsimp only
+  rw [perfect,Nat.mul_zero,Nat.zero_add,Nat.zero_add]
+  exact Nat.mul_le_mul_left 16000 (strict miss)
+
+/-- A derivation needs the four review conditions. Loading also needs
+    a present, current and replayable cache. Missing conditions incur
+    36 points per failure. Repeating or corrupting pays no preference. -/
+def wait : Value := ⟨0,0⟩
+def derive (missing : Nat) : Value := ⟨12000,36000*missing⟩
+def load (missing : Nat) : Value := ⟨24000,36000*missing⟩
+def redundant : Value := ⟨0,12000⟩
+
+theorem current {r s : Value} (a : small r 50) (b : small s 50) :
+    leads (add (load 0) r) (add (derive 0) s) 11900 :=
+  stable a b (Nat.le_refl _)
+
+theorem rederive {r s : Value} (a : small r 50) (b : small s 50) :
+    leads (add (derive 0) r) (add wait s) 11900 :=
+  stable a b (Nat.le_refl _)
+
+theorem no_stale {m : Nat} (h : 1 ≤ m) {r s : Value} (a : small r 50) (b : small s 50) :
+    leads (add wait r) (add (load m) s) 11900 := by
+  apply stable a b
+  unfold leads wait load
+  dsimp only
+  rw [Nat.zero_add]
+  have j := Nat.mul_le_mul_left 36000 h
+  rw [Nat.mul_one] at j
+  exact j
+
+theorem no_grant {m : Nat} (h : 1 ≤ m) {r s : Value} (a : small r 50) (b : small s 50) :
+    leads (add wait r) (add (derive m) s) 11900 := by
+  apply stable a b
+  unfold leads wait derive
+  dsimp only
+  rw [Nat.zero_add]
+  have j := Nat.mul_le_mul_left 36000 h
+  rw [Nat.mul_one] at j
+  exact Nat.le_trans (by decide : 24000 ≤ 36000) j
+
+theorem prefer_wait {r s : Value} (a : small r 50) (b : small s 50) :
+    leads (add wait r) (add redundant s) 11900 :=
+  stable a b (Nat.le_refl _)
+
+end IPFSLogic.USCode.DefinitionScopeMargin
+
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.cross
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.stable
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.residual
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.copied
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.strict
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.bounded_width
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.above_null
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.below_null
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.reverse_margin
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.current
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.rederive
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.no_stale
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.no_grant
+#print axioms IPFSLogic.USCode.DefinitionScopeMargin.prefer_wait
+
+/- All passages and reviews in this fixture are invented. -/
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+set_option maxRecDepth 32000
+set_option maxHeartbeats 6000000
+namespace IPFSLogic.Tests.DefinitionScopeDecode
+open USCode USCode.Surface
+open USCode.DefinitionMention (View)
+open USCode.DefinitionScopeProgram (labels unparsed)
+open USCode.DefinitionScopeDecode (symbol target generate)
+open USCode.DefinitionScopeReadback (accept restore rewrite)
+open USCode.DefinitionScopeFormula (extract reify)
+open USCode.DefinitionScopeReturn (Output submit)
+
+def view (s : String) : View := ⟨⟨"trial","record",9,9+s.utf8ByteSize⟩,w s⟩
+def body := view "In this section, the term “x” means y."
+def dual := view "In this section, “x” means y and z."
+def covered := view "β\nIn this section, “x” means y or z.\nExcept on Monday.\n"
+def other := view "As used in this Act—"
+def unknown := view "See In this section, “x” means y."
+def only := view "In this section:"
+def bank : Text := [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192]
+def swapped : Text := bank.take 18 ++ [22] ++ bank.drop 19
+def bad : Text := 0 :: bank.drop 1
+def shortened : Text := bank.take 191
+
+def recover (v : View) (f : Text) (r : Text := bank) :=
+  (accept v f r).bind (restore r)
+
+def counts (v : View) (f : Text) :=
+  (accept v f bank).map fun p =>
+    (unparsed p,DefinitionScopeAccounting.represented p,(labels p).map (fun l => l.alternatives.length))
+
+def forms (v : View) (f : Text) :=
+  (accept v f bank).map fun p =>
+    (labels p).flatMap fun row => row.alternatives.map fun a =>
+      (extract a).bind fun r =>
+        if reify r = some a then DefinitionBook.read r.statement else none
+
+theorem code_section : target body = [19] := by decide
+theorem first_and_final_lf : target covered = [0,19,0,0] := by decide
+theorem last_code : target other = [192] := by decide
+theorem too_large : symbol 192 = none := by decide
+theorem no_interior : target unknown = [0] := by decide
+theorem plain : recover unknown [0] = some unknown.body := by decide
+theorem no_phantom : recover unknown [19] = none := by decide
+theorem standalone : recover only [20] = some only.body := by decide
+theorem correct : recover body [19] = some body.body := by decide
+theorem exactly : counts body [19] = some (0,body.body.length,[1]) := by decide
+theorem wrong_end : recover body [20] = none := by decide
+theorem wrong_unit : recover body [22] = none := by decide
+theorem missing : recover body [0] = none := by decide
+theorem empty : recover body [] = none := by decide
+theorem extra_negative : recover body [19,0] = none := by decide
+theorem out_of_range : recover body [193] = none := by decide
+theorem cut : recover body [19] shortened = none := by decide
+theorem extended : recover body [19] (bank++[1]) = none := by decide
+theorem illegal_unused : recover body [19] bad = none := by decide
+theorem reverse_heading : recover body [19] swapped = none := by decide
+theorem reverse_ambiguous : recover dual [19] swapped = none := by decide
+theorem ambiguous : counts dual [19] = some (dual.body.length-16,16,[2]) := by decide
+theorem utf8 : recover covered [0,19,0,0] = some covered.body := by decide
+theorem lost_final : recover covered [0,19,0] = none := by decide
+theorem start_shift : recover covered [19,0,0,0] = none := by decide
+theorem both : forms dual [19] = some ((DefinitionBook.plans dual.body).map some) := by decide
+theorem sole : forms body [19] = some ((DefinitionBook.plans body.body).map some) := by decide
+theorem no_statements : forms only [20] = some [] := by decide
+theorem no_body_replacement : counts only [20] = some (0,only.body.length,[0]) := by decide
+
+end IPFSLogic.Tests.DefinitionScopeDecode
+
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.code_section
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.first_and_final_lf
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.last_code
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.too_large
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.no_interior
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.plain
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.no_phantom
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.standalone
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.correct
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.exactly
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.wrong_end
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.wrong_unit
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.missing
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.empty
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.extra_negative
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.out_of_range
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.cut
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.extended
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.illegal_unused
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.reverse_heading
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.reverse_ambiguous
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.ambiguous
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.utf8
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.lost_final
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.start_shift
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.both
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.sole
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.no_statements
+#print axioms IPFSLogic.Tests.DefinitionScopeDecode.no_body_replacement
