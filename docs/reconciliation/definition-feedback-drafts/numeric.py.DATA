@@ -1,0 +1,96 @@
+"""Independent forward pass, arithmetic and checkpoint surgery in float64."""
+import math
+def material63(np,panel):
+    data=extract63(panel["rows"])
+    require(summary63(data)==panel["stats"],"rows")
+    return data
+
+def numeric63(np,data,values,arm,obs):
+    def weight(k):return values[k].astype(np.float64)
+    def normalize(m):
+        center=m-m.max(axis=1,keepdims=True)
+        return center-np.log(np.exp(center).sum(axis=1,keepdims=True))
+    def lex(k,d):
+        scores=weight(k)
+        for i,row in enumerate(scores):
+            for j in range(len(row)):
+                if FAMILIES63[i]!=FAMILIES63[j]:row[j]-=10000.
+        m=normalize(scores)
+        fees={i:-m[i,j]for i,j in enumerate(data["table"][d])if j>=0}
+        return scores,math.fsum(fees.values())/len(fees),fees
+    scores,forward,lt=lex("encoder",0)
+    back,reverse,rt=lex("decoder",1)
+    x=np.array(data["features"],dtype=np.float64)
+    hidden=np.tanh(x@weight("proof.0.weight").T+weight("proof.0.bias"))
+    logits=(hidden@weight("proof.2.weight").T+weight("proof.2.bias"))[:,0]
+    gate=np.column_stack((np.zeros_like(logits),logits))
+    match=normalize(gate)
+    group=[0.]*len(data["groups"])
+    count=0
+    for j,t in enumerate(data["targets"]):
+        if t>=0:
+            group[data["owners"][j]]-=match[j,t]
+            count+=1
+    proof=math.fsum(group)/count
+    actions=np.array(data["evidence"],dtype=np.float64)@weight("policy.weight").T+weight("policy.bias")
+    prices=(np.exp(normalize(actions))*np.array(data["prices"],dtype=np.float64)).sum(1)
+    ce=forward+reverse+proof
+    lexical=[]; joint=[]
+    for (role,cid,left,right),bits in zip(data["groups"],group,strict=True):
+        cross=math.fsum(lt[i]for i in left)+math.fsum(rt[i]for i in right)
+        lexical.append(math.exp(-cross))
+        joint.append(math.exp(-cross-bits))
+    chance=np.array([joint[j]for j in data["links"]])
+    binary=chance.mean()
+    priced=(chance*prices).mean()
+    loss=ce if arm=="supervised"else ce+1.-(binary if arm=="binary"else priced)
+    values=dict(ce=ce,proof_nll=proof,forward=forward,reverse=reverse,per_point=prices.mean(),
+        per_code=min(lexical),loss=loss,binary=binary,points=priced,reconstruct=math.fsum(lexical)/len(lexical))
+    discrepancy={k:abs(float(v)-obs[k])for k,v in values.items()}
+    require(all(math.isfinite(v)for v in discrepancy.values()),"metrics")
+    differences=[]
+    for kind,matrix in [("left",scores),("right",back),("claims",gate),("picks",actions)]:
+        selected=np.frombuffer(bytes.fromhex(obs[kind]),dtype=np.uint8).astype(np.int64)
+        require(np.isfinite(matrix).all()and selected.shape==(len(matrix),)and
+            selected.min()>=0 and selected.max()<matrix.shape[1],"indices")
+        actual=matrix.argmax(1)
+        for j in np.flatnonzero(selected!=actual):
+            differences.append([kind,int(j),int(selected[j]),int(actual[j]),
+                        float(matrix[j,actual[j]]-matrix[j,selected[j]])])
+    return dict(metrics=discrepancy,differences=differences,comparisons=len(actions)+len(scores)+len(back)+len(gate),
+             gap=max([x[4]for x in differences]+[0.]),error=max(discrepancy.values()))
+
+def edit63(np,values,kind):
+    w={k:v.copy()for k,v in values.items()}
+    require(kind in ("tie","minimal","both","permute"),"edit")
+    if kind in ("tie","both"):
+        w["decoder"][:]=values["encoder"].T
+    if kind in ("minimal","both"):
+        w["policy.weight"][:]=0
+        w["policy.bias"][:]=[16.,0.,0.,0.]
+    if kind=="permute":
+        for i in range(6):
+            w["encoder"][:,(i+1)%6]=values["encoder"][:,i]
+            w["decoder"][(i+1)%6]=values["decoder"][i]
+    return w
+
+def repeat63(np,wide,panels,weights):
+    data={role:material63(np,panel)for role,panel in panels.items()}
+    totals={}
+    for job in wide["programs"]:
+        name=job["path"]
+        require(name not in totals,"duplicates")
+        learned=weights(name,job["sha256"])
+        programs={"learned":(learned,job["learned"])}
+        for kind,edit in job["edits"].items():
+            actual=weights(kind+"-"+name,edit["receipt"]["sha256"])
+            predicted=edit63(np,learned,kind)
+            require(set(predicted)==set(actual) and all(predicted[n].shape==v.shape and
+                predicted[n].dtype==v.dtype and predicted[n].tobytes()==v.tobytes()for n,v in actual.items()),"exact edited state")
+            programs[kind]=(actual,edit["panels"])
+        tables={}
+        for variant,(state,reference)in programs.items():
+            for role,subset in data.items():
+                tables[variant+"-"+role]=numeric63(np,subset,state,job["arm"],reference[role])
+        totals[name]=tables
+    return totals

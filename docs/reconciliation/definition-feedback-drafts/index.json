@@ -1,0 +1,59 @@
+{
+  "documentation": {
+    "bytes": 2395,
+    "path": "USAGE.md",
+    "sha256": "bac024f903c846072551251f0a92d91c8eda89985992979406753fff40f2cbe6",
+    "stored_bytes": 2395,
+    "stored_sha256": "bac024f903c846072551251f0a92d91c8eda89985992979406753fff40f2cbe6"
+  },
+  "extra_proof_credit": false,
+  "files": {
+    "inventory.json": {
+      "bytes": 1895,
+      "path": "inventory.json",
+      "sha256": "03a6040361dd88d1b039fe5ce1aa22f3a347158e8fac3d30aeeac3fbc5a7b436",
+      "stored_bytes": 1895,
+      "stored_sha256": "03a6040361dd88d1b039fe5ce1aa22f3a347158e8fac3d30aeeac3fbc5a7b436"
+    },
+    "prooftwina.lean.DATA": {
+      "bytes": 91260,
+      "path": "prooftwina.lean.DATA",
+      "sha256": "77c8bd9408bf47f2ffbcb67ade64f18ef91420e4a6f200240fabf1c116143244",
+      "stored_bytes": 91260,
+      "stored_sha256": "77c8bd9408bf47f2ffbcb67ade64f18ef91420e4a6f200240fabf1c116143244"
+    },
+    "prooftwinb.lean.DATA": {
+      "bytes": 91464,
+      "path": "prooftwinb.lean.DATA",
+      "sha256": "cdb91dc27d41f834d6233c2499459bc559f918819c3541d6e1ae13f0cc2e3046",
+      "stored_bytes": 91464,
+      "stored_sha256": "cdb91dc27d41f834d6233c2499459bc559f918819c3541d6e1ae13f0cc2e3046"
+    },
+    "verify.py.txt": {
+      "bytes": 8749,
+      "path": "verify.py.txt",
+      "sha256": "8e27c5ca4eed7c62ac193d06ad19f5802c8ccebb998a45a438586f401bde9d8d",
+      "stored_bytes": 8749,
+      "stored_sha256": "8e27c5ca4eed7c62ac193d06ad19f5802c8ccebb998a45a438586f401bde9d8d"
+    }
+  },
+  "legal_authority": false,
+  "model": {
+    "index": "8973e13e9f9eabe6a5dc52ed6f929aee9603b84fdc7aba35d0bac2ddf8ae6728",
+    "payload": "a95b364f844084da9afa2569f6a8c3fcb70baee00886409b083616a56997d7f3",
+    "prefix": "experiments/20261226-ipfs-uscode-packed-definition-feedback-gb10-v1",
+    "readback": "00cfeb30ecf105877605872855427038056eb63a66c77fabd0f35cf20ad55bbe",
+    "repo": "Publicus/legal-ir-autoencoder",
+    "revision": "bf61e1eaeaaf6e4b95dd578ca483ee7641367c44",
+    "verifier": "7876d20e98112de376f2b224ad5f59beb3811b1e36da23fd5f2ba318f58d46f9"
+  },
+  "proof": {
+    "index": "652c229bf790199279904b4e12e989e709aadc49d6d644edcbff6c1b58e95fe2",
+    "prefix": "experiments/20261226-ipfs-uscode-definition-feedback-v1",
+    "readback": "cf289161959a7f72c5ba5ea649d8e1a55c2aac2e6f56699e811349e123b72b23",
+    "repo": "Publicus/autoformalization-artifacts",
+    "revision": "3cc89bae55e5cb7ea3de68287035a3fc599a99a5",
+    "verifier": "2c65a3bf6742174a311d53c3348f935768a4b769b747d9c19b6d1d8912e49b8a"
+  },
+  "schema": "definition-feedback-history-release/v1"
+}

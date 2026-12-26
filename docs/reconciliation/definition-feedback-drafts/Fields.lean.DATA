@@ -1,0 +1,93 @@
+import IPFSLogic.USCode.DefinitionAssertion
+import IPFSLogic.USCode.DefinitionBasis
+import IPFSLogic.USCode.DefinitionExtension
+import IPFSLogic.USCode.DefinitionConsequence
+import IPFSLogic.USCode.DefinitionSeparator
+import IPFSLogic.USCode.DefinitionComparison
+import IPFSLogic.USCode.DefinitionMask
+import IPFSLogic.USCode.DefinitionCertificate
+import IPFSLogic.USCode.DefinitionAlternatives
+import IPFSLogic.USCode.DefinitionFirstOrder
+import IPFSLogic.USCode.DefinitionProjection
+import IPFSLogic.USCode.DefinitionTransport
+import IPFSLogic.USCode.DefinitionAnswer
+import IPFSLogic.USCode.DefinitionParallel
+import IPFSLogic.USCode.DefinitionPremium
+import IPFSLogic.USCode.DefinitionReplay
+import IPFSLogic.USCode.DefinitionWitness
+import IPFSLogic.USCode.DefinitionPeer
+import IPFSLogic.USCode.DefinitionEviction
+
+#print axioms IPFSLogic.USCode.DefinitionAssertion.key
+#print axioms IPFSLogic.USCode.DefinitionAssertion.project
+#print axioms IPFSLogic.USCode.DefinitionAssertion.obeys
+#print axioms IPFSLogic.USCode.DefinitionAssertion.Implies
+#print axioms IPFSLogic.USCode.DefinitionAssertion.known
+#print axioms IPFSLogic.USCode.DefinitionAssertion.inside
+#print axioms IPFSLogic.USCode.DefinitionAssertion.point
+#print axioms IPFSLogic.USCode.DefinitionBasis.triggers
+#print axioms IPFSLogic.USCode.DefinitionBasis.anyReady
+#print axioms IPFSLogic.USCode.DefinitionBasis.memberTest
+#print axioms IPFSLogic.USCode.DefinitionBasis.bodyTest
+#print axioms IPFSLogic.USCode.DefinitionExtension.extend
+#print axioms IPFSLogic.USCode.DefinitionExtension.Extension
+#print axioms IPFSLogic.USCode.DefinitionConsequence.starts
+#print axioms IPFSLogic.USCode.DefinitionConsequence.Checks
+#print axioms IPFSLogic.USCode.DefinitionSeparator.accepts
+#print axioms IPFSLogic.USCode.DefinitionSeparator.first
+#print axioms IPFSLogic.USCode.DefinitionSeparator.fails
+#print axioms IPFSLogic.USCode.DefinitionSeparator.search
+#print axioms IPFSLogic.USCode.DefinitionComparison.entails
+#print axioms IPFSLogic.USCode.DefinitionComparison.holds
+#print axioms IPFSLogic.USCode.DefinitionComparison.separate
+#print axioms IPFSLogic.USCode.DefinitionComparison.comparePair
+#print axioms IPFSLogic.USCode.DefinitionMask.fields
+#print axioms IPFSLogic.USCode.DefinitionMask.schema
+#print axioms IPFSLogic.USCode.DefinitionMask.flag
+#print axioms IPFSLogic.USCode.DefinitionMask.encode
+#print axioms IPFSLogic.USCode.DefinitionMask.prune
+#print axioms IPFSLogic.USCode.DefinitionMask.read
+#print axioms IPFSLogic.USCode.DefinitionCertificate.slots
+#print axioms IPFSLogic.USCode.DefinitionCertificate.restore
+#print axioms IPFSLogic.USCode.DefinitionCertificate.issue
+#print axioms IPFSLogic.USCode.DefinitionAlternatives.earlier
+#print axioms IPFSLogic.USCode.DefinitionAlternatives.eligible
+#print axioms IPFSLogic.USCode.DefinitionAlternatives.select
+#print axioms IPFSLogic.USCode.DefinitionAlternatives.pairs
+#print axioms IPFSLogic.USCode.DefinitionAlternatives.equivalent
+#print axioms IPFSLogic.USCode.DefinitionFirstOrder.Plain
+#print axioms IPFSLogic.USCode.DefinitionProjection.vocabulary
+#print axioms IPFSLogic.USCode.DefinitionProjection.sentence
+#print axioms IPFSLogic.USCode.DefinitionProjection.ordinary
+#print axioms IPFSLogic.USCode.DefinitionProjection.send
+#print axioms IPFSLogic.USCode.DefinitionProjection.wrap
+#print axioms IPFSLogic.USCode.DefinitionProjection.back
+#print axioms IPFSLogic.USCode.DefinitionTransport.observe
+#print axioms IPFSLogic.USCode.DefinitionAnswer.unique
+#print axioms IPFSLogic.USCode.DefinitionAnswer.expand
+#print axioms IPFSLogic.USCode.DefinitionAnswer.Claim.size
+#print axioms IPFSLogic.USCode.DefinitionAnswer.replay
+#print axioms IPFSLogic.USCode.DefinitionAnswer.trueOf
+#print axioms IPFSLogic.USCode.DefinitionAnswer.make
+#print axioms IPFSLogic.USCode.DefinitionParallel.unpack
+#print axioms IPFSLogic.USCode.DefinitionParallel.share
+#print axioms IPFSLogic.USCode.DefinitionParallel.render
+#print axioms IPFSLogic.USCode.DefinitionParallel.goals
+#print axioms IPFSLogic.USCode.DefinitionParallel.loss
+#print axioms IPFSLogic.USCode.DefinitionParallel.terms
+#print axioms IPFSLogic.USCode.DefinitionParallel.source
+#print axioms IPFSLogic.USCode.DefinitionParallel.tokens
+#print axioms IPFSLogic.USCode.DefinitionPremium.produce
+#print axioms IPFSLogic.USCode.DefinitionPremium.size
+#print axioms IPFSLogic.USCode.DefinitionPremium.baseline
+#print axioms IPFSLogic.USCode.DefinitionPremium.Valid
+#print axioms IPFSLogic.USCode.DefinitionPremium.price
+#print axioms IPFSLogic.USCode.DefinitionReplay.batch
+#print axioms IPFSLogic.USCode.DefinitionReplay.questions
+#print axioms IPFSLogic.USCode.DefinitionReplay.grade
+#print axioms IPFSLogic.USCode.DefinitionWitness.quiet
+#print axioms IPFSLogic.USCode.DefinitionWitness.meaning
+#print axioms IPFSLogic.USCode.DefinitionWitness.implies
+#print axioms IPFSLogic.USCode.DefinitionWitness.sample
+#print axioms IPFSLogic.USCode.DefinitionEviction.Ready
+#print axioms IPFSLogic.USCode.DefinitionEviction.reuse

@@ -1,0 +1,1167 @@
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+demand56=require
+import re
+from collections import Counter
+RULES53="ff8476776665994bbfc21a60714dadbe52d351f7bf111a68927088be10859983"
+EDITION53="91ca1838853ac82d7a12dd4ab47d9686f47667f9"
+
+def literal55(s):
+    return (0<len(s.encode("utf-8"))<=4096 and "" not in s.split(" ") and
+            all(c in "’–\u00ad" or (32<=ord(c)<=126 and c not in '"<>\\') for c in s))
+
+def forms55(s):
+    if not literal55(s):return
+    yield 'literal "' + s + '"'
+    if not (re.fullmatch(r"[A-Za-z][A-Za-z -]*[A-Za-z]",s)):return
+    parts=s.lower().replace("-"," ").split(" ")
+    if set(parts)&set("neither either no not without except unless".split())or ("other","than")in zip(parts,parts[1:]):return
+    tokens=s.split(" ")
+    joins=[i for i,w in enumerate(tokens)if w in {"and","or"}]
+    if len(joins)!=1 or joins[0]in (0,len(tokens)-1):return
+    i=joins[0]
+    yield ('bothOf' if tokens[i]=='and' else 'eitherOf')+' "'+" ".join(tokens[:i])+'" "'+" ".join(tokens[i+1:])+'"'
+
+def definition55(raw,base):
+    # Independent spelling scanner. Work in byte coordinates before decoding a local expression.
+    raw.decode("utf-8")
+    labels={"means":("equivalent","0","+!??"),"shall mean":("equivalent","1","+!??"),
+            "includes":("includesClass","0","+???"),"shall include":("includesClass","1","+???"),
+            "does not include":("excludesClass","0","!???"),"shall not include":("excludesClass","1","!???")}
+    starts=[m.start()for m in re.finditer("“".encode("utf-8"),raw)]
+    results=[]
+    for i in starts:
+        j=raw.find(b"\n",i)
+        limit=len(raw) if j<0 else j
+        k=raw.find(b";",i,limit)
+        if k>=0:limit=k+1
+        phrase=raw[i:limit]
+        if len(phrase)>8300 or phrase[-1:]not in (b";",b"."):continue
+        m=re.fullmatch("“([^”]+)” ("+"|".join(labels)+") (.+)[.;]",phrase.decode("utf-8"))
+        if not m:continue
+        head,key,body=m.groups()
+        if not literal55(head):continue
+        rel,shall,bits=labels[key]
+        for meaning in forms55(body):
+            term=(rel+' "'+head+'" ('+meaning+')').encode("utf-8")
+            if len(term)>8300:continue
+            pos=(str(base+i)+"\t"+str(base+limit)+"\t"+("P"if k<0 else "S")+shall+"\t"+bits).encode("ascii")
+            results.append(b"\t".join([pos,term,phrase]))
+    return b"\n".join([str(len(starts)).encode("ascii"),*results])
+
+def list55(raw,base):
+    text=raw.decode("utf-8")
+    op={"means":"E0","includes":"I0","does not include":"X0","shall mean":"E1","shall include":"I1","shall not include":"X1"}
+    profiles={"E":"+!??","I":"+???","X":"!???"}
+    for m in re.finditer("“",text):
+        part=text[m.start():]
+        start=len(text[:m.start()].encode("utf-8"))
+        if len(raw)-start>16384:continue
+        first,*lines=part.split("\n")
+        if not 2<=len(lines)<=32:continue
+        q=re.fullmatch("“([^”]+)” ("+"|".join(op)+")(.*)([—:])",first)
+        if not q:continue
+        h,key,lead,end=q.groups()
+        if not literal55(h) or (lead and not (lead.startswith(" ")and literal55(lead[1:]))):continue
+        d=op[key]+("C"if end==":"else"D")
+        fields=[d,h,lead];used=set();tags=[]
+        for line in lines:
+            e=re.fullmatch(r"\(([a-zA-Z0-9]{1,8})\) (.+?)(; and|; or|;|\.)",line)
+            if not e:break
+            ident,body,punc=e.groups()
+            if ident in used or not literal55(body):break
+            if any(x.lower() in ("may","must","shall")for x in re.findall(r"[a-zA-Z]+",body)):break
+            tag={"; and":"a","; or":"o",".":"s",";":"n"}[punc]
+            tags.append(tag)
+            used.add(ident);fields.extend([ident,tag,body])
+        if len(tags)!=len(lines)or tags[-1]!="s"or tags[-2]=="s"or set(tags[:-2])-{"n"}:continue
+        for mode in ["C","D","U"]:
+            yield "\t".join([str(base+start),str(base+len(raw)),"L"+mode,profiles[d[0]],*fields,part.replace("\n",r"\n")]).encode()
+
+def oracle55(raw,base):
+    return b"\n".join([definition55(raw,base),*list55(raw,base)])
+
+def project56(text,start):
+    """Use an independent scanner for every proposed reading, including ambiguities."""
+    for row in oracle55(text,start).split(b"\n")[1:]:
+        lo,hi,mode,profile,tail=row.split(b"\t",4)
+        i,j=int(lo),int(hi)
+        code,quoted=tail.rsplit(b"\t",1)
+        if mode[:1]==b"L":
+            demand56(mode[1:]in (b"C",b"D",b"U"),"list")
+            wire=mode[1:]+code
+            raw=quoted.replace(br"\n",b"\n")
+            joint=mode!=b"LD"
+            width=1 if mode==b"LU"else(len(code.split(b"\t"))-3)//3
+        else:
+            wire=b"S"+(b"."if mode[:1]==b"P"else b";")+mode[1:]+code
+            raw=quoted
+            form=code.split(b'" ')[1].split(b" ",1)[0]
+            demand56(form in (b"(literal",b"(bothOf",b"(eitherOf"),"operator")
+            width=1 if form==b"(literal"else 2
+            joint=form!=b"(eitherOf"
+        demand56(0<=i-start<j-start<=len(text)and text[i-start:j-start]==raw,"address")
+        yield i,j,joint,width,wire,raw
+
+
+def offers57(blob):
+    for line in blob.split(b"\n")[1:]:
+        f=line.split(b"\t")
+        if f[2].startswith(b"L"):
+            head=f[5]
+            code=f[4][:1]
+        else:
+            kind,_,rest=f[4].partition(b'"')
+            code={b'equivalent ':b"E",b"includesClass ":b"I",b"excludesClass ":b"X"}[kind]
+            head=rest.split(b'"',1)[0]
+        require(head and code in [b'E',b'I',b'X'],'heading')
+        yield head,int(f[0]),int(f[1]),code
+
+
+def parse62(row):
+    f=row.split(b"\t")
+    tag=f[2]
+    if tag.startswith(b"L"):
+        header=f[4]
+        require(tag in (b"LC",b"LD",b"LU") and
+                re.fullmatch(b"[EIX][01][CD]",header) is not None,"list shape")
+        items=tuple(zip(f[7:-1:3],f[8:-1:3],f[9:-1:3],strict=True))
+        require(len(items)>0,"empty serialized list")
+        name=(b"N",f[5],header[1:2],f[6],header[2:])
+        if tag==b"LU":
+            labels=((b"B",f[6],items),)
+        else:
+            labels=tuple((b"P",f[6],e)for e in items)
+        return (header[:1],name,tag!=b"LD",labels)
+    matchrule=re.fullmatch(br'(equivalent|includesClass|excludesClass) "([^"]+)" \((literal|bothOf|eitherOf) "([^"]+)"(?: "([^"]+)")?\)',f[4])
+    require(matchrule is not None,"local shape")
+    arrow,name,form,a,b=matchrule.groups()
+    require((form==b"literal")== (b is None),"arity")
+    labels=tuple((b"T",v)for v in (a,b)if v is not None)
+    return ({b"equivalent":b"E",b"includesClass":b"I",b"excludesClass":b"X"}[arrow],(b"T",name),form!=b"eitherOf",labels)
+
+def slots62(r):
+    return (r[1],)+r[3]
+
+def true62(r,v):
+    arrow,subject,conj,labels=r
+    head=subject in v
+    body=(all if conj else any)(x in v for x in labels)
+    if arrow==b"E":return head==body
+    return not body or head==(arrow==b"I")
+
+def cubes62(r,truth):
+    # A separate decision procedure for independent replay. Expand into
+    # positive and negative requirement sets. Intersect a model of the
+    # first with a falsification of the second. No implication label is
+    # accepted solely on the basis of a saved search result.
+    arrow,name,conj,labels=r
+    head={name}
+    full=set(labels)
+    positive=[full]if conj else [{x}for x in full]
+    negative=[{x}for x in full]if conj else [full]
+    if arrow==b"E":
+        if truth:
+            return [(head|p,set())for p in positive]+[(set(),head|n)for n in negative]
+        return [(p,head)for p in positive]+[(head,n)for n in negative]
+    need,ban=(head,set())if arrow==b"I"else(set(),head)
+    if truth:return [(need,ban)]+[(set(),n)for n in negative]
+    return [(ban|p,need)for p in positive]
+
+def entails62(a,b):
+    left=cubes62(a,True);right=cubes62(b,False)
+    for p,n in left:
+        for q,r in right:
+            yes=p|q
+            if not yes.intersection(n|r):
+                require(true62(a,yes) and not true62(b,yes),"counterexample expansion")
+                return False
+    return True
+
+def check62(a,b,bits):
+    ss=slots62(a)+slots62(b)
+    eq=entails62(a,b)
+    if bits==b"-":
+        require(eq,"unproved implication")
+        return True
+    require(not eq and len(bits)==len(ss)and not set(bits)-{48,49},"mask length or kind")
+    yes={x for x,bit in zip(ss,bits,strict=True)if bit==49}
+    require(all((x in yes)==(bit==49)for x,bit in zip(ss,bits,strict=True)),"duplicate label")
+    require(true62(a,yes)and not true62(b,yes),"invalid witness")
+    return False
+
+
+def addresses62(view,raw):
+    out=[]
+    goals=list(offers57(raw))
+    for slot,(header,r) in enumerate(zip(goals,raw.split(b"\n")[1:],strict=True)):
+        name,start,stop,arrow=header
+        a=parse62(r)
+        require(arrow==a[0] and a[1][1]==name and view[4]<=start<stop<=view[5],"translated target")
+        out.append(((view[4],slot),(header,a)))
+    return out
+
+def keys62(x):
+    return [str(t).encode() for t in x]
+
+def shape62(ref,head,a):
+    return b"\t".join([b"R",*keys62(ref),*keys62(head[1:3]),a[0],b"A" if a[2] else b"O",
+        str(len(a[3])).encode()])
+
+def rows62(cid,vs):
+    data={}
+    roles=defaultdict(list)
+    for v in vs:
+        for ref,(head,a) in addresses62(v,v[-1]):
+            require(ref not in data,"duplicate address")
+            data[ref]=(head,a)
+            roles[head[0]].append(ref)
+    pairs=sorted(z for group in roles.values()for z in itertools.combinations(group,2))
+    hdr=b"\t".join([cid,*keys62([len(vs),len(data),len(pairs)])])
+    return data,pairs,hdr
+
+def category62(items):
+    if "independent" in items:return "incomparable"
+    if any(t!="equivalent"for t in items):return "ordered"
+    return "equivalent"
+
+
+"""Independent checked decoder tape and structural reward arithmetic.
+
+Source inputs come only from their selected split. The mixed comparison
+archive is never a source of rows, decisions, weights or rewards.
+"""
+import hashlib
+import itertools
+from collections import defaultdict,Counter
+from fractions import Fraction
+
+def take63(raw):
+    require(isinstance(raw,bytes) and 0<len(raw)<=1<<24 and raw[-1:]==b"\0","framing")
+    raw.decode("utf-8")
+    return raw[:-1].split(b"\0")
+
+def tape63(fields):
+    raw=b"".join(f+b"\0" for f in fields)
+    require(take63(raw)==fields,"unexpected NUL")
+    return raw
+
+def num63(i):
+    require(type(i)is int and 0<=i<10**10,"counter")
+    return str(i).encode("ascii")
+
+def grouped63(text,loc):
+    rows=take63(text)
+    edition,*parts=take63(loc)
+    require(0<len(edition)<=512 and 0<len(rows)<=8000 and len(rows)*3==len(parts),"input inventory")
+    grouped=defaultdict(list)
+    prior=b""
+    for pos,raw in enumerate(rows):
+        cid,a,b=parts[3*pos:3*pos+3]
+        i,j=map(int,(a,b))
+        require(cid>=prior and re.fullmatch(rb"sha256:[0-9a-f]{64}",cid) is not None and
+              a==num63(i) and b==num63(j) and 0<j-i==len(raw)<=131072,"source coordinates")
+        if prior==cid:require(grouped[cid][-1][1]<=i,"overlap")
+        prior=cid
+        grouped[cid].append((i,j,raw))
+    return edition,grouped
+
+def derive63(cid,parts):
+    offers={}
+    readings={}
+    views=[]
+    for lo,hi,raw in parts:
+        ledger=oracle55(raw,lo)
+        views.append((0,0,0,cid,lo,hi,ledger))
+        for ordinal,(a,b,_,_,wire,phrase) in enumerate(project56(raw,lo)):
+            key=(lo,ordinal)
+            require(key not in offers and raw[a-lo:b-lo]==phrase,"physical span")
+            offers[key]=(a-lo,wire,phrase)
+    sem,pairs,_=rows62(cid,views)
+    require(list(sem)==list(offers),"ordinal order")
+    for pos,((name,start,end,arrow),rule)in sem.items():
+        require(offers[pos][0]+pos[0]==start and len(offers[pos][2])==end-start,"goal geometry")
+        readings[pos]=rule
+    return offers,readings,pairs
+
+def ordered63(seq):
+    return tuple(x for i,x in enumerate(seq) if x not in seq[i+1:])
+
+def prove63(a,b,code):
+    """Return a fully expanded, rechecked proof or None for a false answer."""
+    seq=slots62(a)+slots62(b)
+    if code==b"-":return code if entails62(a,b) else None
+    if code[:1]not in (b"S",b"F")or set(code[1:])-{48,49}:return None
+    schema=ordered63(seq) if code[:1]==b"S" else seq
+    if len(code)-1!=len(schema):return None
+    yes={x for x,bit in zip(schema,code[1:],strict=True)if bit==49}
+    if not all((x in yes)==(bit==49)for x,bit in zip(schema,code[1:],strict=True)):return None
+    if not true62(a,yes) or true62(b,yes):return None
+    require(not entails62(a,b),"model and implication")
+    return bytes(49 if x in yes else 48 for x in seq)
+
+def costs63(a,b,x,y):
+    p=1 if entails62(a,b) else 1+len(ordered63(slots62(a)+slots62(b)))
+    p+=1 if entails62(b,a) else 1+len(ordered63(slots62(b)+slots62(a)))
+    together=x[0]==y[0]and x[2]==y[2]
+    t=5+2*(len(x[1])+len(y[1]))
+    c=t+3+2*len(x[2])
+    both=c+3+2*len(y[2])
+    return p,c if together else both,both
+
+def ratio63(p,c,i,j):
+    require(0<p<=i and 0<c<=j,"baseline")
+    return i,j,2*p*c,i*c+j*p
+
+def validate63(text,loc,raw,role,policy,revision):
+    edition,groups=grouped63(text,loc)
+    fields=iter(take63(raw))
+    def take(n):
+        s=list(itertools.islice(fields,n))
+        require(len(s)==n,"missing references")
+        return s
+    def expect(seq):
+        require(take(len(seq))==seq,"reference order or identity")
+    basis=[edition,role,policy,num63(revision)]
+    expect([b"references/1",*basis])
+    stats=Counter()
+    result=[]
+    for cid,parts in groups.items():
+        offers,meanings,pairs=derive63(cid,parts)
+        expect([b"G",cid,num63(len(parts)),num63(len(offers)),num63(len(pairs))])
+        stats.update(records=1,active=bool(pairs),views=len(parts),candidates=len(offers),pairs=len(pairs),
+                     source=sum(len(f[-1]) for f in parts))
+        for k,(start,term,source)in offers.items():
+            expect([b"R",*keys62(k),num63(start),term,source])
+        rows=[]
+        for left,right in pairs:
+            key=[b"P",*keys62(left),*keys62(right)]
+            expect(key)
+            a,b=meanings[left],meanings[right]
+            x,y=offers[left],offers[right]
+            p,c,both=costs63(a,b,x,y)
+            stats["pattern_"+str(int(entails62(a,b)))+str(int(entails62(b,a)))]+=1
+            canonical=None
+            options=[]
+            for share,zip_text in itertools.product((True,False),repeat=2):
+                f,r=take(2)
+                bit=b"S" if share else b"F"
+                require(all(v==b"-" or v.startswith(bit) for v in (f,r)),"proof shape")
+                out=(prove63(a,b,f),prove63(b,a,r))
+                require(None not in out,"false witness")
+                if canonical is None:canonical=out
+                require(canonical==out,"proof representations disagree")
+                q=ratio63(p,c,len(f)+len(r),c if zip_text else both)
+                expect(keys62(q))
+                options.append((f,r,zip_text and c<both,q))
+            require(options[0][3][2]==options[0][3][3],"minimum cost")
+            stats.update(shared_savings=both-c,proof_savings=options[-1][3][0]-p,
+                         claims=sum(k==b"-" for k in canonical),masks=sum(k!=b"-" for k in canonical))
+            rows.append((key,x,y,a,b,options))
+        if rows:result.append((cid,parts,rows))
+    require(next(fields,None)is None and stats["pairs"]>0,"unexpected references or empty scope")
+    return basis,result,dict(stats)
+
+"""Check complete groups against both directed clauses, both proof traces and the saved policy."""
+def expand63(z):
+    require(type(z)is tuple and len(z)in(8,11),"form size")
+    if z[0]==b"D":
+        require(len(z)==11,"dual form")
+        return z[1:6],z[6:]
+    require(z[0]==b"T"and len(z)==8,"shared form")
+    kind,i,s,t,a,b,c,d=z
+    return (i,a,s,t,b),(i,c,s,t,d)
+
+def priced63(q,answer):
+    key,x,y,a,b,_=q
+    f,r,form=answer
+    require(all(re.fullmatch(rb"(?:-|[FS][01]{0,128})",s)for s in(f,r)),"claim encoding")
+    first,second=expand63(form)
+    errors=[0]*5
+    for proposed,target in ((first,x),(second,y)):
+        where,term,prose=target
+        require(num63(int(proposed[0]))==proposed[0],"coordinate encoding")
+        for k,v in enumerate((num63(where),term,prose,prose,term)):
+            errors[k]+=int(proposed[k]!=v)
+    ok=(prove63(a,b,f)is not None,prove63(b,a,r)is not None)
+    i=len(f)+len(r)
+    # A tag, symbolic start positions, delimiters and literal bytes.
+    j=8 if form[0]==b"T" else 11
+    j+=sum(len(z[t])for z in (first,second) for t in (1,4))
+    j+=sum(len(z[t])for z in ((first,second) if form[0]==b"D"else(first,)) for t in (2,3))
+    p,c,both=costs63(a,b,x,y)
+    charge=None
+    if not any(errors) and all(ok) and i>=p and j>=c:
+        charge=ratio63(p,c,i,j)
+    return tuple(errors),ok,(i,j),charge
+
+def rendering63(x,y,reuse):
+    i,a,s=x
+    j,b,t=y
+    if reuse and i==j and s==t:
+        return (b"T",num63(i),s,s,a,a,b,b)
+    return (b"D",num63(i),a,s,s,a,num63(j),b,t,t,b)
+
+def target63(row,index=0):
+    key,x,y,a,b,variants=row
+    f,r,shared,cost=variants[index]
+    answer=(f,r,rendering63(x,y,shared))
+    require(priced63(row,answer)[-1]==cost,"target price")
+    return answer
+
+def write63(saved,items,predictions):
+    expected={cid for cid,_,_ in items}
+    require(set(predictions)==expected and len(expected)==len(items)>0,"nonempty docket roster")
+    fields=[b"predictions/1",*saved]
+    for cid,parts,rows in items:
+        answers=predictions[cid]
+        require(len(rows)==len(answers)>0,"missing answer")
+        fields.extend((b"G",cid,num63(len(parts)),num63(len(rows))))
+        for i,j,raw in parts:
+            fields.extend((num63(i),num63(j),raw))
+        for row,(f,r,z) in zip(rows,answers,strict=True):
+            fields.extend([*row[0],f,r,*z])
+    require(len(fields)<=50000,"prediction envelope")
+    return tape63(fields)
+
+def check63(views,addresses,basis,raw):
+    edition,groups=grouped63(views,addresses)
+    fields=take63(raw)
+    require(len(fields)<=50000 and len(basis)==4 and basis[0]==edition,"prediction scope")
+    require(fields[:2]==[b"predictions/1",edition]and len(fields)>=5,"edition")
+    require(fields[4]==num63(int(fields[4]))and basis[1] and basis[2],"policy")
+    output=[b"grades/1",*basis]
+    ix=5
+    def take(n):
+        nonlocal ix
+        z=fields[ix:ix+n]
+        require(len(z)==n,"incomplete archive")
+        ix+=n
+        return z
+    stats=Counter()
+    evidence={}
+    for cid,parts in groups.items():
+        offers,sem,pairs=derive63(cid,parts)
+        group=[b"G",cid,num63(len(pairs))]
+        if not pairs:
+            output.extend([*group,b"0"])
+            continue
+        require(take(4)==[b"G",cid,num63(len(parts)),num63(len(pairs))],"source docket")
+        eligible=fields[1:5]==basis
+        for lo,hi,truth in parts:
+            start,stop,text=take(3)
+            before,after=int(start),int(stop)
+            require(start==num63(before)and stop==num63(after)and before<after and after-before==len(text),"view bounds")
+            eligible=eligible and (before,after,text)==(lo,hi,truth)
+        details=[]
+        records=[]
+        for left,right in pairs:
+            key=[b"P",*keys62(left),*keys62(right)]
+            require(take(len(key))==key,"question order")
+            f,r,tag=take(3)
+            z=tuple([tag,*take(10 if tag==b"D"else 7)])
+            row=(key,offers[left],offers[right],sem[left],sem[right],None)
+            errors,ok,used,cost=priced63(row,(f,r,z))
+            records.append((errors,ok,used,cost))
+            details.extend([*key,num63(sum(errors)),num63(int(cost is not None))])
+            stats.update(pairs=1,valid=cost is not None,errors=sum(errors),proof_ok=all(ok),
+                         mismatched_position=errors[0],forward_loss=errors[1],reverse_loss=errors[2],
+                         via_term_loss=errors[3],via_prose_loss=errors[4],
+                         proof=used[0],clause=used[1])
+        paid=eligible and all(x[-1]is not None for x in records)
+        output.extend([*group,num63(int(paid)),*details])
+        if paid:
+            for _,_,_,cost in records:output.extend(keys62(cost))
+        evidence[cid]=(paid,records)
+        stats.update(groups=1,eligible=eligible,paid_groups=paid,paid=len(records)if paid else 0)
+    require(ix==len(fields)and stats["pairs"]>0,"empty or trailing predictions")
+    return tape63(output),dict(stats),evidence
+
+"""A copy transducer and two directed certificate heads.
+
+Boundary, candidate rank and pairing are given. The two channels are separate
+functions of their own inputs. The learned vocabularies cover verbs, list operators,
+list delimiters, separators and inline connectors. Raw operands are copied. The parser preserves ambiguity.
+"""
+VIEWS63={"constructed":("EXAMPLE","review",0),
+         "fit":("TRAIN-FIT","pair-63",1),"develop":("TRAIN-DEVELOP","pair-63",1)}
+ROLES63={"fit":["constructed","fit"],"develop":["develop"]}
+SOURCE63=(("does not include","includes","means","shall include","shall mean","shall not include"),
+          ("0","1","2"),(":","—"),(".",";","; and","; or"),("and","or"))
+SYMBOL63=(("E0","E1","I0","I1","X0","X1"),
+          ("C","D","U"),("C","D"),("a","n","o","s"),("bothOf","eitherOf"))
+SIZES63=tuple(map(len,SOURCE63))
+V63=sum(SIZES63)
+FAMILIES63=tuple(i for i,x in enumerate(SOURCE63)for _ in x)
+def class63(vocab,kind,token):
+    return sum(SIZES63[:kind])+vocab[kind].index(token)
+def open63(vocab,kind,i):
+    require(0<=i<V63 and FAMILIES63[i]==kind,"channel")
+    return vocab[kind][i-sum(SIZES63[:kind])]
+def sub63(tape,key,kind,vocab):
+    return open63(vocab,kind,tape[key])
+
+NAMES63={"E":"equivalent","I":"includesClass","X":"excludesClass"}
+def from_text63(raw,rank,scan):
+    """Parse just one source span. scan receives lexical symbol ids, no proof."""
+    first,*lines=raw.decode("utf-8").split("\n")
+    h=re.fullmatch("“([^”]+)” ("+"|".join(SOURCE63[0])+")(.*)",first)
+    if not h:return b""
+    name,verb,tail=h.groups()
+    code=scan(0,verb)
+    if lines:
+        if rank not in (0,1,2)or not tail or tail[-1]not in SOURCE63[2]:return b""
+        head=scan(1,str(rank))+code+scan(2,tail[-1])
+        words=[head,name,tail[:-1]]
+        for s in lines:
+            q=re.fullmatch(r"\(([a-zA-Z0-9]{1,8})\) (.+?)(; and|; or|;|\.)",s)
+            if not q:return b""
+            mark,payload,tag=q.groups()
+            words.extend([mark,scan(3,tag),payload])
+        return "\t".join(words).encode()
+    if not tail.startswith(" ") or tail[-1]not in ".;"or rank not in (0,1):return b""
+    content=tail[1:-1]
+    if not rank:
+        tag='literal "'+content+'"'
+    else:
+        q=re.fullmatch(r"(.+) (and|or) (.+)",content)
+        if not q:return b""
+        a,conn,b=q.groups()
+        tag=scan(4,conn)+' "'+a+'" "'+b+'"'
+    return ('S'+tail[-1]+code[1]+NAMES63[code[0]]+' "'+name+'" ('+tag+')').encode()
+
+def from_term63(wire,scan):
+    """No source argument or reference span, including during the round trip."""
+    text=wire.decode("utf-8")
+    if not text:return b""
+    if text[0]!="S":
+        z=text.split("\t")
+        require(len(z)>=9 and len(z)%3==0 and re.fullmatch("[CDU][EIX][01][CD]",z[0]),"list grammar")
+        verb=scan(0,z[0][1:3])
+        header="“"+z[1]+"” "+verb+z[2]+scan(2,z[0][3])
+        rows=["("+k+") "+body+scan(3,tag) for k,tag,body in zip(z[3::3],z[4::3],z[5::3],strict=True)]
+        return "\n".join([header,*rows]).encode()
+    m=re.fullmatch(r'S([.;])([01])(equivalent|includesClass|excludesClass) "([^"]+)" \((literal|eitherOf|bothOf) "([^"]+)"(?: "([^"]+)")?\)',text)
+    require(m,"term grammar")
+    end,aux,code,name,tag,a,b=m.groups()
+    verb=scan(0,next(k for k,v in NAMES63.items()if v==code)+aux)
+    require((b is None)==(tag=="literal"),"arity")
+    phrase=a if b is None else a+" "+scan(4,tag)+" "+b
+    return ("“"+name+"” "+verb+" "+phrase+end).encode()
+
+def convert63(side,table,value,rank=None):
+    source,target=(SOURCE63,SYMBOL63)if side==0 else (SYMBOL63,SOURCE63)
+    def scan(kind,token):
+        return sub63(table,class63(source,kind,token),kind,target)
+    if side==0:return from_text63(value,rank,scan)
+    require(side==1 and rank is None,"independent reverse")
+    return from_term63(value,scan)
+
+def align63(raw,rank,wire):
+    """Align independently observed lexical streams. No reverse target for rank."""
+    indices=[[],[]]
+    def peek(j,vocab):
+        def pick(kind,t):
+            indices[j].append((kind,class63(vocab,kind,t)))
+            return (SYMBOL63 if j==0 else SOURCE63)[kind][0]
+        return pick
+    require(from_text63(raw,rank,peek(0,SOURCE63))and from_term63(wire,peek(1,SYMBOL63)),"source and term")
+    first,second=indices
+    back=iter(second)
+    for k,x in first:
+        if k==1:
+            yield x,class63(SYMBOL63,k,wire[:1].decode()),False
+        else:
+            kk,y=next(back)
+            require(k==kk,"aligned categories")
+            yield x,y,True
+    require(next(back,None)is None,"aligned lengths")
+
+def bits63(lhs,rhs):
+    """One decision on implication and one bit per independent variable.
+
+    Features include no implication results, labels, candidate indices or IDs.
+    Incidence and position are computed on the two formal antecedents alone.
+    """
+    def info(r):
+        pred,head,conj,body=r
+        return (pred==b"E",pred==b"I",pred==b"X",conj,head[0]==b"N",
+            len(body)==1,len(body)==2,len(body)>2,head in body,len(body)!=len(set(body)))
+    def loc(r,x):
+        pred,h,_,b=r
+        return (h==x,x in b,x==b[0],x==b[-1],x in b[1:-1],len(set(b)-{x})==0)
+    sa=set(lhs[3]);sb=set(rhs[3])
+    context=(*info(lhs),*info(rhs),lhs[1]==rhs[1],lhs[1]in sb,rhs[1]in sa,
+             bool(sa&sb),sa<=sb,sb<=sa,sa==sb)
+    basis=ordered63(slots62(lhs)+slots62(rhs))
+    feature=[(*context,x is None,*loc(lhs,x),*loc(rhs,x)) for x in (None,*basis)]
+    return feature
+
+def proof_target63(a,b,claim):
+    # Implication uses just one symbol. Inactive bit positions receive no
+    # pseudo-target. In particular they are still available to a mistaken head.
+    feature=bits63(a,b)
+    if claim==b"-":
+        truth=[1]+[-1]*(len(feature)-1)
+    else:
+        require(claim.startswith(b"S")and len(claim)==len(feature),"shared bits")
+        truth=[0]+[int(chr(x))for x in claim[1:]]
+    return feature,truth
+
+def produce63(a,b,claims,full):
+    require(len(claims)==len(bits63(a,b))and set(claims)<={0,1},"decisions")
+    if claims[0]:return b"-"
+    slots=slots62(a)+slots62(b)
+    keys=ordered63(slots)
+    given=dict(zip(keys,claims[1:],strict=True))
+    return (b"F"if full else b"S")+bytes(48+given[x]for x in(slots if full else keys))
+
+def examples63(part):
+    src,addr,body=[part[k].encode("utf8")for k in ("text","addresses","references")]
+    label,policy,revision=VIEWS63[part["role"]]
+    return validate63(src,addr,body,label.encode(),policy.encode(),revision)
+
+def extract63(rows):
+    table=[[-1]*V63 for _ in range(2)]
+    count=[[0]*V63 for _ in range(2)]
+    state=[]; groups=[]; handles=[]
+    proof=[];truth=[];owner=[];prices=[];context=[];policy_ids=[]
+    for part in rows:
+        role=part["role"]
+        basis,items,stats=examples63(part)
+        state.append((role,basis,items,stats))
+        for cid,parts,pairs in items:
+            group=len(groups)
+            left=set();right=set()
+            by_span=Counter(); ranks={}
+            offers,_,_=derive63(cid,parts)
+            for k,(offset,term,raw)in offers.items():
+                at=(k[0],offset,len(raw))
+                ranks[k]=by_span[at]
+                by_span[at]+=1
+            for key,x,y,a,b,variants in pairs:
+                rank=[]
+                for n,v in zip((1,3),(x,y),strict=True):
+                    ix=tuple(map(int,key[n:n+2]))
+                    require(offers[ix]==v,"pair origin")
+                    rank.append(ranks[ix])
+                    for i,j,both in align63(v[2],rank[-1],v[1]):
+                        for d,src,tgt in [(0,i,j)]+([(1,j,i)]if both else []):
+                            require(table[d][src]in(-1,tgt),"lexical conflict")
+                            table[d][src]=tgt; count[d][src]+=1
+                            (left if d==0 else right).add(src)
+                handles.append(tuple(rank))
+                for l,r,h in ((a,b,variants[0][0]),(b,a,variants[0][1])):
+                    features,targets=proof_target63(l,r,h)
+                    require(len(features)==len(targets) and len(features[0])==40,"proof features")
+                    proof.extend(features)
+                    truth.extend(targets)
+                    owner.extend([group]*len(targets))
+                prices.append([m/n for f,r,z,(i,j,m,n)in variants])
+                context.append((1,x[0]==y[0],x[2]==y[2],a[1]==b[1],a[2],b[2],
+                    a[0]==b[0],bool(set(a[3])&set(b[3]))))
+                policy_ids.append(group)
+            groups.append((role,cid,sorted(left),sorted(right)))
+    return dict(table=table,frequency=count,parts=state,groups=groups,ranks=handles,features=proof,
+                targets=truth,owners=owner,prices=prices,evidence=context,links=policy_ids)
+
+def summary63(d):
+    stats=Counter()
+    for role,basis,items,obs in d["parts"]:stats.update(obs)
+    stats.update(decisions=len(d["targets"]),active_decisions=sum(y>=0 for y in d["targets"]),
+                 lexical=sum(map(sum,d["frequency"])),forward_types=sum(x>0 for x in d["frequency"][0]),
+                 reverse_types=sum(x>0 for x in d["frequency"][1]))
+    require(len(d["groups"])==stats["active"] and len(d["prices"])==stats["pairs"] and
+            len(set((role,cid) for role,cid,_,_ in d["groups"]))==stats["active"],"unique groups")
+    return dict(stats)
+def digest63(b):return hashlib.sha256(b).hexdigest()
+
+def generation63(state,forward,reverse,decisions,picks):
+    for table in (forward,reverse):
+        require(len(table)==V63 and all(type(j)is int and 0<=j<V63 and FAMILIES63[i]==FAMILIES63[j]
+            for i,j in enumerate(table)),"vocabulary")
+    require(len(state["targets"])==len(decisions) and len(state["prices"])==len(picks),"full decisions")
+    result={}
+    edge=case=0
+    for role,basis,items,counts in state["parts"]:
+        answers={}
+        for cid,parts,rows in items:
+            batch=[]
+            for key,x,y,a,b,variants in rows:
+                opt=picks[case]
+                require(type(opt)is int and opt in range(4),"choice")
+                terms=[]
+                for v,rank in zip((x,y),state["ranks"][case],strict=True):
+                    offset,formal,source=v
+                    t=convert63(0,forward,source,rank)
+                    s=convert63(1,reverse,formal)
+                    via_t=convert63(1,reverse,t)
+                    via_s=convert63(0,forward,s,rank)
+                    terms.append((num63(offset),t,s,via_t,via_s))
+                f,g=terms
+                if opt%2==0 and f[0]==g[0] and f[2:4]==g[2:4]:
+                    form=(b"T",f[0],f[2],f[3],f[1],f[4],g[1],g[4])
+                else:form=(b"D",*f,*g)
+                directed=[]
+                for l,r in ((a,b),(b,a)):
+                    stop=edge+len(bits63(l,r))
+                    directed.append(produce63(l,r,decisions[edge:stop],opt>=2))
+                    edge=stop
+                batch.append((*directed,form))
+                case+=1
+            require(cid not in answers,"group")
+            answers[cid]=batch
+        result[role]=(basis,items,answers)
+    require(edge==len(decisions)and case==len(picks),"unconsumed")
+    return result
+
+def replay63(state,forward,reverse,decisions,picks,hold=False):
+    made=generation63(state,forward,reverse,decisions,picks)
+    records={}; totals=Counter(); gain=Fraction(); raw={}
+    for role,(basis,items,answers) in made.items():
+        counts=Counter(full=0,paid=0,paid_groups=0); value=Fraction()
+        for cid,parts,rows in items:
+            reports=[]
+            for question,answer in zip(rows,answers[cid],strict=True):
+                errors,proofs,(i,j),rate=priced63(question,answer)
+                counts.update(pairs=1,valid=rate is not None,forward_loss=errors[1],
+                   reverse_loss=errors[2],via_term_loss=errors[3],via_prose_loss=errors[4],
+                   exact=int(not any(errors)),proof_ok=sum(proofs),short=(answer[0][:1]!=b"F" and answer[1][:1]!=b"F"),
+                   share=(answer[2][0]==b"T"),proof=i,clause=j)
+                reports.append(rate)
+            counts.update(groups=1)
+            if all(reports):
+                counts.update(paid_groups=1,paid=len(rows),full=sum(n==d for i,j,n,d in reports))
+                value+=sum(Fraction(n,d)for i,j,n,d in reports)
+        totals.update(counts)
+        gain+=value
+        raw[role]=write63(basis,items,answers)
+        records[role]=dict(counts,points=float(value/counts["pairs"]),price=str(value),wire=digest63(raw[role]))
+    require(totals["pairs"]==len(picks),"cohort")
+    summary=dict(roles=records,totals=dict(totals,points=float(gain/totals["pairs"]),price=str(gain)),choices=[picks.count(x)for x in range(4)])
+    return (summary,raw)if hold else summary
+
+def teacher63(state,pick):
+    mock=[]
+    for d,line in enumerate(state["table"]):
+        mock.append([t if t>=0 else j for j,t in enumerate(line)])
+    bits=[max(0,t)for t in state["targets"]]
+    result=replay63(state,*mock,bits,[pick]*len(state["prices"]))
+    q=result["totals"]
+    require(q["paid"]==q["pairs"] and q["proof_ok"]==2*q["pairs"],"complete reference")
+    if not pick: require(q["full"]==q["pairs"],"minimum encoding")
+    return result
+
+def cycle63(state):
+    """Negative control. Apply a cyclic permutation to the six verbs and the
+    exact inverse permutation to the reverse channel. Every certificate stays
+    intact. Every direct answer must now fail, even at zero cycle loss.
+    """
+    f,g=[[t if t>=0 else i for i,t in enumerate(z)]for z in state["table"]]
+    require(sorted(f[:6])==list(range(6))and all(g[f[i]]==i for i in range(6)),"train vocabulary")
+    f[:6]=[(t+1)%6 for t in f[:6]]
+    for i in range(6):g[f[i]]=i
+    truth=[max(0,d)for d in state["targets"]]
+    result,tapes=replay63(state,f,g,truth,[0]*len(state["prices"]),True)
+    q=result["totals"]
+    require(q["via_term_loss"]==q["via_prose_loss"]==q["valid"]==q["paid"]==0 and
+            q["forward_loss"]==q["reverse_loss"]==q["proof_ok"]==2*q["pairs"],"cycle exploit")
+    return result,tapes
+
+"""Exact expectation on the canonical certificate event.
+
+For a group, sample a lexical substitution (one categorical draw
+for each used source and reverse symbol), one implication gate per direction,
+and only for a separation, one bit per distinct variable. All actions are
+independent conditional on the supplied source and typed formal inputs.
+Other sound witnesses can earn money from the verifier. The optimized
+expectation is a lower bound for that return, not a completeness estimate.
+"""
+def tensors(torch,panel,device):
+    state=extract63(panel["rows"])
+    stats=summary63(state)
+    check(stats==panel["stats"],"scope")
+    groups=state["groups"]
+    owners=state["owners"]
+    links=state["links"]
+    n=len(groups)
+    def fp(rows):return torch.tensor(rows,dtype=torch.float32,device=device)
+    def long(rows):return torch.tensor(rows,dtype=torch.long,device=device)
+    def selection(idx):return torch.nn.functional.one_hot(long(idx),n).float().T.contiguous()
+    def lexical(k):
+        targets=state["table"][k]
+        index=[max(i,0)for i in targets]
+        weights=fp([t>=0 for t in targets])
+        return long(index),weights/weights.sum(),fp([[j in g[2+k]for j in range(V63)]for g in groups])
+    truth=state["targets"]
+    active=fp([t>=0 for t in truth])
+    check(0<n<=300 and 0<len(owners)<=16000 and 0<len(links)<=512 and V63==17,
+          "batch bounds")
+    mask=fp([[0. if i==j else -10000. for j in FAMILIES63]for i in FAMILIES63])
+    membership=selection(owners)
+    return dict(mask=mask,forward=lexical(0),reverse=lexical(1),targets=fp([max(0,t)for t in truth]),
+        features=fp(state["features"]),evidence=fp(state["evidence"]),membership=membership,
+        active=active,links=selection(links),prices=fp(state["prices"]),state=state,stats=stats)
+
+def make(torch,device,width):
+    nn=torch.nn
+    class Joint(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.encoder=nn.Parameter(torch.empty((V63,V63),device=device))
+            nn.init.uniform_(self.encoder,-.05,.05)
+            # Initialize a reciprocal channel from the transposed random map.
+            # It has its own parameter storage and subsequent optimizer moments.
+            self.decoder=nn.Parameter(self.encoder.detach().T.contiguous())
+            self.proof=nn.Sequential(nn.Linear(40,width,device=device),nn.Tanh(),nn.Linear(width,1,device=device))
+            self.policy=nn.Linear(8,4,device=device)
+        def forward(self,b):
+            return (self.encoder+b["mask"],self.decoder+b["mask"],self.proof(b["features"])[:,0],
+                    self.policy(b["evidence"]))
+    return Joint()
+
+def quality(torch,model,batch,arm):
+    check(arm in ("supervised","binary","costed"),"arm")
+    left,right,claims,route=model(batch)
+    F=torch.nn.functional
+    def nll(scores,entry):
+        gold,mass,required=entry
+        errs=F.cross_entropy(scores,gold,reduction="none")
+        return mass@errs,required@errs
+    fw,x=nll(left,batch["forward"])
+    rev,y=nll(right,batch["reverse"])
+    bits=F.binary_cross_entropy_with_logits(claims,batch["targets"],reduction="none")*batch["active"]
+    proof=bits.sum()/batch["active"].sum()
+    both=(-x-y).exp()
+    joint=(-x-y-batch["membership"]@bits).exp()
+    payment=(route.softmax(1)*batch["prices"]).sum(1)
+    # Every action has a checked preimage. Binary unit reward has no policy
+    # gradient over the four renderings. No omission or skip action exists.
+    by_pair=joint@batch["links"]
+    binary=by_pair.mean()
+    points=(by_pair*payment).mean()
+    ce=fw+rev+proof
+    loss=ce+0.*route.sum()
+    if arm!="supervised":loss=loss+1.-(binary if arm=="binary"else points)
+    return loss,(ce,proof,fw,rev,binary,points,both,left,right,claims,route,payment)
+
+def measure(torch,model,batch,arm,step,detail):
+    with torch.no_grad():
+        loss,(ce,proof,fw,rev,binary,priced,both,a,b,h,r,rate)=quality(torch,model,batch,arm)
+        take=lambda x:float(x.item())
+        stats=dict(step=step,loss=take(loss),ce=take(ce),proof_nll=take(proof),
+            forward=take(fw),reverse=take(rev),binary=take(binary),points=take(priced),
+            reconstruct=take(both.mean()),per_point=take(rate.mean()),per_code=take(both.min()))
+        if detail:
+            choices=(a.argmax(1).tolist(),b.argmax(1).tolist(),(h>0.).long().tolist(),r.argmax(1).tolist())
+            obs=replay63(batch["state"],*choices)
+            stats.update(identity=identity(model),observed=obs,
+                **{k:bytes(t).hex()for k,t in zip(("left","right","claims","picks"),choices,strict=True)})
+        return stats
+
+def validate_panel(role):
+    panel=load(role)
+    proof=load(role+"Gate")
+    lib=result("library")
+    parts=ROLES63[role]
+    tool="InspectDefinitionFeedback.lean"
+    check(proof["panel"]==artifact(role)["sha256"] and proof["schema"]=="comparison-gates/v1"and
+        panel["role"]==proof["role"]==role and panel["schema"]=="direct-and-bilateral/v1"and
+        proof["legal_facts"]is proof["heldout"]is proof["signed"]is proof["source_meaning_reviewed"]is False and
+        set(proof["sources"])==set(parts) and [p["role"]for p in panel["rows"]]==parts and
+        artifact("library")["result_sha256"]==proof["library"]==
+        "aab3305526a473a89da7e3b999c5316109e2a81c61af9322880e0dc50fa70207" and
+        proof["client"]=="15f5fa614b1b630c739d5fcebd93d32fb8414a3aea2349c44d912bda87c61763","panel")
+    def actions(key,ids,n):
+        job=result(key)
+        commands=job["reports"]
+        check(job["compiler"]==lib["compiler"]=="leanprover/lean4:v4.34.1"and
+              job["library"]==lib["sources"]and len(lib["sources"])==133 and
+              lib["axiom_count"]==lib["warning_count"]==0 and len(commands)==n and
+              job["model_inference"]is job["source_meaning_reviewed"]is job["heldout_source"]is False and
+              job["training_execution"]is job["legal_authority"]is False and
+              [artifact(key)[k]for k in ("result_sha256","closeout_sha256")]==ids,
+              "native sources")
+        for cmd in commands:
+            check(type(cmd["exit"])is int and cmd["exit"]==0 and cmd["cleanup"]is True and
+                  cmd["inputs"][tool]==proof["client"],"client receipt")
+        return commands
+    state=extract63(panel["rows"])
+    check(summary63(state)==panel["stats"],"docket accounting")
+    for name,part,(_,basis,groups,counts)in zip(parts,panel["rows"],state["parts"],strict=True):
+        rec=proof["sources"][name]
+        cmd,=actions(name+"Native",rec["ids"],1)
+        check(rec["scope"]==[str(x)for x in VIEWS63[name]] and rec["client"]==proof["client"]and
+              counts==rec["counts"] and cmd["checked"]=="Examples"and
+              cmd["products"]=={"ledger.bin":rec["ledger"]}and
+              cmd["inputs"]["views.bin"]==rec["source"] and cmd["inputs"]["locations.bin"]==rec["address"] and
+              all(fb.sha(part[k].encode())==rec[v]for k,v in (("text","source"),("addresses","address"),
+                    ("references","ledger"))),"corpus receipts")
+    check(proof["renderings"]==[teacher63(state,i)for i in range(4)],"four checked renderings")
+    if role=="fit":
+        neg=proof["extra"]
+        checks=actions("guardrails",neg["controls"],6)
+        check([x["checked"]for x in checks]==["Short","Long","Broken","Stale","Transfer","Alias"],"controls")
+        observations=actions("permutation",neg["negative"],2)
+        score,answers=cycle63(state)
+        for name,cmd in zip(parts,observations,strict=True):
+            key="Verbs"+name.capitalize()
+            obs=neg["records"][name]
+            rec=proof["sources"][name]
+            check(obs["teacher"]==rec and cmd["checked"]==key and
+                cmd["products"]=={"grades"+key+".bin":obs["grade"]}and
+                cmd["inputs"]["views.bin"]==rec["source"]and cmd["inputs"]["locations.bin"]==rec["address"]and
+                cmd["inputs"]["predictions.bin"]==fb.sha(answers[name])==obs["predictions"]and
+                obs["counts"]["paid"]==score["roles"][name]["paid"]==0,"corrupted bijection")
+    return panel
+
+def lineage():
+    prior,tests=result("ancestor"),result("tests")
+    plan=load("plan")
+    check(prior["head"]==tests["head"]==P["source"]==plan["source"]
+        and prior["schema"]=="definition-scope-fit/v1" and plan["parameters"]==1623
+        and artifact("tests")["result_sha256"]=="703ff3437ff0b283cfc6669fdf6a099bf0af75a0c873fba32574ee65cc5b65a2"
+        and tests["count"]==len(set(tests["roster"]))==100 and type(tests["rc"])is int and tests["rc"]==0
+        and not any(tests["broken"].values()) and raw(Path(driver.__file__),artifact("backend")["sha256"])
+        and prior["owner_closed"]is prior["training_execution"]is True and
+        prior["development_used_for_gradients"]is prior["reserve_scored"]is False and
+        artifact("ancestor")["result_sha256"]=="97c0007c2b6c17d42814a18f5e67b78f34035f684224c50123d86af786f5e030"
+        and artifact("method")["sha256"]=="ae135533219ad9c4ef90a3de9101a202bc188ea1c9e6306196d7e43149962808"
+        and artifact("program")["sha256"]==plan["code"] and
+        artifact("fit")["sha256"]==plan["panel"] and
+        artifact("fitGate")["sha256"]==plan["evidence"] and
+        plan["hidden"]==24 and plan["seeds"]==[1729,2718,3141] and
+        plan["arms"]==["supervised","binary","costed"],"owner and starting policy")
+    return plan,prior
+
+def identity(model):
+    parts = []
+    for name, t in sorted(model.state_dict().items()):
+        parts.append(
+            [
+                name,
+                list(t.shape),
+                str(t.dtype),
+                fb.sha(t.detach().cpu().contiguous().numpy().tobytes()),
+            ]
+        )
+    return fb.sha(fb.raw(parts))
+
+
+def pack(torch, model, opt, dest, device, width, update):
+    import safetensors.torch as st
+
+    values = {
+        "model." + k: t.detach().contiguous().cpu().clone() for k, t in model.state_dict().items()
+    }
+    if opt is not None:
+        for name, param in model.named_parameters():
+            state = opt.state[param]
+            check(
+                set(state) == {"step", "exp_avg", "exp_avg_sq"} and int(state["step"]) == update,
+                "optimizer edge",
+            )
+            for key, v in state.items():
+                values["adam." + name + "." + key] = v.detach().contiguous().cpu().clone()
+    content = st.save(values)
+    with dest.open("xb") as f:
+        f.write(content)
+        f.flush()
+        os.fsync(f.fileno())
+    loaded = st.load(raw(dest, fb.sha(content)))
+    check(
+        set(loaded) == set(values)
+        and all(torch.equal(t, loaded[k]) and torch.isfinite(t).all() for k, t in values.items()),
+        "durable tensor bytes",
+    )
+    rebuilt = make(torch, device, width)
+    rebuilt.load_state_dict(
+        {k[6:]: v for k, v in loaded.items() if k.startswith("model.")}, strict=True
+    )
+    check(identity(rebuilt) == identity(model), "reload")
+    return (
+        dict(
+            path=dest.name,
+            sha256=fb.sha(content),
+            bytes=len(content),
+            weights=identity(model),
+            step=update,
+            optimizer=opt is not None,
+        ),
+        rebuilt,
+    )
+
+
+def edit63(model,torch,mode):
+    # Work exclusively on a checkpoint copy. Fixed minimal policy chooses
+    # compact masks and shares text when all shared fields agree.
+    check(mode in ("tie","minimal","both","permute"),"edit kind")
+    if mode in ("tie","both"):
+        model.decoder.copy_(model.encoder.T.contiguous())
+    if mode in ("minimal","both"):
+        model.policy.weight.zero_()
+        model.policy.bias.zero_()
+        model.policy.bias[0]=16.
+    if mode=="permute":
+        model.encoder[:,:6].copy_(torch.roll(model.encoder[:,:6],1,1))
+        model.decoder[:6,:].copy_(torch.roll(model.decoder[:6,:],1,0))
+
+def assert_inputs():
+    plan,init=lineage()
+    fitted=result("training")
+    earlier=load("settings")
+    check(plan["schema"]=="comparison-certificate-locked/v1" and
+        artifact("training")["result_sha256"]==plan["trained"] and
+        artifact("settings")["sha256"]==fitted["plan"] and earlier["code"]==artifact("initial")["sha256"]
+        and fitted["training_execution"]is fitted["owner_closed"]is True
+        and fitted["development_used_for_gradients"]is False and fitted["optimizer_updates"]==2160
+        and fitted["reward_updates"]==1440 and fitted["panel"]==plan["panel"]
+        and fitted["proof"]==plan["evidence"] and artifact("develop")["sha256"]==plan["develop"],
+        "frozen experiment")
+    return plan,(validate_panel("fit"),validate_panel("develop"))
+
+def exercise(torch,plan,panel,device,output,pulse):
+    from safetensors import torch as st
+    sets={p["role"]:tensors(torch,p,device)for p in panel}
+    r=result("training")
+    data={c["path"]:(a["arm"],a["seed"],c,obs)
+        for g in r["programs"]for a in g
+        for c,obs in zip(a["checkpoints"],[v for v in a["history"]if "picks"in v],strict=True)}
+    check(len(plan["files"])==len(data)==27,"frozen files")
+    totals=[]
+    for i,ref in enumerate(plan["files"]):
+        pulse()
+        name=ref["path"]
+        arm,seed,file,expected=data[name]
+        step=file["step"]
+        info=artifact("w"+str(i))
+        check(ref==file and info["sha256"]==ref["sha256"] and info["bytes"]==ref["bytes"],"snapshot")
+        params=st.load(raw(info["path"],info["sha256"]))
+        model=make(torch,device,plan["hidden"])
+        model.load_state_dict({k[6:]:t for k,t in params.items()if k.startswith("model.")},strict=True)
+        model.requires_grad_(False).eval()
+        checksum=identity(model)
+        check(checksum==ref["weights"] and all(not t.count_nonzero().item() for t in model.buffers()),"frozen state")
+        frozen={k:measure(torch,model,t,arm,step,True)for k,t in sets.items()}
+        check(frozen["fit"]==expected,"identical training readback")
+        edits={}
+        if step==240:
+            for mode in ("tie","minimal","both","permute"):
+                edited=make(torch,device,plan["hidden"])
+                edited.requires_grad_(False).eval()
+                edited.load_state_dict(model.state_dict(),strict=True)
+                edit63(edited,torch,mode)
+                learned=model.state_dict()
+                def editedKeys(k):
+                    return ((mode=="permute" and k in ("encoder","decoder"))or
+                            (mode in ("tie","both") and k=="decoder")or
+                            (mode in ("minimal","both") and k.startswith("policy.")))
+                for key,tensor in edited.state_dict().items():
+                    if not editedKeys(key):check(torch.equal(learned[key],tensor),"edit scope")
+                receipt,restored=pack(torch,edited,None,output/(mode+"-"+name),device,plan["hidden"],step)
+                results={k:measure(torch,edited,t,arm,step,True)for k,t in sets.items()}
+                check(results=={k:measure(torch,restored,t,arm,step,True)for k,t in sets.items()},"edited reload")
+                edits[mode]=dict(receipt=receipt,panels=results)
+            for k in sets:
+                direct=frozen[k]
+                roles={n:r["panels"][k]for n,r in edits.items()}
+                for m,v in roles.items():
+                    check(v["claims"]==direct["claims"],"proof subnetwork changed")
+                    if m!="permute":check(v["left"]==direct["left"],"direct channel changed")
+                    if m in ("tie","permute"):check(v["picks"]==direct["picks"],"unchanged pricing")
+                    else:check(set(bytes.fromhex(v["picks"]))=={0},"minimal rendering")
+                check(roles["tie"]["right"]==roles["both"]["right"] and
+                      roles["minimal"]["right"]==direct["right"],"isolated decoder intervention")
+        check(identity(model)==checksum and all(p.grad is None for p in model.parameters()),"unchanged")
+        totals.append(dict(path=name,sha256=info["sha256"],weights=checksum,arm=arm,
+            seed=seed,step=step,learned=frozen,edits=edits))
+    return totals
+
+def run(output):
+    import torch
+    import safetensors
+
+    t = time.monotonic()
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    device = torch.device("cuda:0")
+    hw = driver.device_check(torch, device)
+    check(
+        hw["name"] == "NVIDIA GB10" and os.environ.get("CUDA_VISIBLE_DEVICES") == "0",
+        "explicit accelerator",
+    )
+    plan, panel = assert_inputs()
+    pressure = []
+    deadline = t + 1180.0
+    with ExitStack() as stack:
+        budget = driver._available(
+            lambda: stack.enter_context(
+                driver.gpu.CudaDeviceBudget(
+                    ROOT, device=0, budget_bytes=768 * 2**20, safety_bytes=2 * 2**30
+                )
+            ),
+            deadline=t + 185.0,
+            pressure=pressure,
+        )
+
+        def pulse():
+            return driver._available(lambda: budget.check(), deadline=deadline, pressure=pressure)
+
+        admission = driver._available(
+            lambda: driver.gpu.admit_cuda_device(
+                budget.device,
+                budget_bytes=budget.budget_bytes,
+                safety_bytes=budget.safety_bytes,
+                torch_module=torch,
+            ),
+            deadline=deadline,
+            pressure=pressure,
+        )
+        check(
+            admission["allocator_fraction_set"] is True and admission["headroom_ok"] is True,
+            "allocator",
+        )
+        torch.cuda.reset_peak_memory_stats(device)
+        pulse()
+        begin = torch.cuda.Event(enable_timing=True)
+        end = torch.cuda.Event(enable_timing=True)
+        begin.record()
+        with torch.inference_mode():
+            runs=exercise(torch,plan,panel,device,output,pulse)
+        end.record()
+        torch.cuda.synchronize(device)
+        elapsed = begin.elapsed_time(end)
+        reserved = torch.cuda.max_memory_reserved(device)
+        allocated = torch.cuda.max_memory_allocated(device)
+        last = pulse()
+        check(0 < elapsed and 0 < allocated <= reserved <= 768 * 2**20, "observed GPU")
+    check(
+        budget.open_token is None and (plan, panel) == assert_inputs(),
+        "owner closure and fixed role set",
+    )
+    return dict(
+        common(t),
+        schema="comparison-certificate-score/v1",
+        plan=artifact("plan")["sha256"],
+        panel=artifact("fit")["sha256"],
+        proof=plan["evidence"],
+        hardware=hw,
+        training_execution=False,
+        model_execution=True,
+        weights_modified=True,trained_weights_modified=False,separate_copy_edited=True,
+        optimizer_updates=0,reward_updates=0,examples=[x["stats"]["views"]for x in panel],
+        programs=runs,
+        event_ms=elapsed,
+        peak_reserved=reserved,
+        peak_allocated=allocated,
+        last=last,
+        device_pressure=pressure,
+        owner_closed=True,
+        training_qualified=False,
+        development_used_for_gradients=False,
+        checkpoint_format="safetensors",
+        safetensors_version=safetensors.__version__,
+    )

@@ -1,0 +1,203 @@
+"""Offline byte-level recovery of history, proof cache, and GPU experiment."""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import io
+import zipfile
+import re
+import stat
+
+
+PROOF = {
+    "repo": "Publicus/autoformalization-artifacts",
+    "revision": "3cc89bae55e5cb7ea3de68287035a3fc599a99a5",
+    "prefix": "experiments/20261226-ipfs-uscode-definition-feedback-v1",
+    "index": "652c229bf790199279904b4e12e989e709aadc49d6d644edcbff6c1b58e95fe2",
+    "verifier": "2c65a3bf6742174a311d53c3348f935768a4b769b747d9c19b6d1d8912e49b8a",
+    "readback": "cf289161959a7f72c5ba5ea649d8e1a55c2aac2e6f56699e811349e123b72b23",
+}
+MODEL = {
+    "repo": "Publicus/legal-ir-autoencoder",
+    "revision": "bf61e1eaeaaf6e4b95dd578ca483ee7641367c44",
+    "prefix": "experiments/20261226-ipfs-uscode-packed-definition-feedback-gb10-v1",
+    "index": "8973e13e9f9eabe6a5dc52ed6f929aee9603b84fdc7aba35d0bac2ddf8ae6728",
+    "payload": "a95b364f844084da9afa2569f6a8c3fcb70baee00886409b083616a56997d7f3",
+    "verifier": "7876d20e98112de376f2b224ad5f59beb3811b1e36da23fd5f2ba318f58d46f9",
+    "readback": "00cfeb30ecf105877605872855427038056eb63a66c77fabd0f35cf20ad55bbe",
+}
+HISTORY = "03a6040361dd88d1b039fe5ce1aa22f3a347158e8fac3d30aeeac3fbc5a7b436"
+ARCHIVE = {
+    "Axioms.lean.DATA": "evidence/wideconstructa/Axioms.lean",
+    "Fields.lean.DATA": "evidence/publicconstruct/Fields.lean",
+    "ConstructiveChecks.lean.DATA": "evidence/seeconstruct/ConstructiveChecks.lean",
+}
+PROGRAMS = {
+    "fit-experiment.py.DATA": "fit/experiment.py.txt",
+    "eval-experiment.py.DATA": "eval/experiment.py.txt",
+    "fit-features.py.DATA": "fit/features.py.txt",
+    "numeric.py.DATA": "numeric.py.txt",
+}
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def sha(blob):
+    return hashlib.sha256(blob).hexdigest()
+
+
+def fetch(root, name, limit):
+    rel = PurePosixPath(name)
+    require(not rel.is_absolute() and ".." not in rel.parts and name == rel.as_posix(), name)
+    path = root / name
+    info = path.lstat()
+    require(path.resolve() == path and stat.S_ISREG(info.st_mode) and 0 < info.st_size <= limit, name)
+    with path.open("rb") as f:
+        blob = f.read(limit + 1)
+    require(len(blob) == info.st_size, name)
+    return blob
+
+
+def unique(items):
+    result = {}
+    for k, v in items:
+        require(k not in result, "duplicate field " + k)
+        result[k] = v
+    return result
+
+
+def decode(body):
+    return json.loads(body.decode("utf-8"), object_pairs_hook=unique)
+
+
+def canonical(item):
+    return (json.dumps(item, ensure_ascii=True, sort_keys=True, allow_nan=False, separators=(",", ":")) + "\n").encode()
+
+
+def roster(index):
+    table = dict(index["files"])
+    require(not ({"index.json", "USAGE.md"} & table.keys()), "manifest overlap")
+    table["USAGE.md"] = index["documentation"]
+    return table
+
+
+def member(row, name, blob):
+    require(name == row["path"] and type(row["stored_bytes"]) is int
+            and len(blob) == row["stored_bytes"] and sha(blob) == row["stored_sha256"], name)
+
+
+def recover_history(root, pin):
+    blob = fetch(root, "index.json", 65536)
+    require(re.fullmatch("[0-9a-f]{64}", pin) and sha(blob) == pin, "history index")
+    index = decode(blob)
+    require(index["schema"] == "definition-feedback-history-release/v1"
+            and index["legal_authority"] is index["extra_proof_credit"] is False
+            and index["proof"] == PROOF and index["model"] == MODEL, "history links")
+    table = roster(index)
+    require(set(table) == {"prooftwina.lean.DATA", "prooftwinb.lean.DATA",
+                           "inventory.json", "verify.py.txt", "USAGE.md"}, "files")
+    docs = {name: fetch(root, name, 131072) for name in table}
+    for name, body in docs.items():
+        member(table[name], name, body)
+    require(sha(docs["inventory.json"]) == HISTORY, "inventory")
+    inv = decode(docs["inventory.json"])
+    require(inv["legal_authority"] is inv["extra_proof_credit"] is False
+            and inv["data_only"] is True and len(inv["files"]) == 2, "status")
+    for record, suffix, status, code, errors in zip(
+            inv["files"], "ab", ["rejected_compile", "passed_combined_diagnostic"],
+            [1, 0], [6, 0], strict=True):
+        name = "prooftwin" + suffix + ".lean.DATA"
+        require(record["file"] == name and record["status"] == status
+                and record["release"] is True and len(record["errors"]) == errors
+                and record["lean"] == record["outer"] == code and record["queries"] == 215
+                and record["bytes"] == len(docs[name]) and record["sha256"] == sha(docs[name]),
+                "attempt " + suffix)
+    return dict(index=pin, files=6, bytes=len(blob) + sum(map(len, docs.values())),
+                rejected_drafts=1, corrected_diagnostics=1, extra_proof_credit=False,
+                legal_authority=False, native_rerun=False, model_rerun=False,
+                checked_proof_files=0, checked_model_files=0, checked_git_copies=0)
+
+
+def recover_proof(root):
+    body = fetch(root, "index.json", 1048576)
+    require(sha(body) == PROOF["index"], "proof index")
+    index = decode(body)
+    require(index["schema"] == "definition-constructive-grades/v1"
+            and index["training"] is index["legal_authority"] is index["formalized"] is False
+            and index["conditional"] is True, "proof scope")
+    table = roster(index)
+    require(table["verify.py.txt"]["stored_sha256"] == PROOF["verifier"], "proof verifier")
+    copies = {}
+    total = len(body)
+    lean = 0
+    for name, row in sorted(table.items()):
+        b = fetch(root, name, 1048576)
+        member(row, name, b)
+        total += len(b)
+        lean += name.endswith(".lean")
+        if name in ARCHIVE.values():
+            copies[name] = b
+    require((len(table) + 1, total, lean) == (332, 23173648, 137), "proof totals")
+    return {k: copies[v] for k, v in ARCHIVE.items()}
+
+
+def recover_model(root):
+    body = fetch(root, "index.json", 1048576)
+    require(sha(body) == MODEL["index"], "model index")
+    index = decode(body)
+    require(index["schema"] == "definition-proof-pair-learning/v1"
+            and index["legal_authority"] is index["all_us_code"] is index["free_generation"] is False
+            and index["proof_index"] == PROOF["index"] and index["parameters"] == 1623,
+            "conditional model")
+    table = roster(index)
+    require(table["verify.py.txt"]["stored_sha256"] == MODEL["verifier"], "model verifier")
+    payload = fetch(root, "payload.zip", 4271952)
+    require(sha(payload) == MODEL["payload"], "model payload")
+    with zipfile.ZipFile(io.BytesIO(payload)) as bundle:
+        entries = bundle.infolist()
+        require(len(entries) == 135 and len(table) == 134
+                and {e.filename for e in entries} == table.keys() | {"index.json"}
+                and all(e.compress_type == zipfile.ZIP_STORED and e.file_size == e.compress_size
+                        for e in entries) and sum(e.file_size for e in entries) == 4252018,
+                "archive roster")
+        require(bundle.read("index.json") == body, "packed model index")
+        copies = {}
+        for name, row in table.items():
+            b = bundle.read(name)
+            member(row, name, b)
+            if name in PROGRAMS.values():
+                copies[name] = b
+    return {k: copies[v] for k, v in PROGRAMS.items()}
+
+
+def check(root, pin, proof=None, model=None, sources=False):
+    result = recover_history(root, pin)
+    if proof is None and model is None and not sources:
+        return result
+    require(proof is not None and model is not None, "supply both proof and model directories")
+    copies = recover_proof(proof) | recover_model(model)
+    result.update(checked_proof_files=332, checked_model_files=135, packed_objects=2)
+    if sources:
+        for name, blob in copies.items():
+            require(fetch(root, name, 1048576) == blob, "different Git copy " + name)
+        result["checked_git_copies"] = len(copies)
+    return result
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("index_sha256")
+    p.add_argument("--proof", type=Path)
+    p.add_argument("--model", type=Path)
+    p.add_argument("--sources", action="store_true")
+    args = p.parse_args()
+    try:
+        def path(v):
+            return v.resolve() if v is not None else None
+        print(json.dumps(check(Path(__file__).resolve().parent, args.index_sha256,
+                               path(args.proof), path(args.model), args.sources), sort_keys=True))
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, zipfile.BadZipFile) as error:
+        raise SystemExit("Verification failed. " + str(error)) from error
