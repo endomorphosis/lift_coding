@@ -1,0 +1,76 @@
+{
+  "added": [
+    "IPFSLogic/USCode/DefinitionConsensus.lean",
+    "IPFSLogic/USCode/DefinitionCoverage.lean",
+    "IPFSLogic/USCode/DefinitionDispatch.lean",
+    "IPFSLogic/USCode/DefinitionMatch.lean",
+    "IPFSLogic/USCode/DefinitionMention.lean",
+    "IPFSLogic/USCode/DefinitionRanges.lean",
+    "IPFSLogic/USCode/DefinitionReference.lean",
+    "IPFSLogic/USCode/DefinitionReturns.lean",
+    "IPFSLogic/USCode/DefinitionReview.lean",
+    "IPFSLogic/USCode/DefinitionReward.lean",
+    "IPFSLogic/USCode/DefinitionRoster.lean",
+    "Tests/DefinitionReference.lean",
+    "Tests/DefinitionReview.lean",
+    "Tools/InspectDefinitionDispatch.lean",
+    "Tools/InspectDefinitionReferences.lean"
+  ],
+  "changed": [
+    "IPFSLogic.lean",
+    "IPFSLogic/USCode/ConditionNames.lean",
+    "Tests/Axioms.lean",
+    "Tests/Modal.lean",
+    "Tools/InspectModal.lean",
+    "lakefile.toml"
+  ],
+  "external_fixture": {
+    "identity": [
+      5997,
+      "d992f70ee057cec2ad46dce7794f34233e57dbaf3a1ac5041ee29a02fb068aca",
+      "493226615da6c3292d1b4621f5434aae202b8fe4"
+    ],
+    "path": "tests/unit/logic/autoformal/fixtures/StoppingFeedback.lean"
+  },
+  "inventory_sha256": "125896097ba46ca4c362e8ed5d76ca3e8e1c9749836544c2ec0bf6009d64eb4d",
+  "libraries": {
+    "24": {
+      "files": 456,
+      "local_cases": 1659,
+      "sha256": "267eb9c33e025f5d6867c2cc614e237dbd26ed8087c094e4ebf5d19fb27383a1",
+      "source": {
+        "hallucinate_app": "60968e9ede0243b1fe4c0f5d0c678c14f74297ad",
+        "ipfs_datasets_py": "977053bff46b735f4b78a1702338fb2703b20a41",
+        "lift_coding": "ba39eacca55563081ce1dd64ebae42aa5ab78ce8"
+      },
+      "tested_git": "2d980486ead2d50300d81f6711087cf7a908c2d8",
+      "tree": "09d72c5ff95eb8f46e3a975b08bd67a22d203e91"
+    },
+    "25": {
+      "files": 487,
+      "local_cases": 1660,
+      "sha256": "52286838d50747ac20a75753c3308a42ca31bc531e70fad645d487c48d5fa623",
+      "source": {
+        "hallucinate_app": "e4ffa0ffa78a869dc99d5e223acb357552ddf8cb",
+        "ipfs_datasets_py": "ce17134ded7aa586fe4383cbd18dcae77f1d9430",
+        "lift_coding": "0ac923dcec5af284386540b1664896773edc0172"
+      },
+      "tested_git": "4b6261cfca0c8f8760baa02df744d0d623c05548",
+      "tree": "9c7152364ff4eee7d0b0ff413d7741c1ff0eb966"
+    },
+    "26": {
+      "files": 502,
+      "local_cases": 1663,
+      "sha256": "2fead6c38f61c1df64da4526bde988b3f6cfa80e1cc3677f9583585ef35efd64",
+      "source": {
+        "hallucinate_app": "813e3ce6b8eb4b65c68826db69363b677968643a",
+        "ipfs_datasets_py": "47f0752613b8aef4eab1c33506af232e3ed886d3",
+        "lift_coding": "61221bd1ede26aa4af2fd011dbfa73b997c5c4ce"
+      },
+      "tested_git": "ddde80b9a312ee7bc229256db16cf5f1ea7cdc11",
+      "tree": "c8e4868c90e91c70f60e7471a5692565e8347549"
+    }
+  },
+  "paragraphs_sha256": "9de816bf5217556e7f46e143d47ae897875bf78f93ac60fb6337be07c3888053",
+  "schema": "ipfslogic-history-and-dispatch/v1"
+}

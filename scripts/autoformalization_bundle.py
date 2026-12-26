@@ -51,12 +51,17 @@ SCHEMAS = {
 
 
 def _pin(role, suffix, pin, releases):
-    kind, repo = (
-        ("model", "Publicus/legal-ir-autoencoder")
-        if role in ("grammar", "policy")
-        else ("dataset", "Publicus/autoformalization-artifacts")
-    )
-    name = f"hub/{kind}/ipfs-uscode-{suffix}"
+    kind = "model" if role in ("grammar", "policy") else "dataset"
+    return _identity(role, f"hub/{kind}/ipfs-uscode-{suffix}", pin, releases)
+
+
+def _identity(role, name, pin, releases):
+    """Match an independently selected release name, repository and receipt."""
+    kind = name.split("/")[1]
+    repo = {
+        "model": "Publicus/legal-ir-autoencoder",
+        "dataset": "Publicus/autoformalization-artifacts",
+    }[kind]
     require(pin["name"] == name, f"wrong generation for {role}")
     entry = releases[name]
     receipt = catalog._receipt(name, entry)
@@ -238,7 +243,7 @@ def check_checkout(root, inventories, paragraphs_sha256):
     )
     digest = av.sha(package.read_bytes())
     matches = [v for v, files in inventories.items() if files["lakefile.toml"][1] == digest]
-    require(len(matches) == 1, "expected a pinned IPFSLogic package from 0.20 through 0.25")
+    require(len(matches) == 1, "expected exactly one selected IPFSLogic package")
     version = matches[0]
     members = inventories[version]
     for path in sorted(members):
@@ -247,7 +252,7 @@ def check_checkout(root, inventories, paragraphs_sha256):
             catalog._existing(root / path, dict(bytes=size, sha256=sha, git_blob_sha1=blob))
         except (ValueError, OSError) as exc:
             raise ValueError(f"0.{version} checkout differs at {path}") from exc
-    if version == "25":
+    if version in ("25", "26"):
         text = (root / "IPFSLogic/Constitution/Transcription.lean").read_text(encoding="utf-8")
         require(av.sha(_transcription(text)) == paragraphs_sha256, "different paragraph tape")
     return version, len(members)
@@ -262,10 +267,10 @@ def _hash(meta, path):
     return meta["files"][path]["sha256"]
 
 
-def _libraries(selection, roles, headers):
+def _libraries(selection, roles, headers, *, versions=LIBRARIES):
     prior = selection["predecessor"]
     result = {}
-    for v in LIBRARIES:
+    for v in versions:
         role = f"lean{v}"
         item = headers[role]
         _false(
@@ -295,7 +300,7 @@ def _libraries(selection, roles, headers):
             and len(files) == stats["files"]
             and sum(p.startswith("IPFSLogic/") or p == "IPFSLogic.lean" for p in files)
             == stats["modules"]
-            and (v == 20 or stats["prior"] == result[str(v - 1)]["files"]),
+            and (not result or stats["prior"] == result[str(v - 1)]["files"]),
             "inconsistent library history",
         )
         source = item["source_git"]
@@ -1102,7 +1107,7 @@ def _report(schema, selection, table, roles):
     )
 
 
-def _open(table, roles, directory, download):
+def _open(table, roles, directory, download, *, contents=cohort.Contents):
     releases = table["releases"]
     names = [pin["name"] for pin in roles.values()]
     root = Path(directory).expanduser().absolute()
@@ -1116,7 +1121,7 @@ def _open(table, roles, directory, download):
         k: sum(r[k] for r in transfers.values())
         for k in ("downloaded", "downloaded_bytes", "copied", "copied_bytes")
     }
-    return cohort.Contents(releases, roles, folders), totals
+    return contents(releases, roles, folders), totals
 
 
 def recover(selection, table, directory=None, *, download=False, lean_source=None):

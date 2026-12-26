@@ -2,10 +2,12 @@
 
 Start from a trusted Git checkout of this repository. The Python 3 commands below use the standard library on Linux. They need neither a running scheduler nor credentials. Use a private destination on a persistent disk so another agent cannot change its directories during a download.
 
-To recover the related U.S. Code and Constitution studies together, see [Verify the consolidated releases](autoformalization-bundle.md). This command previews the 14 selected releases and six pinned Lean source versions offline.
+For IPFSLogic 0.24–0.26, saved Lean runs, the compact Constitution checkpoints and definition and stopping studies, start with [Recover the 18 related releases](autoformalization-exchange.md). The [earlier 14-release bundle](autoformalization-bundle.md) retains its original selection. The [coverage replay](autoformalization-coverage.md) accounts for every U.S. Code passage and gap. Preview all three selections offline.
 
 ```sh
+python3 -BIS scripts/autoformalization_exchange.py
 python3 -BIS scripts/autoformalization_bundle.py
+python3 -BIS scripts/autoformalization_coverage.py
 ```
 
 ## Find an immutable release
@@ -18,6 +20,12 @@ python3 -BIS scripts/autoformalization_catalog.py list hub/model/
 The columns give the registry name, file count, byte count and Hugging Face link at the recorded commit. The catalog in `docs/autoformalization-hub.json` records public readbacks from `Publicus/autoformalization-artifacts` and `Publicus/legal-ir-autoencoder`. It omits credentials, local paths and releases without public byte verification. The JSON and its companion digest travel together. Your trusted checkout or a separately trusted digest provides the reference for verification.
 
 ## Current pinned recovery snapshot
+
+Snapshot `685740b9bc7d4a332b1f0aec15ca36edc73a84a79ee721ff696a8171f3de08eb` contains **336 releases** across 228 datasets and 108 model archives. The 28,629 physical file records total 9,753,993,212 bytes across revisions. The catalog SHA-256 is `ac26bc144930c2ae106186ed2dc0cb32d359e23728a9deb75bd2840d5a85d1fc`.
+
+All 319 previous entries are unchanged. The 17 additions include 13 new members of the exchange selection and four native diagnostic or proof caches. A fresh anonymous recovery of those 17 and five earlier dependencies checked 3,850 files totaling 460,960,479 bytes. Reuse of 2,215 matching files avoided 187,322,089 bytes of downloads. Two compact model archives each occupy two physical files. Their 138 and 152 restored files count separately in the [exchange checks](autoformalization-exchange.md). This snapshot excludes private restore points and later publications.
+
+### Previous 319-release snapshot
 
 Snapshot `751c1ef9a7621a414b2abf5e495efb5147788ebda7157029831f6fc65390ff3f` contains **319 releases** across 216 datasets and 103 model archives. The 25,962 member records total 9,398,816,470 bytes across revisions. The catalog SHA-256 is `1f25e72e8761d0b663d4e72ed760fa2f646268bef0d01c131e6835850d06477b`.
 
