@@ -1,5 +1,7 @@
 # U.S. Code and Constitution autoformalization drafts
 
+**[Search the 0.32 directory](directory-v2/README.md)** or [get the same files from Publicus](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/29bed6dd954a7b772c5da8c2b994ab5f7f270dca/experiments/20261226-usc-constitution-draft-directory-v2). The newer edition checks both directions and includes the offline version browser. The original 22-collection guide follows.
+
 This directory links 22 collections to fixed revisions on GitHub and Hugging Face. Use the [file map](#find-a-lean-source-on-either-site) to locate a particular Lean file. For the statutory pilot, start with [the Title 10 subjects](#trace-the-title-10-pilot) and compare the proposed definition against the two uses.
 
 These are research records. They include competing readings, failed checks, fictional data and unreviewed proposals. The Title 10 review forms remain unsigned. A successful file check establishes which bytes you recovered. Legal approval, formal proof and permission to train each require their own evidence.
