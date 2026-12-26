@@ -1,0 +1,128 @@
+{
+  "bindings": {
+    "agent_lineage_sha256": "6fecf5468112861bb231e51feb3102bc62858ddfce1eb80c0b5d07a31bfb5c4b",
+    "applied_to_runtime": false,
+    "decoder_plan_sha256": "9477a5aa899f5211fd48f5ea9e4171d0acbca1c312014edbdf40373c7cdcd128",
+    "files": {
+      "claims": 455,
+      "distinct_git_blobs": 63,
+      "git_matches": 454,
+      "recovered": 1,
+      "reference_commits": 14,
+      "verified_revision_paths": 265
+    },
+    "historical_only": true,
+    "implementation": {
+      "adapter": {
+        "committed": {
+          "bytes": 33358,
+          "git_blob": "0d8b0e4d5368075141566d1bb3e4bffdfaf7b53d",
+          "sha256": "3fc1f863825414eb187e0adc326b4b0710e5a6170ba3b3a014150d3f2ee147b2"
+        },
+        "early": {
+          "bytes": 31354,
+          "git_blob": "6833ae382c9500919b7a2480ec4c9be8b8235b70",
+          "sha256": "d8f3c96440ece17e04a82a45fb45851631b94234f739fc57b0b6ba8fdd286999"
+        },
+        "path": "ipfs_datasets_py/logic/autoformal/corpus_parent_occurrence_adapter.py"
+      },
+      "tests": {
+        "committed": {
+          "bytes": 35980,
+          "git_blob": "116d58137466703c7500a7c8048d4fc38a41f55d",
+          "sha256": "b81c13da52509e6addc22611d0966cb465950a65842820cf4b1a20aec032f1b3"
+        },
+        "early": {
+          "bytes": 32408,
+          "git_blob": "d79d4909eb5746794a54e4463e2f1fd4e5d28c5e",
+          "sha256": "810ee70551e65fe083d2ce20405e831bd288f63b29b3c36cc4e292c114286383"
+        },
+        "path": "tests/unit/logic/autoformal/test_corpus_parent_occurrence_adapter.py"
+      }
+    },
+    "input_commit": "50c2ac8076c93d249bde97678d91d4907f43b15e",
+    "legal_approval": false,
+    "observations": {
+      "1": {
+        "manifest": "real-parent-adapter-01/manifest.json",
+        "records": "real-parent-adapter-01/records.jsonl",
+        "sources": {
+          "adapter": {
+            "bytes": 31354,
+            "sha256": "d8f3c96440ece17e04a82a45fb45851631b94234f739fc57b0b6ba8fdd286999"
+          },
+          "tests": {
+            "bytes": 32408,
+            "sha256": "810ee70551e65fe083d2ce20405e831bd288f63b29b3c36cc4e292c114286383"
+          }
+        },
+        "test": "occurrence-adapter-test-validation-v01.json"
+      },
+      "2": {
+        "manifest": "real-parent-adapter-02/manifest.json",
+        "records": "real-parent-adapter-02/records.jsonl",
+        "sources": {
+          "adapter": {
+            "bytes": 33358,
+            "sha256": "3fc1f863825414eb187e0adc326b4b0710e5a6170ba3b3a014150d3f2ee147b2"
+          },
+          "tests": {
+            "bytes": 35980,
+            "sha256": "b81c13da52509e6addc22611d0966cb465950a65842820cf4b1a20aec032f1b3"
+          }
+        },
+        "test": "occurrence-adapter-test-validation-v02.json"
+      }
+    },
+    "previous": {
+      "archive": {
+        "index.json": "667f0534ad8e3472f1baf86dce09db8a02c0319944c7ddd07570f4c89673bbce",
+        "payload.zip": "8652896c911784f55768e28f64ca323c16e6e6aa21526d68633310a4b6258722"
+      },
+      "git": "60bf1188e068c1e1c49b147a637d66e83a65c944",
+      "hub": "9bc3138dc7887666dc0de3edb8be7094c8388d71",
+      "index_prefix": "docs/reconciliation/usc-structured-drafts/source-chain-v1/archive/"
+    },
+    "reference": "651322cb00f166191c2b904e67b2b666351f8b18",
+    "review_decisions": 0,
+    "training_authorized": false
+  },
+  "documentation": {
+    "bytes": 3133,
+    "path": "USAGE.md",
+    "sha256": "149ee9f16653cd550d66085b1c4e12ff5cd12587f545bf6e2584444796d7f680",
+    "stored_bytes": 3133,
+    "stored_sha256": "149ee9f16653cd550d66085b1c4e12ff5cd12587f545bf6e2584444796d7f680"
+  },
+  "files": {
+    "adapter.py.txt": {
+      "bytes": 31354,
+      "path": "adapter.py.txt",
+      "sha256": "d8f3c96440ece17e04a82a45fb45851631b94234f739fc57b0b6ba8fdd286999",
+      "stored_bytes": 31354,
+      "stored_sha256": "d8f3c96440ece17e04a82a45fb45851631b94234f739fc57b0b6ba8fdd286999"
+    },
+    "changes.json": {
+      "bytes": 11638,
+      "path": "changes.json",
+      "sha256": "8f4078ff0ba92488b9968817939a81539f766fa509e51f67042d9afa596e6a13",
+      "stored_bytes": 11638,
+      "stored_sha256": "8f4078ff0ba92488b9968817939a81539f766fa509e51f67042d9afa596e6a13"
+    },
+    "tests.py.txt": {
+      "bytes": 32408,
+      "path": "tests.py.txt",
+      "sha256": "810ee70551e65fe083d2ce20405e831bd288f63b29b3c36cc4e292c114286383",
+      "stored_bytes": 32408,
+      "stored_sha256": "810ee70551e65fe083d2ce20405e831bd288f63b29b3c36cc4e292c114286383"
+    },
+    "verify.py.txt": {
+      "bytes": 10095,
+      "path": "verify.py.txt",
+      "sha256": "754e0e26a9226542022d0e02f4eb8789edda3049d1485f9a2fef31c84622c6fe",
+      "stored_bytes": 10095,
+      "stored_sha256": "754e0e26a9226542022d0e02f4eb8789edda3049d1485f9a2fef31c84622c6fe"
+    }
+  },
+  "schema": "usc-occurrence-precommit/v1"
+}

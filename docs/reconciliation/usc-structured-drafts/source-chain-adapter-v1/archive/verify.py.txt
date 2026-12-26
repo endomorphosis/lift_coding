@@ -1,0 +1,216 @@
+"""Recover two October source files as inert text. No archived code is imported or run."""
+
+import argparse
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import stat
+import zipfile
+
+SCHEMA = "usc-occurrence-precommit/v1"
+DELTA = "8f4078ff0ba92488b9968817939a81539f766fa509e51f67042d9afa596e6a13"
+CHECKS = ("adapter.py.txt", "tests.py.txt", "changes.json", "verify.py.txt")
+NAMES = {"adapter": "new_adapter", "tests": "new_tests"}
+SERIES = ("early", "committed")
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def blob(data):
+    header = f"blob {len(data)}\0".encode()
+    return dict(bytes=len(data), sha256=sha(data),
+                git_blob=hashlib.sha1(header + data, usedforsecurity=False).hexdigest())
+
+
+def read(path, limit=512_000):
+    require(path.resolve(strict=True) == path.absolute(), "path is indirect")
+    a = path.stat()
+    require(stat.S_ISREG(a.st_mode) and a.st_size <= limit, "file type or size")
+    with path.open("rb") as f:
+        data = f.read(limit + 1)
+    b = path.stat()
+    require(len(data) == a.st_size == b.st_size and
+            (a.st_dev, a.st_ino, a.st_ctime_ns) == (b.st_dev, b.st_ino, b.st_ctime_ns),
+            "file changed")
+    return data
+
+
+def pairs(items):
+    result = dict(items)
+    require(len(result) == len(items), "duplicate key")
+    return result
+
+
+def parse(data):
+    return json.loads(data.decode("utf-8"), object_pairs_hook=pairs,
+                      parse_constant=lambda _: require(False, "non-finite number"))
+
+
+def encode(obj):
+    return (json.dumps(obj, allow_nan=False, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+
+
+def transport(name, data):
+    return dict(path=name, sha256=sha(data), stored_sha256=sha(data),
+                bytes=len(data), stored_bytes=len(data))
+
+
+def metadata(files, changes):
+    return dict(schema=SCHEMA, bindings=changes["bindings"],
+                files={name: transport(name, files[name]) for name in CHECKS},
+                documentation=transport("USAGE.md", files["USAGE.md"]))
+
+
+def transform(data, edits, source, target):
+    """Apply non-overlapping edits in line order, comparing both coordinates."""
+    require((source, target) in (SERIES, SERIES[::-1]), "direction")
+    lines = data.decode("utf-8").splitlines(keepends=True)
+    result = []
+    cursor = 0
+    for row in edits:
+        a, b = row[source + "_line"], row[target + "_line"]
+        require(type(a) is int and type(b) is int and cursor <= a <= len(lines),
+                "invalid original position")
+        result.extend(lines[cursor:a])
+        require(len(result) == b, "invalid new position")
+        removed = row[source].splitlines(keepends=True)
+        added = row[target].splitlines(keepends=True)
+        require(removed != added and lines[a:a + len(removed)] == removed, "change context")
+        result.extend(added)
+        cursor = a + len(removed)
+    result.extend(lines[cursor:])
+    return "".join(result).encode()
+
+
+def pinned_member(archive, name, digest, maximum):
+    infos = [x for x in archive.infolist() if x.filename == name]
+    require(len(infos) == 1 and 0 < infos[0].file_size <= maximum, "member or size")
+    data = archive.read(infos[0])
+    require(sha(data) == digest, "member hash")
+    return data
+
+
+def previous_evidence(root, bindings):
+    pins = bindings["previous"]["archive"]
+    external = read(root / "index.json")
+    payload = read(root / "payload.zip", 42_000_000)
+    require(sha(external) == pins["index.json"] and sha(payload) == pins["payload.zip"],
+            "previous archive")
+    meta = parse(external)
+    for key in ("decoder_plan_sha256", "agent_lineage_sha256"):
+        require(meta[key] == bindings[key], "lineage")
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        require(external == pinned_member(z, "index.json", sha(external), 512_000), "index")
+        sw = parse(pinned_member(z, "software.json",
+                   "1b492730122901687ef58f75d56de811cd1549a2f3f31340c5c7e89b5a2bb94b", 200_000))
+        intake = pinned_member(z, "parts/intake/payload.zip",
+                               meta["parts"]["intake"]["payload_sha256"], 10_000_000)
+    source = bindings["implementation"]["adapter"]
+    prefix = "occurrence-adapter/"
+    first = prefix + bindings["observations"]["1"]["manifest"]
+    flags = [(key, name) for key, observation in sw["claims"].items()
+             for name, pin in observation["files"].items() if not pin["matched"]]
+    count = sum(len(c["files"]) for c in sw["claims"].values())
+    require(count == 455 and sw["exact_source_pins"] == 454 and flags == [(first, source["path"])],
+            "historical gap")
+    gap = sw["unmatched"][first][source["path"]]
+    require(gap["earlier_source_bytes_available"] is False and gap["github_blob"] == source["committed"]["git_blob"],
+            "source substitution")
+    require(sw["commits"][bindings["reference"]]["parents"] == [bindings["input_commit"]], "parent")
+    hashes = []
+    refs = []
+    with zipfile.ZipFile(io.BytesIO(intake)) as z:
+        def original(name):
+            location = meta["locations"][prefix + name]
+            info = location["template"]
+            require(location["part"] == "intake" and 0 < info["bytes"] <= 6_100_000, "template")
+            path = "objects/" + info["sha256"] + ".data.gz"
+            with gzip.GzipFile(fileobj=io.BytesIO(z.read(path))) as f:
+                data = f.read(info["bytes"] + 1)
+            require(info == dict(bytes=len(data), sha256=sha(data)), "original hash")
+            return data
+
+        for number, period in enumerate(SERIES, 1):
+            trial = bindings["observations"][str(number)]
+            validation = parse(original(trial["test"]))
+            manifest = parse(original(trial["manifest"]))
+            require(validation["isolated_head"] == bindings["input_commit"], "input revision")
+            for key, label in NAMES.items():
+                desc = bindings["implementation"][key][period]
+                recorded = validation["sources"][label]
+                require(recorded["path"].endswith("/" + bindings["implementation"][key]["path"]),
+                        "path")
+                require(trial["sources"][key] == {k: recorded[k] for k in ("bytes", "sha256")}
+                        == dict(bytes=desc["bytes"], sha256=desc["sha256"]), "recorded source")
+            require(gap["expected" if number == 1 else "observed"] == trial["sources"]["adapter"],
+                    "historical reference")
+            values = [v for k, v in manifest["producer_pins"].items() if k.endswith("/" + source["path"])]
+            require(values == [source[period]["sha256"]], "adapter identity")
+            data = original(trial["records"])
+            require(len(data) == 6_013_603 and
+                    len(data.splitlines()) == len(manifest["record_refs"]) == 4941, "records")
+            hashes.append(sha(data))
+            refs.append(manifest["record_refs"])
+    require(refs[0] == refs[1] and hashes[0] == hashes[1], "different outputs")
+    return dict(test_receipts=2, producer_manifests=2, prior_direct_matches=454, missing_then=1,
+                recovered_now=1, equal_records=4941, record_stream_sha256=hashes[0])
+
+
+def verify(root, pin, *, previous=None, committed=None, restore=None):
+    require(root.resolve(strict=True) == root.absolute(), "input root")
+    require({p.name for p in root.iterdir()} == set(CHECKS) | {"USAGE.md", "index.json"}, "inventory")
+    index = read(root / "index.json")
+    require(sha(index) == pin, "external index hash")
+    files = {n: read(root / n) for n in (*CHECKS, "USAGE.md")}
+    require(sha(files["changes.json"]) == DELTA, "change list")
+    changes = parse(files["changes.json"])
+    require(encode(changes) == files["changes.json"] and encode(metadata(files, changes)) == index,
+            "noncanonical package")
+    bindings = changes["bindings"]
+    proofs = []
+    for key in NAMES:
+        info = bindings["implementation"][key]
+        edits = changes["edits"][key]
+        early = files[key + ".py.txt"]
+        require(blob(early) == info["early"], "draft")
+        new = transform(early, edits, "early", "committed")
+        require(blob(new) == info["committed"], "committed version")
+        if committed is not None:
+            require(new == read(committed / info["path"]), "Git source")
+        original = transform(new, edits, "committed", "early")
+        require(original == early, "inverse failed")
+        proofs.append(dict(name=key, early_bytes=len(early), committed_bytes=len(new), edits=len(edits)))
+    checked = previous_evidence(previous, bindings) if previous is not None else None
+    if restore is not None:
+        require(restore.parent.is_dir() and restore.resolve() == restore.absolute(), "output root")
+        restore.mkdir(mode=0o700, exist_ok=False)
+        for key in NAMES:
+            name = key + ".py.txt"
+            with (restore / name).open("xb") as f:
+                f.write(files[name])
+            require(read(restore / name) == files[name], "write mismatch")
+    return dict(schema=SCHEMA, index=pin, roundtrips=proofs, previous=checked,
+                committed_checked=committed is not None, restored=2 if restore is not None else 0,
+                archived_code_executed=False, training_authorized=False, legal_approval=False)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("directory", type=Path)
+    cli.add_argument("index_sha256")
+    cli.add_argument("--previous", type=Path, help="earlier source-chain archive directory")
+    cli.add_argument("--committed", type=Path, help="root of the 651322cb00f Datasets checkout")
+    cli.add_argument("--restore", type=Path, help="fresh directory for two historical text files")
+    args = cli.parse_args()
+    result = verify(args.directory, args.index_sha256, previous=args.previous,
+                    committed=args.committed, restore=args.restore)
+    print(json.dumps(result, sort_keys=True))

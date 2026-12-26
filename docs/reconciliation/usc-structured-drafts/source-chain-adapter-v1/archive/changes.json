@@ -1,0 +1,181 @@
+{
+  "bindings": {
+    "agent_lineage_sha256": "6fecf5468112861bb231e51feb3102bc62858ddfce1eb80c0b5d07a31bfb5c4b",
+    "applied_to_runtime": false,
+    "decoder_plan_sha256": "9477a5aa899f5211fd48f5ea9e4171d0acbca1c312014edbdf40373c7cdcd128",
+    "files": {
+      "claims": 455,
+      "distinct_git_blobs": 63,
+      "git_matches": 454,
+      "recovered": 1,
+      "reference_commits": 14,
+      "verified_revision_paths": 265
+    },
+    "historical_only": true,
+    "implementation": {
+      "adapter": {
+        "committed": {
+          "bytes": 33358,
+          "git_blob": "0d8b0e4d5368075141566d1bb3e4bffdfaf7b53d",
+          "sha256": "3fc1f863825414eb187e0adc326b4b0710e5a6170ba3b3a014150d3f2ee147b2"
+        },
+        "early": {
+          "bytes": 31354,
+          "git_blob": "6833ae382c9500919b7a2480ec4c9be8b8235b70",
+          "sha256": "d8f3c96440ece17e04a82a45fb45851631b94234f739fc57b0b6ba8fdd286999"
+        },
+        "path": "ipfs_datasets_py/logic/autoformal/corpus_parent_occurrence_adapter.py"
+      },
+      "tests": {
+        "committed": {
+          "bytes": 35980,
+          "git_blob": "116d58137466703c7500a7c8048d4fc38a41f55d",
+          "sha256": "b81c13da52509e6addc22611d0966cb465950a65842820cf4b1a20aec032f1b3"
+        },
+        "early": {
+          "bytes": 32408,
+          "git_blob": "d79d4909eb5746794a54e4463e2f1fd4e5d28c5e",
+          "sha256": "810ee70551e65fe083d2ce20405e831bd288f63b29b3c36cc4e292c114286383"
+        },
+        "path": "tests/unit/logic/autoformal/test_corpus_parent_occurrence_adapter.py"
+      }
+    },
+    "input_commit": "50c2ac8076c93d249bde97678d91d4907f43b15e",
+    "legal_approval": false,
+    "observations": {
+      "1": {
+        "manifest": "real-parent-adapter-01/manifest.json",
+        "records": "real-parent-adapter-01/records.jsonl",
+        "sources": {
+          "adapter": {
+            "bytes": 31354,
+            "sha256": "d8f3c96440ece17e04a82a45fb45851631b94234f739fc57b0b6ba8fdd286999"
+          },
+          "tests": {
+            "bytes": 32408,
+            "sha256": "810ee70551e65fe083d2ce20405e831bd288f63b29b3c36cc4e292c114286383"
+          }
+        },
+        "test": "occurrence-adapter-test-validation-v01.json"
+      },
+      "2": {
+        "manifest": "real-parent-adapter-02/manifest.json",
+        "records": "real-parent-adapter-02/records.jsonl",
+        "sources": {
+          "adapter": {
+            "bytes": 33358,
+            "sha256": "3fc1f863825414eb187e0adc326b4b0710e5a6170ba3b3a014150d3f2ee147b2"
+          },
+          "tests": {
+            "bytes": 35980,
+            "sha256": "b81c13da52509e6addc22611d0966cb465950a65842820cf4b1a20aec032f1b3"
+          }
+        },
+        "test": "occurrence-adapter-test-validation-v02.json"
+      }
+    },
+    "previous": {
+      "archive": {
+        "index.json": "667f0534ad8e3472f1baf86dce09db8a02c0319944c7ddd07570f4c89673bbce",
+        "payload.zip": "8652896c911784f55768e28f64ca323c16e6e6aa21526d68633310a4b6258722"
+      },
+      "git": "60bf1188e068c1e1c49b147a637d66e83a65c944",
+      "hub": "9bc3138dc7887666dc0de3edb8be7094c8388d71",
+      "index_prefix": "docs/reconciliation/usc-structured-drafts/source-chain-v1/archive/"
+    },
+    "reference": "651322cb00f166191c2b904e67b2b666351f8b18",
+    "review_decisions": 0,
+    "training_authorized": false
+  },
+  "edits": {
+    "adapter": [
+      {
+        "committed": "    remaining_bytes = maximum\n\n    def consume(size):\n        nonlocal remaining_bytes\n        remaining_bytes -= size\n        if remaining_bytes < 0:\n            _fail(\"complete JSON byte bound exceeded before serialization\")\n\n    def string(item, *, key=False):\n        # Each code point requires at least one JSON byte. Refuse before making\n        # a UTF8 or escaped-string copy, then account exactly without allocation.\n        if len(item) + 2 > remaining_bytes or key and len(item) > 4096:\n            _fail(\"complete JSON string/key byte bound exceeded before encoding\")\n        consume(2)  # quotation delimiters\n        utf8_size = 0\n        for char in item:\n            code = ord(char)\n            if 0xD800 <= code <= 0xDFFF:\n                _fail(\"valid UTF8 JSON strings required\")\n            width = 1 if code <= 0x7F else 2 if code <= 0x7FF else 3 if code <= 0xFFFF else 4\n            utf8_size += width\n            if key and utf8_size > 4096:\n                _fail(\"ordinary bounded JSON keys required\")\n            if char in ('\"', \"\\\\\") or char in \"\\b\\f\\n\\r\\t\":\n                consume(2)\n            elif code < 0x20:\n                consume(6)  # canonical \\u00XX escape\n            else:\n                consume(width)\n",
+        "committed_line": 117,
+        "early": "",
+        "early_line": 117
+      },
+      {
+        "committed": "            consume(2)\n            for index, (key, child) in enumerate(item.items()):\n                if type(key) is not str:\n",
+        "committed_line": 153,
+        "early": "            for key, child in item.items():\n                if type(key) is not str or len(key.encode(\"utf-8\")) > 4096:\n",
+        "early_line": 124
+      },
+      {
+        "committed": "                if index:\n                    consume(1)\n                string(key, key=True)\n                consume(1)\n",
+        "committed_line": 157,
+        "early": "",
+        "early_line": 127
+      },
+      {
+        "committed": "            consume(2)\n            for index, child in enumerate(item):\n                if index:\n                    consume(1)\n",
+        "committed_line": 163,
+        "early": "            for child in item:\n",
+        "early_line": 129
+      },
+      {
+        "committed": "            string(item)\n",
+        "committed_line": 169,
+        "early": "            if len(item.encode(\"utf-8\")) > maximum:\n                _fail(\"complete JSON string bound exceeded\")\n",
+        "early_line": 132
+      },
+      {
+        "committed": "            consume(len(str(item)))\n",
+        "committed_line": 173,
+        "early": "",
+        "early_line": 137
+      },
+      {
+        "committed": "            consume(len(json.dumps(item, allow_nan=False)))\n        elif item is None:\n            consume(4)\n        elif type(item) is bool:\n            consume(4 if item else 5)\n",
+        "committed_line": 177,
+        "early": "",
+        "early_line": 140
+      },
+      {
+        "committed": "    if len(raw) != maximum - remaining_bytes:\n        _fail(\"incremental JSON byte accounting differs from canonical encoding\")\n",
+        "committed_line": 195,
+        "early": "",
+        "early_line": 153
+      },
+      {
+        "committed": "        legal_span_section_bridge,\n",
+        "committed_line": 245,
+        "early": "",
+        "early_line": 201
+      },
+      {
+        "committed": "    modules = (*modules, legal_span_section_bridge)\n",
+        "committed_line": 250,
+        "early": "",
+        "early_line": 205
+      },
+      {
+        "committed": "    residual = bounds[\"max_total_input_bytes\"] - total\n    if residual <= 0:\n        _fail(\"aggregate complete original input bound exceeded before replay serialization\")\n    replay_raw = _plain(replay_inputs, min(bounds[\"max_replay_bytes\"], residual))\n",
+        "committed_line": 272,
+        "early": "    replay_raw = _plain(replay_inputs, bounds[\"max_replay_bytes\"])\n",
+        "early_line": 226
+      }
+    ],
+    "tests": [
+      {
+        "committed": "    from ipfs_datasets_py.logic.autoformal import legal_span_section_bridge\n\n",
+        "committed_line": 712,
+        "early": "",
+        "early_line": 712
+      },
+      {
+        "committed": "    assert str(Path(legal_span_section_bridge.__file__).resolve()) in pins\n",
+        "committed_line": 725,
+        "early": "",
+        "early_line": 723
+      },
+      {
+        "committed": "\n\n@pytest.mark.parametrize(\"phase\", [\"after_fixed_replay\", \"after_projection\"])\ndef test_direct_span_profile_owner_drift_cannot_escape_the_producer_closure(\n    owner, tmp_path, monkeypatch, phase\n):\n    from ipfs_datasets_py.logic.autoformal import legal_span_section_bridge\n\n    data = case(tmp_path)\n    profile_path = str(Path(legal_span_section_bridge.__file__).resolve())\n    original = owner._pins\n    calls = 0\n    cutoff = 2 if phase == \"after_fixed_replay\" else 3\n\n    def changed(owners):\n        nonlocal calls\n        calls += 1\n        result = original(owners)\n        assert result[profile_path] == sha(Path(profile_path).read_bytes())\n        if calls >= cutoff:\n            result[profile_path] = \"0\" * 64\n        return result\n\n    monkeypatch.setattr(owner, \"_pins\", changed)\n    with pytest.raises(contracts.CorpusContractError):\n        build(owner, data)\n    assert calls >= cutoff\n\n\n@pytest.mark.parametrize(\"budget\", [\"replay\", \"aggregate_input\"])\ndef test_wide_untrusted_replay_refuses_before_bulk_json_serialization(\n    owner, tmp_path, monkeypatch, budget\n):\n    data = case(tmp_path)\n    replay = data[\"arguments\"][\"replay_inputs\"]\n    replay[\"provenance_reports\"][0][\"rows\"][0][\"raw_row\"][\"unknown_cache\"][\"wide_candidate\"] = {\n        \"field:\" + str(index): \"雪\" * 128 for index in range(1000)\n    }\n    target = replay\n    original_dumps = owner.json.dumps\n    bulk_target_seen = False\n\n    def sentinel(value, *args, **kwargs):\n        nonlocal bulk_target_seen\n        if value is target:\n            bulk_target_seen = True\n            pytest.fail(\"oversized replay reached bulk JSON serialization before refusal\")\n        return original_dumps(value, *args, **kwargs)\n\n    monkeypatch.setattr(owner.json, \"dumps\", sentinel)\n    limit = 64 * 1024\n    limits = (\n        {\"max_replay_bytes\": limit}\n        if budget == \"replay\"\n        else {\n            \"max_total_input_bytes\": sum(map(len, data[\"arguments\"][\"report_bytes\"].values()))\n            + limit,\n        }\n    )\n    with pytest.raises(contracts.CorpusContractError):\n        build(owner, data, limits=limits)\n    assert bulk_target_seen is False\n\n\n@pytest.mark.parametrize(\"budget\", [\"replay\", \"aggregate_input\"])\ndef test_JSON_escaping_counts_toward_replay_budget_before_bulk_serialization(\n    owner, tmp_path, monkeypatch, budget\n):\n    data = case(tmp_path)\n    replay = data[\"arguments\"][\"replay_inputs\"]\n    baseline = len(canonical(replay))\n    replay[\"provenance_reports\"][0][\"rows\"][0][\"raw_row\"][\"unknown_cache\"][\"escaped_candidate\"] = (\n        \"\\n\" * 10000\n    )\n    limit = baseline + 15000\n    assert len(canonical(replay)) > limit\n    original_dumps = owner.json.dumps\n    bulk_target_seen = False\n\n    def sentinel(value, *args, **kwargs):\n        nonlocal bulk_target_seen\n        if value is replay:\n            bulk_target_seen = True\n            pytest.fail(\"JSON escaping exceeded the replay budget before bulk serialization\")\n        return original_dumps(value, *args, **kwargs)\n\n    monkeypatch.setattr(owner.json, \"dumps\", sentinel)\n    limits = (\n        {\"max_replay_bytes\": limit}\n        if budget == \"replay\"\n        else {\n            \"max_total_input_bytes\": sum(map(len, data[\"arguments\"][\"report_bytes\"].values()))\n            + limit,\n        }\n    )\n    with pytest.raises(contracts.CorpusContractError):\n        build(owner, data, limits=limits)\n    assert bulk_target_seen is False\n",
+        "committed_line": 838,
+        "early": "",
+        "early_line": 835
+      }
+    ]
+  },
+  "schema": "usc-occurrence-source-delta/v1"
+}
