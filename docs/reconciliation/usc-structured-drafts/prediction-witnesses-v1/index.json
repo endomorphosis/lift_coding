@@ -1,0 +1,69 @@
+{
+  "distinct_files": 4,
+  "model_repository": "Publicus/legal-ir-autoencoder",
+  "model_revision": "6f7188ce1de846f7d1d1f6d5af01ccb2377022ee",
+  "paths": [
+    {
+      "bytes": 7162,
+      "experiment": "grouped-boundary-20261006",
+      "file": "boundary-negative.lean.DATA",
+      "git_blob_sha1": "5ac1af167121d46fe2047f39ef2eae32fded5e55",
+      "huggingface_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/6f7188ce1de846f7d1d1f6d5af01ccb2377022ee/experiments/grouped-boundary-20261006/run-01/native-negative/PredictionWitness.lean",
+      "original_path": "experiments/grouped-boundary-20261006/run-01/native-negative/PredictionWitness.lean",
+      "sha256": "086382bfdb2431872ef064e9221ee869b8d792abb4d6014a1d8599826157ff80",
+      "variant": "negative"
+    },
+    {
+      "bytes": 7079,
+      "experiment": "grouped-boundary-20261006",
+      "file": "boundary-positive.lean.DATA",
+      "git_blob_sha1": "2563ba5c70feffce3062fdd88c26619ff2041bd7",
+      "huggingface_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/6f7188ce1de846f7d1d1f6d5af01ccb2377022ee/experiments/grouped-boundary-20261006/run-01/native-positive/PredictionWitness.lean",
+      "original_path": "experiments/grouped-boundary-20261006/run-01/native-positive/PredictionWitness.lean",
+      "sha256": "45cf984abcb19ab5e9d4fa7da96211cfa74735aca6855a8a17dc779c2071991a",
+      "variant": "positive"
+    },
+    {
+      "bytes": 7110,
+      "experiment": "grouped-span-head-20261006",
+      "file": "span-head-negative.lean.DATA",
+      "git_blob_sha1": "bb492054a79fdc89183e80a7adbee35192791920",
+      "huggingface_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/6f7188ce1de846f7d1d1f6d5af01ccb2377022ee/experiments/grouped-span-head-20261006/run-03/evidence/native-audit-01/negative/PredictionWitness.lean",
+      "original_path": "experiments/grouped-span-head-20261006/run-03/evidence/native-audit-01/negative/PredictionWitness.lean",
+      "sha256": "a056c3a6cfc07384f9a6fcf42261e5edbdbdf0ded9f6ce29c7cc8b71244e9095",
+      "variant": "negative"
+    },
+    {
+      "bytes": 7027,
+      "experiment": "grouped-span-head-20261006",
+      "file": "span-head-positive.lean.DATA",
+      "git_blob_sha1": "4d72ea23a1953e131369c342066e1ad0181779f9",
+      "huggingface_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/6f7188ce1de846f7d1d1f6d5af01ccb2377022ee/experiments/grouped-span-head-20261006/run-03/evidence/native-audit-01/positive/PredictionWitness.lean",
+      "original_path": "experiments/grouped-span-head-20261006/run-03/evidence/native-audit-01/positive/PredictionWitness.lean",
+      "sha256": "0252126d35ac97d2db8f56b8355d4506439e3f6ba5defb0281be7379d32338b3",
+      "variant": "positive"
+    },
+    {
+      "bytes": 7110,
+      "experiment": "grouped-span-head-v2-20261006",
+      "file": "span-head-negative.lean.DATA",
+      "git_blob_sha1": "bb492054a79fdc89183e80a7adbee35192791920",
+      "huggingface_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/6f7188ce1de846f7d1d1f6d5af01ccb2377022ee/experiments/grouped-span-head-v2-20261006/run-02/evidence/native-audit-01/negative/PredictionWitness.lean",
+      "original_path": "experiments/grouped-span-head-v2-20261006/run-02/evidence/native-audit-01/negative/PredictionWitness.lean",
+      "sha256": "a056c3a6cfc07384f9a6fcf42261e5edbdbdf0ded9f6ce29c7cc8b71244e9095",
+      "variant": "negative"
+    },
+    {
+      "bytes": 7027,
+      "experiment": "grouped-span-head-v2-20261006",
+      "file": "span-head-positive.lean.DATA",
+      "git_blob_sha1": "4d72ea23a1953e131369c342066e1ad0181779f9",
+      "huggingface_url": "https://huggingface.co/Publicus/legal-ir-autoencoder/blob/6f7188ce1de846f7d1d1f6d5af01ccb2377022ee/experiments/grouped-span-head-v2-20261006/run-02/evidence/native-audit-01/positive/PredictionWitness.lean",
+      "original_path": "experiments/grouped-span-head-v2-20261006/run-02/evidence/native-audit-01/positive/PredictionWitness.lean",
+      "sha256": "0252126d35ac97d2db8f56b8355d4506439e3f6ba5defb0281be7379d32338b3",
+      "variant": "positive"
+    }
+  ],
+  "schema": "publicus-prediction-witness-source-map/v1",
+  "scope": "Archived model diagnostics from 2026-10-06. Variant labels follow the original directories. No new execution, proof credit or legal approval."
+}

@@ -1,0 +1,49 @@
+set_option autoImplicit false
+structure Interpretation (Entity Agent : Type) where
+  agent : String → Agent
+  cognitive : String → Agent → (Nat → Prop) → Nat → Prop
+  constant : String → Entity
+  function : String → List Entity → Entity
+  atom : String → List Entity → Nat → Prop
+  modal : String → List Entity → Option String → (Nat → Prop) → Nat → Prop
+  frame : Entity → String → Entity → Prop
+  frameScalar : Entity → String → Entity
+  member : Entity → Entity → Prop
+  subclass : Entity → Entity → Prop
+
+def nextTime (p : Nat → Prop) (t : Nat) : Prop := p (t + 1)
+def alwaysTime (p : Nat → Prop) (t : Nat) : Prop := ∀ u, t ≤ u → p u
+def eventuallyTime (p : Nat → Prop) (t : Nat) : Prop := ∃ u, t ≤ u ∧ p u
+def untilTime (p q : Nat → Prop) (t : Nat) : Prop :=
+  ∃ u, t ≤ u ∧ q u ∧ ∀ v, t ≤ v → v < u → p v
+def sinceTime (p q : Nat → Prop) (t : Nat) : Prop :=
+  ∃ u, u ≤ t ∧ q u ∧ ∀ v, u < v → v ≤ t → p v
+def weakUntilTime (p q : Nat → Prop) (t : Nat) : Prop := untilTime p q t ∨ alwaysTime p t
+def releaseTime (p q : Nat → Prop) (t : Nat) : Prop := ¬ untilTime (fun u => ¬ p u) (fun u => ¬ q u) t
+
+namespace Wide
+def formula_0 {Entity Agent : Type} (i : Interpretation Entity Agent) : Nat → Prop := (i.modal "deontic:P" [] none (fun t => ∀ v0 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v0] t) t) → ((fun t => ((fun t => ((fun t => ((fun t => ((fun t => ((fun t => ((fun t => ((fun t => i.atom "Action_emboss_the_vellum_c3337922eac68afab4d448605ca06a5fec8ff476c1ec161341633e3c49935269" [v0] t) t) ∨ ((fun t => i.atom "Action_tint_the_intaglio_85f3224e05bec70dda026199c6f5f7b583727feaf25d3d57332325cb52d69817" [v0] t) t)) t) ∨ ((fun t => i.atom "Action_fold_the_cyanotype_3461fb1eb6f555a8294105825a14d659dcce9454523d12a10d0e3d0c36ac674d" [v0] t) t)) t) ∨ ((fun t => i.atom "Action_trim_the_watermark_a5f7536d6be2d3d55c5cf29aafcd57859d3e3402f2dfed63a32900f3e2006c67" [v0] t) t)) t) ∨ ((fun t => i.atom "Action_bind_the_woodcut_2d4d6a7d7ea32e9e6ca6379be7199405e218c6e491234f06a63246bd5165578f" [v0] t) t)) t) ∨ ((fun t => i.atom "Action_perforate_the_parchment_d069c5616d069dedbc07514543ecd3f73e5aff90b4e87a5f46c117f713d9dbe8" [v0] t) t)) t) ∨ ((fun t => i.atom "Action_etch_the_etching_daa200849051e643e603234787091df2b3cb48282469bb9f2e2ecac8df359c89" [v0] t) t)) t) ∨ ((fun t => i.atom "Action_staple_the_linocut_723350d4cd9f845415b1ae7e27062044bfc651cc700a3c4da8b68b96561d2f74" [v0] t) t)) t)) t))
+end Wide
+namespace Narrow
+def formula_0 {Entity Agent : Type} (i : Interpretation Entity Agent) : Nat → Prop := (fun t => ((fun t => ((fun t => ((fun t => ((fun t => ((fun t => ((fun t => ((i.modal "deontic:P" [] none (fun t => ∀ v0 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v0] t) t) → ((fun t => i.atom "Action_emboss_the_vellum_c3337922eac68afab4d448605ca06a5fec8ff476c1ec161341633e3c49935269" [v0] t) t)) t)) t) ∨ ((i.modal "deontic:P" [] none (fun t => ∀ v1 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v1] t) t) → ((fun t => i.atom "Action_tint_the_intaglio_85f3224e05bec70dda026199c6f5f7b583727feaf25d3d57332325cb52d69817" [v1] t) t)) t)) t)) t) ∨ ((i.modal "deontic:P" [] none (fun t => ∀ v2 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v2] t) t) → ((fun t => i.atom "Action_fold_the_cyanotype_3461fb1eb6f555a8294105825a14d659dcce9454523d12a10d0e3d0c36ac674d" [v2] t) t)) t)) t)) t) ∨ ((i.modal "deontic:P" [] none (fun t => ∀ v3 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v3] t) t) → ((fun t => i.atom "Action_trim_the_watermark_a5f7536d6be2d3d55c5cf29aafcd57859d3e3402f2dfed63a32900f3e2006c67" [v3] t) t)) t)) t)) t) ∨ ((i.modal "deontic:P" [] none (fun t => ∀ v4 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v4] t) t) → ((fun t => i.atom "Action_bind_the_woodcut_2d4d6a7d7ea32e9e6ca6379be7199405e218c6e491234f06a63246bd5165578f" [v4] t) t)) t)) t)) t) ∨ ((i.modal "deontic:P" [] none (fun t => ∀ v5 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v5] t) t) → ((fun t => i.atom "Action_perforate_the_parchment_d069c5616d069dedbc07514543ecd3f73e5aff90b4e87a5f46c117f713d9dbe8" [v5] t) t)) t)) t)) t) ∨ ((i.modal "deontic:P" [] none (fun t => ∀ v6 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v6] t) t) → ((fun t => i.atom "Action_etch_the_etching_daa200849051e643e603234787091df2b3cb48282469bb9f2e2ecac8df359c89" [v6] t) t)) t)) t)) t) ∨ ((i.modal "deontic:P" [] none (fun t => ∀ v7 : Entity, (fun t => ((fun t => i.atom "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" [v7] t) t) → ((fun t => i.atom "Action_staple_the_linocut_723350d4cd9f845415b1ae7e27062044bfc651cc700a3c4da8b68b96561d2f74" [v7] t) t)) t)) t))
+end Narrow
+
+def twoWorlds : Interpretation Unit Unit where
+  agent := fun _ => ()
+  cognitive := fun _ _ p => p
+  constant := fun _ => ()
+  function := fun _ _ => ()
+  atom := fun name _ t => name = "Actor_fuscous_tabletwarden_1a7d1a73f640d7ea48aab0244cd01686adedfb272837568abeae4c18e94eaa60" ∨
+    (name = "Action_emboss_the_vellum_c3337922eac68afab4d448605ca06a5fec8ff476c1ec161341633e3c49935269" ∧ t = 0) ∨
+    ((name = "Action_tint_the_intaglio_85f3224e05bec70dda026199c6f5f7b583727feaf25d3d57332325cb52d69817" ∨ name = "Action_fold_the_cyanotype_3461fb1eb6f555a8294105825a14d659dcce9454523d12a10d0e3d0c36ac674d" ∨ name = "Action_trim_the_watermark_a5f7536d6be2d3d55c5cf29aafcd57859d3e3402f2dfed63a32900f3e2006c67" ∨ name = "Action_bind_the_woodcut_2d4d6a7d7ea32e9e6ca6379be7199405e218c6e491234f06a63246bd5165578f" ∨ name = "Action_perforate_the_parchment_d069c5616d069dedbc07514543ecd3f73e5aff90b4e87a5f46c117f713d9dbe8" ∨ name = "Action_etch_the_etching_daa200849051e643e603234787091df2b3cb48282469bb9f2e2ecac8df359c89" ∨ name = "Action_staple_the_linocut_723350d4cd9f845415b1ae7e27062044bfc651cc700a3c4da8b68b96561d2f74") ∧ t = 1)
+  modal := fun _ _ _ p _ => p 0 ∧ p 1
+  frame := fun _ _ _ => False
+  frameScalar := fun _ _ => ()
+  member := fun _ _ => False
+  subclass := fun _ _ => False
+example : Wide.formula_0 twoWorlds 0 := by
+  simp [Wide.formula_0, twoWorlds]
+example : ¬ Narrow.formula_0 twoWorlds 0 := by
+  simp [Narrow.formula_0, twoWorlds]
+example : ¬ (Wide.formula_0 twoWorlds 0 → Narrow.formula_0 twoWorlds 0) := by
+  simp [Wide.formula_0, Narrow.formula_0, twoWorlds]
