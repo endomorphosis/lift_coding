@@ -1,0 +1,790 @@
+import IPFSLogic.USCode.DefinitionCase
+
+/- A definition at a single point. Retain the two typed vocabularies of
+   the TDFOL translation. For instance a word inside a list can coincide
+   with a standalone phrase as text without identifying their predicates. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionAssertion
+open DefinitionBody (Label Shape World member meaning shape direction)
+open DefinitionBook (Goal translate)
+open DefinitionUse (Direction condition)
+open DefinitionCase (target valid)
+
+abbrev Valuation := Label → Prop
+abbrev Facts := List Label
+
+structure Rule where
+  subject : Label
+  body : Shape
+  kind : Direction
+  deriving Repr, DecidableEq
+
+def key : Goal → Label
+  | .simple a => .localTerm a.rule.head
+  | .series u _ => .entry (DefinitionAssembly.heading u.row.stem)
+
+def project (g : Goal) : Rule := ⟨key g,shape g,direction g⟩
+
+def obeys (m : Valuation) (r : Rule) : Prop :=
+  condition (m r.subject) (meaning m r.body) r.kind
+
+def Implies (a b : Rule) : Prop := ∀ m, obeys m a → obeys m b
+
+def known (xs : Facts) (p : Label) : Prop := p ∈ xs
+
+def inside (xs : Facts) (m : Valuation) : Prop := Datalog.All m xs
+
+def point (m : Valuation) : World Unit :=
+  ⟨⟨(),fun t _ => m (.localTerm t),fun _ _ _ => False⟩,
+   ⟨(),fun t _ => m (.entry t),fun _ _ _ => False⟩⟩
+
+variable {D W : Type}
+
+theorem head_at (z : World D) (d : D) (g : Goal) :
+    member z d (key g) ↔ target z d g := by
+  cases g <;> exact Iff.rfl
+
+theorem at_point (m : Valuation) (x : Unit) (q : Label) :
+    member (point m) x q ↔ m q := by
+  cases q <;> exact Iff.rfl
+
+theorem increasing {m n : Valuation} (h : ∀ q, m q → n q)
+    (s : Shape) (v : meaning m s) : meaning n s := by
+  unfold meaning at *
+  split at v <;> rename_i e
+  · rw [ite_eq_left e]
+    exact fun x t => h x (v x t)
+  · rw [ite_eq_right e]
+    obtain ⟨x,t,p⟩ := v
+    exact ⟨x,t,h x p⟩
+
+theorem substitute {m n : Valuation} (h : ∀ q, m q ↔ n q)
+    (r : Rule) : obeys m r ↔ obeys n r := by
+  have body : meaning m r.body ↔ meaning n r.body :=
+    ⟨increasing (fun q => (h q).mp) _,increasing (fun q => (h q).mpr) _⟩
+  exact ⟨DefinitionLink.transport (h r.subject).symm body.symm,
+    DefinitionLink.transport (h r.subject) body⟩
+
+theorem for_all (sc : W → Nat → World D) (ideal : Access W)
+    (w : W) (i : Nat) (g : Goal) :
+    valid sc ideal w i (translate g) ↔
+      ∀ d, obeys (member (sc w i) d) (project g) := by
+  refine (DefinitionCase.condition_iff sc ideal w i g).trans ?_
+  constructor
+  · intro h d
+    exact DefinitionLink.transport (head_at (sc w i) d g) Iff.rfl (h d)
+  · intro h d
+    exact DefinitionLink.transport (head_at (sc w i) d g).symm Iff.rfl (h d)
+
+theorem singleton (m : Valuation) (g : Goal) :
+    valid (fun (_ : Unit) (_ : Nat) => point m)
+      (fun _ _ _ => False) () 0 (translate g) ↔ obeys m (project g) := by
+  refine (for_all _ _ _ _ _).trans ?_
+  exact ⟨fun h => (substitute (at_point m ()) _).mp (h ()),
+    fun h x => (substitute (at_point m x) _).mpr h⟩
+
+theorem all_models {g k : Goal} (h : Implies (project g) (project k))
+    (sc : W → Nat → World D) (ideal : Access W) (w : W) (i : Nat)
+    (p : valid sc ideal w i (translate g)) : valid sc ideal w i (translate k) :=
+  (for_all sc ideal w i k).mpr (fun d => h _ ((for_all sc ideal w i g).mp p d))
+
+end IPFSLogic.USCode.DefinitionAssertion
+
+#print axioms IPFSLogic.USCode.DefinitionAssertion.head_at
+#print axioms IPFSLogic.USCode.DefinitionAssertion.at_point
+#print axioms IPFSLogic.USCode.DefinitionAssertion.increasing
+#print axioms IPFSLogic.USCode.DefinitionAssertion.substitute
+#print axioms IPFSLogic.USCode.DefinitionAssertion.for_all
+#print axioms IPFSLogic.USCode.DefinitionAssertion.singleton
+#print axioms IPFSLogic.USCode.DefinitionAssertion.all_models
+
+/- A conjunction can be triggered by its entire list. A disjunction needs
+   only one label. These rules include empty shapes and repeated labels.
+   They need no assumption that the subject differs from every body term. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionBasis
+open DefinitionBody (Shape Label meaning)
+open DefinitionAssertion (Facts Valuation known inside)
+open ReadingIndex (map_image joined)
+
+def triggers (s : Shape) : List Facts :=
+  if s.all then [s.labels] else s.labels.map (fun q => [q])
+
+variable {s : Shape} {x y : Facts} {m : Valuation} {q : Label}
+
+theorem one (h : m q) : inside [q] m := by
+  intro t i
+  cases i with
+  | head => exact h
+  | tail _ p => cases p
+
+theorem insert (h : m q) (a : inside x m) : inside (q::x) m := by
+  intro t i
+  cases i with
+  | head => exact h
+  | tail _ p => exact a _ p
+
+theorem union (a : inside x m) (b : inside y m) : inside (x ++ y) m := by
+  intro t i
+  exact (joined.mp i).elim (a t) (b t)
+
+theorem smaller (a : inside x (known y)) (b : inside y m) : inside x m :=
+  fun t h => b t (a t h)
+
+theorem reflexive (x : Facts) : inside x (known x) := fun _ h => h
+
+theorem trigger (i : x ∈ triggers s) (h : inside x m) : meaning m s := by
+  unfold triggers at i
+  unfold meaning
+  split at i <;> rename_i e
+  · rw [ite_eq_left e]
+    cases i with
+    | head => exact h
+    | tail _ p => cases p
+  · rw [ite_eq_right e]
+    obtain ⟨a,j,t⟩ := map_image.mp i
+    cases t
+    exact ⟨a,j,h a (.head _)⟩
+
+theorem witness (h : meaning m s) : ∃ u ∈ triggers s, inside u m := by
+  unfold meaning at h
+  unfold triggers
+  split at h <;> rename_i e
+  · rw [ite_eq_left e]
+    exact ⟨_,.head _,h⟩
+  · rw [ite_eq_right e]
+    obtain ⟨a,i,v⟩ := h
+    exact ⟨[a],map_image.mpr ⟨a,i,rfl⟩,one v⟩
+
+def anyReady (xs : Facts) : List Facts → Bool
+  | [] => false
+  | u :: us => if Datalog.ready xs u then true else anyReady xs us
+
+theorem accounted {us : List Facts} :
+    anyReady x us = true ↔ ∃ u ∈ us, inside u (known x) := by
+  induction us with
+  | nil =>
+    constructor
+    · intro h
+      cases h
+    · rintro ⟨_,i,_⟩
+      cases i
+  | cons v vs ih =>
+    rw [anyReady]
+    split
+    · rename_i e
+      exact ⟨fun _ => ⟨_,.head _,Datalog.premises e⟩,fun _ => rfl⟩
+    · rename_i e
+      refine ih.trans ⟨?_,?_⟩
+      · rintro ⟨z,i,t⟩
+        exact ⟨z,.tail _ i,t⟩
+      · rintro ⟨z,i,t⟩
+        cases i with
+        | head => exact False.elim (e (Datalog.ready_of_all t))
+        | tail _ p => exact ⟨_,p,t⟩
+
+def memberTest (x : Facts) (q : Label) : Decidable (known x q) :=
+  decidable_of_iff (Datalog.ready x [q] = true)
+    ⟨fun h => Datalog.premises h q (.head _),
+     fun h => Datalog.ready_of_all (one h)⟩
+
+def bodyTest (x : Facts) (s : Shape) : Decidable (meaning (known x) s) :=
+  decidable_of_iff (anyReady x (triggers s) = true)
+    (accounted.trans ⟨fun ⟨_,i,h⟩ => trigger i h,witness⟩)
+
+end IPFSLogic.USCode.DefinitionBasis
+
+#print axioms IPFSLogic.USCode.DefinitionBasis.one
+#print axioms IPFSLogic.USCode.DefinitionBasis.insert
+#print axioms IPFSLogic.USCode.DefinitionBasis.union
+#print axioms IPFSLogic.USCode.DefinitionBasis.smaller
+#print axioms IPFSLogic.USCode.DefinitionBasis.reflexive
+#print axioms IPFSLogic.USCode.DefinitionBasis.trigger
+#print axioms IPFSLogic.USCode.DefinitionBasis.witness
+#print axioms IPFSLogic.USCode.DefinitionBasis.accounted
+
+/- To enforce one defining sentence we can keep the seed, add its
+   subject, or add a trigger of the body. Every actual model above the
+   seed includes at least one satisfying extension from this list.
+   This result is for one sentence, not for a conjunction of statutes. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionExtension
+open DefinitionBody (Label Shape meaning)
+open DefinitionAssertion (Facts Valuation Rule known inside obeys increasing)
+open DefinitionBasis (triggers insert union reflexive trigger witness memberTest bodyTest)
+
+def extend (a : Rule) (xs : Facts) : List Facts :=
+  xs :: (a.subject :: xs) :: (triggers a.body).map (fun u => u ++ xs)
+
+variable {m : Valuation} {xs : Facts} {a : Rule}
+
+def Extension (a : Rule) (xs : Facts) (m : Valuation) : Prop :=
+  ∃ z ∈ extend a xs, inside xs (known z) ∧ inside z m ∧ obeys (known z) a
+
+theorem stay (h : inside xs m) (v : obeys (known xs) a) : Extension a xs m :=
+  ⟨xs,.head _,reflexive _,h,v⟩
+
+theorem add_subject (h : inside xs m) (v : m a.subject)
+    (z : obeys (known (a.subject :: xs)) a) : Extension a xs m :=
+  ⟨_,.tail _ (.head _),fun _ e => .tail _ e,insert v h,z⟩
+
+theorem add_trigger {u : Facts} (h : inside xs m) (i : u ∈ triggers a.body)
+    (v : inside u m) (z : obeys (known (u ++ xs)) a) : Extension a xs m :=
+  ⟨u ++ xs,.tail _ (.tail _ (ReadingIndex.map_image.mpr ⟨u,i,rfl⟩)),
+    fun _ e => ReadingIndex.joined.mpr (.inr e),union v h,z⟩
+
+theorem forward {q : Label} {s : Shape} (h : inside xs m)
+    (v : meaning m s → m q) : Extension ⟨q,s,.inclusion⟩ xs m := by
+  cases bodyTest xs s with
+  | isTrue b =>
+    apply add_subject h (v (increasing h _ b))
+    exact fun _ => List.Mem.head _
+  | isFalse b =>
+    apply stay h
+    exact fun y => False.elim (b y)
+
+theorem backward {q : Label} {s : Shape} (h : inside xs m)
+    (v : m q ↔ meaning m s) : Extension ⟨q,s,.equivalent⟩ xs m := by
+  cases bodyTest xs s with
+  | isTrue b =>
+    apply add_subject h (v.mpr (increasing h _ b))
+    exact ⟨fun _ => increasing (n := known (q :: xs)) (fun _ t => .tail q t) _ b,
+      fun _ => List.Mem.head _⟩
+  | isFalse b =>
+    cases memberTest xs q with
+    | isFalse t =>
+      apply stay h
+      exact ⟨fun p => False.elim (t p),fun p => False.elim (b p)⟩
+    | isTrue t =>
+      obtain ⟨u,i,l⟩ := witness (v.mp (h _ t))
+      apply add_trigger h i l
+      exact ⟨fun _ => trigger i (fun _ p => ReadingIndex.joined.mpr (.inl p)),
+        fun _ => ReadingIndex.joined.mpr (.inr t)⟩
+
+theorem complete (v : obeys m a) (h : inside xs m) : Extension a xs m := by
+  cases a with
+  | mk q s k =>
+    cases k with
+    | equivalent => exact backward h v
+    | inclusion => exact forward h v
+    | exclusion =>
+      apply stay h
+      exact fun y t => v (increasing h _ y) (h _ t)
+
+end IPFSLogic.USCode.DefinitionExtension
+
+#print axioms IPFSLogic.USCode.DefinitionExtension.stay
+#print axioms IPFSLogic.USCode.DefinitionExtension.add_subject
+#print axioms IPFSLogic.USCode.DefinitionExtension.add_trigger
+#print axioms IPFSLogic.USCode.DefinitionExtension.forward
+#print axioms IPFSLogic.USCode.DefinitionExtension.backward
+#print axioms IPFSLogic.USCode.DefinitionExtension.complete
+
+/- To falsify an inclusion, start by making its body true. To falsify an
+   exclusion the subject must be true as well. For an equivalence, also
+   check what follows from the subject alone. Small positive witnesses
+   suffice even when a single class occurs several times. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionConsequence
+open DefinitionAssertion (Rule Facts Valuation Implies inside known obeys increasing)
+open DefinitionBasis (trigger triggers witness one insert)
+open DefinitionExtension (extend)
+
+def starts (b : Rule) : List Facts :=
+  match b.kind with
+  | .equivalent => [b.subject] :: triggers b.body
+  | .inclusion => triggers b.body
+  | .exclusion => (triggers b.body).map (fun u => b.subject :: u)
+
+def Checks (a b : Rule) :=
+  ∀ s ∈ starts b, ∀ x ∈ extend a s, obeys (known x) a → obeys (known x) b
+
+variable {a b : Rule} {m : Valuation}
+
+theorem transfer (ok : Checks a b) (p : obeys m a) {s : Facts}
+    (j : s ∈ starts b) (l : inside s m) :
+    ∃ x, inside s (known x) ∧ inside x m ∧ obeys (known x) b := by
+  obtain ⟨x,i,k,h,f⟩ := DefinitionExtension.complete p l
+  exact ⟨x,k,h,ok s j x i f⟩
+
+theorem sufficient (ok : Checks a b) : Implies a b := by
+  intro m p
+  cases b with
+  | mk q s k =>
+    cases k with
+    | inclusion =>
+      intro v
+      obtain ⟨u,i,t⟩ := witness v
+      obtain ⟨x,z,h,c⟩ := transfer ok p i t
+      exact h q (c (trigger i z))
+    | exclusion =>
+      intro v e
+      obtain ⟨u,i,t⟩ := witness v
+      obtain ⟨x,z,_,c⟩ := transfer ok p
+        (s := q :: u) (ReadingIndex.map_image.mpr ⟨u,i,rfl⟩) (insert e t)
+      exact c (trigger i (fun _ j => z _ (.tail _ j))) (z _ (.head _))
+    | equivalent =>
+      constructor
+      · intro e
+        obtain ⟨x,z,h,c⟩ := transfer ok p (.head _) (one e)
+        exact increasing h _ (c.mp (z _ (.head _)))
+      · intro v
+        obtain ⟨u,i,t⟩ := witness v
+        obtain ⟨x,z,h,c⟩ := transfer ok p (.tail _ i) t
+        exact h q (c.mpr (trigger i z))
+
+theorem exact_check : Checks a b ↔ Implies a b :=
+  ⟨sufficient,fun h _ _ x _ => h (known x)⟩
+
+end IPFSLogic.USCode.DefinitionConsequence
+
+#print axioms IPFSLogic.USCode.DefinitionConsequence.transfer
+#print axioms IPFSLogic.USCode.DefinitionConsequence.sufficient
+#print axioms IPFSLogic.USCode.DefinitionConsequence.exact_check
+
+/- Search for a finite valuation separating two rules. A negative search
+   result certifies implication only after every required start and
+   extension has been exhausted. The first positive result includes
+   the complete set of labels made true at the separating point. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionSeparator
+open DefinitionAssertion (Rule Facts Implies obeys known)
+open DefinitionBasis (memberTest bodyTest)
+open DefinitionExtension (extend)
+open DefinitionConsequence (starts Checks exact_check)
+
+def accepts (xs : Facts) (r : Rule) : Decidable (obeys (known xs) r) := by
+  letI := memberTest xs r.subject
+  letI := bodyTest xs r.body
+  unfold obeys
+  cases r.kind <;> unfold DefinitionUse.condition <;> infer_instance
+
+def first {A : Type} (f : A → Option Facts) : List A → Option Facts
+  | [] => none
+  | u :: us =>
+    match f u with
+    | some s => some s
+    | none => first f us
+
+def fails (a b : Rule) (xs : Facts) : Option Facts :=
+  letI := accepts xs a
+  letI := accepts xs b
+  if obeys (known xs) a then
+    if obeys (known xs) b then none else some xs
+  else none
+
+def search (a b : Rule) : Option Facts :=
+  first (fun s => first (fails a b) (extend a s)) (starts b)
+
+variable {A : Type} {f : A → Option Facts} {asList : List A}
+  {a b : Rule} {xs z : Facts}
+
+theorem exhausted :
+    first f asList = none ↔ ∀ x ∈ asList, f x = none := by
+  induction asList with
+  | nil =>
+    exact ⟨fun _ _ h => nomatch h,fun _ => rfl⟩
+  | cons x xs ih =>
+    cases e : f x with
+    | none =>
+      rw [first,e]
+      refine ih.trans ⟨?_,?_⟩
+      · intro v q k
+        cases k with
+        | head => exact e
+        | tail _ h => exact v q h
+      · exact fun h q i => h q (.tail _ i)
+    | some r =>
+      constructor
+      · intro h
+        rw [first,e] at h
+        cases h
+      · intro h
+        have z := h x (.head _)
+        rw [e] at z
+        cases z
+
+theorem returned (e : first f asList = some z) :
+    ∃ x ∈ asList, f x = some z := by
+  induction asList with
+  | nil => cases e
+  | cons x xs ih =>
+    cases q : f x with
+    | none =>
+      rw [first,q] at e
+      obtain ⟨u,i,h⟩ := ih e
+      exact ⟨u,.tail _ i,h⟩
+    | some r =>
+      rw [first,q] at e
+      cases e
+      exact ⟨x,.head _,q⟩
+
+theorem tested :
+    fails a b xs = none ↔ (obeys (known xs) a → obeys (known xs) b) := by
+  unfold fails
+  dsimp only
+  split
+  · rename_i v
+    split
+    · rename_i w
+      exact ⟨fun _ _ => w,fun _ => rfl⟩
+    · rename_i w
+      exact ⟨fun h => nomatch h,fun h => False.elim (w (h v))⟩
+  · rename_i v
+    exact ⟨fun _ h => False.elim (v h),fun _ => rfl⟩
+
+theorem failure (h : fails a b xs = some z) :
+    z = xs ∧ obeys (known z) a ∧ ¬ obeys (known z) b := by
+  unfold fails at h
+  dsimp only at h
+  split at h
+  · rename_i v
+    split at h
+    · cases h
+    · rename_i w
+      cases h
+      exact ⟨rfl,v,w⟩
+  · cases h
+
+theorem complete : search a b = none ↔ Implies a b := by
+  refine Iff.trans ?_ exact_check
+  constructor
+  · intro h s i x p
+    exact tested.mp (exhausted.mp (exhausted.mp h s i) x p)
+  · intro h
+    apply exhausted.mpr
+    intro s i
+    apply exhausted.mpr
+    intro x p
+    exact tested.mpr (h s i x p)
+
+theorem separates (e : search a b = some z) :
+    obeys (known z) a ∧ ¬ obeys (known z) b := by
+  obtain ⟨_,_,h⟩ := returned e
+  obtain ⟨_,_,v⟩ := returned h
+  exact (failure v).2
+
+end IPFSLogic.USCode.DefinitionSeparator
+
+#print axioms IPFSLogic.USCode.DefinitionSeparator.exhausted
+#print axioms IPFSLogic.USCode.DefinitionSeparator.returned
+#print axioms IPFSLogic.USCode.DefinitionSeparator.tested
+#print axioms IPFSLogic.USCode.DefinitionSeparator.failure
+#print axioms IPFSLogic.USCode.DefinitionSeparator.complete
+#print axioms IPFSLogic.USCode.DefinitionSeparator.separates
+
+/- Decide logical implication between two candidate readings under the
+   existing shared typed interpretation. Quantification includes arbitrary
+   domains, times and frames. The countermodel needs just one individual.
+   Neither outcome determines a legal scope or chooses a reading. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionComparison
+open DefinitionBook (Goal translate)
+open DefinitionBody (World)
+open DefinitionCase (valid)
+open DefinitionAssertion (Facts project known point singleton all_models)
+open DefinitionSeparator (search)
+
+def entails (a b : Goal) : Prop :=
+  ∀ {D W : Type} (sc : W → Nat → World D) (ideal : Access W) (w : W) (i : Nat),
+    valid sc ideal w i (translate a) → valid sc ideal w i (translate b)
+
+def holds (xs : Facts) (g : Goal) : Prop :=
+  valid (fun (_ : Unit) (_ : Nat) => point (known xs)) (fun _ _ _ => False) () 0 (translate g)
+
+def separate (a b : Goal) := search (project a) (project b)
+
+structure Result where
+  forward : Option Facts
+  reverse : Option Facts
+  deriving Repr, DecidableEq
+
+def comparePair (a b : Goal) : Result := ⟨separate a b,separate b a⟩
+
+variable {a b c : Goal} {xs : Facts}
+
+theorem theorem_of_none (e : separate a b = none) : entails a b :=
+  fun sc ideal w i => all_models (DefinitionSeparator.complete.mp e) sc ideal w i
+
+theorem countermodel (e : separate a b = some xs) : holds xs a ∧ ¬ holds xs b := by
+  obtain ⟨h,k⟩ := DefinitionSeparator.separates e
+  exact ⟨(singleton _ a).mpr h,fun q => k ((singleton _ b).mp q)⟩
+
+theorem rejected (e : separate a b = some xs) : ¬ entails a b := by
+  obtain ⟨h,k⟩ := countermodel e
+  intro t
+  exact k (t (fun (_ : Unit) (_ : Nat) => point (known xs))
+    (fun _ _ _ => False) () 0 h)
+
+theorem implication : separate a b = none ↔ entails a b := by
+  refine ⟨theorem_of_none,?_⟩
+  intro h
+  cases e : separate a b with
+  | none => rfl
+  | some xs => exact False.elim (rejected e h)
+
+theorem equivalent :
+    comparePair a b = ⟨none,none⟩ ↔ (entails a b ∧ entails b a) := by
+  constructor
+  · intro h
+    exact ⟨implication.mp (congrArg Result.forward h),implication.mp (congrArg Result.reverse h)⟩
+  · rintro ⟨h,k⟩
+    unfold comparePair
+    rw [implication.mpr h,implication.mpr k]
+
+theorem transitive (p : entails a b) (q : entails b c) : entails a c :=
+  fun sc ideal w i h => q sc ideal w i (p sc ideal w i h)
+
+theorem self (g : Goal) : separate g g = none :=
+  implication.mpr (fun _ _ _ _ h => h)
+
+theorem both (p : (comparePair a b).forward = some xs)
+    {ys : Facts} (q : (comparePair a b).reverse = some ys) :
+    (holds xs a ∧ ¬ holds xs b) ∧ (holds ys b ∧ ¬ holds ys a) :=
+  ⟨countermodel p,countermodel q⟩
+
+end IPFSLogic.USCode.DefinitionComparison
+
+#print axioms IPFSLogic.USCode.DefinitionComparison.theorem_of_none
+#print axioms IPFSLogic.USCode.DefinitionComparison.countermodel
+#print axioms IPFSLogic.USCode.DefinitionComparison.rejected
+#print axioms IPFSLogic.USCode.DefinitionComparison.implication
+#print axioms IPFSLogic.USCode.DefinitionComparison.equivalent
+#print axioms IPFSLogic.USCode.DefinitionComparison.transitive
+#print axioms IPFSLogic.USCode.DefinitionComparison.self
+#print axioms IPFSLogic.USCode.DefinitionComparison.both
+
+/- Constructed examples. In particular, agreement of the sentences need
+   not imply agreement of the text, direction marker or source position. -/
+set_option autoImplicit false
+set_option maxRecDepth 32000
+set_option maxHeartbeats 6000000
+namespace IPFSLogic.Tests.DefinitionComparison
+open USCode USCode.Surface USCode.DefinitionBook USCode.DefinitionBody
+open USCode.DefinitionComparison (comparePair separate holds entails)
+open USCode.DefinitionAssertion (Facts)
+
+def localGoal (r : Definition.Rule Text) : Goal := .simple ⟨0,.period,false,r⟩
+def eqn := localGoal (.equivalent (w "x") (.literal (w "y")))
+def incl := localGoal (.includesClass (w "x") (.literal (w "y")))
+def excl := localGoal (.excludesClass (w "x") (.literal (w "y")))
+def loopEq := localGoal (.equivalent (w "x") (.literal (w "x")))
+def loopEx := localGoal (.excludesClass (w "x") (.literal (w "x")))
+def loopIn := localGoal (.includesClass (w "x") (.literal (w "x")))
+def both := localGoal (.equivalent (w "x") (.bothOf (w "y") (w "z")))
+def either := localGoal (.equivalent (w "x") (.eitherOf (w "y") (w "z")))
+def swapped := localGoal (.equivalent (w "x") (.eitherOf (w "z") (w "y")))
+def repeatY := localGoal (.equivalent (w "x") (.bothOf (w "y") (w "y")))
+def inclAll := localGoal (.includesClass (w "x") (.bothOf (w "y") (w "z")))
+def inclAny := localGoal (.includesClass (w "x") (.eitherOf (w "y") (w "z")))
+def exclAll := localGoal (.excludesClass (w "x") (.bothOf (w "y") (w "z")))
+def exclAny := localGoal (.excludesClass (w "x") (.eitherOf (w "y") (w "z")))
+def marker : Goal := .simple ⟨15,.semicolon,true,.equivalent (w "x") (.literal (w "y"))⟩
+def xx : Label := .localTerm (w "x")
+def yy : Label := .localTerm (w "y")
+def zz : Label := .localTerm (w "z")
+def row : DefinitionList.Site :=
+  ⟨0,⟨⟨.equivalent,false,w "x",w "these",.colon⟩,
+    [⟨w "(1)",w "y",.joint⟩,⟨w "(2)",w "z",.stop⟩]⟩⟩
+def allRows : Goal := .series row .conjunctive
+def someRow : Goal := .series row .disjunctive
+def blockRow : Goal := .series row .undivided
+def noRows : DefinitionList.Site := ⟨0,⟨row.row.stem,[]⟩⟩
+def registry : List Goal := [eqn,incl,excl,loopEq,loopEx,loopIn,both,either,swapped,
+   repeatY,inclAll,inclAny,exclAll,exclAny,marker,allRows,someRow,blockRow]
+
+theorem reduced : separate eqn incl = none := by decide
+theorem strictly_weaker : separate incl eqn = some [xx] := by decide
+theorem positive_semantics : entails eqn incl :=
+  USCode.DefinitionComparison.implication.mp reduced
+theorem material_witness : holds [xx] incl ∧ ¬ holds [xx] eqn :=
+  USCode.DefinitionComparison.countermodel strictly_weaker
+theorem arrow : ¬ entails incl eqn :=
+  USCode.DefinitionComparison.rejected strictly_weaker
+theorem opposing : comparePair eqn excl = ⟨some [xx,yy],some [xx]⟩ := by decide
+theorem invertible : comparePair either swapped = ⟨none,none⟩ := by decide
+theorem all_to_either : comparePair both either = ⟨some [yy],some [yy,xx]⟩ := by decide
+theorem alias : comparePair eqn repeatY = ⟨none,none⟩ := by decide
+theorem metadata_preserved : prose eqn ≠ prose marker := by decide
+theorem no_text_collapse : comparePair eqn marker = ⟨none,none⟩ := by decide
+theorem body_order : comparePair inclAll inclAny = ⟨some [yy],none⟩ := by decide
+theorem negative_order : comparePair exclAll exclAny = ⟨some [xx,yy],none⟩ := by decide
+theorem reflexive_dependency : comparePair loopEq loopIn = ⟨none,none⟩ := by decide
+theorem negative_loop : comparePair loopIn loopEx = ⟨some [xx,xx],none⟩ := by decide
+theorem self_refuting_subject : separate loopEx excl = none := by decide
+theorem do_not_conflate : (separate eqn allRows).isSome = true := by decide
+theorem explicit_name : (separate allRows eqn).isSome = true := by decide
+theorem list_split : (separate allRows someRow).isSome = true := by decide
+theorem list_merge : (separate someRow allRows).isSome = true := by decide
+theorem block_independent : (separate allRows blockRow).isSome = true := by decide
+theorem no_substitution : (separate blockRow someRow).isSome = true := by decide
+theorem empty_connectives : separate (.series noRows .disjunctive) (.series noRows .conjunctive)
+    = some [] := by decide
+theorem empty_positive : (separate (.series noRows .conjunctive)
+    (.series noRows .disjunctive)).isSome = true := by decide
+theorem one_way : separate inclAll eqn = some [xx] := by decide
+
+end IPFSLogic.Tests.DefinitionComparison
+
+#print axioms IPFSLogic.Tests.DefinitionComparison.reduced
+#print axioms IPFSLogic.Tests.DefinitionComparison.strictly_weaker
+#print axioms IPFSLogic.Tests.DefinitionComparison.positive_semantics
+#print axioms IPFSLogic.Tests.DefinitionComparison.material_witness
+#print axioms IPFSLogic.Tests.DefinitionComparison.arrow
+#print axioms IPFSLogic.Tests.DefinitionComparison.opposing
+#print axioms IPFSLogic.Tests.DefinitionComparison.invertible
+#print axioms IPFSLogic.Tests.DefinitionComparison.all_to_either
+#print axioms IPFSLogic.Tests.DefinitionComparison.alias
+#print axioms IPFSLogic.Tests.DefinitionComparison.metadata_preserved
+#print axioms IPFSLogic.Tests.DefinitionComparison.no_text_collapse
+#print axioms IPFSLogic.Tests.DefinitionComparison.body_order
+#print axioms IPFSLogic.Tests.DefinitionComparison.negative_order
+#print axioms IPFSLogic.Tests.DefinitionComparison.reflexive_dependency
+#print axioms IPFSLogic.Tests.DefinitionComparison.negative_loop
+#print axioms IPFSLogic.Tests.DefinitionComparison.self_refuting_subject
+#print axioms IPFSLogic.Tests.DefinitionComparison.do_not_conflate
+#print axioms IPFSLogic.Tests.DefinitionComparison.explicit_name
+#print axioms IPFSLogic.Tests.DefinitionComparison.list_split
+#print axioms IPFSLogic.Tests.DefinitionComparison.list_merge
+#print axioms IPFSLogic.Tests.DefinitionComparison.block_independent
+#print axioms IPFSLogic.Tests.DefinitionComparison.no_substitution
+#print axioms IPFSLogic.Tests.DefinitionComparison.empty_connectives
+#print axioms IPFSLogic.Tests.DefinitionComparison.empty_positive
+#print axioms IPFSLogic.Tests.DefinitionComparison.one_way
+
+/- Serialize an explicit finite interpretation in occurrence order, first
+   the subject and then the body leaves on each side. Repeated symbols
+   retain their slots. Use one bit per slot and reject missing or excess
+   bits. This encoding can preserve a witness even when a heading is also
+   a predicate in its own definition. -/
+set_option autoImplicit false
+namespace IPFSLogic.USCode.DefinitionMask
+open DefinitionAssertion (Facts Rule known Valuation obeys)
+open DefinitionBody (Label Shape meaning)
+open DefinitionBasis (memberTest)
+
+def fields (a : Rule) : Facts := a.subject :: a.body.labels
+
+def schema (a b : Rule) : Facts := fields a ++ fields b
+
+def flag (m : Facts) (q : Label) : Bool :=
+  letI := memberTest m q
+  decide (known m q)
+
+def encode (m xs : Facts) := xs.map (flag m)
+
+def prune (m : Facts) : Facts → Facts
+  | [] => []
+  | q :: qs => if flag m q then q :: prune m qs else prune m qs
+
+def read : Facts → List Bool → Option Facts
+  | [],[] => some []
+  | q::qs,true::ds => (read qs ds).map (List.cons q)
+  | _::qs,false::ds => read qs ds
+  | _,_ => none
+
+variable {xs m : Facts} {q : Label}
+
+theorem present : flag m q = true ↔ known m q := by
+  letI := memberTest m q
+  exact ⟨of_decide_eq_true,decide_eq_true⟩
+
+theorem width (m xs : Facts) : (encode m xs).length = xs.length :=
+  List.length_map
+
+theorem roundtrip (m xs : Facts) : read xs (encode m xs) = some (prune m xs) := by
+  induction xs with
+  | nil => rfl
+  | cons x ys ih =>
+    change read (x :: ys) (flag m x :: encode m ys) = some _
+    rw [prune]
+    cases e : flag m x with
+    | false => exact ih
+    | true =>
+      rw [read,ih]
+      rfl
+
+theorem contained :
+    known (prune m xs) q ↔ q ∈ xs ∧ known m q := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro i
+      cases i
+    · intro p
+      cases p.1
+  | cons x ys ih =>
+    rw [prune]
+    split
+    · rename_i e
+      constructor
+      · intro i
+        cases i with
+        | head => exact ⟨.head _,present.mp e⟩
+        | tail _ p =>
+          have t := ih.mp p
+          exact ⟨.tail _ t.1,t.2⟩
+      · rintro ⟨i,u⟩
+        cases i with
+        | head => exact .head _
+        | tail _ p => exact .tail _ (ih.mpr ⟨p,u⟩)
+    · rename_i e
+      constructor
+      · intro i
+        have t := ih.mp i
+        exact ⟨.tail _ t.1,t.2⟩
+      · rintro ⟨i,u⟩
+        cases i with
+        | head => exact False.elim (e (present.mpr u))
+        | tail _ p => exact ih.mpr ⟨p,u⟩
+
+theorem keeps (i : q ∈ xs) : known (prune m xs) q ↔ known m q :=
+  ⟨fun t => (contained.mp t).2,fun h => contained.mpr ⟨i,h⟩⟩
+
+theorem same_flag (i : q ∈ xs) : flag (prune m xs) q = flag m q := by
+  cases e : flag m q with
+  | true => exact present.mpr ((keeps i).mpr (present.mp e))
+  | false =>
+    cases z : flag (prune m xs) q with
+    | false => rfl
+    | true =>
+      have bad := present.mpr ((keeps i).mp (present.mp z))
+      rw [e] at bad
+      cases bad
+
+theorem canonical (m xs : Facts) : encode (prune m xs) xs = encode m xs := by
+  have loop (ys : Facts) (j : ∀ x ∈ ys, x ∈ xs) :
+      encode (prune m xs) ys = encode m ys := by
+    induction ys with
+    | nil => rfl
+    | cons x zs ih =>
+      exact congrArg₂ List.cons (same_flag (j x (.head _)))
+        (ih (fun y k => j y (.tail _ k)))
+  exact loop xs (fun _ i => i)
+
+theorem body {s : Shape} (k : ∀ y ∈ s.labels, y ∈ xs) :
+    meaning (known (prune m xs)) s ↔ meaning (known m) s := by
+  unfold meaning
+  split
+  · exact ⟨fun h y i => (keeps (k y i)).mp (h y i),
+      fun h y i => (keeps (k y i)).mpr (h y i)⟩
+  · exact ⟨fun ⟨y,i,h⟩ => ⟨y,i,(keeps (k y i)).mp h⟩,
+      fun ⟨y,i,h⟩ => ⟨y,i,(keeps (k y i)).mpr h⟩⟩
+
+theorem preserves {r : Rule} (h : ∀ y ∈ fields r, y ∈ xs) :
+    obeys (known (prune m xs)) r ↔ obeys (known m) r := by
+  have t := keeps (m := m) (h r.subject (.head _))
+  have b := body (m := m) (s := r.body) (fun y i => h y (.tail _ i))
+  exact ⟨DefinitionLink.transport t.symm b.symm,DefinitionLink.transport t b⟩
+
+end IPFSLogic.USCode.DefinitionMask
+
+#print axioms IPFSLogic.USCode.DefinitionMask.present
+#print axioms IPFSLogic.USCode.DefinitionMask.width
+#print axioms IPFSLogic.USCode.DefinitionMask.roundtrip
+#print axioms IPFSLogic.USCode.DefinitionMask.contained
+#print axioms IPFSLogic.USCode.DefinitionMask.keeps
+#print axioms IPFSLogic.USCode.DefinitionMask.same_flag
+#print axioms IPFSLogic.USCode.DefinitionMask.canonical
+#print axioms IPFSLogic.USCode.DefinitionMask.body
+#print axioms IPFSLogic.USCode.DefinitionMask.preserves
