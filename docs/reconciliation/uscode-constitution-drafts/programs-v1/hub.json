@@ -1,0 +1,795 @@
+{
+  "anonymous_verification": true,
+  "files": [
+    {
+      "bytes": 4924,
+      "git_blob_sha1": "af8686ea1a14ad977f3da6dfa29d9b87308d0364",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/CHECKS.md",
+      "sha256": "c57373fddd8d38274726801cd23ded5fabf5e528a04ea97e6c1fbe59feb0faf0"
+    },
+    {
+      "bytes": 140381,
+      "git_blob_sha1": "4fbbad87408975d11e5dfd5bbda0f329bedf367b",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/FILES.tsv",
+      "sha256": "982e32ac99a83331764073d6048414e6478a83e78d60af78c4b6aa8c809243df"
+    },
+    {
+      "bytes": 5262,
+      "git_blob_sha1": "7de8726991ecd7910c46fba05a1b0b78a156edfe",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/README.md",
+      "sha256": "9b34801644bb6a58463a4b027a51371545dcb0eac92516dcb9f8815fd1f104b5"
+    },
+    {
+      "bytes": 4683,
+      "git_blob_sha1": "60f8c710a33baeddfad74422bba024d031930817",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/RELEASES.tsv",
+      "sha256": "7d93fd54a06cf0d00e970b33b0bdc8774428679e9ac9eec8faa4cf00f83d9e0e"
+    },
+    {
+      "bytes": 12598,
+      "git_blob_sha1": "761c335ab78d6114a950fbe3542c2ea62535a780",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/SHA256SUMS",
+      "sha256": "145af8e599313689a3a8ce69d05f96d55d16feb0d6d905d8124b3fc7af3eabdd"
+    },
+    {
+      "bytes": 796087,
+      "git_blob_sha1": "a7853ab301b460e275a252daf2d318f9105e952d",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/VARIANTS.tsv",
+      "sha256": "147f74bc90f4903a7458f10b297a4d2aceceed7dcbff2035bf98beed2b4a881a"
+    },
+    {
+      "bytes": 184404,
+      "git_blob_sha1": "2816ba1917186cbb8b68498d28607994a6684470",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/index.json.xz",
+      "sha256": "84e53112617e2e3a65f5f60045c6374f382346165ee2db84d4a19fe735033186"
+    },
+    {
+      "bytes": 20298,
+      "git_blob_sha1": "2a2284881f521b8e09b511e3f4ddd7427f0aefc7",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/programs.py",
+      "sha256": "3bade5279a328eec46c090520f728512117a8df1468d8e8b92f90b8af7c2ec93"
+    },
+    {
+      "bytes": 2138840,
+      "git_blob_sha1": "473fcd7e14b66811045ec9a2e2a83579b65dc40f",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-02e30d9a0006cac582.tar.xz",
+      "sha256": "02e30d9a0006cac582a229cea2d25181414708a897e8cd1e83e8a0316777bde1"
+    },
+    {
+      "bytes": 1429232,
+      "git_blob_sha1": "17032da750684a56faeb4effb38bfc94d3da24c0",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-04a17b6e30725f524c.tar.xz",
+      "sha256": "04a17b6e30725f524c49df3521bb03c5be69eaa7cdc911767b78a7ae45b6568c"
+    },
+    {
+      "bytes": 1627464,
+      "git_blob_sha1": "8e949736a29cc5fdfede9f46823989d60f8a138f",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-05aa0318590d6e9c98.tar.xz",
+      "sha256": "05aa0318590d6e9c98ce6a4e224fd94d5fd1a6a120ab8260f90d1f1cb204af6e"
+    },
+    {
+      "bytes": 1658672,
+      "git_blob_sha1": "2760b02b16199bb34fb6fe1468a14881ad2243ec",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-06049783fdd06d5981.tar.xz",
+      "sha256": "06049783fdd06d59814f07c485e43c463405e2769177095cee633b786702cebf"
+    },
+    {
+      "bytes": 202996,
+      "git_blob_sha1": "e6a8d80c71fad57543fce7353b4e40a6f29ccaf9",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-075609cf8625159425.tar.xz",
+      "sha256": "075609cf8625159425911f3ccd12c8f365213f33ff3e1d444ac3c2cd3488c738"
+    },
+    {
+      "bytes": 1611828,
+      "git_blob_sha1": "c32314b60d0faad79b38785eb445333cfa6bf413",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-086e1691f193c1d1e2.tar.xz",
+      "sha256": "086e1691f193c1d1e2c5f5402538c7df6db2e2b6ca9c5b76709a4c545e4b9671"
+    },
+    {
+      "bytes": 1580256,
+      "git_blob_sha1": "d636631284d0f7da230a9b5f81d8c63b145c86e8",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-092a39e889a7701660.tar.xz",
+      "sha256": "092a39e889a7701660e89e91d1d94e5205404ede76119c2e88783f9534896e95"
+    },
+    {
+      "bytes": 820560,
+      "git_blob_sha1": "b4d0d1a5ae7241815b4b451e99d3eb54862084b5",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-0b3b04a23f383390d9.tar.xz",
+      "sha256": "0b3b04a23f383390d9ac0e5c6247368dfacc96b18f419c9fb585961a721867aa"
+    },
+    {
+      "bytes": 2065468,
+      "git_blob_sha1": "1e8ac56d93310c25243a079bcd537173633b079d",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-0fd6fdaf701482440b.tar.xz",
+      "sha256": "0fd6fdaf701482440bd7d95dec1c62b8e8797dfbee7a9a302b0f8620d628f659"
+    },
+    {
+      "bytes": 1446592,
+      "git_blob_sha1": "ff962208c1d6b94ad1ef458714e9d91c32c64061",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-13798b56ba5389355c.tar.xz",
+      "sha256": "13798b56ba5389355c0b5a74469e54dcfca9b7c3fbca16b4de34ba5af22cc36b"
+    },
+    {
+      "bytes": 801232,
+      "git_blob_sha1": "adb2503ae598136d2eeb38eaef622898f7d9c890",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-143f4fd64210640867.tar.xz",
+      "sha256": "143f4fd64210640867e3d9d43787a0575734e5ade17a20ccaf9cfb4216a17a62"
+    },
+    {
+      "bytes": 1415244,
+      "git_blob_sha1": "8601525c4fca700ea83fca753bfca755700554af",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-15467d86564ea13200.tar.xz",
+      "sha256": "15467d86564ea1320068636d4df77b59c82fdea8d816201775b8c65c3dfcca86"
+    },
+    {
+      "bytes": 627564,
+      "git_blob_sha1": "474835ab407dc12a0fe89d4e30b3f1a73c06a743",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-15b1b9a1c2a6725adf.tar.xz",
+      "sha256": "15b1b9a1c2a6725adf9f6145bbe7f35a18853ad4827c44086bdc9308d3648c8c"
+    },
+    {
+      "bytes": 1598940,
+      "git_blob_sha1": "65c5bc5cb2f8fa024532eab53b066d0e02b6ad2c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-194e6f77deee1c35a3.tar.xz",
+      "sha256": "194e6f77deee1c35a3ba36b1fea14ab0ff3296e7c0becbc48dd942f08b197a14"
+    },
+    {
+      "bytes": 1639580,
+      "git_blob_sha1": "311326b3ba0de58ca745af423f3f04c8a7a41916",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-19b8889baa30cd4edb.tar.xz",
+      "sha256": "19b8889baa30cd4edb44581da0f06a8a37715dc851ea35bf2fd126f4ef4f22ec"
+    },
+    {
+      "bytes": 574776,
+      "git_blob_sha1": "1e0fda22501b887abb2bd3abc395cb80c3963448",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-19c276d69270461a0f.tar.xz",
+      "sha256": "19c276d69270461a0f5d7cdb7f7cc4d9c266afe0d11c62de9d866fc6ca5f262f"
+    },
+    {
+      "bytes": 8718172,
+      "git_blob_sha1": "73b68078129121a5c6434db9f09d4214f0474726",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-1b21780817e3f559cd.tar.xz",
+      "sha256": "1b21780817e3f559cdfd670e6f0d75efa8dc641e6e092b84f5b7c0d868bad2b7"
+    },
+    {
+      "bytes": 1617576,
+      "git_blob_sha1": "a4e617e3a2251da84361b6ae7e7aac60f0602dd8",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-1dac9f56d1c90a92a3.tar.xz",
+      "sha256": "1dac9f56d1c90a92a3c4911e4642e528d78308b65fccf0448bf4c10ee1a65c3e"
+    },
+    {
+      "bytes": 1030232,
+      "git_blob_sha1": "5936facba67644a48330418fa637645e073f3b96",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-1dbc46fa06cdfa970f.tar.xz",
+      "sha256": "1dbc46fa06cdfa970fecb484b8d05fd16f5e310eb75713c666e3f0e2cfdb2c60"
+    },
+    {
+      "bytes": 1339640,
+      "git_blob_sha1": "145e693f5c687384672ab31551bab11288853226",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-1ecc9cfeabca62645f.tar.xz",
+      "sha256": "1ecc9cfeabca62645f32976176e310de2787c23c2c634050597fc84c3d6bca7a"
+    },
+    {
+      "bytes": 615480,
+      "git_blob_sha1": "8118a8840a2624b93173914e1753422fa6fda846",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-2072b356ab5eda8384.tar.xz",
+      "sha256": "2072b356ab5eda838498aa98d5ab9a9cd92ad960142880d567555f732f19ecd6"
+    },
+    {
+      "bytes": 1645660,
+      "git_blob_sha1": "9cee8dc5db41fb89d06202dba506f85cd58afb0d",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-2289b9220cf99efde1.tar.xz",
+      "sha256": "2289b9220cf99efde1ef1a0511aedb41c9a6d59ce6a83fc083c44e07af90bb51"
+    },
+    {
+      "bytes": 80824,
+      "git_blob_sha1": "40339bc9bea695b1b714fa7a2873bd38bfe3a2be",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-24ccb728e7c6046367.tar.xz",
+      "sha256": "24ccb728e7c6046367525625c7bbd26e2fd0bdb9a90fa3d3344f0f50bc856af5"
+    },
+    {
+      "bytes": 446440,
+      "git_blob_sha1": "7144db7444ce821a3b1bb5dffc714229a7b09faf",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-24d5078861f5732230.tar.xz",
+      "sha256": "24d5078861f573223098fa33492e751144c6768168fa72ca93a9107aea28b6e2"
+    },
+    {
+      "bytes": 932248,
+      "git_blob_sha1": "3d6b157669a11a70ef9d8ed4bf90f1e7dac0cbab",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-2576c81c252730f06c.tar.xz",
+      "sha256": "2576c81c252730f06c9ad36892714997968bad69eea09441582dd42008536bce"
+    },
+    {
+      "bytes": 1958032,
+      "git_blob_sha1": "0a6b378ebe4f3848aad3f6ac58a2227dd6464271",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-29b244f458c8d24dab.tar.xz",
+      "sha256": "29b244f458c8d24dab38a0040972c89131543dd689e8e73b7db283844f3949ac"
+    },
+    {
+      "bytes": 2155456,
+      "git_blob_sha1": "5d7c15ae6a208e9ffdf19a87154c4cab7c178945",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-29b32ac76a9ab7fcd4.tar.xz",
+      "sha256": "29b32ac76a9ab7fcd4560de2eb8a2eee938e1e48b8f0657a496b9b53e180eed2"
+    },
+    {
+      "bytes": 649620,
+      "git_blob_sha1": "46a451b38b96e1d22a512a8a6c17cd337378cd09",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-2a5701f56236910683.tar.xz",
+      "sha256": "2a5701f56236910683b5debf3e8477f96a003c369720cece2350ef3561a89d59"
+    },
+    {
+      "bytes": 261180,
+      "git_blob_sha1": "2232362fe230ca995b55b9d8459e2a5dc4b3f5fb",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-304bc397ee3eba37e3.tar.xz",
+      "sha256": "304bc397ee3eba37e35a611d56cabea3c778bbd7093abf8dc84b05bc42c77c29"
+    },
+    {
+      "bytes": 1805108,
+      "git_blob_sha1": "e1b2d5ac77f7c83a84b823e3ab2ceddc9da44302",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-305ea4df88fedfe9b1.tar.xz",
+      "sha256": "305ea4df88fedfe9b1f39026b3aa026816bb244be4313c07a4bd496416641751"
+    },
+    {
+      "bytes": 204584,
+      "git_blob_sha1": "857ed86f083bf2dc29173cd53f718cea56331f57",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-30d341c6fb688119a5.tar.xz",
+      "sha256": "30d341c6fb688119a5639b38c3beb3228fe9449e655fd338825313159d7ae766"
+    },
+    {
+      "bytes": 1562428,
+      "git_blob_sha1": "0ae4df061afe78032971669db601d7478a1f204b",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-36cead7661a042b989.tar.xz",
+      "sha256": "36cead7661a042b98922cb23b597553cb64e8a726a432608d69c5d0b603edc80"
+    },
+    {
+      "bytes": 1153596,
+      "git_blob_sha1": "f643d5a1c428f97183009d206026df7b63b0b56a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-3aa2c53d9e32735636.tar.xz",
+      "sha256": "3aa2c53d9e32735636fe4aab6cba45f9741e2ef6c77999349579e4a7305e63c9"
+    },
+    {
+      "bytes": 163212,
+      "git_blob_sha1": "48f084640060f00ff985e1c46c0a0065cfdd8704",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-404eb45262f5b89c1e.tar.xz",
+      "sha256": "404eb45262f5b89c1e5f8e71e0175448921aec800671fea12f04c776561a7013"
+    },
+    {
+      "bytes": 909340,
+      "git_blob_sha1": "1bd05efaa57989cee68a5fd1048c3d488fbab89a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-42b08dd9af07d6c3fd.tar.xz",
+      "sha256": "42b08dd9af07d6c3fdfe04e0ad7b47c093ea217ace2413ae19b263811673a389"
+    },
+    {
+      "bytes": 1851372,
+      "git_blob_sha1": "d5b4d448ce9cb530a21512c889b3d69cebca36d3",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-436c2c8a8e4988a913.tar.xz",
+      "sha256": "436c2c8a8e4988a9136c89da066198716003fb52782ff43e704c1a69beb3e69b"
+    },
+    {
+      "bytes": 1683608,
+      "git_blob_sha1": "ca0b96f45636be63c97e248a2aae2f70a80fea4b",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-52837b7488056fdac5.tar.xz",
+      "sha256": "52837b7488056fdac50adf3adf7661534a52f3a8cdabe7dfbc1ea11db5ca5499"
+    },
+    {
+      "bytes": 643808,
+      "git_blob_sha1": "944d7b62e58bd93319386881f26a1a8ef99c3338",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-52e50b7aa8599484ba.tar.xz",
+      "sha256": "52e50b7aa8599484ba406ac2835de9a8fe40d2cf44062eebb74629dedb191f8b"
+    },
+    {
+      "bytes": 1596872,
+      "git_blob_sha1": "78db74c230c982ddd5018f7a2ef47090e6a14dd7",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-5433362aa9d4f27529.tar.xz",
+      "sha256": "5433362aa9d4f27529cff66ab0d87648a0e64778bf42b11df27d1a25d5321500"
+    },
+    {
+      "bytes": 1909856,
+      "git_blob_sha1": "c223a69fdd08a271ca562b07a26b12847b24477d",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-546e7b491037b155f5.tar.xz",
+      "sha256": "546e7b491037b155f5c8ebdc72bc32aef23800d815526e4d3a1cf78fc0116b20"
+    },
+    {
+      "bytes": 492936,
+      "git_blob_sha1": "2030b9674ec2d3e5d7c98e108d974ef4aa0d588b",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-54b695e3a89cb9ffe3.tar.xz",
+      "sha256": "54b695e3a89cb9ffe345b08448cf85bf90bce3bea33c0c59a8bebcb763ae0c04"
+    },
+    {
+      "bytes": 655968,
+      "git_blob_sha1": "219aa4e225da18044584d7d5f895e09d3f52c7c4",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-55704ff6fe5c4c70e9.tar.xz",
+      "sha256": "55704ff6fe5c4c70e91b0d630c6d36feca5a3468a84a3826f8c87383615582a7"
+    },
+    {
+      "bytes": 1415080,
+      "git_blob_sha1": "16679d39577cbb7fd00601a92ba0019534b1f5c3",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-57f1f44d2a294648c8.tar.xz",
+      "sha256": "57f1f44d2a294648c8cae6e000c934a4dfd1854c818cb0444b6872239988e65a"
+    },
+    {
+      "bytes": 2152892,
+      "git_blob_sha1": "241fab9bd1278e23f6a4d4db425137969e33bdcd",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-580151e54bae00fec5.tar.xz",
+      "sha256": "580151e54bae00fec5d44b52772100d5a94547c46a2954f6739cc8d7d7d3c247"
+    },
+    {
+      "bytes": 2180628,
+      "git_blob_sha1": "8d3040727e36b60b6342fa1f10c4af2b178dd44c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-5888e2fcb88d01e925.tar.xz",
+      "sha256": "5888e2fcb88d01e925e979cba751ef7852b419b74feb0fa7cbcaca56bbf45eae"
+    },
+    {
+      "bytes": 649436,
+      "git_blob_sha1": "1f03c6f186ac33cd28282e085ecec5764d4b9425",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-58984915720cc9946f.tar.xz",
+      "sha256": "58984915720cc9946fe57be443dce4253e8309bfa6ead6d23cfac7ea3b8e7dd2"
+    },
+    {
+      "bytes": 637684,
+      "git_blob_sha1": "f1361456d31a20a72ff361fa2be47fd69633f1b8",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-58d2ed34edefa4c99d.tar.xz",
+      "sha256": "58d2ed34edefa4c99d15592d9f09f4b0ec49ddd062de2040a72958a405ee4eb2"
+    },
+    {
+      "bytes": 2108312,
+      "git_blob_sha1": "58c8382309a902ccacc95b04855c1988b11e8ae7",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-5ae80efba36a78663a.tar.xz",
+      "sha256": "5ae80efba36a78663a99a5249cf74e822d3aee3941a04caef2fa0654c3f89e8f"
+    },
+    {
+      "bytes": 1645680,
+      "git_blob_sha1": "d34511e5f3b57a8e7b1103469a18167ffbcfb890",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-5c0d7677326b697964.tar.xz",
+      "sha256": "5c0d7677326b6979644c47730c8f91f1bbe01dc460fecf8bc1f5f6f669ec096e"
+    },
+    {
+      "bytes": 643700,
+      "git_blob_sha1": "79878d97a0a439cf6af346ae3c790e0b4d10e01c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-5d20f3356d55b0c461.tar.xz",
+      "sha256": "5d20f3356d55b0c46171633164a4e934d02c00a42886998d3a4a4f3ff2c0f08c"
+    },
+    {
+      "bytes": 2098488,
+      "git_blob_sha1": "e66c70072f667492825ddca140a7deddd42e3ccc",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-5f3adea3673bf71afc.tar.xz",
+      "sha256": "5f3adea3673bf71afc5b3e8a0a8fd000a606cdad4341f7be5a39cbdd82fd9e70"
+    },
+    {
+      "bytes": 2122580,
+      "git_blob_sha1": "f33ee766b63a9ef5497792fe0800fdd3b89fab0f",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-600ece645153c05bc0.tar.xz",
+      "sha256": "600ece645153c05bc09d7f9c1c3d09ae45c66cf12d3fead87fc8c549d6d10d09"
+    },
+    {
+      "bytes": 470016,
+      "git_blob_sha1": "b63ac73e893388e16b5444d38692c0c9e39d543c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-6098ce87f433d1810f.tar.xz",
+      "sha256": "6098ce87f433d1810f547ba50626ed8affdcd09a863db7375254151be376063b"
+    },
+    {
+      "bytes": 11549844,
+      "git_blob_sha1": "741a235cb4a5372940e60dcc0b3ef673a42d9b7a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-60acc68cbcde18c62f.tar.xz",
+      "sha256": "60acc68cbcde18c62f2198207b03d7c928bce2e6ae5a2fd502f2f6f0c5341883"
+    },
+    {
+      "bytes": 1621712,
+      "git_blob_sha1": "7f7b8b81bba5848da57719a3cffb5233afa1dddc",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-6161ac352305b0f268.tar.xz",
+      "sha256": "6161ac352305b0f2686a57fbcbb6c450fa9b468f32ed013b10a0837e9b1c00e3"
+    },
+    {
+      "bytes": 649092,
+      "git_blob_sha1": "377a193df7c3f52e4037034d3892628a3fd90818",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-66b8e2588ea4340cef.tar.xz",
+      "sha256": "66b8e2588ea4340cefa5d615876355791ee614737e9c23b4da885f6ba447db19"
+    },
+    {
+      "bytes": 1345464,
+      "git_blob_sha1": "199d11e464ddcc218213cf2510b4a527739a4666",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-66e1435ed5af903785.tar.xz",
+      "sha256": "66e1435ed5af903785cde4b7693fac660e1b7524b5fe76a15f248913e307ba19"
+    },
+    {
+      "bytes": 680744,
+      "git_blob_sha1": "e9babc8a47b3ef410cffef264e150a31dbb43851",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-68c297ab6685928114.tar.xz",
+      "sha256": "68c297ab66859281143727a3a53c93b2627d926bf0e8525a276d0acb76e29df8"
+    },
+    {
+      "bytes": 1456852,
+      "git_blob_sha1": "3127e2363185b36760d0905e477f12ece3f2b0e6",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-692bc835b08e7cd9d9.tar.xz",
+      "sha256": "692bc835b08e7cd9d935d4b9e897b1d897f453e9ed52fdfda45b564b1101a1a5"
+    },
+    {
+      "bytes": 1426056,
+      "git_blob_sha1": "9940702fc373fcd097f9f78625e0689acc8eab56",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-6961b97a0ab769e95b.tar.xz",
+      "sha256": "6961b97a0ab769e95b0cd0ecb305374887487d6644f31165828b14623ecefa65"
+    },
+    {
+      "bytes": 1599352,
+      "git_blob_sha1": "eb69962ec5feac6aa357a9f669e30e845c5cac69",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-6fce66ec4902ad2178.tar.xz",
+      "sha256": "6fce66ec4902ad2178e6ad5700df1c1ab6e6670ad7cb9375215c9a806e7c89dd"
+    },
+    {
+      "bytes": 2030136,
+      "git_blob_sha1": "c2b5931a23eeecb955759df316bd91015d1e6712",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-704e1c89280468ba9b.tar.xz",
+      "sha256": "704e1c89280468ba9b9324eb82cd77045ab22a9ccb46237b0d82d8b2e56b5fde"
+    },
+    {
+      "bytes": 1878532,
+      "git_blob_sha1": "d8575694280341f7cc3a105a9e302fc5f23126c6",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-70b3f56966ab00375b.tar.xz",
+      "sha256": "70b3f56966ab00375b92dee7c3fde6794caab824434c2bd8e683b9655a3fb9c6"
+    },
+    {
+      "bytes": 1368196,
+      "git_blob_sha1": "f9d53f41d2cfc78afd552d6fa5873b2049021b24",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-7441ef97bc08045c37.tar.xz",
+      "sha256": "7441ef97bc08045c3747a9bba47ee5eaf78859c72e2835f2e087c01b84eeb7bb"
+    },
+    {
+      "bytes": 1729712,
+      "git_blob_sha1": "4a4efab28040a798a01e287fad1f44f7271375ea",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-7639fe46c53b1a8e64.tar.xz",
+      "sha256": "7639fe46c53b1a8e642f41805b6082804e76278145de921c8b6734e8de13cef8"
+    },
+    {
+      "bytes": 1731328,
+      "git_blob_sha1": "1cebb7c9c3d2e5accbd9eeb67998ea85e552701e",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-7a1783244d382f53a8.tar.xz",
+      "sha256": "7a1783244d382f53a8083f7028999d8b31666d3963565312b436fc94a964aac5"
+    },
+    {
+      "bytes": 1480140,
+      "git_blob_sha1": "7f3b3d8dffcc54803b41fb0c7ff58c2b091e265c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-7b604edba938f3c97c.tar.xz",
+      "sha256": "7b604edba938f3c97c9b286e56208e4ce79755dc5495a714117dd44a4a86f89b"
+    },
+    {
+      "bytes": 637372,
+      "git_blob_sha1": "159a52cefc58d8e381c71f6d824a2737d538a109",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-7c710157e1e660b6a6.tar.xz",
+      "sha256": "7c710157e1e660b6a604e237cef7574d182a5a4fd7d88e9583d8d00faa368883"
+    },
+    {
+      "bytes": 1642048,
+      "git_blob_sha1": "1b58fd7384fb8fd871f62f32b025fdd885fc57f4",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-873ef24fd4562c49a4.tar.xz",
+      "sha256": "873ef24fd4562c49a4cc314285f6434a863a1f66420573b1e32a8ce071da1952"
+    },
+    {
+      "bytes": 344204,
+      "git_blob_sha1": "c912a91d6b07df6ea303a22b32ea175ab605cc4a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-8ab1581c9e7d461e43.tar.xz",
+      "sha256": "8ab1581c9e7d461e430b740fc3dac1c33048d93f627cb9c7cafc9b5c3780c885"
+    },
+    {
+      "bytes": 1878228,
+      "git_blob_sha1": "cb8b13ff43899e282b4040b7af90aad7d26c7d67",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-908f9df5ed7b0408d0.tar.xz",
+      "sha256": "908f9df5ed7b0408d04b9ae97a6993b630d49bbd58fe647da9831b135d912cf3"
+    },
+    {
+      "bytes": 650880,
+      "git_blob_sha1": "9f22ed2429efb41cb09fbe652fe5111ccdf70f5c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-90ec4a358fcf8361e7.tar.xz",
+      "sha256": "90ec4a358fcf8361e79b37d626d0c885366821254ad36549a75badc2020c2494"
+    },
+    {
+      "bytes": 145736,
+      "git_blob_sha1": "85e2692a0ed9a07a5e76ad8251d884124833bfd4",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-9465a0e6969a8a5bc3.tar.xz",
+      "sha256": "9465a0e6969a8a5bc3cbcc1d91542fdb235e892ae6ff04ecf997a4ebb98bce03"
+    },
+    {
+      "bytes": 637616,
+      "git_blob_sha1": "789e7d1825a6814949f848a56d294193ba452d9b",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-9622f51e725b322112.tar.xz",
+      "sha256": "9622f51e725b322112f1ade5b121714ad7cef04b398a65a421bbadc623a7884c"
+    },
+    {
+      "bytes": 1837912,
+      "git_blob_sha1": "febd6de2eda1379da9f31de429ef92ae0e964aaf",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-96d509147383a9ebae.tar.xz",
+      "sha256": "96d509147383a9ebaef70b9a3fb793b457fdce6dadbea9930945ab636eb7cc85"
+    },
+    {
+      "bytes": 2271132,
+      "git_blob_sha1": "01e3893cdd29fa03ed81a522c1b991dd4ce55f33",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-9ea1c087d2d64dc0cc.tar.xz",
+      "sha256": "9ea1c087d2d64dc0cc92409ff386ae3bebd850ddc9d4316431f57fb2dd456684"
+    },
+    {
+      "bytes": 1423592,
+      "git_blob_sha1": "b1d389772eb3223066f59c4dae1d905c92137a3b",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-a568fd712a0e9ee980.tar.xz",
+      "sha256": "a568fd712a0e9ee9805533aa3fedc8592c0a00b395ad6574fb293939aa2ef034"
+    },
+    {
+      "bytes": 1761200,
+      "git_blob_sha1": "3d85265c78742dc1a1d8d49945f7f4afd36b5d8e",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-a5697d353a238a4e9a.tar.xz",
+      "sha256": "a5697d353a238a4e9a2276ff389c140cb73785756a7a9089c0c5b5ba6b5acff8"
+    },
+    {
+      "bytes": 1465340,
+      "git_blob_sha1": "83fcbc98cce673e0c58db6d0df890afa467e8cb3",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-a78d48c0c828e20e68.tar.xz",
+      "sha256": "a78d48c0c828e20e68c85d5fbd384e141b86e10f6242aafd8bb4f2f1de0cd7d1"
+    },
+    {
+      "bytes": 80692,
+      "git_blob_sha1": "3981ed823245fa3cdb1a08ca623b2fc04659971c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-a9008a8ad53c2e82f5.tar.xz",
+      "sha256": "a9008a8ad53c2e82f5570c66674d8daa6a73b95559142b649522a981d4bc5a3b"
+    },
+    {
+      "bytes": 639164,
+      "git_blob_sha1": "ca015a9bbf692a031ca46b5908018b3e41381117",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ad556cc80f59ed3514.tar.xz",
+      "sha256": "ad556cc80f59ed35141ec8bf6c2a1113000b0aa4750b9295f54f591d7c6090e3"
+    },
+    {
+      "bytes": 1848196,
+      "git_blob_sha1": "c775fbce3d9116996e8bfa9a1cbf2ee1f045a188",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ad970d91d666a1b04d.tar.xz",
+      "sha256": "ad970d91d666a1b04d32b8959eaf0dc2d0bcc2cee19683ec85e3ec058ebc3175"
+    },
+    {
+      "bytes": 1370208,
+      "git_blob_sha1": "1f75e6ea5ec99a4f570599c30e3621147be8b441",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ae1064204324a03398.tar.xz",
+      "sha256": "ae1064204324a033984e58c689a67c2189e7b88abf9e7f5e73d949160f84578b"
+    },
+    {
+      "bytes": 1641684,
+      "git_blob_sha1": "16540e3e5466e3d8293094441c8feb1d9dd4b22c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-af52e773b7c1b3b0eb.tar.xz",
+      "sha256": "af52e773b7c1b3b0eb4ab6bc1faae47204589ac5be21f3d3af81490c8de1e956"
+    },
+    {
+      "bytes": 2138084,
+      "git_blob_sha1": "813e733a6e9d64d7797048b3c597ea0e4af92ff1",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-b599d446d69dfdd270.tar.xz",
+      "sha256": "b599d446d69dfdd2701ac667a2bdb72f3d956c63ed10cdc8c57fcc2dc606af9a"
+    },
+    {
+      "bytes": 2115528,
+      "git_blob_sha1": "aeffaf86e89f9fcd7673357f31e84762695585c8",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-b715dc6f58be17a750.tar.xz",
+      "sha256": "b715dc6f58be17a7502f7cc97683f2b5e19dacd7e2327fdb327b4f3c46a66113"
+    },
+    {
+      "bytes": 204624,
+      "git_blob_sha1": "6d5c9d1f5017d0f2bf5e1a29acec78e551f75d4d",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-b85bcf9692fb8781fe.tar.xz",
+      "sha256": "b85bcf9692fb8781fe93f031381a9dbd5aa6b5139d0cabb216ad060d3ae2c1bc"
+    },
+    {
+      "bytes": 1808512,
+      "git_blob_sha1": "fd7664adf82380cde7e3b51a78b62eb5b792f2c5",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ba59184842f6e247e2.tar.xz",
+      "sha256": "ba59184842f6e247e207dca2afefd3e119f67b9e22d6155ef8e2db037ae0a836"
+    },
+    {
+      "bytes": 1437316,
+      "git_blob_sha1": "3d573f3b939ff9e7b343c91315226dc6251dcd2a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-bdc4b0b9612a28e40d.tar.xz",
+      "sha256": "bdc4b0b9612a28e40df8c32360cfdf4ed03e6a42a3270b22679e2d3aa5770c9e"
+    },
+    {
+      "bytes": 1383892,
+      "git_blob_sha1": "43b01ed33813968315709896955362101824b9da",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-bf64c75bdde1c59cb4.tar.xz",
+      "sha256": "bf64c75bdde1c59cb48ed3571bb832319cea6e4b4d3624b25b4d7b928bc5ebd7"
+    },
+    {
+      "bytes": 1865240,
+      "git_blob_sha1": "f6c4006a1cf8b01d04d08b2247bbb6a431bb5105",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-c343927c3015d2f047.tar.xz",
+      "sha256": "c343927c3015d2f0471f654d2590715410d39626e1cd9a7ae7c0723ba87ff8ad"
+    },
+    {
+      "bytes": 643056,
+      "git_blob_sha1": "81f8c4a3a12f0881ca2542797791b9be46139aa0",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-c45c02bb3ee717d9b6.tar.xz",
+      "sha256": "c45c02bb3ee717d9b6e305e53a4e4ec0c5c59e5affac9618ab19a8397e534772"
+    },
+    {
+      "bytes": 1789332,
+      "git_blob_sha1": "592d4034081f5fd689975106e29a70ced12a838f",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-c4ee70b43c7da13390.tar.xz",
+      "sha256": "c4ee70b43c7da13390cbb40cd3932c19bcb2572b1b10ab24493fbc16ccf69083"
+    },
+    {
+      "bytes": 315016,
+      "git_blob_sha1": "bbe2a428dc776ff1df806c9c389e096ab31d5ccf",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-c4f2a72c38cbe5e77c.tar.xz",
+      "sha256": "c4f2a72c38cbe5e77cf72704db3cfb0d806aab1ea2d1d8e85dd49c64692ba26b"
+    },
+    {
+      "bytes": 621944,
+      "git_blob_sha1": "4e0dd16f9cda23b5c63faaec818a05d63bc2d648",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-c4fdec970a9c783703.tar.xz",
+      "sha256": "c4fdec970a9c783703697467bedd71616f793feea917fa49287d60f6a9b58821"
+    },
+    {
+      "bytes": 1632500,
+      "git_blob_sha1": "6e951757f15ba6ce68f282ab7928c43e814b3b02",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-c8ee3f4cd6a9fac9e5.tar.xz",
+      "sha256": "c8ee3f4cd6a9fac9e5aca9a5f58b72765bc6c350b375293cef8804b81b586ec3"
+    },
+    {
+      "bytes": 264444,
+      "git_blob_sha1": "7a25f87ee3279636c7bec29d30b980a699604bab",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-c9dfbcac75a34111c8.tar.xz",
+      "sha256": "c9dfbcac75a34111c82f0e83f56c9098920e70daae7bc8c402fbd0a4e674beda"
+    },
+    {
+      "bytes": 1937488,
+      "git_blob_sha1": "7a978672dc9f29eb87475a55138a208951bb4add",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ce190d545c4518992d.tar.xz",
+      "sha256": "ce190d545c4518992dce908102845baf639ce0bc847a66273020b59b86b63f79"
+    },
+    {
+      "bytes": 1232548,
+      "git_blob_sha1": "90050395dfd492c9aa56f36d56c46737f61a99fa",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-d0052014392ae0a427.tar.xz",
+      "sha256": "d0052014392ae0a4276e638091acbb6eaa310b78831af45da9324dc1ff260938"
+    },
+    {
+      "bytes": 1881884,
+      "git_blob_sha1": "3c00b0ac3f0c418680dd3b92011865791fe82c74",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-d00c99852aec85b11f.tar.xz",
+      "sha256": "d00c99852aec85b11fdd47beb9108d88f2977004c0ddecceccd27f140948ab81"
+    },
+    {
+      "bytes": 1880416,
+      "git_blob_sha1": "6f9b5d544d101a922cddbe51a4f95cdb455a4cf0",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-d0acc40258485c5a3a.tar.xz",
+      "sha256": "d0acc40258485c5a3a056d74073b75e9ece3fa6796360431538bf4345e0ba79a"
+    },
+    {
+      "bytes": 1044052,
+      "git_blob_sha1": "53bee37f5594c984265d65b9761d59e1397a7e0a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-d170dc205a00555551.tar.xz",
+      "sha256": "d170dc205a00555551972f31a20b6b67b3c1b8170512d9613e66431bf585398e"
+    },
+    {
+      "bytes": 1334676,
+      "git_blob_sha1": "91624452008f62414f38f6ae541c46725f80e6e2",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-d224e38405a4ade5b0.tar.xz",
+      "sha256": "d224e38405a4ade5b05842e04f1f785feb708dd1946fc0f14673d3042351b495"
+    },
+    {
+      "bytes": 2224036,
+      "git_blob_sha1": "747a4b0e359b2b1b24ab7cc6361ed42721d5ae9a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-d64ff94174664891d3.tar.xz",
+      "sha256": "d64ff94174664891d3dfe5083a62f981d064292e2ce9da04620f67e99641eba9"
+    },
+    {
+      "bytes": 78384,
+      "git_blob_sha1": "bf05d864cd760711581f39526087ca360b659b06",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-d8396dbc9b42ea5e66.tar.xz",
+      "sha256": "d8396dbc9b42ea5e6692690ddc5ac83eba9af345ed9f7c3800a618a95eb65d43"
+    },
+    {
+      "bytes": 1184280,
+      "git_blob_sha1": "583346d90b85eb095beda747dbd05de0ceadb306",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-dbc7dad7dd4465b1bf.tar.xz",
+      "sha256": "dbc7dad7dd4465b1bfcb220be04551e05aef7fb9543d60406e28d2200e9e35e5"
+    },
+    {
+      "bytes": 575944,
+      "git_blob_sha1": "e6d39acabbaef9286ba673d6a87e2915ca20a381",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-dc931a71cda1b7dfa5.tar.xz",
+      "sha256": "dc931a71cda1b7dfa5883b0c5cd618175a0efc953c4f1990ac22c2f423e55298"
+    },
+    {
+      "bytes": 649292,
+      "git_blob_sha1": "89c6d45d3711a78f170e4553afb214a62bcd4c62",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ddcf1b6f22e4368b5a.tar.xz",
+      "sha256": "ddcf1b6f22e4368b5a9321315affc37f99f3a009c148859bddf4e1f82d3e8c19"
+    },
+    {
+      "bytes": 1650508,
+      "git_blob_sha1": "a139827a6ad35c4142a4f52389e4aa2deadd3c41",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e07eb5f05de4058cb1.tar.xz",
+      "sha256": "e07eb5f05de4058cb14964abc4043cb3ab1075e98fae91f159abb71edf1dd8ef"
+    },
+    {
+      "bytes": 864800,
+      "git_blob_sha1": "673307522794ddb3882d45268fcc64ab02ae821d",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e30741bf3d180ecf3e.tar.xz",
+      "sha256": "e30741bf3d180ecf3e536431f0662c3c5fb2ee481499da1504780c62dc4d7cbf"
+    },
+    {
+      "bytes": 1327932,
+      "git_blob_sha1": "b67a33d7565529eb7de48e12f97292723ad30de9",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e48f5fe6d4f53d9016.tar.xz",
+      "sha256": "e48f5fe6d4f53d9016c59a144a217e20710dd3839470dbc9bb89aa3db3a3c68b"
+    },
+    {
+      "bytes": 496528,
+      "git_blob_sha1": "095d5bf6ea3348209af6c9aea95bdc6ab7a181fd",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e5aa86f82aa70694aa.tar.xz",
+      "sha256": "e5aa86f82aa70694aa3ec03598245c633de5134e6f657c25257a8361e369279c"
+    },
+    {
+      "bytes": 1587800,
+      "git_blob_sha1": "145c4f8c3943ff89ab80ca0740bd4df5e5e985f2",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e6ac2900abce2cd6e7.tar.xz",
+      "sha256": "e6ac2900abce2cd6e76eeedf15479233e1ceae723b180b4111c6ff999f605ba1"
+    },
+    {
+      "bytes": 644888,
+      "git_blob_sha1": "9ad0fc8ab2cd58c6d567d236b116e034a32f91df",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e77d57584212fe99f0.tar.xz",
+      "sha256": "e77d57584212fe99f040035cf6e0988383ecc9e6426465e3dc9c59b3aeebd09a"
+    },
+    {
+      "bytes": 1698128,
+      "git_blob_sha1": "a360222925dca74cdef8846faea27d29c2c397cf",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e786e589a02f14a79a.tar.xz",
+      "sha256": "e786e589a02f14a79a5ffab90531a6a04475b9f80ac20bc4b214bddabb757acc"
+    },
+    {
+      "bytes": 1072204,
+      "git_blob_sha1": "3ff622cd48cfe38eac5a8398ae4752445439c18c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e8a49abcc919599d1b.tar.xz",
+      "sha256": "e8a49abcc919599d1b5dc853383d39705f55f3b7bb0a211e68b90ea8264bb975"
+    },
+    {
+      "bytes": 1384800,
+      "git_blob_sha1": "1632af58879505e4acd735a8dbdb81d459d02640",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-e9866e35642f64ddce.tar.xz",
+      "sha256": "e9866e35642f64ddce9496bc784acf4df4e8a1c6876c3238e4cb2fe9f3be614a"
+    },
+    {
+      "bytes": 2182856,
+      "git_blob_sha1": "e9bb9ab0306ab2a0627ddabc08697d90b729de5c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ea5c6da9054193b6f6.tar.xz",
+      "sha256": "ea5c6da9054193b6f6194ee07bf74c8723c5c1e186c23aabcc2a1281694bd8cb"
+    },
+    {
+      "bytes": 210392,
+      "git_blob_sha1": "6d9cc9db5850f9e350d3d28680dae65fff14e1e5",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-ef84b71fcfd13a8459.tar.xz",
+      "sha256": "ef84b71fcfd13a84597f5a6850afe4e0b17849ef2bb2ff187dea941345d0d880"
+    },
+    {
+      "bytes": 1058680,
+      "git_blob_sha1": "d9b2d18e94ee9ee48420c1e9714d7b215e9a51fb",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-f58c35f5f05ece606d.tar.xz",
+      "sha256": "f58c35f5f05ece606da1a53327901fd9bbbf7fd030564dd980c96739607612b1"
+    },
+    {
+      "bytes": 426208,
+      "git_blob_sha1": "8b4e050884772f05c2f2cac0127f9f9e35387c1a",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-f66f0b5047c2f8bcc2.tar.xz",
+      "sha256": "f66f0b5047c2f8bcc21227c05b11b911c97160edc30b7607208f2f1e9d07b7bc"
+    },
+    {
+      "bytes": 1317388,
+      "git_blob_sha1": "8227af6af0dbe343b0663a4d1600e4538e07b485",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-f9cef3d0b999f54ccf.tar.xz",
+      "sha256": "f9cef3d0b999f54ccff2ab6bace2d055496d4c5917daaf6ed175e9b87e6925de"
+    },
+    {
+      "bytes": 1394548,
+      "git_blob_sha1": "015468495517df02cd608a3dbcb7de148ba3eb6c",
+      "path": "experiments/20261226-uscode-constitution-draft-programs-v1/terms-fb3c1e70c96e30b5ea.tar.xz",
+      "sha256": "fb3c1e70c96e30b5ead9f89f24872585cc742d4d533f3d510927f1793404f557"
+    }
+  ],
+  "manifest_sha256": "a22412dbe3a622fd3a3a15070ac6a76691801767a6da496786288e20a5d757e0",
+  "repo_id": "Publicus/autoformalization-artifacts",
+  "repo_type": "dataset",
+  "revision": "29a98e72af7c904dfc8c3ed72c6e0867b4a894e6"
+}
