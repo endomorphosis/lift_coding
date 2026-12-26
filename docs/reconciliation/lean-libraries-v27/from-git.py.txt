@@ -1,0 +1,79 @@
+"""Read verified Lean sources from this Git archive and a local Datasets tree."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import sys
+
+ROOT = Path(__file__).absolute().parent
+READER = ROOT / "drafts" / "verify.py.txt"
+CODE = "2ff5e0dca9c281ab04f10514115fb7fe6e632d9933e2ab3d2474c700e4e0f211"
+INDEX = "cc324b5ede21d84c551b300f1f21de3d6963b72f9c27fb81819d5a22e4df3e68"
+DATASET = "59b2915e353cd6036dce787101276181e4cbf9b2"
+
+
+def checked_reader():
+    if READER.resolve(strict=True) != READER:
+        raise ValueError("reader path")
+    with os.fdopen(os.open(READER, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as f:
+        s = os.fstat(f.fileno())
+        if not stat.S_ISREG(s.st_mode) or s.st_nlink != 1 or not 0 < s.st_size <= 2**20:
+            raise ValueError("reader type or size")
+        body = f.read(s.st_size + 1)
+    if len(body) != s.st_size or hashlib.sha256(body).hexdigest() != CODE:
+        raise ValueError("reader digest")
+    verified = {"__file__": str(READER), "__name__": "verified_ipfslogic_sources"}
+    exec(compile(body, str(READER), "exec"), verified)
+    return verified
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("datasets", type=Path, help="local Datasets tree at " + DATASET)
+    s = p.add_mutually_exclusive_group()
+    s.add_argument("--all-drafts", action="store_true")
+    s.add_argument("--edition", help="release name from drafts/libraries.json")
+    p.add_argument("--restore", type=Path, help="unused path under an existing private directory")
+    a = p.parse_args()
+    if (a.all_drafts or a.edition is not None) != (a.restore is not None):
+        p.error("choose both a scope and --restore, or neither")
+    src = a.datasets.absolute()
+    r = checked_reader()
+    need = r["need"]
+    docs = r["disk"](READER.parent, INDEX, True)
+    aliases, lib, editions, extra = r["audit"](docs)
+    sources = r["sources"](READER.parent, lib, True, None)
+    need(len(sources) == 165 and not (set(extra) & set(sources)), "archive count")
+    for h, row in lib["sources"].items():
+        where = row["git"]
+        if where["repo"] == "lift_coding":
+            continue
+        need(where["repo"] == "ipfs_datasets_py" and where["commit"] == DATASET
+             and where["encoding"] == "plain", "source identity")
+        body = r["read"](src, where["path"])
+        r["same"](r["identity"](row), r["body_id"](body), "Datasets content " + where["path"])
+        sources[h] = body
+    need(len(sources) == 673 and len(extra) == 40 and not (set(extra) & set(sources)), "catalogue")
+    picked = {}
+    if a.edition is not None:
+        need(a.edition in lib["releases"], "unknown edition")
+        picked = {n: h for (e, n), h in editions.items() if e == a.edition}
+        need(len(picked) == lib["releases"][a.edition]["files"], "edition path count")
+    elif a.all_drafts:
+        picked = dict(aliases)
+        need(len(picked) == 1577, "draft count")
+    written = 0
+    if picked:
+        available = sources | extra
+        written = r["restore_verified_bytes"]({n: available[h] for n, h in picked.items()},
+                                             a.restore, [ROOT, src])
+        need(written == len(picked), "restored count")
+    print(json.dumps(dict(library_bodies=len(sources), draft_bodies_added=len(extra),
+                          edition_paths=len(editions), draft_paths=len(aliases), restored=written,
+                          legal_acceptance=False, lean_executed=False), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

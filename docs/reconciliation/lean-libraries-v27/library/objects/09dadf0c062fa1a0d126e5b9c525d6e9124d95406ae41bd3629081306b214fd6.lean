@@ -1,0 +1,3496 @@
+import IPFSLogic.ReviewTrace
+import IPFSLogic.USCode.SupportGate
+import IPFSLogic.USCode.PassageBank
+import IPFSLogic.USCode.StatuteIndex
+import IPFSLogic.USCode.ProofRouter
+import IPFSLogic.USCode.RouteFeatures
+import IPFSLogic.USCode.SectionLabel
+import IPFSLogic.USCode.ItemList
+import IPFSLogic.USCode.ItemScope
+import IPFSLogic.USCode.Wording
+import IPFSLogic.USCode.WordingPolicy
+import IPFSLogic.USCode.LexicalWeights
+import IPFSLogic.Constitution.ClauseDecoder
+import IPFSLogic.Constitution.ClausePolicy
+import IPFSLogic.Constitution.Presentment
+import IPFSLogic.Constitution.Inability
+import IPFSLogic.USCode.SeparatorWeights
+import IPFSLogic.USCode.Coordination
+import IPFSLogic.USCode.CoordinationMeaning
+import IPFSLogic.USCode.RuleWitness
+import IPFSLogic.USCode.Reference
+import IPFSLogic.USCode.ReferencePaths
+import IPFSLogic.Provision
+import IPFSLogic.Conditions
+import IPFSLogic.Constitution.Clauses
+import IPFSLogic.Constitution.Matched
+import IPFSLogic.ProvisionTape
+import IPFSLogic.USCode.Separator
+import IPFSLogic.USCode.ModalChain
+import IPFSLogic.Constitution.Outline
+import IPFSLogic.Constitution.Concordance
+import IPFSLogic.Constitution.Ratification
+import IPFSLogic.Constitution.Repeal
+import IPFSLogic.USCode.Bilateral
+import IPFSLogic.Collective
+import IPFSLogic.USCode.Credit
+import IPFSLogic.USCode.Intervention
+import IPFSLogic.USCode.Pointer
+import IPFSLogic.TemporalNorm
+import IPFSLogic.Motivation
+import IPFSLogic.TemporalRules
+import IPFSLogic.ModalRules
+import IPFSLogic.Fairness
+import IPFSLogic.USCode.FairWorkflow
+import IPFSLogic.FrameProgram
+import IPFSLogic.Strata
+import IPFSLogic.DefaultQuery
+import IPFSLogic
+
+section VerifyReviewTrace
+
+/- A synthetic corpus with two readings of one interval and the same
+   wording locator in a new edition. A positive check is hypothetical. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.ReviewTrace
+open ReadingIndex IPFSLogic.ReviewTrace
+
+abbrev Row := Cell (Nat × Nat) Nat
+def a : Row := ⟨(1,8),5⟩
+def b : Row := ⟨(1,8),6⟩
+def c : Row := ⟨(2,8),5⟩
+def book := [a,b,c]
+
+theorem first : select book [a] a = true := by decide
+theorem last : select book [c] c = true := by decide
+theorem none_checked : select book [] a = false := by decide
+theorem orphan : select [] [a] a = false := by decide
+theorem value_changed : select book [a] b = false := by decide
+theorem edition_changed : select book [a] c = false := by decide
+theorem decoy : select book [c,b] a = false := by decide
+theorem supported : Selected book [b,c,a] b := witness.mp (by decide)
+theorem no_transfer : ¬Selected book [c] a := cannot_substitute (by decide) book
+theorem projected : FrameProgram.proved (frames book) (slot b) :=
+  frame_iff.mpr (.tail a (.head _))
+theorem compiled :
+    Datalog.Derives (frames book) (FrameProgram.program [] (frames book)) (slot b) :=
+  (compiled_iff []).mpr projected
+theorem no_inheritance : ¬FrameProgram.proved (frames [a,c]) (slot b) :=
+  fun h =>
+    let success := witness.mpr (selected_iff.mpr
+      (show b ∈ [a,c] ∧ b ∈ [b] from ⟨frame_iff.mp h,.head _⟩))
+    (show select [a,c] [b] b ≠ true by decide) success
+theorem not_reviewed : ¬Selected book [] a :=
+  fun h => nomatch (selected_iff.mp h).2
+
+abbrev Snapshot := State (Nat × Nat) Nat
+def cold : Snapshot := ⟨[],[]⟩
+def seen : Snapshot := ⟨[a],[]⟩
+def live : Snapshot := ⟨[a],[a]⟩
+def stale : Snapshot := ⟨[],[a]⟩
+
+theorem receive : Step book cold seen := Step.receive cold a
+theorem admit : Step book seen live := Step.use seen a (witness.mp first)
+theorem withdraw : Step book live cold :=
+  Step.restrict live cold (fun _ e => nomatch e) (fun _ e => nomatch e) (fun _ e => nomatch e)
+theorem legal_stutter : TLA.square (system book).step (system book).view live live :=
+  .inr rfl
+theorem safe_live : Safe book live :=
+  (IPFSLogic.ReviewTrace.invariant book).step seen live
+    ((IPFSLogic.ReviewTrace.invariant book).step cold seen ((IPFSLogic.ReviewTrace.invariant book).base cold ⟨rfl,rfl⟩) receive) admit
+theorem refuse_stale : ¬TLA.square (system book).step (system book).view live stale := by
+  intro h
+  have safe := TLA.preserve (IPFSLogic.ReviewTrace.invariant book) safe_live h
+  exact not_reviewed (safe a (.head _))
+
+end IPFSLogic.Tests.ReviewTrace
+
+#print axioms IPFSLogic.Tests.ReviewTrace.first
+#print axioms IPFSLogic.Tests.ReviewTrace.last
+#print axioms IPFSLogic.Tests.ReviewTrace.none_checked
+#print axioms IPFSLogic.Tests.ReviewTrace.orphan
+#print axioms IPFSLogic.Tests.ReviewTrace.value_changed
+#print axioms IPFSLogic.Tests.ReviewTrace.edition_changed
+#print axioms IPFSLogic.Tests.ReviewTrace.decoy
+#print axioms IPFSLogic.Tests.ReviewTrace.supported
+#print axioms IPFSLogic.Tests.ReviewTrace.no_transfer
+#print axioms IPFSLogic.Tests.ReviewTrace.projected
+#print axioms IPFSLogic.Tests.ReviewTrace.compiled
+#print axioms IPFSLogic.Tests.ReviewTrace.no_inheritance
+#print axioms IPFSLogic.Tests.ReviewTrace.not_reviewed
+#print axioms IPFSLogic.Tests.ReviewTrace.receive
+#print axioms IPFSLogic.Tests.ReviewTrace.admit
+#print axioms IPFSLogic.Tests.ReviewTrace.withdraw
+#print axioms IPFSLogic.Tests.ReviewTrace.legal_stutter
+#print axioms IPFSLogic.Tests.ReviewTrace.safe_live
+#print axioms IPFSLogic.Tests.ReviewTrace.refuse_stale
+end VerifyReviewTrace
+
+section VerifySupportGate
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.SupportGate
+open IPFSLogic.USCode.SupportGate
+
+theorem hits_mid : activated [false,true] [[false],[false,true],[true]] = true := by decide
+theorem prefix_only : activated [false] [[false,true],[true]] = false := by decide
+theorem added_tail : activated [false,true,false] [[false,true],[true]] = false := by decide
+theorem duplicate : activated [false,true] [[false,true],[false,true]] = true := by decide
+theorem empty_bank : activated [] [] = false := rfl
+theorem mixed_forward :
+    paired [[false]] [[true]] (some [false]) (some [false]) (1,2) (3,4) = (1,4) := by decide
+theorem mixed_inverse :
+    paired [[false]] [[true]] (some [true]) (some [true]) (1,2) (3,4) = (3,2) := by decide
+theorem no_code :
+    paired [[]] [[]] none none (1,2) (3,4) = (3,4) := rfl
+theorem different_content :
+    paired [[false]] [[true]] (some [true]) (some [false]) (1,2) (3,4) = (3,4) := by decide
+theorem collision :
+    4 ∉ ([5] : List Nat) ∧ activated [true] ([5].map (fun _ : Nat => [true])) = true :=
+  alias_risk (encode := fun _ : Nat => [true]) (x := 4) (y := 5) (by decide) rfl
+
+end IPFSLogic.Tests.SupportGate
+
+#print axioms IPFSLogic.Tests.SupportGate.hits_mid
+#print axioms IPFSLogic.Tests.SupportGate.prefix_only
+#print axioms IPFSLogic.Tests.SupportGate.added_tail
+#print axioms IPFSLogic.Tests.SupportGate.duplicate
+#print axioms IPFSLogic.Tests.SupportGate.empty_bank
+#print axioms IPFSLogic.Tests.SupportGate.mixed_forward
+#print axioms IPFSLogic.Tests.SupportGate.mixed_inverse
+#print axioms IPFSLogic.Tests.SupportGate.no_code
+#print axioms IPFSLogic.Tests.SupportGate.different_content
+#print axioms IPFSLogic.Tests.SupportGate.collision
+end VerifySupportGate
+
+section VerifyPassageBank
+
+/- Synthetic text. All examples check proposals or byte reconstruction only. -/
+set_option autoImplicit false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 4000000
+namespace IPFSLogic.Tests.PassageBank
+open USCode.Surface USCode.Passage USCode.PassageBank
+
+def splitExample := "\tRègle  one.\r\nA?\u00a0B!  tail \t"
+def text1 := w "“part” means disk and sleeve."
+def labels (t : Text) := (classify t).all.map (fun x => x.kind.tag)
+
+theorem whitespace :
+    USCode.PassageBank.split splitExample =
+      [⟨w "\t",w "Règle  one."⟩,⟨w "\r\n",w "A?"⟩,⟨w "\u00a0",w "B!"⟩,
+       ⟨w "  ",w "tail"⟩,⟨w " \t",[]⟩] := by decide
+
+theorem no_synthetic_text :
+    USCode.PassageBank.split "\r\n\u3000" = [⟨w "\r\n\u3000",[]⟩] := by decide
+
+theorem no_break :
+    USCode.PassageBank.split "7.11?A !B." = [⟨[],w "7.11?A !B."⟩] := by decide
+
+theorem all_definitions :
+    labels text1 = ["definition","compoundDefinition"] := by decide
+
+theorem ambiguous_recovery : USCode.PassageBank.read (classify text1) = some text1 :=
+  read_iff.mpr rfl
+
+def changesRejected (s : Text) : Bool :=
+  match (classify s).all with
+  | [] => false
+  | [_] => false
+  | [p,q] =>
+    [Content.terms p [],.terms q [],.terms q [p],.terms p [p],.terms p [q,q],
+      .terms p [⟨q.kind,[]⟩],.unresolved s,.outside s].all
+      (fun k => (USCode.PassageBank.read k).isNone)
+  | _ :: _ :: _ :: _ => false
+
+theorem every_alternative : changesRejected text1 = true := by decide
+
+theorem mental_cue :
+    (labels (w "A person who knows that danger exists shall report.")).contains "mental" =
+      true := by decide
+
+theorem cross_reference :
+    (labels (w "For filing, see section 12(a).")).contains "topic" = true := by decide
+
+theorem multi_cue :
+    (labels (w "A may act and must pay.")).contains "modalChain" = true := by decide
+
+theorem comparable_modal :
+    (labels (w "The board shall file.")).contains "modal" = true := by decide
+
+theorem pending_text :
+    classify (w "X!") = .unresolved (w "X!") := by decide
+
+theorem empty_layout : classify [] = .layout := by decide
+
+theorem invalid_language : lookup "status " = none := by decide
+
+theorem bad_term :
+    USCode.PassageBank.read (.terms ⟨.mental,w "fake"⟩ []) = none := by decide
+
+theorem overlap_only_at_source :
+    (⟨⟨"v2","s",1,2⟩,⟨.topic,[]⟩⟩ : Item) ∉ index ⟨"v1","s",0,1⟩ text1 := by
+  intro m
+  have e : 1 = (0 : Nat) := congrArg Place.firstByte (index_exact.mp m).1
+  exact Nat.noConfusion e
+
+theorem preserves_all :
+    USCode.PassageBank.reverse (represent (USCode.PassageBank.split splitExample)) =
+      some (USCode.PassageBank.split splitExample) :=
+  recover_all _
+
+end IPFSLogic.Tests.PassageBank
+
+#print axioms IPFSLogic.Tests.PassageBank.whitespace
+#print axioms IPFSLogic.Tests.PassageBank.no_synthetic_text
+#print axioms IPFSLogic.Tests.PassageBank.no_break
+#print axioms IPFSLogic.Tests.PassageBank.all_definitions
+#print axioms IPFSLogic.Tests.PassageBank.ambiguous_recovery
+#print axioms IPFSLogic.Tests.PassageBank.every_alternative
+#print axioms IPFSLogic.Tests.PassageBank.mental_cue
+#print axioms IPFSLogic.Tests.PassageBank.cross_reference
+#print axioms IPFSLogic.Tests.PassageBank.multi_cue
+#print axioms IPFSLogic.Tests.PassageBank.comparable_modal
+#print axioms IPFSLogic.Tests.PassageBank.pending_text
+#print axioms IPFSLogic.Tests.PassageBank.empty_layout
+#print axioms IPFSLogic.Tests.PassageBank.invalid_language
+#print axioms IPFSLogic.Tests.PassageBank.bad_term
+#print axioms IPFSLogic.Tests.PassageBank.overlap_only_at_source
+#print axioms IPFSLogic.Tests.PassageBank.preserves_all
+end VerifyPassageBank
+
+section VerifyStatuteIndex
+
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 3000000
+namespace IPFSLogic.Tests.StatuteIndex
+open USCode USCode.Surface USCode.StatuteIndex ReadingIndex
+
+def exampleText := w "The board may not act."
+def versionA : Source := ⟨"v1","doc",w "§ The board may not act. More."⟩
+def address : Passage.Place := ⟨"v1","doc",3,25⟩
+def proposal : Modal.Packet := ⟨[],[],.named,w "The board",.may,true,false,w "act"⟩
+def entry (k : Modality.Sense) : StatuteIndex.Entry := ⟨address,⟨proposal,k⟩⟩
+def catalog := book versionA address exampleText
+
+theorem three_readings : catalog =
+    [entry .prohibition, entry .noPermission, entry .permitOmission] := by decide
+
+theorem no_approval : select catalog [] (entry .prohibition) ≠ true := without_evidence
+
+theorem no_transfer :
+    select catalog [entry .noPermission] (entry .prohibition) = false := by decide
+
+theorem no_cross_release :
+    book {versionA with edition := "v2"} address exampleText = [] := by decide
+
+theorem no_cross_source :
+    book versionA {address with source := "doc2"} exampleText = [] := by decide
+
+theorem no_unicode_shift :
+    book versionA {address with firstByte := 2} exampleText = [] := by decide
+
+theorem no_clipped_suffix :
+    book versionA {address with stopByte := 100} exampleText = [] := by decide
+
+theorem no_new_language :
+    book versionA address (w "The board may act.") = [] := by decide
+
+theorem positive :
+    select catalog [entry .permitOmission] (entry .permitOmission) = true := by decide
+
+theorem no_swapping :
+    select catalog [⟨address,⟨{proposal with negative := false},.permission⟩⟩]
+      (entry .permitOmission) = false := by decide
+
+theorem compiled :
+    Datalog.Derives (frames catalog) (FrameProgram.program [] (frames catalog))
+      (slot (entry .prohibition)) := by
+  apply (compiled_iff _).mpr
+  apply frame_iff.mpr
+  rw [three_readings]
+  exact .head _
+
+end IPFSLogic.Tests.StatuteIndex
+
+#print axioms IPFSLogic.Tests.StatuteIndex.three_readings
+#print axioms IPFSLogic.Tests.StatuteIndex.no_approval
+#print axioms IPFSLogic.Tests.StatuteIndex.no_transfer
+#print axioms IPFSLogic.Tests.StatuteIndex.no_cross_release
+#print axioms IPFSLogic.Tests.StatuteIndex.no_cross_source
+#print axioms IPFSLogic.Tests.StatuteIndex.no_unicode_shift
+#print axioms IPFSLogic.Tests.StatuteIndex.no_clipped_suffix
+#print axioms IPFSLogic.Tests.StatuteIndex.no_new_language
+#print axioms IPFSLogic.Tests.StatuteIndex.positive
+#print axioms IPFSLogic.Tests.StatuteIndex.no_swapping
+#print axioms IPFSLogic.Tests.StatuteIndex.compiled
+end VerifyStatuteIndex
+
+section VerifyProofRouter
+
+set_option autoImplicit false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 4000000
+namespace IPFSLogic.Tests.ProofRouter
+open USCode USCode.Surface USCode.Passage USCode.ProofRouter
+
+def wording := w "“part” means disk and sleeve."
+def address : Place := ⟨"v1","mock",0,wording.length⟩
+def ref : ProofRouter.Reference := ⟨address,wording,options wording⟩
+def task : Lesson := ⟨ref,by decide,rfl⟩
+
+def takeBoth := keys ref.forms
+def perfect (a : Style) : Request := ⟨address,takeBoth,takeBoth,a⟩
+
+theorem expected : takeBoth = [.basic .definition,.basic .compoundDefinition] := by decide
+
+theorem canonical : (certify ref).isSome = true := by decide
+
+theorem omission : (certify {ref with forms := ref.forms.take 1}).isNone = true := by decide
+
+theorem empty : (certify ⟨address,w "X!",[]⟩).isNone = true := by decide
+
+theorem cache : (replay task (some ref) (perfect .reuse)).isSome = true := by decide
+
+theorem miss : replay task none (perfect .reuse) = none := by decide
+
+theorem stale_release :
+    replay task (some {ref with location := {address with edition := "old"}})
+      (perfect .reuse) = none := by decide
+
+theorem verify_without_cache :
+    (replay task none (perfect .expand)).isSome = true := by decide
+
+theorem verify_after_release_change :
+    (replay task (some {ref with location := {address with edition := "old"}})
+      (perfect .expand)).isSome = true := by decide
+
+theorem omitted_code :
+    replay task (some ref) {(perfect .reuse) with prose := [.basic .definition]} = none := by decide
+
+theorem omitted_inverse :
+    replay task none {(perfect .expand) with terms := [.basic .definition]} = none := by decide
+
+theorem duplicate :
+    replay task none {(perfect .expand) with terms := [.basic .definition,.basic .definition]} =
+      none := by decide
+
+theorem order :
+    replay task (some ref) {(perfect .reuse) with prose := takeBoth.reverse} = none := by decide
+
+theorem extra_proof :
+    (cost ref .expand).proof = 3 ∧ (cost ref .repeatProof).proof = 6 := by decide
+
+theorem no_omission_bonus :
+    replay task (some ref) (perfect .omit) = none ∧
+    replay task (some ref) (perfect .missing) = none := by decide
+
+theorem extra_words :
+    (cost ref .expand).clause < (cost ref .repeatClause).clause :=
+  twice_size task
+
+end IPFSLogic.Tests.ProofRouter
+
+#print axioms IPFSLogic.Tests.ProofRouter.expected
+#print axioms IPFSLogic.Tests.ProofRouter.canonical
+#print axioms IPFSLogic.Tests.ProofRouter.omission
+#print axioms IPFSLogic.Tests.ProofRouter.empty
+#print axioms IPFSLogic.Tests.ProofRouter.cache
+#print axioms IPFSLogic.Tests.ProofRouter.miss
+#print axioms IPFSLogic.Tests.ProofRouter.stale_release
+#print axioms IPFSLogic.Tests.ProofRouter.verify_without_cache
+#print axioms IPFSLogic.Tests.ProofRouter.verify_after_release_change
+#print axioms IPFSLogic.Tests.ProofRouter.omitted_code
+#print axioms IPFSLogic.Tests.ProofRouter.omitted_inverse
+#print axioms IPFSLogic.Tests.ProofRouter.duplicate
+#print axioms IPFSLogic.Tests.ProofRouter.order
+#print axioms IPFSLogic.Tests.ProofRouter.extra_proof
+#print axioms IPFSLogic.Tests.ProofRouter.no_omission_bonus
+#print axioms IPFSLogic.Tests.ProofRouter.extra_words
+end VerifyProofRouter
+
+section VerifyRouteFeatures
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.RouteFeatures
+open USCode USCode.Surface USCode.RouteFeatures
+
+def atom := w "1\tequivalent \"term\" (literal \"x or y\")"
+def alternatives := w "1\tequivalent \"term\" (eitherOf \"x\" \"y\")"
+def conflict : Pair Nat := ⟨7,7,.basic .definition,.basic .compoundDefinition⟩
+
+theorem one : signal atom = .unary := by decide
+theorem two : signal alternatives = .binary := by decide
+theorem escape : signal (w "(f \"quoted \\\" heading (national)\" \"é\")") = .binary := by decide
+theorem outside : signal (w "\"(f)\"") = .quiet := by decide
+theorem unbalanced : signal (w "(f \"clause)") = .quiet := by decide
+theorem nested : signal (w "(f (g \"clause\"))") = .quiet := by decide
+theorem repeated : signal (w "(f \"x\")(g \"y\")") = .quiet := by decide
+theorem too_many : signal (w "(f \"x\" \"y\" \"z\")") = .quiet := by decide
+theorem clash : Clash conflict := ⟨rfl,by decide⟩
+theorem at_least_two (f : Nat → Passage.Language) :
+    2 ≤ losses f [conflict,conflict] :=
+  lower_bound f (xs:=[conflict,conflict]) ⟨clash,clash,True.intro⟩
+
+theorem now_distinct : augment 7 atom ≠ augment 7 alternatives :=
+  IPFSLogic.USCode.RouteFeatures.split one two
+
+end IPFSLogic.Tests.RouteFeatures
+
+#print axioms IPFSLogic.Tests.RouteFeatures.one
+#print axioms IPFSLogic.Tests.RouteFeatures.two
+#print axioms IPFSLogic.Tests.RouteFeatures.escape
+#print axioms IPFSLogic.Tests.RouteFeatures.outside
+#print axioms IPFSLogic.Tests.RouteFeatures.unbalanced
+#print axioms IPFSLogic.Tests.RouteFeatures.nested
+#print axioms IPFSLogic.Tests.RouteFeatures.repeated
+#print axioms IPFSLogic.Tests.RouteFeatures.too_many
+#print axioms IPFSLogic.Tests.RouteFeatures.clash
+#print axioms IPFSLogic.Tests.RouteFeatures.at_least_two
+#print axioms IPFSLogic.Tests.RouteFeatures.now_distinct
+end VerifyRouteFeatures
+
+section VerifySectionLabel
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.SectionLabel
+open USCode USCode.Surface USCode.SectionLabel
+
+def token : Label := ⟨true,[w "276c",w "7"]⟩
+def ask : Request := ⟨⟨"first","row",0,12⟩,w "2",token⟩
+def site : Association := ⟨"row","first",⟨1,42⟩,w "/us/usc/t2/s276c-7"⟩
+def other : Association := {site with atSite := ⟨2,3⟩}
+
+theorem bare : forward (w "§ 5531.") = some ⟨false,[w "5531"]⟩ := by decide
+theorem printed_dash : forward (w "§ 276c–7.") = some token := by decide
+theorem recovered : inverse (encode token) = some (w "§ 276c–7.") := USCode.SectionLabel.exact printed_dash
+theorem different_style : encode token ≠ encode {token with wide := false} := by decide
+theorem no_double : forward (w "§§ 3–5.") = none := by decide
+theorem no_range : forward (w "§ 3 – 5.") = none := by decide
+theorem no_end : forward (w "§ 34") = none := by decide
+theorem no_clause : forward (w "§ 4. Pay X.") = none := by decide
+theorem reject_inexact : forward (w "§ 276c—7.") = none := by decide
+theorem positive : result ask [site] = .single site.atSite := by decide
+theorem no_shift : result {ask with atText := {ask.atText with firstByte := 1}} [site] = .absent := by decide
+theorem no_transfer : result ask [{site with edition := "other"}] = .absent := by decide
+theorem different_title : result {ask with title := w "3"} [site] = .absent := by decide
+theorem repeated : (result ask [site,other]).scalar = none := by decide
+theorem preserve : (result ask [site,other]).destinations = [site.atSite,other.atSite] := by decide
+
+end IPFSLogic.Tests.SectionLabel
+
+#print axioms IPFSLogic.Tests.SectionLabel.bare
+#print axioms IPFSLogic.Tests.SectionLabel.printed_dash
+#print axioms IPFSLogic.Tests.SectionLabel.recovered
+#print axioms IPFSLogic.Tests.SectionLabel.different_style
+#print axioms IPFSLogic.Tests.SectionLabel.no_double
+#print axioms IPFSLogic.Tests.SectionLabel.no_range
+#print axioms IPFSLogic.Tests.SectionLabel.no_end
+#print axioms IPFSLogic.Tests.SectionLabel.no_clause
+#print axioms IPFSLogic.Tests.SectionLabel.reject_inexact
+#print axioms IPFSLogic.Tests.SectionLabel.positive
+#print axioms IPFSLogic.Tests.SectionLabel.no_shift
+#print axioms IPFSLogic.Tests.SectionLabel.no_transfer
+#print axioms IPFSLogic.Tests.SectionLabel.different_title
+#print axioms IPFSLogic.Tests.SectionLabel.repeated
+#print axioms IPFSLogic.Tests.SectionLabel.preserve
+end VerifySectionLabel
+
+section VerifyItemList
+
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 5000000
+namespace IPFSLogic.Tests.ItemList
+open USCode USCode.Surface USCode.ItemList
+
+def sample := w "Duties\n(a) The board shall—\n(1) keep records; and\n(2) file reports."
+def p : Packet := ⟨w "Duties\n(a) The board shall",⟨w "1",w "keep records",.joint⟩,
+  ⟨w "2",w "file reports",.stop⟩,[]⟩
+
+theorem written : forward sample = some p := by decide
+theorem replayed : inverse (encode p) = some sample := USCode.ItemList.exact written
+theorem longer : (forward (w "The board may—\n(A) read;\n(B) write; or\n(C) copy.")).isSome := by decide
+theorem without_link :
+    (forward (w "The board shall file—\n(i) records;\n(ii) reports.")).isSome := by decide
+theorem duplicate : forward (w "The board shall—\n(1) read; and\n(1) write.") = none := by decide
+theorem truncated : forward (w "The board shall—\n(1) read; and") = none := by decide
+theorem another_modal :
+    forward (w "The board may—\n(A) read; or\n(B) the chair shall write.") = none := by decide
+theorem premature :
+    forward (w "The board shall—\n(A) read; or\n(B) file; and\n(C) write.") = none := by decide
+theorem missing_stop :
+    forward (w "The board shall—\n(1) read; and\n(2) write;") = none := by decide
+theorem bad_key :
+    forward (w "The board shall—\n(i) read; and\n(ii write.") = none := by decide
+theorem different_choice :
+    encode p ≠ encode {p with first := {p.first with ending := .choice}} := by decide
+theorem swapped :
+    inverse (encode {p with first := p.second,second := p.first}) = none := by decide
+
+end IPFSLogic.Tests.ItemList
+
+#print axioms IPFSLogic.Tests.ItemList.written
+#print axioms IPFSLogic.Tests.ItemList.replayed
+#print axioms IPFSLogic.Tests.ItemList.longer
+#print axioms IPFSLogic.Tests.ItemList.without_link
+#print axioms IPFSLogic.Tests.ItemList.duplicate
+#print axioms IPFSLogic.Tests.ItemList.truncated
+#print axioms IPFSLogic.Tests.ItemList.another_modal
+#print axioms IPFSLogic.Tests.ItemList.premature
+#print axioms IPFSLogic.Tests.ItemList.missing_stop
+#print axioms IPFSLogic.Tests.ItemList.bad_key
+#print axioms IPFSLogic.Tests.ItemList.different_choice
+#print axioms IPFSLogic.Tests.ItemList.swapped
+end VerifyItemList
+
+section VerifyItemScope
+
+set_option autoImplicit false
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 15000
+namespace IPFSLogic.Tests.ItemScope
+open USCode USCode.Surface USCode.ItemList USCode.ItemScope
+open TDFOL
+
+def pack : Packet := ⟨w "The clerk may",⟨w "1",w "copy papers",.joint⟩,
+  ⟨w "2",w "send notices",.stop⟩,[]⟩
+def left : Modal.Packet := ⟨[],[],.named,w "The clerk",.may,false,false,w "copy papers"⟩
+def right := {left with payload := w "send notices"}
+
+theorem parsed : forward (render pack) = some pack := by decide
+theorem yes : links pack = [.together] := by decide
+theorem unresolved : links {pack with first := {pack.first with ending := .next}} =
+    [.together,.alternative] := by decide
+theorem alternative : links {pack with first := {pack.first with ending := .choice}} =
+    [.alternative] := by decide
+
+def reading (sc : Scope) : USCode.ItemScope.Reading pack where
+  first := left
+  others := [right]
+  cue := .permission
+  link := .together
+  scope := sc
+  source := parsed
+  agreed := by rfl
+  context := by
+    intro u mem
+    cases mem with
+    | head => rfl
+    | tail _ h =>
+      cases h with
+      | head => rfl
+      | tail _ z => cases z
+  supported := by
+    intro u mem
+    cases mem with
+    | head => exact .head _
+    | tail _ h =>
+      cases h with
+      | head => exact .head _
+      | tail _ z => cases z
+  spelling := .head _
+
+theorem shared (e : Status.Reading Bool) (w : Bool) (t : Nat) :
+    holds (Status.model e) empty (statement (reading .shared)) w t ↔
+    (e.applicable [] w t → ∃ v, e.ideal w t v ∧
+      e.acts (Surface.w "copy papers") (e.referent (Surface.w "The clerk")) v t ∧
+      e.acts (Surface.w "send notices") (e.referent (Surface.w "The clerk")) v t) :=
+  semantic_at e (reading .shared) w t
+
+theorem separate (e : Status.Reading Bool) (z : Bool) (t : Nat) :
+    holds (Status.model e) empty (statement (reading .separate)) z t ↔
+    (e.applicable [] z t →
+      (∃ v, e.ideal z t v ∧ e.acts (w "copy papers") (e.referent (w "The clerk")) v t) ∧
+      (∃ u, e.ideal z t u ∧ e.acts (w "send notices") (e.referent (w "The clerk")) u t)) :=
+  semantic_at e (reading .separate) z t
+
+end IPFSLogic.Tests.ItemScope
+
+#print axioms IPFSLogic.Tests.ItemScope.parsed
+#print axioms IPFSLogic.Tests.ItemScope.yes
+#print axioms IPFSLogic.Tests.ItemScope.unresolved
+#print axioms IPFSLogic.Tests.ItemScope.alternative
+#print axioms IPFSLogic.Tests.ItemScope.shared
+#print axioms IPFSLogic.Tests.ItemScope.separate
+end VerifyItemScope
+
+section VerifyWording
+
+/- All strings are synthetic. Approval of a lexical form makes no
+   claim that an apparent modal actually binds anyone. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Wording
+open USCode.Wording USCode.Surface
+
+def modalToken : Mark := ⟨0,false⟩
+def capital : Mark := ⟨0,true⟩
+def other : Mark := ⟨2,false⟩
+
+theorem letter : modalToken.code = 1 := rfl
+theorem upper : capital.code = 2 := rfl
+theorem may_word : other.code = 5 := rfl
+theorem reserved : codeOf 0 = none := rfl
+theorem out_of_range : codeOf 256 = none := rfl
+theorem wrong_format : decode [76,87,50,30,80] = none := rfl
+theorem dangling : decode [76,87,49,30,31] = none := rfl
+theorem cut_off : decode [76,87,49] = none := rfl
+theorem no_empty : analyze [] = none := rfl
+theorem tag_case : Piece.wire (.hit capital) ≠ Piece.wire (.hit modalToken) := by
+  intro h
+  have k : true = false := congrArg (fun t : Text => t == [31,2]) h
+  exact Bool.noConfusion k
+
+def back (x : String) : Bool :=
+  let src := w x
+  match forward src with
+  | some p => inverse (encode p) == some src
+  | none => false
+
+def hits (s : String) :=
+  (forward (w s)).map (fun p => p.filterMap (fun e =>
+    match e with | .hit m => some m | _ => none))
+
+#guard alphabet.size == 123 && checkedTable
+#guard back "§ 5. Á shall pay €10 — unless β objects."
+#guard back "Where possible,\n\tthe clerk  must not report.\n"
+#guard back "こんにちは 🌐 — oﬃce 1⁄2  Z"
+#guard back "“May” and May in a quotation"
+#guard hits "mayor x_may MAY 3shall person2 abc123" == some []
+#guard hits "Shall | shall may." == some [capital,modalToken,other]
+#guard hits "May 12" == some [⟨2,true⟩]
+#guard hits "shall—may" == some [modalToken,other]
+#guard hits "a May" != hits "a may"
+#guard forward [31,1] == none && forward [0] == none && forward [256] == none
+#guard inverse (w "LW1" ++ [30] ++ w "shall") == none
+#guard inverse (w "LW1" ++ [30,31,247]) == none
+#guard inverse (w "LW1" ++ [30,31,0]) == none
+#guard inverse (w "LW1" ++ [30,31,1,31,5]) == none
+#guard inverse (w "LW1" ++ [30,31,1,32,31,5]) == some (w "shall may")
+#guard inverse (w "LW1" ++ [30,31,1]) != some (w "Shall")
+#guard inverse (w "LW1" ++ [30,31,1]) != some (w "shall not")
+
+end IPFSLogic.Tests.Wording
+
+#print axioms IPFSLogic.Tests.Wording.letter
+#print axioms IPFSLogic.Tests.Wording.upper
+#print axioms IPFSLogic.Tests.Wording.may_word
+#print axioms IPFSLogic.Tests.Wording.reserved
+#print axioms IPFSLogic.Tests.Wording.out_of_range
+#print axioms IPFSLogic.Tests.Wording.wrong_format
+#print axioms IPFSLogic.Tests.Wording.dangling
+#print axioms IPFSLogic.Tests.Wording.cut_off
+#print axioms IPFSLogic.Tests.Wording.no_empty
+#print axioms IPFSLogic.Tests.Wording.tag_case
+end VerifyWording
+
+section VerifyWordingPolicy
+
+/- Synthetic positives and adverse actions. Spelling inputs enter the
+   backward draft as individual network actions. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.WordingPolicy
+open USCode.Surface USCode.Feedback USCode.Choice USCode.CheckedPolicy USCode.WordingPolicy
+
+def s := w "I may."
+def y : Text := [76,87,49,30,73,32,31,5,46]
+def move : Trace := [13,1,25] ++ List.replicate 13 0
+def ref : Reference := ⟨7,[40],[],s,y,[41]⟩
+
+theorem cap_A : ordinal 65 = 27 := rfl
+theorem cap_Z : ordinal 90 = 52 := rfl
+theorem base_a : ordinal 97 = 1 := rfl
+theorem base_z : ordinal 122 = 26 := rfl
+theorem packet_width : width = 16 := rfl
+theorem blank : expand [] = none := rfl
+theorem zeroed : expand (List.replicate 16 0) = none := rfl
+theorem overlong : expand (List.replicate 16 1) = none := rfl
+theorem assembled : expand move = some [109,97,121] := rfl
+theorem wrong_digit : expand (53 :: List.replicate 15 0) = none := rfl
+theorem after_stop : expand ([3,0,5] ++ List.replicate 13 0) = none := rfl
+theorem short : expand [1,0] = none := rfl
+
+def test (p : Proposal) :=
+  (teach task ref).map (fun e => realized e p)
+
+#guard wordsIn (w "A_may shall 101days.") == [w "A_may",w "shall",w "101days"]
+#guard draft .toTerm s [0,5] == some y
+#guard draft .toWords y move == some s
+#guard execute task .toTerm s [0,5] == some y && execute task .toWords y move == some s
+#guard draft .toTerm s [0] == none && draft .toTerm s [0,5,0] == none
+#guard draft .toWords y (move ++ [0]) == none
+#guard draft .toWords y [13,1,25] == none
+#guard draft .toTerm s [0,0] != none && execute task .toTerm s [0,0] == none
+#guard draft .toTerm s [0,6] != none && execute task .toTerm s [0,6] == none
+#guard draft .toTerm s [0,247] == none
+#guard draft .toWords y (move.set 0 39) == some (w "I May.")
+#guard execute task .toWords y (move.set 0 39) == none
+#guard test ⟨[0,5],move,.direct⟩ == some 1024
+#guard test ⟨[0,5],move,.repeatedProof⟩ == some 1022
+#guard test ⟨[0,5],move,.repeatedClause⟩ == some 1014
+#guard test ⟨[0,5],move,.missingProof⟩ == some 0
+#guard test ⟨[0,5],move,.omitted⟩ == some 0
+#guard test ⟨[0,5],move,.otherPosition⟩ == some 0
+#guard test ⟨[0,0],move,.direct⟩ == some 0
+#guard test ⟨[0,5],move.set 0 39,.direct⟩ == some 0
+#guard (teach task {ref with source := []}).isNone
+#guard (teach task {ref with evidence := []}).isNone
+#guard (teach task {ref with sentence := w "I may not."}).isNone
+#guard (teach task {ref with wire := [76,87,49,30] ++ s}).isNone
+#guard (teach task ⟨8,[40],[],w "7.",[76,87,49,30,55,46],[41]⟩).isSome
+#guard (teach task ⟨9,[40],[],w "Á may", w "LW1" ++ [30] ++ w "Á " ++ [31,5],[41]⟩).isSome
+
+end IPFSLogic.Tests.WordingPolicy
+
+#print axioms IPFSLogic.Tests.WordingPolicy.cap_A
+#print axioms IPFSLogic.Tests.WordingPolicy.cap_Z
+#print axioms IPFSLogic.Tests.WordingPolicy.base_a
+#print axioms IPFSLogic.Tests.WordingPolicy.base_z
+#print axioms IPFSLogic.Tests.WordingPolicy.packet_width
+#print axioms IPFSLogic.Tests.WordingPolicy.blank
+#print axioms IPFSLogic.Tests.WordingPolicy.zeroed
+#print axioms IPFSLogic.Tests.WordingPolicy.overlong
+#print axioms IPFSLogic.Tests.WordingPolicy.assembled
+#print axioms IPFSLogic.Tests.WordingPolicy.wrong_digit
+#print axioms IPFSLogic.Tests.WordingPolicy.after_stop
+#print axioms IPFSLogic.Tests.WordingPolicy.short
+end VerifyWordingPolicy
+
+section VerifyLexicalWeights
+
+set_option autoImplicit false
+set_option maxRecDepth 4096
+set_option maxHeartbeats 1500000
+namespace IPFSLogic.Tests.LexicalWeights
+open USCode.LexicalWeights USCode.Surface USCode.Wording
+
+theorem first : octet 1 = [true,false,false,false,false,false,false,false] := rfl
+theorem final : octet 128 = [false,false,false,false,false,false,false,true] := rfl
+theorem exact_gate : fire (octet 135) (octet 135) = 1 := hit _
+theorem inverse : fire (octet 135) (octet 134) = 0 := rfl
+theorem mismatch_tail : fire [true,true] [true,true,false] = 0 := rfl
+theorem empty : fire [] [] = 1 := rfl
+theorem single : fire [true,false,true] [true,false,false] = 0 := rfl
+theorem all_changed : fire [true,false] [false,true] = 0 := rfl
+theorem size : (input (w "may")).length = 128 := rfl
+theorem shall : fire (input (w "shall")) (input (w "shall")) = 1 := hit _
+theorem case_sensitive : fire (input (w "may")) (input (w "May")) = 0 := by
+  rfl
+theorem ties : edited 64 [true] [true] (-20) = edited 64 [true] [false] 44 := rfl
+theorem room : edited 64 [true] [false] 43 < edited 64 [true] [true] (-20) :=
+  margin (hit _) (by decide) (by decide)
+theorem transfer : (parameters ⟨0,false⟩).code = 1 := rfl
+theorem shift : (parameters ⟨0,true⟩).code = 2 := rfl
+theorem distinct : fire (octet 0) (octet 246) = 0 := rfl
+
+end IPFSLogic.Tests.LexicalWeights
+
+#print axioms IPFSLogic.Tests.LexicalWeights.first
+#print axioms IPFSLogic.Tests.LexicalWeights.final
+#print axioms IPFSLogic.Tests.LexicalWeights.exact_gate
+#print axioms IPFSLogic.Tests.LexicalWeights.inverse
+#print axioms IPFSLogic.Tests.LexicalWeights.mismatch_tail
+#print axioms IPFSLogic.Tests.LexicalWeights.empty
+#print axioms IPFSLogic.Tests.LexicalWeights.single
+#print axioms IPFSLogic.Tests.LexicalWeights.all_changed
+#print axioms IPFSLogic.Tests.LexicalWeights.size
+#print axioms IPFSLogic.Tests.LexicalWeights.shall
+#print axioms IPFSLogic.Tests.LexicalWeights.case_sensitive
+#print axioms IPFSLogic.Tests.LexicalWeights.ties
+#print axioms IPFSLogic.Tests.LexicalWeights.room
+#print axioms IPFSLogic.Tests.LexicalWeights.transfer
+#print axioms IPFSLogic.Tests.LexicalWeights.shift
+#print axioms IPFSLogic.Tests.LexicalWeights.distinct
+end VerifyLexicalWeights
+
+section VerifyClauseDecoder
+
+/- Small synthetic fixtures. No claim about the contents of an article. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.ClauseDecoder
+open Constitution.ClauseDecoder
+
+def alpha : Reading :=
+  ⟨.article 1,[97],[⟨"a",[.top],.purpose,[.top]⟩]⟩
+def beta : Reading :=
+  ⟨.amendment 1,[97],[⟨"a",[.top],.constitutive,[.top]⟩]⟩
+def gamma : Reading :=
+  ⟨.article 2,[98],alpha.statement⟩
+def delta : Reading :=
+  ⟨.article 1,[97],beta.statement⟩
+
+theorem empty : toProgram .division [] alpha = none := rfl
+theorem no_order_bias : toProgram .none [alpha,beta] alpha = none := rfl
+theorem permutation : toProgram .none [beta,alpha] alpha = none := rfl
+theorem scope_separates : toProgram .division [alpha,beta] alpha = some alpha.statement := rfl
+theorem different_mood : toProgram .division [alpha,beta] beta = some beta.statement := rfl
+theorem still_conflicts : toProgram .division [alpha,delta] alpha = none := rfl
+theorem inverse_ambiguous : toText .none [alpha,gamma] gamma = none := rfl
+theorem inverse_scoped : toText .division [alpha,gamma] gamma = some [98] := rfl
+theorem unknown_program : toText .none [alpha] beta = none := rfl
+theorem unknown_text : toProgram .none [alpha] gamma = none := rfl
+theorem repeated_safe : toProgram .none [alpha,alpha] alpha = some alpha.statement := rfl
+theorem reads_both : (recover (alpha.statement ++ beta.statement)).map List.length = some 2 := rfl
+theorem damaged_body : recover (alpha.statement ++ [⟨"x",[.top],.purpose,[.deny]⟩]) = none := rfl
+theorem damaged_guard : recover (⟨"x",[.conjoin],.purpose,[.top]⟩ :: beta.statement) = none := rfl
+
+end IPFSLogic.Tests.ClauseDecoder
+
+#print axioms IPFSLogic.Tests.ClauseDecoder.empty
+#print axioms IPFSLogic.Tests.ClauseDecoder.no_order_bias
+#print axioms IPFSLogic.Tests.ClauseDecoder.permutation
+#print axioms IPFSLogic.Tests.ClauseDecoder.scope_separates
+#print axioms IPFSLogic.Tests.ClauseDecoder.different_mood
+#print axioms IPFSLogic.Tests.ClauseDecoder.still_conflicts
+#print axioms IPFSLogic.Tests.ClauseDecoder.inverse_ambiguous
+#print axioms IPFSLogic.Tests.ClauseDecoder.inverse_scoped
+#print axioms IPFSLogic.Tests.ClauseDecoder.unknown_program
+#print axioms IPFSLogic.Tests.ClauseDecoder.unknown_text
+#print axioms IPFSLogic.Tests.ClauseDecoder.repeated_safe
+#print axioms IPFSLogic.Tests.ClauseDecoder.reads_both
+#print axioms IPFSLogic.Tests.ClauseDecoder.damaged_body
+#print axioms IPFSLogic.Tests.ClauseDecoder.damaged_guard
+end VerifyClauseDecoder
+
+section VerifyClausePolicy
+
+/- Small arbitrary words. These do not describe a constitutional rule. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.ClausePolicy
+open USCode.Surface USCode.Feedback USCode.Choice USCode.CheckedPolicy
+open Constitution.ClauseDecoder Constitution.ClausePolicy
+
+def a : Reading :=
+  ⟨.article 4,[97],[⟨"x",[.top],.purpose,[.item (.fact "A")]⟩]⟩
+def b : Reading :=
+  ⟨.amendment 4,[97],[⟨"x",[.top],.constitutive,[.item (.fact "A")]⟩]⟩
+def c : Reading := ⟨.article 1,[98],a.statement⟩
+def d : Reading := ⟨.article 1,[99],a.statement ++ b.statement⟩
+def e : Reading := ⟨.article 1,[100],b.statement ++ a.statement⟩
+def ref (x : Reading) : Reference := ⟨7,[40],[],x.wording,term x,[41]⟩
+def offer (all : List Reading) (r : Reference) (p : Proposal) :=
+  (teach (task all) r).map (fun lesson => realized lesson p)
+def test (u v : Text) (f : Form) := offer [a,d,e] (ref d) ⟨u,v,f⟩
+
+theorem purpose : modality .purpose = w "purpose" := rfl
+theorem no_power : modality (.lacks .power) = w "no:power" := rfl
+theorem power : modality (.position .power) = w "power" := rfl
+theorem negation : opBytes .deny = w "!" := rfl
+theorem disjunction : opBytes .choose = w "|" := rfl
+theorem conjunction : opBytes .conjoin = w "&" := rfl
+theorem floor : mode .atLeast = "ge" := rfl
+theorem ceiling : mode .atMost = "le" := rfl
+theorem no_shortcut : (task [a]).draft .toTerm [97] [11] = some [11] := rfl
+theorem one : scope .none .preamble [a,b] = [a,b] := rfl
+
+#guard term a == w "x\t1\tpurpose\tp:A"
+#guard scope .division (.article 4) [a,b,c] == [a]
+#guard test (term d) d.wording .direct == some 1024
+#guard test (term d) d.wording .repeatedProof == some 1022
+#guard test (term d) d.wording .repeatedClause == some (1023-(term d).length)
+#guard test (term d) d.wording .missingProof == some 0
+#guard test (term d) d.wording .omitted == some 0
+#guard test (term d) d.wording .otherPosition == some 0
+#guard test (term a) d.wording .direct == some 0
+#guard test (term e) d.wording .direct == some 0
+#guard test (term d) e.wording .direct == some 0
+#guard test (term d) [] .direct == some 0
+#guard test ((term d).dropLast) d.wording .direct == some 0
+#guard test (term d ++ [32]) d.wording .direct == some 0
+#guard offer [a,b] (ref a) ⟨term a,a.wording,.direct⟩ == none
+#guard offer [a,c] (ref a) ⟨term a,a.wording,.direct⟩ == none
+#guard offer [a] {(ref a) with evidence := []} ⟨term a,a.wording,.direct⟩ == none
+#guard offer (scope .division a.division [a,b,c]) (ref a) ⟨term a,a.wording,.direct⟩ == some 1024
+
+end IPFSLogic.Tests.ClausePolicy
+
+#print axioms IPFSLogic.Tests.ClausePolicy.purpose
+#print axioms IPFSLogic.Tests.ClausePolicy.no_power
+#print axioms IPFSLogic.Tests.ClausePolicy.power
+#print axioms IPFSLogic.Tests.ClausePolicy.negation
+#print axioms IPFSLogic.Tests.ClausePolicy.disjunction
+#print axioms IPFSLogic.Tests.ClausePolicy.conjunction
+#print axioms IPFSLogic.Tests.ClausePolicy.floor
+#print axioms IPFSLogic.Tests.ClausePolicy.ceiling
+#print axioms IPFSLogic.Tests.ClausePolicy.no_shortcut
+#print axioms IPFSLogic.Tests.ClausePolicy.one
+end VerifyClausePolicy
+
+section VerifyPresentment
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Presentment
+open Norms Constitution.Presentment
+
+def quiet : Journal := fun _ => .yes
+def atOffset (k : Nat) (v : Observation) : Journal := fun i => if i = k then v else .yes
+
+theorem rest_of_day : unreturned (atOffset 0 .no) 11 = .no := by decide
+theorem first_is_sunday : day .sat 1 = .sun ∧ elapsed .sat 1 = 0 := by decide
+theorem not_ten_calendar :
+    elapsed .wed 10 = 9 ∧ day .wed 11 = .sun ∧ elapsed .wed 11 = 9 ∧
+    elapsed .thu 10 = 8 ∧ day .thu 10 = .sun := by decide
+theorem still_pending : atTime .wed quiet .no 11 = (.unknown,.no) := by decide
+theorem unblocked : atTime .wed quiet .no 12 = (.yes,.no) := by decide
+theorem blocked : atTime .wed quiet .yes 12 = (.no,.yes) := by decide
+theorem last_return : atTime .wed (atOffset 12 .no) .no 12 = (.no,.no) := by decide
+theorem gap : atTime .wed (atOffset 11 .unknown) .no 12 = (.unknown,.no) := by decide
+theorem no_guess : atTime .wed quiet .unknown 12 = (.unknown,.unknown) := by decide
+theorem later_return : atTime .tue (atOffset 12 .no) .no 12 = (.yes,.no) := by decide
+theorem saturday_counts : day .tue 11 = .sat ∧ elapsed .tue 11 = 10 := by decide
+theorem observation_gap : atTime .tue (atOffset 5 .unknown) .yes 11 = (.no,.unknown) := by decide
+
+theorem stutter (d : Weekday) : TLA.spec (clock d) (fun _ => 0) 0 ∧
+    ¬∃ i, (fun _ : Nat => 0) i = boundary d := by
+  constructor
+  · exact ⟨rfl,fun _ _ => .inr rfl⟩
+  · rintro ⟨_,h⟩
+    cases d <;> contradiction
+
+end IPFSLogic.Tests.Presentment
+
+#print axioms IPFSLogic.Tests.Presentment.rest_of_day
+#print axioms IPFSLogic.Tests.Presentment.first_is_sunday
+#print axioms IPFSLogic.Tests.Presentment.not_ten_calendar
+#print axioms IPFSLogic.Tests.Presentment.still_pending
+#print axioms IPFSLogic.Tests.Presentment.unblocked
+#print axioms IPFSLogic.Tests.Presentment.blocked
+#print axioms IPFSLogic.Tests.Presentment.last_return
+#print axioms IPFSLogic.Tests.Presentment.gap
+#print axioms IPFSLogic.Tests.Presentment.no_guess
+#print axioms IPFSLogic.Tests.Presentment.later_return
+#print axioms IPFSLogic.Tests.Presentment.saturday_counts
+#print axioms IPFSLogic.Tests.Presentment.observation_gap
+#print axioms IPFSLogic.Tests.Presentment.stutter
+end VerifyPresentment
+
+section VerifyInability
+
+/- Synthetic declarations and vote counts. The two congressional clock
+   origins are deliberately tested with equal numerical day counts. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Inability
+open Constitution.Inability Norms
+
+def vp : Notice := ⟨.yes,⟨6,11⟩,.unknown,⟨0,0⟩⟩
+def council : Notice := ⟨.yes,⟨0,0⟩,.yes,⟨6,11⟩⟩
+def tally : Decision := ⟨.yes,⟨6,9⟩,⟨8,12⟩⟩
+def contested := status vp .yes (.witnessed .contrary 4 council)
+
+theorem executive : authorization vp = .yes := rfl
+theorem legislative : authorization council = .yes := rfl
+theorem no_tie : authorization ⟨.yes,⟨6,12⟩,.no,⟨9,10⟩⟩ = .no := rfl
+theorem law_needed : authorization {council with createdByLaw := .unknown} = .unknown := rfl
+theorem service : authorization {vp with delivered := .unknown} = .unknown := rfl
+theorem contrary_needed :
+    status vp .unknown (.closedNegative .contrary 4) .yes .pending = .openReview := rfl
+theorem still_open :
+    status vp .yes (.closedNegative .contrary 3) .yes .pending = .openReview := rfl
+theorem no_challenge :
+    status vp .yes (.closedNegative .contrary 4) .unknown .pending = .resumeNoChallenge := rfl
+theorem late_declaration :
+    status vp .yes (.witnessed .contrary 5 council) .no .pending = .openReview := rfl
+theorem exact_two_thirds : finding tally = .yes := rfl
+theorem no_pooling : finding {tally with house := ⟨5,9⟩, senate := ⟨12,12⟩} = .no := rfl
+theorem malformed : finding {tally with senate := ⟨13,12⟩} = .unknown := rfl
+theorem empty : finding {tally with senate := ⟨0,0⟩} = .unknown := rfl
+theorem both_by_day : contested .yes (.witnessed .receipt 21 tally) = .continueActing := rfl
+theorem different_origin : contested .no (.witnessed .receipt 21 tally) = .openReview := rfl
+theorem unknown_origin : contested .unknown (.witnessed .receipt 20 tally) = .openReview := rfl
+theorem required_date :
+    contested .no (.witnessed .requiredAssembly 21 tally) = .continueActing := rfl
+theorem actual_date : contested .no (.witnessed .actualAssembly 20 tally) = .openReview := rfl
+theorem late_vote : contested .no (.witnessed .requiredAssembly 22 tally) = .openReview := rfl
+theorem negative_after_cutoff :
+    contested .no (.closedNegative .requiredAssembly 21) = .resumeAfterCongress := rfl
+theorem premature :
+    contested .yes (.closedNegative .receipt 20) = .openReview := rfl
+theorem assembly_on_hour : assemblyEvidence (some 48) = .yes := rfl
+theorem assembly_late : assemblyEvidence (some 49) = .no := rfl
+theorem assembly_missing : assemblyEvidence none = .unknown := rfl
+
+end IPFSLogic.Tests.Inability
+
+#print axioms IPFSLogic.Tests.Inability.executive
+#print axioms IPFSLogic.Tests.Inability.legislative
+#print axioms IPFSLogic.Tests.Inability.no_tie
+#print axioms IPFSLogic.Tests.Inability.law_needed
+#print axioms IPFSLogic.Tests.Inability.service
+#print axioms IPFSLogic.Tests.Inability.contrary_needed
+#print axioms IPFSLogic.Tests.Inability.still_open
+#print axioms IPFSLogic.Tests.Inability.no_challenge
+#print axioms IPFSLogic.Tests.Inability.late_declaration
+#print axioms IPFSLogic.Tests.Inability.exact_two_thirds
+#print axioms IPFSLogic.Tests.Inability.no_pooling
+#print axioms IPFSLogic.Tests.Inability.malformed
+#print axioms IPFSLogic.Tests.Inability.empty
+#print axioms IPFSLogic.Tests.Inability.both_by_day
+#print axioms IPFSLogic.Tests.Inability.different_origin
+#print axioms IPFSLogic.Tests.Inability.unknown_origin
+#print axioms IPFSLogic.Tests.Inability.required_date
+#print axioms IPFSLogic.Tests.Inability.actual_date
+#print axioms IPFSLogic.Tests.Inability.late_vote
+#print axioms IPFSLogic.Tests.Inability.negative_after_cutoff
+#print axioms IPFSLogic.Tests.Inability.premature
+#print axioms IPFSLogic.Tests.Inability.assembly_on_hour
+#print axioms IPFSLogic.Tests.Inability.assembly_late
+#print axioms IPFSLogic.Tests.Inability.assembly_missing
+end VerifyInability
+
+section VerifySeparatorWeights
+
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 3600000
+namespace IPFSLogic.Tests.SeparatorWeights
+open USCode.Surface USCode.SeparatorWeights
+
+def exampleText := w "A may act and must pay."
+def mapped := w "MC1\t\tA\tmay\tact and\tmust\tpay"
+theorem plain : plan .toTerm exampleText = [2,1,1,0,1,1] := by decide
+theorem reverseSteps : plan .toWords mapped = [4,1,1,1,1] := by decide
+theorem absentHeader : plan .toTerm (w "may act and must pay.") = [3,1,0,1,1] := by decide
+theorem heading : plan .toTerm (w "This title\nshall not apply but must settle.") =
+    [0,0,3,0,1,0,1,1] := by decide
+theorem negative : plan .toTerm (w "A may not, outside court, act and shall wait.") =
+    [2,1,0,1,0,0,0,1,1] := by decide
+theorem qualified : plan .toTerm (w "B is required to wait but is allowed to act.") =
+    [2,1,0,0,1,0,1,0,0,1] := by decide
+theorem commaEnds : plan .toTerm (w "X shall, not later, pay and may, then, act.") =
+    [2,1,1,0,0,0,1,1,0] := by decide
+theorem noHeadingReverse : plan .toWords (w "MC1\t\t\tshall\tact and\tmay\tpay") =
+    [4,4,1,1,1] := by decide
+theorem direct : decode .toTerm exampleText = some mapped := by decide
+theorem inverse : decode .toWords mapped = some exampleText := by decide
+theorem broken : decode .toWords (mapped ++ [9]) = none := by decide
+theorem otherGrammar : decode .toTerm (w "He may depart.") = none := by decide
+theorem protectedForm : decode .toTerm (w "A shall act as the case may be.") = none := by decide
+
+def roundtrips (s : String) : Bool := Id.run do
+  let some y := decode .toTerm (w s) | return false
+  return decode .toWords y == some (w s)
+
+#guard roundtrips "No officer may, in this case, proceed but shall wait."
+#guard roundtrips "Parts\nContacts and timing\nX must not leave and is permitted to stay."
+#guard roundtrips "B must wait and is required to, on request, depart."
+#guard roundtrips "shall act and shall pay."
+#guard roundtrips "Title\nshall not go until B may pay."
+#guard !roundtrips "A shall act and MAY pay."
+#guard !roundtrips "A shall act and may not."
+#guard !roundtrips "A shall act and may pay"
+#guard !roundtrips "A  shall act and may pay."
+end IPFSLogic.Tests.SeparatorWeights
+
+#print axioms IPFSLogic.Tests.SeparatorWeights.plain
+#print axioms IPFSLogic.Tests.SeparatorWeights.reverseSteps
+#print axioms IPFSLogic.Tests.SeparatorWeights.absentHeader
+#print axioms IPFSLogic.Tests.SeparatorWeights.heading
+#print axioms IPFSLogic.Tests.SeparatorWeights.negative
+#print axioms IPFSLogic.Tests.SeparatorWeights.qualified
+#print axioms IPFSLogic.Tests.SeparatorWeights.commaEnds
+#print axioms IPFSLogic.Tests.SeparatorWeights.noHeadingReverse
+#print axioms IPFSLogic.Tests.SeparatorWeights.direct
+#print axioms IPFSLogic.Tests.SeparatorWeights.inverse
+#print axioms IPFSLogic.Tests.SeparatorWeights.broken
+#print axioms IPFSLogic.Tests.SeparatorWeights.otherGrammar
+#print axioms IPFSLogic.Tests.SeparatorWeights.protectedForm
+end VerifySeparatorWeights
+
+section VerifyCoordination
+
+set_option autoImplicit false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 1000000
+namespace IPFSLogic.Tests.Coordination
+open USCode USCode.Surface USCode.Coordination
+
+def exampleLeft : Modal.Packet :=
+  ⟨[],[],.named,w "The clerk",.shall,false,false,w "file"⟩
+def exampleRight : Modal.Packet := {exampleLeft with op := .may, payload := w "copy"}
+def together : Pair := ⟨exampleLeft,.bare,.additive,false,exampleRight⟩
+def repeated : Pair := {together with overt := true}
+def choice : Pair := {together with link := .alternative}
+def change : Pair :=
+  ⟨exampleLeft,.comma,.contrast,true,{exampleRight with actor := w "the court",negative := true}⟩
+
+theorem stated_render : render repeated = w "The clerk shall file and The clerk may copy." := by rfl
+theorem shared_render : render together = w "The clerk shall file and may copy." := by rfl
+theorem resume_render : render change = w "The clerk shall file, but the court may not copy." := by rfl
+
+theorem shared_fragment : pieces (w "file and") = some (w "file",.bare,.additive,[]) := by rfl
+theorem contrast_fragment :
+    pieces (w "file, but the court") = some (w "file",.comma,.contrast,w "the court") := by rfl
+
+theorem choice_fragment :
+    pieces (w "inspect and file; or") =
+    some (w "inspect and file",.semicolon,.alternative,[]) := by rfl
+
+theorem distinct_text : render choice ≠ render together := by decide
+theorem distinct_subject : render repeated ≠ render together := by decide
+
+theorem both_cues : Modal.hypotheses together.left = [.obligation] ∧
+    Modal.hypotheses together.right = [.permission] := ⟨rfl,rfl⟩
+
+theorem qualified : Modal.hypotheses change.right =
+    [.prohibition,.noPermission,.permitOmission] := rfl
+
+def paired (s : String) : Bool :=
+  match forward (w s) with
+  | none => false
+  | some p => inverse (encode p) == some (w s)
+
+#guard forward (render together) == some together
+#guard forward (render repeated) == some repeated
+#guard forward (render change) == some change
+#guard forward (render choice) == some choice
+#guard paired "If active, each board shall issue permits, and must collect fees."
+#guard paired "Unit\nThe unit shall issue permits; but may not prorate fees."
+#guard paired "Any board may inspect or may audit."
+#guard paired "The unit shall file, and each agency must send notices."
+#guard !paired "No officer shall issue permits and must collect fees."
+#guard !paired "The officer shall file unless the court may object."
+#guard !paired "The officer shall file, but may amend and must copy."
+#guard !paired "The committee may inspect what the agency shall issue."
+#guard !paired "The officer shall file and may."
+#guard !paired "The officer shall not inspect and must not not copy."
+#guard (inverse (encode {together with right := {exampleRight with actor := w "The court"}})).isNone
+#guard (inverse (encode {together with right := {exampleRight with preceding := w "Orphan\n"}})).isNone
+#guard (inverse (encode {together with right := {exampleRight with condition := w "If active, "}})).isNone
+#guard (inverse (encode together ++ w " extra" ++ [28])).isNone
+
+end IPFSLogic.Tests.Coordination
+
+#print axioms IPFSLogic.Tests.Coordination.stated_render
+#print axioms IPFSLogic.Tests.Coordination.shared_render
+#print axioms IPFSLogic.Tests.Coordination.resume_render
+#print axioms IPFSLogic.Tests.Coordination.shared_fragment
+#print axioms IPFSLogic.Tests.Coordination.contrast_fragment
+#print axioms IPFSLogic.Tests.Coordination.choice_fragment
+#print axioms IPFSLogic.Tests.Coordination.distinct_text
+#print axioms IPFSLogic.Tests.Coordination.distinct_subject
+#print axioms IPFSLogic.Tests.Coordination.both_cues
+#print axioms IPFSLogic.Tests.Coordination.qualified
+end VerifyCoordination
+
+section VerifyCoordinationMeaning
+
+/- A deliberately small synthetic interpretation. Both recorded actions
+   use the same visible bit transition. No observed action is inferred. -/
+set_option autoImplicit false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 1700000
+namespace IPFSLogic.Tests.CoordinationMeaning
+open USCode USCode.Coordination USCode.CoordinationMeaning USCode.Surface
+open USCode.RuleWitness
+open USCode.Correspondence (Fact)
+
+def fileAndCopy : Pair :=
+  ⟨⟨[],[],.each true,w "unit",.must,false,false,w "file"⟩,.comma,.additive,false,
+   ⟨[],[],.each true,w "unit",.may,false,false,w "copy"⟩⟩
+def candidate : Interpretation :=
+  ⟨fileAndCopy,.obligation,.permission,.head _,.head _⟩
+def eitherOne : Interpretation :=
+  ⟨{fileAndCopy with link := .alternative},.obligation,.permission,.head _,.head _⟩
+def challenge : Pair :=
+  {fileAndCopy with left := {fileAndCopy.left with negative := true}, right := {fileAndCopy.right with negative := true}}
+
+theorem six_choices : (alternatives challenge).length = 6 := rfl
+theorem six_documents : (documents challenge).length = 6 := (cardinality challenge).trans six_choices
+theorem selected : alternatives fileAndCopy = [(.obligation,.permission)] := rfl
+theorem exact_text : render fileAndCopy = w "Each unit must file, and may copy." := by rfl
+
+theorem left_holds :
+    TDFOL.holds (Status.model reading) TDFOL.empty candidate.first.formula observed 0 := by
+  unfold Modal.Proposal.formula
+  rw [Modal.toSorted]
+  intro _ _ _ v allowed
+  have eq : v = filed := allowed
+  cases eq
+  exact seenChange
+
+theorem right_holds :
+    TDFOL.holds (Status.model reading) TDFOL.empty candidate.second.formula observed 0 := by
+  unfold Modal.Proposal.formula
+  rw [Modal.toSorted]
+  exact fun _ _ _ => ⟨filed,rfl,seenChange⟩
+
+theorem joint_holds :
+    TDFOL.holds (Status.model reading) TDFOL.empty candidate.formula observed 0 := by
+  rw [jointly candidate reading (by decide)]
+  exact ⟨left_holds,right_holds⟩
+
+theorem either_holds :
+    TDFOL.holds (Status.model reading) TDFOL.empty eitherOne.formula observed 0 := by
+  rw [separately eitherOne reading rfl]
+  exact Or.inl left_holds
+
+theorem reproject :
+    DCEC.project (DCEC.embed candidate.formula) = some candidate.formula :=
+  DCEC.recover _
+
+theorem sample : Review reading candidate observed 0 := by
+  refine ⟨⟨render fileAndCopy,?_⟩,True,True,[.selected,.scoped,.nonexempt],?_,?_,fun _ _ => rfl⟩
+  · exact (USCode.Partial.characterizes grammar _ _).mpr ⟨rfl,rfl,rfl⟩
+  · intro atom h
+    cases h with
+    | head => exact joint_holds
+    | tail _ m =>
+      cases m with
+      | head => exact trivial
+      | tail _ m' =>
+        cases m' with
+        | head => exact trivial
+        | tail _ bad => cases bad
+  · exact .apply (r := (⟨.usable,[.selected,.scoped,.nonexempt]⟩ : Datalog.Rule Fact))
+      (.head _) (fun _ f => .fact f)
+
+theorem same_transition :
+    ∃ u, reading.ideal observed 0 u ∧ file (u 0) (u 1) ∧ file (u 0) (u 1) ∧ u 1 ≠ u 0 :=
+  common_transition sample (membership candidate.first rfl) (membership candidate.second rfl)
+    (mapping candidate.first) (mapping candidate.second) (by decide) rfl rfl file file id
+    (fun _ => Iff.rfl) (fun _ => Iff.rfl)
+
+theorem stuttering_observation : ¬ TLA.occurs change observed 0 :=
+  fun action => action.2 rfl
+
+end IPFSLogic.Tests.CoordinationMeaning
+
+#print axioms IPFSLogic.Tests.CoordinationMeaning.six_choices
+#print axioms IPFSLogic.Tests.CoordinationMeaning.six_documents
+#print axioms IPFSLogic.Tests.CoordinationMeaning.selected
+#print axioms IPFSLogic.Tests.CoordinationMeaning.exact_text
+#print axioms IPFSLogic.Tests.CoordinationMeaning.left_holds
+#print axioms IPFSLogic.Tests.CoordinationMeaning.right_holds
+#print axioms IPFSLogic.Tests.CoordinationMeaning.joint_holds
+#print axioms IPFSLogic.Tests.CoordinationMeaning.either_holds
+#print axioms IPFSLogic.Tests.CoordinationMeaning.reproject
+#print axioms IPFSLogic.Tests.CoordinationMeaning.sample
+#print axioms IPFSLogic.Tests.CoordinationMeaning.same_transition
+#print axioms IPFSLogic.Tests.CoordinationMeaning.stuttering_observation
+end VerifyCoordinationMeaning
+
+section VerifyReference
+
+/- Synthetic members and editions. Membership is by full literal key. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Reference
+open USCode.Reference
+
+def fromFile : Place := ⟨1,25⟩
+def firstTarget : Place := ⟨1,63⟩
+def second : Place := ⟨2,63⟩
+def fragment : Place := ⟨1,41⟩
+def mention : Query := ⟨"A",fromFile,some "/us/usc/t1/s7",none⟩
+def citation : Query := ⟨"A",fromFile,none,some "foot"⟩
+
+def idx : Index := fun k =>
+  if k.edition = "A" then
+    match k.scope with
+    | .identifier =>
+      if k.value = "/us/usc/t1/s7" then [second]
+      else if k.value = "/us/usc/t1/s7/a" then [firstTarget,second] else []
+    | .document m =>
+      if k.value = "foot" then
+        if m = 1 then [fragment] else if m = 2 then [second] else []
+      else []
+  else []
+
+theorem literal_match : resolve idx mention = .single second := rfl
+theorem two : resolve idx {mention with href := some "/us/usc/t1/s7/a"} =
+    .multiple firstTarget second [] := rfl
+theorem no_ancestor :
+    resolve idx {mention with href := some "/us/usc/t1/s7/b"} = .absent := rfl
+theorem no_space_trim :
+    resolve idx {mention with href := some "/us/usc/t1/s7 "} = .absent := rfl
+theorem no_case_fold :
+    resolve idx {mention with href := some "/us/usc/t1/S7"} = .absent := rfl
+theorem no_fuzzy :
+    resolve idx {mention with href := some "/us/usc/t1/s07"} = .absent := rfl
+theorem no_other_edition : resolve idx {mention with edition := "B"} = .absent := rfl
+theorem local_one : resolve idx citation = .single fragment := rfl
+theorem local_two : resolve idx {citation with origin := second} = .single second := rfl
+theorem no_member_fallback : resolve idx {citation with origin := ⟨3,25⟩} = .absent := rfl
+theorem no_namespace_fallback : resolve idx {mention with href := some "foot"} = .absent := rfl
+theorem dual : resolve idx {mention with idref := some "foot"} = .unsupported := rfl
+theorem neither : resolve idx {mention with href := none} = .unsupported := rfl
+theorem blank : resolve idx {mention with href := some ""} = .unsupported := rfl
+theorem keep_repeat : (gather [second,second]).scalar = none := rfl
+theorem preserve_order :
+    (gather [fragment,second,fromFile]).destinations = [fragment,second,fromFile] :=
+  gather_lossless _
+theorem exactly_one :
+    FrameLogic.denotes (frame idx mention) (.scalar fromFile "destination" second) :=
+  (scalar_scope idx mention second).mpr rfl
+theorem none_of_two :
+    ¬FrameLogic.denotes (frame idx {mention with href := some "/us/usc/t1/s7/a"})
+      (.scalar fromFile "destination" second) := by
+  intro evidence
+  have h := (scalar_scope _ _ _).mp evidence
+  change [firstTarget,second] = [second] at h
+  have rest := (List.cons.inj h).2
+  cases rest
+
+end IPFSLogic.Tests.Reference
+
+#print axioms IPFSLogic.Tests.Reference.literal_match
+#print axioms IPFSLogic.Tests.Reference.two
+#print axioms IPFSLogic.Tests.Reference.no_ancestor
+#print axioms IPFSLogic.Tests.Reference.no_space_trim
+#print axioms IPFSLogic.Tests.Reference.no_case_fold
+#print axioms IPFSLogic.Tests.Reference.no_fuzzy
+#print axioms IPFSLogic.Tests.Reference.no_other_edition
+#print axioms IPFSLogic.Tests.Reference.local_one
+#print axioms IPFSLogic.Tests.Reference.local_two
+#print axioms IPFSLogic.Tests.Reference.no_member_fallback
+#print axioms IPFSLogic.Tests.Reference.no_namespace_fallback
+#print axioms IPFSLogic.Tests.Reference.dual
+#print axioms IPFSLogic.Tests.Reference.neither
+#print axioms IPFSLogic.Tests.Reference.blank
+#print axioms IPFSLogic.Tests.Reference.keep_repeat
+#print axioms IPFSLogic.Tests.Reference.preserve_order
+#print axioms IPFSLogic.Tests.Reference.exactly_one
+#print axioms IPFSLogic.Tests.Reference.none_of_two
+end VerifyReference
+
+section VerifyReferencePaths
+
+/- A synthetic three-node chain with a self-reference at the terminal.
+   The converse hazard for split assignment is deliberately tested. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.ReferencePaths
+open USCode.ReferencePaths
+
+def a : Link := ⟨9,0,1⟩
+def b : Link := ⟨26,1,2⟩
+def c : Link := ⟨35,2,2⟩
+def es := [a,b,c]
+
+theorem edgeA : step es 0 1 := ⟨a,.head _,rfl,rfl⟩
+theorem edgeB : step es 1 2 := ⟨b,.tail _ (.head _),rfl,rfl⟩
+
+theorem direct : impact es [2] 1 := because edgeB (seeded (.head _))
+theorem indirect : impact es [2] 0 := because edgeA direct
+theorem affected : Datalog.Derives [2] (rules es) 0 := datalog_complete indirect
+theorem self_loop_insufficient : ¬Datalog.Derives [] (rules es) 2 :=
+  fun h => no_seed (datalog_sound h)
+
+theorem no_reverse : ¬Datalog.Derives [0] (rules es) 2 := by
+  intro h
+  have start : Datalog.All (fun x => x = 0) [0] := by
+    intro x p
+    cases p with
+    | head => rfl
+    | tail _ e => cases e
+  have stable : Datalog.Closed (rules es) (fun x => x = 0) := by
+    intro r p truth
+    change r ∈ [rule a,rule b,rule c] at p
+    cases p with
+    | head => rfl
+    | tail _ q =>
+      cases q with
+      | head => have fail : 2 = 0 := truth 2 (.head _); cases fail
+      | tail _ r =>
+        cases r with
+        | head => have fail : 2 = 0 := truth 2 (.head _); cases fail
+        | tail _ empty => cases empty
+  have fail : 2 = 0 := Datalog.least start stable h
+  cases fail
+
+theorem one_component : connected es 2 0 :=
+  backwards (concat (across (.inl edgeA)) (across (.inl edgeB)))
+
+theorem cannot_separate : ¬Isolated es (fun i => i=0) 2 :=
+  fun split => split _ rfl one_component
+
+theorem valid_forward : descent a 0 ⟨1,1⟩ 1 ⟨1,0⟩ = true := rfl
+theorem valid_reverse : descent b 2 ⟨0,2⟩ 1 ⟨0,1⟩ = true := rfl
+theorem guard_endpoints : descent c 2 ⟨0,2⟩ 1 ⟨0,1⟩ = false := rfl
+theorem guard_root : descent b 2 ⟨0,2⟩ 1 ⟨1,1⟩ = false := rfl
+theorem reject_cycle : descent c 2 ⟨0,1⟩ 2 ⟨0,1⟩ = false := rfl
+theorem reject_crossing : horizontal ⟨0,1⟩ ⟨1,0⟩ = false := rfl
+
+end IPFSLogic.Tests.ReferencePaths
+
+#print axioms IPFSLogic.Tests.ReferencePaths.edgeA
+#print axioms IPFSLogic.Tests.ReferencePaths.edgeB
+#print axioms IPFSLogic.Tests.ReferencePaths.direct
+#print axioms IPFSLogic.Tests.ReferencePaths.indirect
+#print axioms IPFSLogic.Tests.ReferencePaths.affected
+#print axioms IPFSLogic.Tests.ReferencePaths.self_loop_insufficient
+#print axioms IPFSLogic.Tests.ReferencePaths.no_reverse
+#print axioms IPFSLogic.Tests.ReferencePaths.one_component
+#print axioms IPFSLogic.Tests.ReferencePaths.cannot_separate
+#print axioms IPFSLogic.Tests.ReferencePaths.valid_forward
+#print axioms IPFSLogic.Tests.ReferencePaths.valid_reverse
+#print axioms IPFSLogic.Tests.ReferencePaths.guard_endpoints
+#print axioms IPFSLogic.Tests.ReferencePaths.guard_root
+#print axioms IPFSLogic.Tests.ReferencePaths.reject_cycle
+#print axioms IPFSLogic.Tests.ReferencePaths.reject_crossing
+end VerifyReferencePaths
+
+section VerifyProvision
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Provision
+open IPFSLogic.Provision TDFOL Conditions
+
+/- A world-sensitive action, separated positions and case subjects.
+   These valuations are synthetic, without an assigned jurisdiction. -/
+def evaluateName (s : Symbol Nat) (actor matter : Bool) : Claim Bool :=
+  match s with
+  | .effective code => fun _ t => code = 6 ∧ 3 ≤ t
+  | .bearer _ => fun _ _ => actor = matter
+  | .condition _ => fun w _ => w = true
+  | .standing op _ => fun _ _ => op = .power
+  | .objective _ => fun _ _ => True
+  | .interpretation _ => fun _ _ => False
+
+def reading : DCEC.Scenario (language Nat) Bool where
+  base := {
+    domain := fun _ => Bool
+    interpret := fun f => nomatch f
+    extension := fun {args} pred =>
+      match args,pred with
+      | _,.context s => fun v => evaluateName s (v .agent .here) (v .object (.there .here))
+    ideal := fun _ _ v => v = false }
+  minds := {
+    alternatives := fun _ _ w _ v => v = w
+    ideal := fun a _ _ v => v = a
+    position := fun op _ _ _ _ => op = .power }
+  history := DCEC.probe.history
+  clock := DCEC.probe.clock
+  general := DCEC.probe.general
+
+def rule (k : Force) : Rule := ⟨"body",.unconditional,k,positive "decision"⟩
+def establishes (k : Force) (source : Nat := 6) : Prop :=
+  holds reading.base empty (statement source (rule k)) false 0
+
+theorem power : establishes (.position .power) 6 := fun _ _ _ _ _ => rfl
+theorem purpose : establishes .purpose 6 := fun _ _ _ _ _ => True.intro
+
+theorem noRealization : ¬ establishes .constitutive 6 := by
+  intro law
+  have h : false = true := law 3 (Nat.zero_le _) true true ⟨⟨rfl,Nat.le_refl _⟩,rfl,rfl⟩
+  cases h
+
+theorem noPermission : ¬ establishes (.norm .permission) 6 := by
+  intro law
+  have h : ∃ v : Bool, v = false ∧ v = true :=
+    law 3 (Nat.zero_le _) true true ⟨⟨rfl,Nat.le_refl _⟩,rfl,rfl⟩
+  obtain ⟨_,rfl,e⟩ := h
+  cases e
+
+theorem silent_elsewhere : establishes .constitutive 7 := by
+  intro _ _ _ _ h
+  have impossible : (7 : Nat) = 6 := h.1.1
+  exact False.elim ((by decide : (7 : Nat) ≠ 6) impossible)
+
+theorem distinct_ideals :
+    ¬ Linked reading (atCase reading.base true true) (.norm .obligation) (positive "decision") := by
+  intro link
+  have e : true = false := (link false 0 true).mp rfl
+  cases e
+
+theorem competence :
+    DCEC.denotes reading empty (relativeRule 6 (rule (.position .power))) false 0 :=
+  (translation reading 6 (rule (.position .power)) (fun _ _ _ _ => Iff.rfl) false 0).mpr power
+
+theorem different_case :
+    ¬holds reading.base (atCase reading.base true false) (atom (.bearer "body")) false 3 := by
+  intro h
+  have e : true = false := h
+  cases e
+
+end IPFSLogic.Tests.Provision
+
+#print axioms IPFSLogic.Tests.Provision.power
+#print axioms IPFSLogic.Tests.Provision.purpose
+#print axioms IPFSLogic.Tests.Provision.noRealization
+#print axioms IPFSLogic.Tests.Provision.noPermission
+#print axioms IPFSLogic.Tests.Provision.silent_elsewhere
+#print axioms IPFSLogic.Tests.Provision.distinct_ideals
+#print axioms IPFSLogic.Tests.Provision.competence
+#print axioms IPFSLogic.Tests.Provision.different_case
+end VerifyProvision
+
+section VerifyConditions
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Conditions
+open IPFSLogic.Conditions
+
+def record (voters votersPresent age : Option Nat) : Record :=
+  ⟨fun _ => .unknown,fun k =>
+    if k == "votes" then voters else if k == "present" then votersPresent
+    else if k == "age" then age else none⟩
+
+def fractionMet := share "votes" "present" .atLeast 2 3
+def mature := quantity "age" .atLeast 25
+def eligible := mature.except (positive "disqualified")
+
+theorem equal : evaluate (inspect (record (some 4) (some 6) none)) fractionMet = .yes := rfl
+theorem below : evaluate (inspect (record (some 3) (some 5) none)) fractionMet = .no := rfl
+theorem enough : evaluate (inspect (record (some 4) (some 5) none)) fractionMet = .yes := rfl
+theorem missing : evaluate (inspect (record (some 4) none none)) fractionMet = .unknown := rfl
+theorem impossible : evaluate (inspect (record (some 7) (some 6) none)) fractionMet = .unknown := rfl
+theorem invalidRate : fraction .below 0 1 1 0 = .unknown := rfl
+theorem ageAlone : evaluate (inspect (record none none (some 25))) eligible = .unknown := rfl
+theorem knownShortfall : evaluate (inspect (record none none (some 24))) eligible = .no := rfl
+theorem openEither : evaluate (inspect (record (some 4) (some 6) (some 25))) (.either eligible fractionMet) = .yes := rfl
+theorem strictMajority : fraction .above 3 6 1 2 = .no := rfl
+
+end IPFSLogic.Tests.Conditions
+
+#print axioms IPFSLogic.Tests.Conditions.equal
+#print axioms IPFSLogic.Tests.Conditions.below
+#print axioms IPFSLogic.Tests.Conditions.enough
+#print axioms IPFSLogic.Tests.Conditions.missing
+#print axioms IPFSLogic.Tests.Conditions.impossible
+#print axioms IPFSLogic.Tests.Conditions.invalidRate
+#print axioms IPFSLogic.Tests.Conditions.ageAlone
+#print axioms IPFSLogic.Tests.Conditions.knownShortfall
+#print axioms IPFSLogic.Tests.Conditions.openEither
+#print axioms IPFSLogic.Tests.Conditions.strictMajority
+end VerifyConditions
+
+section VerifyClauses
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Clauses
+open IPFSLogic.Constitution.Clauses IPFSLogic.Constitution.Outline IPFSLogic.Conditions
+
+def specimen : IPFSLogic.Provision.Rule :=
+  ⟨"council", .unconditional, .position .power, positive "convene"⟩
+def unitAt (n : Nat) : Slice := ⟨n,[.scope],specimen,[]⟩
+def entry (n : Nat) : Paragraph :=
+  ⟨⟨.article 1,some 1,1⟩, "digest",unitAt n,[unitAt 4]⟩
+def exampleSource : Source := ⟨(entry 3).ref,"digest",[65,195,169,66]⟩
+
+theorem splitAtBoundary : attach (entry 3) exampleSource =
+    some [⟨0,unitAt 3,[65,195,169]⟩,⟨3,unitAt 4,[66]⟩] := by decide
+theorem splitInside : attach (entry 2) exampleSource = none := by decide
+theorem emptyFirst : attach (entry 0) exampleSource = none := by decide
+theorem repeatedStop : attach (entry 4) exampleSource = none := by decide
+theorem beyond : attach (entry 5) exampleSource = none := by decide
+theorem suffix : attach (entry 3) {exampleSource with content := [65,195,169,66,67]} = none := by decide
+theorem stale : attach (entry 3) {exampleSource with digest := "earlier"} = none := by decide
+theorem another : attach (entry 3) {exampleSource with ref := ⟨.amendment 1,none,1⟩} = none := by decide
+theorem reviewRequired :
+    attach {(entry 3) with first := {(unitAt 3) with concerns := []}} exampleSource = none := by decide
+
+end IPFSLogic.Tests.Clauses
+
+#print axioms IPFSLogic.Tests.Clauses.splitAtBoundary
+#print axioms IPFSLogic.Tests.Clauses.splitInside
+#print axioms IPFSLogic.Tests.Clauses.emptyFirst
+#print axioms IPFSLogic.Tests.Clauses.repeatedStop
+#print axioms IPFSLogic.Tests.Clauses.beyond
+#print axioms IPFSLogic.Tests.Clauses.suffix
+#print axioms IPFSLogic.Tests.Clauses.stale
+#print axioms IPFSLogic.Tests.Clauses.another
+#print axioms IPFSLogic.Tests.Clauses.reviewRequired
+end VerifyClauses
+
+section VerifyMatched
+
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 3500
+namespace IPFSLogic.Tests.Matched
+open Constitution.Archives Constitution.Matched Constitution.Clauses Constitution.Register
+
+def tableAt (x : Effect) : Option Joined :=
+  (recover x).bind fun item =>
+    (USCode.Surface.single (entries.filter (fun p => p.ref == item.1))).bind fun p =>
+      let s : Source := ⟨item.1,p.digest,item.2⟩
+      (attach p s).map (fun intervals => ⟨p,s,intervals⟩)
+
+def check (x : Effect) := (tableAt x).bind identify
+theorem concurrent_read : check concurrent = some concurrent := by decide
+theorem correct_target : check provisions = some provisions := by decide
+theorem repeal_read : check repeal = some repeal := by decide
+theorem wrong_target : check (direct 14) = none := by decide
+theorem wrong_holder : check (direct 18) = none := by decide
+theorem reversed : check (.repeal 18 21) = none := by decide
+theorem reversed_scope : check (.repeal 21 13) = none := by decide
+theorem differentSection : expansion (direct 13) ≠ expansion (direct 19) := by decide
+theorem holder_count : (expansion concurrent).length = 3 := rfl
+
+end IPFSLogic.Tests.Matched
+
+#print axioms IPFSLogic.Tests.Matched.concurrent_read
+#print axioms IPFSLogic.Tests.Matched.correct_target
+#print axioms IPFSLogic.Tests.Matched.repeal_read
+#print axioms IPFSLogic.Tests.Matched.wrong_target
+#print axioms IPFSLogic.Tests.Matched.wrong_holder
+#print axioms IPFSLogic.Tests.Matched.reversed
+#print axioms IPFSLogic.Tests.Matched.reversed_scope
+#print axioms IPFSLogic.Tests.Matched.differentSection
+#print axioms IPFSLogic.Tests.Matched.holder_count
+end VerifyMatched
+
+section VerifyProvisionTape
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.ProvisionTape
+open IPFSLogic.ProvisionTape IPFSLogic.Conditions
+
+def adults := quantity "ageYears" .atLeast 18
+def gate := (Gate.both adults (positive "citizen")).except (positive "exception")
+
+theorem order : emit gate [] =
+    [.item (.quantity "ageYears" .atLeast 18),.item (.fact "citizen"),.conjoin,
+     .item (.fact "exception"),.deny,.conjoin] := rfl
+theorem empty : one [] = none := rfl
+theorem short : one [.top,.choose] = none := rfl
+theorem missingOperand : one [.deny] = none := rfl
+theorem extra : one [.top,.top] = none := rfl
+theorem denial : one [.top,.deny,.deny] = some (.opposite (.opposite .unconditional)) := rfl
+theorem preserved : one (emit gate []) = some gate := exact_one _
+theorem distinct : emit gate [] ≠ emit adults [] := by decide
+
+end IPFSLogic.Tests.ProvisionTape
+
+#print axioms IPFSLogic.Tests.ProvisionTape.order
+#print axioms IPFSLogic.Tests.ProvisionTape.empty
+#print axioms IPFSLogic.Tests.ProvisionTape.short
+#print axioms IPFSLogic.Tests.ProvisionTape.missingOperand
+#print axioms IPFSLogic.Tests.ProvisionTape.extra
+#print axioms IPFSLogic.Tests.ProvisionTape.denial
+#print axioms IPFSLogic.Tests.ProvisionTape.preserved
+#print axioms IPFSLogic.Tests.ProvisionTape.distinct
+end VerifyProvisionTape
+
+section VerifySeparator
+
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2400000
+namespace IPFSLogic.Tests.Separator
+open USCode.Surface USCode.Separator USCode.Choice USCode.Feedback
+
+def prose := w "A may act and must pay."
+def code := w "MC1\t\tA\tmay\tact and\tmust\tpay"
+def packet : USCode.ModalChain.Packet :=
+  ⟨[],w "A",⟨⟨.may,false⟩,w "act and"⟩,⟨⟨.must,false⟩,w "pay"⟩,[]⟩
+def ref : Reference := ⟨9,w "fixture",[],prose,code,w "fixture evidence"⟩
+def reads : Move := [2,1,1,0,1,1]
+def writes : Move := [4,1,1,1,1]
+
+theorem siteChoices : labels packet .toTerm = reads ∧ labels packet .toWords = writes :=
+  ⟨rfl,rfl⟩
+theorem editForward : draft .toTerm prose reads = some code := by decide
+theorem editBack : draft .toWords code writes = some prose := by decide
+theorem exactForward : run .toTerm prose reads = some code := by decide
+theorem exactBack : run .toWords code writes = some prose := by decide
+theorem lostBoundary : draft .toTerm prose reads.dropLast = none := by decide
+theorem extraBoundary : draft .toWords code (writes ++ [1]) = none := by decide
+theorem sameSpellingWrongColumns : run .toTerm prose [2,1,1,1,0,1] = none := by decide
+theorem notationIsRequired : draft .toWords (code.drop 4) writes = none := by decide
+theorem rawButNoReparse : draft .toWords code [4,1,1,4,1] ≠ none ∧
+    run .toWords code [4,1,1,4,1] = none := by decide
+
+def scripted : Policy := fun d _ => match d with
+  | .toTerm => reads
+  | .toWords => writes
+
+theorem cycles : USCode.DefinitionRollout.pairedLoss prose code (observe scripted prose code) = 0 :=
+  (both scripted prose code).mpr ⟨exactForward,exactBack⟩
+
+theorem lossOnSwap :
+    USCode.DefinitionRollout.pairedLoss prose (code ++ [32]) (observe scripted prose (code ++ [32])) ≠ 0 := by
+  intro h
+  have eq := ((both _ _ _).mp h).1
+  exact (by decide : some code ≠ some (code ++ [32])) (exactForward.symm.trans eq)
+
+#guard (teach ref).isSome
+#guard (teach {ref with evidence := []}).isNone
+#guard (teach {ref with wire := code ++ [32]}).isNone
+#guard (teach {ref with sentence := w "A may act and may pay."}).isNone
+
+def runs (s : String) : Bool := Id.run do
+  let x := w s
+  let some c := USCode.ModalChain.forward x | return false
+  let y := USCode.ModalChain.encode c
+  let some e := teach {ref with sentence := x, wire := y} | return false
+  for d in [Direction.toTerm,Direction.toWords] do
+    let m := labels e.packet d
+    if realized e d m .direct != 1024 then return false
+    if realized e d m .repeatedProof >= 1024 then return false
+    if realized e d m .repeatedClause >= 1024 then return false
+    if realized e d m .missingProof != 0 then return false
+    if realized e d m .omitted != 0 then return false
+    if realized e d m .otherPosition != 0 then return false
+    if realized e d (m ++ [0]) .direct != 0 then return false
+  return true
+
+#guard runs "A may act and must pay."
+#guard runs "The board shall act or may not act."
+#guard runs "The board may, if eligible, act but must not object."
+#guard runs "Notice\nThe board may act and shall pay."
+#guard runs "Public notice\nTwo boards\nThe first may act and the other must wait."
+#guard runs "A may act or must pay but shall report."
+#guard runs "Café rules\nA bank is required to act and is permitted to waive."
+#guard runs "shall act and shall pay."
+#guard runs "Item\nshall act and shall pay."
+#guard !runs "A bank shall file."
+#guard !runs "A bank shall act as the case may be."
+#guard !runs "A shall enter and may not."
+
+end IPFSLogic.Tests.Separator
+
+#print axioms IPFSLogic.Tests.Separator.siteChoices
+#print axioms IPFSLogic.Tests.Separator.editForward
+#print axioms IPFSLogic.Tests.Separator.editBack
+#print axioms IPFSLogic.Tests.Separator.exactForward
+#print axioms IPFSLogic.Tests.Separator.exactBack
+#print axioms IPFSLogic.Tests.Separator.lostBoundary
+#print axioms IPFSLogic.Tests.Separator.extraBoundary
+#print axioms IPFSLogic.Tests.Separator.sameSpellingWrongColumns
+#print axioms IPFSLogic.Tests.Separator.notationIsRequired
+#print axioms IPFSLogic.Tests.Separator.rawButNoReparse
+#print axioms IPFSLogic.Tests.Separator.cycles
+#print axioms IPFSLogic.Tests.Separator.lossOnSwap
+end VerifySeparator
+
+section VerifyModalChain
+
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2000000
+namespace IPFSLogic.Tests.ModalChain
+open USCode.Surface USCode.ModalChain
+
+def unitText := w "Notice\nThe board may file and shall not destroy the record."
+def item : Packet := ⟨w "Notice\n",w "The board",⟨⟨.may,false⟩,w "file and"⟩,
+  ⟨⟨.shallNot,false⟩,w "destroy the record"⟩,[]⟩
+
+theorem found : forward unitText = some item := by decide
+
+theorem recovered : inverse (encode item) = some unitText := (from_text found).2.2
+
+theorem preserved :
+    forward (w "A court may, on request, defer, but must not, without cause, refuse.") =
+      some ⟨[],w "A court",⟨⟨.may,true⟩,w "on request, defer, but"⟩,
+        ⟨⟨.mustNot,true⟩,w "without cause, refuse"⟩,[]⟩ := by decide
+
+theorem extended :
+    forward (w "An agency is required to file and is allowed to object or may not participate.") =
+      some ⟨[],w "An agency",⟨⟨.required,false⟩,w "file and"⟩,
+        ⟨⟨.allowed,false⟩,w "object or"⟩,[⟨⟨.mayNot,false⟩,w "participate"⟩]⟩ := by decide
+
+theorem open_roles :
+    forward (w "The agency shall report as the director may require.") =
+      some ⟨[],w "The agency",⟨⟨.shall,false⟩,w "report as the director"⟩,
+        ⟨⟨.may,false⟩,w "require"⟩,[]⟩ := by decide
+
+theorem unicode_bytes : inverse (encode
+    ⟨w "Règles\n",w "The café",⟨⟨.shall,false⟩,w "close and"⟩,
+     ⟨⟨.may,false⟩,w "reopen"⟩,[]⟩) =
+    some (w "Règles\nThe café shall close and may reopen.") := by decide
+
+#guard forward (w "The agency shall act.") == none
+#guard forward (w "The agency shall act and may.") == none
+#guard forward (w "The agency shall may act.") == none
+#guard forward (w "The agency shall act and may act") == none
+#guard forward (w "The agency shall act and 'may' act.") == none
+#guard forward (w "The agency shall act and “may” act.") == none
+#guard forward (w "The agency shall act, as the case may be.") == none
+#guard forward (w "The agency shall act.\nIt must file and may object.") == none
+#guard forward (w "A may b may c may d may e may f may g may h may i may j.") == none
+#guard readTerm (w "MC1\t\tThe board\tmay\tfile") == none
+#guard readTerm (w "MC1\t\tThe board\tmay\tfile and\tshall\tnot act") == none
+#guard readTerm (w "MC1\t\tThe board\tmay\tfile and\tshall\tact\t") == none
+#guard readTerm (w "MC1\t\tThe board\tMay\tfile and\tshall\tact") == none
+
+end IPFSLogic.Tests.ModalChain
+
+#print axioms IPFSLogic.Tests.ModalChain.found
+#print axioms IPFSLogic.Tests.ModalChain.recovered
+#print axioms IPFSLogic.Tests.ModalChain.preserved
+#print axioms IPFSLogic.Tests.ModalChain.extended
+#print axioms IPFSLogic.Tests.ModalChain.open_roles
+#print axioms IPFSLogic.Tests.ModalChain.unicode_bytes
+end VerifyModalChain
+
+section VerifyOutline
+
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 3000000
+namespace IPFSLogic.Tests.Outline
+open Constitution Constitution.Outline USCode.Surface
+
+def passage : Ref := ⟨.article 1,some 1,1⟩
+def row : Position := ⟨.articles,8,⟨w "p",.text passage,none⟩⟩
+def item : Block := ⟨.articles,8,w "p",w "Congress."⟩
+def entry : Aligned := ⟨row,item⟩
+
+theorem receives : align [row] [item] = some [entry] := by decide
+theorem recovers : [entry].map Aligned.block = [item] := (exact_alignment receives).2.1
+
+theorem deletion : align [row] [] ≠ some [entry] :=
+  no_omission receives (by decide)
+
+theorem same_shape_changed_text :
+    align [row] [{item with content := w "Different."}] ≠ some [entry] :=
+  no_omission receives (by decide)
+
+theorem mismatched_page : align [row] [{item with page := .rights}] = none := by decide
+theorem blank : align [row] [{item with content := w " "}] = none := by decide
+
+def caption : Position := ⟨.rights,28,Outline.headSlot "h3" (w "Amendment I") (.amendment 1) none⟩
+theorem stale_header :
+    align [caption] [⟨.rights,28,w "h3",w "Amendment II"⟩] = none := by decide
+
+#guard Outline.articles.length == 125
+#guard Outline.rights.length == 52
+#guard Outline.further.length == 127
+#guard Outline.all.length == 304
+#guard Outline.citations.length == 139
+#guard Outline.citations.eraseDups.length == 139
+#guard (Outline.citations.map Ref.division).eraseDups.length == 35
+#guard Outline.citations.contains ⟨.article 1,some 8,18⟩
+#guard !(Outline.citations.contains ⟨.article 1,some 8,19⟩)
+#guard Outline.citations.contains ⟨.amendment 18,some 3,1⟩
+#guard Outline.citations.contains ⟨.amendment 21,some 1,1⟩
+#guard Outline.citations.contains ⟨.amendment 25,some 4,2⟩
+#guard Outline.citations.contains ⟨.amendment 27,none,1⟩
+#guard !fits row {item with ordinal := 9}
+#guard !fits row {item with content := w "note\tblended"}
+#guard !fits row {item with content := w "unread\x00trailing"}
+#guard align [row] [item,item] == none
+
+end IPFSLogic.Tests.Outline
+
+#print axioms IPFSLogic.Tests.Outline.receives
+#print axioms IPFSLogic.Tests.Outline.recovers
+#print axioms IPFSLogic.Tests.Outline.deletion
+#print axioms IPFSLogic.Tests.Outline.same_shape_changed_text
+#print axioms IPFSLogic.Tests.Outline.mismatched_page
+#print axioms IPFSLogic.Tests.Outline.blank
+#print axioms IPFSLogic.Tests.Outline.stale_header
+end VerifyOutline
+
+section VerifyConcordance
+
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+namespace IPFSLogic.Tests.Concordance
+open USCode.Surface (w)
+open Constitution.Outline Constitution.Concordance
+
+def x : Section := ⟨.article 1,some 8⟩
+def y : Section := ⟨.amendment 1,none⟩
+def r : Witness := ⟨x,w "No power"⟩
+def s : Witness := ⟨x,w "No\npower "⟩
+
+theorem compared : checked r s = some ⟨r,s,.layout⟩ := by decide
+
+theorem space : tokens r.content = tokens s.content :=
+  preserve_wording compared (by decide)
+
+theorem negation : Constitution.Concordance.compare (w "No power") (w "power") = .wording :=
+  (different_words _ _).mpr (by decide)
+
+theorem revision : checked r {s with part := y} = none := cross_reference (by decide)
+
+theorem differs : Constitution.Concordance.compare (w "One") (w "one") = .wording := by decide
+
+#guard Constitution.Concordance.compare (w "a") (w "a") == .same
+#guard Constitution.Concordance.compare (w "a, b") (w "a b") == .wording
+#guard Constitution.Concordance.compare (w "a-b") (w "a b") == .wording
+#guard Constitution.Concordance.compare (w "a b") (w "a\tb\r\n") == .layout
+#guard Constitution.Concordance.compare (w "a b") (w "a b") == .wording
+#guard Constitution.Concordance.compare (w "except income") (w "income") == .wording
+#guard parts.length == 74
+
+end IPFSLogic.Tests.Concordance
+
+#print axioms IPFSLogic.Tests.Concordance.compared
+#print axioms IPFSLogic.Tests.Concordance.space
+#print axioms IPFSLogic.Tests.Concordance.negation
+#print axioms IPFSLogic.Tests.Concordance.revision
+#print axioms IPFSLogic.Tests.Concordance.differs
+end VerifyConcordance
+
+section VerifyRatification
+
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+namespace IPFSLogic.Tests.Ratification
+open Constitution.Ratification
+
+def lower : Vote := ⟨[1,2,3],[1,2]⟩
+def upper : Vote := ⟨[4,5,6],[4,5]⟩
+def file : Docket := ⟨[10,11,12,13],.congress lower upper,true,
+  .legislatures,.legislatures,[10,11,12],1900,false,false,[],[]⟩
+
+theorem congressional : check file = true := by decide
+theorem threshold_exact : distinct file.ratifiers * 4 = distinct file.states * 3 := by decide
+
+theorem state_route :
+    check {file with
+      origin := .convention [10,11,12] true
+      designated := .conventions
+      observed := .conventions} = true := by decide
+
+theorem repeated_votes :
+    check {file with ratifiers := [10,10,10,11]} = false := by decide
+
+theorem off_roll : check {file with ratifiers := [10,11,25]} = false := by decide
+
+theorem no_consent : check {file with losesEqualVote := [13]} = false := by decide
+
+theorem with_consent :
+    check {file with losesEqualVote := [13],consents := [13]} = true := by decide
+
+theorem early : check {file with yearMade := 1807, affectsFirst := true} = false := by decide
+
+theorem single_chamber :
+    check {file with origin := .congress lower ⟨[3,4],[3]⟩} = false := by decide
+
+#guard !fraction 2 3 ⟨[],[]⟩
+#guard !fraction 0 0 lower
+#guard !check {file with proposed := false}
+#guard !check {file with yearMade := 1806, affectsFourth := true}
+#guard check {file with yearMade := 1808, affectsFourth := true}
+#guard !check {file with origin := .convention [10,11] true}
+#guard !check {file with origin := .convention [10,11,12] false}
+#guard !check {file with observed := .conventions}
+#guard !check {file with states := [10,11,12,13,14]}
+#guard !check {file with consents := [17]}
+#guard !check {file with losesEqualVote := [17],consents := [17]}
+#guard Constitution.Outline.citations.contains amendmentClause
+#guard Constitution.Outline.citations.contains foundingClause
+#guard earlyLimits.all Constitution.Outline.citations.contains
+
+end IPFSLogic.Tests.Ratification
+
+#print axioms IPFSLogic.Tests.Ratification.congressional
+#print axioms IPFSLogic.Tests.Ratification.threshold_exact
+#print axioms IPFSLogic.Tests.Ratification.state_route
+#print axioms IPFSLogic.Tests.Ratification.repeated_votes
+#print axioms IPFSLogic.Tests.Ratification.off_roll
+#print axioms IPFSLogic.Tests.Ratification.no_consent
+#print axioms IPFSLogic.Tests.Ratification.with_consent
+#print axioms IPFSLogic.Tests.Ratification.early
+#print axioms IPFSLogic.Tests.Ratification.single_chamber
+end VerifyRatification
+
+section VerifyRepeal
+
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+namespace IPFSLogic.Tests.Repeal
+open Constitution.Repeal Constitution.Ratification
+
+/- Synthetic clocks and dockets. No historical certification. -/
+def clock : Calendar := ⟨fun t => 1900+t,fun t => t+7,fun t => t+1,Nat.lt_succ_self⟩
+
+def application (m : Method) (t : Nat) : Docket :=
+  ⟨[1,2,3,4],.convention [1,2,3] true,true,m,m,[1,2,3],1900+t,false,false,[],[]⟩
+
+def first : Filing := ⟨0,4,application .legislatures 4⟩
+def last : Filing := ⟨9,16,application .conventions 16⟩
+def timeline : Record := ⟨clock,first,last⟩
+
+theorem legislature : timely clock first .legislatures := by decide
+theorem wrong_body : ¬timely clock first .conventions := by decide
+
+theorem boundary : timely clock last .conventions := by decide
+theorem expired : ¬timely clock ⟨9,17,application .conventions 17⟩ .conventions := by decide
+
+theorem replaced : replacement timeline 16 := ⟨boundary,Nat.le_refl _⟩
+theorem lag : ¬earlierBan timeline 4 := delayed timeline
+theorem no_restart : ¬earlierBan timeline 24 :=
+  (no_revival replaced (by decide : 16 ≤ 24)).2
+
+theorem old_applied : earlierBan timeline 5 :=
+  ⟨⟨⟨legislature,by decide⟩,fun h => (by decide : ¬16 ≤ 5) h.2⟩,by decide⟩
+
+def cargo (violation : Prop) : Circumstances :=
+  ⟨.transport,True,False,True,False,False,True,True,False,violation⟩
+
+theorem new_applies_to_case : applies timeline (cargo True) True 16 :=
+  (later_rule replaced).mpr ⟨True.intro,.inl rfl,True.intro,True.intro,.inl True.intro,True.intro⟩
+
+theorem absence_of_violation : ¬applies timeline (cargo False) True 16 :=
+  no_local_violation replaced (fun h => h)
+
+theorem no_prior_beverage_basis : ¬formerScope (cargo True) := fun h => h.2.1
+
+theorem no_return : ¬Move .replaced .prohibiting := by intro h; cases h
+theorem can_stutter : TLA.square system.step system.view .replaced .replaced := .inr rfl
+
+#guard sources.length == 6
+#guard sources.eraseDups.length == 6
+#guard sources.all Constitution.Outline.citations.contains
+#guard !(decide (timely clock {first with submitted := 6} .legislatures))
+#guard !(decide (timely clock {first with vote := application .legislatures 5} .legislatures))
+
+end IPFSLogic.Tests.Repeal
+
+#print axioms IPFSLogic.Tests.Repeal.legislature
+#print axioms IPFSLogic.Tests.Repeal.wrong_body
+#print axioms IPFSLogic.Tests.Repeal.boundary
+#print axioms IPFSLogic.Tests.Repeal.expired
+#print axioms IPFSLogic.Tests.Repeal.replaced
+#print axioms IPFSLogic.Tests.Repeal.lag
+#print axioms IPFSLogic.Tests.Repeal.no_restart
+#print axioms IPFSLogic.Tests.Repeal.old_applied
+#print axioms IPFSLogic.Tests.Repeal.new_applies_to_case
+#print axioms IPFSLogic.Tests.Repeal.absence_of_violation
+#print axioms IPFSLogic.Tests.Repeal.no_prior_beverage_basis
+#print axioms IPFSLogic.Tests.Repeal.no_return
+#print axioms IPFSLogic.Tests.Repeal.can_stutter
+end VerifyRepeal
+
+section VerifyBilateral
+
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1800000
+namespace IPFSLogic.Tests.Bilateral
+open USCode.Surface USCode.Pointer USCode.Choice USCode.Bilateral
+
+def permit := w "The board is authorized to act."
+def negative := w "Some reports are not public."
+def openText := w "The board is liable for fees."
+def underSpecified := w "Details follow."
+
+#guard (inspect surface .toTerm permit).left.isSome
+#guard (inspect surface .toTerm permit).right.isNone
+#guard (inspect surface .toTerm negative).left.isNone
+#guard (inspect surface .toTerm negative).right.isSome
+#guard (inspect surface .toTerm openText).left.isSome
+#guard (inspect surface .toTerm openText).right.isSome
+#guard (inspect surface .toTerm openText).single.isNone
+#guard (inspect surface .toTerm underSpecified) == ⟨none,none⟩
+#guard (closedCycle surface .toTerm permit).isSome
+#guard (closedCycle surface .toTerm negative).isSome
+#guard (closedCycle surface .toTerm openText).isNone
+#guard (closedCycle surface .toTerm underSpecified).isNone
+#guard (Menu.single ⟨some [8],some [8]⟩).isNone
+#guard (Menu.single ⟨none,some []⟩) == some ⟨.right,[]⟩
+
+def repeated : Pair := ⟨USCode.Feedback.passive,USCode.Feedback.passive⟩
+#guard (inspect repeated .toTerm permit).single.isNone
+#guard (closedCycle repeated .toTerm permit).isNone
+
+def back := (inspect surface .toTerm openText).left.getD []
+#guard (inspect surface .toWords back).single == some ⟨.left,openText⟩
+#guard (closedCycle surface .toWords back).isNone
+
+theorem both_ways (s : Text) (r : Reading)
+    (h : closedCycle surface .toTerm s = some r) :
+    (inspect surface .toWords r.output).single = some ⟨r.lane,s⟩ :=
+  (closed_cycle h).2
+
+theorem no_guess (m : Menu) (x : Text) (a : m.left = some x) (b : m.right = some x) :
+    m.single = none := collision m a b
+
+end IPFSLogic.Tests.Bilateral
+
+#print axioms IPFSLogic.Tests.Bilateral.both_ways
+#print axioms IPFSLogic.Tests.Bilateral.no_guess
+end VerifyBilateral
+
+section VerifyCollective
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Collective
+open IPFSLogic.Collective
+
+def full : Group Bool := fun _ => True
+def w : Bool × Bool := (true,true)
+def both : Claim (Bool × Bool) := fun x _ => x = w
+
+theorem distributed_only :
+    distributed splitView full both w 7 ∧ ¬everyone splitView full both w 7 := by
+  constructor
+  · intro v r
+    have h : true = v.1 := r true True.intro
+    have k : true = v.2 := r false True.intro
+    exact Prod.ext h.symm k.symm
+  · intro h
+    have impossible : (true,false) = w :=
+      h (true,false) ⟨true,True.intro,rfl⟩
+    exact Bool.noConfusion (congrArg Prod.snd impossible)
+
+theorem one_observer :
+    common splitView (fun a => a = true) anySignal w 0 := by
+  apply introduce splitView (fun a => a = true)
+    (p := fun x _ => x.1 = true) (fun _ _ h => Or.inl h)
+  · rintro x _ e y ⟨a,rfl,h⟩
+    have eq : x.1 = y.1 := h
+    exact eq.symm.trans e
+  · rfl
+
+theorem adding_member :
+    common splitView (fun a => a = true) anySignal w 0 ∧
+    ¬common splitView full anySignal w 0 :=
+  ⟨one_observer,everyone_is_weaker.2⟩
+
+theorem no_observers :
+    everyone splitView (fun _ => False) (neg anySignal) w 0 ∧
+    ¬common splitView (fun _ => False) (neg anySignal) w 0 := by
+  constructor
+  · rintro _ ⟨_,h,_⟩
+    exact h.elim
+  · exact fun h => truth _ _ _ w 0 h (Or.inl rfl)
+
+theorem witnesses :
+    ¬ FixedPoint.AG
+      (fun x y => edge (splitView.alternatives .knowledge) full x 0 y)
+      (fun x => anySignal x 0) w :=
+  fun h => everyone_is_weaker.2 ((path_fixed_point _ anySignal w 0).mpr h)
+
+end IPFSLogic.Tests.Collective
+
+#print axioms IPFSLogic.Tests.Collective.distributed_only
+#print axioms IPFSLogic.Tests.Collective.one_observer
+#print axioms IPFSLogic.Tests.Collective.adding_member
+#print axioms IPFSLogic.Tests.Collective.no_observers
+#print axioms IPFSLogic.Tests.Collective.witnesses
+end VerifyCollective
+
+section VerifyFeedback
+
+/- Counterexamples and regression controls over synthetic clauses. -/
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
+namespace IPFSLogic.Tests.FeedbackCases
+
+open USCode USCode.Feedback USCode.Surface
+
+def license : Status.Clause :=
+  ⟨w "When active, ", w "the board", false, true, .affirmed, false,
+    .authorizesDirects, w "record Δ under § 1"⟩
+
+def sample : Reference :=
+  ⟨8,w "edition/section/span",w "(a) ",Status.render license,Status.encode license,w "proof8"⟩
+
+def lookupCase := confirm passive sample
+
+def score (p : Attempt) : Nat := reward lookupCase p
+
+#guard Status.forward (w "When active, the board is hereby authorized and directed to record Δ under § 1.") == some license
+#guard Status.forward (w "The board is authorized to record but is required to wait.") == none
+#guard Status.forward (w "No person is not required to report.") == none
+#guard Status.forward (w "The board is not authorized and directed to report.") == none
+#guard Status.forward (w "Whenever asked the board is required to report.") == none
+#guard Status.forward (w "The board is required to.") == none
+#guard Status.forward (w "There is required to be a hearing.") == none
+#guard Status.forward (w "The board  is required to report.") == none
+#guard Status.forward (w "The board is required to report.\n") == none
+#guard Status.readTerm (sample.wire ++ [9]) == none
+#guard Status.readTerm ((w "S9") ++ sample.wire.drop 2) == none
+#guard ((Status.forward (w "No applicant is prohibited from filing.")).map Status.Clause.sign) == some (.noSubject true)
+#guard ((Status.forward (w "The agent is not required to file.")).map Status.Clause.sign) == some .denied
+#guard ((Status.forward (w "There are authorized to be appropriated, and are appropriated, sums.")).map Status.Clause.directFiscalCue) == some true
+#guard ((Predication.forward (w "The filing is complete.")).map Predication.Packet.readingSet) == some .inPossible
+#guard ((Predication.forward (w "Some reports are not public.")).map Predication.Packet.readingSet) == some .someOut
+#guard ((Predication.forward (w "Every notice is a report.")).map Predication.Packet.readingSet) == some .allIn
+#guard ((Predication.forward (w "No notice is a report.")).map Predication.Packet.readingSet) == some .allOut
+#guard Predication.forward (w "No notice is not a report.") == none
+#guard Predication.readTerm (w "statedAs bad fields") == none
+#guard Predication.forward (w "The report is \"final\".") == none
+
+#guard score ⟨sample,[],[]⟩ == 1024
+#guard score ⟨{sample with position := 9},[],[]⟩ == 0
+#guard score ⟨{sample with source := w "other edition"},[],[]⟩ == 0
+#guard score ⟨{sample with before := []},[],[]⟩ == 0
+#guard score ⟨{sample with sentence := sample.sentence.dropLast},[],[]⟩ == 0
+#guard score ⟨{sample with wire := Status.encode {license with predicate := .authorizes}},[],[]⟩ == 0
+#guard score ⟨{sample with evidence := []},[],[]⟩ == 0
+#guard score ⟨sample,[sample.evidence],[]⟩ == 1017
+#guard score ⟨sample,[sample.evidence,sample.evidence],[]⟩ == 1010
+#guard score ⟨sample,[],[sample.wire]⟩ == 1024 - (sample.wire.length + 1)
+#guard score ⟨sample,[w "other"],[]⟩ == 0
+#guard score ⟨sample,[],[w "different statement"]⟩ == 0
+#guard score ⟨sample,[],List.replicate 20 sample.wire⟩ == 1
+#guard (confirm passive {sample with evidence := []}).isNone
+#guard (confirm passive {sample with sentence := sample.sentence ++ [32]}).isNone
+#guard (confirm predication sample).isNone
+
+theorem correctBytes :
+    sample.sentence = w "When active, the board is hereby authorized and directed to record Δ under § 1." := rfl
+
+theorem emptyAsAbstention (p : Attempt) :
+    reward (d := passive) none p = 0 := absent _ p
+
+theorem maximalForExact (c : Checked predication) :
+    reward (some c) ⟨c.row,[],[]⟩ = 1024 := ideal c
+
+theorem completeIfRewarded {c : Checked passive} {p : Attempt}
+    (h : 0 < reward (some c) p) :
+    Status.inverse p.answer.wire = some p.answer.sentence :=
+  (completeIfPaid h).2.2
+
+theorem wrongContext {c : Checked predication} {p : Attempt}
+    (h : p.answer.before ≠ c.row.before) :
+    reward (some c) p = 0 := wrongOccurrence (.inr (.inr (.inl h)))
+
+theorem cannotOmitText {c : Checked passive} {p : Attempt}
+    (h : p.answer.sentence ≠ c.row.sentence) :
+    reward (some c) p = 0 := wrongText (.inl h)
+
+end IPFSLogic.Tests.FeedbackCases
+
+#print axioms IPFSLogic.Tests.FeedbackCases.correctBytes
+#print axioms IPFSLogic.Tests.FeedbackCases.emptyAsAbstention
+#print axioms IPFSLogic.Tests.FeedbackCases.maximalForExact
+#print axioms IPFSLogic.Tests.FeedbackCases.completeIfRewarded
+#print axioms IPFSLogic.Tests.FeedbackCases.wrongContext
+#print axioms IPFSLogic.Tests.FeedbackCases.cannotOmitText
+end VerifyFeedback
+
+section VerifyIntervention
+
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1200000
+namespace IPFSLogic.Tests.Intervention
+open USCode USCode.Pointer USCode.Choice USCode.Feedback USCode.Surface USCode.Intervention
+
+def c := Predication.statedAs [] (w "Some ") (w "reports") (w " are ") (w "not ")
+  [] (w "public") [46] .someOut
+def r : Reference := ⟨24,w "synthetic",[],w "Some reports are not public.",
+  Predication.encode c,w "test24"⟩
+def s : Reference := {r with position := 25, evidence := w "test25"}
+
+def direct : Bidirectional :=
+  ⟨⟨⟨83,[0,5,12,17,21,21,27]⟩,.direct⟩,⟨⟨83,[]⟩,.direct⟩⟩
+def noProof := {direct with decode := {direct.decode with form := .missingProof}}
+def longProof := {direct with encode := {direct.encode with form := .repeatedProof}}
+def longClause := {direct with encode := {direct.encode with form := .repeatedClause}}
+def swapped := {direct with encode := {direct.encode with form := .otherPosition}}
+def wrong := {direct with decode := ⟨⟨82,[]⟩,.direct⟩}
+def gap := {direct with encode := ⟨⟨83,[0,5,12,17,21,21,26]⟩,.direct⟩}
+
+def trial (ref : Reference) (x y : Bidirectional) : List Observation :=
+  match classExample ref with
+  | none => []
+  | some e => [⟨predication,e,x,y⟩]
+
+def effect (x y : Bidirectional) := (trial r x y).map Observation.effect
+def repair := trial r gap direct
+def valid := trial s direct direct
+
+#guard effect gap direct == [.fixed]
+#guard effect direct direct == [.retained]
+#guard effect direct wrong == [.regressed]
+#guard effect gap wrong == [.unresolved]
+#guard effect direct noProof == [.regressed]
+#guard effect direct swapped == [.regressed]
+#guard effect direct longProof == [.regressed]
+#guard effect direct longClause == [.regressed]
+#guard !(accept [] [])
+#guard accept [r] repair
+#guard !(accept [s] repair)
+#guard !(accept [r] (trial r direct gap))
+#guard accept [r,s] (repair ++ valid)
+#guard !(accept [s,r] (repair ++ valid))
+#guard !(accept [r,s] (repair ++ repair))
+#guard !(accept [r,s] repair)
+#guard !(accept [r] (repair ++ valid))
+#guard !(accept [r] (trial r direct noProof))
+#guard !(accept [r] (trial r direct longProof))
+#guard !(accept [r] (trial r direct longClause))
+#guard !(accept [r] (trial r direct swapped))
+#guard !(accept [r] (trial r direct wrong))
+
+theorem every_accepted_position {xs : List Observation} {refs : List Reference}
+    (ok : accept refs xs = true) (obs : Observation) (mem : obs ∈ xs) :
+    validate .toWords obs.reference.checked.row.wire obs.after.decode.move =
+      some obs.reference.checked.row.sentence :=
+  (checks_both obs.reference ((exact_iff _ _).mpr ((no_omission ok).2.2 obs mem))).2.1
+
+end IPFSLogic.Tests.Intervention
+
+#print axioms IPFSLogic.Tests.Intervention.every_accepted_position
+end VerifyIntervention
+
+section VerifyModal
+
+/- Synthetic controls. A scope judgment is still needed for all inputs. -/
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
+namespace IPFSLogic.Tests.ModalCases
+open USCode USCode.Surface USCode.Modal USCode.Modality
+
+def cut : Packet :=
+  ⟨[],[],.named,w "The board",.shall,true,true,w "without consent, disclose the data"⟩
+def sample : Packet :=
+  ⟨w "Records\n", w "(a) When open, ", .each false, w "agency", .may, false,
+    false,w "file Δ under § 1"⟩
+
+#guard forward (w "The board shall not, without consent, disclose the data.") == some cut
+#guard cut.actionPhrase == w ", without consent, disclose the data"
+#guard (hypotheses cut) == [.prohibition,.requiredOmission]
+#guard forward (w "Records\n(a) When open, each agency may file Δ under § 1.") == some sample
+#guard sample.binder.quantifies
+#guard context sample == w "Records\n(a) When open, "
+#guard (hypotheses sample) == [.permission]
+#guard readTerm (encode sample) == some sample
+#guard inverse (encode sample) == some (render sample)
+#guard forward (w "Each worker may file the record.") == some RuleWitness.permit.packet
+#guard forward (w "Each worker must file the record.") == some RuleWitness.duty.packet
+#guard readTerm (w "M1" ++ (encode cut).drop 2) == none
+#guard readTerm (encode cut ++ [9]) == none
+#guard readTerm (encode {cut with payload := []}) == none
+#guard readTerm (encode {cut with actor := w "Such other information as the Secretary"}) == none
+#guard inverse (encode {cut with negative := false}) != some (render cut)
+#guard inverse (encode {sample with binder := .named}) != some (render sample)
+#guard inverse (encode {sample with condition := []}) != some (render sample)
+#guard inverse (encode {sample with preceding := []}) != some (render sample)
+#guard forward (w "Such other information as the Secretary may require.") == none
+#guard forward (w "No worker shall not report.") == none
+#guard forward (w "Any officer must NOT report.") == none
+#guard forward (w "The agency may never provide it.") == none
+#guard forward (w "The agency shall not not file.") == none
+#guard forward (w "The agency shall not, under any condition file.") == none
+#guard forward (w "The agency shall, without consent, not file.") == none
+#guard forward (w "If the agency may file, it shall report.") == none
+#guard forward (w "Each worker must file and may appeal.") == none
+#guard forward (w "The board shall report.\nThe agency may file.") == none
+#guard forward (w "Each worker may file  a report.") == none
+#guard forward (w "Each worker may file.\n") == none
+#guard forward (w "Each worker may file; each worker is present.") == none
+#guard forward (w "The official may.") == none
+#guard forward (w "The official shall act") == none
+#guard forward (w "The official\tshall act.") == none
+#guard forward (w "The official shall act.\x00") == none
+#guard forward (w "The official may act on May 21.") == none
+#guard (forward (w "No person may file.")).map hypotheses == some [.prohibition,.noPermission]
+#guard (forward (w "No person shall file.")).map hypotheses == some [.prohibition,.requiredOmission,.noDuty]
+#guard (forward (w "The agency may not file.")).map hypotheses == some [.prohibition,.noPermission,.permitOmission]
+#guard (forward (w "No more workers shall file.")).map hypotheses == some []
+#guard resolve (w "No member of staff") .may == .NMay
+#guard resolve (w "No member of staff") .mayNot == .unresolved
+#guard resolve (w "no member") .shall == .unresolved
+#guard resolve (w "No member of") .shall == .unresolved
+#guard resolve (w "No more") .may == .unresolved
+#guard resolve (w "No one") .must == .unresolved
+#guard resolve (w "Neither member") .must == .unresolved
+#guard resolve (w "No pèrson") .must == .unresolved
+#guard resolve (w "No staff") .required == .NRequired
+#guard resolve (w "No staff") .permitted == .NPermitted
+#guard resolve (w "No staff") .allowed == .NAllowed
+
+theorem conditionRetained {s : Text} {p : Proposal} (h : forward s = some p.packet) :
+    render p.packet = s ∧ p.sense ∈ p.packet.mode.readings := ⟨(fromText h).1,p.supported⟩
+
+theorem observedIsNotIdeal :
+    ¬ RuleWitness.data.mind.ideal () RuleWitness.observed 0 RuleWitness.observed :=
+  fun h => RuleWitness.doesNotFollow.2.2.2 0 (RuleWitness.doesNotFollow.1 _ h)
+
+end IPFSLogic.Tests.ModalCases
+
+#print axioms IPFSLogic.Tests.ModalCases.conditionRetained
+#print axioms IPFSLogic.Tests.ModalCases.observedIsNotIdeal
+end VerifyModal
+
+section VerifyPointer
+/- Synthetic local controls. No corpus, model, files or plugins. -/
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
+namespace IPFSLogic.Tests.PointerCases
+open USCode USCode.Pointer USCode.Surface USCode.Feedback USCode.Choice
+
+def permission : Status.Clause :=
+  ⟨w "When active, ", w "the board", false, true, .affirmed, false,
+    .authorizesDirects, w "record Δ under § 1"⟩
+
+def src := w "When active, the board is hereby authorized and directed to record Δ under § 1."
+def header : Reference := ⟨8,w "test",w "(a) ",src,Status.encode permission,w "proof8"⟩
+def a : Move := ⟨12,[13,22,59]⟩
+
+#guard passiveMove .toTerm permission == a
+#guard draft .toTerm src a == some header.wire
+#guard validate .toTerm src a == some header.wire
+#guard validate .toWords header.wire ⟨12,[]⟩ == some src
+#guard (draft .toWords header.wire ⟨13,[]⟩).isSome
+#guard validate .toWords header.wire ⟨13,[]⟩ == none
+#guard validate .toWords header.wire ⟨12,[0]⟩ == none
+#guard validate .toTerm src ⟨12,[13,22]⟩ == none
+#guard validate .toTerm src ⟨12,[13,22,59,59]⟩ == none
+#guard validate .toTerm src ⟨12,[13,22,60]⟩ == none
+#guard validate .toTerm src ⟨12,[12,22,59]⟩ == none
+#guard validate .toTerm src ⟨12,[14,22,59]⟩ == none
+#guard validate .toTerm src ⟨12,[13,21,59]⟩ == none
+#guard validate .toTerm src ⟨12,[13,22,5000]⟩ == none
+#guard validate .toTerm src ⟨80,a.cuts⟩ == none
+#guard validate .toTerm src ⟨13,a.cuts⟩ == none
+#guard validate .toTerm src.dropLast a == none
+#guard validate .toTerm (src ++ [32]) a == none
+#guard validate .toTerm (List.replicate 4225 97) a == none
+-- The last field contains the untrimmed complement. Appending a space
+-- changes the sentence before its final period and breaks this exact pair.
+#guard validate .toWords (header.wire ++ [32]) ⟨12,[]⟩ == some (src.dropLast ++ [32,46])
+#guard (statusExample {header with wire := header.wire ++ [32]}).isNone
+#guard validate .toWords (header.wire ++ [9]) ⟨12,[]⟩ == none
+
+def denial := w "No applicant is prohibited from filing."
+#guard (validate .toTerm denial ⟨54,[0,12,31]⟩).isSome
+#guard validate .toTerm denial ⟨52,[0,12,31]⟩ == none
+#guard validate .toTerm denial ⟨55,[0,12,31]⟩ == none
+
+def c := Predication.statedAs [] (w "Some ") (w "reports") (w " are ") (w "not ")
+  [] (w "public") [46] .someOut
+def o := w "Some reports are not public."
+def j : Move := ⟨83,[0,5,12,17,21,21,27]⟩
+def b : Reference := ⟨17,w "example",[],o,Predication.encode c,w "proof17"⟩
+
+#guard classMove .toTerm c == j
+#guard classMove .toWords c == (⟨83,[]⟩ : Move)
+#guard validate .toTerm o j == some b.wire
+#guard validate .toWords b.wire ⟨83,[]⟩ == some o
+#guard validate .toWords b.wire ⟨82,[]⟩ == none
+#guard validate .toWords b.wire ⟨94,[]⟩ == none
+#guard validate .toTerm o ⟨86,j.cuts⟩ == none
+#guard (draft .toTerm o ⟨82,j.cuts⟩).isSome
+#guard validate .toTerm o ⟨82,j.cuts⟩ == none
+#guard validate .toTerm o ⟨83,[0,5,12,17,21,27]⟩ == none
+#guard validate .toTerm o ⟨83,[0,5,12,17,21,20,27]⟩ == none
+#guard validate .toTerm o ⟨83,[0,4,12,17,21,21,27]⟩ == none
+#guard validate .toTerm o ⟨83,[0,5,12,17,21,21,99]⟩ == none
+#guard (validate .toTerm (w "The filing is complete.") ⟨84,[0,4,10,14,14,14,22]⟩).isSome
+
+def exampleScore (dir : Direction) (m : Move) (fmt : Form) :=
+  (statusExample header).map (fun t => realized t dir m fmt)
+
+#guard (statusExample header).isSome
+#guard (statusExample {header with wire := b.wire}).isNone
+#guard (statusExample {header with evidence := []}).isNone
+#guard (classExample b).isSome
+#guard (classExample {b with source := []}).isNone
+#guard (classExample header).isNone
+#guard (statusExample b).isNone
+#guard exampleScore .toTerm a .direct == some 1024
+#guard exampleScore .toWords ⟨12,[]⟩ .direct == some 1024
+#guard exampleScore .toTerm a .missingProof == some 0
+#guard exampleScore .toTerm a .omitted == some 0
+#guard exampleScore .toTerm a .otherPosition == some 0
+#guard exampleScore .toTerm ⟨12,[13,22,60]⟩ .direct == some 0
+#guard exampleScore .toTerm ⟨13,a.cuts⟩ .direct == some 0
+#guard exampleScore .toTerm a .repeatedProof == some 1017
+#guard exampleScore .toTerm a .repeatedClause == some (1024-(header.wire.length+1))
+
+theorem paidWhole {d : Codec} {t : Exercise d} {dir : Direction} {m : Move} {f : Form}
+    (h : 0 < realized t dir m f) :
+    m = t.label dir ∧ (attempt t.checked.row f).answer = t.checked.row := by
+  rw [factored] at h
+  exact ⟨mustMatch h,paidProvenance h⟩
+
+end IPFSLogic.Tests.PointerCases
+
+#print axioms IPFSLogic.Tests.PointerCases.paidWhole
+end VerifyPointer
+
+section VerifyTemporalNorm
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.TemporalNorm
+open IPFSLogic.TemporalNorm
+
+def identity : Access Bool := fun w _ v => v = w
+def answer : Claim Bool := fun v t => (if v then 7 else 3) ≤ t
+
+theorem persists : Entails answer (nextAt answer) :=
+  fun _ _ p => Nat.le.step p
+
+theorem all_by_seven : duty openFrame answer false 7 := by
+  apply by_deadline (t := 0) (Nat.zero_le _) distinct_times.2.1 persists
+  intro v _
+  cases v with
+  | false => exact ⟨3,Nat.zero_le _,by decide,Nat.le_refl 3⟩
+  | true => exact ⟨7,Nat.zero_le _,Nat.le_refl 7,Nat.le_refl 7⟩
+
+theorem too_early : ¬duty openFrame answer false 6 := by
+  intro h
+  exact Nat.lt_irrefl 7 (Nat.lt_of_le_of_lt (h true True.intro) (Nat.lt_succ_self 6))
+
+theorem same_history (p : Claim Bool) :
+    Entails (duty identity (eventually p)) (eventually (duty identity p)) :=
+  eventually_obligatory (r := identity) (fun w _ => ⟨w,rfl⟩)
+    (fun _ _ _ _ x y => Eq.trans x (Eq.symm y)) (fun _ _ _ _ _ e => e) p
+
+theorem changing_defeats_both : ¬contracts rotating ∧ ¬expands rotating :=
+  ⟨fun h => changing_ideals.2.2.2.1
+      (standing h _ false 0 changing_ideals.2.2.1),
+   fun h => changing_ideals.2.2.2.2.2
+      (permission_stays h _ false 0 changing_ideals.2.2.2.2.1)⟩
+
+theorem shared_time_missing : ¬agreed openFrame punctual false 0 :=
+  fun h => distinct_times.2.2.2.2.2 (agreed_sufficient distinct_times.2.1 punctual false 0 h)
+
+end IPFSLogic.Tests.TemporalNorm
+
+#print axioms IPFSLogic.Tests.TemporalNorm.persists
+#print axioms IPFSLogic.Tests.TemporalNorm.all_by_seven
+#print axioms IPFSLogic.Tests.TemporalNorm.too_early
+#print axioms IPFSLogic.Tests.TemporalNorm.same_history
+#print axioms IPFSLogic.Tests.TemporalNorm.changing_defeats_both
+#print axioms IPFSLogic.Tests.TemporalNorm.shared_time_missing
+end VerifyTemporalNorm
+
+section VerifyMotivation
+
+/- Countermodels exercise the differences between local and uniform
+   implication, commitment and necessity, update and replacement. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Motivation
+open DCEC IPFSLogic.Motivation
+
+def both : Access Bool := fun _ _ _ => True
+
+def choices : Mind Bool Unit := { misleading with alternatives := fun _ _ => both }
+
+def choice (a : Bool) : Claim Bool := fun w _ => w = a
+
+def finish := disj (choice false) (choice true)
+
+theorem common_frame : Attitudes.S5 both :=
+  ⟨⟨fun _ _ => True.intro,fun _ _ _ _ _ _ => True.intro⟩,
+    fun _ _ _ _ => True.intro⟩
+
+theorem either_means :
+    intends choices () finish false 0 ∧
+    ∀ a, believes choices () (impl (choice a) finish) false 0 ∧
+      diamond both (choice a) false 0 ∧ ¬intends choices () (choice a) false 0 := by
+  have total : Valid finish := by
+    intro v _
+    cases v
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  refine ⟨fun v _ => total v 0, fun a =>
+    ⟨fun v _ _ => total v 0,⟨a,True.intro,rfl⟩,?_⟩⟩
+  intro h
+  exact Bool.false_ne_true ((h false True.intro).trans (h true True.intro).symm)
+
+theorem local_is_insufficient :
+    let act : Claim Bool := fun _ _ => True
+    knows choices () act true 0 ∧ impl act (choice true) true 0 ∧
+      ¬knows choices () (choice true) true 0 :=
+  ⟨fun _ _ => True.intro,fun _ => rfl, fun h => Bool.false_ne_true (h false True.intro)⟩
+
+theorem old : believes misleading () (choice true) false 0 := fun _ h => h
+
+theorem no_survivor :
+    believes (Attitudes.observe misleading (neg (choice true))) () (fun _ _ => False) false 0 :=
+  (empty_update old).2 _
+
+def corrected := revise misleading () 0 both (neg (choice true))
+
+theorem revision_changes_only_target :
+    believes corrected () (neg (choice true)) false 0 ∧
+      ¬believes corrected () (choice true) false 0 ∧
+    believes corrected () (choice true) false 1 ∧
+    knows corrected () (choice false) false 0 := by
+  have c := consistent_revision (incoming := both) old ⟨false,True.intro,Bool.false_ne_true⟩
+  refine ⟨c.1,c.2.1,?_,fun _ h => h⟩
+  intro v e
+  change (revise misleading () 0 both (neg (choice true))).alternatives .belief () false 1 v at e
+  rw [revision_elsewhere _ _ (fun h => Nat.noConfusion h.2)] at e
+  exact e
+
+def distinct : Mind Bool Bool where
+  alternatives := fun _ a _ _ v => v = a
+  ideal := fun a _ _ v => v = a
+  position := fun _ _ _ _ _ => False
+
+theorem no_splicing :
+    believes distinct false (choice false) true 0 ∧
+    believes distinct true (choice true) true 0 ∧
+    ¬believes distinct false (conj (choice false) (choice true)) true 0 :=
+  ⟨fun _ e => e,fun _ e => e,fun h => Bool.false_ne_true (h false rfl).2⟩
+
+end IPFSLogic.Tests.Motivation
+
+#print axioms IPFSLogic.Tests.Motivation.common_frame
+#print axioms IPFSLogic.Tests.Motivation.either_means
+#print axioms IPFSLogic.Tests.Motivation.local_is_insufficient
+#print axioms IPFSLogic.Tests.Motivation.old
+#print axioms IPFSLogic.Tests.Motivation.no_survivor
+#print axioms IPFSLogic.Tests.Motivation.revision_changes_only_target
+#print axioms IPFSLogic.Tests.Motivation.no_splicing
+end VerifyMotivation
+
+section VerifyTemporalRules
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.TemporalRules
+open IPFSLogic.TemporalRules
+
+def good (i : Nat) := i ≠ 4 ∧ i ≠ 7
+
+instance : DecidablePred good :=
+  fun i => inferInstanceAs (Decidable (i ≠ 4 ∧ i ≠ 7))
+
+theorem first_only :
+    firstFailure (scan good 2 8) = some 4 ∧ firstFailure (scan good 5 4) = some 7 ∧
+    firstFailure (scan good 5 1) = none ∧ firstFailure (scan good 4 0) = some 4 :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+theorem missing_is_not_infinite :
+    firstFailure (scan good 0 3) = none ∧ ¬Covers good 0 3 := by
+  refine ⟨rfl,?_⟩
+  intro all
+  have wrong := all (fun i _ hi =>
+    ⟨Nat.ne_of_lt (Nat.lt_succ_of_le hi), Nat.ne_of_lt (Nat.lt_of_le_of_lt hi
+      (by decide : 3 < 7))⟩) 4 (Nat.zero_le 4)
+  exact wrong.1 rfl
+
+theorem finite_counterexample :
+    eventually (neg (fun (_ : Unit) => good)) () 2 := by
+  have h : Covers good 2 6 := by
+    apply stable_tail
+    intro i start _
+    exact ⟨Nat.ne_of_gt (Nat.lt_succ_of_le (Nat.le_trans (by decide : 4 ≤ 8) start)),
+      Nat.ne_of_gt (Nat.lt_succ_of_le (Nat.le_trans (by decide : 7 ≤ 8) start))⟩
+  exact temporal_negation (fun (_ : Unit) => good) (n := 6) h
+    (fun all => (all 4 (by decide : 2 ≤ 4)).1 rfl)
+
+theorem once_excludes_future :
+    let past : Claim Unit := fun _ t => t = 1
+    once past () 2 ∧ ¬past () 2 ∧ ¬eventually past () 2 := by
+  refine ⟨⟨1,by decide,rfl⟩,by decide,?_⟩
+  rintro ⟨i,le,hit⟩
+  exact (by decide : ¬(2 ≤ 1)) (Eq.subst (motive := fun n => 2 ≤ n) (show i = 1 from hit) le)
+
+theorem eventually_not_together :
+    let a : Claim Unit := fun _ i => i = 0
+    let b : Claim Unit := fun _ i => i = 1
+    eventually a () 0 ∧ eventually b () 0 ∧ ¬eventually (conj a b) () 0 :=
+  ⟨⟨0,Nat.le_refl _,rfl⟩,⟨1,Nat.zero_le _,rfl⟩,fun ⟨_,_,eq⟩ =>
+    Nat.noConfusion (show 0 = 1 from eq.1.symm.trans eq.2)⟩
+
+end IPFSLogic.Tests.TemporalRules
+
+#print axioms IPFSLogic.Tests.TemporalRules.first_only
+#print axioms IPFSLogic.Tests.TemporalRules.missing_is_not_infinite
+#print axioms IPFSLogic.Tests.TemporalRules.finite_counterexample
+#print axioms IPFSLogic.Tests.TemporalRules.once_excludes_future
+#print axioms IPFSLogic.Tests.TemporalRules.eventually_not_together
+end VerifyTemporalRules
+
+section VerifyModalRules
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.ModalRules
+open IPFSLogic.ModalRules DCEC
+
+def action : Claim Bool := fun v _ => v = true
+def every : Access Bool := fun _ _ _ => True
+def required : Access Bool := fun _ _ v => v = true
+
+def accessible : Alternatives every false 0 where
+  worlds := [false,true]
+  sound := fun _ _ => True.intro
+  complete := by
+    intro v _
+    cases v
+    · exact .head _
+    · exact .tail _ (.head _)
+
+instance : DecidablePred (fun v => action v 0) :=
+  fun v => inferInstanceAs (Decidable (v = true))
+
+theorem returns_history :
+    witness (determine accessible action) = some true ∧
+    ¬action false 0 :=
+  ⟨rfl,Bool.false_ne_true⟩
+
+def never : Claim Bool := fun _ _ => False
+
+instance : DecidablePred (fun v => never v 0) := fun _ => .isFalse id
+
+theorem exhaustive_miss : box every (neg never) false 0 :=
+  (absent_iff (determine accessible never)).mp rfl
+
+theorem incomplete_slice_refused :
+    ¬(∀ v, every false 0 v → v ∈ [false]) := by
+  intro complete
+  have bad := complete true True.intro
+  cases bad with
+  | tail _ h => cases h
+
+theorem unboxing_fails :
+    let p : Claim Bool := fun _ _ => True
+    Serial required ∧ box required p false 0 ∧ box required (impl p action) false 0 ∧
+    box required action false 0 ∧ ¬action false 0 :=
+  ⟨fun _ _ => ⟨true,rfl⟩,fun _ _ => True.intro, fun _ e _ => e,
+    fun _ e => e,Bool.false_ne_true⟩
+
+theorem unboxed_conditional_fails :
+    let p : Claim Bool := fun _ _ => True
+    let model : Mind Bool Unit := { misleading with ideal := fun _ => every }
+    owes model () p true 0 ∧ impl p action true 0 ∧ ¬owes model () action true 0 :=
+  ⟨fun _ _ => True.intro, fun _ => rfl, fun h => Bool.false_ne_true (h false True.intro)⟩
+
+theorem two_permissions :
+    diamond every action false 0 ∧ diamond every (neg action) false 0 ∧
+    ¬diamond every (conj action (neg action)) false 0 :=
+  ⟨⟨true,True.intro,rfl⟩, ⟨false,True.intro,Bool.false_ne_true⟩, fun ⟨_,_,h⟩ => h.2 h.1⟩
+
+theorem dead_end :
+    let dead : Mind Bool Unit := { misleading with ideal := fun _ _ _ _ => False }
+    owes dead () action false 0 ∧ owes dead () (neg action) false 0 ∧
+    ¬may dead () action false 0 :=
+  ⟨fun _ e => e.elim,fun _ e => e.elim,fun ⟨_,h,_⟩ => h⟩
+
+end IPFSLogic.Tests.ModalRules
+
+#print axioms IPFSLogic.Tests.ModalRules.returns_history
+#print axioms IPFSLogic.Tests.ModalRules.exhaustive_miss
+#print axioms IPFSLogic.Tests.ModalRules.incomplete_slice_refused
+#print axioms IPFSLogic.Tests.ModalRules.unboxing_fails
+#print axioms IPFSLogic.Tests.ModalRules.unboxed_conditional_fails
+#print axioms IPFSLogic.Tests.ModalRules.two_permissions
+#print axioms IPFSLogic.Tests.ModalRules.dead_end
+end VerifyModalRules
+
+section VerifyFairness
+
+/- A background counter can advance forever without serving the
+   continuously enabled foreground request. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Fairness
+open TLA IPFSLogic.Fairness
+
+abbrev State := Nat × Bool
+
+def serve : Action State := fun s u => s.2 = false ∧ u.2 = true
+def tick : Action State := fun s u => u = (s.1 + 1,s.2)
+def anyStep : Action State := fun s u => serve s u ∨ tick s u
+def scheduler : System State State := ⟨fun s => s = (0,false),anyStep,id⟩
+def stall : Behavior State := fun i => (i,false)
+def pending (s : State) : Prop := s.2 = false
+def done (s : State) : Prop := s.2 = true
+
+theorem enabled_service {s : State} (h : pending s) : enabled (angle serve id) s :=
+  ⟨(s.1,true),⟨h,rfl⟩,fun eq => Bool.noConfusion
+    (show true = false from (congrArg Prod.snd eq).trans h)⟩
+
+theorem background_advances :
+    spec scheduler stall 0 ∧ strong anyStep id stall 0 :=
+  ⟨⟨rfl,fun _ _ => .inl (.inr rfl)⟩,
+    .inr (fun i _ => ⟨i,Nat.le_refl _,.inr rfl,
+      fun same => Nat.ne_of_gt (Nat.lt_succ_self i) (congrArg Prod.fst same)⟩)⟩
+
+theorem unfair_schedule :
+    ¬weakFair serve id stall 0 ∧ ¬eventually (lift done) stall 0 := by
+  refine ⟨?_,fun ⟨_,_,h⟩ => Bool.false_ne_true h⟩
+  intro fair
+  obtain ⟨_,_,e⟩ := fair
+    ⟨0,Nat.le_refl _,fun i _ => enabled_service (s := stall i) rfl⟩ 0 (Nat.le_refl _)
+  exact Bool.false_ne_true e.1.2
+
+theorem no_global_shortcut :
+    strongFair anyStep id stall 0 ∧ ¬weak serve id stall 0 :=
+  ⟨strong_fair _ _ _ _ background_advances.2,
+    fun fair => unfair_schedule.1 (weak_fair _ _ _ _ fair)⟩
+
+theorem premise : Progress scheduler serve pending done := by
+  constructor
+  · intro _ u _ _
+    change u.2 = false ∨ u.2 = true
+    cases u.2
+    · exact .inl rfl
+    · exact .inr rfl
+  · exact fun _ _ _ _ step => step.1.2
+  · exact fun _ h => enabled_service h
+
+theorem local_guarantee {b : Behavior State}
+    (run : spec scheduler b 0) (action : weak serve id b 0) :
+    eventually (lift done) b 0 := by
+  have start : pending (b 0) := congrArg Prod.snd (show b 0 = (0,false) from run.1)
+  exact progress premise b 0 ⟨run,action⟩ 0 (Nat.le_refl _) start
+
+def attended : Behavior State
+  | 0 => (0,false)
+  | _ + 1 => (0,true)
+
+theorem satisfiable :
+    spec scheduler attended 0 ∧ weak serve id attended 0 := by
+  refine ⟨⟨rfl,?_⟩,?_⟩
+  · intro j _
+    cases j with
+    | zero => exact .inl (.inl ⟨rfl,rfl⟩)
+    | succ _ => exact .inr rfl
+  · intro i _
+    refine ⟨i+1,Nat.le_succ _,.inl ?_⟩
+    rintro ⟨_,h⟩
+    exact Bool.false_ne_true (Eq.symm h.1.1)
+
+end IPFSLogic.Tests.Fairness
+
+#print axioms IPFSLogic.Tests.Fairness.enabled_service
+#print axioms IPFSLogic.Tests.Fairness.background_advances
+#print axioms IPFSLogic.Tests.Fairness.unfair_schedule
+#print axioms IPFSLogic.Tests.Fairness.no_global_shortcut
+#print axioms IPFSLogic.Tests.Fairness.premise
+#print axioms IPFSLogic.Tests.Fairness.local_guarantee
+#print axioms IPFSLogic.Tests.Fairness.satisfiable
+end VerifyFairness
+
+section VerifyFairWorkflow
+
+/- A stipulated record. No connection to a real spending decision. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.FairWorkflow
+open TLA USCode.Workflow USCode.FairWorkflow USCode.Reading
+
+def sample : File :=
+  ⟨⟨17,⟨false,false,none,.absent,1250,true,2024,.through,2026⟩⟩,
+    ⟨17,2025,1250⟩,True,True⟩
+
+theorem fits : Fits sample.passage sample.query := by decide
+
+def path : Behavior Stage
+  | 0 => .new
+  | 1 => .read
+  | 2 => .funded
+  | _ + 3 => .paid
+
+theorem follows : spec (protocol sample) path 0 := by
+  refine ⟨rfl,?_⟩
+  intro i _
+  match i with
+  | 0 => exact .inl (.notice fits)
+  | 1 => exact .inl (.confirm True.intro)
+  | 2 => exact .inl (.settle True.intro)
+  | _ + 3 => exact .inr rfl
+
+theorem fair : moves sample path 0 := by
+  intro i _
+  refine ⟨i+3,Nat.le_add_right _ _,.inl ?_⟩
+  rintro ⟨_,e,_⟩
+  change Advance sample .paid _ at e
+  cases e
+
+theorem complete : eventually (atStage .paid) path 0 ∧
+    always (atStage .paid) path 3 :=
+  ⟨(completion follows fair).mpr ⟨fits,True.intro,True.intro⟩,paid_stays follows rfl⟩
+
+theorem joined :
+    (∃ j, j < 3 ∧ DCEC.Starts history () path j) ∧
+    frameQuery (frame sample.passage) sample.query ∧
+    Datalog.Derives (facts sample.passage sample.query) logic .reading ∧
+    TDFOL.holds (model alternatives sample.passage) (assign sample.query) (ask .wording) false 0 ∧
+    ¬TDFOL.holds (model alternatives sample.passage) (assign sample.query) (ask .paid) false 0 := by
+  obtain ⟨i,e,d,_⟩ := USCode.FairWorkflow.trace (i := 3) follows rfl
+  have accepted := (sorted_trace alternatives false 0 follows fair).mp complete.1
+  exact ⟨i,e,d,accepted.1,(same_reading_opposite_funding fits 0).2.2.2.2.1⟩
+
+theorem misses_fairness : ¬moves sample waiting 0 :=
+  fun live => (reading_may_stall sample fits).2
+    ((completion (reading_may_stall sample fits).1 live).mpr ⟨fits,True.intro,True.intro⟩)
+
+theorem closed_if_no_evidence :
+    let f := { sample with appropriationEvidence := False }
+    ∀ b, spec (protocol f) b 0 → always (neg (atStage .paid)) b 0 :=
+  fun _ run => missing_confirm run (fun h => h)
+
+end IPFSLogic.Tests.FairWorkflow
+
+#print axioms IPFSLogic.Tests.FairWorkflow.fits
+#print axioms IPFSLogic.Tests.FairWorkflow.follows
+#print axioms IPFSLogic.Tests.FairWorkflow.fair
+#print axioms IPFSLogic.Tests.FairWorkflow.complete
+#print axioms IPFSLogic.Tests.FairWorkflow.joined
+#print axioms IPFSLogic.Tests.FairWorkflow.misses_fairness
+#print axioms IPFSLogic.Tests.FairWorkflow.closed_if_no_evidence
+end VerifyFairWorkflow
+
+section VerifyFrameProgram
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.FrameProgram
+open FrameLogic IPFSLogic.FrameProgram
+
+def universeOfObjects := [false,true]
+
+theorem finite : Complete universeOfObjects := by
+  intro x
+  cases x
+  · exact .head _
+  · exact .tail _ (.head _)
+
+def table (method : Atom Bool) : List (Atom Bool) :=
+  [.member false false,.subclass false true,.signature true "file" false,method]
+
+def single := table (.scalar false "file" true)
+def multiple := table (.field false "file" true)
+def mismatched := table (.field false "other" true)
+def check := ask universeOfObjects finite
+
+theorem inherited_range :
+    check single 0 (.member true false) = none ∧
+    check single 1 (.member true false) = none ∧
+    check single 2 (.member true false) = some true ∧
+    check single 3 (.member true true) = some true :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+theorem field_range :
+    check multiple 2 (.member true false) = some true ∧
+    check mismatched 2 (.member true false) = some false :=
+  ⟨rfl,rfl⟩
+
+theorem separates_slots :
+    check multiple 3 (.scalar false "file" true) = some false ∧
+    check single 3 (.field false "file" true) = some false :=
+  ⟨rfl,rfl⟩
+
+theorem answers :
+    proved single (.member true false) ∧ proved multiple (.member true false) ∧
+    ¬proved mismatched (.member true false) :=
+  ⟨yes inherited_range.2.2.1,yes field_range.1,no field_range.2⟩
+
+theorem disagreeing_scalar_rejected {m : Model Bool}
+    (classes : Hierarchy m) (facts : Datalog.All (denotes m) single) :
+    ¬denotes m (.scalar false "file" false) := by
+  intro collision
+  have online : denotes m (.scalar false "file" true) :=
+    semantic (objects := universeOfObjects) classes facts
+      (.fact (.tail _ (.tail _ (.tail _ (.head _)))))
+  exact reject_collision Bool.false_ne_true collision online
+
+theorem partial_miss :
+    Datalog.query (program [] single) single 0 (.member true false) = some false ∧
+    proved single (.member true false) ∧ ¬Complete ([] : List Bool) :=
+  ⟨rfl,answers.1,fun h => by cases h false⟩
+
+end IPFSLogic.Tests.FrameProgram
+
+#print axioms IPFSLogic.Tests.FrameProgram.finite
+#print axioms IPFSLogic.Tests.FrameProgram.inherited_range
+#print axioms IPFSLogic.Tests.FrameProgram.field_range
+#print axioms IPFSLogic.Tests.FrameProgram.separates_slots
+#print axioms IPFSLogic.Tests.FrameProgram.answers
+#print axioms IPFSLogic.Tests.FrameProgram.disagreeing_scalar_rejected
+#print axioms IPFSLogic.Tests.FrameProgram.partial_miss
+end VerifyFrameProgram
+
+section VerifyStrata
+
+set_option autoImplicit false
+namespace IPFSLogic.Tests.Strata
+open Defaults IPFSLogic.Strata
+
+def positive : Program Nat Nat where
+  given := (· = 0)
+  guard := fun _ => True
+  head := Nat.succ
+  body := fun n => [n]
+  unlessPresent := fun _ => []
+
+theorem ranked : Stratified positive id := by
+  intro n
+  constructor
+  · intro x h
+    change x ∈ [n] at h
+    cases h with
+    | head => exact Nat.le_succ n
+    | tail _ rest => cases rest
+  · intro _ h
+    cases h
+
+theorem flat : Stratified positive (fun _ => 0) :=
+  fun _ => ⟨fun _ _ => Nat.le_refl _,fun _ h => nomatch h⟩
+
+theorem unbounded (a : Nat) : Cautious positive a ∧ Possible positive a := by
+  have h := exists_model ranked
+  have mem : diagonal positive id a := by
+    induction a with
+    | zero => exact (h _).mpr (.fact rfl)
+    | succ n ih =>
+      refine (h _).mpr (.use n ⟨True.intro,fun _ e => nomatch e⟩ ?_)
+      intro x em
+      change x ∈ [n] at em
+      cases em with
+      | head => exact (h n).mp ih
+      | tail _ rest => cases rest
+  exact ⟨(cautious_iff ranked a).mpr mem,(possible_iff ranked a).mpr mem⟩
+
+theorem rank_choice (a : Nat) : diagonal positive (fun _ => 0) a ↔ layer positive (a+1) a :=
+  independent_ranking flat ranked a
+
+def competing : Program Bool Bool where
+  given := fun _ => False
+  guard := fun _ => True
+  head := id
+  body := fun _ => []
+  unlessPresent := fun i => [!i]
+
+theorem alternative (chosen : Bool) : Stable competing (· = chosen) := by
+  intro i
+  constructor
+  · intro eq
+    refine .use i ⟨True.intro,?_⟩ (fun _ e => nomatch e)
+    intro x m selected
+    change x ∈ [!i] at m
+    cases m with
+    | head =>
+      have bad : (!i) = i := selected.trans eq.symm
+      cases i <;> cases bad
+    | tail _ rest => cases rest
+  · intro h
+    cases h with
+    | fact e => exact False.elim e
+    | use i ok _ =>
+      have no : (!i) ≠ chosen := ok.2 (!i) (.head _)
+      change i = chosen
+      cases i <;> cases chosen
+      · rfl
+      · exact False.elim (no rfl)
+      · exact False.elim (no rfl)
+      · rfl
+
+theorem ambiguous :
+    Possible competing false ∧ ¬Cautious competing false ∧
+    ¬∃ r, Stratified competing r := by
+  have yes : Possible competing false := ⟨_,alternative false,rfl⟩
+  have no : ¬Cautious competing false :=
+    fun h => Bool.false_ne_true (h.2 _ (alternative true))
+  exact ⟨yes,no,fun ⟨_,ok⟩ => no ((decision ok false).mpr yes)⟩
+
+end IPFSLogic.Tests.Strata
+
+#print axioms IPFSLogic.Tests.Strata.ranked
+#print axioms IPFSLogic.Tests.Strata.flat
+#print axioms IPFSLogic.Tests.Strata.unbounded
+#print axioms IPFSLogic.Tests.Strata.rank_choice
+#print axioms IPFSLogic.Tests.Strata.alternative
+#print axioms IPFSLogic.Tests.Strata.ambiguous
+end VerifyStrata
+
+section VerifyDefaultQuery
+
+/- The numeric atoms represent a supplied record, an exception requiring
+   two inference steps, a default and a fallback. Negation is evaluated
+   inside this finite rule system only. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests.DefaultQuery
+open IPFSLogic.DefaultQuery Defaults
+
+def rows : List (Row Nat) :=
+  [⟨⟨5,[]⟩,[4]⟩,⟨⟨4,[0]⟩,[3]⟩,⟨⟨3,[2]⟩,[]⟩,⟨⟨2,[1]⟩,[]⟩]
+
+def rank : Nat → Nat
+  | 4 => 1
+  | 5 => 2
+  | _ => 0
+
+theorem rank_ok : Stratified (theory [0] rows) rank := (valid_iff _ _ _).mp rfl
+
+theorem three_layers :
+    ask [0] rows rank 3 4 = .answer true ∧
+    ask [0] rows rank 3 5 = .answer false ∧
+    ask [0,1] rows rank 3 4 = .answer false ∧
+    ask [0,1] rows rank 3 5 = .answer true :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+theorem safe_failure :
+    ask [0,1] rows rank 1 4 = .incomplete ∧
+    ask [0,1] rows rank 1 5 = .incomplete ∧
+    ask [0] rows (fun _ => 0) 4 4 = .invalidRank :=
+  ⟨rfl,rfl,rfl⟩
+
+theorem negation_loop :
+    ask [] [⟨⟨1,[]⟩,[2]⟩,⟨⟨2,[]⟩,[1]⟩] id 4 (1 : Nat) = .invalidRank ∧
+    ask [] [⟨⟨1,[]⟩,[1]⟩] id 4 (1 : Nat) = .invalidRank :=
+  ⟨rfl,rfl⟩
+
+theorem negative_answer :
+    ¬Possible (theory [0,1] rows) 4 :=
+  fun h => Bool.false_ne_true ((answered three_layers.2.2.1).2.mpr h)
+
+theorem nonmonotone :
+    Cautious (theory [0] rows) 4 ∧ ¬Cautious (theory [0,1] rows) 4 :=
+  ⟨(answered three_layers.1).1.mp rfl,fun h => negative_answer (no_empty_approval _ _ h)⟩
+
+theorem order_invariant_example :
+    ask [0,1] rows.reverse rank 4 5 = .answer true ∧
+    ask [0,1] rows.reverse rank 4 4 = .answer false :=
+  ⟨rfl,rfl⟩
+
+end IPFSLogic.Tests.DefaultQuery
+
+#print axioms IPFSLogic.Tests.DefaultQuery.rank_ok
+#print axioms IPFSLogic.Tests.DefaultQuery.three_layers
+#print axioms IPFSLogic.Tests.DefaultQuery.safe_failure
+#print axioms IPFSLogic.Tests.DefaultQuery.negation_loop
+#print axioms IPFSLogic.Tests.DefaultQuery.negative_answer
+#print axioms IPFSLogic.Tests.DefaultQuery.nonmonotone
+#print axioms IPFSLogic.Tests.DefaultQuery.order_invariant_example
+end VerifyDefaultQuery
+
+section VerifyCatalog
+
+/- One checked obligation per family in the catalog snapshot. The names
+   are join keys, not a declaration of profile parity or admission. In
+   particular, the provenance theorem assumes an abstract verifier and
+   the finite constraint control uses the two-element field. -/
+set_option autoImplicit false
+namespace IPFSLogic.Examples
+open USCode USCode.Reading
+
+theorem agency :
+    Agency.deliberate Agency.fork () true (fun w _ => w = true) true 0 ∧
+    ¬Agency.achieves Agency.fork () true (fun w _ => w = true) false 0 :=
+  ⟨Agency.real_difference,fun h => Bool.noConfusion (Agency.result _ _ _ _ _ _ h)⟩
+
+theorem argumentation :
+    Argumentation.Preferred Argumentation.disagreement (fun y => false = y) ∧
+    Argumentation.Preferred Argumentation.disagreement (fun y => true = y) ∧
+    ¬Argumentation.Grounded Argumentation.disagreement true :=
+  ⟨Argumentation.maximal_cover _ (Argumentation.both_choices _),
+   Argumentation.maximal_cover _ (Argumentation.both_choices _),Argumentation.neither_decided _⟩
+
+theorem authorization :
+    Authority.Allowed Authority.sample 2 2 ∧ ¬Authority.Allowed Authority.sample 3 2 := by
+  obtain ⟨⟨a,root,stmt⟩,clear⟩ := Authority.limited_statement.1
+  exact ⟨⟨⟨a,root,Authority.relax_bound _ _ stmt⟩,clear⟩,Authority.limited_statement.2.2 2⟩
+
+theorem bdi :
+    let news : Claim Bool := fun b _ => b = true
+    let changed := Attitudes.observe DCEC.misleading news
+    DCEC.believes changed () news false 0 ∧
+      Attitudes.desires changed () news = Attitudes.desires DCEC.misleading () news :=
+  ⟨(Attitudes.observed_by_survivors DCEC.misleading () ⟨true,rfl,rfl⟩).1,
+   (Attitudes.stable_motives _ _ _ _).1⟩
+
+theorem concurrency {S : Type} (a b : Parallel.Component S)
+    (compatible : Parallel.Compatible a b) {trace : TLA.Behavior S}
+    (run : TLA.spec (Parallel.system a b) trace 0) (i : Nat) :
+    a.safe (trace i) ∧ b.safe (trace i) :=
+  Parallel.any_schedule a b compatible trace 0 run i (Nat.zero_le i)
+
+theorem cryptographic_protocol {P M S : Type}
+    (policy : Provenance.Policy P M S) (session : Provenance.Session P)
+    {xs : Provenance.File P M} (recorded : Provenance.Ledger policy session xs)
+    (x : Provenance.Statement P M) (located : x ∈ xs) :
+    policy.issued x ∧ x.docket = session.docket ∧ x.version = session.version :=
+  let proof := Provenance.audit policy session recorded x located
+  ⟨proof.2.2,proof.1.2⟩
+
+theorem datalog (p : Passage) (q : Query) :
+    Horn.Proves (Horn.ofDatalog (facts p q) logic) .reading ↔ Fits p q :=
+  (Horn.from_datalog _ _ _).symm.trans (datalog_iff p q)
+
+theorem dcec {W A : Type} (m : DCEC.Mind W A) (a : A)
+    (e : Evidence W) (p : Passage) (q : Query)
+    (truth : Reflexive (m.alternatives .knowledge a)) :
+    Entails (DCEC.knows m a (justified e p q)) (fun _ _ => Fits p q) :=
+  reported_interpretation e p q m a truth
+
+theorem defeasible_logic :
+    Norms.priority 3 [1,2] = .active ∧ Norms.priority 3 [3,1] = .undecided ∧
+    Norms.priority 3 [2,3,4] = .inactive ∧
+    Norms.decideAt (fun _ : Unit => .unknown) (.defeasible ()) = .undecided :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+theorem deontic (p : Passage) (q : Query) (h : Fits p q) :
+    ¬TDFOL.holds (model alternatives p) (assign q) (.unary .permissible (ask .paid)) false 0 ∧
+    Norms.remedy .yes = (.violated,.reparationActive) ∧
+    Norms.remedy .no = (.active,.inactive) :=
+  ⟨(no_permission_from_text h).2,rfl,rfl⟩
+
+theorem dependent_type (choose : Dependent.Term Passage (Dependent.Certified Fits))
+    (p : Passage) : (choose p).val.key = p.key :=
+  (Dependent.certificate_bound Fits choose p).1
+
+theorem description_logic (p : Passage) (q : Query) (h : Fits p q) :
+    Description.holds (Description.ofFrame (frame p) .authorization)
+      (.some "year" .top) (.span q.key) :=
+  ⟨.year q.year,.inr ((frame_iff p q).mpr h).2.1,True.intro⟩
+
+theorem doxastic :
+    Attitudes.KD45 (DCEC.misleading.alternatives .belief ()) ∧
+    DCEC.believes DCEC.misleading () (fun v _ => v = true) false 0 :=
+  ⟨Attitudes.false_beliefs_are_possible.1,DCEC.mistaken_belief.1⟩
+
+theorem epistemic :
+    ¬DCEC.knows DCEC.misleading () (fun v _ => v = true) false 0 :=
+  DCEC.mistaken_belief.2.1
+
+theorem epistemic_temporal :
+    Attitudes.S5 Attitudes.forgetful ∧ ¬Attitudes.Recall Attitudes.forgetful :=
+  ⟨Attitudes.forgetting.1,fun memory =>
+    Attitudes.forgetting.2.2 (Attitudes.one_step_memory memory
+      (fun v _ => v = true) true 0 Attitudes.forgetting.2.1)⟩
+
+theorem event_calculus (f : Workflow.File) {b : TLA.Behavior Workflow.Stage}
+    (r : TLA.spec (Workflow.protocol f) b 0) {t : Nat}
+    (obs : DCEC.Starts Workflow.history () b t) :
+    Workflow.recorded (b (t+1)) :=
+  (Workflow.event_view (f:=f) r t).mpr (.inl obs)
+
+theorem finite_field_constraint :
+    Finite.check Finite.parity (fun _ => true) [Finite.evenPair] = true ∧
+    Finite.check Finite.parity id [Finite.evenPair] = false :=
+  ⟨rfl,Finite.different_inputs_rejected⟩
+
+theorem first_order (p : Passage) (q : Query) (w : Bool) (i : Nat) :
+    TDFOL.holds (model alternatives p) (assign q) (ask .wording) w i ↔ Fits p q :=
+  (tdfol_frame alternatives p q w i).trans (frame_iff p q)
+
+theorem frame_logic (p : Passage) (q r : Query)
+    (a : frameQuery (frame p) q) (b : frameQuery (frame p) r) : q.amount = r.amount :=
+  (at_one_position ((frame_iff _ _).mp a) ((frame_iff _ _).mp b)).2
+
+theorem fuzzy_weighted {s : Grades.Scale} (p w t : Grades.Grade s)
+    (low : ¬Grades.accept w t) : ¬Grades.accept (Grades.fire p w) t :=
+  fun active => low ((Grades.fire_safe p w t).mp active).2
+
+theorem higher_order (p : Passage) (q r : Query) (identical : ∀ k : Query → Prop, k q → k r)
+    (fits : Fits p q) : Fits p r ∧ q = r :=
+  ⟨identical (Fits p) fits,(HigherOrder.leibniz _ _).mp identical⟩
+
+theorem horn_chc : Horn.Proves (Horn.bounded 4) 4 ∧ ¬Horn.Proves (Horn.bounded 4) 5 :=
+  ⟨(Horn.bound_exact 4 4).mpr (Nat.le_refl _),
+    fun h => Nat.not_succ_le_self 4 ((Horn.bound_exact 5 4).mp h)⟩
+
+theorem hyperproperty :
+    ¬Hyper.Independent (fun _ : TLA.Behavior Bool => True) (fun _ => ()) id :=
+  Hyper.local_success_is_insufficient.2
+
+theorem intention_agency :
+    Agency.wills Agency.fork () true DCEC.misleading false 0 ∧
+    ¬Agency.fork.chosen () true false 0 :=
+  ⟨Agency.unrealized.1,Agency.unrealized.2.2⟩
+
+theorem linear_logic :
+    Resources.tensor Resources.count Resources.one Resources.one 2 ∧
+    ¬Resources.tensor Resources.count Resources.one Resources.one 1 := by
+  refine ⟨⟨1,1,rfl,rfl,rfl⟩,?_⟩
+  intro duplicate
+  apply Resources.no_copy
+  intro x h
+  change x = 1 at h
+  cases h
+  exact duplicate
+
+theorem modal :
+    let r : Access Bool := fun _ _ v => v = true
+    let p : Claim Bool := fun v _ => v = true
+    box r p false 0 ∧ diamond r p false 0 ∧ ¬p false 0 :=
+  ⟨TDFOL.duty_without_compliance.2.1,
+    serial_D TDFOL.duty_without_compliance.1 (fun v _ => v = true)
+      false 0 TDFOL.duty_without_compliance.2.1,TDFOL.duty_without_compliance.2.2⟩
+
+theorem mu_calculus :
+    let st : TLA.Action Bool := fun x y => x = false ∧ y = true
+    FixedPoint.EF st (fun s => s = true) false ∧
+    ¬FixedPoint.AG st (fun s => s = false) false := by
+  refine ⟨(FixedPoint.finite_witness _ _ _).mpr (.via (u:=true) ⟨rfl,rfl⟩ (.here rfl)),?_⟩
+  intro h
+  let st : TLA.Action Bool := fun x y => x = false ∧ y = true
+  let inv := FixedPoint.globallyOp st (fun s => s = false)
+  have next := (FixedPoint.unfold_nu inv false h).2 true ⟨rfl,rfl⟩
+  exact Bool.noConfusion (FixedPoint.unfold_nu inv true next).1
+
+theorem nonmonotonic_logic : ¬Defaults.Cautious Defaults.circular () :=
+  fun h => Defaults.unsupported h.1
+
+def sample : Measure.Population Bool :=
+  ⟨[⟨true,2⟩,⟨false,3⟩],by decide⟩
+
+theorem probabilistic :
+    (Measure.probability id sample).numerator = 2 ∧
+    (Measure.probability id sample).denominator = 5 :=
+  ⟨rfl,rfl⟩
+
+theorem process_calculus (v : Bool) :
+    Sessions.Sync (D:=fun _ : Unit => Bool) (.output 0 () v .halt)
+      (.input 0 () (fun w => .output 1 () w .halt))
+      ⟨.fromLeft,0,(),v⟩ .halt (.output 1 () v .halt) :=
+  .left _ _ _ _ _
+
+theorem program (k : Nat) :
+    Program.Hoare (fun i => i + 1 = k) (Program.update Nat.succ) (fun i => i = k) :=
+  Program.assignment Nat.succ (fun i => i = k)
+
+theorem propositional (a : Bool) :
+    let query : Propositional.Expr Bool := .both (.atom a) (Propositional.Expr.not (.atom a))
+    ¬TDFOL.holds (Propositional.assign (W:=Unit) (fun v _ _ => id v = true))
+      TDFOL.empty (Propositional.embed query) () 0 := by
+  cases a <;> exact Propositional.exact_counterexample id _ rfl
+
+theorem refinement (f : Workflow.File) :
+    Hyper.Matching (Hyper.projects (Workflow.protocol f)) (Hyper.projects (Workflow.protocol f))
+      (fun a b => ∀ i, b i = a i) :=
+  Hyper.representation _ _ id
+    ⟨fun _ h => h,fun _ _ h => .inl h,fun _ _ h => h⟩
+
+theorem relevance_paraconsistent :
+    Information.clash.yes ∧ Information.clash.no ∧ ¬Information.gap.yes :=
+  ⟨Information.no_explosion.1.1,Information.no_explosion.1.2,Information.no_explosion.2.1⟩
+
+theorem separation_logic {L V : Type} [DecidableEq L] (k : L) (a b : V)
+    (r : Resources.Assertion (Resources.Heap L V)) :
+    Program.Hoare (Resources.tensor Resources.disjoint (Resources.points k a) r)
+      (Program.update (Resources.write k b))
+      (Resources.tensor Resources.disjoint (Resources.points k b) r) :=
+  Resources.owned_write k a b r
+
+theorem session_process :
+    let p : Sessions.Process Nat (fun _ : Unit => Bool) := .output 0 () true .halt
+    let q : Sessions.Process Nat (fun _ : Unit => Bool) := .input 0 () (fun _ => .halt)
+    ∃ ms, Sessions.Trace p q ms ∧ ms.length = 1 :=
+  Sessions.complete_protocol (.send .halt) (.receive (fun _ => .halt))
+
+theorem situation_calculus {A F : Type} (s : Situation.Theory A F) (f : F) (w : Nat → A)
+    (t : Nat) (e : s.start (Situation.prefixOf w t) (w t) f) :
+    Situation.fluent s f (Situation.prefixOf w (t+1)) :=
+  DCEC.after_initiation (Situation.successor_law s) (w t) f w t ⟨rfl,e⟩
+
+theorem tdfol (p : Passage) (q : Query) :
+    Entails (TDFOL.holds (model alternatives p) (assign q) (.unary .always (ask .construed)))
+      (fun _ _ => Fits p q) :=
+  temporal_projection alternatives p q
+
+theorem temporal :
+    ¬someOf (fun x => always (fun _ : Unit => fun i => x = i)) () 0 :=
+  rotating_witness.2
+
+theorem transition_system (f : Workflow.File) (b : TLA.Behavior Workflow.Stage)
+    (run : TLA.spec (Workflow.protocol f) b 0) (t : Nat) :
+    Workflow.evidence f (b t) :=
+  TLA.safety (Workflow.stage_invariant f) b 0 run t (Nat.zero_le t)
+
+end IPFSLogic.Examples
+
+#print axioms IPFSLogic.Examples.agency
+#print axioms IPFSLogic.Examples.argumentation
+#print axioms IPFSLogic.Examples.authorization
+#print axioms IPFSLogic.Examples.bdi
+#print axioms IPFSLogic.Examples.concurrency
+#print axioms IPFSLogic.Examples.cryptographic_protocol
+#print axioms IPFSLogic.Examples.datalog
+#print axioms IPFSLogic.Examples.dcec
+#print axioms IPFSLogic.Examples.defeasible_logic
+#print axioms IPFSLogic.Examples.deontic
+#print axioms IPFSLogic.Examples.dependent_type
+#print axioms IPFSLogic.Examples.description_logic
+#print axioms IPFSLogic.Examples.doxastic
+#print axioms IPFSLogic.Examples.epistemic
+#print axioms IPFSLogic.Examples.epistemic_temporal
+#print axioms IPFSLogic.Examples.event_calculus
+#print axioms IPFSLogic.Examples.finite_field_constraint
+#print axioms IPFSLogic.Examples.first_order
+#print axioms IPFSLogic.Examples.frame_logic
+#print axioms IPFSLogic.Examples.fuzzy_weighted
+#print axioms IPFSLogic.Examples.higher_order
+#print axioms IPFSLogic.Examples.horn_chc
+#print axioms IPFSLogic.Examples.hyperproperty
+#print axioms IPFSLogic.Examples.intention_agency
+#print axioms IPFSLogic.Examples.linear_logic
+#print axioms IPFSLogic.Examples.modal
+#print axioms IPFSLogic.Examples.mu_calculus
+#print axioms IPFSLogic.Examples.nonmonotonic_logic
+#print axioms IPFSLogic.Examples.probabilistic
+#print axioms IPFSLogic.Examples.process_calculus
+#print axioms IPFSLogic.Examples.program
+#print axioms IPFSLogic.Examples.propositional
+#print axioms IPFSLogic.Examples.refinement
+#print axioms IPFSLogic.Examples.relevance_paraconsistent
+#print axioms IPFSLogic.Examples.separation_logic
+#print axioms IPFSLogic.Examples.session_process
+#print axioms IPFSLogic.Examples.situation_calculus
+#print axioms IPFSLogic.Examples.tdfol
+#print axioms IPFSLogic.Examples.temporal
+#print axioms IPFSLogic.Examples.transition_system
+end VerifyCatalog
+
+section VerifyContracts
+
+/- Synthetic inputs. The two intervening years are deliberate. -/
+set_option autoImplicit false
+namespace IPFSLogic.Tests
+open USCode USCode.Fiscal USCode.Reading
+
+def pair : Clause :=
+  ⟨false, true, some .director, .after (.carry false .section), 1200000, true, 2021, .pair, 2024⟩
+
+def spanYears : Clause := {pair with link := .through}
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 400000 in
+theorem text : render pair = bytes "There is hereby authorized to be appropriated to the Director $1,200,000 for each of fiscal years 2021 and 2024 to carry out this section." := rfl
+
+theorem excludes : ¬mentions pair 2022 1200000 :=
+  fun h => pair_no_interior (c:=pair) (y:=2022) rfl (by decide) (by decide) h.2.1
+
+theorem includes : mentions spanYears 2022 1200000 :=
+  ⟨by decide, through_interior rfl (by decide) (by decide), rfl⟩
+
+def p : Passage := ⟨1, pair⟩
+def q : Query := ⟨1, 2024, 1200000⟩
+
+theorem aligned : Fits p q := by decide
+theorem wrong_source : ¬Fits p {q with key := 2} := by decide
+theorem wrong_figure : ¬Fits p {q with amount := 1200001} := by decide
+
+theorem reading_projections : frameQuery (frame p) q ∧
+    Datalog.Derives (facts p q) logic .reading :=
+  ⟨(frame_iff p q).mpr aligned, (datalog_iff p q).mpr aligned⟩
+
+theorem no_transfer :
+    ¬Datalog.Derives (facts p q) logic .outlay := (no_budget_inference p q).2
+
+theorem no_interior_rule :
+    ¬Datalog.Derives (facts p {q with year := 2023}) logic .reading :=
+  fun h => (pair_no_interior (c:=pair) (y:=2023) rfl (by decide) (by decide))
+    ((datalog_iff _ _).mp h).2.2.1
+
+def program : List (Datalog.Rule Nat) :=
+  [⟨1,[0]⟩, ⟨2,[1]⟩, ⟨1,[2]⟩, ⟨3,[3]⟩]
+
+theorem first_round : Datalog.run program [0] 1 = [1,0] := rfl
+theorem second_round : Datalog.run program [0] 2 = [2,1,0] := rfl
+
+theorem closure (k : Nat) :
+    k ∈ [2,1,0] ↔ Datalog.Derives [0] program k :=
+  Datalog.saturated (base:=[0]) (rules:=program) (n:=2) rfl k
+
+theorem cannot_pay {b : TLA.Behavior Workflow.Stage}
+    (run : TLA.spec (Workflow.protocol ⟨p,q,False,False⟩) b 0) (t : Nat) :
+    b t ≠ .paid :=
+  fun e => (Workflow.evidence_required _ run t e).2.2.1
+
+theorem belief_differs_from_knowledge :
+    ∃ c : Claim Bool, DCEC.believes DCEC.misleading () c false 0 ∧
+      ¬DCEC.knows DCEC.misleading () c false 0 :=
+  ⟨_, DCEC.mistaken_belief.1, DCEC.mistaken_belief.2.1⟩
+
+theorem paid_is_not_necessary :
+    ¬Entails (justified alternatives p q) (alternatives.payment q) :=
+  fun h => (same_reading_opposite_funding aligned 0).2.2.2.2.1
+    (h false 0 (same_reading_opposite_funding aligned 0).1)
+
+end IPFSLogic.Tests
+
+#print axioms IPFSLogic.Tests.text
+#print axioms IPFSLogic.Tests.excludes
+#print axioms IPFSLogic.Tests.includes
+#print axioms IPFSLogic.Tests.aligned
+#print axioms IPFSLogic.Tests.wrong_source
+#print axioms IPFSLogic.Tests.wrong_figure
+#print axioms IPFSLogic.Tests.reading_projections
+#print axioms IPFSLogic.Tests.no_transfer
+#print axioms IPFSLogic.Tests.no_interior_rule
+#print axioms IPFSLogic.Tests.first_round
+#print axioms IPFSLogic.Tests.second_round
+#print axioms IPFSLogic.Tests.closure
+#print axioms IPFSLogic.Tests.cannot_pay
+#print axioms IPFSLogic.Tests.belief_differs_from_knowledge
+#print axioms IPFSLogic.Tests.paid_is_not_necessary
+end VerifyContracts

@@ -1,0 +1,453 @@
+import IPFSLogic.USCode.ConditionReferences
+import IPFSLogic.USCode.ConditionComparison
+import IPFSLogic.USCode.ConditionNames
+import IPFSLogic.USCode.RuleWitness
+import IPFSLogic.USCode.ConditionIndex
+import IPFSLogic.USCode.ConditionInverse
+
+/- Synthetic controls. A scope judgment is still needed for all inputs. -/
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
+namespace IPFSLogic.Tests.ModalCases
+open USCode USCode.Surface USCode.Modal USCode.Modality
+
+def cut : Packet :=
+  ⟨[],[],.named,w "The board",.shall,true,true,w "without consent, disclose the data"⟩
+def sample : Packet :=
+  ⟨w "Records\n", w "(a) When open, ", .each false, w "agency", .may, false,
+    false,w "file Δ under § 1"⟩
+
+#guard forward (w "The board shall not, without consent, disclose the data.") == some cut
+#guard cut.actionPhrase == w ", without consent, disclose the data"
+#guard (hypotheses cut) == [.prohibition,.requiredOmission]
+#guard forward (w "Records\n(a) When open, each agency may file Δ under § 1.") == some sample
+#guard sample.binder.quantifies
+#guard context sample == w "Records\n(a) When open, "
+#guard (hypotheses sample) == [.permission]
+#guard readTerm (encode sample) == some sample
+#guard inverse (encode sample) == some (render sample)
+#guard forward (w "Each worker may file the record.") == some RuleWitness.permit.packet
+#guard forward (w "Each worker must file the record.") == some RuleWitness.duty.packet
+#guard readTerm (w "M1" ++ (encode cut).drop 2) == none
+#guard readTerm (encode cut ++ [9]) == none
+#guard readTerm (encode {cut with payload := []}) == none
+#guard readTerm (encode {cut with actor := w "Such other information as the Secretary"}) == none
+#guard inverse (encode {cut with negative := false}) != some (render cut)
+#guard inverse (encode {sample with binder := .named}) != some (render sample)
+#guard inverse (encode {sample with condition := []}) != some (render sample)
+#guard inverse (encode {sample with preceding := []}) != some (render sample)
+#guard forward (w "Such other information as the Secretary may require.") == none
+#guard forward (w "No worker shall not report.") == none
+#guard forward (w "Any officer must NOT report.") == none
+#guard forward (w "The agency may never provide it.") == none
+#guard forward (w "The agency shall not not file.") == none
+#guard forward (w "The agency shall not, under any condition file.") == none
+#guard forward (w "The agency shall, without consent, not file.") == none
+#guard forward (w "If the agency may file, it shall report.") == none
+#guard forward (w "Each worker must file and may appeal.") == none
+#guard forward (w "The board shall report.\nThe agency may file.") == none
+#guard forward (w "Each worker may file  a report.") == none
+#guard forward (w "Each worker may file.\n") == none
+#guard forward (w "Each worker may file; each worker is present.") == none
+#guard forward (w "The official may.") == none
+#guard forward (w "The official shall act") == none
+#guard forward (w "The official\tshall act.") == none
+#guard forward (w "The official shall act.\x00") == none
+#guard forward (w "The official may act on May 21.") == none
+#guard (forward (w "No person may file.")).map hypotheses == some [.prohibition,.noPermission]
+#guard (forward (w "No person shall file.")).map hypotheses == some [.prohibition,.requiredOmission,.noDuty]
+#guard (forward (w "The agency may not file.")).map hypotheses == some [.prohibition,.noPermission,.permitOmission]
+#guard (forward (w "No more workers shall file.")).map hypotheses == some []
+#guard resolve (w "No member of staff") .may == .NMay
+#guard resolve (w "No member of staff") .mayNot == .unresolved
+#guard resolve (w "no member") .shall == .unresolved
+#guard resolve (w "No member of") .shall == .unresolved
+#guard resolve (w "No more") .may == .unresolved
+#guard resolve (w "No one") .must == .unresolved
+#guard resolve (w "Neither member") .must == .unresolved
+#guard resolve (w "No pèrson") .must == .unresolved
+#guard resolve (w "No staff") .required == .NRequired
+#guard resolve (w "No staff") .permitted == .NPermitted
+#guard resolve (w "No staff") .allowed == .NAllowed
+
+theorem conditionRetained {s : Text} {p : Proposal} (h : forward s = some p.packet) :
+    render p.packet = s ∧ p.sense ∈ p.packet.mode.readings := ⟨(fromText h).1,p.supported⟩
+
+theorem observedIsNotIdeal :
+    ¬ RuleWitness.data.mind.ideal () RuleWitness.observed 0 RuleWitness.observed :=
+  fun h => RuleWitness.doesNotFollow.2.2.2 0 (RuleWitness.doesNotFollow.1 _ h)
+
+end IPFSLogic.Tests.ModalCases
+
+#print axioms IPFSLogic.Tests.ModalCases.conditionRetained
+#print axioms IPFSLogic.Tests.ModalCases.observedIsNotIdeal
+
+namespace IPFSLogic.Tests.ConditionCases
+open USCode USCode.Surface USCode.TrailingCondition
+
+def sample := w "Each worker may file if service ends."
+def rule : Clause := ⟨⟨[],[],.each true,w "worker",.may,false,false,w "file"⟩,
+  false,.ifTrue,w "service ends"⟩
+def only : Clause := {rule with cue := .onlyIf}
+def exceptWhen : Clause := {rule with cue := .unless, comma := true}
+def linked : Clause := {rule with cue := .provided, test := w "the board concurs"}
+def both := w "When active, each worker may file if service ends."
+
+#guard forward sample == some rule
+#guard forward (w "Each worker may file only if service ends.") == some only
+#guard forward (w "Each worker may file, unless service ends.") == some exceptWhen
+#guard forward (w "Each worker may file provided that the board concurs.") == some linked
+#guard (forward both).map (fun c => Modal.context c.stem) == some (w "When active, ")
+#guard (forward both).map (fun c => c.test) == some rule.test
+#guard (forward both).map render == some both
+#guard readTerm (encode rule) == some rule
+#guard encode rule == w "TC1\tif\t0\tservice ends\tM2\tmay\t0\t0\tEach\t\t\tworker\tfile"
+#guard inverse (encode only) != some sample
+#guard inverse (encode {rule with comma := true}) != some sample
+#guard inverse (encode {rule with test := w "service begins"}) != some sample
+#guard inverse (encode {rule with stem := {rule.stem with actor := w "agency"}}) != some sample
+#guard Modal.inverse (Modal.encode rule.original) == some sample
+#guard readings rule == [.rule .permission, .act .permission]
+#guard readings only == [.rule .permission, .prerequisite]
+#guard (forward (w "The board may not file if service ends.")).map readings ==
+  some [.rule .prohibition, .rule .noPermission, .rule .permitOmission,
+        .act .prohibition, .act .noPermission, .act .permitOmission]
+#guard (forward (w "No more workers shall file if service ends.")).map readings == some []
+#guard readTerm (w "TC0" ++ (encode rule).drop 3) == none
+#guard readTerm (encode rule ++ [9]) == none
+#guard readTerm (w "TC1\tif\t2" ++ (encode rule).drop 8) == none
+#guard readTerm (encode {rule with test := []}) == none
+#guard readTerm (encode {rule with test := w "service ends unless extended"}) == none
+#guard forward (w "Each worker may file even if service ends.") == none
+#guard forward (w "Each worker may file as if service ends.") == none
+#guard forward (w "Each worker may file only if qualified.") == none
+#guard forward (w "Each worker may file unless service ends if eligible.") == none
+#guard forward (w "Each worker may file, if any.") == none
+#guard forward (w "Each worker may file if service ends; then leave.") == none
+#guard forward (w "Each worker may file except if service ends.") == none
+#guard forward (w "Each worker may file, if service ends, after notice.") == none
+#guard forward (w "Each worker may file if the board must act.") == none
+#guard (forward (w "The Secretary shall apply to the court if notice lapses.")).map readings ==
+  some [.rule .obligation, .act .obligation]
+#guard (forward (w "This section shall be applicable in any year if notice lapses.")).map readings ==
+  some [.applicability]
+#guard (forward (w "The provisions of this section shall apply with respect to appeals if notice lapses.")).map
+  readings == some [.applicability]
+#guard (forward (w "This section shall apply only if notice lapses.")).map readings == some [.applicability]
+
+def projected : StatuteIndex.Source := ⟨"edition A","fixture",w "A " ++ sample ++ w " Z"⟩
+def site : Passage.Place := ⟨"edition A","fixture",2,2 + sample.length⟩
+def ledger := book projected site sample
+def outer : Item := ⟨site,⟨rule,.rule .permission⟩⟩
+def inner : Item := ⟨site,⟨rule,.act .permission⟩⟩
+
+#guard ledger == [outer,inner]
+#guard book projected {site with edition := "edition B"} sample == []
+#guard book projected {site with source := "peer"} sample == []
+#guard book projected {site with firstByte := 1} sample == []
+#guard book projected {site with stopByte := 3 + sample.length} sample == []
+#guard book projected site (w "Each worker may file if service ends!") == []
+#guard ReadingIndex.select ledger [outer] outer
+#guard ReadingIndex.select ledger [inner] inner
+#guard !(ReadingIndex.select ledger [outer] inner)
+#guard !(ReadingIndex.select ledger [] outer)
+#guard !(ReadingIndex.select ledger [{outer with source := {site with edition := "edition B"}}] outer)
+#guard !(ReadingIndex.select ledger [⟨site,⟨exceptWhen,.rule .permission⟩⟩] outer)
+
+theorem no_shift : ReadingIndex.select ledger [inner] outer ≠ true :=
+  refusal (by decide +kernel)
+
+theorem precondition : ¬ Fires (fun (_ : Unit) _ => True) () 0 .onlyIf :=
+  insufficient
+
+theorem opening : forward sample = some rule := by decide +kernel
+
+theorem lossless : inverse (encode rule) = some sample := (fromText opening).2.2
+
+def ban : Clause :=
+  {rule with stem := {rule.stem with op := .shall, negative := true}}
+
+#guard forward (w "Each worker shall not file if service ends.") == some ban
+#guard (readings ban).map (fun v => readView (forgetWords (sortRule ban v))) ==
+  [some (.rule .prohibition),some (.rule .requiredOmission),
+   some (.act .prohibition),some (.act .requiredOmission)]
+#guard readView (forgetWords (sortRule only .prerequisite)) == some .prerequisite
+#guard readView (forgetWords (sortRule exceptWhen (.act .permission))) == some (.act .permission)
+#guard readView (forgetWords (sortRule linked (.rule .permission))) == some (.rule .permission)
+#guard readView (.imp .applies (.witness (.meet .edge .action))) == none
+#guard readView (.imp .applies (.imp .test (.witness (.meet .action .edge)))) == none
+#guard readView (.imp .applies (.each (.imp .test (.witness (.meet .edge .action))))) == none
+#guard (forward (w "This section shall not apply if service ends.")).map
+  (fun c => (readings c).map (fun v =>
+    (readView (forgetWords (sortRule c v)),Fragments.accepts .fol (DCEC.embed (statement c v))))) ==
+    some [(some .applicability,true)]
+
+theorem disjoint_actions :
+    sortRule ban (.act .prohibition) ≠ sortRule ban (.act .requiredOmission) := by
+  intro same
+  cases distinct_views same
+
+theorem disjoint_readings :
+    sortRule ban (.rule .prohibition) ≠ sortRule ban (.rule .requiredOmission) := by
+  intro same
+  cases distinct_views same
+
+theorem disjoint_scope :
+    sortRule rule (.rule .permission) ≠ sortRule rule (.act .permission) := by
+  intro same
+  cases distinct_views same
+
+end IPFSLogic.Tests.ConditionCases
+
+#print axioms IPFSLogic.Tests.ConditionCases.sample
+#print axioms IPFSLogic.Tests.ConditionCases.rule
+#print axioms IPFSLogic.Tests.ConditionCases.only
+#print axioms IPFSLogic.Tests.ConditionCases.exceptWhen
+#print axioms IPFSLogic.Tests.ConditionCases.linked
+#print axioms IPFSLogic.Tests.ConditionCases.both
+#print axioms IPFSLogic.Tests.ConditionCases.projected
+#print axioms IPFSLogic.Tests.ConditionCases.site
+#print axioms IPFSLogic.Tests.ConditionCases.ledger
+#print axioms IPFSLogic.Tests.ConditionCases.outer
+#print axioms IPFSLogic.Tests.ConditionCases.inner
+#print axioms IPFSLogic.Tests.ConditionCases.no_shift
+#print axioms IPFSLogic.Tests.ConditionCases.precondition
+#print axioms IPFSLogic.Tests.ConditionCases.opening
+#print axioms IPFSLogic.Tests.ConditionCases.lossless
+#print axioms IPFSLogic.Tests.ConditionCases.ban
+#print axioms IPFSLogic.Tests.ConditionCases.disjoint_actions
+#print axioms IPFSLogic.Tests.ConditionCases.disjoint_readings
+#print axioms IPFSLogic.Tests.ConditionCases.disjoint_scope
+
+/- Retained House 119-102 wordings. These are controlled readings of two
+   complete text blocks, without resolution of the surrounding provisions.
+   See the source coordinate guide for the member and block numbers. -/
+namespace IPFSLogic.Tests.ControlledCases
+open USCode USCode.Surface USCode.TrailingCondition
+open USCode.TrailingCondition.Controlled USCode.TrailingCondition.Controlled.Terms
+open USCode.TrailingCondition.Controlled.Exercise
+
+def wordingA := w "Each report under this subsection may be in classified form if the Secretary of Defense determines it necessary."
+
+def proposedA := answer wordingA (leave condition " report under this subsection "
+  " be in classified form " " the Secretary of Defense determines it necessary ")
+  (certify (by decide))
+
+def wordingB := w "Each member of the council shall attend each council meeting unless excused by the chief judge of the circuit."
+
+def proposedB := answer wordingB (duty exception " member of the council "
+  " attend each council meeting " " excused by the chief judge of the circuit ")
+  (certify (by decide))
+
+theorem recoverA : text (project (sentence proposedA.val)) = some wordingA :=
+  proposedA.property.wording
+
+theorem recoverB : text (project (sentence proposedB.val)) = some wordingB :=
+  proposedB.property.wording
+
+#guard reference wordingA == some proposedA.val
+#guard reference wordingB == some proposedB.val
+#guard reverseTerm (printTerm .simple proposedB.val) == some wordingB
+#guard reverseTerm (printTerm .explicit proposedA.val) == some wordingA
+
+def obligatory := { proposedA.val with head := Head.duty }
+def otherExcuse := { proposedB.val with test := w "excused by the clerk" }
+
+theorem forceChanged :
+    ∃ p, Controlled.Tests.witness proposedA.val obligatory = some p ∧
+      Serial (Controlled.Tests.realize p).law.ideal ∧ ∀ i t,
+        ¬(trueAt (Controlled.Tests.realize p) (sentence proposedA.val) i t ↔
+          trueAt (Controlled.Tests.realize p) (sentence obligatory) i t) :=
+  refuted (by decide)
+
+theorem excuseChanged :
+    ∃ p, Controlled.Tests.witness proposedB.val otherExcuse = some p ∧
+      Serial (Controlled.Tests.realize p).law.ideal ∧ ∀ i t,
+        ¬(trueAt (Controlled.Tests.realize p) (sentence proposedB.val) i t ↔
+          trueAt (Controlled.Tests.realize p) (sentence otherExcuse) i t) :=
+  refuted (by decide)
+
+-- Even truth agreement in every scenario does not identify the source.
+def can := leave exception " pilot " " land " " the gate closes "
+def cannot := ban necessary " pilot " " land " " the gate closes "
+def exampleText := w "Each pilot may land unless the gate closes."
+
+theorem dualDoesNotRestore :
+    ¬ Correct exampleText cannot ∧ ∀ p i t,
+      trueAt (Controlled.Tests.realize p) (sentence can) i t ↔
+      trueAt (Controlled.Tests.realize p) (sentence cannot) i t :=
+  rejected (certify (by decide)) (by decide)
+
+#guard (pay ⟨false,1,wordingA,proposedA.val⟩
+    (expected ⟨false,1,wordingA,proposedA.val⟩)).isNone
+
+
+/- Sealed compact decoder outputs for these two prior diagnostic
+   wordings. Replay the English and code tokens independently. The
+   proof concerns the proposals above, including their opaque names. -/
+def inputA := w "Each _report_under_this_subsection may _be_in_classified_form if _the_Secretary_of_Defense_determines_it_necessary ."
+def outputA := w "answer source ( leave condition \" _report_under_this_subsection \" \" _be_in_classified_form \" \" _the_Secretary_of_Defense_determines_it_necessary \" ) ( certify ( by decide ) )"
+
+theorem emittedA :
+    Names.check wordingA inputA outputA = some ⟨proposedA.val,.simple,false⟩ := by
+  decide
+
+theorem readingA {W : Type} (e : Interpretation W) (i : W) (t : Nat) :
+    trueAt e (sentence proposedA.val) i t ↔
+      meaning e (clause proposedA.val) (selected proposedA.val) i t :=
+  Names.same_meaning emittedA e i t
+
+#guard Names.unpack .prose inputA == some wordingA
+#guard ((Names.unpack .program outputA).bind inverseCode) == some wordingA
+
+def inputB := w "Each _member_of_the_council shall _attend_each_council_meeting unless _excused_by_the_chief_judge_of_the_circuit ."
+def outputB := w "answer source ( duty exception \" _member_of_the_council \" \" _attend_each_council_meeting \" \" _excused_by_the_chief_judge_of_the_circuit \" ) ( certify ( by decide ) )"
+
+theorem emittedB :
+    Names.check wordingB inputB outputB = some ⟨proposedB.val,.simple,false⟩ := by
+  decide
+
+theorem readingB {W : Type} (e : Interpretation W) (i : W) (t : Nat) :
+    trueAt e (sentence proposedB.val) i t ↔
+      meaning e (clause proposedB.val) (selected proposedB.val) i t :=
+  Names.same_meaning emittedB e i t
+
+#guard Names.unpack .prose inputB == some wordingB
+#guard ((Names.unpack .program outputB).bind inverseCode) == some wordingB
+
+#guard (Names.check wordingA inputA outputB).isNone
+#guard (Names.check wordingB inputA outputB).isNone
+#guard (Names.check wordingB inputB outputA).isNone
+
+end IPFSLogic.Tests.ControlledCases
+
+#print axioms IPFSLogic.Tests.ControlledCases.wordingA
+#print axioms IPFSLogic.Tests.ControlledCases.proposedA
+#print axioms IPFSLogic.Tests.ControlledCases.wordingB
+#print axioms IPFSLogic.Tests.ControlledCases.proposedB
+#print axioms IPFSLogic.Tests.ControlledCases.recoverA
+#print axioms IPFSLogic.Tests.ControlledCases.recoverB
+#print axioms IPFSLogic.Tests.ControlledCases.obligatory
+#print axioms IPFSLogic.Tests.ControlledCases.otherExcuse
+#print axioms IPFSLogic.Tests.ControlledCases.forceChanged
+#print axioms IPFSLogic.Tests.ControlledCases.excuseChanged
+#print axioms IPFSLogic.Tests.ControlledCases.can
+#print axioms IPFSLogic.Tests.ControlledCases.cannot
+#print axioms IPFSLogic.Tests.ControlledCases.exampleText
+#print axioms IPFSLogic.Tests.ControlledCases.dualDoesNotRestore
+#print axioms IPFSLogic.Tests.ControlledCases.inputA
+#print axioms IPFSLogic.Tests.ControlledCases.outputA
+#print axioms IPFSLogic.Tests.ControlledCases.emittedA
+#print axioms IPFSLogic.Tests.ControlledCases.readingA
+#print axioms IPFSLogic.Tests.ControlledCases.inputB
+#print axioms IPFSLogic.Tests.ControlledCases.outputB
+#print axioms IPFSLogic.Tests.ControlledCases.emittedB
+#print axioms IPFSLogic.Tests.ControlledCases.readingB
+
+namespace IPFSLogic.Tests.RecoveryCases
+open USCode USCode.Surface USCode.TrailingCondition
+open USCode.TrailingCondition.Recovery
+
+#guard forward (w "The clerk must report if it rains.") == some (notice .must)
+#guard forward (w "The clerk shall report if it rains.") == some (notice .shall)
+#guard style (notice .must) != style (notice .shall)
+#guard profile (notice .must) (.rule .obligation) == profile (notice .shall) (.rule .obligation)
+#guard canonical (profile (notice .must) (.rule .obligation)) == some (notice .shall)
+#guard forward (w "This subsection shall apply, if a permit issues.") == some (application true)
+#guard readings (application true) == [.applicability]
+#guard canonical (profile (application true) .applicability) == some (application false)
+#guard decodeStyle 216 == none
+#guard code (style (notice .must)) == 8
+#guard decodeStyle 8 == some (style (notice .must))
+#guard ((withStyle (project (sortRule (notice .must) (.act .obligation))) 8).map Prod.fst)
+  == some (w "The clerk must report if it rains.")
+#guard ((withStyle (project (sortRule (notice .must) (.act .obligation))) 16).isNone)
+#guard ((withStyle (project (sortRule (application true) .applicability)) 2).map Prod.fst)
+  == some (w "This subsection shall apply, if a permit issues.")
+#guard (decodeFields (.rule .permission) .necessary false
+  [.context [],.action (.named (w "A")) (w "go"),.test (.named (w "B")) (w "asked")]).isNone
+#guard (decodeFields (.act .obligation) .condition false
+  [.context [],.member (w "A"),.test (.named (w "A")) (w "asked"),.action .bound (w "go")]).isNone
+#guard (decodeFields .prerequisite .necessary false
+  [.context [],.member (w "A"),.test .bound (w "asked"),.action .bound (w "go")]).isNone
+#guard (decodeFields .prerequisite .necessary false
+  [.context [],.member (w "A"),.action .bound (w "go"),.test .bound (w "asked")])
+  == some ⟨.prerequisite,.necessary,false,[],true,w "A",w "go",w "asked"⟩
+
+theorem textAndFormula {s : Text} {c : Clause} {v : View} (h : forward s = some c)
+    (m : v ∈ readings c) :
+    withStyle (project (sortRule c v)) (code (style c)) = some (s,sortRule c v) :=
+  (complete h m).2
+
+end IPFSLogic.Tests.RecoveryCases
+
+#print axioms IPFSLogic.Tests.RecoveryCases.textAndFormula
+
+namespace IPFSLogic.Tests.CitationCases
+open USCode USCode.Surface USCode.TrailingCondition
+open USCode.TrailingCondition.Cited USCode.TrailingCondition.Cited.ReferenceUse
+
+private def source := w "Each clerk shall act under section 9(b)(2) of this title if rain falls."
+private def other := w "The agent may act if section 9(b)(2) of this title applies."
+private def idText := "/us/usc/t3/s9/b/2"
+private def addr : Address := ⟨w "section",w "9",[w "b",w "2"]⟩
+private def label := w "section 9(b)(2) of this title"
+private def ref : Topic.Mark := .printed 27 56 label (w idText)
+private def dst : Reference.Place := ⟨2,5⟩
+private def entry : Topic.Row := ⟨"rev",idText,dst⟩
+
+#guard (forward source).isNone
+#guard (Cited.parse source).map sites == some [⟨.action,2,addr⟩]
+#guard (Cited.parse other).map sites == some [⟨.test,0,addr⟩]
+#guard (Cited.parse source >>= fun c => Cited.inverse (write c)) == some source
+#guard (Cited.parse other >>= fun c => Cited.inverse (write c)) == some other
+#guard (Cited.parse source >>= fun c => Cited.inverse (encode c)).isNone
+#guard (Cited.parse source >>= fun c => TrailingCondition.inverse (write c)).isNone
+#guard (Cited.parse (w "The clerk must file under subsection (d) unless paragraph (2) applies.")).map
+  sites == some [⟨.action,2,⟨w "subsection",[],[w "d"]⟩⟩,⟨.test,0,⟨w "paragraph",[],[w "2"]⟩⟩]
+#guard (Cited.parse (w "The clerk shall file if eligible.")).isNone
+#guard (Cited.parse (w "The clerk shall file (later) if eligible.")).isNone
+#guard (Cited.parse (w "The clerk shall file under section (a) if eligible.")).isNone
+#guard (Cited.parse (w "The clerk shall file under section 9(a) (2) if eligible.")).isNone
+#guard (Cited.parse (w "The clerk shall file under paragraph (a) if section 9(b) or (c) applies.")).isNone
+#guard (address (w "paragraph") (w "9(a)")).isNone
+#guard (address (w "paragraph") (w "(iI)")).isNone
+#guard (address (w "paragraph") (w "()")).isNone
+#guard (address (w "paragraph") (w "(a)(")).isNone
+#guard (address (w "paragraph") (w "(1)(2)(3)(4)(5)(6)(7)(8)(9)")).isNone
+#guard (address (w "section") (w "901(b)(2)(A)(i)")).isSome
+
+private def answer (annotations : List Topic.Mark) (directory : List Topic.Row)
+    (site : Site := ⟨.action,2,addr⟩) (title : Text := w "3") (s : Text := source) :
+    Reference.Result :=
+  match Cited.parse s with
+  | none => .unsupported
+  | some c =>
+    let block : Block := ⟨"rev",⟨2,10⟩,w "3",s,annotations⟩
+    lookup (Topic.directory directory) ⟨block,c,site,.sameTitle,title,idText⟩
+
+#guard answer [ref] [entry] == .single dst
+#guard answer [ref] [] == .absent
+#guard answer [ref] [entry,entry] == .multiple dst dst []
+#guard answer [ref] [{entry with edition := "after"}] == .absent
+#guard answer [ref] [{entry with locator := "/us/usc/t3/s9/b"}] == .absent
+#guard answer [ref] [entry] (title := w "4") == .unsupported
+#guard answer [] [entry] == .unsupported
+#guard answer [ref,ref] [entry] == .unsupported
+#guard answer [.uncertain,ref] [entry] == .unsupported
+#guard answer [.printed 28 56 label (w idText)] [entry] == .unsupported
+#guard answer [ref,.printed 27 31 (w "sect") (w "other")] [entry] == .unsupported
+#guard answer [ref] [entry] ⟨.test,2,addr⟩ == .unsupported
+#guard answer [ref] [entry] ⟨.action,3,addr⟩ == .unsupported
+#guard answer [ref] [entry] ⟨.action,2,{addr with steps := [w "b", w "1"]}⟩ == .unsupported
+#guard answer [.printed 21 50 label (w idText)] [entry] ⟨.test,0,addr⟩ (s := other) == .single dst
+
+theorem textSitesAndFormula {s : Text} {c : Clause} {v : View} (h : Cited.parse s = some c)
+    (m : v ∈ readings c) :
+    reconstruct (Recovery.project (sortRule c v)) (Recovery.code (Recovery.style c)) =
+      some (s,sites c,sortRule c v) := (complete h m).2
+
+end IPFSLogic.Tests.CitationCases
+
+#print axioms IPFSLogic.Tests.CitationCases.textSitesAndFormula
