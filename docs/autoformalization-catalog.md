@@ -11,6 +11,23 @@ python3 -BIS scripts/autoformalization_catalog.py list hub/model/
 
 The columns give the registry name, file count, byte count and Hugging Face link at the recorded commit. The catalog in `docs/autoformalization-hub.json` records public readbacks from `Publicus/autoformalization-artifacts` and `Publicus/legal-ir-autoencoder`. It omits credentials, local paths and releases without public byte verification. The JSON and its companion digest travel together. Your trusted checkout or a separately trusted digest provides the reference for verification.
 
+## Current pinned recovery snapshot
+
+Registry snapshot `692c2f49805b3ad697dd0168be24f9d2f5c80af638058d472ceefbf4fae04443` contains **162 dataset releases and 92 model releases**. Its 23,931 member records total 9,061,314,704 bytes across immutable revisions. Repeated paths across releases are not unique corpus or proof counts. The catalog SHA-256 is `3218426fa94c4b96003e7c5499452c6d0958387c1d3a8f6297ab98df0f6fec1f`.
+
+All 176 entries in the preceding public catalog are unchanged; this snapshot adds 78 releases. Every catalog entry reconstructs its original anonymous byte-readback receipt exactly. Independent cold recovery restored all 254 receipts and reopened their exact bytes; a second restore changed neither the registry pointer nor its files.
+
+The selected payload recovery for this refresh covers these four immutable archives (1,720 files, 212,342,958 bytes). Interrupted downloads are retained and resumed only after rechecking existing bytes; the completed recovery is checked again offline. The other payloads were not downloaded again for this refresh; their original readback receipts remain pinned.
+
+- [V20 source roles and grouped split](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/ba033d2799fc93a65c1d1618276fbec51611ce31/experiments/20261221-ipfs-uscode-training-integrity-v20) (`hub/dataset/ipfs-uscode-training-integrity-v20`).
+- [V20–V22 GPU grammar-routing checkpoints](https://huggingface.co/Publicus/legal-ir-autoencoder/tree/1f11075d5ea6ecddb395554a6043cd563b4fee2b/experiments/20261221-ipfs-uscode-grammar-gb10-v20-v22) (`hub/model/ipfs-uscode-grammar-gb10-v20-v22`).
+- [IPFSLogic 0.20 source and recorded checks](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/0161098aa5831c163a5a9d2f107429271a494a1f/experiments/20261222-ipfs-uscode-logic-library-v20) (`hub/dataset/ipfs-uscode-logic-library-v20`).
+- [IPFSLogic 0.24 source and recorded checks](https://huggingface.co/datasets/Publicus/autoformalization-artifacts/tree/74fde38342fa64793bf55236f5e4c67d59d55d8b/experiments/20261223-ipfs-uscode-logic-library-v24) (`hub/dataset/ipfs-uscode-logic-library-v24`).
+
+Recovery checks file identity. It does not rerun Lean, execute recovered code, load a checkpoint, train a model or score the sealed reserve. V20 records actual GPU fitting while retaining `training_qualified=false`. Its grammar routing and literal reconstruction are not legal interpretation or general Lean generation. IPFSLogic 0.24 records forty narrow profiles; catalog membership does not establish full logic parity, statutory coverage or legal admission. Preserve the separate decoder plans, checkpoint parents, source roles and review gaps. Later publications need a later catalog snapshot.
+
+### Earlier recovery snapshot
+
 The 20 December 2026 snapshot contains 110 dataset releases and 66 model releases. Its 5,274 member records total 6,803,582,575 bytes across revisions. Paths can repeat across releases. The previous 5,167 records remain unchanged. The three new releases add 107 files with anonymous readback. The catalog SHA-256 is `2f3b749cf10562845f6a509582e9414c42b1b6c11515991f0dc18ba27236ffe5`.
 
 Use [the proof and checkpoint checker](autoformalization-experiment.md) to recover the nine matched conjunction decoders, both restart epochs and their training and development proof caches. These are experimental checkpoints. The polarity control failed.
