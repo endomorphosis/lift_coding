@@ -1,0 +1,1036 @@
+[
+  {
+    "arm": "balanced",
+    "both_exact": 44,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        2,
+        "free.balanced"
+      ]
+    ],
+    "decode_exact": 55,
+    "decode_generated": 131,
+    "decode_hidden": 17,
+    "decode_returns": 112,
+    "decode_roundtrip": 61,
+    "encode_exact": 64,
+    "encode_generated": 139,
+    "encode_hidden": 2,
+    "encode_returns": 118,
+    "encode_roundtrip": 46,
+    "equals_unprojected": 57,
+    "method": "free",
+    "other_reference_only": 2,
+    "return_via_unprojected_only": 2,
+    "rows": 161,
+    "trace": "closure-balanced/inference/wide-pred-"
+  },
+  {
+    "arm": "balanced",
+    "both_exact": 111,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        2,
+        "rank.balanced"
+      ]
+    ],
+    "decode_exact": 111,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "ranked",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/wide-pred-"
+  },
+  {
+    "arm": "balanced",
+    "both_exact": 123,
+    "cohort": "guard",
+    "comparisons": [],
+    "decode_exact": 123,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "rule",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/wide-pred-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 36,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        2,
+        "free.ce"
+      ]
+    ],
+    "decode_exact": 55,
+    "decode_generated": 135,
+    "decode_hidden": 17,
+    "decode_returns": 94,
+    "decode_roundtrip": 53,
+    "encode_exact": 56,
+    "encode_generated": 116,
+    "encode_hidden": 2,
+    "encode_returns": 96,
+    "encode_roundtrip": 38,
+    "equals_unprojected": 49,
+    "method": "free",
+    "other_reference_only": 2,
+    "return_via_unprojected_only": 2,
+    "rows": 161,
+    "trace": "closure-balanced/inference/wide-pred-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 109,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        2,
+        "rank.ce"
+      ]
+    ],
+    "decode_exact": 109,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "ranked",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/wide-pred-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 123,
+    "cohort": "guard",
+    "comparisons": [],
+    "decode_exact": 123,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "rule",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/wide-pred-"
+  },
+  {
+    "arm": "balanced",
+    "both_exact": 13,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        1,
+        "free.balanced"
+      ]
+    ],
+    "decode_exact": 21,
+    "decode_generated": 130,
+    "decode_hidden": 7,
+    "decode_returns": 48,
+    "decode_roundtrip": 20,
+    "encode_exact": 27,
+    "encode_generated": 66,
+    "encode_hidden": 0,
+    "encode_returns": 63,
+    "encode_roundtrip": 13,
+    "equals_unprojected": 26,
+    "method": "free",
+    "other_reference_only": 1,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/guard-balance-"
+  },
+  {
+    "arm": "balanced",
+    "both_exact": 110,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        1,
+        "rank.balanced"
+      ]
+    ],
+    "decode_exact": 114,
+    "decode_generated": 161,
+    "encode_exact": 152,
+    "encode_generated": 161,
+    "equals_unprojected": 118,
+    "method": "ranked",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/guard-balance-"
+  },
+  {
+    "arm": "balanced",
+    "both_exact": 123,
+    "cohort": "guard",
+    "comparisons": [],
+    "decode_exact": 123,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "rule",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/guard-balance-"
+  },
+  {
+    "arm": "balanced",
+    "both_exact": 0,
+    "cohort": "guard",
+    "comparisons": [],
+    "decode_exact": 0,
+    "decode_generated": 0,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "equals_unprojected": 0,
+    "method": "free",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/ablate-guard-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 0,
+    "cohort": "guard",
+    "comparisons": [],
+    "decode_exact": 0,
+    "decode_generated": 0,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "equals_unprojected": 0,
+    "method": "free",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/ablate-guard-"
+  },
+  {
+    "arm": "small_balanced",
+    "both_exact": 0,
+    "cohort": "guard",
+    "comparisons": [],
+    "decode_exact": 0,
+    "decode_generated": 0,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "equals_unprojected": 0,
+    "method": "free",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "closure-balanced/inference/ablate-guard-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 13,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "free.ce"
+      ],
+      [
+        1,
+        "free.ce"
+      ]
+    ],
+    "decode_exact": 21,
+    "decode_generated": 129,
+    "decode_hidden": 5,
+    "decode_returns": 47,
+    "decode_roundtrip": 18,
+    "encode_exact": 26,
+    "encode_generated": 68,
+    "encode_hidden": 0,
+    "encode_returns": 66,
+    "encode_roundtrip": 13,
+    "equals_unprojected": 25,
+    "method": "free",
+    "other_reference_only": 1,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/free-"
+  },
+  {
+    "arm": "half",
+    "both_exact": 14,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "free.half"
+      ]
+    ],
+    "decode_exact": 22,
+    "decode_generated": 129,
+    "decode_hidden": 5,
+    "decode_returns": 50,
+    "decode_roundtrip": 19,
+    "encode_exact": 26,
+    "encode_generated": 69,
+    "encode_hidden": 0,
+    "encode_returns": 66,
+    "encode_roundtrip": 14,
+    "equals_unprojected": 25,
+    "method": "free",
+    "other_reference_only": 1,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/free-"
+  },
+  {
+    "arm": "reward",
+    "both_exact": 13,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "free.reward"
+      ],
+      [
+        1,
+        "free.reward"
+      ]
+    ],
+    "decode_exact": 21,
+    "decode_generated": 129,
+    "decode_hidden": 5,
+    "decode_returns": 49,
+    "decode_roundtrip": 18,
+    "encode_exact": 27,
+    "encode_generated": 69,
+    "encode_hidden": 0,
+    "encode_returns": 66,
+    "encode_roundtrip": 13,
+    "equals_unprojected": 26,
+    "method": "free",
+    "other_reference_only": 1,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/free-"
+  },
+  {
+    "arm": "warm",
+    "both_exact": 11,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "free.warm"
+      ]
+    ],
+    "decode_exact": 22,
+    "decode_generated": 126,
+    "decode_hidden": 4,
+    "decode_returns": 43,
+    "decode_roundtrip": 15,
+    "encode_exact": 23,
+    "encode_generated": 66,
+    "encode_hidden": 0,
+    "encode_returns": 62,
+    "encode_roundtrip": 11,
+    "equals_unprojected": 22,
+    "method": "free",
+    "other_reference_only": 1,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/free-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 93,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rank.ce"
+      ],
+      [
+        1,
+        "rank.ce"
+      ]
+    ],
+    "decode_exact": 117,
+    "decode_generated": 161,
+    "encode_exact": 133,
+    "encode_generated": 161,
+    "equals_unprojected": 100,
+    "method": "ranked",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 123,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rules"
+      ]
+    ],
+    "decode_exact": 123,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "rule",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 93,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "concise.ce"
+      ]
+    ],
+    "decode_exact": 117,
+    "decode_generated": 161,
+    "encode_exact": 133,
+    "encode_generated": 161,
+    "equals_unprojected": 100,
+    "method": "concise",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "half",
+    "both_exact": 91,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rank.half"
+      ]
+    ],
+    "decode_exact": 113,
+    "decode_generated": 161,
+    "encode_exact": 133,
+    "encode_generated": 161,
+    "equals_unprojected": 100,
+    "method": "ranked",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "half",
+    "both_exact": 123,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rules"
+      ]
+    ],
+    "decode_exact": 123,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "rule",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "half",
+    "both_exact": 91,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "concise.half"
+      ]
+    ],
+    "decode_exact": 113,
+    "decode_generated": 161,
+    "encode_exact": 133,
+    "encode_generated": 161,
+    "equals_unprojected": 100,
+    "method": "concise",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "reward",
+    "both_exact": 102,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rank.reward"
+      ],
+      [
+        1,
+        "rank.reward"
+      ]
+    ],
+    "decode_exact": 114,
+    "decode_generated": 161,
+    "encode_exact": 142,
+    "encode_generated": 161,
+    "equals_unprojected": 109,
+    "method": "ranked",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "reward",
+    "both_exact": 123,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rules"
+      ]
+    ],
+    "decode_exact": 123,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "rule",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "reward",
+    "both_exact": 102,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "concise.reward"
+      ]
+    ],
+    "decode_exact": 114,
+    "decode_generated": 161,
+    "encode_exact": 142,
+    "encode_generated": 161,
+    "equals_unprojected": 109,
+    "method": "concise",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "warm",
+    "both_exact": 95,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rank.warm"
+      ]
+    ],
+    "decode_exact": 119,
+    "decode_generated": 161,
+    "encode_exact": 133,
+    "encode_generated": 161,
+    "equals_unprojected": 100,
+    "method": "ranked",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "warm",
+    "both_exact": 123,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "rules"
+      ]
+    ],
+    "decode_exact": 123,
+    "decode_generated": 161,
+    "encode_exact": 161,
+    "encode_generated": 161,
+    "equals_unprojected": 123,
+    "method": "rule",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "warm",
+    "both_exact": 95,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "concise.warm"
+      ]
+    ],
+    "decode_exact": 119,
+    "decode_generated": 161,
+    "encode_exact": 133,
+    "encode_generated": 161,
+    "equals_unprojected": 100,
+    "method": "concise",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/rank-"
+  },
+  {
+    "arm": "ce",
+    "both_exact": 0,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "ablate.ce"
+      ]
+    ],
+    "decode_exact": 0,
+    "decode_generated": 0,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "equals_unprojected": 0,
+    "method": "free",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/ablate-"
+  },
+  {
+    "arm": "reward",
+    "both_exact": 0,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        0,
+        "ablate.reward"
+      ]
+    ],
+    "decode_exact": 0,
+    "decode_generated": 0,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "equals_unprojected": 0,
+    "method": "free",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "guard-feedback/inference/ablate-"
+  },
+  {
+    "arm": "ordinal",
+    "both_exact": 97,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        3,
+        "ordinal"
+      ]
+    ],
+    "decode_exact": 106,
+    "decode_generated": 149,
+    "decode_hidden": 18,
+    "decode_legacy_difference": 18,
+    "decode_legacy_flag": 0,
+    "decode_returns": 135,
+    "decode_roundtrip": 115,
+    "encode_exact": 112,
+    "encode_generated": 137,
+    "encode_hidden": 1,
+    "encode_legacy_difference": 1,
+    "encode_legacy_flag": 0,
+    "encode_returns": 131,
+    "encode_roundtrip": 98,
+    "equals_unprojected": 101,
+    "method": "free",
+    "other_reference_only": 1,
+    "return_via_unprojected_only": 1,
+    "rows": 161,
+    "trace": "numbered/guard/development/warm-"
+  },
+  {
+    "arm": "ordinal",
+    "both_exact": 0,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        3,
+        "ordinal"
+      ]
+    ],
+    "decode_exact": 0,
+    "decode_generated": 0,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "equals_unprojected": 0,
+    "method": "disabled",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "numbered/guard/development/warm-"
+  },
+  {
+    "arm": "sorted",
+    "both_exact": 90,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        3,
+        "sorted"
+      ]
+    ],
+    "decode_exact": 99,
+    "decode_generated": 154,
+    "decode_hidden": 21,
+    "decode_legacy_difference": 21,
+    "decode_legacy_flag": 0,
+    "decode_returns": 139,
+    "decode_roundtrip": 111,
+    "encode_exact": 111,
+    "encode_generated": 146,
+    "encode_hidden": 0,
+    "encode_legacy_difference": 0,
+    "encode_legacy_flag": 0,
+    "encode_returns": 142,
+    "encode_roundtrip": 90,
+    "equals_unprojected": 92,
+    "method": "free",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "numbered/guard/development/warm-"
+  },
+  {
+    "arm": "sorted",
+    "both_exact": 0,
+    "cohort": "guard",
+    "comparisons": [
+      [
+        3,
+        "sorted"
+      ]
+    ],
+    "decode_exact": 0,
+    "decode_generated": 47,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "equals_unprojected": 0,
+    "method": "disabled",
+    "other_reference_only": 0,
+    "return_via_unprojected_only": 0,
+    "rows": 161,
+    "trace": "numbered/guard/development/warm-"
+  },
+  {
+    "arm": "ordinal",
+    "both_exact": 200,
+    "cohort": "full",
+    "comparisons": [
+      [
+        4,
+        "ordinal-free-1"
+      ]
+    ],
+    "decode_exact": 278,
+    "decode_generated": 407,
+    "encode_exact": 220,
+    "encode_generated": 295,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered/full/development/1-"
+  },
+  {
+    "arm": "sorted",
+    "both_exact": 194,
+    "cohort": "full",
+    "comparisons": [
+      [
+        4,
+        "sorted-free-1"
+      ]
+    ],
+    "decode_exact": 231,
+    "decode_generated": 454,
+    "encode_exact": 247,
+    "encode_generated": 357,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered/full/development/1-"
+  },
+  {
+    "arm": "ordinal",
+    "both_exact": 259,
+    "cohort": "full",
+    "comparisons": [
+      [
+        4,
+        "ordinal-free-3"
+      ],
+      [
+        5,
+        "ordinal-parent"
+      ]
+    ],
+    "decode_exact": 308,
+    "decode_generated": 426,
+    "decode_hidden": 1,
+    "decode_returns": 334,
+    "decode_roundtrip": 260,
+    "encode_exact": 289,
+    "encode_generated": 365,
+    "encode_hidden": 0,
+    "encode_returns": 347,
+    "encode_roundtrip": 259,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered/full/development/3-"
+  },
+  {
+    "arm": "ordinal",
+    "both_exact": 0,
+    "cohort": "full",
+    "comparisons": [
+      [
+        4,
+        "ordinal-disabled-3"
+      ]
+    ],
+    "decode_exact": 0,
+    "decode_generated": 424,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "method": "disabled",
+    "rows": 461,
+    "trace": "numbered/full/development/3-"
+  },
+  {
+    "arm": "sorted",
+    "both_exact": 242,
+    "cohort": "full",
+    "comparisons": [
+      [
+        4,
+        "sorted-free-3"
+      ],
+      [
+        5,
+        "sorted-parent"
+      ]
+    ],
+    "decode_exact": 270,
+    "decode_generated": 446,
+    "decode_hidden": 1,
+    "decode_returns": 342,
+    "decode_roundtrip": 243,
+    "encode_exact": 301,
+    "encode_generated": 380,
+    "encode_hidden": 0,
+    "encode_returns": 378,
+    "encode_roundtrip": 242,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered/full/development/3-"
+  },
+  {
+    "arm": "sorted",
+    "both_exact": 0,
+    "cohort": "full",
+    "comparisons": [
+      [
+        4,
+        "sorted-disabled-3"
+      ]
+    ],
+    "decode_exact": 0,
+    "decode_generated": 381,
+    "encode_exact": 0,
+    "encode_generated": 0,
+    "method": "disabled",
+    "rows": 461,
+    "trace": "numbered/full/development/3-"
+  },
+  {
+    "arm": "ordinal-blend",
+    "both_exact": 262,
+    "cohort": "full",
+    "comparisons": [
+      [
+        5,
+        "ordinal-blend"
+      ]
+    ],
+    "decode_exact": 307,
+    "decode_generated": 427,
+    "decode_hidden": 3,
+    "decode_returns": 338,
+    "decode_roundtrip": 265,
+    "encode_exact": 290,
+    "encode_generated": 365,
+    "encode_hidden": 0,
+    "encode_returns": 354,
+    "encode_roundtrip": 262,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered-feedback/validation/predictions/"
+  },
+  {
+    "arm": "ordinal-ce",
+    "both_exact": 262,
+    "cohort": "full",
+    "comparisons": [
+      [
+        5,
+        "ordinal-ce"
+      ]
+    ],
+    "decode_exact": 301,
+    "decode_generated": 428,
+    "decode_hidden": 2,
+    "decode_returns": 340,
+    "decode_roundtrip": 264,
+    "encode_exact": 293,
+    "encode_generated": 360,
+    "encode_hidden": 0,
+    "encode_returns": 353,
+    "encode_roundtrip": 262,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered-feedback/validation/predictions/"
+  },
+  {
+    "arm": "ordinal-reward",
+    "both_exact": 262,
+    "cohort": "full",
+    "comparisons": [
+      [
+        5,
+        "ordinal-reward"
+      ]
+    ],
+    "decode_exact": 310,
+    "decode_generated": 428,
+    "decode_hidden": 3,
+    "decode_returns": 338,
+    "decode_roundtrip": 265,
+    "encode_exact": 288,
+    "encode_generated": 364,
+    "encode_hidden": 0,
+    "encode_returns": 350,
+    "encode_roundtrip": 262,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered-feedback/validation/predictions/"
+  },
+  {
+    "arm": "sorted-blend",
+    "both_exact": 250,
+    "cohort": "full",
+    "comparisons": [
+      [
+        5,
+        "sorted-blend"
+      ]
+    ],
+    "decode_exact": 269,
+    "decode_generated": 446,
+    "decode_hidden": 1,
+    "decode_returns": 336,
+    "decode_roundtrip": 251,
+    "encode_exact": 320,
+    "encode_generated": 398,
+    "encode_hidden": 0,
+    "encode_returns": 394,
+    "encode_roundtrip": 250,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered-feedback/validation/predictions/"
+  },
+  {
+    "arm": "sorted-ce",
+    "both_exact": 259,
+    "cohort": "full",
+    "comparisons": [
+      [
+        5,
+        "sorted-ce"
+      ]
+    ],
+    "decode_exact": 277,
+    "decode_generated": 448,
+    "decode_hidden": 0,
+    "decode_returns": 350,
+    "decode_roundtrip": 259,
+    "encode_exact": 323,
+    "encode_generated": 402,
+    "encode_hidden": 0,
+    "encode_returns": 398,
+    "encode_roundtrip": 259,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered-feedback/validation/predictions/"
+  },
+  {
+    "arm": "sorted-reward",
+    "both_exact": 254,
+    "cohort": "full",
+    "comparisons": [
+      [
+        5,
+        "sorted-reward"
+      ]
+    ],
+    "decode_exact": 275,
+    "decode_generated": 445,
+    "decode_hidden": 2,
+    "decode_returns": 343,
+    "decode_roundtrip": 256,
+    "encode_exact": 310,
+    "encode_generated": 391,
+    "encode_hidden": 0,
+    "encode_returns": 387,
+    "encode_roundtrip": 254,
+    "method": "free",
+    "rows": 461,
+    "trace": "numbered-feedback/validation/predictions/"
+  }
+]
