@@ -1,0 +1,1164 @@
+import IPFSLogic
+
+section TestSourceCopy
+
+/- Actions address bytes, including embedded zeroes. A copy reads the original
+   input at [start,start+count). Its target is an offset in the growing output.
+   The forward direction can move, reuse or skip source material. The inverse
+   below is for the stronger case in which the copies partition the source. -/
+set_option autoImplicit false
+namespace IPFSLogic.Constitution.SourceCopy
+
+abbrev Payload := List UInt8
+
+inductive Action where
+  | copy (start count target : Nat)
+  | literal (target : Nat) (data : Payload)
+
+def destination : Action → Nat
+  | .copy _ _ target => target
+  | .literal target _ => target
+
+def width : Action → Nat
+  | .copy _ count _ => count
+  | .literal _ data => data.length
+
+def limit : Action → Nat
+  | .copy start count _ => start + count
+  | .literal _ _ => 0
+
+def piece (input : Payload) : Action → Payload
+  | .copy start count _ => (input.drop start).take count
+  | .literal _ data => data
+
+def combine (input : Payload) : List Action → Payload
+  | [] => []
+  | a :: rest => piece input a ++ combine input rest
+
+/-- Every action advances the output cursor by exactly its declared width.
+    A truncated list slice must never stand in for an overlong request. -/
+def aligned (input : Payload) : Nat → List Action → Bool
+  | _, [] => true
+  | pos, a :: rest =>
+    if destination a = pos ∧ 0 < width a ∧ limit a ≤ input.length ∧
+        (piece input a).length = width a then
+      aligned input (pos + width a) rest
+    else false
+
+def block (data : Payload) : ByteArray := ⟨⟨data⟩⟩
+
+def render (input : ByteArray) (tape : List Action) : Option ByteArray :=
+  if aligned input.data.toList 0 tape then some (block (combine input.data.toList tape))
+  else none
+
+def score (input target : ByteArray) (tape : List Action) (ended : Bool) : Nat :=
+  match render input tape with
+  | none => 0
+  | some proposed => ByteJudgment.hit target proposed ended
+
+variable {src : Payload} {pos : Nat} {a : Action} {tape : List Action}
+    {input output : ByteArray} {ended : Bool}
+
+theorem aligned_head (ok : aligned src pos (a :: tape) = true) :
+    destination a = pos ∧ 0 < width a ∧ limit a ≤ src.length ∧
+    (piece src a).length = width a ∧ aligned src (pos + width a) tape = true := by
+  rw [aligned] at ok
+  split at ok
+  · rename_i h
+    exact ⟨h.1,h.2.1,h.2.2.1,h.2.2.2,ok⟩
+  · cases ok
+
+theorem render_iff :
+    render input tape = some output ↔
+    aligned input.data.toList 0 tape = true ∧ combine input.data.toList tape = output.data.toList := by
+  unfold render
+  constructor
+  · intro h
+    split at h
+    · rename_i ok
+      exact ⟨ok,congrArg (fun b : ByteArray => b.data.toList) (Option.some.inj h)⟩
+    · cases h
+  · rintro ⟨ok,same⟩
+    rw [ite_eq_left ok]
+    exact congrArg (fun xs => some (block xs)) same
+
+/-- At any tape position the destination equals the number of preceding
+    output bytes. The full output includes this piece at exactly that point. -/
+theorem located (left : List Action) (op : Action) (right : List Action)
+    (ok : aligned src pos (left ++ (op :: right)) = true) :
+    destination op = pos + (combine src left).length ∧
+    0 < width op ∧ limit op ≤ src.length ∧ (piece src op).length = width op ∧
+    combine src (left ++ (op :: right)) =
+      combine src left ++ (piece src op ++ combine src right) := by
+  induction left generalizing pos with
+  | nil =>
+    obtain ⟨whereAt,positive,bound,size,_⟩ := aligned_head ok
+    exact ⟨whereAt,positive,bound,size,rfl⟩
+  | cons b bs ih =>
+    obtain ⟨_,_,_,size,rest⟩ := aligned_head ok
+    obtain ⟨whereAt,positive,bound,len,assembled⟩ := ih rest
+    refine ⟨?_,positive,bound,len,?_⟩
+    · change destination op = pos + (piece src b ++ combine src bs).length
+      have total (xs ys : Payload) : (xs ++ ys).length = xs.length + ys.length := by
+        induction xs with
+        | nil => exact (Nat.zero_add _).symm
+        | cons _ _ h => exact (congrArg Nat.succ h).trans (Nat.succ_add _ _).symm
+      rw [total,size,← Nat.add_assoc]
+      exact whereAt
+    · change piece src b ++ combine src (bs ++ (op :: right)) =
+        (piece src b ++ combine src bs) ++ (piece src op ++ combine src right)
+      have join (xs ys zs : Payload) : xs ++ (ys ++ zs) = (xs ++ ys) ++ zs := by
+        induction xs with
+        | nil => rfl
+        | cons x _ h => exact congrArg (List.cons x) h
+      rw [assembled]
+      exact join _ _ _
+
+theorem copy_at {left right : List Action} {start count target : Nat}
+    (ok : render input (left ++ (Action.copy start count target :: right)) = some output) :
+    let xs := input.data.toList
+    target = (combine xs left).length ∧ 0 < count ∧ start + count ≤ xs.length ∧
+    ((xs.drop start).take count).length = count ∧
+    output.data.toList =
+      combine xs left ++ ((xs.drop start).take count ++ combine xs right) := by
+  obtain ⟨valid,same⟩ := render_iff.mp ok
+  obtain ⟨offset,pos',bound,size,parts⟩ := located left (.copy start count target) right valid
+  exact ⟨offset.trans (Nat.zero_add _),pos',bound,size,same.symm.trans parts⟩
+
+theorem out_of_bounds {left right : List Action} {start count target : Nat}
+    (bad : input.data.toList.length < start + count) :
+    render input (left ++ (Action.copy start count target :: right)) = none := by
+  cases h : render input (left ++ (Action.copy start count target :: right)) with
+  | none => rfl
+  | some out => exact False.elim (Nat.lt_irrefl _ (Nat.lt_of_lt_of_le bad (copy_at h).2.2.1))
+
+theorem score_iff :
+    score input output tape ended = 1 ↔ ended = true ∧ render input tape = some output := by
+  constructor
+  · intro h
+    unfold score at h
+    cases result : render input tape with
+    | none => rw [result] at h; cases h
+    | some candidate =>
+      rw [result] at h
+      obtain ⟨stop,same⟩ := (ByteJudgment.hit_eq_one_iff output candidate ended).mp h
+      exact ⟨stop,congrArg some same⟩
+  · rintro ⟨stop,result⟩
+    unfold score
+    rw [result]
+    exact (ByteJudgment.hit_eq_one_iff output output ended).mpr ⟨stop,rfl⟩
+
+/-- This second cursor advances only on copies. Checking its final value
+    against an independent source size detects an omitted suffix as well. -/
+def frontier : Nat → List Action → Option Nat
+  | next, [] => some next
+  | next, .literal _ _ :: rest => frontier next rest
+  | next, .copy start count _ :: rest =>
+    if start = next then frontier (next + count) rest else none
+
+def keep : Action → Payload → Payload
+  | .copy _ _ _, data => data
+  | .literal _ _, _ => []
+
+def gather : List Action → Payload → Payload
+  | [], _ => []
+  | op :: rest, data =>
+    keep op (data.take (width op)) ++ gather rest (data.drop (width op))
+
+theorem cut (left right : Payload) :
+    (left ++ right).take left.length = left ∧ (left ++ right).drop left.length = right := by
+  induction left with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons x xs ih => exact ⟨congrArg (List.cons x) ih.1,ih.2⟩
+
+theorem rejoin (xs : Payload) (start count : Nat) :
+    (xs.drop start).take count ++ xs.drop (start + count) = xs.drop start := by
+  have initial (n : Nat) (ys : Payload) : ys.take n ++ ys.drop n = ys := by
+    induction n generalizing ys with
+    | zero => rfl
+    | succ n ih =>
+      cases ys with
+      | nil => rfl
+      | cons y ys => exact congrArg (List.cons y) (ih ys)
+  induction start generalizing xs with
+  | zero =>
+    rw [Nat.zero_add]
+    exact initial count xs
+  | succ start ih =>
+    rw [Nat.succ_add]
+    cases xs with
+    | nil => cases count <;> rfl
+    | cons x xs => exact ih xs
+
+/-- Combining ordered source spans with any interleaved literals and then
+    reading back only the copied portions recovers the entire remaining input. -/
+theorem gather_combine {cursor : Nat}
+    (ok : aligned src pos tape = true) (cover : frontier cursor tape = some src.length) :
+    gather tape (combine src tape) = src.drop cursor := by
+  induction tape generalizing pos cursor with
+  | nil =>
+    have same : cursor = src.length := Option.some.inj cover
+    have last (xs : Payload) : xs.drop xs.length = [] := by
+      induction xs with
+      | nil => rfl
+      | cons _ _ ih => exact ih
+    change [] = src.drop cursor
+    rw [same,last]
+  | cons op rest ih =>
+    obtain ⟨_,_,_,size,valid⟩ := aligned_head ok
+    have parts := cut (piece src op) (combine src rest)
+    rw [size] at parts
+    rw [gather,combine,parts.1,parts.2]
+    cases op with
+    | literal target data => exact ih valid cover
+    | copy start count target =>
+      rw [frontier] at cover
+      split at cover
+      · rename_i same
+        subst start
+        rw [ih valid cover]
+        exact rejoin src cursor count
+      · cases cover
+
+/-- The inverse receives the expected size, tape and rendered bytes only.
+    Forward replay rejects altered literals, truncated copies and trailing bytes. -/
+def restore (size : Nat) (tape : List Action) (output : ByteArray) : Option ByteArray :=
+  let xs := gather tape output.data.toList
+  if xs.length = size ∧ frontier 0 tape = some size ∧ aligned xs 0 tape = true ∧
+      combine xs tape = output.data.toList then some (block xs)
+  else none
+
+theorem restore_iff {size : Nat} :
+    restore size tape output = some input ↔
+      input.data.toList.length = size ∧ frontier 0 tape = some size ∧
+      render input tape = some output := by
+  constructor
+  · intro h
+    unfold restore at h
+    dsimp only at h
+    split at h
+    · rename_i ok
+      rw [← Option.some.inj h]
+      exact ⟨ok.1,ok.2.1,render_iff.mpr ⟨ok.2.2.1,ok.2.2.2⟩⟩
+    · cases h
+  · rintro ⟨len,cover,rendered⟩
+    obtain ⟨valid,same⟩ := render_iff.mp rendered
+    have bound : frontier 0 tape = some input.data.toList.length := by
+      rw [len]
+      exact cover
+    have back := gather_combine valid bound
+    rw [same] at back
+    change gather tape output.data.toList = input.data.toList at back
+    unfold restore
+    dsimp only
+    rw [back]
+    exact ite_eq_left ⟨len,cover,valid,same⟩
+
+theorem omission {size : Nat} (bad : frontier 0 tape ≠ some size) :
+    restore size tape output = none := by
+  cases h : restore size tape output with
+  | none => rfl
+  | some found => exact False.elim (bad (restore_iff.mp h).2.1)
+
+theorem exact_reversal (paid : score input output tape ended = 1)
+    (cover : frontier 0 tape = some input.data.toList.length) :
+    restore input.data.toList.length tape output = some input :=
+  restore_iff.mpr ⟨rfl,cover,(score_iff.mp paid).2⟩
+
+end IPFSLogic.Constitution.SourceCopy
+
+#print axioms IPFSLogic.Constitution.SourceCopy.aligned_head
+#print axioms IPFSLogic.Constitution.SourceCopy.render_iff
+#print axioms IPFSLogic.Constitution.SourceCopy.located
+#print axioms IPFSLogic.Constitution.SourceCopy.copy_at
+#print axioms IPFSLogic.Constitution.SourceCopy.out_of_bounds
+#print axioms IPFSLogic.Constitution.SourceCopy.score_iff
+#print axioms IPFSLogic.Constitution.SourceCopy.cut
+#print axioms IPFSLogic.Constitution.SourceCopy.rejoin
+#print axioms IPFSLogic.Constitution.SourceCopy.gather_combine
+#print axioms IPFSLogic.Constitution.SourceCopy.restore_iff
+#print axioms IPFSLogic.Constitution.SourceCopy.omission
+#print axioms IPFSLogic.Constitution.SourceCopy.exact_reversal
+#print axioms IPFSLogic.Constitution.SourceCopy.Payload
+#print axioms IPFSLogic.Constitution.SourceCopy.Action
+#print axioms IPFSLogic.Constitution.SourceCopy.destination
+#print axioms IPFSLogic.Constitution.SourceCopy.width
+#print axioms IPFSLogic.Constitution.SourceCopy.limit
+#print axioms IPFSLogic.Constitution.SourceCopy.piece
+#print axioms IPFSLogic.Constitution.SourceCopy.combine
+#print axioms IPFSLogic.Constitution.SourceCopy.aligned
+#print axioms IPFSLogic.Constitution.SourceCopy.block
+#print axioms IPFSLogic.Constitution.SourceCopy.render
+#print axioms IPFSLogic.Constitution.SourceCopy.score
+#print axioms IPFSLogic.Constitution.SourceCopy.frontier
+#print axioms IPFSLogic.Constitution.SourceCopy.keep
+#print axioms IPFSLogic.Constitution.SourceCopy.gather
+#print axioms IPFSLogic.Constitution.SourceCopy.restore
+end TestSourceCopy
+
+section TestCopyPortfolio
+
+/- One supplied source, one selected rule and one set of proof and cache
+   conditions. The second leg consumes the actual intermediate. The additional
+   price concerns the two tapes only. It leaves the original proof and clause
+   costs intact. No source authentication or independent review is inferred. -/
+set_option autoImplicit false
+namespace IPFSLogic.Constitution.CopyPortfolio
+open ClausePortfolio (Source Context Output bytes pair Full guarded request)
+open SourceCopy (Action Payload render)
+open USCode.Reward (Fraction positiveFraction)
+
+structure Trial where
+  source : Source
+  context : Context
+  reports : CaseReview.Table
+  sign : Bool
+  proof : Option GateProof.Path
+  offers : CachePortfolio.Offers
+
+structure Tape where
+  forward : List Action
+  backward : List Action
+  forwardEnd : Bool
+  reverseEnd : Bool
+
+def words (s : Source) := bytes (pair s).inverse
+def wire (s : Source) := bytes (pair s).term
+
+def reference (s : Source) : Output := ⟨wire s,words s,true,true⟩
+
+def finish (t : Tape) (mid : ByteArray) : Option Output :=
+  match render mid t.backward with
+  | none => none
+  | some back => some ⟨mid,back,t.forwardEnd,t.reverseEnd⟩
+
+def execute (s : Source) (t : Tape) : Option Output :=
+  match render (words s) t.forward with
+  | none => none
+  | some mid => finish t mid
+
+/-- The only output passed to the old portfolio is computed from the tapes. -/
+def base (q : Trial) (t : Tape) : Fraction :=
+  match execute q.source t with
+  | none => ⟨0,1⟩
+  | some out => guarded q.source q.context q.reports q.sign out q.proof q.offers
+
+/-- Each natural is ASCII decimal terminated by a colon. Copy (C) stores
+    start, count and destination. Literal (L) stores destination, byte count
+    and exactly that many raw bytes. This includes any embedded tags. -/
+def numberBytes (n : Nat) : Payload := (Nat.repr n).toUTF8.data.toList ++ [58]
+
+def encodeAction : Action → Payload
+  | .copy start count dest => 67 :: (numberBytes start ++ numberBytes count ++ numberBytes dest)
+  | .literal dest data => 76 :: (numberBytes dest ++ (numberBytes data.length ++ data))
+
+/-- At an action boundary 0 or 1 terminates a leg and records its EOS flag.
+    Both terminators are charged, including on the empty tape. -/
+def stream (actions : List Action) (ended : Bool) : Payload :=
+  actions.flatMap encodeAction ++ [if ended then 1 else 0]
+
+def serialize (t : Tape) : Payload :=
+  stream t.forward t.forwardEnd ++ stream t.backward t.reverseEnd
+
+def footprint (t : Tape) : Nat := (serialize t).length
+
+/-- A separate multiplicative discount of 1/(1 + encoded bytes). No ratio
+    comparison between unrelated tasks is implied. Failures stay exactly 0/1. -/
+def charge (value : Fraction) (n : Nat) : Fraction :=
+  if value.numerator = 0 then ⟨0,1⟩
+  else ⟨value.numerator,value.denominator * (n+1)⟩
+
+def price (q : Trial) (t : Tape) := charge (base q t) (footprint t)
+
+variable {q : Trial} {s : Source} {t u : Tape} {out : Output}
+
+theorem action_cost (a : Action) : 0 < (encodeAction a).length := by
+  cases a <;> exact Nat.succ_pos _
+
+theorem literal_cost (dest : Nat) (data : Payload) :
+    data.length < (encodeAction (.literal dest data)).length := by
+  have suffixCost (xs ys : Payload) : ys.length ≤ (xs ++ ys).length := by
+    induction xs with
+    | nil => exact Nat.le_refl _
+    | cons _ _ ih => exact Nat.le_trans ih (Nat.le_succ _)
+  exact Nat.succ_le_succ (Nat.le_trans (suffixCost (numberBytes data.length) data)
+    (suffixCost (numberBytes dest) (numberBytes data.length ++ data)))
+
+theorem execute_iff :
+    execute s t = some out ↔
+      render (words s) t.forward = some out.proposed ∧
+      render out.proposed t.backward = some out.wording ∧
+      t.forwardEnd = out.forwardEnd ∧ t.reverseEnd = out.reverseEnd := by
+  constructor
+  · intro h
+    unfold execute at h
+    cases f : render (words s) t.forward with
+    | none => rw [f] at h; cases h
+    | some mid =>
+      rw [f] at h
+      change finish t mid = some out at h
+      unfold finish at h
+      cases b : render mid t.backward with
+      | none => rw [b] at h; cases h
+      | some back =>
+        rw [b] at h
+        change some (⟨mid,back,t.forwardEnd,t.reverseEnd⟩ : Output) = some out at h
+        cases h
+        exact ⟨rfl,b,rfl,rfl⟩
+  · rintro ⟨f,b,left,right⟩
+    unfold execute
+    rw [f]
+    change finish t out.proposed = some out
+    unfold finish
+    rw [b,left,right]
+
+theorem exact_output (ok : Full s out) : out = reference s := by
+  change (⟨out.proposed,out.wording,out.forwardEnd,out.reverseEnd⟩ : Output) =
+    ⟨bytes (pair s).term,bytes (pair s).inverse,true,true⟩
+  rw [ok.1.1.2,ok.1.2.2,ok.1.1.1,ok.1.2.1]
+
+theorem numerator (q : Trial) (t : Tape) :
+    (price q t).numerator = (base q t).numerator := by
+  unfold price charge
+  split
+  · rename_i zero
+    exact zero.symm
+  · rfl
+
+theorem paid_iff :
+    0 < (price q t).numerator ↔
+      execute q.source t = some (reference q.source) ∧
+      Full q.source (reference q.source) ∧
+      ∃ p, q.proof = some p ∧
+        GateReplay.run (request q.source q.context q.reports q.sign) p = true ∧
+        ∀ slot, CachePortfolio.Ready (request q.source q.context q.reports q.sign)
+          p (pair q.source) q.offers slot := by
+  rw [numerator]
+  unfold base
+  constructor
+  · intro h
+    cases result : execute q.source t with
+    | none => rw [result] at h; exact False.elim (Nat.lt_irrefl 0 h)
+    | some actual =>
+      rw [result] at h
+      have ok : 0 < (guarded q.source q.context q.reports q.sign actual q.proof q.offers).numerator := h
+      have same := exact_output (ClausePortfolio.paid_iff.mp ok).1
+      rw [same] at ok
+      exact ⟨congrArg some same,ClausePortfolio.paid_iff.mp ok⟩
+  · rintro ⟨result,ready⟩
+    rw [result]
+    exact ClausePortfolio.paid_iff.mpr ready
+
+theorem refused (bad : execute q.source t ≠ some (reference q.source)) :
+    price q t = ⟨0,1⟩ := by
+  unfold price charge
+  apply ite_eq_left
+  cases h : (base q t).numerator with
+  | zero => rfl
+  | succ n =>
+    have paid : 0 < (price q t).numerator := by
+      rw [numerator,h]
+      exact Nat.succ_pos _
+    exact False.elim (bad (paid_iff.mp paid).1)
+
+/-- Replay of the actual intermediate, including both end markers. -/
+theorem paid_cycle (paid : 0 < (price q t).numerator) :
+    ∃ mid, render (words q.source) t.forward = some mid ∧
+      ByteJudgment.cycle (words q.source) (wire q.source) mid t.forwardEnd
+        (fun x => (render x t.backward).map (fun b => (b,t.reverseEnd))) = 1 := by
+  obtain ⟨f,b,left,right⟩ := execute_iff.mp (paid_iff.mp paid).1
+  refine ⟨wire q.source,f,(ByteJudgment.cycle_eq_one_iff _ _ _ _ _).mpr ⟨⟨left,rfl⟩,?_⟩⟩
+  change render (wire q.source) t.backward = some (words q.source) at b
+  change t.reverseEnd = true at right
+  change (render (wire q.source) t.backward).map (fun x => (x,t.reverseEnd)) =
+    some (words q.source,true)
+  rw [b,Option.map_some,right]
+
+/-- Even an exact return cannot rescue a wrong intermediate. -/
+theorem wrong_intermediate {mid : ByteArray}
+    (seen : render (words q.source) t.forward = some mid) (wrong : mid ≠ wire q.source) :
+    price q t = ⟨0,1⟩ := by
+  apply refused
+  intro ok
+  exact wrong (Option.some.inj (seen.symm.trans (execute_iff.mp ok).1))
+
+theorem unfinished (bad : t.forwardEnd = false ∨ t.reverseEnd = false) :
+    price q t = ⟨0,1⟩ := by
+  apply refused
+  intro ok
+  obtain ⟨_,_,left,right⟩ := execute_iff.mp ok
+  exact bad.elim (fun h => Bool.noConfusion (h.symm.trans left))
+    (fun h => Bool.noConfusion (h.symm.trans right))
+
+inductive Leg where
+  | forward
+  | backward
+
+def origin (s : Source) : Leg → ByteArray
+  | .forward => words s
+  | .backward => wire s
+
+def target (s : Source) : Leg → ByteArray
+  | .forward => wire s
+  | .backward => words s
+
+def commands (t : Tape) : Leg → List Action
+  | .forward => t.forward
+  | .backward => t.backward
+
+variable {leg : Leg} {left right : List Action} {offset : Nat}
+
+/-- On the reverse leg use of the canonical wire follows from the necessary
+    forward match. The interpreter itself never substitutes it. -/
+theorem denied (bad : render (origin q.source leg) (commands t leg) ≠
+    some (target q.source leg)) : price q t = ⟨0,1⟩ := by
+  apply refused
+  intro ok
+  obtain ⟨f,b,_⟩ := execute_iff.mp ok
+  cases leg with
+  | forward => exact bad f
+  | backward => exact bad b
+
+theorem short_output {actual : ByteArray}
+    (seen : render (origin q.source leg) (commands t leg) = some actual)
+    (short : actual.size < (target q.source leg).size) :
+    price q t = ⟨0,1⟩ := by
+  apply denied (leg := leg)
+  intro ok
+  have same := congrArg ByteArray.size (Option.some.inj (seen.symm.trans ok))
+  rw [same] at short
+  exact Nat.lt_irrefl _ short
+
+theorem bad_copy {start count : Nat}
+    (atSlot : commands t leg = left ++ (Action.copy start count offset :: right))
+    (bad : (origin q.source leg).data.toList.length < start + count) :
+    price q t = ⟨0,1⟩ := by
+  apply denied (leg := leg)
+  rw [atSlot,SourceCopy.out_of_bounds bad]
+  intro h
+  cases h
+
+theorem empty_action {op : Action}
+    (atSlot : commands t leg = left ++ (op :: right)) (empty : SourceCopy.width op = 0) :
+    price q t = ⟨0,1⟩ := by
+  apply denied (leg := leg)
+  intro ok
+  rw [atSlot] at ok
+  have positive := (SourceCopy.located left op right (SourceCopy.render_iff.mp ok).1).2.1
+  rw [empty] at positive
+  exact Nat.lt_irrefl 0 positive
+
+/-- A literal is permitted exactly as emitted. It cannot replace target
+    bytes by different data even if all other actions are correct. -/
+theorem false_literal {data : Payload}
+    (atSlot : commands t leg = left ++ (Action.literal offset data :: right))
+    (wrong : ((target q.source leg).data.toList.drop offset).take data.length ≠ data) :
+    price q t = ⟨0,1⟩ := by
+  apply denied (leg := leg)
+  intro ok
+  rw [atSlot] at ok
+  obtain ⟨valid,full⟩ := SourceCopy.render_iff.mp ok
+  obtain ⟨loc,_,_,_,parts⟩ := SourceCopy.located left (.literal offset data) right valid
+  let xs := (origin q.source leg).data.toList
+  let before := SourceCopy.combine xs left
+  let after := SourceCopy.combine xs right
+  have place : offset = before.length := loc.trans (Nat.zero_add _)
+  have spelling : (target q.source leg).data.toList = before ++ (data ++ after) :=
+    full.symm.trans parts
+  apply wrong
+  rw [spelling,place,(SourceCopy.cut before (data ++ after)).2]
+  exact (SourceCopy.cut data after).1
+
+/-- Coverage is needed only to invert a tape from its own output. -/
+theorem inverse_projection (paid : 0 < (price q t).numerator)
+    (cover : SourceCopy.frontier 0 t.forward = some (words q.source).data.toList.length) :
+    SourceCopy.restore (words q.source).data.toList.length t.forward (wire q.source) =
+      some (words q.source) :=
+  SourceCopy.restore_iff.mpr ⟨rfl,cover,(execute_iff.mp (paid_iff.mp paid).1).1⟩
+
+theorem base_bound (paid : 0 < (price q t).numerator) : positiveFraction (base q t) := by
+  rw [numerator] at paid
+  unfold base at paid ⊢
+  cases h : execute q.source t with
+  | none => rw [h] at paid; exact False.elim (Nat.lt_irrefl 0 paid)
+  | some out =>
+    rw [h] at paid
+    exact ClausePortfolio.bounded
+      (show 0 < (guarded q.source q.context q.reports q.sign out q.proof q.offers).numerator from paid)
+
+theorem charged (paid : 0 < (price q t).numerator) :
+    price q t = ⟨(base q t).numerator,(base q t).denominator * (footprint t + 1)⟩ := by
+  unfold price charge
+  apply ite_eq_right
+  intro zero
+  rw [numerator,zero] at paid
+  exact Nat.lt_irrefl _ paid
+
+theorem bounded (paid : 0 < (price q t).numerator) : positiveFraction (price q t) := by
+  have valid := base_bound paid
+  refine ⟨paid,?_⟩
+  rw [charged paid]
+  change (base q t).numerator ≤ (base q t).denominator * (footprint t + 1)
+  rw [Nat.mul_succ]
+  exact Nat.le_trans valid.2 (Nat.le_add_left _ _)
+
+/-- Compare equivalent executions with one fixed trial. Equal zero rewards
+    remain equal, even if the two serialized sizes differ. -/
+theorem no_gain (same : execute q.source t = execute q.source u)
+    (larger : footprint t ≤ footprint u) :
+    (price q u).numerator * (price q t).denominator ≤
+      (price q t).numerator * (price q u).denominator := by
+  have fixed : base q t = base q u := by unfold base; rw [same]
+  unfold price
+  rw [← fixed]
+  generalize base q t = v
+  unfold charge
+  by_cases h : v.numerator = 0
+  · rw [ite_eq_left h,ite_eq_left h]
+    exact Nat.le_refl _
+  · rw [ite_eq_right h,ite_eq_right h]
+    exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.succ_le_succ larger))
+
+theorem strict_iff (same : execute q.source t = execute q.source u)
+    (larger : footprint t < footprint u) :
+    (price q u).numerator * (price q t).denominator <
+      (price q t).numerator * (price q u).denominator ↔ 0 < (price q t).numerator := by
+  have fixed : base q t = base q u := by unfold base; rw [same]
+  constructor
+  · intro strict
+    rw [numerator,numerator,← fixed] at strict
+    rw [numerator]
+    cases h : (base q t).numerator with
+    | zero =>
+      rw [h,Nat.zero_mul,Nat.zero_mul] at strict
+      exact False.elim (Nat.lt_irrefl _ strict)
+    | succ n => exact Nat.succ_pos n
+  · intro paid
+    have bound := base_bound paid
+    have other : 0 < (price q u).numerator := by
+      rw [numerator,← fixed]
+      exact bound.1
+    rw [charged paid,charged other,← fixed]
+    exact Nat.mul_lt_mul_of_pos_left
+      (Nat.mul_lt_mul_of_pos_left (Nat.succ_lt_succ larger) (Nat.lt_of_lt_of_le bound.1 bound.2))
+      bound.1
+
+end IPFSLogic.Constitution.CopyPortfolio
+
+#print axioms IPFSLogic.Constitution.CopyPortfolio.action_cost
+#print axioms IPFSLogic.Constitution.CopyPortfolio.literal_cost
+#print axioms IPFSLogic.Constitution.CopyPortfolio.execute_iff
+#print axioms IPFSLogic.Constitution.CopyPortfolio.exact_output
+#print axioms IPFSLogic.Constitution.CopyPortfolio.numerator
+#print axioms IPFSLogic.Constitution.CopyPortfolio.paid_iff
+#print axioms IPFSLogic.Constitution.CopyPortfolio.refused
+#print axioms IPFSLogic.Constitution.CopyPortfolio.paid_cycle
+#print axioms IPFSLogic.Constitution.CopyPortfolio.wrong_intermediate
+#print axioms IPFSLogic.Constitution.CopyPortfolio.unfinished
+#print axioms IPFSLogic.Constitution.CopyPortfolio.denied
+#print axioms IPFSLogic.Constitution.CopyPortfolio.short_output
+#print axioms IPFSLogic.Constitution.CopyPortfolio.bad_copy
+#print axioms IPFSLogic.Constitution.CopyPortfolio.empty_action
+#print axioms IPFSLogic.Constitution.CopyPortfolio.false_literal
+#print axioms IPFSLogic.Constitution.CopyPortfolio.inverse_projection
+#print axioms IPFSLogic.Constitution.CopyPortfolio.base_bound
+#print axioms IPFSLogic.Constitution.CopyPortfolio.charged
+#print axioms IPFSLogic.Constitution.CopyPortfolio.bounded
+#print axioms IPFSLogic.Constitution.CopyPortfolio.no_gain
+#print axioms IPFSLogic.Constitution.CopyPortfolio.strict_iff
+#print axioms IPFSLogic.Constitution.CopyPortfolio.Trial
+#print axioms IPFSLogic.Constitution.CopyPortfolio.Tape
+#print axioms IPFSLogic.Constitution.CopyPortfolio.words
+#print axioms IPFSLogic.Constitution.CopyPortfolio.wire
+#print axioms IPFSLogic.Constitution.CopyPortfolio.reference
+#print axioms IPFSLogic.Constitution.CopyPortfolio.finish
+#print axioms IPFSLogic.Constitution.CopyPortfolio.execute
+#print axioms IPFSLogic.Constitution.CopyPortfolio.base
+#print axioms IPFSLogic.Constitution.CopyPortfolio.numberBytes
+#print axioms IPFSLogic.Constitution.CopyPortfolio.encodeAction
+#print axioms IPFSLogic.Constitution.CopyPortfolio.stream
+#print axioms IPFSLogic.Constitution.CopyPortfolio.serialize
+#print axioms IPFSLogic.Constitution.CopyPortfolio.footprint
+#print axioms IPFSLogic.Constitution.CopyPortfolio.charge
+#print axioms IPFSLogic.Constitution.CopyPortfolio.price
+#print axioms IPFSLogic.Constitution.CopyPortfolio.Leg
+#print axioms IPFSLogic.Constitution.CopyPortfolio.origin
+#print axioms IPFSLogic.Constitution.CopyPortfolio.target
+#print axioms IPFSLogic.Constitution.CopyPortfolio.commands
+end TestCopyPortfolio
+
+section TestCopyWire
+
+/- Recovery of CopyPortfolio's existing transport format. The two EOS flags
+   are data, including false. This decoder checks byte syntax only. Whether
+   the recovered commands execute and earn credit is still decided by the
+   original source, alignment, proof and review checks. -/
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+namespace IPFSLogic.Constitution.CopyWire
+open SourceCopy (Action Payload)
+open CopyPortfolio (Tape numberBytes encodeAction stream serialize)
+
+theorem regroup (xs ys zs : Payload) : (xs ++ ys) ++ zs = xs ++ (ys ++ zs) := by
+  induction xs with
+  | nil => rfl
+  | cons x _ ih => exact congrArg (List.cons x) ih
+
+theorem end_nil (xs : Payload) : xs ++ [] = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x _ ih => exact congrArg (List.cons x) ih
+
+/-- Expose exactly the list of UTF-8 octets used by Nat.repr. -/
+theorem array_bytes (xs : Payload) : xs.toByteArray.data.toList = xs := by
+  have push (l r : Payload) (x : UInt8) : l.concat x ++ r = l ++ (x :: r) := by
+    induction l with
+    | nil => rfl
+    | cons b _ ih => exact congrArg (List.cons b) ih
+  have loop (rest : Payload) (buf : ByteArray) :
+      (List.toByteArray.loop rest buf).data.toList = buf.data.toList ++ rest := by
+    induction rest generalizing buf with
+    | nil => exact (end_nil buf.data.toList).symm
+    | cons b more ih =>
+      cases buf with
+      | mk arr => exact (ih (ByteArray.push ⟨arr⟩ b)).trans (push arr.toList more b)
+  exact loop xs ByteArray.empty
+
+/-- The two structural loops in Init use the same subtraction and fuel.
+    This proof needs only the fixed divisor of the wire alphabet. -/
+theorem decimal_loops {fuel n : Nat} (ok : n < fuel) :
+    10 * Nat.div.go 10 (by decide) fuel n ok +
+      Nat.modCore.go 10 (by decide) fuel n ok = n := by
+  have undo {d k : Nat} (bound : d ≤ k) : k - d + d = k := by
+    induction d generalizing k with
+    | zero => rfl
+    | succ d ih =>
+      cases k with
+      | zero => exact False.elim (Nat.not_lt_zero d bound)
+      | succ k =>
+        rw [Nat.succ_sub_succ_eq_sub]
+        exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ bound))
+  induction fuel generalizing n with
+  | zero => exact False.elim (Nat.not_lt_zero _ ok)
+  | succ fuel ih =>
+    rw [Nat.div.go, Nat.modCore.go]
+    by_cases enough : 10 ≤ n
+    · rw [dif_pos enough, dif_pos enough]
+      have step := ih (n := n - 10)
+        (Nat.div_rec_fuel_lemma (fuel := fuel) (by decide : 0 < 10) enough ok)
+      rw [Nat.mul_add_one, Nat.add_right_comm, step]
+      exact undo enough
+    · rw [dif_neg enough, dif_neg enough]
+      exact Nat.zero_add n
+
+theorem decimal_split (n : Nat) : 10 * (n / 10) + n % 10 = n := by
+  have quotient : n / 10 = Nat.div.go 10 (by decide) (n+1) n (Nat.lt_succ_self n) := by
+    change Nat.div n 10 = _
+    unfold Nat.div
+    rfl
+  have rem : n % 10 = Nat.modCore.go 10 (by decide) (n+1) n (Nat.lt_succ_self n) := by
+    cases n with
+    | zero => rfl
+    | succ n =>
+      change (if 10 ≤ n+1 then Nat.modCore (n+1) 10 else n+1) = _
+      by_cases enough : 10 ≤ n+1
+      · rw [ite_eq_left enough]
+        unfold Nat.modCore
+        rfl
+      · rw [ite_eq_right enough, Nat.modCore.go, dif_neg enough]
+  rw [quotient, rem]
+  exact decimal_loops (Nat.lt_succ_self n)
+
+theorem quotient_smaller {n : Nat} (nz : n / 10 ≠ 0) : n / 10 < n := by
+  have grow : 1 * (n / 10) < 10 * (n / 10) :=
+    Nat.mul_lt_mul_of_pos_right (by decide) (Nat.pos_of_ne_zero nz)
+  rw [Nat.one_mul] at grow
+  have upper : 10 * (n / 10) ≤ 10 * (n / 10) + n % 10 := Nat.le_add_right _ _
+  rw [decimal_split n] at upper
+  exact Nat.lt_of_lt_of_le grow upper
+
+/-- Scan a candidate natural, stopping at its first colon. Canonical
+    spelling, including a nonempty field, is enforced by decode below. -/
+def scan : Nat → Payload → Option (Nat × Payload)
+  | _, [] => none
+  | acc, b :: rest =>
+    if b = 58 then some (acc,rest)
+    else if 48 ≤ b.toNat ∧ b.toNat < 58 then
+      scan (10 * acc + (b.toNat - 48)) rest
+    else none
+
+noncomputable section
+def octets (ds : List Char) : Payload := ds.flatMap String.utf8EncodeChar
+end
+
+theorem ascii_digit : ∀ d : Nat, d < 10 →
+    String.utf8EncodeChar (Nat.digitChar d) = [UInt8.ofNat (d+48)] ∧
+    UInt8.ofNat (d+48) ≠ 58 ∧
+    (48 ≤ (UInt8.ofNat (d+48)).toNat ∧ (UInt8.ofNat (d+48)).toNat < 58) ∧
+    (UInt8.ofNat (d+48)).toNat - 48 = d := by decide
+
+theorem scan_digit (n d : Nat) (ds : List Char) (tail : Payload) (small : d < 10) :
+    scan n (octets (Nat.digitChar d :: ds) ++ tail) =
+      scan (10 * n + d) (octets ds ++ tail) := by
+  obtain ⟨code,other,valid,value⟩ := ascii_digit d small
+  change scan n ((String.utf8EncodeChar (Nat.digitChar d) ++ octets ds) ++ tail) = _
+  rw [code]
+  change scan n (UInt8.ofNat (d+48) :: (octets ds ++ tail)) = _
+  rw [scan, ite_eq_right other, ite_eq_left valid, value]
+
+/-- The accumulator after reading Nat.toDigitsCore is the original number,
+    before scanning any digits already waiting in ds. Includes n = 0. -/
+theorem scan_digits {fuel n : Nat} (ds : List Char) (tail : Payload) (ok : n < fuel) :
+    scan 0 (octets (Nat.toDigitsCore 10 fuel n ds) ++ tail) =
+      scan n (octets ds ++ tail) := by
+  induction fuel generalizing n ds with
+  | zero => exact False.elim (Nat.not_lt_zero _ ok)
+  | succ fuel ih =>
+    have last := scan_digit (n / 10) (n % 10) ds tail (Nat.mod_lt n (by decide : 0 < 10))
+    rw [decimal_split n] at last
+    change scan 0 (octets (if n / 10 = 0 then Nat.digitChar (n % 10) :: ds
+      else Nat.toDigitsCore 10 fuel (n / 10) (Nat.digitChar (n % 10) :: ds)) ++ tail) = _
+    by_cases stop : n / 10 = 0
+    · rw [ite_eq_left stop]
+      rw [stop] at last
+      exact last
+    · rw [ite_eq_right stop]
+      have room := Nat.lt_of_lt_of_le (quotient_smaller stop) (Nat.le_of_lt_succ ok)
+      exact (ih (n := n / 10) (Nat.digitChar (n % 10) :: ds) room).trans last
+
+theorem scan_number (n : Nat) (tail : Payload) :
+    scan 0 (numberBytes n ++ tail) = some (n,tail) := by
+  change scan 0 (((octets (Nat.toDigits 10 n)).toByteArray.data.toList ++ [58]) ++ tail) = _
+  rw [array_bytes, regroup]
+  exact scan_digits (n := n) [] (58 :: tail) (Nat.lt_succ_self n)
+
+def withNumber {α : Type} (raw : Payload) (k : Nat → Payload → Option α) : Option α :=
+  match scan 0 raw with
+  | none => none
+  | some (n,rest) => k n rest
+
+theorem with_number {α : Type} (n : Nat) (tail : Payload) (k : Nat → Payload → Option α) :
+    withNumber (numberBytes n ++ tail) k = k n tail := by
+  unfold withNumber
+  rw [scan_number]
+
+def readCopy (body : Payload) : Option (Action × Payload) :=
+  withNumber body fun start r =>
+    withNumber r fun count s =>
+      withNumber s fun dest tail => some (.copy start count dest,tail)
+
+def readLiteral (body : Payload) : Option (Action × Payload) :=
+  withNumber body fun dest r =>
+    withNumber r fun size bytes =>
+      if (bytes.take size).length = size then
+        some (.literal dest (bytes.take size),bytes.drop size)
+      else none
+
+def readAction : Payload → Option (Action × Payload)
+  | [] => none
+  | b :: body =>
+    if b = 67 then readCopy body
+    else if b = 76 then readLiteral body
+    else none
+
+/-- No delimiter search inside a literal. Its raw bytes can be arbitrary,
+    including 0, 1, command tags, colons and invalid UTF-8. -/
+theorem action_prefix (a : Action) (tail : Payload) :
+    readAction (encodeAction a ++ tail) = some (a,tail) := by
+  cases a with
+  | copy start count dest =>
+    change readCopy ((numberBytes start ++ numberBytes count ++ numberBytes dest) ++ tail) = _
+    rw [regroup (numberBytes start ++ numberBytes count) (numberBytes dest) tail, regroup]
+    unfold readCopy
+    refine (with_number start _ _).trans ?_
+    refine (with_number count _ _).trans ?_
+    exact with_number dest tail _
+  | literal dest data =>
+    change readLiteral ((numberBytes dest ++ (numberBytes data.length ++ data)) ++ tail) = _
+    rw [regroup, regroup]
+    unfold readLiteral
+    refine (with_number dest _ _).trans ?_
+    refine (with_number data.length _ _).trans ?_
+    change (if ((data ++ tail).take data.length).length = data.length then
+      some (Action.literal dest ((data ++ tail).take data.length),(data ++ tail).drop data.length)
+      else none) = _
+    obtain ⟨front,back⟩ := SourceCopy.cut data tail
+    rw [front, back, ite_eq_left (Eq.refl data.length)]
+
+theorem command_tag (a : Action) :
+    ∃ (b : UInt8) (r : Payload), encodeAction a = b :: r ∧ b ≠ 0 ∧ b ≠ 1 := by
+  cases a with
+  | copy start count dest =>
+    exact ⟨67, numberBytes start ++ numberBytes count ++ numberBytes dest, rfl,
+      by decide, by decide⟩
+  | literal dest data =>
+    exact ⟨76, numberBytes dest ++ (numberBytes data.length ++ data), rfl,
+      by decide, by decide⟩
+
+abbrev Leg := List Action × Bool × Payload
+
+def prependAction (a : Action) : Option Leg → Option Leg
+  | none => none
+  | some (rest,ended,tail) => some (a :: rest,ended,tail)
+
+/-- One unit of fuel per command or terminator. Every valid command consumes
+    at least its own tag, so the input length always suffices. -/
+def readLeg : Nat → Payload → Option Leg
+  | 0, _ => none
+  | _ + 1, [] => none
+  | fuel + 1, b :: rest =>
+    if b = 0 then some ([],false,rest)
+    else if b = 1 then some ([],true,rest)
+    else
+      match readAction (b :: rest) with
+      | none => none
+      | some (a,tail) => prependAction a (readLeg fuel tail)
+
+theorem read_more (a : Action) (tail : Payload) (fuel : Nat) :
+    readLeg (fuel+1) (encodeAction a ++ tail) = prependAction a (readLeg fuel tail) := by
+  obtain ⟨b,r,tag,more,cont⟩ := command_tag a
+  have one := action_prefix a tail
+  rw [tag] at one
+  change readAction (b :: (r ++ tail)) = _ at one
+  rw [tag]
+  change readLeg (fuel+1) (b :: (r ++ tail)) = _
+  rw [readLeg, ite_eq_right more, ite_eq_right cont, one]
+
+theorem command_room (a : Action) (tail : Payload) :
+    tail.length < (encodeAction a ++ tail).length := by
+  have extend (r : Payload) : tail.length ≤ (r ++ tail).length := by
+    induction r with
+    | nil => exact Nat.le_refl _
+    | cons _ _ ih => exact Nat.le_trans ih (Nat.le_succ _)
+  obtain ⟨_,r,tag,_⟩ := command_tag a
+  rw [tag]
+  exact Nat.succ_le_succ (extend r)
+
+theorem leg_prefix (xs : List Action) (ended : Bool) (tail : Payload)
+    {fuel : Nat} (fit : (stream xs ended ++ tail).length ≤ fuel) :
+    readLeg fuel (stream xs ended ++ tail) = some (xs,ended,tail) := by
+  induction xs generalizing fuel with
+  | nil =>
+    cases fuel with
+    | zero => exact False.elim (Nat.not_lt_zero tail.length fit)
+    | succ _ => cases ended <;> rfl
+  | cons a xs ih =>
+    have layout : stream (a :: xs) ended ++ tail = encodeAction a ++ (stream xs ended ++ tail) :=
+      (congrArg (fun ys => ys ++ tail)
+        (regroup (encodeAction a) (xs.flatMap encodeAction) [if ended then 1 else 0])).trans
+        (regroup (encodeAction a) (stream xs ended) tail)
+    rw [layout] at fit
+    rw [layout]
+    have room := Nat.lt_of_lt_of_le (command_room a (stream xs ended ++ tail)) fit
+    cases fuel with
+    | zero => exact False.elim (Nat.not_lt_zero _ room)
+    | succ fuel =>
+      rw [read_more, ih (Nat.le_of_lt_succ room)]
+      rfl
+
+def readStream (raw : Payload) := readLeg raw.length raw
+
+theorem stream_prefix (xs : List Action) (ended : Bool) (tail : Payload) :
+    readStream (stream xs ended ++ tail) = some (xs,ended,tail) :=
+  leg_prefix xs ended tail (Nat.le_refl _)
+
+def secondLeg (xs : List Action) (ended : Bool) (rest : Payload) : Option (Tape × Payload) :=
+  match readStream rest with
+  | none => none
+  | some (ys,done,tail) => some (⟨xs,ys,ended,done⟩,tail)
+
+/-- Intermediate parser. The returned suffix and canonical spelling are
+    checked by decode, the whole-input interface. -/
+def candidate (raw : Payload) : Option (Tape × Payload) :=
+  match readStream raw with
+  | none => none
+  | some (xs,ended,rest) => secondLeg xs ended rest
+
+theorem pair_prefix (t : Tape) (tail : Payload) :
+    candidate (serialize t ++ tail) = some (t,tail) := by
+  unfold candidate serialize
+  rw [regroup, stream_prefix]
+  change secondLeg t.forward t.forwardEnd (stream t.backward t.reverseEnd ++ tail) = _
+  unfold secondLeg
+  rw [stream_prefix]
+
+/-- Even inside a larger byte stream the first serialized pair has a unique
+    boundary, both action lists and both EOS bits. -/
+theorem boundary_unique {s t : Tape} {left right : Payload}
+    (same : serialize s ++ left = serialize t ++ right) : s = t ∧ left = right := by
+  have seen := congrArg candidate same
+  rw [pair_prefix, pair_prefix] at seen
+  exact ⟨congrArg Prod.fst (Option.some.inj seen),congrArg Prod.snd (Option.some.inj seen)⟩
+
+/-- Reject missing or extra bytes and all noncanonical encodings, including
+    empty numeric fields and redundant leading zeroes. -/
+def decode (raw : Payload) : Option Tape :=
+  match candidate raw with
+  | none => none
+  | some (t,tail) => if tail = [] ∧ serialize t = raw then some t else none
+
+theorem decode_serialize (t : Tape) : decode (serialize t) = some t := by
+  have read := pair_prefix t []
+  rw [end_nil] at read
+  unfold decode
+  rw [read]
+  exact ite_eq_left (show ([] : Payload) = [] ∧ serialize t = serialize t from ⟨rfl,rfl⟩)
+
+theorem serialize_injective {s t : Tape} (same : serialize s = serialize t) : s = t := by
+  have read := congrArg decode same
+  rw [decode_serialize, decode_serialize] at read
+  exact Option.some.inj read
+
+theorem decode_exact (raw : Payload) (t : Tape) :
+    decode raw = some t ↔ serialize t = raw := by
+  constructor
+  · intro ok
+    unfold decode at ok
+    cases found : candidate raw with
+    | none =>
+      rw [found] at ok
+      cases ok
+    | some pair =>
+      obtain ⟨s,tail⟩ := pair
+      rw [found] at ok
+      change (if tail = [] ∧ serialize s = raw then some s else none) = some t at ok
+      split at ok
+      · rename_i checks
+        rw [← Option.some.inj ok]
+        exact checks.2
+      · cases ok
+  · intro exactBytes
+    rw [← exactBytes]
+    exact decode_serialize t
+
+theorem reject_suffix (t : Tape) (tail : Payload) (nonempty : tail ≠ []) :
+    decode (serialize t ++ tail) = none := by
+  unfold decode
+  rw [pair_prefix]
+  exact ite_eq_right (show ¬(tail = [] ∧ serialize t = serialize t ++ tail)
+    from fun h => nonempty h.1)
+
+end IPFSLogic.Constitution.CopyWire
+
+#print axioms IPFSLogic.Constitution.CopyWire.regroup
+#print axioms IPFSLogic.Constitution.CopyWire.end_nil
+#print axioms IPFSLogic.Constitution.CopyWire.array_bytes
+#print axioms IPFSLogic.Constitution.CopyWire.decimal_loops
+#print axioms IPFSLogic.Constitution.CopyWire.decimal_split
+#print axioms IPFSLogic.Constitution.CopyWire.quotient_smaller
+#print axioms IPFSLogic.Constitution.CopyWire.ascii_digit
+#print axioms IPFSLogic.Constitution.CopyWire.scan_digit
+#print axioms IPFSLogic.Constitution.CopyWire.scan_digits
+#print axioms IPFSLogic.Constitution.CopyWire.scan_number
+#print axioms IPFSLogic.Constitution.CopyWire.with_number
+#print axioms IPFSLogic.Constitution.CopyWire.action_prefix
+#print axioms IPFSLogic.Constitution.CopyWire.command_tag
+#print axioms IPFSLogic.Constitution.CopyWire.read_more
+#print axioms IPFSLogic.Constitution.CopyWire.command_room
+#print axioms IPFSLogic.Constitution.CopyWire.leg_prefix
+#print axioms IPFSLogic.Constitution.CopyWire.stream_prefix
+#print axioms IPFSLogic.Constitution.CopyWire.pair_prefix
+#print axioms IPFSLogic.Constitution.CopyWire.boundary_unique
+#print axioms IPFSLogic.Constitution.CopyWire.decode_serialize
+#print axioms IPFSLogic.Constitution.CopyWire.serialize_injective
+#print axioms IPFSLogic.Constitution.CopyWire.decode_exact
+#print axioms IPFSLogic.Constitution.CopyWire.reject_suffix
+#print axioms IPFSLogic.Constitution.CopyWire.scan
+#print axioms IPFSLogic.Constitution.CopyWire.octets
+#print axioms IPFSLogic.Constitution.CopyWire.withNumber
+#print axioms IPFSLogic.Constitution.CopyWire.readCopy
+#print axioms IPFSLogic.Constitution.CopyWire.readLiteral
+#print axioms IPFSLogic.Constitution.CopyWire.readAction
+#print axioms IPFSLogic.Constitution.CopyWire.Leg
+#print axioms IPFSLogic.Constitution.CopyWire.prependAction
+#print axioms IPFSLogic.Constitution.CopyWire.readLeg
+#print axioms IPFSLogic.Constitution.CopyWire.readStream
+#print axioms IPFSLogic.Constitution.CopyWire.secondLeg
+#print axioms IPFSLogic.Constitution.CopyWire.candidate
+#print axioms IPFSLogic.Constitution.CopyWire.decode
+end TestCopyWire
+
+section TestCopyWireCases
+
+/- Independent wire examples. None of these tapes is offered as proof of
+   successful source execution or of a completed review. -/
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 5000000
+namespace IPFSLogic.Tests.CopyWireCases
+open Constitution.SourceCopy (Payload)
+open Constitution.CopyPortfolio (Tape serialize)
+open Constitution.CopyWire
+
+def mixed : Tape :=
+  ⟨[.copy 12 3 0,.literal 3 [0,1,58,67,76,255,195,169]],
+   [.literal 0 [194,167],.copy 1 2 2],true,false⟩
+
+/-- "C12:3:0:L3:8:" then eight bytes, flag 1, "L0:2:" then two bytes,
+    "C1:2:2:" and flag 0. Includes an isolated 0xff and UTF-8 é and §. -/
+def mixedBytes : Payload :=
+  [67,49,50,58,51,58,48,58,76,51,58,56,58,0,1,58,67,76,255,195,169,1,
+   76,48,58,50,58,194,167,67,49,58,50,58,50,58,0]
+
+theorem exact_layout : serialize mixed = mixedBytes := by decide
+
+theorem binary_literal_and_flags : decode mixedBytes = some mixed := by rfl
+
+theorem empty_legs :
+    decode [0,1] = some ⟨[],[],false,true⟩ ∧
+    decode [1,0] = some ⟨[],[],true,false⟩ := ⟨rfl,rfl⟩
+
+/-- A genuine zero field survives recovery. The execution layer separately
+    rejects zero-width commands, even with both EOS flags set. -/
+theorem zero_length_preserved :
+    decode [76,48,58,48,58,1,1] = some ⟨[.literal 0 []],[],true,true⟩ := by rfl
+
+theorem leading_zero_rejected :
+    candidate [67,48,48,58,49,58,48,58,1,1] =
+      some (⟨[.copy 0 1 0],[],true,true⟩,[]) ∧
+    decode [67,48,48,58,49,58,48,58,1,1] = none := ⟨rfl,rfl⟩
+
+theorem empty_field_rejected :
+    candidate [67,58,49,58,48,58,1,1] = some (⟨[.copy 0 1 0],[],true,true⟩,[]) ∧
+    decode [67,58,49,58,48,58,1,1] = none := ⟨rfl,rfl⟩
+
+theorem wrong_decimal_or_delimiter :
+    decode [67,43,48,58,49,58,48,58,1,1] = none ∧
+    decode [67,48,58,49,58,48,1,1] = none ∧
+    decode [76,48,58,255,58,1,1] = none := ⟨rfl,rfl,rfl⟩
+
+theorem literal_cut_checks :
+    readAction [76,48,58,57,58,255,1,1] = none ∧
+    decode [76,48,58,50,58,65,1,1] = none ∧
+    decode [76,48,58,49,58,65,66,1,1] = none := ⟨rfl,rfl,rfl⟩
+
+theorem bad_command_or_missing_leg :
+    decode [] = none ∧ decode [1] = none ∧ decode [2,1,1] = none ∧
+    decode [0,67,48,58,49,58,48,58] = none := ⟨rfl,rfl,rfl,rfl⟩
+
+theorem third_leg_rejected :
+    candidate (mixedBytes ++ [0]) = some (mixed,[0]) ∧
+    decode (mixedBytes ++ [0]) = none := by
+  rw [← exact_layout]
+  exact ⟨pair_prefix mixed [0],reject_suffix mixed [0] (by decide)⟩
+
+theorem concatenated_pairs_rejected :
+    decode (mixedBytes ++ mixedBytes) = none := by
+  rw [← exact_layout]
+  exact reject_suffix mixed (serialize mixed) (by decide)
+
+end IPFSLogic.Tests.CopyWireCases
+
+#print axioms IPFSLogic.Tests.CopyWireCases.exact_layout
+#print axioms IPFSLogic.Tests.CopyWireCases.binary_literal_and_flags
+#print axioms IPFSLogic.Tests.CopyWireCases.empty_legs
+#print axioms IPFSLogic.Tests.CopyWireCases.zero_length_preserved
+#print axioms IPFSLogic.Tests.CopyWireCases.leading_zero_rejected
+#print axioms IPFSLogic.Tests.CopyWireCases.empty_field_rejected
+#print axioms IPFSLogic.Tests.CopyWireCases.wrong_decimal_or_delimiter
+#print axioms IPFSLogic.Tests.CopyWireCases.literal_cut_checks
+#print axioms IPFSLogic.Tests.CopyWireCases.bad_command_or_missing_leg
+#print axioms IPFSLogic.Tests.CopyWireCases.third_leg_rejected
+#print axioms IPFSLogic.Tests.CopyWireCases.concatenated_pairs_rejected
+end TestCopyWireCases

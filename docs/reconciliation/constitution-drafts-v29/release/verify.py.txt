@@ -1,0 +1,332 @@
+"""Restore the supplemental Constitution sources or the entire observed path roster.
+Supply one immutable, local archive generation at a time. No network or Lean execution.
+"""
+import argparse, collections, hashlib, json, os, re, stat, sys, zlib
+from pathlib import Path
+
+PINNED={'bases.json': '553a70a20b7a8cc5a51e8e77bad18acf80fa57573c69b9a68c835abed927b8e3', 'objects/0637d89da205d0111eac6e714c60d3e8b2526fa92640310ca0350d98b45c0169.lean.DATA': '0637d89da205d0111eac6e714c60d3e8b2526fa92640310ca0350d98b45c0169', 'objects/1d38edbcb3867ce792443a17d19f9c588167c41447a1d53da6e673b78fd24ec1.lean.DATA': '1d38edbcb3867ce792443a17d19f9c588167c41447a1d53da6e673b78fd24ec1', 'objects/278441a986b9add5e9ff327998a6cc3e10ac3f82fc6d71d199a1f4b3973a2b92.lean.DATA': '278441a986b9add5e9ff327998a6cc3e10ac3f82fc6d71d199a1f4b3973a2b92', 'objects/2f6fb75e049e675cc45805b7eda2c38becd849ced6422daa6187066c0153c8c2.lean.DATA': '2f6fb75e049e675cc45805b7eda2c38becd849ced6422daa6187066c0153c8c2', 'objects/3709970fd892458b13812dc0ca0c3c9fef836889adac7e3aae9e8781c961b721.lean.DATA': '3709970fd892458b13812dc0ca0c3c9fef836889adac7e3aae9e8781c961b721', 'objects/4c92c83ef9fb3422adf5d19be5b7f0c62efde26b7a7ee2a2e3214fb784103e1c.lean.DATA': '4c92c83ef9fb3422adf5d19be5b7f0c62efde26b7a7ee2a2e3214fb784103e1c', 'objects/4db416cd8802991078ad447567a9a08348f0fafb8fa214d73612cfc21823e2ef.lean.DATA': '4db416cd8802991078ad447567a9a08348f0fafb8fa214d73612cfc21823e2ef', 'objects/4f25e29c72c5b34003a899e569b3076b21417de37fdc2f8c8c67b75f3a3fa763.lean.DATA': '4f25e29c72c5b34003a899e569b3076b21417de37fdc2f8c8c67b75f3a3fa763', 'objects/4f420b544c6bae39f7fc88e88d82670bdfd1d72d9843cfcfb2d22f003ee03d0d.lean.DATA': '4f420b544c6bae39f7fc88e88d82670bdfd1d72d9843cfcfb2d22f003ee03d0d', 'objects/5285ad66902907164557ee08f3a0fd67e8db59ceb9a70c5bf99461e2019d43bb.lean.DATA': '5285ad66902907164557ee08f3a0fd67e8db59ceb9a70c5bf99461e2019d43bb', 'objects/5ab510b40851f89306e054f95ec149339a6c46073d45d47fec31a17a3f19feca.lean.DATA': '5ab510b40851f89306e054f95ec149339a6c46073d45d47fec31a17a3f19feca', 'objects/65e2bef899484732047e522b298db5768f770bc9dfa6a4f57867ff23c37298ae.lean.DATA': '65e2bef899484732047e522b298db5768f770bc9dfa6a4f57867ff23c37298ae', 'objects/763d4027319cdb2e1caab286752031ef80363771581c4d4546210b479ecf45a4.lean.DATA': '763d4027319cdb2e1caab286752031ef80363771581c4d4546210b479ecf45a4', 'objects/8cfb80c03ed58974596e33139ae3049c14e39999bb7aec60574e9c0bc7be8455.lean.DATA': '8cfb80c03ed58974596e33139ae3049c14e39999bb7aec60574e9c0bc7be8455', 'objects/aa568ee66b93886357560c1714191844cf110e191072bc7613294a2ae5803601.lean.DATA': 'aa568ee66b93886357560c1714191844cf110e191072bc7613294a2ae5803601', 'objects/b6f15f9c12bae97448f7d9b9f19cbe747451c4da93aad2841a42aa466470e17a.lean.DATA': 'b6f15f9c12bae97448f7d9b9f19cbe747451c4da93aad2841a42aa466470e17a', 'objects/c202cd3e50a024139fc5d46ca67cdabcfedb7e4bc3ab6b1c149a893ce17b9a5c.lean.DATA': 'c202cd3e50a024139fc5d46ca67cdabcfedb7e4bc3ab6b1c149a893ce17b9a5c', 'objects/e2962b4fc69934e33fb73db4223d03ef28a18a7ca54dce9944be222b4271ba08.lean.DATA': 'e2962b4fc69934e33fb73db4223d03ef28a18a7ca54dce9944be222b4271ba08', 'objects/f340bea084d3db5822ef46ddb034bf11f7965b3d8c16e62dae919e5d97e05608.lean.DATA': 'f340bea084d3db5822ef46ddb034bf11f7965b3d8c16e62dae919e5d97e05608', 'objects/f45b87696f380a586e83feb7ab887d312ac06e7727ed141254e034e0785df9db.lean.DATA': 'f45b87696f380a586e83feb7ab887d312ac06e7727ed141254e034e0785df9db', 'objects/fb16ab56f0d2abc1e6f38074aa6bd3d9bdaf4c8db0c7107e71b3589eefee4daf.lean.DATA': 'fb16ab56f0d2abc1e6f38074aa6bd3d9bdaf4c8db0c7107e71b3589eefee4daf', 'objects/fd13d391a9d154f34f1453bbe7501d6548a9a2e8ed61ef6fc4d14ae330033f14.lean.DATA': 'fd13d391a9d154f34f1453bbe7501d6548a9a2e8ed61ef6fc4d14ae330033f14', 'paths.json': 'ac1a81179d61551fe2a5573b148c8395b33356ddf6d0c20dddcf124a298a5b1a', 'sources.json': 'deb6d67910bc7596789137424f775b15b8edb82638a92ccaf7e32214e1616233'}
+EXPECTED={'schema': 'constitution-lean-delta/v2', 'path_count': 2112, 'distinct': 617, 'git_added': 27, 'hub_added': 22, 'approved_readings': 0, 'source_recovery_only': True, 'legal_authority': False, 'model_dispatched': False}
+ROOT_PATH="docs/reconciliation/constitution-drafts-v29/"
+SNAPSHOT="ac1a81179d61551fe2a5573b148c8395b33356ddf6d0c20dddcf124a298a5b1a"
+
+def need(value, message):
+    if not value:raise ValueError(message)
+
+def unique(pairs):
+    q=dict(pairs)
+    need(len(q)==len(pairs),"duplicate field")
+    return q
+
+def refuse(n):
+    raise ValueError("non-finite number")
+
+def decode(raw):
+    return json.loads(raw.decode("utf-8"),object_pairs_hook=unique,parse_constant=refuse)
+
+def encoded(obj):
+    return (json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+
+def same(a,b,reason):
+    need(encoded(a)==encoded(b),reason)
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+def body_id(b):
+    return dict(bytes=len(b),sha256=digest(b),git_blob_sha1=hashlib.sha1(
+        b"blob %d\0"%len(b)+b,usedforsecurity=False).hexdigest())
+
+def identity(d):
+    return {k:d[k]for k in ("bytes","sha256","git_blob_sha1")}
+
+def safe(name):
+    need(type(name)is str and 0<len(name)<1024 and re.fullmatch(r"[a-zA-Z0-9_./-]+",name)
+         and ".."not in name and all(k and k.lower()not in (".",".git") for k in name.split("/")),"relative path")
+    return name
+
+def read(directory,name,limit=2**21):
+    p=directory/safe(name)
+    need(p.is_absolute() and p.resolve(strict=True)==p,"linked path "+name)
+    flags=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
+    with os.fdopen(os.open(p,flags),"rb")as f:
+        info=os.fstat(f.fileno())
+        need(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and 0<info.st_size<=limit,"ordinary file "+name)
+        b=f.read(limit+1)
+        need(len(b)==info.st_size and os.path.samestat(info,p.lstat()),"changed input "+name)
+        return b
+
+def uncompress(b,n):
+    need(type(n)is int and 0<n<=2**21,"raw bound")
+    d=zlib.decompressobj(wbits=31)
+    s=d.decompress(b,n+1)
+    need(d.eof and len(s)==n and not d.unconsumed_tail and not d.unused_data,"damaged gzip")
+    return s
+
+def disk(base,pin):
+    need(re.fullmatch("[a-f0-9]{64}",pin),"expected index digest")
+    raw=read(base,"index.json")
+    need(digest(raw)==pin,"index digest")
+    m=decode(raw)
+    docs=m.pop("files")
+    guide=m.pop("documentation")
+    same(m,EXPECTED,"archive metadata")
+    need(docs.keys()==set(PINNED)|{"verify.py.txt"},"roster")
+    docs["USAGE.md"]=guide
+    result={}
+    for name,d in docs.items():
+        b=read(base,name)
+        same(d,dict(path=name,bytes=len(b),sha256=digest(b),stored_bytes=len(b),stored_sha256=digest(b)),"member "+name)
+        if name in PINNED:
+            need(digest(b)==PINNED[name],"input "+name)
+            result[name]=b
+    files=set()
+    for f in base.rglob("*"):
+        need(not f.is_symlink(),"redirect")
+        if f.is_file():files.add(f.relative_to(base).as_posix())
+        else:need(f.is_dir(),"non-ordinary member")
+    need(files==set(docs)|{"index.json"},"extra or missing archive member")
+    return result
+
+# Recovery from caller-verified immutable bytes. This layer does no Git or Lean work.
+import os as _rvb_os
+import re as _rvb_re
+import stat as _rvb_stat
+from contextlib import contextmanager as _rvb_contextmanager, ExitStack as _rvb_stack
+
+
+def _rvb_check(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def _rvb_plan(mapping):
+    _rvb_check(type(mapping) is dict and 0 < len(mapping) <= 5000, "file count")
+    entries = tuple(mapping.items())
+    total = 0
+    for name, body in entries:
+        _rvb_check(type(name) is str and 0 < len(name) <= 4095 and
+                   name.endswith((".lean", ".lean.DATA")) and
+                   _rvb_re.fullmatch(r"[A-Za-z0-9_./-]+", name), "invalid file name")
+        _rvb_check(all(part and len(part) <= 255 and not part.endswith(".") and
+                       part.lower() != ".git" for part in name.split("/")), "ambiguous component")
+        _rvb_check(type(body) is bytes and 0 < len(body) <= 2 * 1024**2, "file bytes")
+        total += len(body)
+        _rvb_check(total <= 128 * 1024**2, "restored size")
+
+    # Compare this one fixture under Tests solely to check for name collisions.
+    # Only the unmodified entries are used for writing.
+    fixture = "tests/unit/logic/autoformal/fixtures/StoppingFeedback.lean"
+    names = [name for name, _ in entries]
+    split = fixture in names and any(name.startswith("Tests/") for name in names)
+    if split:
+        names[names.index(fixture)] = "T" + fixture[1:]
+    previous = None
+    for name in sorted(names, key=lambda n: n.lower().replace("/", "\0")):
+        parts = name.split("/")
+        if previous is not None:
+            for a, b in zip(previous, parts):
+                if a.lower() != b.lower():
+                    break
+                _rvb_check(a == b, "case alias")
+            else:
+                raise ValueError("duplicate path or file prefix")
+        previous = parts
+    return entries, split
+
+
+def _rvb_local(path):
+    raw = _rvb_os.fspath(path)
+    _rvb_check(type(raw) is str and raw and not raw.startswith("//") and
+               ".." not in raw.split("/") and "\0" not in raw, "invalid local path")
+    return [p for p in _rvb_os.path.abspath(raw).split("/") if p]
+
+
+def _rvb_id(fd):
+    status = _rvb_os.fstat(fd)
+    return status.st_dev, status.st_ino
+
+
+def _rvb_private(fd):
+    status = _rvb_os.fstat(fd)
+    _rvb_check(status.st_uid == _rvb_os.geteuid() and status.st_mode & 0o077 == 0,
+               "output not private")
+    return status
+
+
+@_rvb_contextmanager
+def _rvb_directory(base, parts, *, create=False, excluded=()):
+    flags = _rvb_os.O_RDONLY | _rvb_os.O_DIRECTORY | _rvb_os.O_NOFOLLOW
+    fd = _rvb_os.open("/", flags) if base is None else _rvb_os.dup(base)
+    try:
+        if excluded:
+            _rvb_check(_rvb_id(fd) not in excluded, "destination inside forbidden root")
+        for part in parts:
+            if create:
+                try:
+                    _rvb_os.mkdir(part, mode=0o700, dir_fd=fd)
+                except FileExistsError:
+                    pass
+            child = _rvb_os.open(part, flags, dir_fd=fd)
+            _rvb_os.close(fd)
+            fd = child
+            if excluded:
+                _rvb_check(_rvb_id(fd) not in excluded, "destination inside forbidden root")
+            if base is not None:
+                _rvb_private(fd)
+        yield fd
+    finally:
+        _rvb_os.close(fd)
+
+
+def _rvb_write(folder, name, body):
+    flags = _rvb_os.O_RDWR | _rvb_os.O_CREAT | _rvb_os.O_EXCL | _rvb_os.O_NOFOLLOW
+    fd = _rvb_os.open(name, flags, mode=0o600, dir_fd=folder)
+    with _rvb_os.fdopen(fd, "w+b") as stream:
+        before = _rvb_private(fd)
+        _rvb_check(_rvb_stat.S_ISREG(before.st_mode) and before.st_nlink == 1, "invalid output")
+        _rvb_check(stream.write(body) == len(body), "short write")
+        stream.flush()
+        _rvb_os.fsync(fd)
+        stream.seek(0)
+        _rvb_check(stream.read(len(body) + 1) == body, "output readback")
+        after = _rvb_private(fd)
+        named = _rvb_os.stat(name, dir_fd=folder, follow_symlinks=False)
+        _rvb_check(after.st_nlink == 1 and after.st_size == len(body) and
+                   _rvb_os.path.samestat(after, named), "output changed")
+
+
+def restore_verified_bytes(mapping, destination, forbidden_roots):
+    """Write verified bytes under a fresh private POSIX root and return the count.
+
+    The parent and all forbidden directories must already exist. A failure
+    after mkdir preserves the partial tree for inspection. Retry at a new path.
+    """
+    _rvb_check(_rvb_os.name == "posix" and hasattr(_rvb_os, "O_NOFOLLOW") and
+               hasattr(_rvb_os, "O_DIRECTORY"), "POSIX directory descriptors required")
+    entries, split = _rvb_plan(mapping)
+    dest = _rvb_local(destination)
+    _rvb_check(dest, "destination name")
+    _rvb_check(not isinstance(forbidden_roots, (str, bytes, _rvb_os.PathLike)),
+               "expected an iterable of root paths")
+    excluded = set()
+    for path in forbidden_roots:
+        with _rvb_directory(None, _rvb_local(path)) as forbidden:
+            excluded.add(_rvb_id(forbidden))
+
+    with _rvb_directory(None, dest[:-1], excluded=excluded) as parent:
+        _rvb_os.mkdir(dest[-1], mode=0o700, dir_fd=parent)
+        with _rvb_directory(parent, dest[-1:]) as root, _rvb_stack() as stack:
+            pinned = {}
+            if split:
+                # Probe the actual output filesystem before writing any content.
+                # Hold both handles throughout the restore, retaining exact case.
+                for part in ("Tests", "tests"):
+                    try:
+                        _rvb_os.mkdir(part, mode=0o700, dir_fd=root)
+                    except FileExistsError as error:
+                        raise ValueError("Tests/tests require distinct directories") from error
+                    pinned[part] = stack.enter_context(_rvb_directory(root, [part]))
+                _rvb_check(_rvb_id(pinned["Tests"]) != _rvb_id(pinned["tests"]),
+                           "Tests/tests require distinct directories")
+            for name, body in entries:
+                *parents, leaf = name.split("/")
+                base = root
+                if parents and parents[0] in pinned:
+                    base = pinned[parents.pop(0)]
+                with _rvb_directory(base, parents, create=True) as folder:
+                    _rvb_write(folder, leaf, body)
+    return len(entries)
+
+
+def audit(docs,layout=None,external=None):
+    need(set(docs)==set(PINNED),"material count")
+    need(all(digest(v)==PINNED[k]for k,v in docs.items()),"material identity")
+    occurrences=decode(docs["paths.json"])
+    records=decode(docs["sources.json"])
+    links=decode(docs["bases.json"])
+    need(digest(docs["paths.json"])==SNAPSHOT and len(occurrences)==2112,"whole snapshot")
+    need(len(records)==617 and set(occurrences.values())==set(records),"referenced source set")
+    need(len({n.casefold()for n in occurrences})==2112 and
+         all(safe(n).endswith((".lean",".lean.DATA"))for n in occurrences),"source aliases")
+    need(set(links["hub"])=={"v24","v25","v27","v29","v4","drafts1","model4"},"Hub links")
+    need(set(links["git"])=={"datasets","older","parent"},"Git links")
+    need(layout in (None,"git","hub"),"layout")
+    seen={k:set()for k in ("git","hub")}
+    sources={}
+    local=set()
+    for h,row in records.items():
+        need(re.fullmatch(r"[a-f0-9]{64}",h) and row["sha256"]==h,"body digest")
+        need(type(row["bytes"])is int and 0<row["bytes"]<=2**21,"body length")
+        for view in seen:
+            r=row[view]
+            owner,name=r["slot"],safe(r["path"])
+            need((owner,name)not in seen[view],"aliased origin")
+            seen[view].add((owner,name))
+            need(owner=="this" or (view=="git" and owner=="supplement") or (owner in links[view] and owner!="model4"),"origin")
+            need(r["encoding"]in ("plain","gzip")and (r["encoding"]=="gzip")==name.endswith(".gz"),"storage")
+            need(type(r["bytes"])is int and 0<r["bytes"]<=2**21 and
+                 re.fullmatch(r"[a-f0-9]{64}",r["sha256"]),"stored identity")
+            if r["encoding"]=="plain":
+                need(r["bytes"]==row["bytes"] and r["sha256"]==h,"plain identity")
+        item=row["hub"]
+        if item["slot"]=="this":
+            path=item["path"]
+            need(path=="objects/"+h+".lean.DATA" and row["git"]==item,"new source location")
+            b=docs[path]
+            local.add(path)
+        elif layout is None:
+            continue
+        else:
+            r=row[layout]
+            b=read(external[r["slot"]],r["path"])
+            need(len(b)==r["bytes"] and digest(b)==r["sha256"],"external source identity")
+            if r["encoding"]=="gzip":b=uncompress(b,row["bytes"])
+        same(body_id(b),identity(row),"restored source identity")
+        sources[h]=b
+    need(len(local)==22 and local==set(docs)-{"paths.json","sources.json","bases.json"},"supplement count")
+    need(sum(k=="this" for k,n in seen["git"])==22 and sum(k=="supplement" for k,n in seen["git"])==5,"Git additions")
+    need(len(sources)==(617 if layout else 22),"resolved bodies")
+    view={p:sources[h]for p,h in occurrences.items()if h in sources}
+    _rvb_plan(view)
+    if layout is not None:need(sum(map(len,view.values()))==30317994,"total bytes")
+    return view,dict(paths=2112,distinct=617,verified_paths=len(view),verified_bodies=len(sources),
+           verified_bytes=sum(map(len,view.values())),layout=layout or "local",legal_authority=False,
+           compiled=False,model_executed=False)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("index_sha256")
+    group=p.add_mutually_exclusive_group()
+    group.add_argument("--git",metavar=("PARENT","DATASETS","OLDER"),type=Path,nargs=3,
+        help="local trees containing this release and the recorded .29 and .27 Datasets sources")
+    group.add_argument("--hub",type=Path,help="local dataset tree containing experiments at the pinned revisions")
+    p.add_argument("--restore",type=Path,help="unused path under a private directory")
+    opts=p.parse_args()
+    base=Path(__file__).absolute().parent
+    docs=disk(base,opts.index_sha256)
+    external={"this":base}
+    view=None
+    if opts.git:
+        view="git"
+        parent,ds,old=[p.absolute()for p in opts.git]
+        external.update(parent=parent,datasets=ds,older=old,supplement=parent/ROOT_PATH)
+    if opts.hub:
+        view="hub"
+        roots=decode(docs["bases.json"])["hub"]
+        for slot,row in roots.items():
+            if slot!="model4":
+                external[slot]=opts.hub.absolute()/safe(row["prefix"])
+    files,result=audit(docs,view,external)
+    restored=0
+    if opts.restore:
+        if view=="git":
+            blocked=[base,*[external[x]for x in ("parent","datasets","older")]]
+        elif view=="hub":
+            blocked=[base,opts.hub.absolute()]
+        else:
+            blocked=[base]
+        restored=restore_verified_bytes(files,opts.restore.absolute(),blocked)
+        need(restored==len(files),"write count")
+    print(encoded(dict(result,restored=restored)).decode(),end="")
+
+if __name__=="__main__":main()
